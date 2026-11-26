@@ -54,7 +54,7 @@ function HomeQuoteSection({ onOpenQuote, content, eligibilityPresentation }: Hom
     >
       <Stack spacing={2.25} sx={{ p: { xs: 2.5, sm: 3 } }}>
         <Box>
-          <Typography variant="h2" paddingBottom={0.5}>
+          <Typography variant="h5" component="h2" paddingBottom={0.5}>
             {content.home.quoteSection.title}
           </Typography>
           <Typography variant="body1" color="text.secondary">
@@ -99,6 +99,7 @@ type HomeHeroProps = {
   effectiveBranding: Branding;
   variant: HomePageVariant;
   isSingleTemplate: boolean;
+  showImage?: boolean;
   previewClient?: ClientConfig;
   activeAssociationId?: AssociationId | null;
   animationSx?: { opacity: number; animation: string };
@@ -108,9 +109,9 @@ type HomeHeroProps = {
 
 // The hero owns its existing pieces; they do not need separate component APIs.
 export default function HomeHero({ content, effectiveBranding, variant, isSingleTemplate,
-  previewClient, animationSx, onApply, onOpenQuote, eligibilityPresentation, paths = { membership: "/membership", resume: "/resume" }, description }: HomeHeroProps) {
+  previewClient, showImage = true, animationSx, onApply, onOpenQuote, eligibilityPresentation, paths = { membership: "/membership", resume: "/resume" }, description }: HomeHeroProps) {
   const showQuoteTool = !isSingleTemplate && variant === "default";
-  const showHeroImage = !isSingleTemplate && (variant === "hero-image" || variant === "welcome-back");
+  const showHeroImage = showImage && (variant === "hero-image" || variant === "welcome-back");
   return (
           <Box
             sx={{
@@ -165,25 +166,18 @@ export default function HomeHero({ content, effectiveBranding, variant, isSingle
                   height: "auto",
                   py: 0.5,
                   borderRadius: "999px",
-                  "& .MuiChip-label": { px: 1.5, py: 0.25 },
+                  "& .MuiChip-label": { px: 1.5, py: 0.25, whiteSpace: "normal", overflowWrap: "anywhere" },
                   "& .MuiChip-icon": { color: "primary.main" },
                 }}
               />
 
               <Stack spacing={1.5}>
-                <Typography
-                  variant="h1"
-                  sx={
-                    isSingleTemplate
-                      ? { fontSize: "2.5rem", lineHeight: 1.15 }
-                      : undefined
-                  }
-                >
+                <Typography variant="h1" sx={{ overflowWrap: "anywhere" }}>
                   {variant === "welcome-back"
                     ? requirementText("home.hero.welcome-title")
                     : content.home.hero.title}
                 </Typography>
-                <Typography variant="body1" color="text.secondary">
+                <Typography variant="body1" color="text.secondary" sx={{ maxWidth: "65ch", mx: "auto" }}>
                   {variant === "welcome-back"
                     ? requirementText("home.hero.welcome-description")
                     : previewClient
@@ -210,7 +204,7 @@ export default function HomeHero({ content, effectiveBranding, variant, isSingle
                     to={paths[variant === "welcome-back" ? "resume" : "membership"]}
                     onClick={variant === "welcome-back" ? undefined : onApply}
                     variant="contained" size="large"
-                    sx={{ width: { xs: "100%", sm: "auto" }, px: 3.5, py: "16px", whiteSpace: "nowrap" }}>
+                    sx={{ width: { xs: "100%", sm: "auto" }, maxWidth: "100%", px: 3.5, py: "16px" }}>
                     {variant === "welcome-back" ? requirementText("home.hero.continue-label") : content.home.hero.ctaLabel}
                   </Button>
                   <Typography variant="body2">

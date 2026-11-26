@@ -1,5 +1,5 @@
 import { portalRequest } from './portalClient';
-import type { TemplateEdit, TemplateImpact, TemplatePropertyId } from '../domain/templateEdits.mjs';
+import type { TemplateEdit, TemplateImpact, TemplatePropertyId, TemplateValue } from '../domain/templateEdits.mjs';
 
 export type TemplateDraft = {
   id: string;
@@ -18,7 +18,7 @@ export type TemplateDraft = {
 export type TemplateEditorData = {
   revision: string;
   sites: { key: string; name: string }[];
-  values: Record<TemplatePropertyId, Record<string, { assigned: string | null; effective: string }>>;
+  values: Partial<Record<TemplatePropertyId, Record<string, TemplateValue | null>>>;
   drafts: TemplateDraft[];
 };
 

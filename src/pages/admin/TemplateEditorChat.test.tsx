@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { templateProperty } from '../../domain/templateEdits.mjs';
 import TemplateEditorChat from './TemplateEditorChat';
 
 beforeEach(() => vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true));
@@ -32,14 +33,13 @@ it('confirms Site selection and wording before saving a multi-Site draft', async
   const root = createRoot(node);
   const onSave = vi.fn().mockResolvedValue(true);
   try {
-    await act(async () => root.render(<TemplateEditorChat data={data} busy={false} onSave={onSave} />));
-    await click(node, 'Contact page title');
+    await act(async () => root.render(<TemplateEditorChat property={templateProperty('contact-title')!} site="asce" data={data} busy={false} onSave={onSave} />));
+    await click(node, 'Start guided edit');
     await click(node, 'Selected Sites');
-    await click(node, 'Confirm Sites');
-    expect(node.textContent).toContain('Which Sites should get this change?');
-    for (const checkbox of node.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')) {
-      await act(async () => checkbox.click());
-    }
+    const [asce, ama] = node.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    expect(asce.checked).toBe(true);
+    expect(ama.checked).toBe(false);
+    await act(async () => ama.click());
     await click(node, 'Confirm Sites');
     await type(node, 'How should we reach you?');
     await click(node, 'Confirm wording');
@@ -66,8 +66,8 @@ it('uses the open draft reason for a global-only edit and preserves a failed sav
   const root = createRoot(node);
   const onSave = vi.fn().mockResolvedValueOnce(false).mockResolvedValue(true);
   try {
-    await act(async () => root.render(<TemplateEditorChat data={data} busy={false} draftReason="Copy review" onSave={onSave} />));
-    await click(node, 'Continue label');
+    await act(async () => root.render(<TemplateEditorChat property={templateProperty('continue')!} site="" data={data} busy={false} draftReason="Copy review" onSave={onSave} />));
+    await click(node, 'Start guided edit');
     expect(node.textContent).toContain('Global template · Continue');
     expect(node.textContent).not.toContain('Selected Sites');
     await type(node, 'Continue application');

@@ -180,7 +180,8 @@ export default function HowApplyingWorksPanel({
                         {index + 1}
                       </Box>
                       <Typography
-                        variant={!animated ? "h3" : "h5"}
+                        component={animated ? "h5" : "h3"}
+                        variant="h5"
                         color={isActive ? "primary.dark" : "text.primary"}
                       >
                         {step.title}

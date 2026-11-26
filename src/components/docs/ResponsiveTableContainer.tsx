@@ -14,13 +14,13 @@ export default function ResponsiveTableContainer({
       sx={{
         overflowX: "auto",
         width: "100%",
-        "& td, & th": { fontSize: "caption.fontSize", minWidth: 120 },
+        "& td, & th": { minWidth: 120 },
         "& td": { whiteSpace: "normal", overflowWrap: "break-word", wordBreak: "normal", verticalAlign: "top", maxWidth: 400 },
         "& td .MuiTypography-root, & td a": { overflowWrap: "break-word" },
         "& td a:not(.MuiLink-root)": { color: "primary.main" },
         "& td .MuiChip-root": { width: "fit-content", maxWidth: "100%", minWidth: 0, minHeight: 24, height: "auto" },
-        "& td .MuiChip-label": { whiteSpace: "normal", overflowWrap: "anywhere", lineHeight: 1.4, py: "3px" },
-        "& th": { whiteSpace: "nowrap", overflowWrap: "normal", fontWeight: 700 },
+        "& td .MuiChip-label": { whiteSpace: "normal", overflowWrap: "anywhere", py: "3px" },
+        "& th": { whiteSpace: "normal", overflowWrap: "anywhere" },
       }}
     >
       {libraryTable ? withLibraryMetadata(children, libraryTable) : children}

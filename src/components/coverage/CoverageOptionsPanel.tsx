@@ -158,9 +158,6 @@ export default function CoverageOptionsPanel({
                           alignItems: "center",
                           justifyContent: { xs: "center", md: "flex-start" },
                           textAlign: "left",
-                          textTransform: "none",
-                          fontWeight: 600,
-                          fontSize: "0.95rem",
                           minHeight: 52,
                           minWidth: { xs: 56, md: "auto" },
                           px: { xs: 0, md: 2 },
@@ -175,8 +172,6 @@ export default function CoverageOptionsPanel({
                         "& .MuiTab-root": {
                           alignItems: "center",
                           justifyContent: "center",
-                          textTransform: "none",
-                          fontWeight: 700,
                           minHeight: 52,
                           minWidth: 56,
                           px: 0,
@@ -233,8 +228,8 @@ export default function CoverageOptionsPanel({
                 <Stack spacing={2}>
                   <Stack spacing={variant === "page" ? 0.75 : 0.5}>
                     <Typography
-                      variant={variant === "page" ? "h4" : "subtitle1"}
-                      sx={variant === "drawer" ? { fontWeight: 700 } : undefined}
+                      variant={variant === "page" ? "h4" : "subtitle2"}
+                      component={variant === "page" ? "h3" : "h2"}
                     >
                       {getCoverageCategorySectionLabel(
                         activeGroup.category.id,
@@ -257,10 +252,11 @@ export default function CoverageOptionsPanel({
                       <Box key={product.id} data-coverage-summary={product.id}>
                         <Stack spacing={0.4}>
                           <Typography
-                            component="span"
+                            component="h4"
+                            variant="subtitle2"
                             sx={{
-                              fontWeight: 700,
-                              color: "primary.main",
+                              color: "primary.dark",
+                              overflowWrap: "anywhere",
                               width: "fit-content",
                             }}
                           >

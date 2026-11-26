@@ -64,7 +64,7 @@ async function start() {
   // Applicant modules capture their configuration at import time.
   const { default: App } = await import('./app/App');
   const previewNotice = templateDraftId ? 'Template & Site Editor draft preview. Submissions are disabled.' : draftId ? 'Site Builder draft preview. Submissions are disabled.'
-    : portalPageInspection ? 'Library page preview. Submissions are disabled.' : null;
+    : portalPageInspection ? `${params.has('editorPreview') ? 'Template & Site Editor' : 'Library'} page preview. Submissions are disabled.` : null;
   ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode>
     {previewNotice && <p role="status" style={{ margin: 0, padding: '0.5rem', textAlign: 'center', background: '#e9f3ff' }}>{previewNotice}</p>}
     <App />

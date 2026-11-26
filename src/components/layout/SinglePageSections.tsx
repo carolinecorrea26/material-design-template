@@ -86,8 +86,8 @@ export default function SinglePageSections({ initialPageId = "membership", rende
                 <StepLabel>
                   <Stack direction="row" alignItems="center" spacing={2}>
                     <Typography variant="body1" component="span" sx={{
-                      flex: 1, fontWeight: expanded ? 700 : 500,
-                      color: expanded ? "text.primary" : completed ? "text.secondary" : "#94a3b8",
+                      flex: 1, fontWeight: expanded ? "fontWeightBold" : "fontWeightRegular",
+                      color: expanded ? "text.primary" : "text.secondary",
                     }}>{step.label}</Typography>
                     {!expanded && editPage && !reviewSubmitted && !advisorApplicantFlow && (
                       <StepEditButton label={step.label} disabled={navigationPending} onClick={() => goToSection(editPage)} />

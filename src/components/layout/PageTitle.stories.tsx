@@ -12,7 +12,7 @@ const meta = {
   id: "layout-pagetitle",
   title: "Components/Layout/Headings and dividers/Page title",
   component: PageTitle,
-  parameters: { docs: { description: { component: "Displays the page heading, subtitle and supporting actions." } }, layout: "padded" },
+  parameters: { docs: { description: { component: "Application heading at 1.5rem, with an optional introduction and Back action." } }, layout: "padded" },
 } satisfies Meta<typeof PageTitle>;
 
 export default meta;

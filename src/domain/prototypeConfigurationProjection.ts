@@ -57,7 +57,7 @@ export function buildPrototypeClient(data: EffectiveSiteData, site: EffectiveSit
   }
   client.reviewPolicy = site.configuration.reviewPolicies[0]?.value as ClientConfig['reviewPolicy'];
   const rates = site.configuration.ratePresentationPolicies[0]?.value as { praseConfigured: boolean; quoteToolEnabled: boolean };
-  client.features = { ...client.features, homePageVariant: resolveHomePresentation(client.features.homePageVariant ?? 'default', rates) };
+  client.features = { ...client.features, homePageVariant: resolveHomePresentation(client.features.homePageVariant ?? 'default', rates, identity.templateType) };
   const toolSurfaces = Object.values(root.fieldSurfaces as Record<string, { kind?: string; pageKey: string; fields: Array<{ fieldKey: string }> }> ?? {}).filter(surface => surface.kind === 'tool' || surface.kind === 'controls');
   client.fields = Object.fromEntries(site.configuration.pages.map(page => [page.key, {
     hidden: page.fields.filter(field => !field.included).map(field => field.key),

@@ -8,6 +8,17 @@ import { spawnSync } from 'node:child_process';
 
 const script = path.resolve('scripts/check-requirements.mjs');
 
+test('accepts documented content usages and rejects unknown inventory keys', () => withRequirements(dir => {
+  assert.equal(check(dir).status, 0);
+  const file = path.join(dir, 'requirements/global/content-inventory.json');
+  const inventory = JSON.parse(fs.readFileSync(file, 'utf8'));
+  inventory.placements[0].keys.push('missing.inventory-key');
+  fs.writeFileSync(file, JSON.stringify(inventory));
+  const result = check(dir);
+  assert.equal(result.status, 1);
+  assert.match(result.output, /content-inventory\.json: content missing\.inventory-key does not exist/);
+}));
+
 test('Review fields remain global including required acknowledgements and optional identity defaults', () => withRequirements(dir => {
   const pageFile = path.join(dir, 'requirements/parked/sites/asce/pages/review.json');
   const fieldsFile = path.join(dir, 'requirements/parked/sites/asce/fields.json');
@@ -192,9 +203,10 @@ test('nested Membership composition and conditional content reject incomplete so
 }));
 
 test('Home composition, tool placement and assets use validated fresh-start records', () => withRequirements(dir => {
-  fs.mkdirSync(path.join(dir, 'public'));
-  for (const name of ['hero.svg', 'logo.svg']) fs.writeFileSync(path.join(dir, 'public', name), '<svg xmlns="http://www.w3.org/2000/svg"/>');
-  assert.equal(check(dir).status, 0);
+  fs.cpSync('public/images/heroes', path.join(dir, 'public/images/heroes'), { recursive: true });
+  fs.copyFileSync('public/logo.svg', path.join(dir, 'public/logo.svg'));
+  const baseline = check(dir).output;
+  assert.doesNotMatch(baseline, /image must use an asset from|image asset does not exist/);
   const file = path.join(dir, 'requirements/parked/home.json');
   const page = JSON.parse(fs.readFileSync(file, 'utf8'));
   fs.writeFileSync(file, JSON.stringify({ ...page, layout: { ...page.layout, sectionOrder: 'missing' } }));
@@ -202,10 +214,13 @@ test('Home composition, tool placement and assets use validated fresh-start reco
   fs.writeFileSync(file, JSON.stringify(page));
   const contentFile = path.join(dir, 'requirements/global/content/home.json');
   const content = JSON.parse(fs.readFileSync(contentFile, 'utf8'));
-  content['home.hero.image'].src = '/missing.svg';
+  content['home.hero.image'].src = '/images/heroes/missing.svg';
   fs.writeFileSync(contentFile, JSON.stringify(content));
-  assert.match(check(dir).output, /image asset does not exist: \/missing.svg/);
-  content['home.hero.image'].src = '/hero.svg';
+  assert.match(check(dir).output, /image asset does not exist: \/images\/heroes\/missing.svg/);
+  content['home.hero.image'].src = '/client/asce/hero.png';
+  fs.writeFileSync(contentFile, JSON.stringify(content));
+  assert.match(check(dir).output, /image must use an asset from \/images\/heroes\//);
+  content['home.hero.image'].src = '/images/heroes/family-at-home.png';
   fs.writeFileSync(contentFile, JSON.stringify(content));
   page.surfaces.quoteInputs.definition.fields.push({ fieldKey: 'member-id', valueKey: 'member-id' });
   fs.writeFileSync(file, JSON.stringify(page));

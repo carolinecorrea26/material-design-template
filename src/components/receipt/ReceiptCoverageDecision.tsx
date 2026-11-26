@@ -37,9 +37,9 @@ export default function ReceiptCoverageDecision({ productName, quickDecision, st
 
         <Stack direction="row" alignItems="center" spacing={1} style={email ? { display: 'flex', alignItems: 'center', gap: 8 } : undefined}>
           <Typography variant="body2" color="text.secondary" style={bodyStyle}>{requirementText('receipt.decision-label')}</Typography>
-          <Typography variant="subtitle2" component="h3" color={`${tone}.main`} fontWeight={800} style={email ? { ...emailBodyTextStyle, margin: 0, fontWeight: 800, color: theme.palette[tone].main } : undefined}>{status.label}</Typography>
+          <Typography variant="subtitle2" component="h3" color={`${tone}.dark`} style={email ? { ...emailBodyTextStyle, margin: 0, fontWeight: 800, color: theme.palette[tone].main } : undefined}>{status.label}</Typography>
         </Stack>
-        <Typography data-decision-description variant="body2" color="text.secondary" sx={{ lineHeight: 1.65, maxWidth: '70ch' }} style={bodyStyle}>{status.description}</Typography>
+        <Typography data-decision-description variant="body2" color="text.secondary" sx={{ maxWidth: '65ch' }} style={bodyStyle}>{status.description}</Typography>
         {!email && <Box component="dl" sx={{ m: 0, pt: 1.5, borderTop: '1px solid', borderColor: 'divider', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 1, alignItems: 'baseline', '& dd': { color: 'text.primary', fontWeight: 700 } }}>
           <Typography component="dt" variant="body2" color="text.secondary">{requirementText('coverage.coverage-cart.requested-coverage')}</Typography>
           <Typography component="dd" variant="body2" sx={{ m: 0, textAlign: 'right' }}>{requestedAmount !== null ? formatCurrencyAmount(requestedAmount) : requirementText('application.ui.not-available')}</Typography>

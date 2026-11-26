@@ -39,16 +39,31 @@ This is an established architecture, not an open design question.
 
 ## Checks and reporting
 
-- Run `npm run test:fresh-start` when changing ownership, inheritance, shared
-  configuration, Library scope or the fresh-start compiler. Run tests explicitly
-  during testing; prototype and Storybook builds must not run test suites
-  (user instruction November 24, 2026).
-- Run focused tests for other affected behavior. Do not run every suite for every edit.
+- Choose checks from the change's owner and affected behavior. For requirements
+  edits, start with `npm run requirements:check`. Use `npm run catalog:check:source`
+  to check authored contracts and bundle parity without analyzing every story or
+  building artifacts. The full `catalog:check` includes both checks. For edits to
+  handwritten documentation alone, review the changed text and links.
+- Run `npm run test:focus -- <test-file> [<test-file>...]` for changed behavior.
+  Run `npm run test:fresh-start` when changing ownership, inheritance, shared
+  configuration, Library scope or the fresh-start compiler. Run each applicable
+  check once for the final change and rerun it when an input changes or to confirm
+  a fix. Broader suites are for changes with broader impact.
+- Run tests explicitly during testing. Prototype and Storybook builds must not
+  run test suites (user instruction November 24, 2026).
 - Before calling a reviewed surface complete, verify it works without superseded
   authored records, that its consumers agree on the fresh-start projection, and
   that component reuse and any justified page-specific boundaries are accounted for.
 - Report ownership, implementation status and relevant verification briefly.
   Do not reopen settled architecture or restart the page review.
+- End the final reply for every completed project change with a clickable local
+  test link, including changes to scripts, data or documentation. Link to the most
+  relevant route or story. Use the prototype home when the change has no route.
+  Reuse a server for this checkout or start `npm run dev` for the prototype
+  (`http://127.0.0.1:5180/`) and Admin Center (`http://localhost:5180/admin-center`),
+  or `npm run storybook` for stories (`http://localhost:6006/`). Verify the link
+  responds and leave the server running. If startup is blocked, report the blocker
+  and give the local URL with its startup command.
 
 Ownership reference: `docs/requirements-spec/README.md`.
 Coverage definitions and effective-site evidence: `docs/requirements-spec/coverage.md`.
@@ -61,12 +76,14 @@ Coverage definitions and effective-site evidence: `docs/requirements-spec/covera
   `npm run dev` and `npm run storybook` for local work. For a dedicated local
   PostgreSQL instance, set its `DATABASE_URL` in the ignored `.env` and run
   `npm run db:setup` and `npm run db:check`.
-- Edit the owning JSON or catalog source. Run `npm run catalog:refresh` to
-  regenerate the Library bundle and derived indexes and documents. Commit the
-  source and generated files together. Run `npm run build:release` to build the
-  prototype and Library in `dist/`, Storybook in `storybook-static/`, and
-  `dist/standalone/admin-center.html` from the same catalog. It checks artifact
-  parity. Run relevant tests explicitly.
+- Edit the owning JSON or catalog source. Use `npm run catalog:build` for a
+  value-only JSON edit that leaves derived indexes and documents unchanged.
+  Use `npm run catalog:refresh` when those outputs also need to be regenerated.
+  Commit the source and generated files together. Use `npm run build:release`
+  when verifying release artifacts.
+  It builds the prototype and Library in `dist/`, Storybook in `storybook-static/`,
+  and `dist/standalone/admin-center.html` from the same catalog and checks parity.
+  `release:publish` runs this build itself.
 - Publishing requires GitHub and Netlify access for macOS, Linux or WSL.
   Authenticate with `gh auth login`, `gh auth setup-git` and `netlify login`.
   If linking this checkout for other Netlify commands, use

@@ -1,3 +1,4 @@
+import { getContent } from "../../content";
 import { getSiteAcronym } from "../../data/siteDisplay";
 import { libraryRepository } from "../../repositories/libraryRepository";
 import { type MouseEvent as ReactMouseEvent, useState, useMemo, useCallback } from "react";
@@ -522,7 +523,7 @@ export default function ClientSiteDetailsPanel({
           variant="outlined"
           sx={{ mb: 2 }}
         />
-        <Typography variant="h5" sx={{ fontWeight: 800, mb: 1 }}>
+        <Typography variant="h5" sx={{ mb: 1 }}>
           Client Site Details
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 920 }}>
@@ -561,7 +562,7 @@ export default function ClientSiteDetailsPanel({
       >
         <CardContent>
           <Box>
-            <Typography variant="h6" component="h2" sx={{ fontWeight: 800 }}>
+            <Typography variant="h6" component="h2">
               Select TPA, client, and site
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -612,7 +613,7 @@ export default function ClientSiteDetailsPanel({
 
           {/* CLIENT SITE OVERVIEW */}
           <Box id="overview-section">
-            <Typography variant="h5" component="h2" sx={{ fontWeight: 800, mb: 0.5 }}>
+            <Typography variant="h5" component="h2" sx={{ mb: 0.5 }}>
               Client Site Overview
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
@@ -671,7 +672,7 @@ export default function ClientSiteDetailsPanel({
                 <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems="flex-start">
                   <Box sx={{ flexShrink: 0 }}>
                     {logoError ? (
-                      <Typography variant="h5" sx={{ fontWeight: 800 }}>
+                      <Typography variant="h5">
                         {activeClient.branding.name}
                       </Typography>
                     ) : (
@@ -764,8 +765,8 @@ export default function ClientSiteDetailsPanel({
                         {showsHeroImage ? (
                           <Box
                             component="img"
-                            src={`/client/${activeClient.id}/hero.png`}
-                            alt={`${activeClient.branding.name} hero`}
+                            src={getContent().home.hero.image.src}
+                            alt={getContent().home.hero.image.alt}
                             sx={{ height: 64, width: "auto", maxWidth: 240, objectFit: "cover", borderRadius: 1 }}
                           />
                         ) : (
@@ -920,7 +921,7 @@ export default function ClientSiteDetailsPanel({
 
           {/* EFFECTIVE SITE */}
           <Box id="effective-site-section">
-            <Typography variant="h5" component="h2" sx={{ fontWeight: 800, mb: 0.5 }}>
+            <Typography variant="h5" component="h2" sx={{ mb: 0.5 }}>
               Effective Site
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
@@ -1125,7 +1126,7 @@ export default function ClientSiteDetailsPanel({
                       }
                     >
                       <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
-                        <Typography variant="h6" sx={{ fontWeight: 800 }}>
+                        <Typography variant="h6">
                           {flow.effective.title}
                         </Typography>
                         {flow.status === "overridden" && (
@@ -1613,7 +1614,7 @@ export default function ClientSiteDetailsPanel({
 
               <Box id="effective-url-parameters">
                     <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1.5 }}>
-                      <Typography variant="h6" sx={{ fontWeight: 800 }}>
+                      <Typography variant="h6">
                         URL Parameters
                       </Typography>
                       <Chip label={urlParameters.length} size="small" />

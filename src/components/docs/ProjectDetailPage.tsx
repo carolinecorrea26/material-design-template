@@ -70,7 +70,7 @@ function SectionBlock({
           borderColor: "divider",
         }}
       >
-        <Typography variant="h5" component="h2" sx={{ fontWeight: 800 }}>
+        <Typography variant="h5" component="h2">
           {title}
         </Typography>
       </AccordionSummary>
@@ -109,7 +109,7 @@ export default function ProjectDetailPage({
           />
           <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap">
             <FolderRoundedIcon color="primary" />
-            <Typography variant="h3" component="h1" sx={{ fontWeight: 800 }}>
+            <Typography variant="h3" component="h1">
               {project.name}
             </Typography>
             <ProjectStatusChip status={project.status} />
@@ -135,7 +135,7 @@ export default function ProjectDetailPage({
           }}
         >
           <CardContent>
-            <Typography variant="h6" component="h2" sx={{ fontWeight: 800 }}>
+            <Typography variant="h6" component="h2">
               Table of contents
             </Typography>
             <Stack direction="row" useFlexGap flexWrap="wrap" spacing={1} sx={{ mt: 2 }}>

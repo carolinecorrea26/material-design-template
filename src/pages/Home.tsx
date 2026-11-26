@@ -95,7 +95,7 @@ export default function Home({
     !isPreview && urlVariant && VALID_VARIANTS.includes(urlVariant)
       ? urlVariant
       : (client.features?.homePageVariant ?? DEFAULT_VARIANT);
-  const variant = resolveHomePresentation(requestedVariant, getPrototypeLibrary()?.site.configuration.ratePresentationPolicies[0]?.value as RatePresentationPolicy | undefined);
+  const variant = resolveHomePresentation(requestedVariant, getPrototypeLibrary()?.site.configuration.ratePresentationPolicies[0]?.value as RatePresentationPolicy | undefined, isSingleTemplate ? 'single' : 'multi');
   const showArtwork = showSinglePageArtwork(isSingleTemplate ? "single" : "multi", client.features);
   const showQuoteFirst = !isSingleTemplate && variant === "quoteFirst";
   const homeSections = resolveHomePageSections(isSingleTemplate ? "single" : "multi", variant, isPreview ? null : getPrototypeLibrary());
@@ -157,13 +157,15 @@ export default function Home({
                   borderColor: "divider",
                   bgcolor: "background.default",
                   borderRadius: "999px",
+                  height: "auto",
+                  "& .MuiChip-label": { py: 0.5, whiteSpace: "normal", overflowWrap: "anywhere" },
                   "& .MuiChip-icon": { color: "primary.main" },
                 }}
               />
-              <Typography variant="h1">
+              <Typography variant="h1" sx={{ overflowWrap: "anywhere" }}>
                 {requirementText("home.quote-first.title")}
               </Typography>
-              <Typography variant="body1" color="text.secondary">
+              <Typography variant="body1" color="text.secondary" sx={{ maxWidth: "65ch" }}>
                 {requirementText("home.quote-first.description", { clientAcronym: client.branding.acronym ?? "" })}
               </Typography>
             </Stack>
@@ -237,6 +239,7 @@ export default function Home({
             effectiveBranding={effectiveBranding}
             variant={variant}
             isSingleTemplate={isSingleTemplate}
+            showImage={!initialFormPageId}
             previewClient={previewClient}
             activeAssociationId={activeAssociationId}
             animationSx={FADE_IN_SECTION_SX(0)}

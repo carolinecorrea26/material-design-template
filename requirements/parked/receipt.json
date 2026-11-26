@@ -115,7 +115,7 @@
       "application.ui.not-selected"
     ],
     "runtime": [
-      "application.ui.document-downloads-are-placeholders-in-this-prototype",
+      "application.ui.document-downloads-unavailable",
       "application.ui.requested",
       "receipt.attached-benefit.decision-note"
     ],

@@ -77,8 +77,8 @@
     "paragraphs": []
   },
   "home.hero.image": {
-    "src": "/hero.svg",
-    "alt": "Insurance coverage for {{clientName}} members"
+    "src": "/images/heroes/family-at-home.png",
+    "alt": "Two parents reading with their child at home"
   },
   "home.landing-notice": {
     "title": "",

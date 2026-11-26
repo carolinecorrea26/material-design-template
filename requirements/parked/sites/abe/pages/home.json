@@ -1,0 +1,9 @@
+{
+  "page": "home",
+  "content": {
+    "home.hero.image": {
+      "src": "/images/heroes/professional-colleagues.png",
+      "alt": "Three colleagues talking outside a building"
+    }
+  }
+}

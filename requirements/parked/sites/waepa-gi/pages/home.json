@@ -3,5 +3,11 @@
   "configurations": {
     "form-template": "single",
     "home-variant": "hero-image"
+  },
+  "content": {
+    "home.hero.image": {
+      "src": "/images/heroes/family-on-stairs.png",
+      "alt": "Parents and their children sitting on the stairs at home"
+    }
   }
 }

@@ -75,7 +75,7 @@ export function CoverageProductsDrawerContent({
       <Stack spacing={2}>
         {productsByCategory.map(({ category, products }) => (
           <Box key={category.id}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 0.75 }}>
+            <Typography variant="subtitle2" sx={{ mb: 0.75 }}>
               {category.label}
             </Typography>
 
@@ -84,13 +84,11 @@ export function CoverageProductsDrawerContent({
                 <Link
                   key={product.id}
                   href="#"
+                  variant="body2"
                   onClick={(event) => event.preventDefault()}
                   sx={{
                     width: "fit-content",
-                    color: "primary.main",
-                    fontSize: "0.875rem",
-                    lineHeight: 1.35,
-                    textUnderlineOffset: "0.15em",
+                    overflowWrap: "anywhere",
                   }}
                 >
                   {product.name}

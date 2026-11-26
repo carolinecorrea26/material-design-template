@@ -5,7 +5,7 @@ import { Typography } from "@mui/material";
  * retain their placement without HTML injection or duplicate consent copy. */
 export default function ReviewStatement<T extends { key: string; paragraphs: string[]; emphasis?: "bold" }>({ text, notices, renderNotice, renderText = value => value }: { text: string; notices: T[]; renderNotice?: (notice: T) => ReactNode; renderText?: (text: string) => ReactNode }) {
   const boundary = text.startsWith("CONSENT:") ? 0 : text.lastIndexOf("\n\nCONSENT:");
-  const style = { whiteSpace: "pre-wrap", lineHeight: 1.5, display: "block" };
+  const style = { whiteSpace: "pre-wrap", overflowWrap: "anywhere", maxWidth: "70ch", display: "block" };
   if (!notices.length || boundary < 0) return <Typography variant="caption" sx={style}>{renderText(text)}</Typography>;
   return <>
     {boundary > 0 && <Typography variant="caption" sx={style}>{renderText(text.slice(0, boundary))}</Typography>}

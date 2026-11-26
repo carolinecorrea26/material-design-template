@@ -115,7 +115,7 @@ export default function Receipt() {
                         paymentMethod={getSurfaceField('paymentControls', 'payment-method')?.options?.find(option => option.value === paymentAnswers[`payment-method:${entry.coverageId}`])?.label}
                       >
                         {group.attachedBenefits.filter(benefit => benefit.owner === entry.applicant).map(benefit => <ApplicantSectionDivider key={`${benefit.rider.id}-${benefit.owner}`} applicant={benefit.applicant === "member" ? "self" : benefit.applicant} showLabel={benefit.applicant !== "member"}>
-                          <Typography variant="subtitle1">{benefit.rider.name}</Typography>
+                          <Typography variant="subtitle2">{benefit.rider.name}</Typography>
                           {benefit.amount !== undefined && <Typography variant="body2">{requirementText("application.ui.requested")}{formatCurrencyAmount(benefit.amount)}</Typography>}
                           <Typography variant="body2" color="text.secondary">{riderDescription(benefit.rider, benefit.applicant)}</Typography>
                           <Typography variant="body2" sx={{ mt: 1 }}>{requirementText("receipt.attached-benefit.decision-note")}</Typography>

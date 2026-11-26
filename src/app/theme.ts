@@ -1,5 +1,5 @@
 import '@fontsource-variable/inter';
-import { createTheme, darken, alpha, responsiveFontSizes, type PaletteOptions } from "@mui/material/styles";
+import { createTheme, darken, alpha, type PaletteOptions } from "@mui/material/styles";
 import type { ClientThemeConfig, ThemeColorId } from "../config/clients/types";
 import controlPresentation from '../../requirements/global/presentation-tokens.json';
 const actionPresentation = controlPresentation.controls;
@@ -42,7 +42,7 @@ export function createAppTheme(
   const primary = config.type === "preset" ? presets[config.preset] ?? presets.default : { main: config.primary };
   const resolvedPalette: PaletteOptions = { ...palette, primary, secondary: primary };
 
-  return responsiveFontSizes(createTheme({
+  return createTheme({
     palette: resolvedPalette,
     shape: { borderRadius: 8 },
     ...(forceMobileLayout && {
@@ -50,15 +50,29 @@ export function createAppTheme(
     }),
     typography: {
       fontFamily: '"Inter Variable", system-ui, -apple-system, "Segoe UI", Arial, sans-serif',
-      h1: { fontSize: "2.25rem", fontWeight: 800 },
-      h2: { fontSize: "1.75rem", fontWeight: 800 },
-      h3: { fontSize: "1.5rem", fontWeight: 800 },
-      h4: { fontSize: "1.375rem", fontWeight: 800 },
-      h5: { fontSize: "1.125rem", fontWeight: 800 },
-      h6: { fontSize: "1rem", fontWeight: 800 },
-      caption: { fontSize: "0.875rem" },
-      overline: { fontSize: "0.875rem" },
-      button: { textTransform: "none", fontWeight: actionPresentation.fontWeight },
+      h1: {
+        fontSize: "1.75rem", lineHeight: 1.2, fontWeight: 700, letterSpacing: "-0.025em",
+        textWrap: "balance",
+        // Text responds to the viewport even when the single-page form stays stacked.
+        "@media (min-width: 37.5rem)": { fontSize: "2rem" },
+        "@media (min-width: 56.25rem)": { fontSize: "2.25rem" },
+      },
+      h2: {
+        fontSize: "1.625rem", lineHeight: 1.25, fontWeight: 650, letterSpacing: "-0.02em",
+        "@media (min-width: 37.5rem)": { fontSize: "1.75rem" },
+      },
+      // The application title stays 24px at every breakpoint.
+      h3: { fontSize: "1.5rem", lineHeight: 1.25, fontWeight: 700, letterSpacing: "-0.02em" },
+      h4: { fontSize: "1.375rem", lineHeight: 1.3, fontWeight: 650, letterSpacing: "-0.015em" },
+      h5: { fontSize: "1.25rem", lineHeight: 1.3, fontWeight: 650 },
+      h6: { fontSize: "1.125rem", lineHeight: 1.35, fontWeight: 650 },
+      subtitle1: { fontSize: "1rem", lineHeight: 1.5, fontWeight: 400, letterSpacing: "0.01em" },
+      subtitle2: { fontSize: "1rem", lineHeight: 1.375, fontWeight: 600 },
+      body1: { fontSize: "1rem", lineHeight: 1.5, letterSpacing: "0.01em" },
+      body2: { fontSize: "0.875rem", lineHeight: 1.5, letterSpacing: "0.01em" },
+      caption: { fontSize: "0.875rem", lineHeight: 1.5, letterSpacing: "0.01em" },
+      overline: { fontSize: "0.875rem", lineHeight: 1.5, fontWeight: 600, letterSpacing: "0.06em" },
+      button: { fontSize: "0.875rem", lineHeight: 1.5, letterSpacing: "0.01em", textTransform: "none", fontWeight: actionPresentation.fontWeight },
     },
     components: {
       MuiIconButton: {
@@ -68,26 +82,38 @@ export function createAppTheme(
       },
       MuiChip: {
         styleOverrides: { root: ({ theme }) => ({
-          fontSize: theme.typography.caption.fontSize,
+          ...theme.typography.caption,
+          fontWeight: theme.typography.fontWeightMedium,
           '&.PageHelpChip-root': { backgroundColor: theme.palette.action.hover, '&:hover': { backgroundColor: theme.palette.action.selected } },
         }) },
       },
       MuiBreadcrumbs: {
         styleOverrides: { root: ({ theme }) => ({
           ...theme.typography.caption,
-          fontSize: controlPresentation.typography.breadcrumbFontSize,
+          overflowWrap: "anywhere",
           '& .MuiBreadcrumbs-li > *': { fontSize: 'inherit' },
           '& [aria-current="page"], & [data-completed="true"]': { fontWeight: 500 },
         }) },
       },
       MuiTooltip: {
-        styleOverrides: { tooltip: ({ theme }) => ({ fontSize: theme.typography.caption.fontSize }) },
+        styleOverrides: { tooltip: ({ theme }) => ({ ...theme.typography.caption, overflowWrap: "anywhere" }) },
       },
       MuiBadge: {
         styleOverrides: { badge: ({ theme }) => ({ fontSize: theme.typography.caption.fontSize }) },
       },
       MuiToggleButton: {
         styleOverrides: { sizeSmall: ({ theme }) => ({ fontSize: theme.typography.button.fontSize }) },
+      },
+      MuiTab: {
+        styleOverrides: { root: ({ theme }) => ({
+          '&.MuiTab-wrapped': { fontSize: theme.typography.button.fontSize },
+        }) },
+      },
+      MuiTableCell: {
+        styleOverrides: {
+          head: ({ theme }) => ({ lineHeight: theme.typography.body2.lineHeight, fontWeight: theme.typography.button.fontWeight }),
+          footer: ({ theme }) => ({ ...theme.typography.body2, color: theme.palette.text.secondary }),
+        },
       },
       MuiButton: {
         styleOverrides: {
@@ -115,15 +141,20 @@ export function createAppTheme(
         styleOverrides: { root: { fontWeight: actionPresentation.fontWeight, textDecoration: actionPresentation.linkDecoration, '&:hover, &:focus': { textDecoration: actionPresentation.linkDecoration } } },
       },
       MuiCssBaseline: {
-        styleOverrides: theme => ({ a: { fontWeight: actionPresentation.fontWeight, textDecoration: actionPresentation.linkDecoration, '&:hover, &:focus': { textDecoration: actionPresentation.linkDecoration } }, button: { fontWeight: actionPresentation.fontWeight }, 'sup, sub, small': { fontSize: theme.typography.caption.fontSize } }),
+        styleOverrides: theme => ({
+          a: { fontWeight: actionPresentation.fontWeight, textDecoration: actionPresentation.linkDecoration, '&:hover, &:focus': { textDecoration: actionPresentation.linkDecoration } },
+          button: { fontWeight: actionPresentation.fontWeight },
+          'sup, sub, small': { fontSize: theme.typography.caption.fontSize },
+          'sup, sub': { lineHeight: 0 },
+        }),
       },
       MuiFormHelperText: {
-        styleOverrides: { root: { lineHeight: 1.2, marginBottom: 0 } },
+        styleOverrides: { root: { marginBottom: 0, overflowWrap: "anywhere" } },
       },
       MuiFormLabel: {
         styleOverrides: {
           root: { fontWeight: 500 },
-          asterisk: ({ theme }) => ({ color: theme.palette.error.main }),
+          asterisk: ({ theme }) => ({ color: theme.palette.error.main, whiteSpace: "nowrap" }),
         },
       },
       MuiInputLabel: {
@@ -137,7 +168,7 @@ export function createAppTheme(
       MuiInputBase: {
         styleOverrides: {
           root: ({ theme }) => ({ backgroundColor: theme.palette.common.white }),
-          input: { fontWeight: 700, "&::placeholder": { fontWeight: 400 } },
+          input: ({ theme }) => ({ fontWeight: theme.typography.fontWeightMedium, "&::placeholder": { fontWeight: theme.typography.fontWeightRegular } }),
         },
       },
       MuiOutlinedInput: {
@@ -154,11 +185,10 @@ export function createAppTheme(
         },
       },
       MuiMenuItem: {
-        styleOverrides: { root: { whiteSpace: "normal", overflowWrap: "anywhere", lineHeight: 1.3 } },
+        styleOverrides: { root: { whiteSpace: "normal", overflowWrap: "anywhere" } },
       },
     },
-  // h3 is the shared page-title scale and remains 1.5rem at every breakpoint.
-  }), { variants: ["h1", "h2", "h4", "h5", "h6", "subtitle1", "subtitle2", "body1", "body2", "caption", "button", "overline"] });
+  });
 }
 
 export default createAppTheme();

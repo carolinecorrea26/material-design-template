@@ -61,16 +61,16 @@ Home copy configurability (CHG-076): [the complete Home copy/configuration bound
 
 | Section | Components and current behavior | Source/configuration |
 |---|---|---|
-| Hero | `HomeHero`: badge, heading, description, Start my application and Continue application; quote card or image. Quote requires Site rates and quoting enabled; otherwise the default resolves to image. A Site may choose image explicitly. | `global/content/home.json`, `home-variant`; Hero tagline/text/subtext and the image source/alternative text are permitted Site content slots. The shared `/hero.svg` default is a real asset, rather than an inferred client path. |
+| Hero | `HomeHero`: badge, heading, description, Start my application and Continue application; quote card or image. Multi-page Home can show the quote card when Site rates and quoting are enabled. Single-page Home and Sites without Home quoting use the hero image. A Site may choose image explicitly. | `global/content/home.json`, `home-variant`; Hero tagline/text/subtext and the image source/alternative text are permitted Site content slots. The template supplies a default photo, and all Site selections reference the shared `public/images/heroes/` directory. |
 | How applying works | `HowApplyingWorksPanel`: heading, description, three steps, static illustrations or animated preview; application-review and QuickDecision help. | `global/content/home.json`, `global/content/help.json`, `applying-steps-presentation` (static default). |
 | Coverage options | `HomeCoverageSection` / `CoverageOptionsPanel`: available category tabs, descriptions, assigned products, applicant-specific amount ranges and shared expandable QuickDecision information only when an assigned product supports QD. Empty offerings show the shared information message without claiming QD availability. | Global product/category definitions and ordering; effective-Site products and policies. QuickDecision message and Show more/less wording are shared help content. |
 | About | `AssociationIntroduction` is optional and hidden when its tagline/paragraphs are empty. `UnderwriterCredentials` shows the insurer logo, name, description, ratings and dated footnote. | `home.client-section` content slot, effective branding, shared Home copy and `global/content/insurer.json`; insurer identity, logo, ratings and footnote are authored once for Home/footer. |
 
 The shared `AppShell` supplies header/menu, support, cookie notice and footer/legal
 content; those shared definitions are not duplicated as Home-owned components.
-Multi-page Home shows the marketing groups above. Existing single-page presentation
-embeds the application and suppresses the marketing quote/image, actions and lower
-sections. Template and `single-page-artwork` definitions retain draft status; their
+Multi-page Home shows the marketing groups above. Single-page Home displays the
+hero image above the embedded application and omits the marketing quote card,
+actions and lower sections. Deep links still enter the requested application section. Template and `single-page-artwork` definitions retain draft status; their
 defaults and Site values now project from fresh-start configuration, including the
 existing `Site.templateType` consumer contract. Existing legacy
 `welcome-back` / `quoteFirst` preview modes remain outside the supported Home

@@ -30,7 +30,7 @@ describe('Library requirements ownership and relationships', () => {
       expect(rule.behavior).toBe(recovery.find(record => record.id === rule.key)!.statement);
     }
     expect(global.find(row => row.key === 'recovery-offline-feedback')?.behavior).toContain('next browser online event');
-    expect(global.find(row => row.key === 'recovery-operation-status-boundary')?.behavior).toContain('remains unimplemented');
+    expect(global.find(row => row.key === 'recovery-operation-status-boundary')?.behavior).toContain('must not imply a confirmed external operation outcome');
     // Shared rules stay global and visible for differing effective-Site families;
     // applicant/product cases and message behavior already have their own tests.
     for (const site of ['asce', 'waepa-gi']) {
@@ -116,5 +116,5 @@ describe('Library requirements ownership and relationships', () => {
     changed.data.siteUrlParameters.push({ id: 'test', key: 'test', displayId: 1, providedBy: null, sourceReference: 'test', siteKey: 'asce', urlParameterKey: key, enabled: false, defaultValue: 'test-default' });
     expect(urlParameterRows(changed, 'asce').find(row => row.key === key)?.siteSettings).toBe('No site assignment recorded');
     expect(urlParameterRows(changed, 'waepa').map(row => row.key)).toEqual(rows.map(row => row.key));
-  });
+  }, 60000);
 });

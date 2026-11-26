@@ -11,6 +11,11 @@ payment/submission or saved-application-unavailable pages. This pass is limited 
 prototype presentation and Library/Storybook documentation, with no new service or
 business-flow wiring. Earlier unrelated component approvals remain unchanged.
 
+Storybook can set an explicit offline preview value that ignores browser and
+service events. The prototype has no automatic operation-status lifecycle for
+save, payment or submission. The global pending and complete cases supply
+presentation definitions, and the current transition feedback uses FormRoutePage.
+
 ## Current approval checkpoint — November 5
 
 Icon review correction requested: restore the original small ArrowRightRounded separator for breadcrumbs, while primary Next actions retain ArrowForwardRounded. The Foundations gallery is now a single alphabetical list with exact MUI export names and no sections or renamed action labels. The audit includes the restored icon. Updated icon presentation is pending approval.
@@ -339,3 +344,19 @@ Colors-only scope and conservative consolidation: the user requested removal of 
 
 
 MUI palette alignment — latest Colors direction: the user rejected the remaining custom support/notice/grouped-content/icon-tint roles and the status-color section, requesting standard MUI color documentation. Removed the project palette augmentation (support, notice, subtle, surface, iconBadge and tertiary text) and migrated its UI/email consumers to standard background.default/background.paper, action.hover, grey shades and divider. Removed the retired palette groups from the advanced editor. Colors now shows only primary/secondary (main, light, dark, contrastText), standard text/background/divider entries and saved client colors. The status-color section is removed; actual feedback retains its existing standard severity roles. Brand/button configurations, including WAEPA, remain intact. Support and next-step boxes now use paper/divider styling; muted applicant areas use MUI action.hover and icon backgrounds use grey.200. The source reference is https://v7.mui.com/material-ui/customization/palette/. Forty-four focused checks and TypeScript pass; mobile/theme visual spot-checks remain pending because browser automation is disabled. These latest changes supersede the earlier alias-based consolidation.
+
+## Shared typography audit, November 25, 2026
+
+The global Inter theme owns display, headline, title, body and label roles. The Home display headline uses 28, 32 and 36px at the default browser text size. Major section headlines use 26px on narrow screens and 28px from tablet width. Application titles stay at 24px. Body and supporting copy use the 16px and 14px roles with 1.5 line height. Controls and small labels honor the 14px minimum. The scale uses relative units and responds to the viewport independently of the stacked application layout. [Material Design 3 typography roles](https://m3.material.io/styles/typography/applying-type)
+
+| Surface | Shared typography owner and audit outcome |
+| --- | --- |
+| Home, association information and quote entry | Use the shared display headline and secondary body text. The quote card and applying steps use smaller panel titles. Long taglines and action labels can wrap. |
+| Membership, Eligibility, Coverage, Beneficiary, Contact, Profile, Health, Review and Payment | The shared form frame uses PageTitle. Category, applicant, and subsection hierarchy comes from the existing heading and divider components. Field labels, entered values, hints, errors, selection rows and breadcrumbs use the theme. Review text wraps within a readable measure and keeps any legally specified emphasis. |
+| Coverage shopping, totals and Receipt | Product headings use the shared card role. Estimates keep their bold 16px treatment and tabular digits. Status and supporting text use readable foreground tones from the same palette. |
+| Resume, Advisor, e-sign and recovery | Standalone forms and recovery use the 24px page-title scale. The shared drawers, empty states and support block use the global hierarchy. Provider images and signature samples retain their presentation. |
+| Portal Library and Storybook | Global component definitions describe the same variants used by the prototype. Library tables and heading primitives use the theme, and Theme & branding links to the existing Typography examples. Those examples and the MUI comparisons use the live theme. |
+
+Sites inherit the scale through the global template. Brand assignments, content, application behavior, email formatting, the animated Home illustration and Fast Track retain their existing owners.
+
+Chrome checks at 360px, 768px and 1440px verified the heading scale, representative application screens, and the Library's Theme & branding view. The Coverage required marker stays on the same line as the end of its question, and the shared completed-step button stays within the viewport in Coverage and Review. Focused tests and Fresh-start ownership checks passed across the initial runs and targeted reruns. The release build verified catalog parity across the prototype, Storybook and standalone Admin Center.

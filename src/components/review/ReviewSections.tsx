@@ -42,7 +42,7 @@ export default function ReviewSections({ control, errors, reviewContent, documen
     return nodes;
   }
   const renderBlock = (block: ReviewBlock) => {
-    const textStyle = { whiteSpace: 'pre-wrap', ...(block.fontSizePt ? { fontSize: `${block.fontSizePt}pt` } : {}), ...(block.emphasis === 'bold' ? { fontWeight: 700 } : {}) };
+    const textStyle = { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxWidth: '70ch', ...(block.fontSizePt ? { fontSize: `${block.fontSizePt}pt` } : {}), ...(block.emphasis === 'bold' ? { fontWeight: 700 } : {}) };
     const body = <Stack key={block.key} spacing={2} sx={{ mt: 2 }} data-review-block={block.key}>
       {block.fields.length > 0 && <Typography variant="subtitle2" fontWeight={700}>{block.title}</Typography>}
       {block.paragraphs.map((paragraph, index) => <Typography key={index} variant="body2" sx={textStyle}>{renderLegalText(paragraph)}</Typography>)}
@@ -92,7 +92,7 @@ export default function ReviewSections({ control, errors, reviewContent, documen
     <LegalReviewSection id="electronic-consent" title={reviewContent.electronicConsentTitle} maxHeight={legalSections['electronic-consent'].maxHeight ?? undefined} onPrint={onPrint}>
         <Typography
           variant="caption"
-          sx={{ whiteSpace: "pre-wrap", lineHeight: 1.5 }}
+          sx={{ display: "block", whiteSpace: "pre-wrap", overflowWrap: "anywhere", maxWidth: "70ch" }}
         >
           {renderLegalText(reviewContent.electronicConsentContent, "electronic-consent")}
         </Typography>

@@ -56,7 +56,7 @@ function genericPresentation<T>(value: T, names: string[]): T {
   if (typeof value === 'string') {
     let result = value.replace(/\b(?:ABE|AMA|ASCE|AVMA|CSEA|NSO|WAEPA|ABA|ISI Trust|ISITrust)\b/g, presentation.clientIdentity.name);
     for (const name of names) if (name.length > 4) result = result.split(name).join(presentation.clientIdentity.name);
-    result = result.replace(/\/client\/[^/]+\/logo\.[a-z]+/g, presentation.branding.logo).replace(/\/client\/[^/]+\/hero\.[a-z]+/g, presentation.assets.hero).replace(/\/client\/[^/]+\/[^/]+\.pdf/g, presentation.assets.referenceRatesPdf).replace(/\/client\/[^/]+\/[^/]+\.png/g, presentation.assets.referenceRatesImage);
+    result = result.replace(/\/client\/[^/]+\/logo\.[a-z]+/g, presentation.branding.logo).replace(/\/client\/[^/]+\/[^/]+\.pdf/g, presentation.assets.referenceRatesPdf).replace(/\/client\/[^/]+\/[^/]+\.png/g, presentation.assets.referenceRatesImage);
     return result.replace(/\ba Example Association/g, `an ${presentation.clientIdentity.name}`) as T;
   }
   if (Array.isArray(value)) return value.map(item => genericPresentation(item, names)) as T;

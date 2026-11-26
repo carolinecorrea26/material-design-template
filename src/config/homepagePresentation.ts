@@ -21,9 +21,9 @@ export function showSinglePageArtwork(template: "single" | "multi", features?: C
   return template === "single" && features?.singlePageArtwork === "clouds-cat-umbrella";
 }
 
-/** Quote is the default only when the effective Site can provide it. */
-export function resolveHomePresentation(requested: HomePageVariant, policy?: Pick<RatePresentationPolicy, 'praseConfigured' | 'quoteToolEnabled'>): HomePageVariant {
-  return (requested === 'default' || requested === 'quoteFirst') && (!policy?.praseConfigured || !policy.quoteToolEnabled) ? 'hero-image' : requested;
+/** Home quoting is supported in the multi-page layout when Site quoting is available. */
+export function resolveHomePresentation(requested: HomePageVariant, policy?: Pick<RatePresentationPolicy, 'praseConfigured' | 'quoteToolEnabled'>, template: 'multi' | 'single' = 'multi'): HomePageVariant {
+  return (requested === 'default' || requested === 'quoteFirst') && (template === 'single' || !policy?.praseConfigured || !policy.quoteToolEnabled) ? 'hero-image' : requested;
 }
 
 /** Installed consumers use compiled sections; standalone previews use the same authored projection. */

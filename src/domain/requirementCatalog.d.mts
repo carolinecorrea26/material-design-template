@@ -5,7 +5,7 @@ export type RequirementPage = {
   businessPolicy?: { employerCoverageCategories: string[]; businessCorrespondenceValue: string; hiddenCorrespondenceValue: string };
   components?: RequirementComponent[];
   content?: Record<string, string[]>;
-  contentSlots?: Record<string, { name: string; optional?: boolean; kind?: 'image' | 'notice' | 'notes'; requiredWhen?: { configuration: string; properties?: string[]; equals?: string | boolean } }>;
+  contentSlots?: Record<string, { name: string; optional?: boolean; kind?: 'image' | 'notice' | 'notes'; assetDirectory?: string; requiredWhen?: { configuration: string; properties?: string[]; equals?: string | boolean } }>;
   page: string;
   fieldMapping?: RequirementMapping;
   /** Suppress conditional follow-ups when their same-page controlling questions are unavailable. */

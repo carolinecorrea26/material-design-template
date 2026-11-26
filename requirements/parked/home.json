@@ -351,7 +351,8 @@
     },
     "home.hero.image": {
       "name": "Hero image",
-      "kind": "image"
+      "kind": "image",
+      "assetDirectory": "/images/heroes/"
     },
     "home.landing-notice": {
       "name": "Entry notice content",

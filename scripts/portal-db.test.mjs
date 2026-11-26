@@ -101,8 +101,14 @@ test('the published catalog, admin scope, draft preview and submitted applicatio
     const editor = await call('/template-editor', { action: 'list' }, admin);
     await call('/template-editor', { action: 'list' }, manager, 403);
     assert.equal(editor.values['contact-title'].asce.assigned, null);
+    const termLimit = 'term-life-adult-maximum';
+    const currentLimit = editor.values[termLimit].global.effective;
+    const lowerLimit = String(Number(currentLimit) - 10000);
+    assert.deepEqual(editor.values[termLimit].asce, { assigned: null, effective: currentLimit });
+    assert.equal(editor.values[termLimit].abe, null);
     const stage = { action: 'save', baseRevision: revision, reason: 'Test editor pilot' };
     await call('/template-editor', { ...stage, changes: [{ property: 'beneficiary-dialog', site: 'asce', value: 'Add someone' }] }, admin, 400);
+    await call('/template-editor', { ...stage, changes: [{ property: termLimit, site: null, value: '900001' }] }, admin, 400);
     const edit = await call('/template-editor', { ...stage, changes: [
       { property: 'contact-title', site: 'asce', value: 'Contact preferences' },
       { property: 'contact-title', site: 'ama', value: 'Contact preferences' },
@@ -110,10 +116,14 @@ test('the published catalog, admin scope, draft preview and submitted applicatio
     ] }, admin);
     const edited = await call('/template-editor', {
       ...stage, id: edit.id, expectedVersion: edit.version,
-      changes: [{ property: 'continue', site: null, value: 'Continue application' }],
+      changes: [
+        { property: 'continue', site: null, value: 'Continue application' },
+        { property: termLimit, site: null, value: lowerLimit },
+      ],
     }, admin);
     assert.equal(edited.version, edit.version + 1);
-    assert.equal(edited.changes.length, 4);
+    assert.equal(edited.changes.length, 5);
+    assert.deepEqual(edited.impact.filter(item => item.property === termLimit).map(item => [item.site, item.after]), [['asce', lowerLimit]]);
     const scope = { id: edited.id, expectedVersion: edited.version, site: 'asce' };
     await call('/template-editor', { action: 'preview', ...scope }, manager, 403);
     await call('/template-editor', { action: 'preview', ...scope, expectedVersion: edit.version }, admin, 404);
@@ -128,6 +138,9 @@ test('the published catalog, admin scope, draft preview and submitted applicatio
     assert.equal(asce.content.pages.contact.title, 'Contact preferences');
     assert.equal(abe.content.pages.contact.title, editor.values['contact-title'].abe.effective);
     assert.equal(asce.content.dialogs.beneficiary.addTitle, 'Name a beneficiary');
+    assert.equal(asce.site.configuration.products.find(product => product.productKey === 'li-term')
+      .amounts.find(rule => rule.value.applicantTypeKey === 'member').amount.pattern.value.maximum, Number(lowerLimit));
+    assert.deepEqual(abe.products, resolveCompiledPrototypeLibrary(publishedData, 'abe', revision).products);
     for (const key of ['home.landing-notice.continue', 'coverage.dialog.dependent.confirm', 'eligibility.verification.continue']) {
       assert.equal(candidateData.contentValues.find(row => row.contentKey === key && row.scope === 'global').value, 'Continue application');
     }
@@ -138,6 +151,7 @@ test('the published catalog, admin scope, draft preview and submitted applicatio
     }));
     assert.equal(files.get('requirements/global/content/common.json').document['action.continue'], 'Continue application');
     assert.equal(files.get('requirements/parked/sites/ama/pages/contact.json').document.content['contact.title'], 'Contact preferences');
+    assert.equal(files.get('requirements/global/products.json').document.products.find(product => product.id === 'li-term').amounts.adult.maximum, Number(lowerLimit));
     await assert.rejects(templateSourceWrites(staged.changes.map(change => ({ ...change, previous: 'Changed by another release' })), () => null), /changed since staging/);
     const queued = await call('/template-editor', { action: 'queue', ...scope }, admin);
     assert.equal(queued.status, 'queued');
@@ -177,6 +191,7 @@ test('the published catalog, admin scope, draft preview and submitted applicatio
     assert.equal(afterPublish.values['contact-title'].asce.assigned, 'Contact preferences');
     assert.equal(afterPublish.values['contact-title'].ama.assigned, 'Contact preferences');
     assert.equal(afterPublish.values['contact-title'].abe.assigned, null);
+    assert.equal(afterPublish.values[termLimit].asce.effective, lowerLimit);
     const older = await createSharedCatalogReader(path => request(path), '/', hash)();
     assert.equal(older.revision, revision);
     await call('/template-editor', { action: 'queue', id: competing.id, expectedVersion: competing.version }, admin, 409);
@@ -187,6 +202,7 @@ test('the published catalog, admin scope, draft preview and submitted applicatio
     assert.equal(revert.revertsId, edited.id);
     assert.equal(revert.changes.find(change => change.property === 'contact-title' && change.site === 'asce').value, null);
     assert.equal(revert.changes.find(change => change.property === 'continue').value, editor.values.continue.global.effective);
+    assert.equal(revert.changes.find(change => change.property === termLimit).value, currentLimit);
     await preparePortalDatabase(pool, { catalogText, expectedRevision: released.targetRevision });
 
     const draft = await call('/drafts', { action: 'create', siteKey: 'asce', baseRevision: revision }, admin);

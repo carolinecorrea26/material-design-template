@@ -73,7 +73,7 @@ export default function AppMenu({ open, onClose, client }: AppMenuProps) {
               gap: 1,
             }}
           >
-            <Typography variant="subtitle1" fontWeight={700} id={menuTitleId}>
+            <Typography variant="subtitle2" id={menuTitleId}>
               Menu
             </Typography>
             <IconButton

@@ -1,7 +1,7 @@
 import { Chip, Stack, Typography } from "@mui/material";
 import { CLIENT_HIGHLIGHT_BG, CLIENT_HIGHLIGHT_BORDER } from "./ClientNote";
 
-type HeaderVariant = "h6" | "subtitle1" | "subtitle2";
+type HeaderVariant = "h6" | "subtitle2";
 
 /**
  * Shared non-collapsible subsection header — title + optional count chip +
@@ -25,7 +25,7 @@ export default function SubsectionHeader({
 }) {
   return (
     <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1.5, ...sx }}>
-      <Typography variant={variant} sx={{ fontWeight: variant === "h6" ? 800 : 700 }}>
+      <Typography variant={variant} sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
         {title}
       </Typography>
       {count != null && <Chip label={count} size="small" />}

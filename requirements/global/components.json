@@ -219,7 +219,7 @@
     },
     {
       "name": "PageTitle",
-      "description": "Page heading, subtitle and supporting actions.",
+      "description": "Stable 1.5rem application page heading with a secondary introduction and an optional Back action. Long titles and introductions wrap within the available width.",
       "displayName": "Page title",
       "registration": {
         "source": "src/components/layout/PageTitle.tsx",
@@ -335,7 +335,7 @@
   "sections": [
     {
       "name": "HomeHero",
-      "description": "Global Home introduction with one primary action, a secondary paragraph/link, and a quote card or association image.",
+      "description": "Global Home introduction with the responsive display headline, one primary action, a secondary paragraph/link, and a quote card or association image.",
       "displayName": "Home hero",
       "registration": {
         "source": "src/components/home/HomeHero.tsx",
@@ -1364,7 +1364,7 @@
     },
     {
       "name": "SelectionGroup",
-      "description": "Provides a selectable row or card with the shared selection styling.",
+      "description": "Provides a selectable row or card with shared selection styling and wrapping, medium-weight labels at the body-small size.",
       "displayName": "Selection group",
       "registration": {
         "source": "src/components/forms/SelectionGroup.tsx",
@@ -1390,7 +1390,7 @@
     },
     {
       "name": "ApplicantSectionDivider",
-      "description": "Labels an applicant section with an optional supporting note.",
+      "description": "Labels an applicant section with medium-weight theme captions and an optional supporting note.",
       "displayName": "Applicant section divider",
       "registration": {
         "source": "src/components/layout/ApplicantSectionDivider.tsx",
@@ -1416,7 +1416,7 @@
     },
     {
       "name": "CategoryHeader",
-      "description": "Heading with an optional icon for coverage category sections. Rendered as an h3 (nested under the page's h2) with h6 visual styling preserved. Icon renders in primary color; label renders in default text color.",
+      "description": "Compact theme heading with an optional primary icon for coverage category sections. It renders an h3 within the application page's h2 hierarchy.",
       "displayName": "Category header",
       "registration": {
         "source": "src/components/layout/CategoryHeader.tsx",
@@ -1452,7 +1452,7 @@
     },
     {
       "name": "ProductCard",
-      "description": "Shared product container with a weight-800 title, optional brochure link, QD indicator, description, optional bold separate-line description notice and supplied flow content.",
+      "description": "Shared product container with the theme card title, optional brochure link, QD indicator, secondary description, optional bold separate-line notice and supplied flow content.",
       "displayName": "Product card",
       "registration": {
         "source": "src/components/layout/ProductCard.tsx",
@@ -1481,7 +1481,7 @@
     },
     {
       "name": "SectionDivider",
-      "description": "Labels field-group sections with uppercase, letter-spaced text. Titled and untitled groups share a rounded FieldGroup surface matching the page background, with white inputs and increased section spacing.",
+      "description": "Labels field-group sections with the wrapping, uppercase theme label. Titled and untitled groups share a rounded FieldGroup surface with white inputs and increased section spacing.",
       "displayName": "Section divider",
       "registration": {
         "source": "src/components/layout/SectionDivider.tsx",

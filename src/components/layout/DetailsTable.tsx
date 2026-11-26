@@ -16,7 +16,7 @@ export default function DetailsTable({ rows }: { rows: DetailsTableRow[] }) {
         border: "1px solid",
         borderColor: "divider",
         borderRadius: 2,
-        overflow: "hidden",
+        "& th, & td": { overflowWrap: "anywhere" },
       }}
     >
       <Table size="small">
@@ -27,15 +27,14 @@ export default function DetailsTable({ rows }: { rows: DetailsTableRow[] }) {
                 component="th"
                 scope="row"
                 sx={{
-                  fontWeight: 700,
+                  fontWeight: "fontWeightMedium",
                   color: "text.secondary",
                   width: "40%",
-                  fontSize: "body2.fontSize",
                 }}
               >
                 {row.label}
               </TableCell>
-              <TableCell sx={{ fontSize: "body2.fontSize" }}>{row.value}</TableCell>
+              <TableCell>{row.value}</TableCell>
             </TableRow>
           ))}
         </TableBody>

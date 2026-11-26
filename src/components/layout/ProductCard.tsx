@@ -35,7 +35,7 @@ const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(function Produc
   return <ProductSurface ref={ref} {...props}>
     {productName != null && <Stack spacing={0.25}>
       <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={1}>
-        <Typography variant="subtitle2" component="h4" sx={{ minWidth: 0, overflowWrap: "anywhere", fontWeight: 800 }}>
+        <Typography variant="subtitle2" component="h4" sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
           {brochureUrl ? <Link href={brochureUrl} target="_blank" rel="noopener noreferrer" color="inherit" variant="inherit">{productName}</Link> : productName}
           {quickDecision && <QuickDecisionIndicator />}
           {titleAdornment}

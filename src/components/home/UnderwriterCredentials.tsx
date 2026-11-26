@@ -18,7 +18,7 @@ export default function UnderwriterCredentials({ content }: { content: SiteConte
                     }}
                   />
                   <Stack spacing={0.25}>
-                    <Typography variant="h5">
+                    <Typography component="h2" variant="h5">
                       {content.home.nylCredentials.name}
                     </Typography>
                     <Typography variant="body1" color="text.secondary">
@@ -28,7 +28,7 @@ export default function UnderwriterCredentials({ content }: { content: SiteConte
                 </Stack>
 
                 <Stack spacing={1.25}>
-                  <Typography variant="body2">
+                  <Typography variant="body2" sx={{ maxWidth: "65ch" }}>
                     {content.home.nylCredentials.description}
                   </Typography>
                 </Stack>
@@ -50,7 +50,7 @@ export default function UnderwriterCredentials({ content }: { content: SiteConte
                       >
                         <Typography
                           variant="body2"
-                          sx={{ fontWeight: 700, color: "primary.main" }}
+                          sx={{ fontWeight: "fontWeightBold", color: "primary.dark" }}
                         >
                           {grade}
                         </Typography>
@@ -63,12 +63,7 @@ export default function UnderwriterCredentials({ content }: { content: SiteConte
                 </Stack>
 
                 <Typography variant="caption" color="text.secondary">
-                  <Box
-                    component="sup"
-                    sx={{ fontSize: "caption.fontSize", lineHeight: 1 }}
-                  >
-                    1
-                  </Box>
+                  <sup>1</sup>
                   {content.home.nylCredentials.ratingsNote}
                 </Typography>
               </Stack>

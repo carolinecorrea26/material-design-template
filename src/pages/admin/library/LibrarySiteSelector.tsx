@@ -56,7 +56,7 @@ export default function LibrarySiteSelector({ siteId, onChange }: { siteId: Libr
   const selected = options.find(option => option.id === siteId);
   if (!selected) return <Alert severity="error">The selected Site is unavailable in the stored catalog.<Button onClick={() => onChange('all')}>Show all Sites</Button></Alert>;
   return <Paper component="section" aria-label="Site scope selector" variant="outlined" sx={{ p: 2 }}>
-    <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>Effective Site scope</Typography>
+    <Typography variant="subtitle2">Effective Site scope</Typography>
     <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>Browse shared definitions or choose a Site to see its effective configuration.</Typography>
     <Autocomplete options={options} value={selected} disableClearable groupBy={option => option.group} getOptionLabel={option => option.label} isOptionEqualToValue={(a, b) => a.id === b.id} onChange={(_, option) => onChange(option.id)} sx={{ maxWidth: 640 }} renderInput={params => <TextField {...params} label="Search sites by association or Site name" placeholder="Search by association or Site name" />} />
   </Paper>;

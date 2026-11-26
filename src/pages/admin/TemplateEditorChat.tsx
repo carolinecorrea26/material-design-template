@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { Box, Button, Checkbox, FormControlLabel, Paper, Stack, TextField, Typography } from '@mui/material';
-import { templateProperties, templateProperty, type TemplateEdit, type TemplatePropertyId } from '../../domain/templateEdits.mjs';
+import { type TemplateEdit, type TemplateProperty } from '../../domain/templateEdits.mjs';
 import type { TemplateEditorData } from '../../services/templateEditor';
 
 const questions = {
-  property: 'What would you like to edit?',
+  start: 'Need help staging this edit?',
   scope: 'Where should this change apply?',
   sites: 'Which Sites should get this change?',
   wording: 'What wording should the editor use?',
@@ -16,32 +16,27 @@ type Step = keyof typeof questions;
 type Turn = { step: Step; answer: string };
 
 type Props = {
+  property: TemplateProperty;
+  site: string;
   data: Pick<TemplateEditorData, 'sites' | 'values'>;
   busy: boolean;
   draftReason?: string;
   onSave: (changes: TemplateEdit[], reason: string) => Promise<boolean>;
 };
 
-export default function TemplateEditorChat({ data, busy, draftReason, onSave }: Props) {
-  const [step, setStep] = useState<Step>('property');
+export default function TemplateEditorChat({ property, site, data, busy, draftReason, onSave }: Props) {
+  const [step, setStep] = useState<Step>('start');
   const [turns, setTurns] = useState<Turn[]>([]);
-  const [propertyId, setPropertyId] = useState<TemplatePropertyId | null>(null);
   const [sites, setSites] = useState<string[]>([]);
   const [entry, setEntry] = useState('');
   const [wording, setWording] = useState<string | null>(null);
   const [reason, setReason] = useState('');
-  const property = propertyId ? templateProperty(propertyId) : undefined;
   const next = (phase: Step, answer: string) => {
     setTurns(previous => [...previous, { step, answer }]);
     setStep(phase);
     setEntry('');
   };
 
-  const chooseProperty = (id: TemplatePropertyId) => {
-    const selected = templateProperty(id)!;
-    setPropertyId(id);
-    next(selected.siteOverride ? 'scope' : 'wording', selected.label);
-  };
 
   const chooseWording = (value: string | null) => {
     setWording(value);
@@ -63,9 +58,8 @@ export default function TemplateEditorChat({ data, busy, draftReason, onSave }: 
         if (answer) { setReason(answer); next('review', answer); }
         break;
       case 'review': {
-        if (!propertyId) return;
         const targets = sites.length ? sites : [null];
-        const saved = await onSave(targets.map(site => ({ property: propertyId, site, value: wording })), draftReason ?? reason);
+        const saved = await onSave(targets.map(site => ({ property: property.id, site, value: wording })), draftReason ?? reason);
         if (saved) next('done', 'Save to draft');
         break;
       }
@@ -73,9 +67,8 @@ export default function TemplateEditorChat({ data, busy, draftReason, onSave }: 
   }
 
   function restart() {
-    setStep('property');
+    setStep('start');
     setTurns([]);
-    setPropertyId(null);
     setSites([]);
     setEntry('');
     setWording(null);
@@ -93,10 +86,10 @@ export default function TemplateEditorChat({ data, busy, draftReason, onSave }: 
         </Box>)}
       </Stack>}
       <Typography component="h3" variant="subtitle2" aria-live="polite">{questions[step]}</Typography>
-      {step === 'property' && templateProperties.map(option => <Button key={option.id} variant="outlined" disabled={busy} onClick={() => chooseProperty(option.id)}>{option.label}</Button>)}
+      {step === 'start' && <Button variant="outlined" disabled={busy} onClick={() => next(property.siteOverride ? 'scope' : 'wording', property.label)}>Start guided edit</Button>}
       {step === 'scope' && <>
         <Button variant="outlined" disabled={busy} onClick={() => next('wording', 'Global template')}>Global template</Button>
-        <Button variant="outlined" disabled={busy || !data.sites.length} onClick={() => next('sites', 'Selected Sites')}>Selected Sites</Button>
+        <Button variant="outlined" disabled={busy || !data.sites.length} onClick={() => { setSites(site ? [site] : []); next('sites', 'Selected Sites'); }}>Selected Sites</Button>
       </>}
       {step === 'sites' && <>
         <Stack>{data.sites.map(site => <FormControlLabel key={site.key} label={site.name} control={<Checkbox
@@ -108,7 +101,7 @@ export default function TemplateEditorChat({ data, busy, draftReason, onSave }: 
       {step === 'wording' && property && <>
         <Typography variant="body2">Used in {property.usage}.</Typography>
         {(sites.length ? data.sites.filter(site => sites.includes(site.key)) : [{ key: 'global', name: 'Global template' }]).map(site => (
-          <Typography key={site.key} variant="body2" color="text.secondary">{site.name} · {data.values[property.id][site.key]?.effective}</Typography>
+          <Typography key={site.key} variant="body2" color="text.secondary">{site.name} · {data.values[property.id]?.[site.key]?.effective}</Typography>
         ))}
         <TextField label="New wording" value={entry} onChange={event => setEntry(event.target.value)} disabled={busy} slotProps={{ htmlInput: { maxLength: 200 } }} />
         <Button type="submit" variant="outlined" disabled={busy || !entry.trim()}>Confirm wording</Button>
@@ -119,7 +112,7 @@ export default function TemplateEditorChat({ data, busy, draftReason, onSave }: 
         <Button type="submit" variant="outlined" disabled={busy || !entry.trim()}>Review edit</Button>
       </>}
       {step === 'review' && <Button type="submit" variant="contained" disabled={busy}>Save to draft</Button>}
-      {step !== 'property' && <Button disabled={busy} onClick={restart}>{step === 'done' ? 'Start another edit' : 'Start over'}</Button>}
+      {step !== 'start' && <Button disabled={busy} onClick={restart}>{step === 'done' ? 'Start another edit' : 'Start over'}</Button>}
     </Stack>
   </Paper>;
 }

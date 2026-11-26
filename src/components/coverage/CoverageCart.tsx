@@ -395,7 +395,7 @@ function CoverageCartInline({
         <>
           <Stack direction="row" spacing={1} alignItems="center">
             <ShoppingCartRoundedIcon sx={{ color: "primary.main" }} />
-            <Typography variant="subtitle1" fontWeight={700}>{requirementText("coverage.coverage-cart.your-requested-coverage")}</Typography>
+            <Typography variant="subtitle2">{requirementText("coverage.coverage-cart.your-requested-coverage")}</Typography>
           </Stack>
 
           {(onEditCoverage || onDeleteCoverage) && (

@@ -164,3 +164,18 @@ The regression checks use the authored WAEPA, WAEPA GI and AMA projections and a
 actual WAEPA quote-to-Membership render. They verify enabled selections and amounts,
 no military diagnostic or generated application fact fields, successful handoff,
 and retained application eligibility checks.
+
+## Shared hero photo assets
+
+The global template owns the hero slot, its shared asset directory
+(`public/images/heroes/`), and the default family photo. Effective Sites may
+assign an existing photo and alternative text through their Home content
+assignment. Identical CSEA and ISI Trust photos use the same file. WAEPA
+and WAEPA GI share the existing WAEPA GI family photo, and WAEPA keeps its
+default quote tool. The prior illustration is available in the asset
+directory for reference.
+
+Single-page Home uses the configured hero photo above the inline application.
+Multi-page Home continues to use the default quote tool when rates and quoting
+are enabled and can select the image variant. Dedicated photos are optional.
+AMA-GI selects the user-supplied clinical photo from the shared asset directory.

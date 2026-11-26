@@ -103,7 +103,7 @@ export default function ApplicationDocumentPreview({
                       alignItems="center"
                       justifyContent="space-between"
                     >
-                      <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+                      <Typography variant="subtitle2" sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
                         {section.title}
                       </Typography>
                       {onEditSection &&
@@ -172,7 +172,7 @@ export default function ApplicationDocumentPreview({
               {pageIndex === pages.length - 1 && !hideSignature ? (
                 <Stack spacing={1.25} sx={{ pt: 1.5 }}>
                   <Divider />
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+                  <Typography variant="subtitle2">
                     {requirementText("application.document-preview.signature")}
                   </Typography>
                   <Box

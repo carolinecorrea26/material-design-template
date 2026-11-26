@@ -7,7 +7,7 @@ export function Workspace({ children }: { children: ReactNode }) {
 
 export function WorkspaceHeader({ title, description, actions }: { title: string; description: string; actions?: ReactNode }) {
   return <Stack direction={{ xs: "column", sm: "row" }} gap={2} justifyContent="space-between" alignItems={{ sm: "flex-start" }}>
-    <Box><Typography component="h1" variant="h5" sx={{ fontWeight: 800 }}>{title}</Typography><Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>{description}</Typography></Box>
+    <Box sx={{ minWidth: 0, overflowWrap: "anywhere" }}><Typography component="h1" variant="h3">{title}</Typography><Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, maxWidth: "65ch" }}>{description}</Typography></Box>
     {actions}
   </Stack>;
 }
@@ -17,7 +17,7 @@ export function Section({ title, description, action, children }: { title: strin
     <Box component="section">
       <Stack direction="row" alignItems="flex-end" justifyContent="space-between" gap={2} sx={{ mb: 1 }}>
         <Box>
-          <Typography component="h2" variant="subtitle1" sx={{ fontWeight: 800 }}>{title}</Typography>
+          <Typography component="h2" variant="h6">{title}</Typography>
           {description && <Typography variant="caption" color="text.secondary">{description}</Typography>}
         </Box>
         {action}

@@ -26,14 +26,14 @@ export default function PageTitle({
             <ArrowBackIosRoundedIcon sx={{ fontSize: "1rem" }} />
           </IconButton>
         )}
-        <Typography variant="h3" component="h2">{title}</Typography>
+        <Typography variant="h3" component="h2" sx={{ minWidth: 0, overflowWrap: "anywhere" }}>{title}</Typography>
       </Stack>
       {subhead ? (
         <Typography
           component="p"
           variant="subtitle1"
-          // color="text.secondary"
-          // mt={0.5}
+          color="text.secondary"
+          sx={{ mt: 0.5, maxWidth: "65ch", overflowWrap: "anywhere" }}
         >
           {subhead}
         </Typography>

@@ -68,7 +68,7 @@ export default function TotalCostSummary({
       })}
     >
       <Stack spacing={1}>
-        <Typography variant="subtitle2" fontWeight={700}>
+        <Typography variant="subtitle2">
           {title}<sup>1</sup>
         </Typography>
 
@@ -80,7 +80,7 @@ export default function TotalCostSummary({
             alignItems="center"
             spacing={1}
           >
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="text.secondary" sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
               {item.name}
             </Typography>
             <EstimatedRate appearance={rateAppearance} display={displays[index]} amount={item.amount} suffix={item.suffix ?? totalSuffix} isCalculating={item.isCalculating} />
@@ -94,7 +94,7 @@ export default function TotalCostSummary({
           justifyContent="space-between"
           alignItems="baseline"
         >
-          <Typography variant="subtitle2" fontWeight={700}>{requirementText("coverage.total-cost-summary.total")}<sup>1</sup>
+          <Typography variant="subtitle2">{requirementText("coverage.total-cost-summary.total")}<sup>1</sup>
           </Typography>
           <EstimatedRate appearance={rateAppearance} sx={{ color: "primary.main" }} display={totalDisplay} amount={total} suffix={totalSuffix} isCalculating={isCalculating} />
         </Stack>}

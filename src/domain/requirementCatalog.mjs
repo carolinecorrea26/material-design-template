@@ -11,7 +11,7 @@ import { libraryMetadata } from './provenance.ts';
 import { parseCoverageAssignments } from './requirementCoverageValidation.mjs';
 import { compileProductCatalog } from './requirementProductCatalog.mjs';
 import { compileApplicationCatalog, compileApplicationSiteIdentities } from './requirementApplicationCatalog.mjs';
-import { requirementPageSections, validateRequirementOutcomeCondition, validateRequirementPageAssignments } from './requirementPagePresentation.mjs';
+import { isRequirementImage, requirementPageSections, validateRequirementOutcomeCondition, validateRequirementPageAssignments } from './requirementPagePresentation.mjs';
 import { requirementSurfaceFields } from './requirementSurfaceFields.mjs';
 
 const answerKey = (field, person) => person === 'self' ? field : `${person}-${field}`;
@@ -146,7 +146,7 @@ export function compileRequirementCatalog(data, source, selectedSite, siteScope)
     }
     for (const page of pages) for (const [key, slot] of Object.entries(page.contentSlots ?? {})) {
       const value = overrides[key] ?? source.content[key];
-      if (slot.kind === 'image' && (!value || typeof value.src !== 'string' || !/^(\/(?!\/)|https:\/\/)/.test(value.src) || typeof value.alt !== 'string' || !value.alt.trim())) throw new Error(`Invalid fresh-start image: ${page.page}/${key}`);
+      if (slot.kind === 'image' && !isRequirementImage(value, slot.assetDirectory)) throw new Error(`Invalid fresh-start image: ${site.key}/${key}${slot.assetDirectory ? ` (use an asset from ${slot.assetDirectory})` : ''}`);
       if (slot.kind === 'notice' && (!value || typeof value.title !== 'string' || typeof value.text !== 'string')) throw new Error(`Invalid fresh-start notice: ${page.page}/${key}`);
       if (slot.requiredWhen) {
         const { configuration, properties, equals = true } = slot.requiredWhen;

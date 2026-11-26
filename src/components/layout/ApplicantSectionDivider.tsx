@@ -13,7 +13,6 @@ import {
   type ApplicantSectionId,
 } from "../../config/formSectionTitle";
 import type { ClientApplicantLabels } from "../../config/clients/types";
-import presentation from '../../../requirements/global/presentation-tokens.json';
 
 export function ApplicantSectionLabel({
   label,
@@ -49,12 +48,11 @@ export function ApplicantSectionLabel({
             padding: "2px",
             width: "1.25rem",
             height: "1.25rem",
+            flexShrink: 0,
           }}
         />
       )}
-      <Typography
-        sx={{ fontSize: presentation.typography.sectionDividerFontSize, fontWeight: 700, lineHeight: 1.4 }}
-      >
+      <Typography variant="caption" sx={{ fontWeight: "fontWeightMedium", textAlign: "center", overflowWrap: "anywhere" }}>
         {label}
       </Typography>
     </Box>

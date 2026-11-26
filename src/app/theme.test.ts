@@ -1,14 +1,15 @@
 // @vitest-environment node
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Badge, Breadcrumbs, Button, Chip, FormHelperText, FormLabel, Link, TextField, ThemeProvider, ToggleButton, Typography } from "@mui/material";
+import { Badge, Breadcrumbs, Button, Chip, FormHelperText, FormLabel, Link, Tab, Table, TableCell, TableFooter, TableRow, TextField, ThemeProvider, ToggleButton, Typography } from "@mui/material";
 import { describe, expect, it, vi } from "vitest";
-import { createTheme } from "@mui/material/styles";
+import { createTheme, getContrastRatio } from "@mui/material/styles";
 import { createAppTheme } from "./theme";
 import type { ThemeColorId } from "../config/clients/types";
 import SectionDivider from "../components/layout/SectionDivider";
 import FormShell from "../components/layout/FormShell";
 import PageTitle from "../components/layout/PageTitle";
+import { ApplicantSectionLabel } from "../components/layout/ApplicantSectionDivider";
 
 const presetPrimaryColors: Record<
   ThemeColorId,
@@ -37,17 +38,44 @@ describe("createAppTheme", () => {
       createElement(ToggleButton, { size: 'small', value: 'view' }, 'View'),
       createElement(Chip, { label: 'Coverage', size: 'small' }),
       createElement(Badge, { badgeContent: 2 }, 'Products'),
+      createElement(Tab, { wrapped: true, label: 'Coverage details' }),
+      createElement(Table, null, createElement(TableFooter, null, createElement(TableRow, null, createElement(TableCell, null, 'Total')))),
+      createElement(ApplicantSectionLabel, { label: 'Member information' }),
       createElement(SectionDivider, { label: 'Additional information', variant: 'subsection' }),
     ));
     expect(html).toMatch(/<h2 class="[^"]*MuiTypography-h3/);
     expect(html).toContain('font-size:0.875rem');
     expect(html).toContain('font-size:calc(0.875rem / 0.75)');
+    expect(html).toMatch(/MuiTab-wrapped\{font-size:0.875rem;\}/);
+    expect(html).toMatch(/MuiTableCell-root\{[^}]*font-size:0.875rem;[^}]*color:#49596f;/);
+    expect(html).toMatch(/MuiTypography-caption[^>]*>Member information/);
+    expect(html).toMatch(/MuiTypography-overline[^>]*>Additional information/);
     // Emotion can retain MUI's earlier declarations; the final declaration wins.
     const controlRules = [...html.matchAll(/\.css-[^{} >:]+-Mui(?:Button-root|Chip-root|Badge-badge|ToggleButton-root|FormHelperText-root)\{([^}]+)\}/g)];
     expect(controlRules.length).toBeGreaterThanOrEqual(5);
     const finalSizes = controlRules.map(([, declarations]) => [...declarations.matchAll(/font-size:([^;]+);/g)].at(-1)?.[1]).filter(Boolean);
     expect(finalSizes.length).toBeGreaterThanOrEqual(5);
     expect(new Set(finalSizes)).toEqual(new Set(['0.875rem']));
+  });
+  it("scales display headings independently of the form layout and uses comfortable body leading", () => {
+    const theme = createAppTheme();
+    const stacked = createAppTheme('default', { forceMobileLayout: true });
+    const html = renderToStaticMarkup(createElement(ThemeProvider, { theme: stacked },
+      createElement(Typography, { variant: 'h1' }, 'Find your coverage'),
+      createElement(Typography, { variant: 'h2' }, 'How applying works'),
+    ));
+    expect(html).toContain('@media (min-width: 37.5rem)');
+    expect(html).toContain('@media (min-width: 56.25rem)');
+    expect(html).toContain('font-size:2.25rem');
+    expect(stacked.typography.h1).toEqual(theme.typography.h1);
+    expect(parseFloat(String(theme.typography.h2.fontSize))).toBeGreaterThan(parseFloat(String(theme.typography.h3.fontSize)));
+    for (const variant of ['body1', 'body2', 'caption', 'button'] as const) {
+      expect(theme.typography[variant].lineHeight).toBe(1.5);
+    }
+    for (const color of [theme.palette.text.primary, theme.palette.text.secondary]) {
+      expect(getContrastRatio(color, theme.palette.background.paper)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(color, theme.palette.background.default)).toBeGreaterThanOrEqual(4.5);
+    }
   });
   it("owns active and completed breadcrumb emphasis separately from normal link weight", () => {
     const html = renderToStaticMarkup(createElement(ThemeProvider, { theme: createAppTheme() },
@@ -90,13 +118,14 @@ describe("createAppTheme", () => {
     const theme = createAppTheme();
     const html = renderToStaticMarkup(createElement(ThemeProvider, { theme },
       createElement(FormHelperText, null, "Help"),
-      createElement(FormLabel, null, "Label"),
+      createElement(FormLabel, { required: true }, "Label"),
       createElement(Link, { href: "#" }, "Link"),
       createElement(Button, { loading: true }, "Saving"),
     ));
-    expect(html).toContain("line-height:1.2");
+    expect(html).toMatch(/MuiFormHelperText-root\{[^}]*line-height:1.5;/);
     expect(html).not.toContain("margin-bottom:14px");
     expect(html).toContain("font-weight:500");
+    expect(html).toMatch(/MuiFormLabel-asterisk\{[^}]*white-space:nowrap;/);
     expect(html).toContain("font-weight:600");
     expect(html).toContain("text-decoration:none");
     expect(html).toMatch(/<button[^>]*disabled=""/);
@@ -188,8 +217,8 @@ it('documents every active component theme override and distinguishes shared sel
   expect(html).toContain('name="app-gender"');
   expect(html).toContain('name="app-dependents"');
   expect(html).not.toContain('Theme foundations');
-  expect(html.match(/data-theme-example="mui-default"/g)).toHaveLength(18);
-  expect(html.match(/data-theme-example="application-override"/g)).toHaveLength(18);
+  expect(html.match(/data-theme-example="mui-default"/g)).toHaveLength(20);
+  expect(html.match(/data-theme-example="application-override"/g)).toHaveLength(20);
   expect(html).not.toContain('Default chip');
   expect(html).not.toContain('MuiAppBar');
 });

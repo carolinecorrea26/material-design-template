@@ -65,12 +65,12 @@ export default function SectionDivider({
   const size = variant === "subsection" ? "small" : sizeProp;
   const isSmall = size === "small";
   const chipSx = {
-    fontSize: presentation.typography.sectionDividerFontSize,
-    fontWeight: 700,
-    letterSpacing: "0.06em",
-    textTransform: "uppercase",
+    typography: "overline",
+    maxWidth: "100%",
+    height: "auto",
     padding: isSmall ? "0.25rem 0.5rem" : "1rem 0.75rem",
     marginBottom: isSmall ? "0.5rem" : "0.25rem",
+    "& .MuiChip-label": { whiteSpace: "normal", overflowWrap: "anywhere" },
     "& .MuiChip-icon": {
       fontSize: isSmall ? "0.95rem" : "1.25rem",
       marginRight: "0rem",
@@ -80,7 +80,7 @@ export default function SectionDivider({
   const heading = (
     <Divider
       sx={[
-        { mt: 2, mb: 2 },
+        { mt: 2, mb: 2, "& .MuiDivider-wrapper": { minWidth: 0, whiteSpace: "normal", textAlign: "center" } },
         ...(sx ? (Array.isArray(sx) ? sx : [sx]) : []),
       ]}
     >
@@ -88,14 +88,9 @@ export default function SectionDivider({
         <Stack direction="row" alignItems="center" spacing={0.75} sx={{ px: 1 }}>
           {Icon && <Icon sx={{ fontSize: isSmall ? "0.95rem" : "1.25rem", color: "text.secondary" }} />}
           <Typography
-            variant="caption"
-            sx={{
-              fontSize: presentation.typography.sectionDividerFontSize,
-              fontWeight: 700,
-              color: "text.secondary",
-              textTransform: "uppercase",
-              letterSpacing: "0.06em",
-            }}
+            variant="overline"
+            color="text.secondary"
+            sx={{ minWidth: 0, overflowWrap: "anywhere" }}
           >
             {label}
           </Typography>

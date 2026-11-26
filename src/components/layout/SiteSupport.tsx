@@ -29,7 +29,7 @@ export default function SiteSupport({ siteId = resolveSiteId(), contact = resolv
   const applicationReference = resolveApplicationSupportReference(siteId, { applicationId, confirmationId });
   const safeReference = applicationReference?.id ?? supportReference(reference);
   const emailSubject = safeReference ? `?subject=${encodeURIComponent(copy.emailSubject.replace('{{reference}}', safeReference))}` : '';
-  const paragraph: CSSProperties = { margin: '0 0 10px', ...(presentation === 'email' ? emailBodyTextStyle : { fontSize: 14 }), lineHeight: presentation === 'email' ? emailBodyTextStyle.lineHeight : 1.5 };
+  const paragraph: CSSProperties = { margin: '0 0 10px', ...(presentation === 'email' ? emailBodyTextStyle : { fontSize: theme.typography.body2.fontSize, lineHeight: theme.typography.body2.lineHeight }) };
   // Email clients need inline HTML; page links use the configured MUI component.
   const emailLink: CSSProperties = { color: palette.primary.main, fontWeight: controlPresentation.controls.fontWeight, textDecoration: theme.components?.MuiLink?.defaultProps?.underline === 'always' ? 'underline' : 'none' };
   const supportLink = (href: string, children: ReactNode, label?: string, external = false) => presentation === 'page'

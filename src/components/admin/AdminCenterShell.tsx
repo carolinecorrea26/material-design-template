@@ -58,7 +58,7 @@ function AdminCenterContent({ mockPlatformEnabled }: { mockPlatformEnabled: bool
           <Box sx={{ width: { md: expandedRailWidth - 24 }, flexShrink: 0, display: "flex", alignItems: "center", gap: 1.25 }}>
             <Box component="img" src="/logo.svg" alt="New York Life" sx={{ width: 40, height: 40, flexShrink: 0 }} />
             <Box>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "primary.main", lineHeight: 1.2 }}>
+            <Typography variant="subtitle2" color="primary.dark">
               GMAD Portal
             </Typography>
             <Typography variant="caption" color="text.secondary">Administration Center</Typography>
@@ -91,7 +91,7 @@ function AdminCenterContent({ mockPlatformEnabled }: { mockPlatformEnabled: bool
           {adminNavigation.map((group, groupIndex) => (
             <Box key={group.label}>
               {groupIndex > 0 && <Divider sx={{ my: 1 }} />}
-              <Typography variant="overline" color="text.secondary" sx={{ display: collapsed ? "none" : "block", px: 2.25, fontWeight: 800 }}>
+              <Typography variant="overline" color="text.secondary" sx={{ display: collapsed ? "none" : "block", px: 2.25 }}>
                 {group.label}
               </Typography>
               <List dense disablePadding>

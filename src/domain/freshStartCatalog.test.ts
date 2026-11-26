@@ -16,7 +16,7 @@ import { freshStartSource, withFreshStartCatalog } from "./freshStartCatalog";
 import { compileRequirementCatalog } from "./requirementCatalog.mjs";
 import { resolveEffectiveSite } from "./effectiveSite";
 import { resolvePrototypeLibrary } from "./prototypeLibrary";
-import { buildGlobalTemplate } from "../dev/storybook/globalTemplate";
+import { buildGlobalTemplate, templateSourceLibraries } from "../dev/storybook/globalTemplate";
 import { storedFieldRows, storedLibraryRows } from "../pages/admin/library/storedLibraryModel";
 import { resolveEffectiveAmount, resolveEffectiveConfiguration } from "./effectiveConfiguration";
 import { validateNormalizedCoverageAmount } from "./normalizedCoverageAmounts";
@@ -866,7 +866,7 @@ describe("fresh-start reviewed page ownership", () => {
       'home.hero.title': 'Shared template, local headline',
       'home.hero.description': 'Designed for {{clientName}}.',
       'home.client-section': { tagline: 'About the association', paragraphs: ['Association introduction.'] },
-      'home.hero.image': { src: '/quote.jpg', alt: 'Example Site hero' },
+      'home.hero.image': { src: '/images/heroes/family-on-stairs.png', alt: 'Example Site hero' },
       'home.landing-notice': { title: 'Example notice', text: 'Example Site entry content.' },
     }, configurations: { 'home-variant': 'hero-image', 'home-landing-notice': true, 'form-template': 'single' } };
     source.siteProducts.example = structuredClone(source.siteProducts.asce);
@@ -902,7 +902,7 @@ describe("fresh-start reviewed page ownership", () => {
       expect(client.features?.homeLandingNotice).toBe(key === 'example');
       expect(client.features?.defaultTemplate).toBe(key === 'example' ? 'single' : 'multi');
       expect(compiled.sites.find(site => site.key === key)?.templateType).toBe(client.features?.defaultTemplate);
-      expect(content.home.hero.image.src).toBe(key === 'example' ? '/quote.jpg' : '/hero.svg');
+      expect(content.home.hero.image.src).toBe(key === 'example' ? '/images/heroes/family-on-stairs.png' : '/images/heroes/family-at-home.png');
       expect(content.home.landingNotice.title).toBe(key === 'example' ? 'Example notice' : '');
       expect(buildPrototypeClient(compiled, { ...effective, configuration: { ...effective.configuration, ratePresentationPolicies: [] } }).client.features?.homePageVariant).toBe('hero-image');
     }
@@ -1002,6 +1002,8 @@ describe("fresh-start reviewed page ownership", () => {
   it('defaults to quote only with rates, permits images, and separates legacy URL previews from Site configuration', () => {
     const rates = { praseConfigured: true, quoteToolEnabled: true };
     expect(resolveHomePresentation('default', rates)).toBe('default');
+    expect(resolveHomePresentation('default', rates, 'single')).toBe('hero-image');
+    expect(resolveHomePresentation('quoteFirst', rates, 'single')).toBe('hero-image');
     expect(resolveHomePresentation('hero-image', rates)).toBe('hero-image');
     expect(resolveHomePresentation('default', { ...rates, praseConfigured: false })).toBe('hero-image');
     expect(resolveHomePresentation('default', { ...rates, quoteToolEnabled: false })).toBe('hero-image');
@@ -1018,6 +1020,26 @@ describe("fresh-start reviewed page ownership", () => {
       for (const name of ['Hero text', 'Hero subtext', 'About client section', 'Category names', 'Category descriptions', 'Product names', 'Product descriptions']) expect(settings.some(row => row.name === name), name).toBe(true);
     }
   });
+
+  it('projects quote or shared hero imagery for all enrolled Home pages', () => {
+    const library = projectLibraryCatalog({ ...deployed, revision: 'home-asset-audit' });
+    const sites = templateSourceLibraries(deployed);
+    expect(sites).toHaveLength(10);
+    const imageLed = [];
+    for (const { site, content, client } of sites) {
+      const image = content.home.hero.image;
+      expect(image.src, site.siteKey).toMatch(/^\/images\/heroes\//);
+      expect(existsSync(`public${image.src}`), site.siteKey).toBe(true);
+      expect(library.data.contentValues.find(row => row.siteKey === site.siteKey && row.contentKey === 'home.hero.image')?.value).toEqual(image);
+      if (client.features?.homePageVariant === 'hero-image') imageLed.push(site.siteKey);
+      else expect(client.features, site.siteKey).toMatchObject({ defaultTemplate: 'multi', homePageVariant: 'default' });
+    }
+    expect(imageLed.sort()).toEqual(['ama-gi', 'csea', 'waepa-gi']);
+    expect(sites.find(library => library.site.siteKey === 'ama-gi')!.content.home.hero.image.src).toBe('/images/heroes/blue-scrubs-clinic.png');
+    const waepa = sites.find(library => library.site.siteKey === 'waepa')!;
+    expect(waepa.content.home.hero.image).toEqual(sites.find(library => library.site.siteKey === 'waepa-gi')!.content.home.hero.image);
+    expect(waepa.content.home.hero.image.src).toBe('/images/heroes/family-on-stairs.png');
+  }, 45_000);
 
   it('does not resurrect replaced ordering rules or their associations from saved catalogs', () => {
     const source = freshStartSource();

@@ -30,7 +30,7 @@ function BreakdownRow({
       <Typography variant="body2" color="text.secondary">
         {label}
       </Typography>
-      {amount < 0 ? <Typography sx={{ fontSize: '1rem', color: 'text.primary' }}>{formatUSD(getDisplayedPremium(amount, rateFrequency))}</Typography>
+      {amount < 0 ? <Typography variant="body1">{formatUSD(getDisplayedPremium(amount, rateFrequency))}</Typography>
         : <EstimatedRate amount={getDisplayedPremium(amount, rateFrequency)} appearance="product" />}
     </Stack>
   );

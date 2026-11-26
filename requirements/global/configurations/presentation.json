@@ -10,7 +10,7 @@
         "hero-image"
       ],
       "default": "default",
-      "source": "Global Home presentation: default shows the quote tool when the effective Site has rates and quoting enabled, otherwise the hero image. A Site may select hero-image even when rates are available. requirements/global/configuration-bindings.json; runtime supported"
+      "source": "Global Home presentation: Default shows the quote tool on multi-page Home when the effective Site has rates and quoting enabled. Single-page Home and ineligible quote configurations show the hero image. A Site may select hero-image even when rates are available. requirements/global/configuration-bindings.json; runtime supported"
     },
     {
       "id": "applying-steps-presentation",

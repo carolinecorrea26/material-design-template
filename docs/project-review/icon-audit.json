@@ -2,7 +2,7 @@
   "scope": "All explicit MUI icon imports under src and .storybook, separated by applicant, admin, development/reference and examples/tests. Import references are source evidence, not exhaustive runtime reachability. MUI internal default glyphs are owned by their controls.",
   "summary": {
     "applicantIcons": 49,
-    "allImportedIcons": 102,
+    "allImportedIcons": 105,
     "unusedImports": 0
   },
   "icons": [
@@ -102,6 +102,18 @@
           "file": "src/pages/AdvisorSendConfirmation.tsx",
           "line": 9,
           "scope": "applicant",
+          "used": true
+        }
+      ]
+    },
+    {
+      "icon": "AltRouteRounded",
+      "usages": [
+        {
+          "icon": "AltRouteRounded",
+          "file": "src/pages/admin/TemplateEditorMap.tsx",
+          "line": 4,
+          "scope": "admin",
           "used": true
         }
       ]
@@ -223,6 +235,18 @@
           "file": "src/pages/DesignSystem.tsx",
           "line": 2,
           "scope": "development-and-reference",
+          "used": true
+        }
+      ]
+    },
+    {
+      "icon": "BadgeOutlined",
+      "usages": [
+        {
+          "icon": "BadgeOutlined",
+          "file": "src/pages/admin/TemplateEditorMap.tsx",
+          "line": 6,
+          "scope": "admin",
           "used": true
         }
       ]
@@ -857,6 +881,18 @@
       ]
     },
     {
+      "icon": "FactCheckOutlined",
+      "usages": [
+        {
+          "icon": "FactCheckOutlined",
+          "file": "src/pages/admin/TemplateEditorMap.tsx",
+          "line": 5,
+          "scope": "admin",
+          "used": true
+        }
+      ]
+    },
+    {
       "icon": "FavoriteBorderRounded",
       "usages": [
         {
@@ -1234,7 +1270,7 @@
         {
           "icon": "OpenInNewRounded",
           "file": "src/components/docs/ClientSiteDetailsPanel.tsx",
-          "line": 4,
+          "line": 5,
           "scope": "development-and-reference",
           "used": true
         },

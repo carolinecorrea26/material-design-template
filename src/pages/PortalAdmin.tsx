@@ -162,7 +162,7 @@ export default function PortalAdmin() {
         <Box>
           <Stack direction={{ xs: "column", sm: "row" }} gap={2} alignItems={{ sm: "flex-start" }} justifyContent="space-between">
             <Box>
-              <Typography variant="h4" component="h1" sx={{ fontWeight: 800, mb: 1 }}>
+              <Typography variant="h3" component="h1" sx={{ mb: 1 }}>
                 Portal Admin
               </Typography>
               <Typography variant="body2" color="text.secondary">
@@ -227,7 +227,7 @@ export default function PortalAdmin() {
             </Box>
 
             <Box component="section">
-              <Typography variant="h5" component="h2" sx={{ fontWeight: 800, mb: 0.5 }}>
+              <Typography variant="h5" component="h2" sx={{ mb: 0.5 }}>
                 TPA → Association → Site hierarchy
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>

@@ -27,7 +27,7 @@ export default function ApplicationErrorState({ status = 500, incident, onStartN
       <Icon aria-hidden="true" data-testid="recovery-state-icon" sx={{ fontSize: recoveryTemplate.indicatorSize }} />
       {number !== undefined && <Typography component="p" sx={{ fontSize: recoveryTemplate.indicatorSize, fontWeight: 800, lineHeight: 1, letterSpacing: '-0.06em' }}>{number}</Typography>}
     </Stack>,
-    title: <Typography component="h1" variant="h3" sx={{ fontWeight: 800, fontSize: { xs: '1.75rem', sm: '2.25rem' } }}>{title}</Typography>,
+    title: <Typography component="h1" variant="h3" sx={{ overflowWrap: 'anywhere' }}>{title}</Typography>,
     message: <Typography color="text.secondary" sx={{ maxWidth: recoveryTemplate.messageMaxWidth }}>{message}</Typography>,
     guidance: guidance ? <Typography color="text.secondary" sx={{ maxWidth: recoveryTemplate.messageMaxWidth }}>{guidance}</Typography> : null,
     actions: actions.length ? <ApplicationRecoveryActions actions={actions} onStartNew={onStartNew} appearance="links" /> : null,

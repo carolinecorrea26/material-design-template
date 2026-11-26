@@ -55,11 +55,11 @@ Edit the owning requirements source, retaining stable IDs and relationships:
 - Retained identities and parked evidence: the catalog section files, only for
   records that have not transferred to fresh-start ownership.
 
-Run `npm run catalog:refresh` to regenerate `portal.json` and the derived
-indexes and documents, then run `npm run build:release` to validate the
-prototype, Storybook and standalone HTML together. Run
-`npm run test:fresh-start` explicitly when testing ownership or inheritance
-changes. Publish a validated commit with `npm run release:publish`.
+Run `npm run catalog:build` for value-only JSON changes that leave generated
+indexes and documents unchanged. Run `npm run catalog:refresh` to regenerate
+the bundle and derived indexes and documents together. `npm run catalog:check:source`
+checks authored requirements and bundle parity. `npm run release:publish` builds
+and verifies the prototype, Storybook and standalone HTML before publishing.
 
 `npm run dev` retains the local mock services for synthetic quotes, payments,
 save/resume and Site Builder previews. Its base catalog is the same JSON file.
@@ -129,6 +129,12 @@ and shown in Admin Center. `golden/` holds reference snapshots for comparison, n
 
 Local configuration comes from the JSON catalog. Local operational demo data
 stays in browser storage and `.mock-platform/`.
+Use `npm run test:focus -- src/pages/Receipt.test.tsx` to run a single test file.
+Pass additional paths for related files, or add `-t '<test name>'` to select a
+scenario within a file. Run
+`npm run test:fresh-start` explicitly for model boundary changes listed in
+[the repository instructions](AGENTS.md#checks-and-reporting).
+
 `npm test` (also `npm run test:all`) runs the focused prototype suite: shared rules
 and inheritance, effective Site configuration, representative
 member/spouse/child product journeys, invalid inputs, and Review/signing/Receipt
@@ -138,8 +144,9 @@ The existing `test:journeys` and `test:fresh-start` commands select smaller subs
 `npm run storybook:template:check` checks real component/example bindings and
 Storybook organization without running the test archive.
 
-Historical and out-of-scope tests remain available only through the explicit
-`npm run test:archive` maintenance command; it is not a prototype or build gate.
+Use `npm run test:archive` for the historical and out-of-scope suites, or select
+individual files with `test:focus`. Catalog validation also runs in prototype and
+Storybook builds.
 
 Prototype, Library and Storybook enrollment derives from the fresh-start Site source folders.
 Adding a Site requires migrating its assignments.

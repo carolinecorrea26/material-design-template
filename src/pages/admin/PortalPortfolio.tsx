@@ -2,6 +2,7 @@ import { Accordion, AccordionDetails, AccordionSummary, Alert, Button, Stack, Te
 import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
 import { useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
+import { usePortalUser } from '../../admin/AccountContext';
 import { StatusChip, Workspace, WorkspaceHeader } from '../../components/admin/AdminPrimitives';
 import { getSitePrototypeUrl } from '../../config/sitePrototype';
 import { useServiceData } from '../../hooks/useServiceData';
@@ -24,6 +25,7 @@ function groupSites(sites: PortalSite[], getKey: (site: PortalSite) => string) {
 }
 
 export default function PortalPortfolio() {
+  const user = usePortalUser();
   const [search, setSearch] = useState('');
   const { data: sites, error, loading, refresh } = useServiceData(readPortalSites);
   const query = search.trim().toLowerCase();
@@ -47,6 +49,7 @@ export default function PortalPortfolio() {
                 <StatusChip label={site.migrationStage ? `${site.migrationStage} · ${site.migrationStatus}` : site.migrationStatus} />
                 <Button size="small" component="a" href={prototypeUrl(site)} target="_blank" rel="noopener noreferrer">Open prototype</Button>
                 <Button size="small" component={RouterLink} to={`/admin-center/library?site=${encodeURIComponent(site.key)}`}>View in Library</Button>
+                {user?.roleKey === 'portal-admin' && <Button size="small" component={RouterLink} to={`/admin-center/template-editor?site=${encodeURIComponent(site.key)}`}>Template editor</Button>}
               </Stack>)}
             </Stack>)}
           </Stack>

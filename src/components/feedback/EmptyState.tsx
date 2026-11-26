@@ -34,11 +34,11 @@ export default function EmptyState({ icon: Icon = PrivacyTipRoundedIcon, title, 
     >
       <Stack spacing={1} alignItems="center">
         <Icon sx={{ fontSize: 40, color: "text.disabled" }} />
-        <Typography variant="body1" color="text.secondary">
+        <Typography variant="subtitle2" color="text.primary">
           {title}
         </Typography>
         {body && (
-          <Typography variant="body2" color="text.disabled">
+          <Typography variant="body2" color="text.secondary" sx={{ maxWidth: "65ch" }}>
             {body}
           </Typography>
         )}

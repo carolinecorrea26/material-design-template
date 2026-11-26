@@ -27,7 +27,6 @@
     "logoAlt": "Example administrator"
   },
   "assets": {
-    "hero": "/hero.svg",
     "referenceRatesPdf": "/storybook/reference-rates.pdf",
     "referenceRatesImage": "/storybook/reference-rates.svg"
   }

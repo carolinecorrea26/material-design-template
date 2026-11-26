@@ -2952,7 +2952,7 @@
       "definition": {
         "name": "PageTitle",
         "section": "Components / Layout / Headings and dividers",
-        "description": "Page heading, subtitle and supporting actions.",
+        "description": "Stable 1.5rem application page heading with a secondary introduction and an optional Back action. Long titles and introductions wrap within the available width.",
         "displayName": "Page title",
         "storyId": "layout-pagetitle--title-only",
         "source": "src/components/layout/PageTitle.tsx",
@@ -3918,7 +3918,7 @@
       "definition": {
         "name": "HomeHero",
         "section": "Components / Pages / Home / Sections",
-        "description": "Global Home introduction with one primary action, a secondary paragraph/link, and a quote card or association image.",
+        "description": "Global Home introduction with the responsive display headline, one primary action, a secondary paragraph/link, and a quote card or association image.",
         "displayName": "Home hero",
         "storyId": "pages-home-hero--standard-quote",
         "source": "src/components/home/HomeHero.tsx",
@@ -12706,7 +12706,7 @@
       "definition": {
         "name": "SelectionGroup",
         "section": "Components / Forms / Selection rows",
-        "description": "Provides a selectable row or card with the shared selection styling.",
+        "description": "Provides a selectable row or card with shared selection styling and wrapping, medium-weight labels at the body-small size.",
         "displayName": "Selection group",
         "storyId": "forms-selectiongroup--checkbox-row-unselected",
         "source": "src/components/forms/SelectionGroup.tsx",
@@ -13333,7 +13333,7 @@
       "definition": {
         "name": "ApplicantSectionDivider",
         "section": "Components / Layout / Headings and dividers",
-        "description": "Labels an applicant section with an optional supporting note.",
+        "description": "Labels an applicant section with medium-weight theme captions and an optional supporting note.",
         "displayName": "Applicant section divider",
         "storyId": "layout-applicantsectiondivider--member-section",
         "source": "src/components/layout/ApplicantSectionDivider.tsx",
@@ -13576,7 +13576,7 @@
       "definition": {
         "name": "CategoryHeader",
         "section": "Components / Layout / Headings and dividers",
-        "description": "Heading with an optional icon for coverage category sections. Rendered as an h3 (nested under the page's h2) with h6 visual styling preserved. Icon renders in primary color; label renders in default text color.",
+        "description": "Compact theme heading with an optional primary icon for coverage category sections. It renders an h3 within the application page's h2 hierarchy.",
         "displayName": "Category header",
         "storyId": "layout-categoryheader--with-icon",
         "source": "src/components/layout/CategoryHeader.tsx",
@@ -14275,7 +14275,7 @@
       "definition": {
         "name": "ProductCard",
         "section": "Components / Content and data display / Cards",
-        "description": "Shared product container with a weight-800 title, optional brochure link, QD indicator, description, optional bold separate-line description notice and supplied flow content.",
+        "description": "Shared product container with the theme card title, optional brochure link, QD indicator, secondary description, optional bold separate-line notice and supplied flow content.",
         "displayName": "Product card",
         "storyId": "layout-productcard--unselected",
         "source": "src/components/layout/ProductCard.tsx",
@@ -14525,7 +14525,7 @@
       "definition": {
         "name": "SectionDivider",
         "section": "Components / Layout / Headings and dividers",
-        "description": "Labels field-group sections with uppercase, letter-spaced text. Titled and untitled groups share a rounded FieldGroup surface matching the page background, with white inputs and increased section spacing.",
+        "description": "Labels field-group sections with the wrapping, uppercase theme label. Titled and untitled groups share a rounded FieldGroup surface with white inputs and increased section spacing.",
         "displayName": "Section divider",
         "storyId": "layout-sectiondivider--subsection-preset",
         "source": "src/components/layout/SectionDivider.tsx",

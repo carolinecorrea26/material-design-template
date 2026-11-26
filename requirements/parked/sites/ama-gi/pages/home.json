@@ -7,6 +7,10 @@
   "content": {
     "home.hero.title": "AMA-Sponsored Medical Student Program",
     "home.hero.description": "Open Enrollment: July 1–December 31",
-    "home.hero.tagline": "AMA Insurance"
+    "home.hero.tagline": "AMA Insurance",
+    "home.hero.image": {
+      "src": "/images/heroes/blue-scrubs-clinic.png",
+      "alt": "A person in light blue scrubs in a clinical setting"
+    }
   }
 }

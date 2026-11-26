@@ -57,7 +57,7 @@ export default function ClientCmsPanel({ siteId: controlledSiteId, hideSelector 
   return (
     <Stack spacing={3}>
       {!hideHeading && <Box>
-        <Typography variant="h5" sx={{ fontWeight: 800, mb: 1 }}>
+        <Typography variant="h5" sx={{ mb: 1 }}>
           HostingAssociation Content
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 920 }}>
@@ -88,7 +88,7 @@ export default function ClientCmsPanel({ siteId: controlledSiteId, hideSelector 
         }}
       >
         <CardContent>
-          <Typography variant="h6" component="h2" sx={{ fontWeight: 800 }}>
+          <Typography variant="h6" component="h2">
             Select a client
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -144,7 +144,7 @@ export default function ClientCmsPanel({ siteId: controlledSiteId, hideSelector 
           }}
         >
           <Stack direction="row" spacing={1} alignItems="center">
-            <Typography variant="h6" component="h2" sx={{ fontWeight: 800 }}>
+            <Typography variant="h6" component="h2">
               {hideHeading ? "Content items" : "Content"}
             </Typography>
             <Chip label={rows.length} size="small" />

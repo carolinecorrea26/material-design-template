@@ -55,14 +55,14 @@ export function SiteOverviewLibrary() {
     const branding = resolveEffectiveBranding({ siteId });
     const associations = getAssociationsForSite(siteId);
     return <Stack spacing={2.5}>
-      <Paper variant="outlined" sx={{ p: 2 }}><Typography variant="h6" sx={{ fontWeight: 800, mb: 1.5 }}>TPA → Client → Site</Typography><ResponsiveTableContainer><Table size="small"><TableBody>
+      <Paper variant="outlined" sx={{ p: 2 }}><Typography variant="h6" sx={{ mb: 1.5 }}>TPA → Client → Site</Typography><ResponsiveTableContainer><Table size="small"><TableBody>
         <TableRow><TableCell sx={{ fontWeight: 700, width: 200 }}>TPA</TableCell><TableCell>{tpa.name} <Typography component="span" variant="caption" sx={{ fontFamily: "monospace" }}>({tpa.id})</Typography></TableCell></TableRow>
         <TableRow><TableCell sx={{ fontWeight: 700 }}>Client</TableCell><TableCell>{client.name} ({client.acronym}) <Typography component="span" variant="caption" sx={{ fontFamily: "monospace" }}>({client.id})</Typography></TableCell></TableRow>
         <TableRow><TableCell sx={{ fontWeight: 700 }}>Site</TableCell><TableCell>{site.name} <Typography component="span" variant="caption" sx={{ fontFamily: "monospace" }}>({site.id})</Typography></TableCell></TableRow>
         <TableRow><TableCell sx={{ fontWeight: 700 }}>Template</TableCell><TableCell>{site.templateType}</TableCell></TableRow>
         <TableRow><TableCell sx={{ fontWeight: 700 }}>Resolution</TableCell><TableCell><Chip size="small" label={resolved.status} color={resolved.status === "overridden" ? "warning" : "default"} /></TableCell></TableRow>
       </TableBody></Table></ResponsiveTableContainer></Paper>
-      <Paper variant="outlined" sx={{ p: 2 }}><Typography variant="h6" sx={{ fontWeight: 800, mb: 1.5 }}>Effective identity, branding, and support</Typography><ResponsiveTableContainer><Table size="small"><TableBody>
+      <Paper variant="outlined" sx={{ p: 2 }}><Typography variant="h6" sx={{ mb: 1.5 }}>Effective identity, branding, and support</Typography><ResponsiveTableContainer><Table size="small"><TableBody>
         <TableRow><TableCell sx={{ fontWeight: 700, width: 200 }}>Brand name</TableCell><TableCell>{branding.name}</TableCell></TableRow>
         <TableRow><TableCell sx={{ fontWeight: 700 }}>Logo</TableCell><TableCell sx={{ wordBreak: "break-word" }}>{branding.logo} · {branding.logoAlt}</TableCell></TableRow>
         <TableRow><TableCell sx={{ fontWeight: 700 }}>Support phone</TableCell><TableCell>{resolved.effective.support.phoneDisplay ?? resolved.effective.support.phone ?? "—"}</TableCell></TableRow>

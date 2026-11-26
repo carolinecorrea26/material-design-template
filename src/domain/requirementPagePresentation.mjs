@@ -70,3 +70,11 @@ export function validateRequirementPageAssignments(pages, defaults, assignments 
       throw new Error(`Page participation is not configurable with this value: ${site}/${id}`);
   }
 }
+
+/** Image slots can limit their assets to a shared public directory. */
+export function isRequirementImage(image, assetDirectory) {
+    if (!image || typeof image.src !== 'string' || typeof image.alt !== 'string' || !image.alt.trim()) return false;
+    if (assetDirectory === undefined) return /^(\/(?!\/)|https:\/\/)/.test(image.src);
+    if (typeof assetDirectory !== 'string' || !/^\/(?:[a-z0-9-]+\/)+$/.test(assetDirectory) || !image.src.startsWith(assetDirectory)) return false;
+    return /^[a-z0-9][a-z0-9-]*\.(?:avif|gif|jpe?g|png|svg|webp)$/.test(image.src.slice(assetDirectory.length));
+}

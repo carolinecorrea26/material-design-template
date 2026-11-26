@@ -104,7 +104,7 @@ export default function PortalLibrary() {
   const domain = domains.find(entry => entry.id === requested) ?? libraryTabs[0];
   const globalOverview = domain.id === 'overview' && selection === 'all' && (portalDatabaseEnabled || import.meta.env.VITE_MOCK_PLATFORM_ENABLED);
   return <Workspace>
-    <Typography component="h1" variant="h5" sx={{ fontWeight: 800 }}>Portal Library</Typography>
+    <Typography component="h1" variant="h3">Portal Library</Typography>
     <LibraryScopeContext.Provider value={scope}>
       <LibrarySiteSelector siteId={selection} onChange={setSelection} />
       <Box sx={{ display: "flex", flexDirection: { xs: "column", lg: "row" }, gap: 3, minWidth: 0 }}>
@@ -113,7 +113,7 @@ export default function PortalLibrary() {
       </Tabs>
       <Stack spacing={3} sx={{ flex: 1, minWidth: 0 }}>
         <Stack component="header" aria-label="Library domain heading" spacing={0.75}>
-          <Typography component="h2" variant="h5" sx={{ fontWeight: 800 }}>{domain.label}</Typography>
+          <Typography component="h2" variant="h5">{domain.label}</Typography>
           {!globalOverview && <Typography variant="body2" color="text.secondary">{domainDescriptions[domain.id]}</Typography>}
         </Stack>
         <Suspense fallback={<PageTransitionSkeleton />}>

@@ -33,7 +33,7 @@ export default function AdvisorLogin() {
       onBeforeNext={({ values }) => { resetValues(); resetApplicationSession(); setPageValues(values); return true; }}
       noTitle
       formHeader={<Box sx={{ bgcolor: "primary.dark", color: theme => theme.palette.getContrastText(theme.palette.primary.dark), px: 3, py: 4, textAlign: "center" }}>
-        <Typography variant="h5" component="h1" sx={{ fontWeight: 800 }}>{getPageTitle("advisor-login")}</Typography>
+        <Typography variant="h3" component="h1">{getPageTitle("advisor-login")}</Typography>
         <Typography variant="body2" sx={{ mt: 1 }}>{getPageSubhead("advisor-login")}</Typography>
       </Box>}
       resolveNextPageId={(values) =>
@@ -73,8 +73,6 @@ function AdvisorLoginFields({
             minHeight: 44,
             "& .MuiTab-root": {
               minHeight: 44,
-              fontWeight: 700,
-              textTransform: "none",
             },
           }}
         >
@@ -82,7 +80,7 @@ function AdvisorLoginFields({
         </Tabs>} />
         {errors[modeField.id]?.message && <FormHelperText error>{String(errors[modeField.id]!.message)}</FormHelperText>}
 
-        <Typography id="advisor-mode-instructions" variant="body2" color="text.secondary" sx={{ width: "100%", lineHeight: 1.65 }}>
+        <Typography id="advisor-mode-instructions" variant="body2" color="text.secondary" sx={{ width: "100%" }}>
           {getPageSectionNote("advisor-login", mode === "new" ? "advisorLoginNew" : "advisorLoginSaved")}
         </Typography>
 
@@ -113,8 +111,6 @@ function AdvisorLoginFields({
           fullWidth
           sx={{
             py: 1.45,
-            fontSize: "1rem",
-            textTransform: "none",
             boxShadow: "0 14px 28px rgba(0, 0, 0, 0.16)",
           }}
         >

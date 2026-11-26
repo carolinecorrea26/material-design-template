@@ -27,7 +27,7 @@ export default function ThemesBrandingLibrary() {
   return <Stack spacing={3}>
     <Typography variant="body2" color="text.secondary">Logo, template, colors, buttons and custom icon settings. Try appearance changes in Site Builder’s Application theme preview.</Typography>
     <Stack direction="row" gap={1} flexWrap="wrap">
-      <Button component="a" href={getStorybookStoryUrl('foundations-design-foundations--foundations')} target="_blank" rel="noopener noreferrer" variant="outlined">Storybook: Design foundations</Button>
+      <Button component="a" href={getStorybookStoryUrl('foundations-typography--headings')} target="_blank" rel="noopener noreferrer" variant="outlined">Storybook: Typography</Button>
       <Button component="a" href={getStorybookStoryUrl('foundations-icons--icons')} target="_blank" rel="noopener noreferrer" variant="outlined">Storybook: Foundation icons</Button>
       <Button component="a" href={`/admin-center/site-builder?view=theme&site=${siteKey}`}>Application theme preview</Button>
     </Stack>
@@ -37,6 +37,7 @@ export default function ThemesBrandingLibrary() {
       { id: 'value', label: site ? 'Effective value' : 'Configured values', width: 550, value: row => row.value },
       { id: 'scope', label: 'Scope', width: 180, value: row => row.scope, filter: true },
     ]} />
+    <Typography variant="body2" color="text.secondary">All Sites inherit the global typography scale.</Typography>
     {branding && <details><summary>Custom icons</summary><IconConfigurationPreview key={siteKey} branding={branding} /></details>}
     <details><summary>Branding guidelines</summary><BrandingGuidelines /></details>
   </Stack>;

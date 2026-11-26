@@ -662,10 +662,9 @@ const externalEntries: CmsEntry[] = [
     "Default homepage variant",
     "—",
     (siteId) => {
-      const clientAlias = getClientAliasForSite(siteId);
       const variant = resolveSiteFeatures(siteId)?.homePageVariant ?? "default";
       return variant === "hero-image" || variant === "welcome-back"
-        ? `/client/${clientAlias}/hero.png`
+        ? contentFor(siteId).home.hero.image.src
         : "—";
     },
     "application-patterns-application-page-template--standard-form-page",

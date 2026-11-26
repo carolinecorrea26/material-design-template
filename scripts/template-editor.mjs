@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { inTransaction } from './portal-db.mjs';
-import { templateImpact, templateProperties, templateTarget, templateValue, validateTemplateChanges } from '../src/domain/templateEdits.mjs';
+import { templateImpact, templateProperties, templateTarget, templateValue, validateTemplateChanges, validateTemplateValue } from '../src/domain/templateEdits.mjs';
 
 export const editorColumns = 'id, base_revision AS "baseRevision", version, status, changes, reason, updated_by AS "updatedBy", updated_at AS "updatedAt", target_revision AS "targetRevision", release_error AS "releaseError", reverts_id AS "revertsId"';
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
@@ -9,9 +9,14 @@ async function readEditorCatalog(db) {
   const { rows: [result] } = await db.query(`SELECT revision,
     (SELECT jsonb_agg(value) FROM json_array_elements(payload->'data'->'contentValues') AS record(value)
       WHERE value->>'contentKey' = ANY($1::text[])) AS "contentValues",
+    (SELECT jsonb_agg(value) FROM json_array_elements(payload->'data'->'coverageAmountPatterns') AS record(value)
+      WHERE value->>'sourceReference' = ANY($2::text[])) AS "coverageAmountPatterns",
     (SELECT jsonb_agg(jsonb_build_object('key', site_key, 'name', identity->>'name') ORDER BY identity->>'name')
       FROM portal_sites WHERE active) AS sites
-    FROM portal_catalog WHERE id = 1`, [templateProperties.map(property => property.projection)]);
+    FROM portal_catalog WHERE id = 1`, [
+    templateProperties.flatMap(property => property.projection ? [property.projection] : []),
+    [...new Set(templateProperties.filter(property => property.productAmount).map(property => property.source))],
+  ]);
   if (!result?.contentValues) fail(503, 'The published editor values are unavailable.');
   const { sites, ...catalog } = result;
   return { catalog, sites: sites ?? [], keys: (sites ?? []).map(site => site.key) };
@@ -19,17 +24,20 @@ async function readEditorCatalog(db) {
 
 function capturedChanges(changes, before, keys) {
   let edits;
-  try { edits = validateTemplateChanges(changes, keys); }
+  try {
+    edits = validateTemplateChanges(changes, keys);
+    for (const edit of edits) validateTemplateValue(before, edit);
+  }
   catch (error) { fail(400, error.message); }
-  return edits.map(edit => ({ ...edit, previous: templateValue(before, edit).assigned }));
+  return edits.map(edit => ({ ...edit, previous: templateValue(before, edit)?.assigned ?? null }));
 }
 
 function assertUnchanged(changes, catalog) {
-  if (changes.some(edit => templateValue(catalog, edit).assigned !== edit.previous)) fail(409, 'A published value changed since this draft was saved. Open a new draft to review the latest values.');
+  if (changes.some(edit => templateValue(catalog, edit)?.assigned !== edit.previous)) fail(409, 'A published value changed since this draft was saved. Open a new draft to review the latest values.');
 }
 
 function describe(draft, catalog, keys) {
-  const conflict = draft.status === 'draft' && draft.changes.some(edit => templateValue(catalog, edit).assigned !== edit.previous);
+  const conflict = draft.status === 'draft' && draft.changes.some(edit => templateValue(catalog, edit)?.assigned !== edit.previous);
   const impact = draft.status === 'draft' && !conflict ? templateImpact(catalog, draft.changes, keys) : [];
   return { ...draft, conflict, impact };
 }
@@ -87,7 +95,7 @@ export async function templateEditor(db, user, body) {
       const { rows: [draft] } = await client.query(`SELECT ${editorColumns} FROM portal_template_drafts WHERE id = $1 FOR UPDATE`, [body.id]);
       if (!draft || draft.version !== body.expectedVersion) fail(409, 'This draft changed. Reopen it before continuing.');
       if (body.action === 'revert' && draft.status === 'published') {
-        if (draft.changes.some(edit => templateValue(catalog, edit).assigned !== edit.value)) fail(409, 'A later change replaced one of these values. Review the current value before reverting.');
+        if (draft.changes.some(edit => templateValue(catalog, edit)?.assigned !== edit.value)) fail(409, 'A later change replaced one of these values. Review the current value before reverting.');
         const changes = draft.changes.map(edit => ({ ...edit, value: edit.previous, previous: edit.value }));
         const { rows: [revert] } = await client.query(`INSERT INTO portal_template_drafts (id, base_revision, changes, reason, updated_by, reverts_id)
           VALUES ($1, $2, $3, $4, $5, $6) RETURNING ${editorColumns}`,

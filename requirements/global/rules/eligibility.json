@@ -61,7 +61,7 @@
       "id": "payment-product-participation",
       "name": "Collect payment only for applicable products",
       "status": "confirmed",
-      "statement": "Payment participates only when at least one selected active product has a payment collection policy other than none. Site page participation can additionally exclude the page. Prototype routing and Library reachability use the same effective product policy.",
+      "statement": "Payment participates only when at least one selected active product has a payment collection policy other than none. Site page participation can additionally exclude the page. Page routing and Library reachability use the same effective product policy.",
       "source": "Existing product payment policy; CSEA Main!AE246 payroll deduction requires no collected payment data."
     }
   ]

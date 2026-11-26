@@ -1,6 +1,7 @@
 import { Alert, Button, Paper, Stack, TextField, Typography } from '@mui/material';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { PortalUserContext } from '../../admin/AccountContext';
+import PageTransitionSkeleton from '../feedback/PageTransitionSkeleton';
 import { useServiceData } from '../../hooks/useServiceData';
 import { portalRequest, type PortalUser } from '../../services/portalClient';
 
@@ -32,7 +33,9 @@ export default function PortalAdminGate({ children }: { children: ReactNode }) {
     if (!busy) void changeSession('login');
   }
 
-  if (loading) return <Typography role="status" sx={{ p: 3 }}>Loading Portal Admin…</Typography>;
+  if (loading) return <Paper variant="outlined" sx={{ mx: 'auto', mt: 6, p: 3, maxWidth: 440 }}>
+    <PageTransitionSkeleton message="Loading Portal Admin…" />
+  </Paper>;
   if (error) return <Alert severity="error" action={<Button onClick={() => void refresh()}>Retry</Button>}>{error.message}</Alert>;
   if (user) return <PortalUserContext.Provider value={user}>
     <Stack direction="row" gap={2} alignItems="center" justifyContent="flex-end" sx={{ px: 3, py: 0.5 }}>

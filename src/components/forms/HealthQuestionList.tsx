@@ -25,7 +25,7 @@ export default function HealthQuestionList({ entries, applicantHeadings, labels 
   return <Stack spacing={3}>{[...groups.values()].sort((a, b) => a.order - b.order).map((group, index) => <Stack
     component="section" key={group.key} spacing={2} aria-labelledby={`${id}-${index}`} data-health-question={group.key}
   >
-    <Typography component="h2" variant="subtitle1" fontWeight={700} id={`${id}-${index}`}>{requirementText("health.question-title", { number: String(index + 1) })}</Typography>
+    <Typography component="h3" variant="subtitle2" id={`${id}-${index}`}>{requirementText("health.question-title", { number: String(index + 1) })}</Typography>
     {[...group.entries].sort((a, b) => Number(a.applicant === "spouse") - Number(b.applicant === "spouse")).map(entry => <Box
       component="section" key={entry.applicant} aria-label={getResolvedApplicantLabels(labels)[entry.applicant === "self" ? "member" : "spouse"]} data-health-applicant={entry.applicant}
     >

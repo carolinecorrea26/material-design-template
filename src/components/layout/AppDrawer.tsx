@@ -70,7 +70,7 @@ export default function AppDrawer({
             bgcolor: "background.paper",
           }}
         >
-          <Typography variant="h6" id={titleId}>
+          <Typography component="h2" variant="h6" id={titleId} sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
             {title}
           </Typography>
           <IconButton onClick={onClose} aria-label="Close drawer">

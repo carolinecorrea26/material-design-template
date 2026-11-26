@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import {
   Badge, Box, Breadcrumbs, Button, Checkbox, FormControl, FormControlLabel, FormGroup, FormHelperText, FormLabel, Link, MenuItem,
-  Radio, RadioGroup, Stack, ToggleButton, Tooltip, Typography,
+  Radio, RadioGroup, Stack, Tab, Table, TableCell as MuiTableCell, TableFooter, TableHead, Tabs, ToggleButton, Tooltip, Typography,
 } from '@mui/material';
 import { createTheme, ThemeProvider, useTheme } from '@mui/material/styles';
 import { DocsPage, SourceNote, DocsTable, TableRow, TableCell } from '../shared/DocsBlocks';
@@ -61,7 +61,7 @@ export function MuiThemeOverrides() {
     },
     {
       label: 'Typography',
-      difference: 'Inter replaces Roboto; headings use weight 800. Shared page titles use h3 at 1.5rem on every screen; other headings retain responsive sizing. Caption and overline text use the minimum text size of 0.875rem. Button labels keep their entered case.',
+      difference: 'Inter uses a Material 3-inspired hierarchy. Display and major section headlines scale with the viewport. Application titles stay at 1.5rem; body, captions and labels use a stable size and comfortable line height.',
       example: () => <ThemeValueExample value="typography" />,
     },
     {
@@ -81,13 +81,23 @@ export function MuiThemeOverrides() {
     },
     {
       label: 'Chips, badges and page help', components: ['MuiChip', 'MuiBadge'],
-      difference: 'Chips and badge counts inherit the theme caption size. PageHelpChips uses the theme action hover/selected surfaces instead of fixed gray colors. Other chips keep their existing variants.',
+      difference: 'Chips and badge counts inherit the theme caption size. Chip labels use medium emphasis. PageHelpChips uses the theme action hover and selected surfaces.',
       example: () => <Stack spacing={2}><PageHelpChips items={[{ id: 'example-help', label: requirementText('home.how-applying-works.title') }]} onSelect={() => {}} /><Badge badgeContent={2} color="primary"><Typography>Coverage</Typography></Badge></Stack>,
     },
     {
       label: 'Breadcrumbs', components: ['MuiBreadcrumbs'],
       difference: 'The trail inherits caption typography. Current and completed entries use weight 500; future entries retain the default weight.',
       example: () => <Breadcrumbs><Link href="#" variant="inherit" data-completed="true">Membership</Link><Typography variant="inherit" aria-current="page">Eligibility</Typography></Breadcrumbs>,
+    },
+    {
+      label: 'Wrapped tab labels', components: ['MuiTab'],
+      difference: 'Wrapped tab labels keep the same type size as single-line tabs.',
+      example: () => <Tabs value={0} aria-label="Coverage views"><Tab wrapped label={<>Coverage<br />details</>} /></Tabs>,
+    },
+    {
+      label: 'Table headings and summaries', components: ['MuiTableCell'],
+      difference: 'Headers use the body-small line height and action weight. Summary cells use the same size as body rows.',
+      example: () => <Table size="small" aria-label="Coverage example"><TableHead><TableRow><MuiTableCell>Coverage</MuiTableCell></TableRow></TableHead><TableFooter><TableRow><MuiTableCell>Total</MuiTableCell></TableRow></TableFooter></Table>,
     },
     {
       label: 'Tooltips', components: ['MuiTooltip'],
@@ -101,7 +111,7 @@ export function MuiThemeOverrides() {
     },
     {
       label: 'Field labels', components: ['MuiFormLabel'],
-      difference: 'Weight 500 instead of 400; required asterisks always use the error color.',
+      difference: 'Field labels use medium emphasis. Multiline group labels avoid leaving the required marker on its own line.',
       example: defaultMui => field('last-name', defaultMui),
     },
     {
@@ -116,7 +126,7 @@ export function MuiThemeOverrides() {
     },
     {
       label: 'Input surface and answers', components: ['MuiInputBase'],
-      difference: 'White input surface and weight-700 entered answers. Placeholder text retains weight 400.',
+      difference: 'White input surface and medium-weight entered answers. Placeholder text uses regular weight.',
       example: defaultMui => field('first-name', defaultMui),
     },
     {
@@ -126,7 +136,7 @@ export function MuiThemeOverrides() {
     },
     {
       label: 'Helper and error text', components: ['MuiFormHelperText'],
-      difference: 'Line height 1.2. Shared field layouts own the gap after helper text, without an additional bottom margin.',
+      difference: 'Helper and error text use the theme caption size and line height. Shared field layouts own the gap after helper text.',
       example: () => <FormHelperText error>{requirementText('validation.field.email')}</FormHelperText>,
     },
     {
@@ -136,7 +146,7 @@ export function MuiThemeOverrides() {
     },
     {
       label: 'Menu options', components: ['MuiMenuItem'],
-      difference: 'Option labels wrap at words or, when needed, inside long words; line height is 1.3.',
+      difference: 'Option labels wrap at words or, when needed, inside long words. They use the body line height.',
       example: () => <Box role="menu" sx={{ maxWidth: 180, border: '1px solid', borderColor: 'divider' }}><MenuItem role="menuitem" selected>{optionLabel}</MenuItem></Box>,
     },
     {

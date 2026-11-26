@@ -3763,7 +3763,7 @@
         "definition": {
           "area": "Landing Page",
           "rule": "Variant behavior",
-          "behavior": "Default displays the inline Quote Tool when Site rates and quoting are available, otherwise the hero image. A Site can select the hero image even when rates are available.",
+          "behavior": "Multi-page Home shows the inline Quote Tool by default when Site rates and quoting are available. Single-page Home and multi-page Home without quoting show the configured hero image from the shared asset directory. A Site can select the hero image even when rates are available.",
           "ref": "src/pages/Home.tsx",
           "id": "rule-landing-page-variant-behavior",
           "type": "behavioral",

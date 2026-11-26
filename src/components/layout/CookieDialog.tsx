@@ -34,7 +34,6 @@ export default function CookieDialog({ onClose }: CookieDialogProps) {
         "& .MuiAlert-message": {
           width: "100%",
           p: 0,
-          fontSize: "0.875rem",
           display: "block",
         },
       }}
@@ -68,8 +67,7 @@ export default function CookieDialog({ onClose }: CookieDialogProps) {
               flex: 1,
               minWidth: 0,
               color: "common.white",
-              lineHeight: 1.5,
-              textAlign: "justify",
+              overflowWrap: "anywhere",
             }}
           >
             {message}{" "}
@@ -78,7 +76,6 @@ export default function CookieDialog({ onClose }: CookieDialogProps) {
               target="_blank"
               rel="noreferrer"
               color="inherit"
-              sx={{ }}
             >
               {learnMoreLabel}
             </Link>

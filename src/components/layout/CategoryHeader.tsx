@@ -8,7 +8,7 @@ type CategoryHeaderProps = {
 
 /**
  * Heading with an optional icon for coverage category sections. Rendered as
- * an h3 (nested under the page's h2) with h6 visual styling preserved.
+ * an h3 (nested under the page's h2) with the theme's compact heading style.
  * Icon renders in primary color; label renders in default text color.
  */
 export default function CategoryHeader({
@@ -25,13 +25,14 @@ export default function CategoryHeader({
             padding: "2px",
             width: "2rem",
             height: "2rem",
+            flexShrink: 0,
           }}
         />
       )}
       <Typography
         variant="h6"
         component="h3"
-        sx={{ fontWeight: 700, lineHeight: 1.3 }}
+        sx={{ minWidth: 0, overflowWrap: "anywhere" }}
       >
         {label}
       </Typography>

@@ -151,9 +151,6 @@ export function Breadcrumbs({ pageId }: { pageId: PageId }) {
         "& .MuiBreadcrumbs-ol": {
           alignItems: "center",
         },
-        "& .MuiBreadcrumbs-li": {
-          lineHeight: 1,
-        },
         "& .MuiBreadcrumbs-separator": {
           mx: 0.5,
           color: "text.disabled",
@@ -195,7 +192,7 @@ export function Breadcrumbs({ pageId }: { pageId: PageId }) {
               variant="inherit"
               sx={{
                 color:
-                  isCompleted || isCurrentEntry ? "primary.main" : "text.disabled",
+                  isCompleted || isCurrentEntry ? "primary.dark" : "text.secondary",
               }}
             >
               {entry.label}
@@ -271,6 +268,11 @@ export default function ProgressStep({
                     "& .MuiStep-root": {
                       paddingLeft: 0,
                     },
+                    "& .MuiStepButton-root": {
+                      boxSizing: "border-box",
+                      marginInline: 0,
+                      paddingInline: 0,
+                    },
                   }
                 : undefined
             }
@@ -285,15 +287,10 @@ export default function ProgressStep({
                 step.id !== "application-review" &&
                 step.id !== "esign-submit";
               const isClickable = isCompleted && !reviewSubmitted && !isAdvisorLockedStep;
-              const stepLabelColor = isActive
-                ? "text.primary"
-                : isCompleted
-                  ? "text.secondary"
-                  : "text.disabled";
               const label = (
                 <Typography
                   variant="body1" component="span"
-                  sx={{ fontWeight: isActive ? 700 : 500, color: stepLabelColor }}
+                  sx={{ fontWeight: isActive ? "fontWeightBold" : "fontWeightRegular", color: isActive ? "text.primary" : "text.secondary" }}
                 >
                   {getProgressStepLabel(step)}
                 </Typography>

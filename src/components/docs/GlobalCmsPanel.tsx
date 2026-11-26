@@ -15,7 +15,7 @@ export default function GlobalCmsPanel({ hideHeading = false }: { hideHeading?: 
   return (
     <Stack spacing={3}>
       {!hideHeading && <Box>
-        <Typography variant="h5" sx={{ fontWeight: 800, mb: 1 }}>
+        <Typography variant="h5" sx={{ mb: 1 }}>
           Global Content
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 920 }}>
@@ -44,7 +44,7 @@ export default function GlobalCmsPanel({ hideHeading = false }: { hideHeading?: 
           }}
         >
           <Stack direction="row" spacing={1} alignItems="center">
-            <Typography variant="h6" component="h2" sx={{ fontWeight: 800 }}>
+            <Typography variant="h6" component="h2">
               {hideHeading ? "Content items" : "Content"}
             </Typography>
             <Chip label={rows.length} size="small" />

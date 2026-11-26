@@ -505,7 +505,7 @@ export function ProductCard({
       {coverage.productWarning && (
         <Alert severity={coverage.productWarning.severity}>
           {coverage.productWarning.title && (
-            <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
+            <Typography variant="subtitle2" sx={{ mb: 1 }}>
               {coverage.productWarning.title}
             </Typography>
           )}

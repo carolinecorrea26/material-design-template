@@ -235,7 +235,7 @@ export default function AppFooter({ client }: AppFooterProps) {
               </Box>
 
               <Box>
-                <Typography variant="caption" sx={{ lineHeight: 1.6 }}>
+                <Typography variant="caption">
                   {footerContent.ratings.map(({ grade, source }, i) => (
                     <span key={grade}>
                       {i > 0 && <br />}

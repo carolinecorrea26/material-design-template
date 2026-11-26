@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { digest } from './portal-db.mjs';
-import { templateAssignmentPath, templateProperty, validateTemplateChanges } from '../src/domain/templateEdits.mjs';
+import { templateAssignmentPath, templateProperty, templateSourceValue, validateTemplateChanges, withTemplateSourceValue } from '../src/domain/templateEdits.mjs';
 
 const catalogPath = 'public/catalog/portal.json';
 const revisionFor = text => `postgres:v1:sha256:${digest(text)}`;
@@ -18,15 +18,8 @@ export async function templateSourceWrites(changes, readDocument) {
       files.set(path, { original, document: original === null ? { page: 'contact' } : JSON.parse(original) });
     }
     const file = files.get(path);
-    const values = edit.site === null ? file.document : { ...file.document.content };
-    const assigned = values[definition.key] ?? null;
-    if (assigned !== edit.previous) throw new Error('A requirement changed since staging. Review the current source before publishing.');
-    if (edit.value === null) delete values[definition.key];
-    else values[definition.key] = edit.value;
-    if (edit.site !== null) {
-      if (Object.keys(values).length) file.document.content = values;
-      else delete file.document.content;
-    }
+    if (templateSourceValue(file.document, edit) !== edit.previous) throw new Error('A requirement changed since staging. Review the current source before publishing.');
+    file.document = withTemplateSourceValue(file.document, edit);
   }
   return files;
 }

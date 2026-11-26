@@ -13,7 +13,7 @@ import { parseCoveragePolicies } from '../src/domain/requirementCoveragePolicies
 import { validateProductCatalog } from '../src/domain/requirementProductCatalog.mjs';
 import { validateApplicationCatalog } from '../src/domain/requirementApplicationCatalog.mjs';
 import { pricingFormulas } from '../src/domain/pricingFormulas.mjs';
-import { requirementPageSections, validateRequirementOutcomeCondition, validateRequirementPageAssignments } from '../src/domain/requirementPagePresentation.mjs';
+import { isRequirementImage, requirementPageSections, validateRequirementOutcomeCondition, validateRequirementPageAssignments } from '../src/domain/requirementPagePresentation.mjs';
 import path from 'node:path';
 
 const root = 'requirements';
@@ -442,8 +442,16 @@ try {
 const usedContent = new Set();
 const contentReferences = read(`${root}/global/content-references.json`);
 const useContent = (where, key) => { if (key === undefined) return; if (!content.has(key)) fail(where, `content ${key} does not exist`); usedContent.add(key); usedContent.add(canonicalContentKey(key, contentReferences)); };
-const checkImage = (where, image) => {
-  if (!image || typeof image.src !== 'string' || !/^(\/(?!\/)|https:\/\/)/.test(image.src) || typeof image.alt !== 'string' || !image.alt.trim()) { fail(where, 'image must provide a source and alternative text'); return; }
+const contentInventoryFile = `${root}/global/content-inventory.json`;
+const { placements, exclusions } = read(contentInventoryFile);
+for (const group of [...placements, ...exclusions]) {
+  for (const key of group.keys) useContent(contentInventoryFile, key);
+}
+const checkImage = (where, image, assetDirectory) => {
+  if (!isRequirementImage(image, assetDirectory)) {
+    fail(where, assetDirectory ? `image must use an asset from ${assetDirectory} and provide alternative text` : 'image must provide a source and alternative text');
+    return;
+  }
   if (image.src.startsWith('/') && fs.existsSync('public') && !fs.existsSync(path.join('public', image.src.split(/[?#]/)[0]))) fail(where, `image asset does not exist: ${image.src}`);
 };
 if (content.has('insurer.logo')) checkImage('insurer.logo', content.get('insurer.logo'));
@@ -533,7 +541,7 @@ for (const file of list(`${root}/parked`).filter(f => !['pages.json', 'fields.js
     if (!slot.name || !parked.content?.wording?.includes(key)) fail(file, `invalid configurable content slot: ${key}`);
     if (slot.kind && !['image', 'notice', 'notes'].includes(slot.kind)) fail(file, `unknown content slot kind: ${key}`);
     if (slot.kind === 'notes') { try { validatePageNotes(content.get(key)); } catch (error) { fail(file, `${key}: ${error.message}`); } }
-    if (slot.kind === 'image') checkImage(`${file} (${key})`, content.get(key));
+    if (slot.kind === 'image') checkImage(`${file} (${key})`, content.get(key), slot.assetDirectory);
     if (slot.requiredWhen) {
       const { configuration, properties, equals = true } = slot.requiredWhen;
       const definition = requirementRecords.get('configurations').find(row => row.id === configuration);
@@ -694,7 +702,7 @@ for (const site of siteDirs) {
     for (const key of Object.keys(override.content ?? {})) {
       const slot = parkedByPage.get(override.page)?.contentSlots?.[key];
       if (!slot) fail(file, `undeclared configurable content slot: ${key}`);
-      if (slot?.kind === 'image') checkImage(`${file} (${key})`, override.content[key]);
+      if (slot?.kind === 'image') checkImage(`${file} (${key})`, override.content[key], slot.assetDirectory);
     }
     useContent(file, override.note);
     for (const key of Object.values(override.notes ?? {})) useContent(file, key);

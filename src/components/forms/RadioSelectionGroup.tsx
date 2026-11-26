@@ -50,7 +50,7 @@ export default function RadioSelectionGroup({
               size="small"
               sx={{ p: 0 }}
             />
-            <Box component="span" className="SelectionGroup-label" sx={{ fontSize: "0.875rem", flex: 1 }}>
+            <Box component="span" className="SelectionGroup-label" sx={{ flex: 1 }}>
               {option.label}
             </Box>
             {renderOptionEnd?.(option.value)}

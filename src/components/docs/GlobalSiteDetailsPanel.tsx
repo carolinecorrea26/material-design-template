@@ -259,7 +259,7 @@ export default function GlobalSiteDetailsPanel({
   return (
     <Stack spacing={4}>
       <Box>
-        <Typography variant="h5" sx={{ fontWeight: 800, mb: 1 }}>
+        <Typography variant="h5" sx={{ mb: 1 }}>
           Global Site Details
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 1, maxWidth: 920 }}>
@@ -653,49 +653,49 @@ export default function GlobalSiteDetailsPanel({
               <Box id="flows-subsection">
                 <Stack spacing={3}>
                   <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
+                    <Typography variant="h6" sx={{ mb: 1 }}>
                       {consumerFlow.title}
                     </Typography>
                     <FlowDiagram definition={consumerFlow} />
                   </Box>
                   <Divider />
                   <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
+                    <Typography variant="h6" sx={{ mb: 1 }}>
                       {advisorFlow.title}
                     </Typography>
                     <FlowDiagram definition={advisorFlow} />
                   </Box>
                   <Divider />
                   <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
+                    <Typography variant="h6" sx={{ mb: 1 }}>
                       {resumeFlow.title}
                     </Typography>
                     <FlowDiagram definition={resumeFlow} />
                   </Box>
                   <Divider />
                   <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
+                    <Typography variant="h6" sx={{ mb: 1 }}>
                       {autosaveFlow.title}
                     </Typography>
                     <FlowDiagram definition={autosaveFlow} />
                   </Box>
                   <Divider />
                   <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
+                    <Typography variant="h6" sx={{ mb: 1 }}>
                       {quoteFlow.title}
                     </Typography>
                     <FlowDiagram definition={quoteFlow} />
                   </Box>
                   <Divider />
                   <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
+                    <Typography variant="h6" sx={{ mb: 1 }}>
                       {tpaVerificationFlow.title}
                     </Typography>
                     <FlowDiagram definition={tpaVerificationFlow} />
                   </Box>
                   <Divider />
                   <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
+                    <Typography variant="h6" sx={{ mb: 1 }}>
                       Health Routing
                     </Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
@@ -781,7 +781,7 @@ export default function GlobalSiteDetailsPanel({
                   <Box>
                     <SubsectionHeader
                       title="Parameter Requirements"
-                      variant="subtitle1"
+                      variant="subtitle2"
                       count={urlParameters.length}
                     />
                     <Stack spacing={2}>
@@ -866,7 +866,7 @@ export default function GlobalSiteDetailsPanel({
                   <Box>
                     <SubsectionHeader
                       title="Additional Parameters Identified in New Template Source"
-                      variant="subtitle1"
+                      variant="subtitle2"
                       count={urlParametersAdditional.length}
                     />
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
@@ -963,7 +963,7 @@ export default function GlobalSiteDetailsPanel({
                   <Box>
                     <SubsectionHeader
                       title="Source Review Summary"
-                      variant="subtitle1"
+                      variant="subtitle2"
                       count={urlParameterSourceSummary.length}
                     />
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>

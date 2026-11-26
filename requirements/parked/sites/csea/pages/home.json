@@ -4,5 +4,11 @@
     "home-variant": "hero-image",
     "child-collection-mode": "notice-only",
     "form-template": "single"
+  },
+  "content": {
+    "home.hero.image": {
+      "src": "/images/heroes/family-at-home.png",
+      "alt": "Two parents reading with their child at home"
+    }
   }
 }
