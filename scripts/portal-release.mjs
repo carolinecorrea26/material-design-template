@@ -236,7 +236,9 @@ try {
     case 'editor-dev':
       localEditorDatabase();
       process.env.VITE_PORTAL_DATABASE_ENABLED = 'true';
-      run('netlify', ['dev', '--offline', '--command', 'npm run dev:catalog -- --port 5173 --strictPort', '--target-port', '5173', '--no-open']);
+      // Finish the catalog build before Netlify's framework readiness timer starts.
+      run('npm', ['run', 'catalog:build']);
+      run('netlify', ['dev', '--offline', '--command', 'npm exec --offline -- vite --port 5173 --strictPort', '--target-port', '5173', '--no-open']);
       break;
     case 'editor-hosted':
       await withHostedDatabase(db => runEditorQueue(db, true));
