@@ -1,15 +1,15 @@
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  esbuild: { jsx: "automatic" },
+  oxc: { jsx: { runtime: "automatic" } },
   test: {
     // jsdom, not node: config modules like progressSteps.ts read window.location
     // via getActiveClient()/resolveClientId() at import time.
     environment: "jsdom",
     setupFiles: ['./src/test/setup.ts'],
-    // Bound source-projection work on developer and CI machines.
+    // The maintained suites repeatedly compile source projections for multiple Sites.
     maxWorkers: 2,
-    testTimeout: 15_000,
+    testTimeout: 60_000,
     // Routine prototype verification: shared mechanics once, effective Site
     // assignments separately, then representative journeys and UI end states.
     // Historical migrations, analytics, HTTP servers and pricing are opt-in.

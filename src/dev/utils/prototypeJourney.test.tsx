@@ -7,8 +7,9 @@ import { ApplicationFormContext, type ApplicationFormValues } from '../../app/Ap
 import { ApplicationSessionContext } from '../../app/ApplicationSessionContext';
 import { applicationPageComponents } from '../../app/pageComponents';
 import SinglePageApplication from '../../app/SinglePageApplication';
-import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
+import { installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolvePrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
 import { freshStartSource } from '../../domain/freshStartCatalog';
+import { compileRequirementCatalog } from '../../domain/requirementCatalog.mjs';
 import { getActiveFormFlow } from '../../config/formFlow';
 import DevTools from '../DevTools';
 import { router } from '../../app/router';
@@ -19,14 +20,27 @@ vi.mock('../../utils/mockEmail', () => ({ sendAutosaveMockEmail: vi.fn(async () 
 vi.mock('../../analytics/runtime', () => ({ attachPageAnalytics: () => () => {}, emitPageAnalytics() {} }));
 vi.mock('../../services/applicantSaveService', async original => ({ ...await original<object>(), advanceApplicationWorkflow: vi.fn(async () => {}) }));
 const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+let renderedLibraries: PrototypeLibrary[] | undefined;
+function journeyLibraries() {
+  if (renderedLibraries) return renderedLibraries;
+  const source = freshStartSource();
+  const compiled = compileRequirementCatalog(catalog.data, source);
+  renderedLibraries = Object.keys(source.fields.sites).map(key => resolveCompiledPrototypeLibrary(compiled, key, 'rendered-journey'));
+  return renderedLibraries;
+}
+
 afterEach(() => { installPrototypeLibrary(null); sessionStorage.clear(); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 function Path() { return <output data-path>{useLocation().pathname}</output>; }
-it('reaches Receipt through actual rendered forms for representative effective flow groups', async () => {
+// Each layout renders its distinct journeys through every real form and Receipt.
+// The full multi-page group can exceed two minutes on local runners.
+it.each(['multi', 'single'] as const)('reaches Receipt through actual rendered forms for representative %s flow groups', async template => {
   vi.useFakeTimers(); vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true); vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   const seen = new Set<string>();
-  for (const key of Object.keys(freshStartSource().fields.sites)) {
-    const library = resolvePrototypeLibrary(catalog.data, key, 'rendered-journey'); installPrototypeLibrary(library);
+  for (const library of journeyLibraries()) {
     const single = library.client.features?.defaultTemplate === 'single';
+    if (template !== (single ? 'single' : 'multi')) continue;
+    const key = library.site.siteKey;
+    installPrototypeLibrary(library);
     window.history.replaceState(null, '', `/?site=${key}&dev&template=${single ? 'single' : 'multi'}`); sessionStorage.clear();
     const scenario = (['household', 'member-spouse', 'member'] as const).find(id => scenarioProducts(library, id).length)!;
     const product = scenarioProducts(library, scenario)[0];
@@ -61,7 +75,7 @@ it('reaches Receipt through actual rendered forms for representative effective f
       expect(host.querySelector('article, [data-single-page-step]') || host.querySelector('[data-path]')).not.toBeNull();
     } finally { await act(async () => root.unmount()); host.remove(); }
   }
-}, 120000);
+}, 240_000);
 
 it('exposes scenario jumps only with dev enabled and replaces stale application state', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);

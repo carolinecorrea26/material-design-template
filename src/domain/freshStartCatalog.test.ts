@@ -390,7 +390,7 @@ describe("fresh-start reviewed page ownership", () => {
     source.fields.sitePages!.example.eligibility = { page: 'eligibility', content: wording, configurations: { 'child-collection-mode': 'notice-only' } };
     const data = withoutReviewedRecords();
     data.sites.push({ ...data.sites.find(site => site.key === 'asce')!, key: 'example', id: 'example' });
-    const compiled = compileRequirementCatalog(data, source);
+    const compiled = compileRequirementCatalog(data, source, undefined, ['asce', 'example']);
     const base = resolvePrototypeLibrary(withoutReviewedRecords(), 'asce', 'eligibility-copy-default');
     expect(base.content.pages.eligibility?.sectionNotes?.selfEligibility).toBe('');
     const example = buildPrototypeContent(compiled, { ...base.site, ...compiledConfiguration(compiled, 'example') });
@@ -407,16 +407,16 @@ describe("fresh-start reviewed page ownership", () => {
     for (const key of ['eligibility.breadcrumb', 'eligibility.loading', 'eligibility.verification.method-intro', 'validation.page.ineligible', 'navigation.next']) {
       const invalid = structuredClone(source);
       invalid.fields.sitePages!.example.eligibility = { page: 'eligibility', content: { [key]: source.content[key] } };
-      expect(() => compileRequirementCatalog(data, invalid), key).toThrow(`Undeclared Site content slot: eligibility/${key}`);
+      expect(() => compileRequirementCatalog(data, invalid, 'example'), key).toThrow(`Undeclared Site content slot: eligibility/${key}`);
     }
     const blank = structuredClone(source);
     (blank.fields.sitePages!.example.eligibility as { content: Record<string, unknown> }).content['eligibility.note.children'] = ' ';
-    expect(() => compileRequirementCatalog(data, blank)).toThrow('Missing enabled content: example/eligibility/eligibility.note.children');
+    expect(() => compileRequirementCatalog(data, blank, 'example')).toThrow('Missing enabled content: example/eligibility/eligibility.note.children');
     blank.pages.eligibility.contentSlots!['eligibility.note.children'].requiredWhen!.equals = 'unsupported';
-    expect(() => compileRequirementCatalog(data, blank)).toThrow('Invalid conditional content requirement: eligibility/eligibility.note.children');
+    expect(() => compileRequirementCatalog(data, blank, 'example')).toThrow('Invalid conditional content requirement: eligibility/eligibility.note.children');
     const malformed = structuredClone(source);
     (malformed.fields.sitePages!.example.eligibility as { content: Record<string, unknown> }).content['eligibility.note.self'] = [];
-    expect(() => compileRequirementCatalog(data, malformed)).toThrow('Invalid Site content value: eligibility.note.self');
+    expect(() => compileRequirementCatalog(data, malformed, 'example')).toThrow('Invalid Site content value: eligibility.note.self');
   });
 
   it('isolates effective Eligibility participation and collection overrides in synthetic assignments', () => {

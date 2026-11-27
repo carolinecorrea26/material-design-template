@@ -190,7 +190,12 @@ describe('fresh-start effective journey acceptance', () => {
   it('recompiles authored records idempotently without superseded captured product/application records', () => {
     const projected = freshStartLibraryData(journeyCatalog.data);
     const compiled = freshStartLibraryData(projected);
-    for (const table of ['configurationDefinitions', 'configurationValues', 'riders', 'productRiders', 'eligibilityConstraints'] as const) { const different = compiled[table].filter(row => JSON.stringify(row) !== JSON.stringify(projected[table].find(original => original.id === row.id))); expect(different, JSON.stringify(different.slice(0, 1))).toEqual([]); }
+    for (const table of ['configurationDefinitions', 'configurationValues', 'riders', 'productRiders', 'eligibilityConstraints'] as const) {
+      const originals = new Map(projected[table].map(row => [row.id, JSON.stringify(row)]));
+      expect(originals.size, table).toBe(projected[table].length);
+      const different = compiled[table].filter(row => JSON.stringify(row) !== originals.get(row.id));
+      expect(different, JSON.stringify(different.slice(0, 1))).toEqual([]);
+    }
   });
   it('fails closed on invalid authored versions or missing non-GI question assignments', () => {
     const source = syntheticJourneySource(), p = journeyAssignment(source, 'example', 'li-term');

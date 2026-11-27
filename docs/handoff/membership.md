@@ -6,7 +6,7 @@ Page key: `membership`. Entry point: [Membership.tsx](../../src/pages/Membership
 
 | Review section | Implementation |
 | --- | --- |
-| Introduction and help | Shared page header and [MembershipHelp](../../src/components/membership/MembershipHelp.tsx), including its actual help/calculator drawers |
+| Introduction and help | Shared page header with Membership topics from the [shared contextual help](../../src/content/helpContent.tsx) |
 | Membership status | [MembershipStatus](../../src/components/membership/MembershipStatus.tsx): question, association selection and ineligibility feedback |
 | Member information | [MemberInformation](../../src/components/membership/MemberInformation.tsx): configured name/contact fields |
 | Additional membership information | [AdditionalMembershipInformation](../../src/components/membership/AdditionalMembershipInformation.tsx): professional/member identifiers and conditional information |
@@ -26,6 +26,6 @@ Review the `rule-membership-*` rules, `rule-persistence-membership-starts-autosa
 - Preserve the selected association and dependent follow-up visibility. Unresolved URL-driven association context prevents continuation as defined by the page.
 - Preserve configured member/non-member gating and WAEPA answer clearing when membership changes.
 - AMA continues through the normal form flow. The removed AMA record-lookup dialog and extra DOB step must not be reintroduced from historical lookup documentation.
-- Verify standard member/non-member, association selector, AMA physician/spouse and WAEPA new/current/associate variants using the linked review examples. Required fields and help drawers use the actual shared components.
+- Verify standard member/non-member, association selector, AMA physician/spouse and WAEPA new/current/associate variants using the linked review examples. Required fields and contextual help use the shared components.
 
 Relevant regression references: [basic collection](../../src/pages/Membership.basicCollection.test.tsx), [lookup-removal behavior](../../src/pages/Membership.lookup.test.tsx), and [page tests](../../src/pages/Membership.test.tsx). Section examples do not certify every Site variant or full navigation/accessibility acceptance; use the complete page and applicable Site configuration for final acceptance.

@@ -105,8 +105,9 @@ Library/prototype/Storybook parity. Run focused tests for affected behavior;
 `catalog:check` also rejects missing display names and defaults outside authored options.
 
 The prior SQL migrations, Supabase adapter and Postgres verification scripts were archived
-in the `redesignv6` refactor and removed from the working tree. They remain in git at
-tag `archive/sql-postgres-v5`. Migration exports under `src/migration` remain only as
+in the `redesignv6` refactor. The last snapshot before their removal is
+[commit `b6276f9`](https://github.com/carolinecorrea26/material-design-template/tree/b6276f9b262b8c03cf775778103f40a0a673bf12/supabase).
+Migration exports under `src/migration` remain only as
 historical fixtures until the requirements refactor replaces them. Local startup does
 not generate or validate those migration fixtures. `mock:seed` generates operational
 examples only and does not overwrite the shared JSON catalog.
@@ -123,7 +124,10 @@ Business-rule reviews have their own acceptance checkpoints.
 The model, naming and layering rules are in the
 [requirements specification](docs/requirements-spec/README.md); explicitly requested
 changes are recorded in [`requirements/changelog.json`](requirements/changelog.json)
-and shown in Admin Center. `golden/` holds reference snapshots for comparison, not a target.
+and shown in Admin Center. `golden/` retains historical reference snapshots.
+Use `npm run golden:compare` to report matching, changed, missing and historical-only
+Sites. `npm run golden:check` requires every current Site to match its recorded
+baseline. Use the fresh-start suite to verify current Site behavior.
 
 ## Prototype verification
 
@@ -197,7 +201,7 @@ Use a typed CSF meta with the actual `component`, a short `parameters.docs.descr
 
 Application form fields use **FieldRenderer** with their authored field definitions and React Hook Form control. Components whose values are owned by a parent can use **ControlledFieldRenderer**, a small adapter to the same renderer. Input primitives such as RadioSelectionGroup are implementation details of the renderer. Presentation controls such as the monthly/annual display switch and documentation filters do not collect application answers.
 
-The standard Docs addon is not installed: the registry returned HTTP 403 when installing `@storybook/addon-docs` 10.5. The CSF descriptions are in place, but a generated Docs tab requires that official addon. There is no separate custom documentation renderer.
+Storybook uses CSF descriptions and the repository review tables. A generated Docs tab requires the official `@storybook/addon-docs` package.
 
 ## Storybook deployment
 

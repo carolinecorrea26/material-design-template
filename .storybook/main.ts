@@ -5,6 +5,7 @@ const config: StorybookConfig = {
     "../src/components/!(admin|docs)/**/*.stories.@(js|jsx|mjs|ts|tsx)",
     "../src/components/admin/LogoUploadField.stories.tsx",
     "../src/app/RoutePage.stories.tsx",
+    "../src/app/SinglePageApplication.stories.tsx",
     "../src/docs/ReusableComponents.stories.tsx",
     "../src/docs/foundations/*.stories.tsx"
   ],

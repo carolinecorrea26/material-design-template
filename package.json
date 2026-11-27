@@ -24,6 +24,7 @@
     "test:source-propagation": "vitest run src/domain/fieldSourceParity.test.tsx src/domain/ruleTemplates.test.ts",
     "golden:write": "node scripts/golden-effective-sites.mjs --write",
     "requirements:check": "node scripts/check-requirements.mjs",
+    "golden:compare": "node scripts/golden-effective-sites.mjs --compare",
     "golden:check": "node scripts/golden-effective-sites.mjs --check",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "npm run catalog:check && storybook build",
@@ -70,13 +71,13 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-hook-form": "^7.72.0",
-    "react-router-dom": "^7.13.2"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.0",
     "@eslint/js": "^9.39.4",
-    "@storybook/addon-a11y": "^10.5.0",
-    "@storybook/react-vite": "^10.5.0",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
     "@types/node": "^24.12.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -84,13 +85,18 @@
     "eslint": "^9.39.4",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
-    "eslint-plugin-storybook": "^10.5.0",
+    "eslint-plugin-storybook": "^10.6.9",
     "globals": "^17.4.0",
     "jsdom": "^30.0.1",
-    "storybook": "^10.5.0",
+    "storybook": "^10.6.9",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.57.0",
-    "vite": "^8.0.1",
-    "vitest": "^3.2.7"
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@storybook/react-vite": {
+      "@joshwooding/vite-plugin-react-docgen-typescript": "0.9.1"
+    }
   }
 }

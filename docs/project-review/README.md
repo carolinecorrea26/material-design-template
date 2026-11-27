@@ -89,7 +89,7 @@ The package covers **147 SQL tables**, **141 generic collections**, **100 Librar
 
 ## Evidence boundaries
 
-The PostgreSQL dictionary was captured at 2026-10-13T05:14:02.048Z. Migration filename lists and modification times match that evidence; current migration hashes are recorded in inventory.json, but the prior capture did not record hashes. This pass did not rerun or apply database migrations. The prior ASCE test result is 139 focused tests passed; the broad regression result and its repaired failure are documented in [ASCE setup](../asce-database-setup.md).
+The PostgreSQL dictionary was captured at 2026-10-13T05:14:02.048Z. Migration filename lists and modification times match that evidence; current migration hashes are recorded in inventory.json, but the prior capture did not record hashes. This pass did not rerun or apply database migrations. The prior ASCE test result is 139 focused tests passed; the broad regression result and its repaired failure are documented in [ASCE setup at the archived revision](https://github.com/carolinecorrea26/material-design-template/blob/b6276f9b262b8c03cf775778103f40a0a673bf12/docs/asce-database-setup.md).
 
 Current TypeScript contracts are inspected directly with the compiler API. SQL-only RPC contracts are recorded explicitly. Both current detached reviewed and operational exports are inspected; application recovery files, credentials and user saved records are excluded. Static candidate detection cannot prove all references embedded in arbitrary JSON or expressions. The full model still needs per-surface decisions and tests.
 
@@ -115,7 +115,7 @@ This closes the test/register/reference cleanup. The six missing component examp
 
 [Profile components](profile-component-review.md) follows the shared review contract with frame/section ownership, field and policy behavior, seven whole-page scenarios and optional standalone section examples. ProfileSections is the production content owner; the page retains application rules and advisor navigation. Shared controls carry their canonical review forward. Profile wording/layout and Site-wide visual/accessibility acceptance remain open.
 
-Profile reuse follow-through: physician addresses now share AddressFields using explicit mappings, and member/spouse personal fields share ProfilePersonalInformation with independent bindings. Canonical examples and the [Profile review](profile-component-review.md#reuse-follow-through) record the change.
+Profile reuse follow-through: physician addresses now share AddressFields using explicit mappings, and member/spouse personal fields share ProfilePersonalInformation with independent bindings. Canonical examples and the [Profile review](profile-component-review.md#composition-in-page-order) record the change.
 
 ## October 28 Review page preparation
 

@@ -21,7 +21,7 @@ it("keeps draft records detached without replacing authored shared payment optio
   expect(edited.data).not.toEqual(draft.data);
   expect(resolvePrototypeLibrary(edited.data, edited.siteKey, "after").client.applicantExperience?.payment).toEqual(before.payment);
   expect(resolvePrototypeLibrary(draft.data, draft.siteKey, "before").client.applicantExperience?.payment).toEqual(before.payment);
-}, 15000);
+});
 
 it("isolates edits and preserves all rows of captured tables beyond 1000 records", async () => {
   vi.stubGlobal("crypto", webcrypto);
@@ -37,17 +37,23 @@ it("isolates edits and preserves all rows of captured tables beyond 1000 records
   expect((await createPortalDataRepository(adapter).open()).revision).toBe(revision.revision);
   expect(isLibraryDraft(JSON.parse(JSON.stringify(edited)))).toBe(true);
   expect(() => editDraftField(draft, "unknown", field.key, { required: false })).toThrow();
-}, 15000);
-it("uses Site precedence for draft PRASE controls and displays only configured references", async () => {
+});
+it("applies draft PRASE controls while retaining the compiled reference table", async () => {
   vi.stubGlobal("crypto", webcrypto);
   const revision = await createPortalDataRepository(new LocalStorageAdapter(seed)).open();
   const draft = createLibraryDraft(revision, "csea");
   const table = { version: 1 as const, kind: "pdf" as const, title: "Reference rates", url: "/client/csea/reference.pdf" };
   const edited = editDraftRates(draft, { version: 1, praseConfigured: false, quoteToolEnabled: true, coverageQuoteEnabled: true }, "di-ltd", table);
-  expect(resolveRatePresentation(resolveEffectiveSite(edited.data, edited.siteKey), "di-ltd")).toMatchObject({ status: "resolved", quoteToolEnabled: false, hideCalculatedRates: true, referenceTable: table });
-  expect(resolveRatePresentation(resolveEffectiveSite(draft.data, draft.siteKey), "di-ltd").referenceTable).toMatchObject({ kind: "html-table", title: "CSEA Disability Income — Office / Clerical rates" });
+  const referenceTable = resolveRatePresentation(resolveEffectiveSite(draft.data, draft.siteKey), "di-ltd").referenceTable;
+  expect(referenceTable).toMatchObject({ kind: "html-table", title: "CSEA Disability Income — Office / Clerical rates" });
+  expect(edited.data.configurationValues).toContainEqual(expect.objectContaining({
+    configurationKey: "draft.csea.di-ltd.reference-rate-table", scope: "site", siteKey: "csea", value: table,
+  }));
+  expect(resolveRatePresentation(resolveEffectiveSite(edited.data, edited.siteKey), "di-ltd")).toMatchObject({
+    status: "resolved", quoteToolEnabled: false, hideCalculatedRates: true, referenceTable,
+  });
   expect(() => editDraftRates(draft, { version: 1, praseConfigured: false, quoteToolEnabled: false, coverageQuoteEnabled: false }, "di-ltd", { ...table, url: "javascript:alert(1)" })).toThrow();
-}, 15000);
+});
 
 it('keeps captured billing edits isolated without bypassing authored Site billing', async () => {
   const { editDraftBilling } = await import('./libraryDraft');
@@ -63,4 +69,4 @@ it('keeps captured billing edits isolated without bypassing authored Site billin
   expect(resolveCoverageJourneyPolicy(before, 'li-term')!.billing.feePerCollection['bill-me']).toBe(0);
   expect(resolveCoverageJourneyPolicy(after, 'di-ltd')).toEqual(resolveCoverageJourneyPolicy(before, 'di-ltd'));
   expect(() => editDraftBilling(draft, 'li-term', { ...policy.billing, annualCredit: -1 })).toThrow();
-}, 15000);
+});

@@ -13,6 +13,8 @@ They do not describe current behavior. For current work see:
 - [Portal Library acceptance criteria](../portal-library-acceptance.md)
 
 Some links inside these reports point to files removed in earlier cleanups (Postgres
-validation outputs, schema audits); those are recoverable from git tag `archive/sql-postgres-v5`.
+validation outputs, schema audits). See the
+[pre-cleanup revision](https://github.com/carolinecorrea26/material-design-template/tree/b6276f9b262b8c03cf775778103f40a0a673bf12)
+for the files available at that point.
 The generator scripts for these reports (`audit-active-sites.mjs`,
 `review-active-site-adoption.mjs`, `write-canonical-report.py`) were retired.
