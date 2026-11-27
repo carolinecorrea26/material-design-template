@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it } from 'vitest';
-import { installPrototypeLibrary, resolvePrototypeLibrary, getRelatedPrototypeLibrary, getPrototypeLibrary } from './prototypeLibrary';
-import { freshStartSource } from './freshStartCatalog';
+import { installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolvePrototypeLibrary, getRelatedPrototypeLibrary, getPrototypeLibrary } from './prototypeLibrary';
+import { freshStartSource, withFreshStartCatalog } from './freshStartCatalog';
+import { compileApplicationSiteIdentities } from './requirementApplicationCatalog.mjs';
+import { getPageDefinitions } from '../config/pages';
+import { resolveClientPages } from '../config/resolvers/resolveClientPages';
+import { getLibraryPages } from '../pages/admin/library/libraryInspection';
+import type { SharedCatalog } from '../persistence/sharedCatalog';
 import { applicationUnderwriting } from './coverageRuntime';
 import { coverageUnlocksPage, libraryFlowContext, resolvePageParticipation, siteFlowContext } from '../config/flowGates';
 import { possibleProductHealthPages } from './coverageJourneyUnderwriting';
@@ -13,8 +18,35 @@ import { getOrderedDecisionEntries } from '../utils/coverageDecisions';
 import { getMockEmailSamples } from '../utils/mockEmail';
 import { journeyAssignment } from '../migration/freshStartJourneyFixtures';
 
-const data = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data;
+const data = (JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as SharedCatalog).data;
 afterEach(() => { installPrototypeLibrary(null); sessionStorage.clear(); });
+
+it('resolves canonical cross-Site page participation after compiling only the startup Site', () => {
+  const siteScope = ['asce', 'ama-gi', 'waepa'];
+  const retained = {
+    ...data,
+    sites: data.sites.filter(site => site.key !== 'ama-gi'),
+    sitePages: data.sitePages.map(row => row.siteKey === 'ama-gi' && row.pageKey === 'payment'
+      ? { ...row, requirement: 'required' as const, position: 999 } : row),
+  };
+  const identities = compileApplicationSiteIdentities(retained, freshStartSource(), undefined, siteScope);
+  const full = withFreshStartCatalog(retained, undefined, siteScope);
+  const selected = withFreshStartCatalog(identities, 'asce', siteScope);
+  const active = resolveCompiledPrototypeLibrary(selected, 'asce', 'startup-scope');
+  installPrototypeLibrary(active);
+
+  const expected = resolveCompiledPrototypeLibrary(full, 'ama-gi', 'startup-scope');
+  const related = getRelatedPrototypeLibrary('ama-gi')!;
+  expect(related.pages).toEqual(expected.pages);
+  expect(getPageDefinitions('ama-gi')).toEqual(expected.pages.map(page => page.definition));
+  expect(resolveClientPages(related.client, 'ama-gi').find(page => page.id === 'payment')?.effective.included).toBe(false);
+  expect(getLibraryPages('effective', 'ama-gi').map(page => page.id)).not.toContain('payment');
+  expect(getLibraryPages('global', 'ama-gi').map(page => page.id)).toContain('payment');
+  expect(getRelatedPrototypeLibrary('waepa-standard')).toBe(getRelatedPrototypeLibrary('waepa'));
+  expect(getRelatedPrototypeLibrary('nso')).toBeNull();
+  expect(getPrototypeLibrary()).toBe(active);
+});
+
 it('keeps WAEPA Library reachability aligned with actual health routing while another Site is installed', () => {
   const asce = resolvePrototypeLibrary(data, 'asce', 'routing-authority');
   const waepa = resolvePrototypeLibrary(data, 'waepa', 'routing-authority');

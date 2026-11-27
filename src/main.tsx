@@ -50,7 +50,7 @@ async function start() {
     const siteKey = admin ? sourceSite : params.get('buildSite') ?? sessionStorage.getItem('previewBuildSite') ?? sourceSite;
     installPrototypeLibrary(validatePrototypeEnvelope(await mockRequest('/prototype/library', { siteKey }), siteKey));
   } else {
-    const compiled = withFreshStartCatalog(data, undefined, catalog.siteScope);
+    const compiled = withFreshStartCatalog(identities, sourceSite, catalog.siteScope);
     installPrototypeLibrary(resolveCompiledPrototypeLibrary(compiled, sourceSite, catalog.revision));
   }
   if (window.location.pathname.includes('/admin-center/tutorial-preview/')) {

@@ -2,8 +2,7 @@ import navigation from '../../../requirements/global/navigation.json';
 import type { PageId } from "../../types";
 import type { ClientConfig, ClientPageRequirement } from "../clients/types";
 import { getPageDefinitions, getPageTitle, getPageNavTitle } from "../pages";
-import { getPrototypeLibrary } from "../../domain/prototypeLibrary";
-import { resolvePageCatalog } from "../../domain/pageCatalog";
+import { getPrototypeLibrary, getPrototypePageCatalog } from "../../domain/prototypeLibrary";
 import { canonicalSiteKey } from "../../domain/siteIdentity.mjs";
 import { formFlow } from "../formFlow";
 import { progressSteps, HEALTH_PAGE_IDS } from "../progressSteps";
@@ -239,7 +238,7 @@ export function resolvePageVisibility(
 /** Resolves every registered page's Global → Override → Effective state for the given client. */
 export function resolveClientPages(client: ClientConfig, siteKey?: string): ResolvedPage[] {
   const library = getPrototypeLibrary();
-  const saved = library ? resolvePageCatalog(library.pageData, siteKey ?? (client.id === library.client.id ? library.site.siteKey : canonicalSiteKey(client.id))) : null;
+  const saved = getPrototypePageCatalog(siteKey ?? (library?.client.id === client.id ? library.site.siteKey : canonicalSiteKey(client.id)));
   const pageClient = saved ? { ...client, pages: { participationSource: "sitePages" as const, requirements: Object.fromEntries(saved.map(page => [page.key, page.requirement ?? "none"])) } } : client;
   const globalPages = getGlobalPages();
   const byId = new Map(globalPages.map(page => [page.id, page]));

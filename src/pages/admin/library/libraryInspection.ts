@@ -2,8 +2,7 @@ import { getFieldInventory } from "../../../config/fields/inspectionInventory";
 import { getApplicableSiteRules } from "../../../content/docs/siteRules";
 import { resolveSiteCoverage, resolveSitePages } from "../../../data";
 import { getFlowGateDefinition, coverageUnlocksPage, siteFlowContext } from "../../../config/flowGates";
-import { getPrototypeLibrary } from "../../../domain/prototypeLibrary";
-import { resolvePageCatalog } from "../../../domain/pageCatalog";
+import { getPrototypeLibrary, getPrototypePageCatalog, getRelatedPrototypeLibrary } from "../../../domain/prototypeLibrary";
 import { getPageCategory } from "../../../config/resolvers/resolveClientPages";
 import { getHostingAssociationForSite } from "../../../data";
 import type { LibraryScope } from "./LibraryScope";
@@ -57,8 +56,10 @@ export function getLibraryFieldIds(scope: LibraryScope, siteId: string): Set<str
 /** A Site cannot reach a gated page when none of its enabled products unlock it. */
 export function getLibraryPages(scope: LibraryScope, siteId: string) {
   const library = getPrototypeLibrary();
-  if (library) return resolvePageCatalog(library.pageData, scope === "global" ? undefined : siteId)
-    .filter(page => page.definition.flow !== "internal" && (scope === "global" || page.enabled)).map(page => page.definition);
+  if (library) {
+    const pages = scope === "global" ? getPrototypePageCatalog() : getRelatedPrototypeLibrary(siteId)?.pages;
+    return (pages ?? []).filter(page => page.definition.flow !== "internal" && page.enabled).map(page => page.definition);
+  }
   const orderedLibraryPages = getOrderedLibraryPages();
   if (scope === "global") return orderedLibraryPages;
   const routing = siteFlowContext(siteId);
