@@ -139,7 +139,7 @@ scenario within a file. Run
 `npm run test:fresh-start` explicitly for model boundary changes listed in
 [the repository instructions](AGENTS.md#checks-and-reporting).
 
-`npm test` (also `npm run test:all`) runs the focused prototype suite: shared rules
+`npm test` runs the focused prototype suite: shared rules
 and inheritance, effective Site configuration, representative
 member/spouse/child product journeys, invalid inputs, and Review/signing/Receipt
 end states. Shared mechanics run once; Site-specific checks cover actual overrides.

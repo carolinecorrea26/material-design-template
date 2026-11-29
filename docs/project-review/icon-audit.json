@@ -154,13 +154,6 @@
         },
         {
           "icon": "ArrowForwardRounded",
-          "file": "src/components/docs/GlobalSiteDetailsPanel.tsx",
-          "line": 17,
-          "scope": "development-and-reference",
-          "used": true
-        },
-        {
-          "icon": "ArrowForwardRounded",
           "file": "src/components/forms/Button.stories.tsx",
           "line": 4,
           "scope": "examples-and-tests",
@@ -1267,13 +1260,6 @@
     {
       "icon": "OpenInNewRounded",
       "usages": [
-        {
-          "icon": "OpenInNewRounded",
-          "file": "src/components/docs/ClientSiteDetailsPanel.tsx",
-          "line": 5,
-          "scope": "development-and-reference",
-          "used": true
-        },
         {
           "icon": "OpenInNewRounded",
           "file": "src/components/forms/Links.stories.tsx",
