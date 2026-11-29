@@ -61,7 +61,7 @@
       "sha256": "1f56db501f08890e59a1b288bdd88e365621a294721acfb4ef36c1f913d75f5c"
     },
     "signature": {
-      "path": "tutorials/advisor-current/signature.png",
+      "path": "prototype/docusign.png",
       "caption": "The existing DocuSign member signing screen from the current-template references.",
       "source": "current template/docusign.png",
       "sha256": "367e3c292dca13c208dce84347a4a307aec0723f2e6a935949da945563464c1f"

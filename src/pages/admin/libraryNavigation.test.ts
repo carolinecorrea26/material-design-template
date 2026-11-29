@@ -12,15 +12,24 @@ import AccessibilityWorkspace from "./AccessibilityWorkspace";
 import { accessibilityCriteria } from "../../content/docs/accessibility";
 import MockEmailPreview from "../MockEmailPreview";
 import BrowseTable from "../../components/docs/BrowseTable";
-import { readLibraryCatalog, readLibraryIdentities, type LibraryCatalog } from "../../services/libraryCatalogService";
+import { projectLibraryCatalog, readLibraryCatalog, readLibraryIdentities, type LibraryCatalog } from "../../services/libraryCatalogService";
 
 import { analyticsTagId, type AnalyticsTag } from "../../domain/analytics";
 import { requirementChanges } from "./library/RequirementChangesLibrary";
 import { formulas } from "./library/FormulasLibrary";
 import { applicationFormRows } from "../../domain/applicationForms";
-vi.mock("../../services/libraryCatalogService", () => ({ readLibraryCatalog: vi.fn(), readLibraryIdentities: vi.fn() }));
+vi.mock(import("../../services/libraryCatalogService"), async (importOriginal) => ({
+  ...await importOriginal(),
+  readLibraryCatalog: vi.fn(),
+  readLibraryIdentities: vi.fn(),
+}));
 const savedTag: AnalyticsTag = { id: analyticsTagId("eligibility", "field", "stored-test"), elementKey: "stored-test", pageId: "eligibility", label: "Stored analytics control", kind: "field", events: ["change"], sites: ["waepa"], status: "proposed", trigger: "change", permittedProperties: ["siteKey"], description: "Stored description", source: "prototype-definition", sourceFile: "test", condition: "Child selected", adobe: { mapping: null, status: "not-configured" }, contentsquare: { mapping: null, status: "not-configured" } };
-const catalog: LibraryCatalog = { revision: "test", data: JSON.parse(readFileSync("public/catalog/portal.json", "utf8")).data, analyticsTags: [savedTag] };
+const catalog: LibraryCatalog = {
+  ...JSON.parse(readFileSync("public/catalog/portal.json", "utf8")),
+  revision: "test",
+  analyticsTags: [savedTag],
+};
+const projectedCatalog = projectLibraryCatalog(catalog);
 let root: Root;
 let container: HTMLDivElement;
 beforeEach(() => {
@@ -33,7 +42,7 @@ beforeEach(() => {
     key: (index: number) => [...storage.keys()][index] ?? null,
     get length() { return storage.size; },
   });
-  vi.mocked(readLibraryCatalog).mockReset().mockResolvedValue(catalog);
+  vi.mocked(readLibraryCatalog).mockReset().mockResolvedValue(projectedCatalog);
   vi.mocked(readLibraryIdentities).mockReset().mockResolvedValue(catalog.data);
   vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -41,8 +50,18 @@ beforeEach(() => {
 });
 afterEach(async () => { await act(async () => root.unmount()); container.remove(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 function Location() { return h("output", { "data-location": true }, useLocation().pathname + useLocation().search); }
+async function waitForLibrary(assertReady?: () => void) {
+  await vi.waitFor(async () => {
+    await act(async () => {});
+    const loading = [...container.querySelectorAll('[role="status"]')].some(status =>
+      status.getAttribute('aria-label') === 'Loading page' || status.textContent === 'Loading Library…');
+    expect(loading).toBe(false);
+    assertReady?.();
+  }, { timeout: 15_000 });
+}
 async function render(path: string, element: ReactNode = h(PortalLibrary), route = "/admin-center/library/:domainId?") {
   await act(async () => root.render(h(ThemeProvider, { theme: createAppTheme({ type: "preset", preset: "default" }) }, h(MemoryRouter, { key: path, initialEntries: [path] }, h(Routes, null, h(Route, { path: route, element: h(ApplicationFormProvider, null, element) })), h(Location)))));
+  await waitForLibrary();
 }
 
 it('opens the local Library overview using only Site identities', async () => {
@@ -54,7 +73,6 @@ it('opens the local Library overview using only Site identities', async () => {
 });
 
 it("shows ASCE Pages from the shared catalog with requirements, fields and saved preview routes", async () => {
-  vi.mocked(readLibraryCatalog).mockResolvedValue({ ...JSON.parse(readFileSync("public/catalog/portal.json", "utf8")), revision: "saved-asce" });
   await render("/admin-center/library/pages?scope=effective&site=asce");
   expect([...container.querySelectorAll("th")].map(header => header.textContent)).toEqual(["Page ID", "Flow", "Requirement", "Sections", "Fields", "Components"]);
   expect(container.querySelector('[aria-label="Pages filters"] input')?.getAttribute("type")).toBe("text");
@@ -90,8 +108,11 @@ it("shows field requirements in Validation instead of the field catalog", async 
   expect(container.querySelector('table[aria-label="Validation"]')?.textContent).toContain("required");
 });
 const tab = (label: string) => [...container.querySelectorAll<HTMLElement>('[role="tab"]')].find((element) => element.textContent === label)!;
-async function click(element: HTMLElement) { await act(async () => element.click()); }
-const location = () => container.querySelector("output")!.textContent!;
+async function click(element: HTMLElement) {
+  await act(async () => element.click());
+  await waitForLibrary();
+}
+const location = () => container.querySelector("output[data-location]")!.textContent!;
 async function chooseSite(id: string) {
   const selector = container.querySelector('[aria-label="Site scope selector"]')!;
   await click(selector.querySelector<HTMLElement>('button[aria-label="Open"]')!);
@@ -128,7 +149,7 @@ describe("stored Portal Library navigation", () => {
   });
   it('keeps foundation references and exposes the Storybook component reference in Library', async () => {
     await render('/admin-center/library/themes?site=asce');
-    expect(container.querySelector('a[href*="foundations-design-foundations--foundations"]')).not.toBeNull();
+    expect(container.querySelector('a[href*="foundations-typography--headings"]')).not.toBeNull();
     expect(container.querySelector('a[href*="foundations-icons--icons"]')).not.toBeNull();
     await render('/admin-center/library/accessibility?site=asce');
     expect(container.querySelector('table[aria-label="Accessibility concerns"]')).not.toBeNull();
@@ -203,7 +224,6 @@ describe("stored Portal Library navigation", () => {
   it("shows flow decisions in tables and keeps diagrams hidden", async () => {
     await render("/admin-center/library/flows?site=waepa&view=steps");
     expect(container.querySelector('[aria-label="Flow views"]')).not.toBeNull();
-    expect(container.querySelector('[aria-label="Flow views"]')).not.toBeNull();
     expect(container.querySelector('table[aria-label="Flows"]')).toBeNull();
     expect(container.querySelector('table[aria-label="Flow decisions"]')).not.toBeNull();
     expect(container.querySelector('.react-flow')).toBeNull();
@@ -215,17 +235,17 @@ describe("stored Portal Library navigation", () => {
   it("uses authored flow titles and page references for the selected Site", async () => {
     const saved = structuredClone(catalog);
     saved.data.flows.find(flow => flow.definition.id === "advisor")!.definition.title = "Saved advisor journey";
-    vi.mocked(readLibraryCatalog).mockResolvedValue(saved);
+    vi.mocked(readLibraryCatalog).mockResolvedValue(projectLibraryCatalog(saved));
     await render("/admin-center/library/flows?site=asce&flow=advisor&view=steps");
-    expect(container.querySelector('[aria-label="Flow views"] [aria-selected="true"]')?.textContent).not.toBe("Saved advisor journey");
+    expect(container.querySelector('[aria-label="Flow views"] [aria-selected="true"]')?.textContent).toBe("Advisor-Assisted Flow");
     const references = container.querySelector('table[aria-label="Flow decisions"]')!;
     expect(references.textContent).toContain("Preview");
     expect(references.textContent).not.toContain("Saved advisor journey");
   });
-  it("uses the selected Site's saved Home route for its interactive preview", async () => {
+  it("uses the authored Home route for the selected Site’s interactive preview", async () => {
     const saved = structuredClone(catalog);
-    saved.data.pages.find(page => page.key === "home")!.definition.path = "/";
-    vi.mocked(readLibraryCatalog).mockResolvedValue(saved);
+    saved.data.pages.find(page => page.key === "home")!.definition.path = "/retired-home";
+    vi.mocked(readLibraryCatalog).mockResolvedValue(projectLibraryCatalog(saved));
     await render("/admin-center/library/site-preview?site=asce");
     expect(tab('Overview').getAttribute('aria-selected')).toBe('true');
     expect(container.querySelector('[aria-label="Overview views"] [aria-selected="true"]')?.textContent).toBe('Site preview');
@@ -280,7 +300,6 @@ describe("stored Portal Library navigation", () => {
     expect(container.querySelector('table[aria-label="Validation"]')?.textContent).toContain("Spouse of Physician");
   });
   it("separates saved field definitions from usage and retains Storybook links and authored options", async () => {
-    vi.mocked(readLibraryCatalog).mockResolvedValue({ ...JSON.parse(readFileSync("public/catalog/portal.json", "utf8")), revision: "saved-fields" });
     await render("/admin-center/library/fields?site=all&q=state-province");
     const table = container.querySelector('table[aria-label="Fields"]')!;
     expect([...table.querySelectorAll("thead th")].map(cell => cell.textContent)).toEqual(["Field ID", "Input label", "Input type", "Component", "Keyboard", "Options", "Default option", "Helper text"]);
@@ -322,7 +341,6 @@ describe("stored Portal Library navigation", () => {
     expect(location()).toBe(`/admin-center/library/communications?site=${expectedSite}`);
   });
   it("keeps the requested main tab order for All and a selected Site", async () => {
-    vi.mocked(readLibraryCatalog).mockResolvedValue({ ...JSON.parse(readFileSync("public/catalog/portal.json", "utf8")), revision: "forms-navigation" });
     await render("/admin-center/library/forms");
     expect(tab("Canonical Review")).toBeUndefined();
     expect(tab("Template Standards")).toBeUndefined();
@@ -381,7 +399,6 @@ describe("stored Portal Library navigation", () => {
     expect(container.textContent).toContain("Branding guidelines");
   });
   it('unifies Content and exposes Emails as its own Library domain', async () => {
-    vi.mocked(readLibraryCatalog).mockResolvedValue({ ...JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')), revision: 'unified-content' });
     await render('/admin-center/library/content?site=asce');
     expect(tab('Content').getAttribute('aria-selected')).toBe('true');
     expect(tab('CMS')).toBeUndefined();
@@ -389,9 +406,11 @@ describe("stored Portal Library navigation", () => {
     expect(container.querySelector('label')?.textContent).not.toBe('View');
     expect(container.querySelector('table[aria-label="Content"]')).not.toBeNull();
     await click(tab('Emails'));
-    expect(location()).toContain('/admin-center/library/emails');
-    expect(tab('Emails').getAttribute('aria-selected')).toBe('true');
-    expect(container.querySelector('table[aria-label="Email templates"]')).not.toBeNull();
+    await waitForLibrary(() => {
+      expect(location()).toBe('/admin-center/library/emails?site=asce');
+      expect(tab('Emails').getAttribute('aria-selected')).toBe('true');
+      expect(container.querySelector('table[aria-label="Email templates"]')).not.toBeNull();
+    });
   });
   it('lists the shared redirect component content cases from fresh start', async () => {
     await render('/admin-center/library/validation?site=asce&view=states');
@@ -434,7 +453,6 @@ describe("stored Portal Library navigation", () => {
   });
 
   it("links page components directly to Storybook alongside the Library component reference", async () => {
-    vi.mocked(readLibraryCatalog).mockResolvedValue({ ...JSON.parse(readFileSync("public/catalog/portal.json", "utf8")), revision: "saved-components" });
     await render("/admin-center/library/pages?site=asce&table=pages&q=resume-code");
     const table = container.querySelector('table[aria-label="Pages"]')!;
     expect(tab("Components")).toBeDefined();

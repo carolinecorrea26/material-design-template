@@ -114,6 +114,8 @@ examples only and does not overwrite the shared JSON catalog.
 
 Current architecture review: [project structure and Library review](docs/project-review/README.md).
 Its table counts, SQL dictionaries and relationship diagrams describe the archived schema.
+See the [accessibility implementation checks](docs/project-review/accessibility-implementation.md)
+for shared components and applicant journeys.
 
 ## Requirements (fresh start)
 
@@ -124,10 +126,10 @@ Business-rule reviews have their own acceptance checkpoints.
 The model, naming and layering rules are in the
 [requirements specification](docs/requirements-spec/README.md); explicitly requested
 changes are recorded in [`requirements/changelog.json`](requirements/changelog.json)
-and shown in Admin Center. `golden/` retains historical reference snapshots.
-Use `npm run golden:compare` to report matching, changed, missing and historical-only
-Sites. `npm run golden:check` requires every current Site to match its recorded
-baseline. Use the fresh-start suite to verify current Site behavior.
+and shown in Admin Center. [`golden/`](golden/README.md) retains the migration
+reference snapshots. `npm run golden:compare` reports which sections changed,
+which current Sites have no reference, and which captures are historical only.
+Use `npm run test:fresh-start` and focused behavior tests to verify current Sites.
 
 ## Prototype verification
 
