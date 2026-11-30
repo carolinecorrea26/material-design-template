@@ -1,4 +1,6 @@
 import { normalizeSiteReferences } from '../domain/siteIdentity.mjs';
+import { getPrototypeLibrary } from '../domain/prototypeLibrary';
+import { syntheticRatingService } from '../domain/pricing';
 import { recoveryIncident, type RecoveryOperation } from '../domain/recoveryIncident';
 export async function mockRequest<T>(path: string, body?: unknown): Promise<T> {
   if (window.location.pathname.includes('/admin-center/tutorial-preview/') && path !== '/prototype/library') throw new Error('This interactive preview does not call application services.');
@@ -31,4 +33,9 @@ export type MockEnrollment = { secret: string; uri: string; qrDataUrl: string; r
 export type MockQuote = { mode: "mock"; quoteId: string; premiumCents: number; frequency: string; authority: string };
 export type MockPayment = { mode: "mock"; paymentId: string; status: "authorized" | "declined"; amountCents: number; fundsMoved: false };
 
-export const candidateMockRatingService: import("../domain/mockRating").MockRatingService = { quote: request => mockRequest("/rates/quote", request) };
+export const candidateMockRatingService: import("../domain/mockRating").MockRatingService = {
+  quote(request) {
+    if (import.meta.env.VITE_MOCK_PLATFORM_ENABLED) return mockRequest("/rates/quote", request);
+    return syntheticRatingService(getPrototypeLibrary()?.products ?? []).quote(request);
+  },
+};

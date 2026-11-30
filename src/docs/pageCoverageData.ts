@@ -25,7 +25,7 @@ export const pageCoverageRows: PageCoverageRow[] = [
     route: "/",
     composition: "Standalone marketing/quote page",
     storyCoverage:
-      "QuoteCalculator, EligibilityFields, CoverageOptionsPanel, HowApplyingWorksPanel, AppDrawer, QuickDecision",
+      "QuoteCalculator, EligibilityFields, CoverageOptionsPanel, HowApplyingWorksPanel, AppDrawer, QuickDecision℠",
     pageSpecific: "Hero/CTA composition, quote-entry loading handoff and query-selected variants. Missing examples: HeroClouds and embedded SinglePageSections/StepEditButton.",
     disposition: "Partial — examples missing",
   },
@@ -123,10 +123,10 @@ export const pageCoverageRows: PageCoverageRow[] = [
     disposition: "Covered",
   },
   {
-    page: "Health — QuickDecision",
+    page: "Health — QuickDecision℠",
     route: "/health-qd",
     composition: "FormRoutePage",
-    storyCoverage: "QuickDecision and loading/status primitives",
+    storyCoverage: "QuickDecision℠ and loading/status primitives",
     pageSpecific: "Loader while externally hosted QD questions load. Storybook remains pending; no external questions or Next action are simulated.",
     disposition: "Covered",
   },

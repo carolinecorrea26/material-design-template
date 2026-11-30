@@ -532,7 +532,7 @@ const siteRuleInventory: (Omit<RuleDefinition, "id"> & { id?: RuleDefinition["id
     area: "Drawers",
     rule: "Panel page/drawer variant with nested sub-drawers",
     behavior:
-      "HowApplyingWorksPanel and CoverageOptionsPanel accept a variant: 'page' | 'drawer' prop rendering the same content as a full page section or a compact drawer layout. In 'drawer' variant, HowApplyingWorksPanel manages its own nested sub-drawer state (Application Review / QuickDecision℠) stacked above the parent drawer; in 'page' variant those links call parent-supplied handlers instead.",
+      "HowApplyingWorksPanel and CoverageOptionsPanel accept a variant: 'page' | 'drawer' prop rendering the same content as a full page section or a compact drawer layout. In 'drawer' variant, HowApplyingWorksPanel opens nested views in the shared AppDrawer (Application Review / QuickDecision℠) with Back navigation; in 'page' variant those links call parent-supplied handlers instead.",
     ref: "src/components/home/HowApplyingWorksPanel.tsx; src/components/coverage/CoverageOptionsPanel.tsx",
   },
   {
@@ -546,7 +546,7 @@ const siteRuleInventory: (Omit<RuleDefinition, "id"> & { id?: RuleDefinition["id
     area: "Application menu",
     rule: "Menu tools",
     behavior:
-      "Menu provides Continue Saved Application, How Applying Works, About Coverage, Needs Calculator, About QuickDecision and client Contact information. Each tool closes the main menu drawer and opens a standalone AppDrawer (How Applying Works and About Coverage render HowApplyingWorksPanel / CoverageOptionsPanel in 'drawer' variant).",
+      "Menu provides Continue Saved Application, How Applying Works, About Coverage, Needs Calculator, About QuickDecision℠ and client Contact information. Each help tool opens within the shared AppDrawer. The Back button returns to the previous drawer view. How Applying Works and About Coverage render their shared panels in 'drawer' mode.",
     ref: "src/components/layout/AppMenu.tsx; src/components/home/HowApplyingWorksPanel.tsx; src/components/coverage/CoverageOptionsPanel.tsx",
   },
   {

@@ -76,7 +76,7 @@ export default function QuickDecisionInfoBox({ animateOnReveal = false }: { anim
 
         {expanded && (
           <Box id={contentId} sx={{ mt: 1.5 }}>
-            <QuickDecisionDrawerContent plainMark />
+            <QuickDecisionDrawerContent />
           </Box>
         )}
       </Box>

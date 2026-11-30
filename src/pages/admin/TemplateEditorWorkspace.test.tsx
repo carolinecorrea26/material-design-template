@@ -54,7 +54,7 @@ const clickLink = async (host: HTMLElement, name: string) => {
   return link!;
 };
 
-it('shows section skeletons until editor data is ready and retains the current view during a refresh', async () => {
+it('shows the branded loader until editor data is ready and retains the current view during a refresh', async () => {
   const initial = Promise.withResolvers<TemplateEditorData>();
   const refresh = Promise.withResolvers<TemplateEditorData>();
   vi.mocked(openTemplateEditor).mockReturnValueOnce(initial.promise).mockReturnValueOnce(refresh.promise);
@@ -66,6 +66,7 @@ it('shows section skeletons until editor data is ready and retains the current v
     await act(async () => root.render(editor()));
     expect(node.querySelector('h1')?.textContent).toBe('Template & Site Editor');
     expect(loadingLabels()).toEqual(['Loading Site map']);
+    expect(node.querySelector('[role="status"] img')?.getAttribute('src')).toBe('/logo.svg');
 
     await act(async () => initial.resolve(data));
     expect(loadingLabels()).toEqual([]);

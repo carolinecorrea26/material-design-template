@@ -19,6 +19,22 @@ describe('main Site identity and old references', () => {
     expect(resolveSiteId()).toBe('asce');
     sessionStorage.removeItem('activeSiteId');
   });
+  it('renames the old AVMA Site while keeping its shared Association identities', () => {
+    const old = {
+      sites: [{ id: 'avma', key: 'avma', hostingAssociationId: 'avma' }],
+      associationEntities: [{ id: 'avma', key: 'avma' }],
+      rider: { key: 'rider.avma.r44' },
+      draft: { siteKey: 'avma', baseRevision: 'avma:original' },
+      siteScope: ['avma', 'avmalifetrustgrad'],
+    };
+    expect(normalizeSiteReferences(old)).toEqual({
+      ...old, sites: [{ ...old.sites[0], id: 'avmalifetrust', key: 'avmalifetrust' }],
+      draft: { ...old.draft, siteKey: 'avmalifetrust' },
+      siteScope: ['avmalifetrust', 'avmalifetrustgrad'],
+    });
+    expect(getSite('avma')?.id).toBe('avmalifetrust');
+    expect(getLibrarySelection(new URLSearchParams('site=avma'))).toBe('avmalifetrust');
+  });
   it('normalizes relationship and draft references without mutating their source or revision evidence', () => {
     const old = { siteKey: 'asce-default', sites: [{ id: 'asce-default', key: 'asce-default' }], assignment: { key: 'draft.asce-default.membership.first-name', siteId: 'asce-default' }, heads: { 'waepa-standard': 'release-1' }, sourceReference: 'asce-default.original-source', revision: 'asce-default.original-revision', source: 'asce-default', recipient: 'asce-default.member@example.invalid', values: { 'first-name': 'asce-default' }, accounts: { 'asce-default': { username: 'asce-default' } } };
     const next = normalizeSiteReferences(old);

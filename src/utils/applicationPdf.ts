@@ -5,6 +5,7 @@ import type { ApplicationFormValues } from '../app/ApplicationFormContext';
 import { buildDocumentSections } from '../components/content/applicationDocumentSections';
 import { getActiveClient } from '../config/client/getActiveClient';
 import { fieldCatalog } from '../config/fields';
+import { quickDecisionName } from '../content/interactionLabels';
 
 type Line = { text: string; heading?: boolean };
 export function applicationPdfLines(values: ApplicationFormValues, paymentOnly = false): Line[] {
@@ -32,7 +33,7 @@ export function applicationPdfLines(values: ApplicationFormValues, paymentOnly =
       }
     } else lines.push({ text: `${label}: ${String(value)}` });
   }
-  if (!paymentOnly) lines.push({ text: 'QuickDecision health history: ', heading: true });
+  if (!paymentOnly) lines.push({ text: `${quickDecisionName} health history: `, heading: true });
   return lines;
 }
 

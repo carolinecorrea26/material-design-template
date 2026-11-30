@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import {
   Alert, Box, Button, Checkbox, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel,
-  MenuItem, Paper, Skeleton, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography,
+  MenuItem, Paper, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography,
 } from '@mui/material';
 import { usePortalUser } from '../../admin/AccountContext';
 import { Workspace, WorkspaceHeader } from '../../components/admin/AdminPrimitives';
 import ResponsiveTableContainer from '../../components/docs/ResponsiveTableContainer';
+import LoadingSpinner from '../../components/feedback/LoadingSpinner';
 import { getSitePagePrototypeUrl } from '../../config/sitePrototype';
 import { getPageDefinitions } from '../../config/pages';
 import { canonicalSiteKey } from '../../domain/siteIdentity.mjs';
@@ -20,18 +21,6 @@ import TemplateEditorMap, { editorLocation, formatEditorValue, propertyLocation 
 const editorColumns = { display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) 320px' }, gap: 2, alignItems: 'start' };
 const editorPadding = { p: { xs: 2, md: 3 } };
 const statusLabels = { draft: 'Staged', discarded: 'Discarded', queued: 'Queued', publishing: 'Publishing', failed: 'Failed', published: 'Published' };
-
-function EditorSkeleton() {
-  return <Stack gap={2} role="status" aria-label="Loading Site map">
-    <Skeleton aria-hidden="true" variant="rounded" width={240} height={48} />
-    <Paper variant="outlined" sx={editorPadding} aria-hidden="true">
-      <Skeleton variant="rounded" width={128} height={24} sx={{ mb: 2 }} />
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 1.5 }}>
-        {[0, 1, 2].map(index => <Skeleton key={index} variant="rounded" height={144} />)}
-      </Box>
-    </Paper>
-  </Stack>;
-}
 
 function previewUrl(draft: TemplateDraft, site: string, page: Parameters<typeof getSitePagePrototypeUrl>[1]) {
   const path = getPageDefinitions(site).find(definition => definition.id === page)?.path;
@@ -205,7 +194,7 @@ function Editor() {
 
   if (!data || !catalog) {
     const failure = error ?? catalogError;
-    return failure ? <Alert severity="error" action={<Button onClick={() => void Promise.all([refresh(), refreshCatalog()])}>Retry</Button>}>{failure.message}</Alert> : <EditorSkeleton />;
+    return failure ? <Alert severity="error" action={<Button onClick={() => void Promise.all([refresh(), refreshCatalog()])}>Retry</Button>}>{failure.message}</Alert> : <LoadingSpinner ariaLabel="Loading Site map" />;
   }
   const draftContext = draft?.status === 'draft' ? { id: draft.id, expectedVersion: draft.version } : {};
   const saveChanges: SaveChanges = (changes, reason) => perform(async () => {
@@ -255,10 +244,7 @@ function Editor() {
           </TextField>
           <Button disabled={busy} loading={loading} onClick={() => void perform(async () => {})}>Refresh</Button>
         </Stack>
-        {loading && draftId && !draft && <Stack spacing={1} role="status" aria-label="Loading draft details">
-          <Skeleton aria-hidden="true" variant="rounded" width={180} height={24} />
-          <Skeleton aria-hidden="true" variant="rounded" height={92} />
-        </Stack>}
+        {loading && draftId && !draft && <LoadingSpinner ariaLabel="Loading draft details" />}
         {draft && <DraftDetails key={draft.id} data={data} draft={draft} siteContext={site} onEdit={draftContext.id && !draft.conflict ? editAssignment : undefined} />}
         {draft && <Stack direction="row" gap={1} flexWrap="wrap">
           {draft.status === 'draft' && <Button variant="contained" disabled={busy || draft.conflict} onClick={() => setPublishing(true)}>Publish</Button>}

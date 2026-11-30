@@ -7,20 +7,29 @@ import { ApplicationFormContext, type ApplicationFormValues } from '../../app/Ap
 import { resolvePrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
 import { type SharedCatalog } from '../../persistence/sharedCatalog';
 import { withApplicantsApplying } from '../../utils/applicantsApplying';
+import InactivityHelpChat from '../../components/layout/InactivityHelpChat';
+import { pageHelpItems } from '../../content/helpContent';
+import type { PageId } from '../../types';
 
 import { buildGlobalTemplate, type TemplateCapability, type MembershipExampleConfiguration, type EligibilityExampleConfiguration, type BeneficiaryExampleConfiguration, type ContactExampleConfiguration, type ProfileExampleConfiguration, type ReviewExampleConfiguration, type HealthExampleConfiguration, type PaymentExampleConfiguration, type HomeExampleConfiguration } from '../storybook/globalTemplate';
 
 export type ApplicationPageScenario = { siteKey?: string; capability: TemplateCapability; membership?: MembershipExampleConfiguration; eligibility?: EligibilityExampleConfiguration; beneficiary?: BeneficiaryExampleConfiguration; contact?: ContactExampleConfiguration; profile?: ProfileExampleConfiguration; review?: ReviewExampleConfiguration; health?: HealthExampleConfiguration; payment?: PaymentExampleConfiguration; home?: HomeExampleConfiguration; savedApplicationAgeDays?: number; description: string; values: ApplicationFormValues; estimatedRates?: boolean };
 
 /** Real page and saved Site rules, with fictional answers held only in React state. */
-export default function ApplicationPageExample({ catalog, scenario, children, library: suppliedLibrary, onSave }: { catalog?: SharedCatalog; library?: PrototypeLibrary; onSave?: (values: ApplicationFormValues) => void; scenario: ApplicationPageScenario; children: ReactNode }) {
+export default function ApplicationPageExample({ catalog, scenario, children, library: suppliedLibrary, onSave, pageId }: { catalog?: SharedCatalog; library?: PrototypeLibrary; onSave?: (values: ApplicationFormValues) => void; scenario: ApplicationPageScenario; children: ReactNode; pageId?: PageId }) {
   const fixture = useMemo(() => {
     if (suppliedLibrary) return suppliedLibrary;
     if (!catalog) throw new Error('A resolved preview Library or shared catalog is required');
     const library = scenario.siteKey ? resolvePrototypeLibrary(catalog.data, scenario.siteKey, 'storybook:effective-site') : buildGlobalTemplate(catalog, scenario.capability, scenario.membership, scenario.eligibility, undefined, scenario.beneficiary, scenario.contact, scenario.profile, scenario.review, scenario.health, scenario.payment, scenario.home);
     return library;
   }, [catalog, scenario, suppliedLibrary]);
-  return <PreviewRuntime library={fixture} estimatedRates={scenario.estimatedRates}><ApplicationPageState scenario={scenario} onSave={onSave}>{children}</ApplicationPageState></PreviewRuntime>;
+  return <PreviewRuntime library={fixture} estimatedRates={scenario.estimatedRates}><ApplicationPageState scenario={scenario} onSave={onSave}>
+    {children}
+    {pageId && <PageAssistantPreview library={fixture} pageId={pageId} />}
+  </ApplicationPageState></PreviewRuntime>;
+}
+function PageAssistantPreview({ library, pageId }: { library: PrototypeLibrary; pageId: PageId }) {
+  return <InactivityHelpChat client={library.client} pageId={pageId} pageHelp={pageHelpItems(pageId)} />;
 }
 function ApplicationPageState({ scenario, onSave, children }: { scenario: ApplicationPageScenario; onSave?: (values: ApplicationFormValues) => void; children: ReactNode }) {
   const location = useLocation();

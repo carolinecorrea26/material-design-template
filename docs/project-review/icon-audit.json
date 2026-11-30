@@ -1,8 +1,8 @@
 {
   "scope": "All explicit MUI icon imports under src and .storybook, separated by applicant, admin, development/reference and examples/tests. Import references are source evidence, not exhaustive runtime reachability. MUI internal default glyphs are owned by their controls.",
   "summary": {
-    "applicantIcons": 49,
-    "allImportedIcons": 105,
+    "applicantIcons": 50,
+    "allImportedIcons": 107,
     "unusedImports": 0
   },
   "icons": [
@@ -25,8 +25,8 @@
         },
         {
           "icon": "AccessTimeRounded",
-          "file": "src/components/layout/AppMenu.tsx",
-          "line": 19,
+          "file": "src/components/layout/AssociationContactDetails.tsx",
+          "line": 1,
           "scope": "applicant",
           "used": true
         }
@@ -38,7 +38,7 @@
         {
           "icon": "AccessibilityNewRounded",
           "file": "src/admin/navigation.ts",
-          "line": 21,
+          "line": 22,
           "scope": "admin",
           "used": true
         }
@@ -257,7 +257,7 @@
         {
           "icon": "BarChartRounded",
           "file": "src/admin/navigation.ts",
-          "line": 19,
+          "line": 20,
           "scope": "admin",
           "used": true
         }
@@ -312,7 +312,7 @@
         {
           "icon": "CalculateRounded",
           "file": "src/components/layout/AppMenu.tsx",
-          "line": 15,
+          "line": 11,
           "scope": "applicant",
           "used": true
         }
@@ -324,14 +324,14 @@
         {
           "icon": "CalendarMonthRounded",
           "file": "src/admin/navigation.ts",
-          "line": 18,
+          "line": 19,
           "scope": "admin",
           "used": true
         },
         {
           "icon": "CalendarMonthRounded",
           "file": "src/components/layout/ClientHelpBanner.tsx",
-          "line": 13,
+          "line": 12,
           "scope": "applicant",
           "used": true
         },
@@ -395,7 +395,7 @@
         {
           "icon": "ChangeCircleRounded",
           "file": "src/admin/navigation.ts",
-          "line": 17,
+          "line": 18,
           "scope": "admin",
           "used": true
         }
@@ -407,7 +407,7 @@
         {
           "icon": "ChatBubbleOutlineRounded",
           "file": "src/components/layout/ClientHelpBanner.tsx",
-          "line": 12,
+          "line": 11,
           "scope": "applicant",
           "used": true
         }
@@ -555,13 +555,6 @@
         },
         {
           "icon": "CloseRounded",
-          "file": "src/components/layout/AppMenu.tsx",
-          "line": 12,
-          "scope": "applicant",
-          "used": true
-        },
-        {
-          "icon": "CloseRounded",
           "file": "src/components/layout/AppModal.tsx",
           "line": 1,
           "scope": "applicant",
@@ -570,6 +563,13 @@
         {
           "icon": "CloseRounded",
           "file": "src/components/layout/CookieDialog.tsx",
+          "line": 2,
+          "scope": "applicant",
+          "used": true
+        },
+        {
+          "icon": "CloseRounded",
+          "file": "src/components/layout/InactivityHelpChat.tsx",
           "line": 2,
           "scope": "applicant",
           "used": true
@@ -677,6 +677,18 @@
       ]
     },
     {
+      "icon": "DesignServicesRounded",
+      "usages": [
+        {
+          "icon": "DesignServicesRounded",
+          "file": "src/admin/navigation.ts",
+          "line": 16,
+          "scope": "admin",
+          "used": true
+        }
+      ]
+    },
+    {
       "icon": "DesktopWindowsRounded",
       "usages": [
         {
@@ -771,8 +783,8 @@
         },
         {
           "icon": "EmailRounded",
-          "file": "src/components/layout/AppMenu.tsx",
-          "line": 18,
+          "file": "src/components/layout/AssociationContactDetails.tsx",
+          "line": 2,
           "scope": "applicant",
           "used": true
         },
@@ -1071,8 +1083,8 @@
         },
         {
           "icon": "LanguageRounded",
-          "file": "src/components/layout/AppMenu.tsx",
-          "line": 20,
+          "file": "src/components/layout/AssociationContactDetails.tsx",
+          "line": 3,
           "scope": "applicant",
           "used": true
         },
@@ -1134,7 +1146,7 @@
         {
           "icon": "ListAltRounded",
           "file": "src/components/layout/AppMenu.tsx",
-          "line": 14,
+          "line": 10,
           "scope": "applicant",
           "used": true
         }
@@ -1412,15 +1424,15 @@
         },
         {
           "icon": "PhoneRounded",
-          "file": "src/components/layout/AppMenu.tsx",
-          "line": 17,
+          "file": "src/components/layout/AssociationContactDetails.tsx",
+          "line": 4,
           "scope": "applicant",
           "used": true
         },
         {
           "icon": "PhoneRounded",
           "file": "src/components/layout/ClientHelpBanner.tsx",
-          "line": 11,
+          "line": 10,
           "scope": "applicant",
           "used": true
         },
@@ -1470,7 +1482,7 @@
         {
           "icon": "PrivacyTipRounded",
           "file": "src/components/layout/AppMenu.tsx",
-          "line": 13,
+          "line": 9,
           "scope": "applicant",
           "used": true
         }
@@ -1506,7 +1518,7 @@
         {
           "icon": "RocketLaunchRounded",
           "file": "src/admin/navigation.ts",
-          "line": 16,
+          "line": 17,
           "scope": "admin",
           "used": true
         }
@@ -1620,6 +1632,18 @@
       ]
     },
     {
+      "icon": "SmartToyRounded",
+      "usages": [
+        {
+          "icon": "SmartToyRounded",
+          "file": "src/components/layout/InactivityHelpChat.tsx",
+          "line": 1,
+          "scope": "applicant",
+          "used": true
+        }
+      ]
+    },
+    {
       "icon": "StarsRounded",
       "usages": [
         {
@@ -1711,7 +1735,7 @@
         {
           "icon": "TrackChangesRounded",
           "file": "src/admin/navigation.ts",
-          "line": 20,
+          "line": 21,
           "scope": "admin",
           "used": true
         }

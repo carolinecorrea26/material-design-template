@@ -8,26 +8,7 @@
           "type": "ProgressStep"
         },
         {
-          "type": "PageHeader",
-          "components": [
-            {
-              "type": "PageHelp",
-              "mapping": "page-help",
-              "components": [
-                {
-                  "type": "PageHelpChips"
-                },
-                {
-                  "type": "PageHelpDrawer",
-                  "components": [
-                    {
-                      "type": "AppDrawer"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "type": "PageHeader"
         },
         {
           "type": "PageAlert",

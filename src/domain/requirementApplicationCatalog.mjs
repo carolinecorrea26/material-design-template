@@ -28,6 +28,10 @@ export function validateApplicationCatalog(document, scope) {
       keys.add(identity(row));
       if (scope === 'global' && (row.scope && row.scope !== 'global' || row.siteKey != null || row.siteId != null || row.hostingAssociationKey != null)) throw new Error(`Site assignment in global application definitions: ${table}`);
       if (scope === 'site' && (row.scope && row.scope !== 'site' || row.siteKey != null && row.siteKey !== '{{site}}' || row.siteId != null && row.siteId !== '{{siteId}}' || row.hostingAssociationKey != null)) throw new Error(`Invalid effective-Site application assignment: ${table}`);
+      if (table === 'configurationValues' && row.configurationKey === 'features.inactivityHelpMinutes' &&
+          (!Number.isSafeInteger(row.value) || row.value < 0 || row.value * 60_000 > 2_147_483_647)) {
+        throw new Error('Inactivity help delay must be a whole number of minutes within the browser timer range');
+      }
     }
   }
   return document.records;

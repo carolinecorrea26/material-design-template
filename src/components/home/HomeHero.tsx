@@ -10,6 +10,7 @@ import type { AssociationId } from "../../data/model";
 import { requirementText } from "../../domain/requirementContent";
 import { resolveBrandingTemplate } from "../../content";
 import { homeQuoteSurfaceSx } from "./homeQuoteSurfaceSx";
+import InlineContentLinks from "../content/InlineContentLinks";
 
 const SINGLE_TEMPLATE_FORM_MAX_WIDTH = 800;
 type HomeContent = SiteContent;
@@ -178,7 +179,7 @@ export default function HomeHero({ content, effectiveBranding, variant, isSingle
                     : content.home.hero.title}
                 </Typography>
                 <Typography variant="body1" color="text.secondary" sx={{ maxWidth: "65ch", mx: "auto" }}>
-                  {variant === "welcome-back"
+                  <InlineContentLinks text={variant === "welcome-back"
                     ? requirementText("home.hero.welcome-description")
                     : previewClient
                       ? content.home.hero.description
@@ -194,7 +195,7 @@ export default function HomeHero({ content, effectiveBranding, variant, isSingle
                             /\{\{associationName\}\}/g,
                             previewClient.branding.name,
                           )
-                      : description ?? content.home.hero.description.replace(/\{\{(?:clientName|associationName)\}\}/g, effectiveBranding.name).replace(/\{\{clientAcronym\}\}/g, effectiveBranding.acronym ?? effectiveBranding.name)}
+                      : description ?? content.home.hero.description.replace(/\{\{(?:clientName|associationName)\}\}/g, effectiveBranding.name).replace(/\{\{clientAcronym\}\}/g, effectiveBranding.acronym ?? effectiveBranding.name)} />
                 </Typography>
               </Stack>
 

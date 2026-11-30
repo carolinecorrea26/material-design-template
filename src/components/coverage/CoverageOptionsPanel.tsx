@@ -9,6 +9,8 @@ import {
   Tab,
   Tabs,
   Typography,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import QuickDecisionIndicator from "./QuickDecisionIndicator";
 import QuickDecisionInfoBox from "../content/QuickDecisionInfoBox";
@@ -43,6 +45,8 @@ export default function CoverageOptionsPanel({
   variant,
   initialCategory, content, coverages, coverageConfig, featuredProduct = null, firstCategory = null,
 }: CoverageOptionsPanelProps) {
+  const desktop = useMediaQuery(useTheme().breakpoints.up("md"));
+  const sideTabs = variant === "page" && desktop;
   const getApplicantLabel = (applicant: CoverageApplicantId) => content.shared.applicantLabels[applicant];
 
   const coverageGroups = useMemo(
@@ -116,71 +120,21 @@ export default function CoverageOptionsPanel({
             </Alert>
           </Box>
         ) : (
-          <Stack
-            direction="row"
-            divider={<Divider flexItem orientation="vertical" />}
-          >
-            <Box
-              sx={
-                variant === "page"
-                  ? {
-                      width: { xs: 56, md: 260 },
-                      flexShrink: 0,
-                      backgroundColor: {
-                        xs: "transparent",
-                        md: "background.default",
-                      },
-                    }
-                  : {
-                      width: 56,
-                      flexShrink: 0,
-                      backgroundColor: "background.default",
-                    }
-              }
-            >
+          <Stack direction={sideTabs ? "row" : "column"} divider={<Divider flexItem orientation={sideTabs ? "vertical" : "horizontal"} />}>
+            <Box sx={{ flexShrink: 0, width: sideTabs ? 260 : "100%", bgcolor: "background.default" }}>
               <Tabs
                 value={activeGroup?.category.id ?? false}
-                onChange={(_, value: CoverageCategoryId) =>
-                  setActiveCategory(value)
-                }
-                orientation="vertical"
-                variant="standard"
-                sx={
-                  variant === "page"
-                    ? {
-                        px: 0,
-                        py: { xs: 1, md: 2 },
-                        minHeight: "100%",
-                        "& .MuiTabs-indicator": {
-                          backgroundColor: "primary.main",
-                        },
-                        "& .MuiTab-root": {
-                          alignItems: "center",
-                          justifyContent: { xs: "center", md: "flex-start" },
-                          textAlign: "left",
-                          minHeight: 52,
-                          minWidth: { xs: 56, md: "auto" },
-                          px: { xs: 0, md: 2 },
-                        },
-                      }
-                    : {
-                        py: 1,
-                        minHeight: "100%",
-                        "& .MuiTabs-indicator": {
-                          backgroundColor: "primary.main",
-                        },
-                        "& .MuiTab-root": {
-                          alignItems: "center",
-                          justifyContent: "center",
-                          minHeight: 52,
-                          minWidth: 56,
-                          px: 0,
-                        },
-                        "& .Mui-selected": {
-                          background: "rgb(213 229 255 / 47%)",
-                        },
-                      }
-                }
+                onChange={(_, value: CoverageCategoryId) => setActiveCategory(value)}
+                orientation={sideTabs ? "vertical" : "horizontal"}
+                variant={sideTabs ? "standard" : "scrollable"}
+                scrollButtons="auto"
+                sx={{
+                  py: sideTabs ? 2 : 0,
+                  "& .MuiTab-root": {
+                    minHeight: 52, minWidth: 56, px: sideTabs ? 2 : 1,
+                    justifyContent: sideTabs ? "flex-start" : "center",
+                  },
+                }}
               >
                 {coverageGroups.map(({ category }) => {
                   const IconComponent = category.icon;
@@ -189,34 +143,14 @@ export default function CoverageOptionsPanel({
                       key={category.id}
                       value={category.id}
                       icon={<IconComponent sx={{ fontSize: "1.25rem" }} />}
-                      iconPosition={variant === "page" ? "start" : undefined}
+                      iconPosition={sideTabs ? "start" : undefined}
                       aria-label={category.label}
-                      label={
-                        variant === "page" ? (
-                          <Box
-                            component="span"
-                            sx={{ display: { xs: "none", md: "inline" } }}
-                          >
-                            {category.label}
-                          </Box>
-                        ) : undefined
-                      }
-                      sx={
-                        variant === "page"
-                          ? {
-                              gap: 1,
-                              "& .MuiTab-iconWrapper": {
-                                mr: { xs: 0, md: 1 },
-                              },
-                            }
-                          : undefined
-                      }
+                      label={sideTabs ? category.label : undefined}
                     />
                   );
                 })}
               </Tabs>
             </Box>
-
             <Box
               sx={
                 variant === "page"
@@ -268,14 +202,22 @@ export default function CoverageOptionsPanel({
                           <Typography variant="body2" color="text.secondary">
                             {product.description ?? product.definition}
                           </Typography>
-                          {product.descriptionNotice && <Typography variant="body2" color="text.secondary" component="strong" sx={{ display: 'block', fontWeight: 700 }}>{product.descriptionNotice}</Typography>}
-                          <Typography variant="caption" color="text.secondary">{content.home.availableForLabel}</Typography>
-                          <Box component="dl" sx={{ m: 0, display: 'grid', rowGap: 0.5 }}>
-                            {getCoverageOfferingRanges(product).map(range => <Box component="div" key={range.applicant} data-coverage-applicant={range.applicant}
-                              sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'max-content minmax(0, 1fr)' }, columnGap: 1 }}>
-                              <Typography component="dt" variant="caption" color="text.secondary">{getApplicantLabel(range.applicant)}</Typography>
-                              <Typography component="dd" variant="caption" color="text.secondary" sx={{ m: 0, minWidth: 0 }}>{formatCoverageRange(range)}</Typography>
-                            </Box>)}
+                          <Box sx={{ pt: 0.75 }}>
+                            <Typography variant="body2" fontWeight={700} sx={{ mb: 0.5 }}>
+                              {content.home.availableForLabel}
+                            </Typography>
+                            <Box component="dl" sx={{ m: 0, display: 'grid', rowGap: 1 }}>
+                              {getCoverageOfferingRanges(product).map(range => (
+                                <Box key={range.applicant} data-coverage-applicant={range.applicant}>
+                                  <Typography component="dt" variant="caption" color="text.secondary">
+                                    {getApplicantLabel(range.applicant)}
+                                  </Typography>
+                                  <Typography component="dd" variant="body2" fontWeight={600} sx={{ m: 0 }}>
+                                    {formatCoverageRange(range)}
+                                  </Typography>
+                                </Box>
+                              ))}
+                            </Box>
                           </Box>
                         </Stack>
                       </Box>

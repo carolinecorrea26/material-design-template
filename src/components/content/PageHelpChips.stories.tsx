@@ -15,7 +15,7 @@ export default meta;
 
 const items = [
   { id: "how-much", label: "How much does it cost?" },
-  { id: "quick-decision", label: "About QuickDecision" },
+  { id: "quick-decision", label: "About QuickDecision℠" },
   { id: "coverage-options", label: "Coverage options" },
 ];
 
@@ -40,7 +40,7 @@ export const NarrowContainerWithOverflow: StoryObj = {
       <PageHelpChips
         items={[
           { id: "1", label: "How much does it cost?" },
-          { id: "2", label: "About QuickDecision" },
+          { id: "2", label: "About QuickDecision℠" },
           { id: "3", label: "Coverage options" },
           { id: "4", label: "Application review" },
           { id: "5", label: "Need help?" },

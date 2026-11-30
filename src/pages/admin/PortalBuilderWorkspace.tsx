@@ -1,5 +1,6 @@
 import { Alert, Button, MenuItem, Paper, Stack, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import { useCanEdit } from '../../admin/AccountContext';
 import { Workspace, WorkspaceHeader } from '../../components/admin/AdminPrimitives';
 import { getSitePrototypeUrl } from '../../config/sitePrototype';
@@ -48,6 +49,7 @@ export default function PortalBuilderWorkspace() {
 
   return <Workspace>
     <WorkspaceHeader title="Site Builder" description="Save and preview a draft layout for an enrolled Site." />
+    {canEdit && <Button component={RouterLink} to="/admin-center/site-builder/browser-drafts" sx={{ alignSelf: "flex-start" }}>Open browser drafts</Button>}
     {loading && <Typography role="status">Loading Sites and drafts…</Typography>}
     {error && <Alert severity="error" action={<Button onClick={() => void refresh()}>Retry</Button>}>{error.message}</Alert>}
     {actionError && <Alert severity="error">{actionError}</Alert>}

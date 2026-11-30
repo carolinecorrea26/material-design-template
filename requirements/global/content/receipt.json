@@ -1,7 +1,7 @@
 {
   "receipt.decision-label": "Decision:",
   "receipt.decision-statuses.fully-underwritten.label": "Sent for review",
-  "receipt.decision-statuses.fully-underwritten.description": "QuickDecision is not currently available for this product. Your application will continue through the standard review process, and you'll be contacted if additional information is needed or when a decision is available.",
+  "receipt.decision-statuses.fully-underwritten.description": "QuickDecision℠ is not currently available for this product. Your application will continue through the standard review process, and you'll be contacted if additional information is needed or when a decision is available.",
   "receipt.decision-statuses.conditionally-approved.label": "Conditionally approved",
   "receipt.decision-statuses.conditionally-approved.description": "Congratulations! Based upon the information provided and our verification with vendors, you have been conditionally approved. Your group plan administrator needs to review your application to confirm your eligibility for this product. You will be sent details about your coverage once this is completed, typically within just a few days.",
   "receipt.decision-statuses.referred.label": "Sent for review",

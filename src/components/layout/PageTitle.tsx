@@ -9,6 +9,18 @@ type PageTitleProps = {
   onBack?: () => void;
 };
 
+export function PageBackButton({ onBack }: { onBack: () => void }) {
+  return (
+    <IconButton
+      onClick={onBack}
+      aria-label={requirementText("navigation.back")}
+      sx={{ color: "#8fa1b9", ml: "-8px !important", p: 0.75 }}
+    >
+      <ArrowBackIosRoundedIcon sx={{ fontSize: "1rem" }} />
+    </IconButton>
+  );
+}
+
 export default function PageTitle({
   title,
   subhead,
@@ -17,15 +29,7 @@ export default function PageTitle({
   return (
     <Box>
       <Stack direction="row" alignItems="center" spacing={1}>
-        {onBack && (
-          <IconButton
-            onClick={onBack}
-            aria-label={requirementText("navigation.back")}
-            sx={{ color: "#8fa1b9", ml: "-8px !important", p: 0.75 }}
-          >
-            <ArrowBackIosRoundedIcon sx={{ fontSize: "1rem" }} />
-          </IconButton>
-        )}
+        {onBack && <PageBackButton onBack={onBack} />}
         <Typography variant="h3" component="h2" sx={{ minWidth: 0, overflowWrap: "anywhere" }}>{title}</Typography>
       </Stack>
       {subhead ? (

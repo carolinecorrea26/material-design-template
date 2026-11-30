@@ -142,8 +142,7 @@ const pageHelpBodies: Record<string, () => React.ReactNode> = {
 export function pageHelpItems(pageId: string): PageHelpItem[] {
   const library = getPrototypeLibrary();
   const topics = library ? library.pages.find(page => page.definition.id === pageId)?.definition.help : requirementPageHelp(pageId);
-  if (!topics) throw new Error(`Missing fresh-start page help: ${pageId}`);
-  return topics.map(item => {
+  return (topics ?? []).map(item => {
     const body = pageHelpBodies[item.id];
     if (!body) throw new Error(`Unsupported page help topic: ${item.id}`);
     return { ...item, content: body() };

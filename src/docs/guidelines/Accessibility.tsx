@@ -149,7 +149,7 @@ export const Accessibility = () => (
         announcement. Live regions are scoped to meaningful state changes,
         not wrapped around every re-render.
       </Typography>
-      <Applies items={["AppSnackbar", "PageAlert", "PageTransitionSkeleton", "DynamicList"]} />
+      <Applies items={["AppSnackbar", "PageAlert", "LoadingSpinner", "DynamicList"]} />
       <StatusChip status="Implemented" />
     </DocsSection>
 

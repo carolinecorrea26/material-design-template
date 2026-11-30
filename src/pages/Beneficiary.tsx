@@ -1,6 +1,4 @@
 import { selectedApplicationApplicants } from '../domain/applicantParticipation';
-import PageHelp from "../components/content/PageHelp";
-import { pageHelpItems } from "../content/helpContent";
 import { orderCoveragePresentation } from "../domain/coveragePresentation";
 import { activeFeaturedProduct, activeFirstCoverageCategory } from "../config/client/coverageProductScope";
 import { resolveSiteId } from "../data/activeSite";
@@ -629,7 +627,6 @@ export default function Beneficiary() {
           applicableProductKeys,
         )
       }
-      help={<PageHelp items={pageHelpItems("beneficiary")} />}
     >
       {({ control, errors, watchedValues, pageSections }) => {
         const showBeneficiaryQuestions = shouldShowBeneficiaryQuestions(

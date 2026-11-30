@@ -3,6 +3,7 @@ import { compileReviewedRequirements, readRequirementSource } from './requiremen
 import { libraryOwners } from '../src/domain/libraryOwnership.ts';
 import { normalizedSnapshotTables } from '../src/persistence/catalogTables.ts';
 import { validateIdentityCatalog } from '../src/persistence/identityCatalog.ts';
+import { normalizeSiteReferences } from '../src/domain/siteIdentity.mjs';
 
 const directory = 'public/catalog';
 export const bundlePath = `${directory}/portal.json`;
@@ -58,8 +59,9 @@ export function readCatalogParts() {
   for (const table of new Set(normalizedSnapshotTables)) if (!Array.isArray(tables[table])) throw new Error(`Missing catalog table: ${table}`);
   const unexpected = Object.keys(tables).find(table => !normalizedSnapshotTables.includes(table));
   if (unexpected) throw new Error(`Unexpected catalog table: ${unexpected}`);
-  validateIdentityCatalog(tables);
-  return { formatVersion: 1, data: compileReviewedRequirements(tables), analyticsTags };
+  const normalized = normalizeSiteReferences(tables);
+  validateIdentityCatalog(normalized);
+  return { formatVersion: 1, data: compileReviewedRequirements(normalized), analyticsTags: normalizeSiteReferences(analyticsTags) };
 }
 
 // Deployment enrollment follows the authored effective-Site sources. Other

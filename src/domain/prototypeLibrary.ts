@@ -21,17 +21,26 @@ export function getPrototypeLibrary(siteKey?: string) { return active && (!siteK
  * or borrowing the open prototype's Site-specific decisions. */
 export function getRelatedPrototypeLibrary(siteKey: string): PrototypeLibrary | null {
   if (!active) return null;
-  if (active.site.siteKey === canonicalSiteKey(siteKey)) return active;
+  const key = canonicalSiteKey(siteKey);
+  if (active.site.siteKey === key) return active;
   const source = catalogSources.get(active);
-  if (!source || !Object.hasOwn((source.requirements ?? freshStartSource()).fields.sites, canonicalSiteKey(siteKey))) return null;
-  if (!source?.data.sites.some(site => site.key === canonicalSiteKey(siteKey) && !site.deletedAt && site.status === 'active')) return null;
-  if (!source.related.has(siteKey)) source.related.set(siteKey, resolvePrototypeLibrary(source.data, siteKey, active.revision, source.requirements));
-  return source.related.get(siteKey)!;
+  if (!source || !Object.hasOwn((source.requirements ?? freshStartSource()).fields.sites, key)) return null;
+  if (!source.data.sites.some(site => site.key === key && !site.deletedAt && site.status === 'active')) return null;
+  if (!source.related.has(key)) source.related.set(key, resolvePrototypeLibrary(source.data, key, active.revision, source.requirements));
+  return source.related.get(key)!;
 }
+
+/** Resolve Site page assignments through the same lazy effective projection as coverage. */
+export function getPrototypePageCatalog(siteKey?: string) {
+  if (!active) return null;
+  return (siteKey ? getRelatedPrototypeLibrary(siteKey)?.pages : undefined) ?? resolvePageCatalog(active.pageData);
+}
+
 export function installPrototypeLibrary(library: PrototypeLibrary | null) { active = library; installFieldDefinitions(library?.fields ?? null); }
 /** Presentation adapter for the existing applicant components. All inputs come
  * from the persisted reviewed revision; no catalog imports or extraction. */
 export function resolvePrototypeLibrary(data: EffectiveSiteData, siteKey: string, revision: string, requirements?: RequirementCatalogSource) {
+  siteKey = canonicalSiteKey(siteKey);
   const projected = requirements ? compileRequirementCatalog(data, requirements, siteKey) : withFreshStartCatalog(data, siteKey);
   return resolveCompiledPrototypeLibrary(projected, siteKey, revision, requirements);
 }

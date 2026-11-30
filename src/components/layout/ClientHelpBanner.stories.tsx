@@ -5,9 +5,8 @@ import { getActiveClient } from "../../config/client/getActiveClient";
 /**
  * ClientHelpBanner is the full-bleed support bar (call/chat/link/schedule)
  * shown by AppHeader whenever the active client has a support phone
- * number configured — it returns null entirely otherwise. Uses a
- * `100vw`/negative-margin trick to bleed edge-to-edge regardless of its
- * parent's max-width. Every action button is conditionally rendered based
+ * number configured — it returns null entirely otherwise. Actions can wrap
+ * without divider elements. Every action button is conditionally rendered based
  * on the real active client's `support`/`features` config, not props of
  * its own — this story uses the real default client rather than
  * fabricating a client object, so which buttons show is itself real

@@ -3,27 +3,28 @@ import BrowseTable from "../../../components/docs/BrowseTable";
 import { BrandingGuidelines } from "../../../components/docs/BrandingGuidelines";
 import IconConfigurationPreview from "../../../components/docs/IconConfigurationPreview";
 import { getStorybookStoryUrl } from "../../../config/storybook";
-import { resolveEffectiveSite } from "../../../domain/effectiveSite";
-import { configurationPath, primaryConfigurationDefinitions } from "../../../domain/libraryOwnership";
+import { resolveCompiledEffectiveSite } from "../../../domain/effectiveSite";
+import { compileLibraryCatalog } from "../../../services/libraryCatalogService";
 import type { ClientBranding } from "../../../domain/configuration";
 import { useLibraryCatalog } from "./LibraryCatalogContext";
-import { useLibrarySelection } from "./LibrarySiteSelector";
-import { readableValue } from "./libraryRecordColumns";
+import { humanize, readableValue } from "./libraryRecordColumns";
+import type { ConfigurationInspectionRow } from "./configurationRows";
+import library from "../../../../requirements/global/admin/library.json";
 
-export default function ThemesBrandingLibrary() {
-  const { data } = useLibraryCatalog();
-  const [siteKey] = useLibrarySelection();
+const { labels, configurationViews } = library;
+
+export default function ThemesBrandingLibrary({ siteKey, rows }: { siteKey: string; rows: ConfigurationInspectionRow[] }) {
+  const catalog = useLibraryCatalog();
+  const { data } = compileLibraryCatalog(catalog, siteKey);
   const site = data.sites.find(row => row.key === siteKey);
-  const effective = site ? resolveEffectiveSite(data, siteKey).configuration : null;
+  const effective = site ? resolveCompiledEffectiveSite(data, siteKey).configuration : null;
   const branding = effective ? Object.fromEntries(effective.branding.map(row => [row.key, row.value])) as ClientBranding : null;
-  const rows = primaryConfigurationDefinitions(data.configurationDefinitions).filter(row => /^(theme|branding)(\.|$)/.test(configurationPath(row))).map(row => ({
-    key: row.key, setting: configurationPath(row),
-    value: readableValue(effective ? effective.configurations.filter(value => value.key === row.key).map(value => value.value) : data.configurationValues.filter(value => value.configurationKey === row.key).map(value => ({ scope: value.siteKey ?? value.hostingAssociationKey ?? 'Global', value: value.value }))),
-    scope: siteKey,
-  }));
-  if (effective) rows.unshift(...effective.branding.map(row => ({ key: `branding.${row.key}`, setting: `Branding: ${row.key}`, value: readableValue(row.value), scope: siteKey })));
-  else rows.unshift(...data.brandingProfiles.map(row => ({ key: row.key, setting: 'Branding profile', value: readableValue(row.definition), scope: row.siteKey ?? row.hostingAssociationKey ?? 'Global' })));
-  rows.unshift({ key: 'site.templateType', setting: 'Application template', value: site ? site.templateType : data.sites.map(row => `${row.name}: ${row.templateType}`).join('\n'), scope: siteKey });
+  const profiles = effective && site
+    ? effective.branding.map(row => ({ key: `branding.${row.key}`, setting: humanize(row.key), value: readableValue(row.value), options: '—', scope: site.name }))
+    : data.brandingProfiles.map(row => ({ key: row.key, setting: 'Branding profile', value: readableValue(row.definition), options: '—',
+      scope: data.sites.find(site => site.key === row.siteKey)?.name ?? data.associationEntities.find(association => association.key === row.hostingAssociationKey)?.name ?? labels.globalTemplate }));
+  const settings = [...rows.filter(row => row.key === 'site.templateType').map(row => ({ ...row, setting: row.name, value: row.values })), ...profiles,
+    ...rows.filter(row => row.key !== 'site.templateType').map(row => ({ ...row, setting: row.name, value: row.values }))];
   return <Stack spacing={3}>
     <Typography variant="body2" color="text.secondary">Logo, template, colors, buttons and custom icon settings. Try appearance changes in Site Builder’s Application theme preview.</Typography>
     <Stack direction="row" gap={1} flexWrap="wrap">
@@ -32,10 +33,11 @@ export default function ThemesBrandingLibrary() {
       <Button component="a" href={`/admin-center/site-builder?view=theme&site=${siteKey}`}>Application theme preview</Button>
     </Stack>
     {branding?.logo && <Box component="img" src={branding.logo} alt={branding.logoAlt || branding.name} sx={{ maxWidth: 280, maxHeight: 100, objectFit: 'contain', alignSelf: 'flex-start' }} />}
-    <BrowseTable label="Theme & branding settings" hiddenColumns={['displayId']} rows={rows} rowKey={row => row.key} columns={[
-      { id: 'setting', label: 'Setting', width: 280, value: row => row.setting },
-      { id: 'value', label: site ? 'Effective value' : 'Configured values', width: 550, value: row => row.value },
-      { id: 'scope', label: 'Scope', width: 180, value: row => row.scope, filter: true },
+    <BrowseTable wideLayout label={`${configurationViews.theme} settings`} hiddenColumns={['displayId']} rows={settings} rowKey={row => row.key} columns={[
+      { id: 'setting', label: labels.setting, width: 260, value: row => row.setting },
+      { id: 'value', label: site ? labels.effectiveValue : labels.configuredValues, width: 480, value: row => row.value },
+      { id: 'options', label: labels.options, width: 160, value: row => row.options },
+      { id: 'scope', label: labels.scope, width: 220, value: row => row.scope, filter: true },
     ]} />
     <Typography variant="body2" color="text.secondary">All Sites inherit the global typography scale.</Typography>
     {branding && <details><summary>Custom icons</summary><IconConfigurationPreview key={siteKey} branding={branding} /></details>}

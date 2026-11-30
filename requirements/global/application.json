@@ -2,6 +2,16 @@
   "records": {
     "configurationValues": [
       {
+        "id": "global.features.inactivityHelpMinutes",
+        "key": "global.features.inactivityHelpMinutes",
+        "scope": "global",
+        "siteKey": null,
+        "hostingAssociationKey": null,
+        "configurationKey": "features.inactivityHelpMinutes",
+        "value": 3,
+        "position": 0
+      },
+      {
         "id": "global.routing.gates",
         "key": "global.routing.gates",
         "scope": "global",
@@ -373,6 +383,21 @@
         "sourceReference": "prototype:configurationDefinitions/theme.preset"
       },
       {
+        "id": "features.inactivityHelpMinutes",
+        "key": "features.inactivityHelpMinutes",
+        "definition": {
+          "path": ["features", "inactivityHelpMinutes"],
+          "metadata": {
+            "label": "Inactivity help delay (minutes)",
+            "group": "Support",
+            "description": "Whole minutes of inactivity before automatically opening the help chat on portal pages. A Site can set zero to keep the launcher manual.",
+            "scope": "Global template"
+          },
+          "target": null
+        },
+        "position": 0
+      },
+      {
         "id": "features.chat",
         "key": "features.chat",
         "definition": {
@@ -566,11 +591,11 @@
             "label": "External prototype screens",
             "group": "Prototype fixtures",
             "scope": "Global template",
-            "description": "Shared ordered screen configuration for the QuickDecision and DocuSign prototype handoffs. Effective Sites may replace either page sequence; an omitted page inherits its global sequence. Each sequence must contain at least one screen with alternative text and a local /prototype/ image path or placeholder. These illustrations do not configure production signing, medical questions, legal wording or completion requirements.",
+            "description": "Shared ordered screen configuration for the QuickDecision\u2120 and DocuSign prototype handoffs. Effective Sites may replace either page sequence; an omitted page inherits its global sequence. Each sequence must contain at least one screen with alternative text and a local /prototype/ image path or placeholder. These illustrations do not configure production signing, medical questions, legal wording or completion requirements.",
             "options": [
               "Ordered screens: alt plus local src or placeholder; optional placeholder with an image"
             ],
-            "usedIn": "QuickDecision and DocuSign \u00b7 Library \u00b7 prototype \u00b7 Storybook",
+            "usedIn": "QuickDecision\u2120 and DocuSign \u00b7 Library \u00b7 prototype \u00b7 Storybook",
             "sourcePath": "requirements/global/application.json#configurationDefinitions/prototype-handoffs; requirements/global/prototype-fixtures/handoffs.json; requirements/parked/sites/<site>/prototype-handoffs.json"
           }
         }
@@ -4126,7 +4151,7 @@
         "definition": {
           "area": "Drawers",
           "rule": "Panel page/drawer variant with nested sub-drawers",
-          "behavior": "HowApplyingWorksPanel and CoverageOptionsPanel accept a variant: 'page' | 'drawer' prop rendering the same content as a full page section or a compact drawer layout. In 'drawer' variant, HowApplyingWorksPanel manages its own nested sub-drawer state (Application Review / QuickDecision\u2120) stacked above the parent drawer; in 'page' variant those links call parent-supplied handlers instead.",
+          "behavior": "HowApplyingWorksPanel and CoverageOptionsPanel accept a variant: 'page' | 'drawer' prop rendering the same content as a full page section or a compact drawer layout. In 'drawer' variant, HowApplyingWorksPanel opens nested views in the shared AppDrawer (Application Review / QuickDecision\u2120) with Back navigation; in 'page' variant those links call parent-supplied handlers instead.",
           "ref": "src/components/home/HowApplyingWorksPanel.tsx; src/components/coverage/CoverageOptionsPanel.tsx",
           "id": "rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers",
           "type": "behavioral",
@@ -4159,7 +4184,7 @@
         "definition": {
           "area": "Application menu",
           "rule": "Menu tools",
-          "behavior": "Menu provides Continue Saved Application, How Applying Works, About Coverage, Needs Calculator, About QuickDecision and client Contact information. Each tool closes the main menu drawer and opens a standalone AppDrawer (How Applying Works and About Coverage render HowApplyingWorksPanel / CoverageOptionsPanel in 'drawer' variant).",
+          "behavior": "Menu provides Continue Saved Application, How Applying Works, About Coverage, Needs Calculator, About QuickDecision\u2120 and client Contact information. Each help tool opens within the shared AppDrawer. The Back button returns to the previous drawer view. How Applying Works and About Coverage render their shared panels in 'drawer' mode.",
           "ref": "src/components/layout/AppMenu.tsx; src/components/home/HowApplyingWorksPanel.tsx; src/components/coverage/CoverageOptionsPanel.tsx",
           "id": "rule-application-menu-menu-tools",
           "type": "behavioral",

@@ -188,7 +188,7 @@ const PUBLIC_PAGE_LABELS: Record<string, string> = {
   docusign: "E-Sign (DocuSign)",
   "health-si": "Health Questions (SI)",
   "health-tele": "Health Questions (LI)",
-  "health-qd": "Health Questions (QD)",
+  "health-qd": "Health Questions (QuickDecision℠)",
   "health-di-supp": "Health Questions (DI)",
   "health-cir": "Health Questions (CIR)",
   payment: "Payment",
@@ -449,7 +449,7 @@ function locationForPath(path: string): string {
       beneficiary: "Beneficiary - Help Drawers",
       whyAsked: "Coverage - 'Why is this asked?' Drawer",
       paymentHandling: "Payment - Payment Handling Drawer",
-      quickDecision: "Health Questions - QuickDecision Drawer",
+      quickDecision: "Health Questions - QuickDecision℠ Drawer",
       coveragePortfolio: "Home - Coverage Portfolio Drawer",
     };
     return locations[section] ?? "Global - Help Drawer";
@@ -496,7 +496,7 @@ function locationForPath(path: string): string {
   if (root === "statusMessages") {
     const locations: Record<string, string> = {
       docusign: "E-Sign (DocuSign) - Redirect Status",
-      healthQd: "Health Questions (QD) - Redirect Status",
+      healthQd: "Health Questions (QuickDecision℠) - Redirect Status",
       healthCir: "Health Questions (CIR) - Placeholder Status",
     };
     return locations[section] ?? "Global - Status Message";
@@ -559,7 +559,7 @@ function storybookIdForPath(path: string): string {
       return "navigation-progressstep--collapsed-steps";
     }
     if (section === "backMessage") return "navigation-pagenav--default";
-    return "feedback-pagetransitionskeleton--with-message";
+    return "feedback-loadingspinner--page";
   }
   if (root === "footer") {
     if (section === "termsOfUseContent" || section === "privacyNoticeContent") {

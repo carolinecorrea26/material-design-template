@@ -9,17 +9,20 @@ import { libraryRequirementRows } from './libraryRequirementRows';
 import { ruleAuthority } from '../../../domain/ruleAuthority';
 import { libraryImplementation } from './libraryRecordColumns';
 
-export default function BusinessRulesLibrary({ siteKey, view = 'functional' }: { siteKey: string; view?: 'functional' | 'coverage' | 'applicants' }) {
+export default function BusinessRulesLibrary({ siteKey, view = 'functional' }: { siteKey: string; view?: 'functional' | 'applicants' }) {
   const catalog = useLibraryCatalog();
   const { data } = catalog;
   const functionalKeys = new Set(data.rules.filter(row => !['source-pattern', 'source-reference'].includes(ruleAuthority(row).kind)).map(row => row.key));
   const allRows = libraryRequirementRows(catalog, siteKey);
   for (const row of allRows) if (row.requirementsJson) functionalKeys.add(row.key);
-  const rows = allRows.filter(row => view === 'functional' ? row.dataset === 'rules' && functionalKeys.has(row.key) : view === 'applicants' ? !!row.applicant || row.categories.includes('Eligibility') : row.dataset !== 'rules' || !functionalKeys.has(row.key));
-  const label = view === 'functional' ? 'Business rules' : view === 'applicants' ? 'Applicant eligibility' : 'Coverage settings';
+  const rows = allRows.filter(row => {
+    if (view === 'functional') return row.dataset === 'rules' && functionalKeys.has(row.key);
+    return !!row.applicant || row.categories.includes('Eligibility');
+  });
+  const label = view === 'functional' ? 'Business rules' : 'Applicant eligibility';
   const names = new Map([...data.rules.map(row => [row.key, row.definition.rule] as const), ...allRows.filter(row => row.dataset === 'rules').map(row => [row.key, row.name] as const)]);
   return <Stack spacing={2}>
-    <Typography variant="body2" color="text.secondary">{view === 'functional' ? 'Functional rules describe navigation, conditional actions and application behavior. Configured eligibility, amounts and coverage policies are listed in Configurations.' : 'Configured eligibility, availability, amounts, limits and policy values use the existing saved requirements. Stored policies and source references retain their verification status.'} Sequence is documentation order; it does not determine execution.</Typography>
+    <Typography variant="body2" color="text.secondary">{view === 'functional' ? 'Functional rules describe navigation, conditional actions and application behavior.' : 'Inspect the recorded eligibility, availability, amounts, limits and policy values with their verification status.'}</Typography>
     <BrowseTable label={label} tableName="rules" hiddenColumns={["displayId"]} rows={rows} rowKey={row => row.id} columns={[
       { id: 'sequence', label: 'Sequence', width: 120, value: row => String(row.sequence) },
       { id: 'hierarchy', label: 'Hierarchy', width: 300, value: row => (row.hierarchy ?? ['application', ...row.categories]).join(' / '), filter: true },

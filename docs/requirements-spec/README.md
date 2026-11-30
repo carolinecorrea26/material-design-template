@@ -2,7 +2,7 @@
 
 This describes the established fresh-start model: global template definitions
 and effective-Site requirements are authored once, layered and projected to consumers.
-The ten enrolled effective Sites are ABE, AMA, AMA-GI, ASCE, AVMA, CSEA, ISI Trust, NSO, WAEPA and WAEPA GI. Shared definitions remain global; each Site owns its assignments and overrides. See [Site enrollment and evidence](sites.md). Catalog inspection scope is explicit (`siteScope`); it propagates through Library and Storybook projections. Authored Site identities reconstruct missing saved rows within that scope. An unscoped complete catalog includes the enrolled Sites whose client identities are available.
+The eleven enrolled effective Sites are ABE, AMA, AMA-GI, ASCE, AVMA Life Trust, AVMA Life Trust Graduate, CSEA, ISI Trust, NSO, WAEPA and WAEPA GI. Shared definitions remain global; each Site owns its assignments and overrides. See [Site enrollment and evidence](sites.md). Catalog inspection scope is explicit (`siteScope`); it propagates through Library and Storybook projections. Authored Site identities reconstruct missing saved rows within that scope. An unscoped complete catalog includes the enrolled Sites whose client identities are available.
 
 ## Keeping the model intact
 
@@ -461,7 +461,7 @@ the fields of any page or component mapping for one person — global definition
 field details, option lists, page/person-specific labels, required and helper text —
 then applies the site's overrides from `parked/sites/<site>/fields.json`
 (configuration, label, required, option subset). A site loads its fields from JSON
-when it has a `parked/sites/<site>` folder (the ten enrolled Sites); there is no site list in
+when it has a `parked/sites/<site>` folder (the eleven enrolled Sites); there is no site list in
 code. The page or surface still decides which fields appear and in what order, and
 names any follow-ups it places after a parent (the quote places the two tobacco
 follow-ups after tobacco use). Choice fields must name their options, an option

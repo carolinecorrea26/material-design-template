@@ -1,5 +1,3 @@
-import PageHelp from "../components/content/PageHelp";
-import { pageHelpItems } from "../content/helpContent";
 import { Fragment, type ReactNode } from "react";
 import { useApplicationForm, type ApplicationFormValues } from "../app/ApplicationFormContext";
 import MembershipStatus from "../components/membership/MembershipStatus";
@@ -38,7 +36,6 @@ export default function Membership() {
   return (
     <FormRoutePage
       pageId={pageId}
-      help={<PageHelp items={pageHelpItems(pageId)} />}
       disableNextButton={(values) => {
         const associationResolution = resolveActiveAssociationFromApplication(
           site.id,

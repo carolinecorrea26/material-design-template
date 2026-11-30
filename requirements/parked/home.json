@@ -170,9 +170,15 @@
       "home.landing-notice"
     ],
     "runtime": [
+      "home.startup-messages",
       "help.quick-decision.availability",
       "help.quick-decision.show-more",
       "help.quick-decision.show-less",
+      "help.quick-decision.intro",
+      "help.quick-decision.intro-emphasis",
+      "help.quick-decision.data-access-title",
+      "help.quick-decision.data-access-items",
+      "help.quick-decision.legal",
       "coverage.summary.variable-amount",
       "coverage.summary.amount-range",
       "coverage.summary.starting-at",

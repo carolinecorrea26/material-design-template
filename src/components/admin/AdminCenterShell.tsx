@@ -22,7 +22,7 @@ import { visibleAdminNavigation } from "../../admin/navigation";
 import { internalPersonas, type Persona } from "../../admin/access";
 import { ThemeProvider } from "@mui/material/styles";
 import { createAppTheme } from "../../app/theme";
-import PageTransitionSkeleton from "../feedback/PageTransitionSkeleton";
+import LoadingSpinner from "../feedback/LoadingSpinner";
 import { getActiveClient } from "../../config/client/getActiveClient";
 
 export type AdminCenterContext = { persona: Persona };
@@ -43,11 +43,11 @@ function AdminCenterContent({ mockPlatformEnabled }: { mockPlatformEnabled: bool
     ? { ...managerPersona, scope: { type: 'site', ids: user.siteKeys } }
     : { ...defaultPersona, permissions: account?.status.canEdit === false ? defaultPersona.permissions.filter(permission => permission.endsWith('.read')) : defaultPersona.permissions };
 
-  const legacyRoute = /^\/admin-center\/(?:library|tutorials|applicant-admin)(?:\/|$)/.test(location.pathname);
-  const siteRoute = /^\/admin-center\/(?:sites|site-builder)(?:\/|$)/.test(location.pathname);
+  const sharedRoute = /^\/admin-center\/(?:library|tutorials|applicant-admin|site-builder)(?:\/|$)/.test(location.pathname);
+  const siteRoute = /^\/admin-center\/sites(?:\/|$)/.test(location.pathname);
   const databaseRoute = /^\/admin-center\/(?:applications|administration|template-editor)(?:\/|$)/.test(location.pathname);
   const siteWorkspacesEnabled = portalDatabaseEnabled || mockPlatformEnabled;
-  if (!legacyRoute && !(siteWorkspacesEnabled && siteRoute) && !(portalDatabaseEnabled && databaseRoute)) {
+  if (!sharedRoute && !(siteWorkspacesEnabled && siteRoute) && !(portalDatabaseEnabled && databaseRoute)) {
     return <Navigate to={`/admin-center/${siteWorkspacesEnabled ? 'sites' : 'library'}${location.search}`} replace />;
   }
 
@@ -127,7 +127,7 @@ function AdminCenterContent({ mockPlatformEnabled }: { mockPlatformEnabled: bool
               </ListItemButton>
             ))}
           </Box>
-          <Suspense fallback={<Box sx={{ p: 3 }}><PageTransitionSkeleton /></Box>}>
+          <Suspense fallback={<Box sx={{ p: 3 }}><LoadingSpinner /></Box>}>
             <Outlet context={{ persona } satisfies AdminCenterContext} />
           </Suspense>
         </Box>

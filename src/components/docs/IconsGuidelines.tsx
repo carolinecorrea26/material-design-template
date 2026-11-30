@@ -22,7 +22,7 @@ export const IconsGuidelines = () => {
   }, [filter]);
 
   return <DocsPage eyebrow="Foundations" title="Icons"
-    intro="Icons used in the application, listed alphabetically by their MUI names. Coverage and QuickDecision icons retain configured artwork and shared fallbacks."
+    intro="Icons used in the application, listed alphabetically by their MUI names. Coverage and QuickDecision℠ icons retain configured artwork and shared fallbacks."
     maxWidth={1200}>
     <TextField size="small" label="Filter icons" value={filter} onChange={event => setFilter(event.target.value)}
       slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchRoundedIcon fontSize="small" /></InputAdornment> } }}

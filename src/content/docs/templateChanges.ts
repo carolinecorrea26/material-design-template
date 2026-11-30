@@ -78,7 +78,7 @@ export const templateChanges: TemplateChangeEntry[] = [
   {
     area: "Loading feedback",
     current: "Primarily spinner-based loading states.",
-    next: "Uses skeleton loaders, progress indicators, and other contextual loading feedback.",
+    next: "Uses the branded loading indicator for page and workspace loads, with contextual progress feedback for individual actions.",
   },
   {
     area: "Applicant-first flow",

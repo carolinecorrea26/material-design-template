@@ -12,9 +12,9 @@
     },
     {
       "id": "quick-decision-information-availability",
-      "name": "Show QuickDecision information for assigned QuickDecision products",
+      "name": "Show QuickDecision℠ information for assigned QuickDecision℠ products",
       "status": "confirmed",
-      "statement": "Show the QuickDecision availability information panel in Home and About Coverage only when at least one product in the effective assigned offering supports QuickDecision underwriting. Changing category tabs does not independently hide it. An offering with no QuickDecision products, including an empty offering, must not claim QuickDecision availability.",
+      "statement": "Show the QuickDecision℠ availability information panel in Home and About Coverage only when at least one product in the effective assigned offering supports QuickDecision℠ underwriting. Changing category tabs does not independently hide it. An offering with no QuickDecision℠ products, including an empty offering, must not claim QuickDecision℠ availability.",
       "source": "User decision 2026-11-12; src/components/coverage/CoverageOptionsPanel.tsx"
     }
   ]

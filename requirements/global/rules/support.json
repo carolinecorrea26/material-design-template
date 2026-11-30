@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "id": "inactivity-help-chat",
+      "name": "Keep help available and open it after inactivity",
+      "status": "confirmed",
+      "statement": "Show the Virtual Assistant launcher at the bottom right of every portal page using the application shell. Open it on request or once per Site per browser tab after the effective inactivity delay. When it opens automatically it leaves focus where it was. Browser interaction or returning to a hidden tab starts the delay again. Closing the panel keeps it closed until the applicant reopens it. Sites inherit the global delay and can set zero to keep the launcher manual. The assistant shows active-page help chips and separate coverage and eligibility guides from the assigned offering, association contact information for general support, specialist scheduling when a scheduling URL exists, and representative chat when chat is enabled with a destination. The application session expiry warning and deadline keep their existing behavior.",
+      "source": "User request November 26, 2026; src/app/useInactivityHelp.ts; src/components/layout/InactivityHelpChat.tsx"
+    }
+  ]
+}

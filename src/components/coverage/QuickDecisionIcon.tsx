@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import OfflineBoltRoundedIcon from "@mui/icons-material/OfflineBoltRounded";
 import { Box, type SvgIconProps } from "@mui/material";
+import { quickDecisionName } from "../../content/interactionLabels";
 import { ClientIconContext } from "../content/ClientIconContext";
 
 /** Client branding can replace QD artwork; other clients retain the shared mark. */
@@ -14,7 +15,7 @@ export default function QuickDecisionIcon(props: SvgIconProps) {
   return <Box
     component="img"
     src={source}
-    alt={titleAccess ?? "QuickDecision"}
+    alt={titleAccess ?? quickDecisionName}
     onError={() => setFailedSource(source)}
     sx={[{ display: "inline-block", width: "1em", height: "1em", fontSize: size, objectFit: "contain", flexShrink: 0, verticalAlign: "middle" }, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])]}
   />;

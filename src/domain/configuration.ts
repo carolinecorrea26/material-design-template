@@ -271,6 +271,7 @@ export type ClientFeatures = {
   chat?: boolean;
   chatUrl?: string;
   scheduleUrl?: string;
+  inactivityHelpMinutes?: number | null;
   linkUrl?: string;
   linkLabel?: string;
   homePageVariant?: HomePageVariant;

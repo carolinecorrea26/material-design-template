@@ -1,12 +1,12 @@
 import { Box, Stack, Typography } from "@mui/material";
-import { InlineDrawerLink, QuickDecisionMark } from "./QuickDecisionExplainer";
+import { quickDecisionName } from "../../content/interactionLabels";
+import QuickDecisionDrawerContent, { InlineDrawerLink, QuickDecisionMark } from "./QuickDecisionExplainer";
 import { useComponentContent } from "./ComponentContentContext";
-export default function ApplicationReviewDrawerContent({
-  onOpenQuickDecision,
-}: {
-  onOpenQuickDecision: () => void;
-}) {
-  const reviewHelp = useComponentContent().help.applicationReview;
+import { useDrawerNavigation } from "../layout/AppDrawer";
+export default function ApplicationReviewDrawerContent() {
+  const { applicationReview: reviewHelp, howApplyingWorks } = useComponentContent().help;
+  const openDrawer = useDrawerNavigation();
+  const [beforeMark, ...afterMark] = reviewHelp.closingNote.split(quickDecisionName);
   return (
     <Stack spacing={2}>
       <Typography variant="body2" color="text.secondary">
@@ -32,14 +32,16 @@ export default function ApplicationReviewDrawerContent({
       </Box>
 
       <Typography variant="body2" color="text.secondary">
-        {reviewHelp.closingNote.split("QuickDecision")[0]}
-        <InlineDrawerLink onClick={onOpenQuickDecision}>
-          <QuickDecisionMark />
-        </InlineDrawerLink>
-        {reviewHelp.closingNote
-          .split("QuickDecision")
-          .slice(1)
-          .join("QuickDecision")}
+        {openDrawer && afterMark.length ? <>
+          {beforeMark}
+          <InlineDrawerLink onClick={() => openDrawer({
+            title: howApplyingWorks.subDrawerTitles.quickDecision,
+            content: <QuickDecisionDrawerContent />,
+          })}>
+            <QuickDecisionMark />
+          </InlineDrawerLink>
+          {afterMark.join(quickDecisionName)}
+        </> : reviewHelp.closingNote}
       </Typography>
     </Stack>
   );

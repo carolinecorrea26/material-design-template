@@ -15,7 +15,7 @@ import SessionExpiryAlert from '../components/feedback/SessionExpiryAlert';
 import ClientHelpBanner from '../components/layout/ClientHelpBanner';
 import StepEditButton from '../components/navigation/StepEditButton';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = { ...JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')), siteScope: ['asce'] };
 afterEach(() => { installPrototypeLibrary(null); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 function CopyProbe() { const text = useInterfaceText(); return <p>{text('session-title')}</p>; }
 
@@ -53,7 +53,7 @@ it('offers chat only with its configured destination and opens that destination'
   const client = structuredClone(library.client); client.features = { ...client.features, chat: true, chatUrl: undefined };
   client.support.helpPhone = { phone: '5551212121', phoneDisplay: '555-121-2121' };
   const withoutChat = renderToStaticMarkup(<ClientHelpBanner client={client} />);
-  expect(withoutChat).not.toContain('Chat now');
+  expect(withoutChat).not.toContain('>Chat<');
   expect(withoutChat).toContain('href="tel:5551212121"');
   expect(withoutChat).toContain('555-121-2121');
   client.features.chatUrl = 'https://example.org/configured-chat';
@@ -61,7 +61,7 @@ it('offers chat only with its configured destination and opens that destination'
   const host = document.createElement('div'); document.body.append(host); const root = createRoot(host);
   try {
     await act(async () => root.render(<ClientHelpBanner client={client} />));
-    await act(async () => [...host.querySelectorAll('button')].find(button => button.textContent === 'Chat now')!.click());
+    await act(async () => [...host.querySelectorAll('button')].find(button => button.textContent === 'Chat')!.click());
     expect(open).toHaveBeenCalledWith(client.features.chatUrl, 'ClientChat', expect.any(String));
   } finally { await act(async () => root.unmount()); host.remove(); }
 });

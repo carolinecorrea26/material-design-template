@@ -1,33 +1,50 @@
-import { withFreshStartCatalog } from '../../domain/freshStartCatalog';
-import { Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
-import application from '../../../requirements/global/application.json';
+import libraryLabels from '../../../requirements/global/admin/library.json';
 import { resolveCompiledPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { resolveSiteSupportContact } from '../../data/siteSupport';
-import type { LibraryCatalog } from '../../services/libraryCatalogService';
-import ResponsiveTableContainer from './ResponsiveTableContainer';
+import { compileLibraryCatalog, type LibraryCatalog } from '../../services/libraryCatalogService';
+import { humanize, readableValue } from '../../pages/admin/library/libraryRecordColumns';
+import BrowseTable, { type BrowseColumn } from './BrowseTable';
 
-const definitions = application.records.configurationDefinitions.filter(row => row.definition.path?.[0] === 'emailSupport');
-const defaults = application.records.configurationValues;
-const display = (value: unknown): string => typeof value === 'boolean' ? value ? 'Hide' : 'Show'
-  : value && typeof value === 'object' ? Object.entries(value).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(' · ') || 'Inherited from Site contacts'
-  : String(value ?? '');
+const { labels } = libraryLabels;
+const display = (value: unknown): string => {
+  if (typeof value === 'boolean') return value ? labels.hide : labels.show;
+  if (value && typeof value === 'object' && !Object.values(value).some(Boolean)) return labels.inherited;
+  return readableValue(value);
+};
 
 function EmailConfigurationTable({ catalog, siteId }: { catalog: LibraryCatalog; siteId?: string }) {
-  const data = withFreshStartCatalog(catalog.data, siteId, catalog.siteScope);
+  const { data } = compileLibraryCatalog(catalog, siteId ?? 'all');
   const library = siteId ? resolveCompiledPrototypeLibrary(data, siteId, catalog.revision) : null;
   const contact = library ? resolveSiteSupportContact(library.site.siteKey, library) : null;
-  return <ResponsiveTableContainer libraryTable="configurationDefinitions"><Table size="small" aria-label="Email contact settings">
-    <TableHead><TableRow><TableCell>Setting</TableCell><TableCell>Description</TableCell><TableCell>Global default</TableCell>{library && <><TableCell>Site override</TableCell><TableCell>Effective value</TableCell></>}</TableRow></TableHead>
-    <TableBody>{definitions.map(row => {
-      const key = row.definition.path!.at(-1)! as 'hideContactBox' | 'supportOverride' | 'contactOverride';
-      const base = defaults.find(value => value.configurationKey === row.key && value.scope === 'global')?.value;
-      const value = library?.client.emailSupport?.[key];
-      const effective = key === 'supportOverride' && contact ? { phone: contact.phone, email: contact.email, website: contact.website }
-        : key === 'contactOverride' && contact ? { name: contact.name, acronym: contact.acronym } : value ?? base;
-      const overridden = data.configurationValues.some(value => value.configurationKey === row.key && value.scope === 'site' && value.siteKey === siteId);
-      return <TableRow key={row.key}><TableCell>{'label' in row.definition ? String(row.definition.label) : key}</TableCell><TableCell>{'description' in row.definition ? String(row.definition.description) : ''}</TableCell><TableCell>{display(base)}</TableCell>{library && <><TableCell>{overridden ? display(value) : 'Inherited'}</TableCell><TableCell>{display(effective)}</TableCell></>}</TableRow>;
-    })}</TableBody>
-  </Table></ResponsiveTableContainer>;
+  const effectiveValues = contact && {
+    hideContactBox: contact.hideInEmail,
+    supportOverride: { phone: contact.phone, email: contact.email, website: contact.website },
+    contactOverride: { name: contact.name, acronym: contact.acronym },
+  };
+  const rows = data.configurationDefinitions.filter(row => row.definition.path?.[0] === 'emailSupport').map(row => {
+    const key = row.definition.path!.at(-1)! as keyof NonNullable<typeof effectiveValues>;
+    const values = data.configurationValues.filter(value => value.configurationKey === row.key);
+    const base = values.find(value => value.scope === 'global');
+    const override = values.find(value => value.scope === 'site' && value.siteKey === siteId);
+    return {
+      key: row.key,
+      name: 'label' in row.definition ? String(row.definition.label) : humanize(key),
+      description: 'description' in row.definition ? String(row.definition.description) : '',
+      defaultValue: display(base?.value),
+      override: override ? display(override.value) : labels.inherited,
+      effectiveValue: display(effectiveValues?.[key]),
+    };
+  });
+  const columns: BrowseColumn<(typeof rows)[number]>[] = [
+    { id: 'setting', label: labels.setting, width: 200, value: row => row.name },
+    { id: 'default', label: labels.default, width: 160, value: row => row.defaultValue },
+    { id: 'description', label: labels.description, width: 360, value: row => row.description },
+  ];
+  if (siteId) columns.splice(1, 0,
+    { id: 'effectiveValue', label: labels.effectiveValue, width: 300, value: row => row.effectiveValue },
+    { id: 'override', label: 'Site override', width: 260, value: row => row.override },
+  );
+  return <BrowseTable wideLayout label="Email contact settings" tableName="configurationDefinitions" hiddenColumns={['displayId']} rows={rows} rowKey={row => row.key} columns={columns} />;
 }
 export function GlobalEmailConfigurationTable({ catalog }: { catalog: LibraryCatalog }) { return <EmailConfigurationTable catalog={catalog} />; }
 export function ClientEmailConfigurationTable({ siteId, catalog }: { siteId: string; catalog: LibraryCatalog }) { return <EmailConfigurationTable siteId={siteId} catalog={catalog} />; }

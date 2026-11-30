@@ -1,4 +1,5 @@
 import { mergeConfiguration } from "./compatibility";
+import { canonicalSiteKey } from "../domain/siteIdentity.mjs";
 import type { ClientConfig } from "../config/clients/types";
 import type { ClientId } from "../types";
 import { abeClient } from "../config/clients/abe";
@@ -70,7 +71,7 @@ const siteEntities: Site[] = [
     };
     const fixedAssociationId = fixedAssociationIds[config.id];
     return {
-      id: config.id,
+      id: canonicalSiteKey(config.id),
       hostingAssociationId: config.id,
       name: `${config.branding.acronym} Site`,
       templateType: config.features?.defaultTemplate ?? "multi",
@@ -93,7 +94,7 @@ const siteIdByClientAlias = new Map<ClientId, SiteId>([
   ["abe", "abe"],
   ["ama", "ama"],
   ["asce", "asce"],
-  ["avma", "avma"],
+  ["avma", canonicalSiteKey("avma")],
   ["csea", "csea"],
   ["nso", "nso"],
   ["isitrust", "isitrust"],

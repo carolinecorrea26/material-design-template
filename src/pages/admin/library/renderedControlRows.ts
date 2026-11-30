@@ -8,6 +8,7 @@ import type { FieldSurfaceRow } from "./fieldSurfaceRows";
 import type { PageId } from "../../../types";
 import { resolveRatePresentation } from "../../../domain/ratePresentation";
 import { getCoverageCategories } from "../../../config/coverageCategories";
+import { requirementText } from "../../../domain/requirementContent";
 
 const areas: Record<string, string> = {
   "src/components/layout/AppMenu.tsx": "Application menu",
@@ -90,14 +91,17 @@ export function renderedControlRows(catalog: LibraryCatalog, siteKey: string, fi
       }
       if (control.key.startsWith("help-banner-")) {
         const client = library.client;
-        if (!client.support.phone) continue;
+        const { phone, phoneDisplay } = client.support.helpPhone ?? client.support;
+        if (!phone) continue;
         const channel = control.key.slice("help-banner-".length);
-        if (channel === "phone") control.label = `Call for help ${client.support.phoneDisplay || client.support.phone}`;
-        if (channel === "chat") { if (!client.features?.chat) continue; control.label = "Chat now"; }
-        if (channel === "schedule") { if (!client.features?.scheduleUrl) continue; control.label = "Schedule a call"; }
-        if (channel === "support-link") { if (!client.features?.linkUrl) continue; control.label = client.features.linkLabel || `${client.branding.acronym} help`; }
+        const copy = library.content.shared.interfaceMessages;
+        if (channel === "phone") control.label = requirementText('help-call', { phone: phoneDisplay || phone }, copy);
+        if (channel === "chat") { if (!client.features?.chat || !client.features.chatUrl) continue; control.label = requirementText('help-chat', {}, copy); }
+        if (channel === "schedule") { if (!client.features?.scheduleUrl) continue; control.label = requirementText('help-schedule', {}, copy); }
+        if (channel === "support-link") { if (!client.features?.linkUrl) continue; control.label = client.features.linkLabel || requirementText('help-link', { acronym: client.branding.acronym }, copy); }
       }
-      if (["schedule-support", "dismiss-schedule-support"].includes(control.key) && (!library.client.support.phone || !library.client.features?.scheduleUrl)) continue;
+      if (["schedule-support", "dismiss-schedule-support"].includes(control.key)
+        && (!(library.client.support.helpPhone ?? library.client.support).phone || !library.client.features?.scheduleUrl)) continue;
       if (control.page === "receipt" && control.key.startsWith("support-")) {
         const label = control.key === "support-phone" ? library.client.support.phoneDisplay || library.client.support.phone : library.client.support.email;
         if (!label) continue;

@@ -3,8 +3,6 @@ import type { ApplicationFormValues } from '../app/ApplicationFormContext';
 import { pageNotesFor, validatePageNotes } from '../domain/pageNotes.mjs';
 import { hasDependentsSelected } from '../utils/applicantVisibility';
 import { getResolvedApplicantLabels } from '../config/formSectionTitle';
-import PageHelp from "../components/content/PageHelp";
-import { pageHelpItems } from "../content/helpContent";
 import { requirementValidationMessage } from "../domain/requirementValidations";
 import { requirementText } from "../domain/requirementContent";
 import { getSurfaceField, getSurfaceFields, paymentControlField } from "../config/fields/storedSurfaces";
@@ -155,7 +153,6 @@ export default function Payment() {
       validate={(values) =>
         getPaymentPageError(pageRequirement, values as Record<string, unknown>) ?? prototypePaymentError(values)
       }
-      help={<PageHelp items={pageHelpItems("payment")} />}
     >
       {({ control, errors, watchedValues, setValue, pageSections }) => {
         const values = watchedValues as Record<string, unknown>;

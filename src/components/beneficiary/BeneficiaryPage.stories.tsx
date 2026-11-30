@@ -14,7 +14,7 @@ const meta = {
 } satisfies Meta<typeof Beneficiary>;
 export default meta;
 
-const example = (scenario: BeneficiaryPageScenario): StoryObj<typeof meta> => ({ render: (_args, context) => <BeneficiaryPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={scenario}><Beneficiary /></BeneficiaryPageExample> });
+const example = (scenario: BeneficiaryPageScenario): StoryObj<typeof meta> => ({ render: (_args, context) => <BeneficiaryPageExample pageId="beneficiary" key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={scenario}><Beneficiary /></BeneficiaryPageExample> });
 export const Empty = example(scenarios.empty);
 export const IndividualsAndTrust = example(scenarios.completed);
 export const MemberAndSpouse = example(scenarios.spouse);

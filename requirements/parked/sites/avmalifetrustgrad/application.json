@@ -1,0 +1,33 @@
+{
+  "site": "avmalifetrustgrad",
+  "records": {
+    "sites": [
+      {
+        "id": "avmalifetrustgrad",
+        "hostingAssociationId": "avma",
+        "key": "avmalifetrustgrad",
+        "name": "AVMA Life Trust Graduate",
+        "displayName": "AVMA Life Trust Graduate",
+        "status": "active",
+        "environment": "demo",
+        "templateType": "multi",
+        "legacyClientId": "avmalifetrustgrad",
+        "deletedAt": null,
+        "sourceReference": "User confirmed AVMA Life Trust Graduate Site",
+        "createdAt": "2026-11-30T00:00:00.000Z",
+        "updatedAt": "2026-11-30T00:00:00.000Z"
+      }
+    ],
+    "siteAssociations": [
+      {
+        "id": "{{site}}--american-veterinary-medical-association",
+        "key": "{{site}}--american-veterinary-medical-association",
+        "siteKey": "{{site}}",
+        "associationKey": "american-veterinary-medical-association",
+        "enabled": true,
+        "position": 2,
+        "sourceReference": "User confirmed the AVMA association for the graduate Site"
+      }
+    ]
+  }
+}

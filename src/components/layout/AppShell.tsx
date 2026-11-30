@@ -1,7 +1,7 @@
 import { ComponentContentContext } from "../content/ComponentContentContext";
 import { getContent } from "../../content";
 import { ClientIconContext } from "../content/ClientIconContext";
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from 'react-router-dom';
 import { requirementText } from '../../domain/requirementContent';
 import AppSnackbar from '../feedback/AppSnackbar';
@@ -17,6 +17,12 @@ import FormUmbrella from "../home/FormUmbrella";
 import { getFormTemplate } from "../../config/template/resolveTemplate";
 import ApplicationSessionGuard from '../../app/ApplicationSessionGuard';
 import OfflineBanner from '../feedback/OfflineBanner';
+import { resolveSiteId } from '../../data/activeSite';
+import useInactivityHelp from '../../app/useInactivityHelp';
+import InactivityHelpChat from './InactivityHelpChat';
+import { AssistantPageContext } from '../../app/AssistantPageContext';
+import { pageHelpItems } from '../../content/helpContent';
+import type { PageId } from '../../types';
 
 /**
  * Controls which chrome elements AppLayout renders:
@@ -45,16 +51,23 @@ type AppShellProps = {
   children: ReactNode;
   variant?: AppShellVariant;
   sessionActive?: boolean;
+  pageId?: PageId;
 };
 
 export default function AppShell({
   children,
   variant = "applicationForm",
+  pageId,
   sessionActive = variant === 'applicationForm' || variant === 'homepage' && getFormTemplate() === 'single',
 }: AppShellProps) {
   const client = getActiveClient();
+  const siteId = resolveSiteId();
   const location = useLocation();
   const navigate = useNavigate();
+  const { openOnInactivity, dismissInactivityHelp } = useInactivityHelp(siteId, client.features?.inactivityHelpMinutes);
+  const [embedded, setEmbedded] = useState<{ route?: PageId; page: PageId | null }>();
+  const reportEmbeddedPage = useCallback((page: PageId | null) => setEmbedded({ route: pageId, page }), [pageId]);
+  const helpPage = (embedded?.route === pageId ? embedded?.page : null) ?? pageId;
   const [showResumeLoaded, setShowResumeLoaded] = useState(Boolean((location.state as { resumeLoaded?: boolean } | null)?.resumeLoaded));
   useEffect(() => {
     if (!(location.state as { resumeLoaded?: boolean } | null)?.resumeLoaded) return;
@@ -86,10 +99,12 @@ export default function AppShell({
     >
       <OfflineBanner />
       {variant === "homepage" && showSinglePageArtwork(getFormTemplate(), client.features) && <FormUmbrella />}
-      {showCookieBanner && <CookieDialog onClose={handleCloseCookieBanner} />}
       <AppHeader client={client} variant={variant} />
-      <AppBody><ApplicationSessionGuard active={sessionActive}>{children}</ApplicationSessionGuard></AppBody>
+      <AppBody><ApplicationSessionGuard active={sessionActive}><AssistantPageContext value={reportEmbeddedPage}>{children}</AssistantPageContext></ApplicationSessionGuard></AppBody>
       <AppFooter client={client} />
+      <InactivityHelpChat key={siteId} client={client} openOnInactivity={openOnInactivity} onClose={dismissInactivityHelp}
+        pageId={helpPage} pageHelp={helpPage ? pageHelpItems(helpPage) : undefined}
+        notice={showCookieBanner && <CookieDialog inline onClose={handleCloseCookieBanner} />} />
       <DevTools />
       <AppSnackbar open={showResumeLoaded} onClose={() => setShowResumeLoaded(false)} message={requirementText('recovery.resume-loaded')} severity="success" autoHideDuration={4000} />
     </Box></ClientIconContext></ComponentContentContext>

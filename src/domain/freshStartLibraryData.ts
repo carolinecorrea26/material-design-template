@@ -17,8 +17,10 @@ export function freshStartLibraryData(data: CatalogData, source: RequirementCata
   const products = new Set(source.products.catalog.products.map(product => product.key));
   const owned = new Set(['fields', 'validationRules', ...Object.keys(source.products.catalog), ...Object.keys(source.application.records),
     ...sites.flatMap(site => [...Object.keys(source.siteProducts[site.key]?.catalog ?? {}), ...Object.keys(source.siteApplication[site.key]?.records ?? {})])]);
-  const input = Object.fromEntries(Object.entries(data).map(([table, rows]) => [table, owned.has(table) ? [] : rows.filter(row => {
+  const input = Object.fromEntries(Object.entries(data).map(([table, rows]) => [table, rows.filter(row => {
     const record = row as unknown as Record<string, unknown>;
+    const sharedProfile = ['brandingProfiles', 'supportProfiles'].includes(table) && record.scope === 'association';
+    if (owned.has(table) && !sharedProfile) return false;
     return (!record.siteKey || siteKeys.has(String(record.siteKey))) && (!record.siteId || siteIds.has(String(record.siteId))) &&
       (!record.hostingAssociationKey || hostingAssociationKeys.has(String(record.hostingAssociationKey))) && (!record.hostingAssociationId || hostingAssociationIds.has(String(record.hostingAssociationId))) &&
       (!record.productKey || products.has(String(record.productKey)));

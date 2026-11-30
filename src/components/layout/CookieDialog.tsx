@@ -4,9 +4,10 @@ import { getContent } from "../../content";
 
 type CookieDialogProps = {
   onClose: () => void;
+  inline?: boolean;
 };
 
-export default function CookieDialog({ onClose }: CookieDialogProps) {
+export default function CookieDialog({ onClose, inline = false }: CookieDialogProps) {
   const { message, learnMoreLabel, learnMoreHref } =
     getContent().shared.cookieBanner;
   const insurerLogo = getContent().shared.insurerLogo;
@@ -19,14 +20,16 @@ export default function CookieDialog({ onClose }: CookieDialogProps) {
         borderRadius: 3,
         bgcolor: "rgb(37 43 56)",
         color: "common.white",
-        position: "fixed",
-        bottom: { xs: 16, sm: 16 },
-        left: { xs: 16, sm: "auto" },
-        right: { xs: 16, sm: 16 },
-        zIndex: 1200,
+        ...(inline ? { width: "100%", boxSizing: "border-box" } : {
+          position: "fixed",
+          bottom: 16,
+          left: { xs: 16, sm: "auto" },
+          right: 16,
+          zIndex: 1200,
+          width: { xs: "auto", sm: "100%" },
+        }),
         py: 2,
         px: 2,
-        width: { xs: "auto", sm: "100%" },
         maxWidth: 510,
         boxShadow: 6,
         display: "flex",

@@ -5,6 +5,7 @@ import type { PageId } from "../types";
 // ─── Home Page ────────────────────────────────────────────────────────────────
 
 export type HomeContent = {
+  startupMessages: string[];
   landingNotice: { title: string; text: string };
   hero: {
     image: { src: string; alt: string };
@@ -234,13 +235,11 @@ export type HelpContent = {
     showLess: string;
     /** Text preceding the "QuickDecision" mark in the drawer title, e.g. "What is". */
     titlePrefix: string;
-    /** Text following the QuickDecision mark in the intro paragraph. */
     intro: string;
-    whatToExpectTitle: string;
-    whatToExpectItems: string[];
-    importantToKnowTitle: string;
-    /** First item is plain text; the second item's text follows an inline QuickDecision mark. */
-    importantToKnowItems: string[];
+    introEmphasis: string;
+    dataAccessTitle: string;
+    dataAccessItems: string[];
+    legal: string;
   };
   coveragePortfolio: {
     title: string;

@@ -41,7 +41,7 @@ overrides, page wrappers or duplicate component stories are introduced.
 | Step | Page | What the page is | Sections |
 |---|---|---|---|
 | | Home | Starts a new application, opens Quote, or resumes a saved application. | HomeHero, AssociationIntroduction, HomeCoverageSection, UnderwriterCredentials |
-| **Getting started** | Membership | Collects membership status and applicant contact details. Creates the application record and starts autosave. | MembershipStatus, MemberInformation, AdditionalMembershipInformation, PageHelp |
+| **Getting started** | Membership | Collects membership status and applicant contact details. Creates the application record and starts autosave. | MembershipStatus, MemberInformation, AdditionalMembershipInformation |
 | | Eligibility | Collects ZIP/postal code, state, date of birth, dependent selection and eligibility responses. | EligibilitySections |
 | **Choose your coverage** | Coverage | Collects eligible applicants, products, amounts, riders and estimated premiums. | CoverageQuestions, ProductCatalog |
 | **Your application details** | Beneficiary | Collects beneficiary designations for the selected coverage. | BeneficiaryProductRecords |
@@ -80,9 +80,8 @@ overrides, page wrappers or duplicate component stories are introduced.
 | MembershipStatus | The membership question, with its link, eligibility and non-member feedback. |
 | MemberInformation | Applicant name, email and phone, collected once membership is confirmed. |
 | AdditionalMembershipInformation | Conditional membership follow-up questions. |
-| PageHelp | Shared topic selection and drawer state for configured page help. |
-| PageHelpChips | Generic chip row with supplied labels and selection handler. |
-| PageHelpDrawer | Generic help title/content in the shared AppDrawer shell. |
+| Virtual Application Assistant | Shared application-shell launcher with active-page topics, coverage and eligibility guides, and the Site’s support channels. |
+| PageHelpChips | Shared topic chips inside the assistant, with labels supplied by the active page definition. |
 | EligibilitySections | Personal information, covered applicants, spouse details and repeated children. |
 | CoverageQuestions | Category questions with their member and spouse follow-ups. |
 | ProductCatalog | Product choices with coverage and rider options per applicant, and the combined cost. |

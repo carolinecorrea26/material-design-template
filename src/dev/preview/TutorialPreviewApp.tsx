@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { createRoot } from 'react-dom/client';
+import type { Root } from 'react-dom/client';
 import { Alert, CssBaseline, ThemeProvider } from '@mui/material';
 import { MemoryRouter, useSearchParams } from 'react-router-dom';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -95,4 +95,4 @@ function PreviewApp() {
     </MemoryRouter>
   </ThemeProvider></LocalizationProvider>;
 }
-export function renderTutorialPreview() { createRoot(document.getElementById('root')!).render(<PreviewApp />); }
+export function renderTutorialPreview(root: Root) { root.render(<PreviewApp />); }

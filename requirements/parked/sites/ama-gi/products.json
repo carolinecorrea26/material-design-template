@@ -2,11 +2,13 @@
   "products": {
     "li-term": {
       "name": "Medical Student Group Term Life Insurance",
-      "description": "Guaranteed-issue term life coverage for eligible medical students and their spouses."
+      "description": "Guaranteed-issue term life coverage for eligible medical students and their spouses.",
+      "brochureUrl": "https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
     },
     "di-short-term": {
       "name": "Medical Student Group Disability Insurance",
-      "description": "Guaranteed-issue coverage providing $1,000 a month for up to 12 months following a 30-day waiting period."
+      "description": "Guaranteed-issue coverage providing $1,000 a month for up to 12 months following a 30-day waiting period.",
+      "brochureUrl": "https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
     }
   },
   "catalog": {
@@ -660,28 +662,6 @@
         },
         "position": 0,
         "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
-      },
-      {
-        "id": "{{site}}.coverages.overrides.li-term.brochureUrl",
-        "key": "{{site}}.coverages.overrides.li-term.brochureUrl",
-        "scope": "site",
-        "siteKey": "{{site}}",
-        "hostingAssociationKey": null,
-        "configurationKey": "coverages.overrides.li-term.brochureUrl",
-        "value": "https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
-        "position": 0,
-        "sourceReference": "User AMA-GI product links November 19, 2026"
-      },
-      {
-        "id": "{{site}}.products.presentation.di-short-term.brochureUrl",
-        "key": "{{site}}.products.presentation.di-short-term.brochureUrl",
-        "scope": "site",
-        "siteKey": "{{site}}",
-        "hostingAssociationKey": null,
-        "configurationKey": "products.presentation.di-short-term.brochureUrl",
-        "value": "https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
-        "position": 0,
-        "sourceReference": "User AMA-GI product links November 19, 2026"
       },
       {
         "id": "{{site}}.life-aggregate-participation",

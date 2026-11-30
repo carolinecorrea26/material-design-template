@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it } from 'vitest';
+import { createTheme, ThemeProvider } from '@mui/material';
 import CoverageOptionsPanel from './CoverageOptionsPanel';
 import { validateSharedCatalog } from '../../persistence/sharedCatalog';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
@@ -12,6 +13,18 @@ const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/po
 const library = resolvePrototypeLibrary(catalog.data, 'asce', 'coverage-summary-test');
 const term = library.products.find(product => product.id === 'li-term')!;
 afterEach(() => installPrototypeLibrary(null));
+
+it.each([['page', false, 'horizontal'], ['page', true, 'vertical'], ['drawer', true, 'horizontal']] as const)(
+  'uses the %s tab layout at desktop=%s',
+  (variant, desktop, orientation) => {
+    installPrototypeLibrary(library);
+    const theme = createTheme({ components: { MuiUseMediaQuery: { defaultProps: { defaultMatches: desktop } } } });
+    const html = renderToStaticMarkup(<ThemeProvider theme={theme}><CoverageOptionsPanel variant={variant}
+      content={library.content} coverages={library.products} coverageConfig={library.client.coverages} /></ThemeProvider>);
+    const tabs = new DOMParser().parseFromString(html, 'text/html').querySelector('[role="tablist"]')!;
+    expect(tabs.getAttribute('aria-orientation') ?? 'horizontal').toBe(orientation);
+  },
+);
 
 it.each(['page', 'drawer'] as const)('shows QuickDecision availability only for assigned QuickDecision products in the %s presentation', variant => {
   installPrototypeLibrary(library);
@@ -26,6 +39,8 @@ it.each(['page', 'drawer'] as const)('shows the configured ASCE amounts beside e
   installPrototypeLibrary(library);
   const html = renderToStaticMarkup(<CoverageOptionsPanel variant={variant} content={library.content} coverages={library.products} coverageConfig={library.client.coverages} />);
   const doc = new DOMParser().parseFromString(html, 'text/html');
+  expect(library.products.find(row => row.id === 'li-10yr')?.descriptionNotice).toBeTruthy();
+  expect(doc.body.textContent).not.toContain('If you are already insured');
   const product = doc.querySelector('[data-coverage-summary="li-term"]')!;
   expect(product).not.toBeNull();
   expect(product.textContent).not.toContain('$0');

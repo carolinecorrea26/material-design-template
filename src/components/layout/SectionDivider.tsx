@@ -9,7 +9,7 @@ import {
   type SxProps,
   type Theme,
 } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { lighten, styled } from "@mui/material/styles";
 import presentation from '../../../requirements/global/presentation-tokens.json';
 
 export const FieldGroup = styled(Box)(({ theme }) => ({
@@ -27,7 +27,7 @@ type SectionHeaderProps = {
   icon?: SvgIconComponent;
   /**
    * Semantic presets — use these instead of specifying chipVariant/chipColor/size individually:
-   *  "subsection" — uppercase, spaced text (field-group sections)
+   *  "subsection" — compact text for field groups
    */
   variant?: "subsection";
   /**
@@ -80,7 +80,11 @@ export default function SectionDivider({
   const heading = (
     <Divider
       sx={[
-        { mt: 2, mb: 2, "& .MuiDivider-wrapper": { minWidth: 0, whiteSpace: "normal", textAlign: "center" } },
+        {
+          mt: 2, mb: 2,
+          "&::before, &::after": { flex: "1 1 0", width: "auto", minWidth: 0 },
+          "& .MuiDivider-wrapper": { flex: "0 1 auto", minWidth: 0, maxWidth: "100%", whiteSpace: "normal", textAlign: "center" },
+        },
         ...(sx ? (Array.isArray(sx) ? sx : [sx]) : []),
       ]}
     >
@@ -88,9 +92,13 @@ export default function SectionDivider({
         <Stack direction="row" alignItems="center" spacing={0.75} sx={{ px: 1 }}>
           {Icon && <Icon sx={{ fontSize: isSmall ? "0.95rem" : "1.25rem", color: "text.secondary" }} />}
           <Typography
-            variant="overline"
+            variant={variant === "subsection" ? "caption" : "overline"}
             color="text.secondary"
-            sx={{ minWidth: 0, overflowWrap: "anywhere" }}
+            sx={theme => ({
+              minWidth: 0,
+              overflowWrap: "anywhere",
+              ...(variant === "subsection" && { color: subsectionTextColor(theme), fontWeight: 600, lineHeight: 1.25 }),
+            })}
           >
             {label}
           </Typography>
@@ -120,3 +128,5 @@ export default function SectionDivider({
     </Box>
   );
 }
+
+export const subsectionTextColor = (theme: Theme) => lighten(theme.palette.text.secondary, 0.15);

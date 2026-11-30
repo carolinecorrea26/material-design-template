@@ -74,7 +74,7 @@ export const Featured: StoryObj = {
 };
 
 export const QuickDecisionEligible: StoryObj = {
-  name: 'underwritingType="QD"',
+  name: "QuickDecision℠ eligible",
   render: () => (
     <EstimatorProductCardDemo product={{ ...baseProduct, underwritingType: "QD" }} initialSelected />
   ),

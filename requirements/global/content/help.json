@@ -29,7 +29,7 @@
     }
   ],
   "help.how-applying-works.sub-drawer-titles.application-review": "Application review process",
-  "help.how-applying-works.sub-drawer-titles.quick-decision": "QuickDecision",
+  "help.how-applying-works.sub-drawer-titles.quick-decision": "QuickDecision℠",
   "help.application-review.title": "About the application review process",
   "help.application-review.intro": "During the application review process, also known as underwriting, our team will review your application to provide a decision on your application.",
   "help.application-review.what-to-expect-title": "What to expect",
@@ -39,24 +39,22 @@
     "We may also request additional information, such as prescription history, financial information, medical records from your physician(s), and/or medical claims history.",
     "Any forms needing your signature will be sent securely via DocuSign."
   ],
-  "help.application-review.closing-note": "The review process typically takes a few business days, but with QuickDecision, many applications can get a real-time decision, often without requiring a medical exam.",
+  "help.application-review.closing-note": "The review process typically takes a few business days, but with QuickDecision℠, many applications can get a real-time decision, often without requiring a medical exam.",
   "help.coverage-options.intro": "Review the coverage categories available and the products offered within each category.",
   "help.quick-decision.title-prefix": "What is",
-  "help.quick-decision.availability": "available! Get a decision instantly or within a few days without a medical exam.",
+  "help.quick-decision.availability": "available! Get a real-time or faster decision on your application, typically without a medical exam.",
   "help.quick-decision.show-more": "Show more",
   "help.quick-decision.show-less": "Show less",
-  "help.quick-decision.intro": "helps speed up your application by using your answers to health questions along with securely accessed data, such as prescription history, medical claims, driving records, and prior insurance activity. In many cases, this means no medical exams or lab tests are needed.",
-  "help.quick-decision.what-to-expect-title": "What to expect",
-  "help.quick-decision.what-to-expect-items": [
-    "Most decisions are made quickly.",
-    "Some applications may need additional review.",
-    "If so, an underwriter may contact you for more information."
+  "help.quick-decision.intro": "QuickDecision℠ allows you to get a faster decision on your application. We use the health information you share online, along with other securely accessed information, to quickly determine if you qualify for coverage.* In many cases,",
+  "help.quick-decision.intro-emphasis": "you won't need to visit a doctor or have medical tests.",
+  "help.quick-decision.data-access-title": "Data we access may include:",
+  "help.quick-decision.data-access-items": [
+    "Prescription history",
+    "Medical claims",
+    "Driving records",
+    "Prior insurance activity"
   ],
-  "help.quick-decision.important-to-know-title": "Important to know",
-  "help.quick-decision.important-to-know-items": [
-    "Approval depends on confirming your group status and eligibility for the coverage amount selected.",
-    "may not be available for all products or in all states/territories."
-  ],
+  "help.quick-decision.legal": "Approval decisions are conditional upon confirmation of your group status and eligibility for the selected coverage amount. If more review is needed, your application may be referred to an underwriter who may contact you for additional information. QuickDecision℠ may not be available for all insurance products and may not be available in all states and territories.",
   "help.coverage-portfolio.title": "Coverage portfolio",
   "help.coverage-portfolio.intro": "The following coverage is currently in force based on your membership record.",
   "payment.help.handling": "How is my payment information handled?"

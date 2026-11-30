@@ -7,6 +7,15 @@ vi.mock('../domain/prototypeLibrary', () => ({ getPrototypeLibrary: () => ({ rev
 afterEach(() => { sessionStorage.clear(); vi.unstubAllEnvs(); vi.mocked(mockRequest).mockReset(); });
 const saved = { mode: 'mock' as const, applicationId: 'household-1', siteKey: 'asce', recipient: 'member@example.invalid', revision: 'revision-2', expiresAt: Date.now() + 10000, writeCapability: 'write-1', requiresRevalidation: false };
 
+it('keeps former AVMA application handles and resume links in the renamed Site scope', () => {
+  sessionStorage.setItem('applicantSave:avma', JSON.stringify({ ...saved, siteKey: 'avma' }));
+  expect(readSavedApplication('avmalifetrust')).toMatchObject({ applicationId: saved.applicationId, siteKey: 'avmalifetrust' });
+  expect(readSavedApplication('avmalifetrustgrad')).toBeNull();
+  const search = new URLSearchParams({ site: 'avma', applicationId: saved.applicationId, recipient: saved.recipient, recoveryId: 'recovery', token: 'resume' });
+  expect(recoveryFromSearch(search, 'avmalifetrust')?.siteKey).toBe('avmalifetrust');
+  expect(recoveryFromSearch(search, 'avmalifetrustgrad')).toBeNull();
+});
+
 it('marks a remembered household from an earlier Library revision for revalidation without changing the stored record', () => {
   rememberSavedApplication({ ...saved, revision: 'revision-1' });
   expect(readSavedApplication(saved.siteKey)).toMatchObject({ revision: 'revision-1', requiresRevalidation: true });

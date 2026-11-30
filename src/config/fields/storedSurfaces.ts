@@ -1,4 +1,4 @@
-import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
+import { getPrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
 import { fieldSurfaceDefaults } from '../../migration/fieldSurfaceDefaults';
 import type { ResolvedFieldSurface } from '../../domain/fieldSurfaces';
 import type { FieldDefinition } from './types';
@@ -7,7 +7,7 @@ export { getHealthDetailSurfaceName } from './healthPageFields';
 
 let legacy: Record<string, ResolvedFieldSurface> | undefined;
 /** Code defaults are restricted to catalog mode. Stored prototypes fail closed. */
-export function getFieldSurface(name: string, library = getPrototypeLibrary()): ResolvedFieldSurface {
+export function getFieldSurface(name: string, library: Pick<PrototypeLibrary, "fieldSurfaces"> | null = getPrototypeLibrary()): ResolvedFieldSurface {
   if (library) {
     const surface = library.fieldSurfaces[name];
     if (!surface) throw new Error(`Missing stored field surface: ${name}`);
@@ -29,8 +29,8 @@ export function getSurfaceFields(name: string, library = getPrototypeLibrary()):
   const { mapping } = getFieldSurface(name, library);
   return mapping.fields.map(field => ({ ...field, id: mapping.fieldToKey[field.id] }));
 }
-export function getSurfaceField(name: string, id: string) {
-  const surface = getFieldSurface(name);
+export function getSurfaceField(name: string, id: string, library?: Pick<PrototypeLibrary, "fieldSurfaces">) {
+  const surface = getFieldSurface(name, library);
   const field = surface.mapping.fields.find(field => field.id === id || surface.mapping.fieldToKey[field.id] === id);
   return field ? { ...field, id: surface.mapping.fieldToKey[field.id] } : undefined;
 }

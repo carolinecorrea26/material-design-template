@@ -390,7 +390,7 @@ describe("fresh-start reviewed page ownership", () => {
     source.fields.sitePages!.example.eligibility = { page: 'eligibility', content: wording, configurations: { 'child-collection-mode': 'notice-only' } };
     const data = withoutReviewedRecords();
     data.sites.push({ ...data.sites.find(site => site.key === 'asce')!, key: 'example', id: 'example' });
-    const compiled = compileRequirementCatalog(data, source);
+    const compiled = compileRequirementCatalog(data, source, undefined, ['asce', 'example']);
     const base = resolvePrototypeLibrary(withoutReviewedRecords(), 'asce', 'eligibility-copy-default');
     expect(base.content.pages.eligibility?.sectionNotes?.selfEligibility).toBe('');
     const example = buildPrototypeContent(compiled, { ...base.site, ...compiledConfiguration(compiled, 'example') });
@@ -407,16 +407,16 @@ describe("fresh-start reviewed page ownership", () => {
     for (const key of ['eligibility.breadcrumb', 'eligibility.loading', 'eligibility.verification.method-intro', 'validation.page.ineligible', 'navigation.next']) {
       const invalid = structuredClone(source);
       invalid.fields.sitePages!.example.eligibility = { page: 'eligibility', content: { [key]: source.content[key] } };
-      expect(() => compileRequirementCatalog(data, invalid), key).toThrow(`Undeclared Site content slot: eligibility/${key}`);
+      expect(() => compileRequirementCatalog(data, invalid, 'example'), key).toThrow(`Undeclared Site content slot: eligibility/${key}`);
     }
     const blank = structuredClone(source);
     (blank.fields.sitePages!.example.eligibility as { content: Record<string, unknown> }).content['eligibility.note.children'] = ' ';
-    expect(() => compileRequirementCatalog(data, blank)).toThrow('Missing enabled content: example/eligibility/eligibility.note.children');
+    expect(() => compileRequirementCatalog(data, blank, 'example')).toThrow('Missing enabled content: example/eligibility/eligibility.note.children');
     blank.pages.eligibility.contentSlots!['eligibility.note.children'].requiredWhen!.equals = 'unsupported';
-    expect(() => compileRequirementCatalog(data, blank)).toThrow('Invalid conditional content requirement: eligibility/eligibility.note.children');
+    expect(() => compileRequirementCatalog(data, blank, 'example')).toThrow('Invalid conditional content requirement: eligibility/eligibility.note.children');
     const malformed = structuredClone(source);
     (malformed.fields.sitePages!.example.eligibility as { content: Record<string, unknown> }).content['eligibility.note.self'] = [];
-    expect(() => compileRequirementCatalog(data, malformed)).toThrow('Invalid Site content value: eligibility.note.self');
+    expect(() => compileRequirementCatalog(data, malformed, 'example')).toThrow('Invalid Site content value: eligibility.note.self');
   });
 
   it('isolates effective Eligibility participation and collection overrides in synthetic assignments', () => {
@@ -792,6 +792,42 @@ describe("fresh-start reviewed page ownership", () => {
     source.configurations.find(row => row.id === 'application-session-warning-minutes')!.default = 45;
     expect(() => compileRequirementCatalog(input, source, 'asce')).toThrow('Application warning must precede expiry');
   }, 45_000);
+  it('inherits the global help prompt delay and applies only authored Site overrides', () => {
+    const source = structuredClone(freshStartSource());
+    const key = 'features.inactivityHelpMinutes';
+    const input = withoutReviewedRecords();
+    const assignment = {
+      id: 'client:{{site}}.features.inactivityHelpMinutes',
+      key: 'client:{{site}}.features.inactivityHelpMinutes',
+      configurationKey: key,
+      scope: 'site' as const,
+      hostingAssociationKey: null,
+      siteKey: '{{site}}',
+      value: 0,
+      position: 0,
+    };
+    input.configurationValues = input.configurationValues.filter(row => row.configurationKey !== key);
+    input.configurationValues.push({ ...assignment, id: 'stale-inactivity-help', key: 'stale-inactivity-help', siteKey: 'asce', displayId: 120, providedBy: null, sourceReference: null, value: 15 });
+    const inherited = compileRequirementCatalog(input, source, 'asce');
+    const defaultValue = source.application.records.configurationValues.find(row => row.configurationKey === key)!.value;
+    for (const enrolled of templateSourceLibraries(deployed)) {
+      expect(enrolled.client.features.inactivityHelpMinutes, enrolled.site.siteKey).toBe(defaultValue);
+    }
+    const prototype = resolvePrototypeLibrary(inherited, 'asce', 'inactivity-help-default', source);
+    expect(prototype.client.features.inactivityHelpMinutes).toBe(defaultValue);
+    expect(configurationRows({ ...catalog, data: inherited }, 'asce').find(row => row.key === key)?.values).toContain(String(defaultValue));
+    expect(prototype.content.shared.interfaceMessages['inactivity-help-prompt']).toBe(source.content['interface.inactivity-help-prompt']);
+
+    source.siteApplication.asce.records.configurationValues.push(assignment);
+    const assigned = compileRequirementCatalog(input, source, 'asce');
+    const effective = resolvePrototypeLibrary(assigned, 'asce', 'inactivity-help-override', source);
+    expect(effective.client.features.inactivityHelpMinutes).toBe(0);
+    expect(effective.settings.applicationSessionPolicy).toEqual(prototype.settings.applicationSessionPolicy);
+    for (const invalid of ['3', -1, 1.5, 50_000]) {
+      source.siteApplication.asce.records.configurationValues.at(-1)!.value = invalid;
+      expect(() => compileRequirementCatalog(input, source, 'asce')).toThrow('Inactivity help delay');
+    }
+  });
   it('retires workbook content paths and reconstructs the active Library without parked imports', () => {
     const source = freshStartSource(), input = withoutReviewedRecords();
     const evidence = JSON.parse(readFileSync('docs/archive/content-workbook-extracts.json', 'utf8'));
@@ -1024,7 +1060,7 @@ describe("fresh-start reviewed page ownership", () => {
   it('projects quote or shared hero imagery for all enrolled Home pages', () => {
     const library = projectLibraryCatalog({ ...deployed, revision: 'home-asset-audit' });
     const sites = templateSourceLibraries(deployed);
-    expect(sites).toHaveLength(10);
+    expect(sites).toHaveLength(11);
     const imageLed = [];
     for (const { site, content, client } of sites) {
       const image = content.home.hero.image;
@@ -1034,7 +1070,7 @@ describe("fresh-start reviewed page ownership", () => {
       if (client.features?.homePageVariant === 'hero-image') imageLed.push(site.siteKey);
       else expect(client.features, site.siteKey).toMatchObject({ defaultTemplate: 'multi', homePageVariant: 'default' });
     }
-    expect(imageLed.sort()).toEqual(['ama-gi', 'csea', 'waepa-gi']);
+    expect(imageLed.sort()).toEqual(['ama-gi', 'avmalifetrustgrad', 'csea', 'waepa-gi']);
     expect(sites.find(library => library.site.siteKey === 'ama-gi')!.content.home.hero.image.src).toBe('/images/heroes/blue-scrubs-clinic.png');
     const waepa = sites.find(library => library.site.siteKey === 'waepa')!;
     expect(waepa.content.home.hero.image).toEqual(sites.find(library => library.site.siteKey === 'waepa-gi')!.content.home.hero.image);
@@ -1675,7 +1711,7 @@ describe("fresh-start reviewed page ownership", () => {
       const expected = requirementPageHelp(id);
       expect(prototype.pages.find(page => page.key === id)?.definition.help).toEqual(expected);
       expect(rows.find(page => page.key === id)).toMatchObject({ definition: { help: expected } });
-      expect(declaredPageComponents(id).has('PageHelp')).toBe(true);
+      expect(declaredPageComponents(id).has('PageHelp')).toBe(false);
     }
     for (const page of prototype.pages.filter(page => page.key.startsWith('health-'))) {
       expect(page.definition.help).toEqual([]);
@@ -2138,7 +2174,7 @@ describe("fresh-start reviewed page ownership", () => {
         expect(setting.scope).toBe("Global template");
         expect(setting.source).toContain("requirements/global/configurations/product-presentation.json");
         expect(setting.description).toContain("featured_prod takes precedence");
-        expect(setting.values).toContain("Declared default:");
+        expect(setting.values).toMatch(/^Default:\n/);
         expect(setting.usedIn).toContain("Home");
         expect(setting.usedIn).toContain("application menu");
       }
@@ -2309,7 +2345,13 @@ describe("fresh-start reviewed page ownership", () => {
 
   it('owns Home, recovery and confirmation content despite stale saved records', () => {
     const changed = structuredClone(catalog);
-    for (const row of changed.data.contentValues) if (['help.quickDecision.availability', 'help.quickDecision.showMore', 'help.quickDecision.showLess'].includes(row.contentKey)) row.value = 'Stale QuickDecision copy';
+    const retiredQuickDecisionProperties = ['whatToExpectTitle', 'whatToExpectItems', 'importantToKnowTitle', 'importantToKnowItems'];
+    for (const property of retiredQuickDecisionProperties) {
+      const key = `help.quickDecision.${property}`;
+      changed.data.contentEntries.push({ ...changed.data.contentEntries[0], id: key, key, definition: { path: key.split('.') } });
+      changed.data.contentValues.push({ ...changed.data.contentValues[0], id: `stale.${key}`, key: `stale.${key}`, contentKey: key, scope: 'global', siteKey: null, hostingAssociationKey: null, value: 'Stale QuickDecision copy' });
+    }
+    for (const row of changed.data.contentValues) if (row.contentKey.startsWith('help.quickDecision.')) row.value = 'Stale QuickDecision copy';
     for (const row of changed.data.contentValues) if (row.contentKey.startsWith('home.') || row.contentKey.startsWith('pages.advisor-send-confirmation.') || row.contentKey.startsWith('pages.technical-error.')) row.value = 'Stale copy';
     changed.data.contentEntries.push({ ...changed.data.contentEntries[0], id: 'home.clientSection', key: 'home.clientSection', definition: { path: ['home', 'clientSection'] } });
     changed.data.contentValues.push({ ...changed.data.contentValues[0], id: 'stale-home-section', key: 'stale-home-section', contentKey: 'home.clientSection', scope: 'site', siteKey: 'asce', hostingAssociationKey: null, value: { tagline: 'Stale section', paragraphs: [] } });
@@ -2321,14 +2363,24 @@ describe("fresh-start reviewed page ownership", () => {
     expect(current.content.pages['technical-error']?.title).toBe(source.content['recovery.technical-error.title']);
     const story = buildGlobalTemplate(changed, 'multipleTerms');
     expect(story.content.home.hero.title).toBe(current.content.home.hero.title);
-    for (const [property, key] of [['availability', 'availability'], ['showMore', 'show-more'], ['showLess', 'show-less']] as const) {
+    const libraryContent = storedLibraryRows(changed, 'contentValues', 'asce');
+    for (const [property, key] of [
+      ['availability', 'availability'], ['showMore', 'show-more'], ['showLess', 'show-less'],
+      ['intro', 'intro'], ['introEmphasis', 'intro-emphasis'], ['dataAccessTitle', 'data-access-title'],
+      ['dataAccessItems', 'data-access-items'], ['legal', 'legal'],
+    ] as const) {
       const expected = source.content[`help.quick-decision.${key}`];
-      expect(current.content.help.quickDecision[property]).toBe(expected);
-      expect(story.content.help.quickDecision[property]).toBe(expected);
-      expect(storedLibraryRows(changed, 'contentValues', 'asce').find(row => row.contentKey === `help.quickDecision.${property}`)?.value).toBe(expected);
+      expect(current.content.help.quickDecision[property]).toEqual(expected);
+      expect(story.content.help.quickDecision[property]).toEqual(expected);
+      expect(libraryContent.find(row => row.contentKey === `help.quickDecision.${property}`)?.value).toEqual(expected);
+    }
+    for (const property of retiredQuickDecisionProperties) {
+      expect(current.content.help.quickDecision).not.toHaveProperty(property);
+      expect(story.content.help.quickDecision).not.toHaveProperty(property);
+      expect(libraryContent.some(row => row.contentKey === `help.quickDecision.${property}`)).toBe(false);
     }
     expect(story.content.pages['advisor-send-confirmation']).toEqual(current.content.pages['advisor-send-confirmation']);
-    expect(storedLibraryRows(changed, 'contentValues', 'asce').find(row => row.contentKey === 'home.hero.title')?.value).toBe(current.content.home.hero.title);
+    expect(libraryContent.find(row => row.contentKey === 'home.hero.title')?.value).toBe(current.content.home.hero.title);
     expect(current.fieldSurfaces.quoteInputs.mapping.fields.find(field => field.id === 'quote-selection')?.label).toBe(source.content['home.quote.selection-label']);
     expect(current.site.configuration.pages.find(page => page.key === 'home')?.fields.filter(field => field.included).map(field => field.key)).toEqual(['zip-postal-code', 'state-province', 'birth-date']);
     expect(story.client.features?.homePageVariant).toBe(current.client.features?.homePageVariant);

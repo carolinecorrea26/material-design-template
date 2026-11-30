@@ -229,7 +229,12 @@ export function editDraftMembershipQuestion(draft: LibraryDraft, configuration: 
   return edit(draft, db => {
     const row = db.siteFieldConfigurations.find(row => row.scope === 'site' && row.siteKey === draft.siteKey && row.pageKey === 'membership' && row.fieldKey === 'membership');
     if (!row) throw new Error('Membership question is missing from the draft.');
-    const { options: _options, optionSource: _source, optionOutcome: _outcome, labelVariant: _label, placeholder: _placeholder, ...previous } = row.values as FieldDefinition;
+    const previous = { ...(row.values as FieldDefinition) };
+    delete previous.options;
+    delete previous.optionSource;
+    delete previous.optionOutcome;
+    delete previous.labelVariant;
+    delete previous.placeholder;
     row.values = { ...previous, ...variant, configuration, label: label.trim(), ...(variant.optionSource === 'site-defined' && { options }) };
   });
 }
@@ -246,7 +251,10 @@ export function editDraftMemberId(draft: LibraryDraft, options: { included: bool
       row = { ...meta('siteFieldConfigurations', `draft.${draft.siteKey}.membership.member-id`), scope: 'site', siteKey: draft.siteKey, hostingAssociationKey: null, pageKey: 'membership', fieldKey: 'member-id', include: null, hidden: null, position: 0, values: {} };
       db.siteFieldConfigurations.push(row);
     }
-    const { format: _format, inputMode: _inputMode, minLength: _length, ...previous } = row.values as FieldDefinition;
+    const previous = { ...(row.values as FieldDefinition) };
+    delete previous.format;
+    delete previous.inputMode;
+    delete previous.minLength;
     row.include = options.included;
     row.hidden = !options.included;
     row.values = {

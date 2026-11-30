@@ -1,5 +1,5 @@
 {
-  "site": "avma",
+  "site": "avmalifetrustgrad",
   "assignments": [
     {
       "configuration": "coverage-minimum-age-years",
@@ -8,7 +8,7 @@
         "member"
       ],
       "value": 17,
-      "source": "Main!O187"
+      "source": "Main!O205"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -17,7 +17,7 @@
         "member"
       ],
       "value": 69,
-      "source": "Main!O187"
+      "source": "Main!O205"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -26,7 +26,7 @@
         "spouse"
       ],
       "value": 17,
-      "source": "Main!P187"
+      "source": "Main!P205"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -35,7 +35,25 @@
         "spouse"
       ],
       "value": 69,
-      "source": "Main!P187"
+      "source": "Main!P205"
+    },
+    {
+      "configuration": "coverage-minimum-age-days",
+      "product": "li-group-term",
+      "applicants": [
+        "child"
+      ],
+      "value": 14,
+      "source": "Main!Q205"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-group-term",
+      "applicants": [
+        "child"
+      ],
+      "value": 22,
+      "source": "Main!Q205"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -44,7 +62,7 @@
         "member"
       ],
       "value": 17,
-      "source": "Main!O188"
+      "source": "Main!O206"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -53,7 +71,7 @@
         "member"
       ],
       "value": 69,
-      "source": "Main!O188"
+      "source": "Main!O206"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -62,7 +80,7 @@
         "spouse"
       ],
       "value": 17,
-      "source": "Main!P188"
+      "source": "Main!P206"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -71,43 +89,79 @@
         "spouse"
       ],
       "value": 69,
-      "source": "Main!P188"
+      "source": "Main!P206"
     },
     {
-      "configuration": "coverage-minimum-age-years",
-      "product": "li-50plus",
+      "configuration": "coverage-minimum-age-days",
+      "product": "li-10yr",
       "applicants": [
-        "member"
+        "child"
       ],
-      "value": 45,
-      "source": "Main!O190"
-    },
-    {
-      "configuration": "coverage-maximum-age-years",
-      "product": "li-50plus",
-      "applicants": [
-        "member"
-      ],
-      "value": 74,
-      "source": "Main!O190"
-    },
-    {
-      "configuration": "coverage-minimum-age-years",
-      "product": "li-50plus",
-      "applicants": [
-        "spouse"
-      ],
-      "value": 45,
-      "source": "Main!P190"
+      "value": 14,
+      "source": "Main!Q206"
     },
     {
       "configuration": "coverage-maximum-age-years",
-      "product": "li-50plus",
+      "product": "li-10yr",
+      "applicants": [
+        "child"
+      ],
+      "value": 22,
+      "source": "Main!Q206"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "li-20yr",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "Main!O207"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-20yr",
+      "applicants": [
+        "member"
+      ],
+      "value": 59,
+      "source": "Main!O207"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "li-20yr",
       "applicants": [
         "spouse"
       ],
-      "value": 74,
-      "source": "Main!P190"
+      "value": 17,
+      "source": "Main!P207"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-20yr",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 59,
+      "source": "Main!P207"
+    },
+    {
+      "configuration": "coverage-minimum-age-days",
+      "product": "li-20yr",
+      "applicants": [
+        "child"
+      ],
+      "value": 14,
+      "source": "Main!Q207"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-20yr",
+      "applicants": [
+        "child"
+      ],
+      "value": 22,
+      "source": "Main!Q207"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -116,7 +170,7 @@
         "member"
       ],
       "value": 17,
-      "source": "Main!O191"
+      "source": "Main!O208"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -125,7 +179,7 @@
         "member"
       ],
       "value": 64,
-      "source": "Main!O191"
+      "source": "Main!O208"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -134,7 +188,7 @@
         "spouse"
       ],
       "value": 17,
-      "source": "Main!P191"
+      "source": "Main!P208"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -143,7 +197,7 @@
         "spouse"
       ],
       "value": 64,
-      "source": "Main!P191"
+      "source": "Main!P208"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -152,7 +206,7 @@
         "member"
       ],
       "value": 17,
-      "source": "Main!O192; other dimensions: prototype:avma.di-ltd; work eligibility: Main!R192"
+      "source": "Main!O209"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -161,16 +215,7 @@
         "member"
       ],
       "value": 69,
-      "source": "Main!O192; other dimensions: prototype:avma.di-ltd; work eligibility: Main!R192"
-    },
-    {
-      "configuration": "coverage-minimum-work-hours",
-      "product": "di-ltd",
-      "applicants": [
-        "member"
-      ],
-      "value": 20,
-      "source": "Main!O192; other dimensions: prototype:avma.di-ltd; work eligibility: Main!R192"
+      "source": "Main!O209"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -179,7 +224,7 @@
         "spouse"
       ],
       "value": 17,
-      "source": "Main!P192"
+      "source": "Main!P209"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -188,7 +233,7 @@
         "spouse"
       ],
       "value": 69,
-      "source": "Main!P192"
+      "source": "Main!P209"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -197,7 +242,7 @@
         "member"
       ],
       "value": 17,
-      "source": "Main!O193; other dimensions: prototype:avma.di-ltd-plus; work eligibility: Main!R193"
+      "source": "Main!O210"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -206,7 +251,7 @@
         "member"
       ],
       "value": 49,
-      "source": "Main!O193; other dimensions: prototype:avma.di-ltd-plus; work eligibility: Main!R193"
+      "source": "Main!O210"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -215,7 +260,7 @@
         "member"
       ],
       "value": 17,
-      "source": "Main!O194; other dimensions: prototype:avma.di-short-term; work eligibility: Main!R194"
+      "source": "Main!O211"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -224,16 +269,7 @@
         "member"
       ],
       "value": 64,
-      "source": "Main!O194; other dimensions: prototype:avma.di-short-term; work eligibility: Main!R194"
-    },
-    {
-      "configuration": "coverage-minimum-work-hours",
-      "product": "di-short-term",
-      "applicants": [
-        "member"
-      ],
-      "value": 20,
-      "source": "Main!O194; other dimensions: prototype:avma.di-short-term; work eligibility: Main!R194"
+      "source": "Main!O211"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -242,7 +278,7 @@
         "member"
       ],
       "value": 17,
-      "source": "Main!O195"
+      "source": "Main!O212"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -251,7 +287,7 @@
         "member"
       ],
       "value": 64,
-      "source": "Main!O195"
+      "source": "Main!O212"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -260,7 +296,7 @@
         "spouse"
       ],
       "value": 17,
-      "source": "Main!P195"
+      "source": "Main!P212"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -269,7 +305,7 @@
         "spouse"
       ],
       "value": 64,
-      "source": "Main!P195"
+      "source": "Main!P212"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -278,7 +314,7 @@
         "member"
       ],
       "value": 17,
-      "source": "Main!O196; other dimensions: prototype:avma.oo-professional; work eligibility: Main!R196"
+      "source": "Main!O213"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -287,43 +323,7 @@
         "member"
       ],
       "value": 69,
-      "source": "Main!O196; other dimensions: prototype:avma.oo-professional; work eligibility: Main!R196"
-    },
-    {
-      "configuration": "coverage-minimum-work-hours",
-      "product": "oo-professional",
-      "applicants": [
-        "member"
-      ],
-      "value": 20,
-      "source": "Main!O196; other dimensions: prototype:avma.oo-professional; work eligibility: Main!R196"
-    },
-    {
-      "configuration": "coverage-minimum-age-years",
-      "product": "li-term",
-      "applicants": [
-        "member"
-      ],
-      "value": 17,
-      "source": "Main!O197; work eligibility: Main!R197"
-    },
-    {
-      "configuration": "coverage-maximum-age-years",
-      "product": "li-term",
-      "applicants": [
-        "member"
-      ],
-      "value": 69,
-      "source": "Main!O197; work eligibility: Main!R197"
-    },
-    {
-      "configuration": "coverage-minimum-work-hours",
-      "product": "li-term",
-      "applicants": [
-        "member"
-      ],
-      "value": 20,
-      "source": "Main!O197; work eligibility: Main!R197"
+      "source": "Main!O213"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -332,7 +332,7 @@
         "member"
       ],
       "value": 17,
-      "source": "Main!O198"
+      "source": "Main!O215"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -341,7 +341,7 @@
         "member"
       ],
       "value": 64,
-      "source": "Main!O198"
+      "source": "Main!O215"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -350,7 +350,7 @@
         "spouse"
       ],
       "value": 17,
-      "source": "Main!P198"
+      "source": "Main!P215"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -359,97 +359,7 @@
         "spouse"
       ],
       "value": 64,
-      "source": "Main!P198"
-    },
-    {
-      "configuration": "coverage-minimum-age-years",
-      "product": "li-20yr",
-      "applicants": [
-        "member"
-      ],
-      "value": 17,
-      "source": "docs/step3-provisional-decisions.md"
-    },
-    {
-      "configuration": "coverage-maximum-age-years",
-      "product": "li-20yr",
-      "applicants": [
-        "member"
-      ],
-      "value": 59,
-      "source": "docs/step3-provisional-decisions.md"
-    },
-    {
-      "configuration": "coverage-minimum-age-years",
-      "product": "li-20yr",
-      "applicants": [
-        "spouse"
-      ],
-      "value": 17,
-      "source": "docs/step3-provisional-decisions.md"
-    },
-    {
-      "configuration": "coverage-maximum-age-years",
-      "product": "li-20yr",
-      "applicants": [
-        "spouse"
-      ],
-      "value": 59,
-      "source": "docs/step3-provisional-decisions.md"
-    },
-    {
-      "configuration": "coverage-minimum-age-years",
-      "product": "li-10yr",
-      "applicants": [
-        "child"
-      ],
-      "value": 0,
-      "source": "docs/archive/step3-journey-adoption.md"
-    },
-    {
-      "configuration": "coverage-maximum-age-years",
-      "product": "li-10yr",
-      "applicants": [
-        "child"
-      ],
-      "value": 25,
-      "source": "docs/archive/step3-journey-adoption.md"
-    },
-    {
-      "configuration": "coverage-minimum-age-years",
-      "product": "li-20yr",
-      "applicants": [
-        "child"
-      ],
-      "value": 0,
-      "source": "docs/archive/step3-journey-adoption.md"
-    },
-    {
-      "configuration": "coverage-maximum-age-years",
-      "product": "li-20yr",
-      "applicants": [
-        "child"
-      ],
-      "value": 25,
-      "source": "docs/archive/step3-journey-adoption.md"
-    },
-    {
-      "configuration": "coverage-minimum-age-years",
-      "product": "li-group-term",
-      "applicants": [
-        "child"
-      ],
-      "value": 0,
-      "source": "docs/archive/step3-journey-adoption.md"
-    },
-    {
-      "configuration": "coverage-maximum-age-years",
-      "product": "li-group-term",
-      "applicants": [
-        "child"
-      ],
-      "value": 25,
-      "source": "docs/archive/step3-journey-adoption.md"
+      "source": "Main!P215"
     },
     {
       "configuration": "coverage-minimum-age-years",
@@ -458,7 +368,7 @@
         "child"
       ],
       "value": 0,
-      "source": "docs/archive/step3-journey-adoption.md"
+      "source": "Main!Q215"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -467,7 +377,7 @@
         "child"
       ],
       "value": 25,
-      "source": "docs/archive/step3-journey-adoption.md"
+      "source": "Main!Q215"
     }
   ]
 }

@@ -74,13 +74,14 @@ export function getCoverageAmountChoices(
   return [...new Set(values)].sort((a, b) => a - b);
 }
 
-export function formatCoverageAmountAssignment(assignment: CoverageAmountAssignment): string {
+export function formatCoverageAmountAssignment(assignment: CoverageAmountAssignment, { multiline = false } = {}): string {
+  const itemSeparator = multiline ? "\n" : ", ";
   const selections = (assignment.selections ?? []).map((selection) => {
     if (selection.type === "amountList") {
-      return selection.values.map((value) => currency.format(value)).join(", ");
+      return selection.values.map((value) => currency.format(value)).join(itemSeparator);
     }
     if (selection.type === "optionList") {
-      return selection.options.map((option) => option.label).join(", ");
+      return selection.options.map((option) => option.label).join(itemSeparator);
     }
     if (selection.min === selection.max) return currency.format(selection.min);
     return `${currency.format(selection.min)}–${currency.format(selection.max)} · ${currency.format(selection.increment)} increments`;
@@ -93,7 +94,7 @@ export function formatCoverageAmountAssignment(assignment: CoverageAmountAssignm
         : `${currency.format(calculation.value)} from ${assignment.derivedFrom.applicantType}`,
     );
   }
-  return selections.join("; ") || "—";
+  return selections.join(multiline ? "\n" : "; ") || "—";
 }
 
 export function formatCoverageAmounts(

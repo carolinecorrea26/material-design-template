@@ -16,7 +16,7 @@ import { editDraftRiders, editDraftBilling, editDraftField, editDraftRates, type
 import { resolveRatePresentation, defaultRatePresentation, type ReferenceRateTable } from "../../domain/ratePresentation";
 import ReferenceRateTableLink from "../../components/coverage/ReferenceRateTableLink";
 
-export default function LibraryDraftEditor({ draft, onSave, onViewChange }: { draft: LibraryDraft; onViewChange?: (view: 'configure' | 'review') => void; onSave: (draft: LibraryDraft) => Promise<LibraryDraft> }) {
+export default function LibraryDraftEditor({ draft, browserDraft = false, onSave, onViewChange }: { draft: LibraryDraft; browserDraft?: boolean; onViewChange?: (view: 'configure' | 'review') => void; onSave: (draft: LibraryDraft) => Promise<LibraryDraft> }) {
   const [working, setWorking] = useState(() => ({ draft, prototype: resolvePrototypeLibrary(draft.data, draft.siteKey, draft.baseRevision) }));
   const [mode, setMode] = useState('configure');
   const [area, setArea] = useState('pages');
@@ -71,10 +71,10 @@ export default function LibraryDraftEditor({ draft, onSave, onViewChange }: { dr
   };
   return <Stack spacing={2}>
     <Typography variant="h6">{site.name.value} · Library prototype configuration</Typography>
-    <Alert severity="info">Applicant fields and editing controls resolve this same draft. Saving updates this Site’s working draft after reload. Prototype UAT and production releases use explicit preview links. Majesco activation remains gated.</Alert>
+    <Alert severity="info">{browserDraft ? 'Save your edits, then open View coverage or View site to review the saved draft.' : 'Save your edits to update this Site’s working draft. Open View coverage or View site to review the saved revision.'}</Alert>
     {saved && <Alert severity="success">Draft saved. Reload the matching prototype to apply this revision.</Alert>}
     {error && <Alert severity="error">{error}</Alert>}
-    <Tabs value={mode} onChange={(_, value) => { setMode(value); onViewChange?.(value); }} aria-label="Site build workflow"><Tab value="configure" label="Build / Library editing" /><Tab value="review" label="Site review / Launch" /></Tabs>
+    <Tabs value={mode} onChange={(_, value) => { setMode(value); onViewChange?.(value); }} aria-label="Site build workflow"><Tab value="configure" label="Build / Library editing" /><Tab value="review" label={browserDraft ? "Site review" : "Site review / Launch"} /></Tabs>
     <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
       {mode === 'configure' && area === 'pages' && <TextField select label="Page" value={pageKey} onChange={e => setPageKey(e.target.value)} sx={{ minWidth: 220 }}>
         {site.configuration.pages.filter(p => current.data.pages.find(row => row.key === p.key)?.definition.type !== 'internal').map(p => <MenuItem key={p.key} value={p.key}>{current.data.pages.find(row => row.key === p.key)?.definition.displayName ?? p.key}</MenuItem>)}
@@ -121,7 +121,7 @@ export default function LibraryDraftEditor({ draft, onSave, onViewChange }: { dr
     {mode === 'configure' && import.meta.env.VITE_MOCK_PLATFORM_ENABLED && <Paper variant="outlined" sx={{ p: 2 }}><Stack spacing={1}>
       <Typography variant="h6">PRASE / payment integration test</Typography>
       <TextField label="Test coverage amount" type="number" value={quoteAmount} onChange={e => { setQuoteAmount(Number(e.target.value)); setMockQuote(null); setMockPayment(null); }} />
-      <Button disabled={!rate?.praseConfigured || !productKey} onClick={() => void mockRequest<MockQuote>("/rates/quote", { siteKey: current.siteKey, productKey, amount: quoteAmount, frequency: "monthly" }).then(q => { setMockQuote(q); setMockPayment(null); setError(""); }).catch(e => setError(e.message))}>Request estimate</Button>
+      <Button disabled={browserDraft || !rate?.praseConfigured || !productKey} onClick={() => void mockRequest<MockQuote>("/rates/quote", { siteKey: current.siteKey, productKey, amount: quoteAmount, frequency: "monthly" }).then(q => { setMockQuote(q); setMockPayment(null); setError(""); }).catch(e => setError(e.message))}>Request estimate</Button>
       {mockQuote && <><Typography>Estimate: ${(mockQuote.premiumCents / 100).toFixed(2)} / {mockQuote.frequency}</Typography><Stack direction="row" spacing={1}>{(["mock-approved", "mock-declined"] as const).map(paymentToken => <Button key={paymentToken} onClick={() => void mockRequest<MockPayment>("/payments/authorize", { quoteId: mockQuote.quoteId, paymentToken, idempotencyKey: crypto.randomUUID() }).then(setMockPayment).catch(e => setError(e.message))}>{paymentToken === "mock-approved" ? "Test approved payment" : "Test declined payment"}</Button>)}</Stack></>}
       {mockPayment && <Typography>Payment: {mockPayment.status}. No funds moved.</Typography>}
     </Stack></Paper>}
@@ -138,6 +138,7 @@ export default function LibraryDraftEditor({ draft, onSave, onViewChange }: { dr
         <Typography variant="caption" sx={{ overflowWrap: 'anywhere' }}>Base: {current.baseRevision} · edit {current.editVersion}</Typography>
       </>}
     </Stack>}
-    {mode === 'review' && import.meta.env.VITE_MOCK_PLATFORM_ENABLED && <SiteBuildReview key={`${current.siteKey}-${current.editVersion}`} draft={current} dirty={dirty} />}
+    {mode === 'review' && browserDraft && <Typography>Open View coverage or View site in the Sites in progress table to review the saved draft.</Typography>}
+    {mode === 'review' && !browserDraft && import.meta.env.VITE_MOCK_PLATFORM_ENABLED && <SiteBuildReview key={`${current.siteKey}-${current.editVersion}`} draft={current} dirty={dirty} />}
   </Stack>;
 }

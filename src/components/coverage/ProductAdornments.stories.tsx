@@ -10,7 +10,7 @@ const meta = {
   title: "Components/Coverage and pricing/Product labels",
   component: FeaturedBadge,
   subcomponents: { QuickDecisionIndicator },
-  parameters: { standalone: true, docs: { description: { component: "Featured and QuickDecision indicators composed into product headings." } }, layout: "padded" },
+  parameters: { standalone: true, docs: { description: { component: "Featured and QuickDecision℠ indicators composed into product headings." } }, layout: "padded" },
 } satisfies Meta;
 
 export default meta;

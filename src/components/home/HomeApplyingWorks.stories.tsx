@@ -12,7 +12,7 @@ const meta = {
   id: "pages-home-how-applying-works",
   title: "Components/Pages/Home/Sections/How applying works",
   component: HowApplyingWorksPanel,
-  parameters: { standalone: true, catalog: { position: 1 }, layout: "fullscreen", docs: { description: { component: "Section heading, three application steps, illustrations and working review/QuickDecision help links." } } },
+  parameters: { standalone: true, catalog: { position: 1 }, layout: "fullscreen", docs: { description: { component: "Section heading, three application steps, illustrations and working review/QuickDecision℠ help links." } } },
   decorators: [withHomeStoryFrame],
 } satisfies Meta<typeof HowApplyingWorksPanel>;
 export default meta;
@@ -23,7 +23,7 @@ function ApplyingWorksExample() {
   return <>
     <HowApplyingWorksPanel variant="page" onOpenApplicationReview={() => setDrawer("review")} onOpenQuickDecision={() => setDrawer("quick-decision")} />
     <AppDrawer open={drawer !== null} onClose={() => setDrawer(null)} title={drawer === "review" ? content.help.applicationReview.title : content.help.howApplyingWorks.subDrawerTitles.quickDecision}>
-      {drawer === "review" ? <ApplicationReviewDrawerContent onOpenQuickDecision={() => setDrawer("quick-decision")} /> : <QuickDecisionDrawerContent />}
+      {drawer === "review" ? <ApplicationReviewDrawerContent /> : <QuickDecisionDrawerContent />}
     </AppDrawer>
   </>;
 }

@@ -22,7 +22,7 @@ it('shows Library, Tutorials and Storybook navigation while retaining sidebar co
     await act(async () => root.render(<MemoryRouter initialEntries={['/admin-center/library']}><AccountContext.Provider value={{ status, refresh: async () => {}, changePassword: vi.fn(), signOut }}><Routes><Route path="/admin-center/*" element={<AdminCenterShell />} /></Routes></AccountContext.Provider></MemoryRouter>));
     expect(node.querySelector('nav a[href="/admin-center/administration"]')).toBeNull();
     expect(node.textContent).not.toContain('TPA Admin');
-    expect([...node.querySelectorAll('nav a')].map(link => link.getAttribute('aria-label'))).toEqual(['Applicant Admin', 'Portal Library', 'Tutorials', 'Storybook']);
+    expect([...node.querySelectorAll('nav a')].map(link => link.getAttribute('aria-label'))).toEqual(['Applicant Admin', 'Portal Library', 'Tutorials', 'Storybook', 'Site Builder']);
     expect(node.querySelector('[aria-label="Account menu"]')).toBeNull();
     await act(async () => node.querySelector<HTMLButtonElement>('button[aria-label="Collapse sidebar"]')!.click());
     expect(localStorage.getItem('adminRailCollapsed')).toBe('true');
@@ -34,8 +34,8 @@ it('shows Library, Tutorials and Storybook navigation while retaining sidebar co
   } finally { await act(async () => root.unmount()); node.remove(); }
 });
 
-it('opens Site Builder from the Library in the local preview', async () => {
-  vi.stubEnv('VITE_MOCK_PLATFORM_ENABLED', 'true');
+it.each(['', 'true'])('opens Site Builder from the Library with mock mode set to %j', async mock => {
+  vi.stubEnv('VITE_MOCK_PLATFORM_ENABLED', mock);
   const node = document.createElement('div');
   document.body.append(node);
   const root = createRoot(node);
@@ -69,6 +69,7 @@ it('keeps Admin navigation available while the selected workspace loads', async 
     </MemoryRouter>));
     expect(node.querySelector('nav a[aria-label="Portal Library"]')).not.toBeNull();
     expect(node.querySelector('[role="status"]')?.getAttribute('aria-label')).toBe('Loading page');
+    expect(node.querySelector('[role="status"] img')?.getAttribute('src')).toBe('/logo.svg');
     await act(async () => finish());
     expect(node.querySelector('h1')?.textContent).toBe('Library workspace');
     expect(node.querySelector('[role="status"]')).toBeNull();

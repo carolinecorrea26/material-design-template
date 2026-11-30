@@ -100,7 +100,10 @@ export function libraryRequirementRows(catalog: LibraryCatalog, siteKey: string,
         criteria.bands = data.amountBands.filter(item => item.amountPatternKey === row.amountPatternKey).map(item => ({ minimum: item.minimum, maximum: item.maximum, increment: item.increment, conditionKey: item.conditionKey }));
         criteria.options = data.amountOptions.filter(item => item.amountPatternKey === row.amountPatternKey).map(item => ({ value: item.value, label: item.label }));
       }
-      if (dataset === 'aggregateLimits') criteria.conditionalCaps = data.benefitCaps.filter(item => item.aggregateLimitKey === row.key).map(item => Object.fromEntries(Object.entries(item).filter(([key]) => !metadata.has(key))));
+      if (dataset === 'aggregateLimits') {
+        criteria.conditionalCaps = data.benefitCaps.filter(item => item.aggregateLimitKey === row.key)
+          .map(({ aggregateLimitKey: _parent, ...cap }) => Object.fromEntries(Object.entries(cap).filter(([key]) => !metadata.has(key))));
+      }
       if (row.conditionKey) criteria.condition = data.conditions.find(item => item.key === row.conditionKey)?.definition ?? 'Condition definition not recorded';
       const product = String(row.productKey ?? row.baseProductKey ?? '');
       const subject = data.products.find(item => item.key === product)?.definition.name ?? data.riders.find(item => item.key === row.riderKey)?.definition.name ?? (row.variantKey ? data.coveragePlanVariants.find(item => item.key === row.variantKey)?.name : null) ?? (product || 'Site');

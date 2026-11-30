@@ -5,6 +5,8 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
 import { ComponentContentContext } from './ComponentContentContext';
 import QuickDecisionInfoBox from './QuickDecisionInfoBox';
+import ApplicationReviewDrawerContent from './ApplicationReviewDrawerContent';
+import AppDrawer from '../layout/AppDrawer';
 afterEach(() => vi.unstubAllGlobals());
 
 it.each([false, true])('animates the icon once when revealed and respects reduced motion (%s)', async reducedMotion => {
@@ -40,6 +42,7 @@ it('uses supplied shared copy for availability and both expansion controls', asy
   const container = document.createElement('div'), root = createRoot(container); document.body.append(container);
   try {
     await act(async () => root.render(<ComponentContentContext value={content}><QuickDecisionInfoBox /></ComponentContentContext>));
+    expect(container.textContent).toContain('QuickDecision℠ Configured availability.');
     expect(container.textContent).toContain('Configured availability.');
     const button = container.querySelector<HTMLButtonElement>('button')!;
     expect(button.textContent).toBe('Read details');
@@ -48,8 +51,32 @@ it('uses supplied shared copy for availability and both expansion controls', asy
     expect(button.textContent).toBe('Hide details');
     expect(button.getAttribute('aria-expanded')).toBe('true');
     expect(container.textContent).toContain(content.help.quickDecision.intro);
+    expect(container.querySelector('strong')?.textContent).toBe(content.help.quickDecision.introEmphasis);
+    expect(container.querySelector('h6.MuiTypography-body2')?.textContent).toBe(content.help.quickDecision.dataAccessTitle);
+    expect(Array.from(container.querySelectorAll('li'), item => item.textContent)).toEqual(content.help.quickDecision.dataAccessItems);
+    expect(container.textContent).toContain(content.help.quickDecision.legal);
     await act(async () => button.click());
     expect(button.textContent).toBe('Read details');
     expect(container.textContent).not.toContain(content.help.quickDecision.intro);
   } finally { await act(async () => root.unmount()); container.remove(); vi.unstubAllGlobals(); }
+});
+
+it('opens the shared explainer from the marked application review link', async () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  const host = document.createElement('div'), root = createRoot(host);
+  document.body.append(host);
+  try {
+    await act(async () => root.render(
+      <AppDrawer open title="Application review" onClose={() => {}}>
+        <ApplicationReviewDrawerContent />
+      </AppDrawer>,
+    ));
+    const drawer = document.querySelector('.MuiDrawer-paper')!;
+    const link = Array.from(drawer.querySelectorAll('button')).find(button => button.textContent === 'QuickDecision℠')!;
+    expect(link.parentElement?.textContent).toContain('QuickDecision℠, many applications');
+    await act(async () => link.click());
+    expect(drawer.querySelector('h2')?.textContent).toBe('QuickDecision℠');
+    expect(drawer.textContent).toContain('quickly determine if you qualify for coverage.* In many cases,');
+    expect(drawer.querySelector('strong')?.textContent).toBe("you won't need to visit a doctor or have medical tests.");
+  } finally { await act(async () => root.unmount()); host.remove(); }
 });

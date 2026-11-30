@@ -4,6 +4,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { validateIdentityCatalog } from '../src/persistence/identityCatalog.ts';
 import { upgradeLegacyAssociationData } from '../src/persistence/legacyAssociationMigration.ts';
 import { connectPortalDatabase, digest, hashPassword, inTransaction } from './portal-db.mjs';
+import { formerSiteKeys, normalizeSiteReferences } from '../src/domain/siteIdentity.mjs';
 
 const revisionOf = catalogText => `postgres:v1:sha256:${digest(catalogText)}`;
 
@@ -26,7 +27,7 @@ export async function preparePortalDatabase(pool, { catalogText, adminPassword, 
   const sites = data.sites.filter(site => site.status === 'active' && !site.deletedAt);
   if (!sites.length) throw new Error('The Library catalog contains no active Sites.');
   const revision = revisionOf(catalogText);
-  const schema = await Promise.all(['0001_portal.sql', '0002_association_identity.sql', '0003_template_editor.sql'].map(file =>
+  const schema = await Promise.all(['0001_portal.sql', '0002_association_identity.sql', '0003_template_editor.sql', '0004_avma_site_key.sql'].map(file =>
     readFile(new URL(`../netlify/database/migrations/${file}`, import.meta.url), 'utf8')));
 
   await inTransaction(pool, async db => {
@@ -34,6 +35,14 @@ export async function preparePortalDatabase(pool, { catalogText, adminPassword, 
     const { rows: [previous] } = await db.query('SELECT revision, payload FROM portal_catalog WHERE id = 1 FOR UPDATE', []);
     if (expectedRevision !== undefined && previous && previous.revision !== expectedRevision && previous.revision !== revision) {
       throw new Error('The hosted database revision differs from both the live Portal and this release. Check the last release before retrying.');
+    }
+    const renamedSiteKeys = sites.filter(site => formerSiteKeys(site.key).length > 0).map(site => site.key);
+    const { rows: workflows } = await db.query('SELECT site_key, state FROM portal_applicant_workflow WHERE site_key = ANY($1::text[]) FOR UPDATE', [renamedSiteKeys]);
+    for (const { site_key: siteKey, state } of workflows) {
+      const normalized = normalizeSiteReferences(state);
+      if (!isDeepStrictEqual(normalized, state)) {
+        await db.query('UPDATE portal_applicant_workflow SET state = $1 WHERE site_key = $2', [JSON.stringify(normalized), siteKey]);
+      }
     }
     const { rows: savedOwners } = await db.query(`SELECT DISTINCT COALESCE(hosting_association_id, identity->>'hostingAssociationId', identity->>'clientId') AS id
       FROM portal_sites`, []);

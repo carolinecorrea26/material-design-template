@@ -5,23 +5,26 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { Readable } from 'node:stream';
 import { createMockPlatform, totp } from './mock-platform.mjs';
-import { editDraftPageCopy, isLibraryDraft } from '../src/domain/libraryDraft';
+import { editDraftPageCopy, editDraftRates, isLibraryDraft } from '../src/domain/libraryDraft';
 import { createSiteBuild } from '../src/domain/siteBuild';
+import { withFreshStartCatalog } from '../src/domain/freshStartCatalog';
+import { coverageProductRows } from '../src/pages/admin/library/coverageProductRows';
 import { resolvePrototypeLibrary } from '../src/domain/prototypeLibrary';
 import { effectiveSiteSnapshotTables, normalizedSnapshotTables } from '../src/persistence/catalogTables';
 let dir;
 afterEach(() => { if (dir) rmSync(dir, { recursive: true, force: true }); });
-it('requires a new Association and serves the saved Builder draft through applicant preview', async () => {
+it('reopens the JSON Builder draft after restart and projects it for the applicant and Coverage previews', async () => {
   const { data: database, analyticsTags } = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
   const prototypeData = Object.fromEntries([...new Set(effectiveSiteSnapshotTables)].map(table => [table, database[table]]));
   dir = mkdtempSync(join(tmpdir(), 'builder-acceptance-'));
   const otherDraft = { formatVersion: 1, siteKey: 'ama', baseRevision: 'local:v1:sha256:' + '0'.repeat(64), editVersion: 0, data: prototypeData };
   writeFileSync(join(dir, 'state.json'), JSON.stringify({ version: 1, admin: null, drafts: { other: { id: 'other', version: 1, siteKey: 'ama', payload: otherDraft } }, builderDrafts: { otherBuild: { id: 'otherBuild', ownerId: 'another-user', siteKey: 'ama', libraryDraftId: 'other' } }, payments: {}, releases: {}, heads: {}, audit: [], analytics: [] }));
-  const server = createMockPlatform({ database, prototypeTables: effectiveSiteSnapshotTables, libraryTables: normalizedSnapshotTables, analyticsTags, statePath: join(dir, 'state.json'), validatePayload: async payload => {
+  let time = Date.now();
+  const start = () => createMockPlatform({ clock: () => time, database, prototypeTables: effectiveSiteSnapshotTables, libraryTables: normalizedSnapshotTables, analyticsTags, statePath: join(dir, 'state.json'), validatePayload: async payload => {
     if (!isLibraryDraft(payload)) throw new Error('Invalid Library snapshot');
     resolvePrototypeLibrary(payload.data, payload.siteKey, payload.baseRevision);
   } });
-  const [handle] = server.listeners('request');
+  let [handle] = start().listeners('request');
   let cookie = '';
   const api = async (path, body) => {
     const request = Object.assign(Readable.from([JSON.stringify(body)]), {
@@ -36,7 +39,7 @@ it('requires a new Association and serves the saved Builder draft through applic
     return { status, data };
   };
   const enrollment = await api('/auth/setup', { username: 'caroline', password: 'builder-test-acceptance-password' });
-  await api('/auth/verify', { code: totp(enrollment.data.secret) });
+  await api('/auth/verify', { code: totp(enrollment.data.secret, time) });
   expect((await api('/library/save', { id: 'other', expectedVersion: 1, payload: otherDraft })).status).toBe(403);
   expect((await api('/library/save', { expectedVersion: 0, payload: otherDraft })).status).toBe(403);
   const source = (await api('/prototype/library', { siteKey: 'asce' })).data.payload;
@@ -64,9 +67,22 @@ it('requires a new Association and serves the saved Builder draft through applic
   const site = draft.data.sites.find(row => row.key === draft.siteKey);
   const build = await api('/builder/draft/create', { siteKey: site.key, siteName: site.name, hostingAssociationId: site.hostingAssociationId, libraryDraftId: created.data.id });
   expect(build.status).toBe(200);
-  const edited = editDraftPageCopy(draft, 'home', 'home.hero.title', 'Edited in Site Builder');
+  const edited = editDraftRates(editDraftPageCopy(draft, 'home', 'home.hero.title', 'Edited in Site Builder'),
+    { version: 1, praseConfigured: false, quoteToolEnabled: false, coverageQuoteEnabled: false }, 'li-term',
+    { version: 1, kind: 'pdf', title: 'Draft term life rate sheet', url: '/draft-rates.pdf' });
   const saved = await api('/library/save', { id: created.data.id, expectedVersion: created.data.version, payload: edited });
   expect(saved.status).toBe(200);
+  expect((await api('/builder/draft/update', { id: build.data.id, patch: { currentStep: 'Site review' } })).status).toBe(200);
+  [handle] = start().listeners('request');
+  time += 30000;
+  expect((await api('/auth/login', { username: 'caroline', password: 'builder-test-acceptance-password' })).status).toBe(200);
+  expect((await api('/auth/verify', { code: totp(enrollment.data.secret, time) })).status).toBe(200);
+  const drafts = await api('/builder/drafts', {});
+  expect(drafts.status).toBe(200);
+  const reopened = drafts.data.find(row => row.id === build.data.id);
+  expect(reopened).toMatchObject({ currentStep: 'Site review', draftDataJson: { siteKey: edited.siteKey, editVersion: 2 } });
+  const coverage = coverageProductRows(withFreshStartCatalog(reopened.draftDataJson.data, edited.siteKey), edited.siteKey);
+  expect(coverage.find(row => row.id === 'li-term')?.rateDetails).toContain('Draft term life rate sheet');
   const current = await api('/prototype/library', { siteKey: edited.siteKey });
   expect(current.data.draft).toMatchObject({ id: created.data.id, version: 2 });
   const preview = resolvePrototypeLibrary(current.data.payload.data, edited.siteKey, draft.baseRevision);

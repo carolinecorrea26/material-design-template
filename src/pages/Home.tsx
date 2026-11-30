@@ -315,9 +315,7 @@ export default function Home({
         onClose={() => setActiveDrawer(null)}
       >
         {activeDrawer === "application-review" ? (
-          <ApplicationReviewDrawerContent
-            onOpenQuickDecision={() => setActiveDrawer("quick-decision")}
-          />
+          <ApplicationReviewDrawerContent />
         ) : (
           <QuickDecisionDrawerContent />
         )}

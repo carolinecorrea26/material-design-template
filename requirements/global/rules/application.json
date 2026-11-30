@@ -53,7 +53,7 @@
     },
     {
       "id": "receipt-qd-product-outcomes",
-      "name": "Limit QuickDecision outcomes to QD products",
+      "name": "Limit QuickDecision℠ outcomes to QD products",
       "status": "confirmed",
       "statement": "Receipt displays QD outcomes only for a product/applicant with a resolved QD path and the corresponding QD product indicator. Other products use standard review status regardless of saved QD results. Products are visually separated and applicant labels appear when spouse or other dependents participate. The layout uses one information/download panel above product/applicant decision cards. Each card includes its requested coverage, estimated payment with the selected billing period and payment method below the decision wording. The shared support component aligns with the top of the decisions section and stacks below it on small screens. There is no separate application receipt summary.",
       "source": "User request 2026-11-10; src/pages/Receipt.tsx; supplied receipt mockup",

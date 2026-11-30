@@ -1,9 +1,9 @@
 import { requirementText } from "../../domain/requirementContent";
 import ApplyingStepIllustration from "./ApplyingStepIllustration";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Box, Stack, Typography, useMediaQuery } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import AppDrawer from "../layout/AppDrawer";
+import { useDrawerNavigation } from "../layout/AppDrawer";
 import QuickDecisionDrawerContent, {
   InlineDrawerLink,
   QuickDecisionMark,
@@ -16,8 +16,6 @@ import ApplicationPreview, {
   useApplicationPreviewStep,
 } from "../home/ApplicationPreview";
 
-
-type SubDrawerId = "application-review" | "quick-decision" | null;
 
 export type HowApplyingWorksPanelProps = {
   variant: "page" | "drawer";
@@ -32,7 +30,7 @@ export default function HowApplyingWorksPanel({
   onOpenApplicationReview,
   onOpenQuickDecision,
 }: HowApplyingWorksPanelProps) {
-  const [subDrawer, setSubDrawer] = useState<SubDrawerId>(null);
+  const openDrawer = useDrawerNavigation();
   const prefersReducedMotion = useMediaQuery(
     "(prefers-reduced-motion: reduce)",
     { noSsr: true },
@@ -47,12 +45,12 @@ export default function HowApplyingWorksPanel({
   });
 
   const openApplicationReview =
-    variant === "drawer"
-      ? () => setSubDrawer("application-review")
+    isDrawer && openDrawer
+      ? () => openDrawer({ title: content.help.howApplyingWorks.subDrawerTitles.applicationReview, content: <ApplicationReviewDrawerContent /> })
       : onOpenApplicationReview;
   const openQuickDecision =
-    variant === "drawer"
-      ? () => setSubDrawer("quick-decision")
+    isDrawer && openDrawer
+      ? () => openDrawer({ title: content.help.howApplyingWorks.subDrawerTitles.quickDecision, content: <QuickDecisionDrawerContent /> })
       : onOpenQuickDecision;
 
   function stepBodyExtra(index: number): ReactNode {
@@ -214,25 +212,6 @@ export default function HowApplyingWorksPanel({
         </Box>
       </Stack>
 
-      {variant === "drawer" && (
-        <AppDrawer
-          open={subDrawer !== null}
-          title={
-            subDrawer === "application-review"
-              ? content.help.howApplyingWorks.subDrawerTitles.applicationReview
-              : content.help.howApplyingWorks.subDrawerTitles.quickDecision
-          }
-          onClose={() => setSubDrawer(null)}
-        >
-          {subDrawer === "application-review" ? (
-            <ApplicationReviewDrawerContent
-              onOpenQuickDecision={() => setSubDrawer("quick-decision")}
-            />
-          ) : (
-            <QuickDecisionDrawerContent />
-          )}
-        </AppDrawer>
-      )}
     </>
   );
 }

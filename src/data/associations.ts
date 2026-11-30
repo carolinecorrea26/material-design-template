@@ -91,8 +91,8 @@ export const siteAssociationEntities: SiteAssociation[] = [
     enabled: true,
   },
   {
-    id: "avma--american-veterinary-medical-association",
-    siteId: "avma",
+    id: "avmalifetrust--american-veterinary-medical-association",
+    siteId: "avmalifetrust",
     associationId: "american-veterinary-medical-association",
     enabled: true,
   },

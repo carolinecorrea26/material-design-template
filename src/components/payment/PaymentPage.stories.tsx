@@ -29,7 +29,7 @@ const meta = {
   ] } },
 } satisfies Meta<typeof Payment>;
 export default meta;
-const example = (scenario: ApplicationPageScenario): StoryObj<typeof meta> => ({ render: (_args, context) => <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={{ ...scenario, estimatedRates: true }}><ApplicationSessionContext.Provider value={{ reviewSubmitted: false, advisorApplicantFlow: false, markReviewSubmitted: () => {}, setAdvisorApplicantFlow: () => {}, resetApplicationSession: () => {} }}><Payment /></ApplicationSessionContext.Provider></ApplicationPageExample> });
+const example = (scenario: ApplicationPageScenario): StoryObj<typeof meta> => ({ render: (_args, context) => <ApplicationPageExample pageId="payment" key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={{ ...scenario, estimatedRates: true }}><ApplicationSessionContext.Provider value={{ reviewSubmitted: false, advisorApplicantFlow: false, markReviewSubmitted: () => {}, setAdvisorApplicantFlow: () => {}, resetApplicationSession: () => {} }}><Payment /></ApplicationSessionContext.Provider></ApplicationPageExample> });
 export const Empty = example(scenarios.empty);
 export const Required = example({ ...scenarios.empty, payment: { requirement: 'required' }, description: 'Required collection uses the same controls without the optional Yes/No question; a detached assignment preserves the effective Site setting.' });
 export const RestoredBankAccount = example(scenarios.bank);

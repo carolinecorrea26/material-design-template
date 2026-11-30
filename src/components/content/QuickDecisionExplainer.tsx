@@ -1,5 +1,5 @@
 import { Box, Link, Stack, Typography, type ButtonBaseProps } from "@mui/material";
-import QuickDecisionIcon from "../coverage/QuickDecisionIcon";
+import { quickDecisionName } from "../../content/interactionLabels";
 import { useComponentContent } from "./ComponentContentContext";
 
 function InlineDrawerLink({
@@ -29,75 +29,27 @@ function InlineDrawerLink({
 }
 
 function QuickDecisionMark() {
-  return (
-    <>
-      QuickDecision
-      <Box component="sup" sx={{ fontSize: "caption.fontSize", lineHeight: 1 }}>
-        SM
-      </Box>
-    </>
-  );
+  return quickDecisionName;
 }
 
-/** Inline styled QuickDecision mark with bold, success green, and lightning icon. */
-function QuickDecisionMarkStyled() {
-  return (
-    <Typography
-      component="span"
-      sx={{
-        fontWeight: 700,
-        color: "success.main",
-        display: "inline-flex",
-        alignItems: "baseline",
-        gap: 0.25,
-      }}
-    >
-      <QuickDecisionIcon
-        color="success"
-        sx={{ fontSize: "1em", alignSelf: "center" }}
-      />
-      <QuickDecisionMark />
-    </Typography>
-  );
-}
+export { InlineDrawerLink, QuickDecisionMark };
 
-/** Inline QuickDecision mark with bold weight only, no color or icon. */
-function QuickDecisionMarkPlain() {
-  return (
-    <Typography component="span" variant="inherit" sx={{ fontWeight: 700 }}>
-      <QuickDecisionMark />
-    </Typography>
-  );
-}
-
-export {
-  InlineDrawerLink,
-  QuickDecisionMark,
-  QuickDecisionMarkStyled,
-  QuickDecisionMarkPlain,
-};
-
-export default function QuickDecisionDrawerContent({
-  plainMark = false,
-}: {
-  plainMark?: boolean;
-}) {
+export default function QuickDecisionDrawerContent() {
   const content = useComponentContent().help.quickDecision;
   return (
     <Stack spacing={2}>
       <Typography variant="body2" color="text.secondary">
-        {plainMark ? <QuickDecisionMarkPlain /> : <QuickDecisionMarkStyled />}{" "}
-        {content.intro}
+        {content.intro}{" "}<strong>{content.introEmphasis}</strong>
       </Typography>
 
       <Box>
-        <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
-          {content.whatToExpectTitle}
+        <Typography component="h6" variant="body2" sx={{ fontWeight: 700, mb: 1 }}>
+          {content.dataAccessTitle}
         </Typography>
         <Stack component="ul" spacing={1} sx={{ m: 0, pl: 2.5 }}>
-          {content.whatToExpectItems.map((item, i) => (
+          {content.dataAccessItems.map((item) => (
             <Typography
-              key={i}
+              key={item}
               component="li"
               variant="body2"
               color="text.secondary"
@@ -108,19 +60,9 @@ export default function QuickDecisionDrawerContent({
         </Stack>
       </Box>
 
-      <Box>
-        <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
-          {content.importantToKnowTitle}
-        </Typography>
-        <Stack component="ul" spacing={1} sx={{ m: 0, pl: 2.5 }}>
-          <Typography component="li" variant="body2" color="text.secondary">
-            {content.importantToKnowItems[0]}
-          </Typography>
-          <Typography component="li" variant="body2" color="text.secondary">
-            <QuickDecisionMark /> {content.importantToKnowItems[1]}
-          </Typography>
-        </Stack>
-      </Box>
+      <Typography component="p" variant="caption" color="text.secondary">
+        * {content.legal}
+      </Typography>
     </Stack>
   );
 }

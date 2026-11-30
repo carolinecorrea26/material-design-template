@@ -16,9 +16,9 @@ export const featuresData: FeatureEntry[] = [
     id: "feature-health-flows",
     name: "Online medical questions + instant decisions",
     description:
-      "Presents health questions on the pages that require them, based on the coverage and underwriting type selected, and returns an instant decision immediately after: Conditionally Approved, Unable to Offer, or Sent for Review. Simplified Issue and Tele-Supplemental (Life and Disability) present questions directly in the application; QuickDecision hands the applicant to a separate underwriting system to answer questions; Guaranteed Issue and non-underwritten products require none. Fully underwritten and Tele-Supplemental applications are always sent for review, even after answering questions online.",
+      "Presents health questions on the pages that require them, based on the coverage and underwriting type selected, and returns an instant decision immediately after: Conditionally Approved, Unable to Offer, or Sent for Review. Simplified Issue and Tele-Supplemental (Life and Disability) present questions directly in the application; QuickDecision℠ hands the applicant to a separate underwriting system to answer questions; Guaranteed Issue and non-underwritten products require none. Fully underwritten and Tele-Supplemental applications are always sent for review, even after answering questions online.",
     impactedAreas:
-      "Health question pages (Simplified Issue, Tele-Supplemental Life/Disability, QuickDecision, Chronic Illness Rider) and the Receipt page — determines what health questions an applicant sees and what decision they receive immediately after submitting.",
+      "Health question pages (Simplified Issue, Tele-Supplemental Life/Disability, QuickDecision℠, Chronic Illness Rider) and the Receipt page — determines what health questions an applicant sees and what decision they receive immediately after submitting.",
   },
   {
     id: "feature-instant-quote",
@@ -48,7 +48,7 @@ export const featuresData: FeatureEntry[] = [
     id: "feature-coverage-brochure",
     name: "Coverage brochure panel",
     description:
-      "Shows a brief description, amount range, and eligibility (who it's available for) for each coverage category and product, with access to the full brochure/certificate for more detail, plus a QuickDecision callout for products eligible for an instant decision.",
+      "Shows a brief description, amount range, and eligibility (who it's available for) for each coverage category and product, with access to the full brochure/certificate for more detail, plus a QuickDecision℠ callout for products eligible for an instant decision.",
     impactedAreas:
       "Landing page (\"Your coverage options\") and the application menu's \"About Coverage\" option — lets prospective and in-progress applicants explore what's available without starting or interrupting an application.",
   },

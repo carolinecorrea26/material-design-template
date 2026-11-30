@@ -9,14 +9,16 @@ export type HelpChipItem = {
 
 type PageHelpChipsProps = {
   items: HelpChipItem[];
-  onSelect: (id: string) => void;
+  onSelect: (id: string, event: React.MouseEvent<HTMLElement>) => void;
   maxWidth?: number | string;
+  wrap?: boolean;
 };
 
 export default function PageHelpChips({
   items,
   onSelect,
   maxWidth = "80ch",
+  wrap = false,
 }: PageHelpChipsProps) {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
@@ -30,6 +32,7 @@ export default function PageHelpChips({
   }, []);
 
   React.useEffect(() => {
+    if (wrap) return;
     updateOverflow();
     const el = scrollRef.current;
     if (!el) return undefined;
@@ -45,9 +48,9 @@ export default function PageHelpChips({
       window.removeEventListener("resize", updateOverflow);
       resizeObserver?.disconnect();
     };
-  }, [updateOverflow]);
+  }, [updateOverflow, wrap]);
 
-  const showFade = !isDesktop && hasOverflow;
+  const showFade = !wrap && !isDesktop && hasOverflow;
 
   if (!items.length) return null;
 
@@ -86,9 +89,9 @@ export default function PageHelpChips({
           direction="row"
           useFlexGap
           sx={{
-            overflowX: "auto",
+            overflowX: wrap ? "visible" : "auto",
             overflowY: "hidden",
-            flexWrap: "nowrap",
+            flexWrap: wrap ? "wrap" : "nowrap",
             justifyContent: "flex-start",
             scrollbarWidth: "none",
             msOverflowStyle: "none",
@@ -104,11 +107,12 @@ export default function PageHelpChips({
               className="PageHelpChip-root"
               variant="filled"
               clickable
-              onClick={() => onSelect(item.id)}
+              onClick={event => onSelect(item.id, event)}
               icon={<HelpOutlineRoundedIcon sx={{ fontSize: 16 }} />}
               label={item.label}
               sx={{
                 flexShrink: 0,
+                ...(wrap && { maxWidth: "100%", height: "auto", minHeight: 32, "& .MuiChip-label": { whiteSpace: "normal", overflowWrap: "anywhere", py: 0.5 } }),
               }}
             />
           ))}

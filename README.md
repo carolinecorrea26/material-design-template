@@ -2,14 +2,13 @@
 
 ## Save a local copy
 
-Clone the `redesignv6` branch or extract a source ZIP. With Node from
+Clone the `redesignv7` branch or extract a source ZIP. With Node from
 `.nvmrc`, run `npm run init` and then `npm run dev`. Use `npm run storybook`
 to open the local component library. The source includes the authored
 requirements, generated public catalog, database migrations, and Netlify
 functions. Dependency installation needs npm access or a populated cache.
 Local mock development reads the included catalog without database credentials.
-See [development and publishing](AGENTS.md#development-and-publishing-on-redesignv6)
-for the hosted workflow.
+See [the static Netlify prototype](#static-netlify-prototype) for the hosted workflow.
 
 ## Downloadable Admin Center
 
@@ -58,8 +57,7 @@ Edit the owning requirements source, retaining stable IDs and relationships:
 Run `npm run catalog:build` for value-only JSON changes that leave generated
 indexes and documents unchanged. Run `npm run catalog:refresh` to regenerate
 the bundle and derived indexes and documents together. `npm run catalog:check:source`
-checks authored requirements and bundle parity. `npm run release:publish` builds
-and verifies the prototype, Storybook and standalone HTML before publishing.
+checks authored requirements and bundle parity.
 
 `npm run dev` retains the local mock services for synthetic quotes, payments,
 save/resume and Site Builder previews. Its base catalog is the same JSON file.
@@ -69,12 +67,23 @@ its authored owner. Local drafts are not deployed or included in the base requir
 application saves, account state and operational demo records stay in their
 existing private local stores and are not part of the public catalog.
 
-The default static build reads the generated catalog. The GitHub-connected
-Netlify deployment can enable PostgreSQL for the same catalog, demo admin
-accounts, Site Builder drafts, and submitted prototype applications. The hosted
-build verifies the database catalog against the exact bundle it was built with.
-`npm run db:check` verifies the same match against a configured database
-without writing to it. See [Portal database setup](docs/project-review/portal-database.md).
+## Static Netlify prototype
+
+Commit the source and generated catalog together and push `redesignv7` to
+GitHub. Netlify builds the branch at the [redesignv7 prototype URL](https://redesignv7--material-design-template.netlify.app/).
+
+The `redesignv7` branch build serves `dist/` with the same generated catalog
+as local development. The [branch configuration](netlify.toml) disables
+database mode and omits the Portal functions. Site Builder saves drafts in
+IndexedDB and opens draft previews in the same browser profile. Drafts stay
+with the browser and site URL. The Library shows the published catalog.
+`npm run dev:catalog` uses this workflow locally.
+
+The authored JSON retains stable IDs and references for Sites, Associations,
+TPAs, and products. Site Builder drafts are structured, versioned records
+with a base catalog revision. Importing drafts into a future shared store
+would be a separate migration. The [redesignv6 database workflow](docs/project-review/portal-database.md)
+documents the existing catalog import and hosted operational services.
 
 Startup accepts only active Sites in the loaded catalog. With no available Site
 in the URL or session, it selects the catalog's first active Site and remembers
@@ -105,8 +114,9 @@ Library/prototype/Storybook parity. Run focused tests for affected behavior;
 `catalog:check` also rejects missing display names and defaults outside authored options.
 
 The prior SQL migrations, Supabase adapter and Postgres verification scripts were archived
-in the `redesignv6` refactor and removed from the working tree. They remain in git at
-tag `archive/sql-postgres-v5`. Migration exports under `src/migration` remain only as
+in the `redesignv6` refactor. The last snapshot before their removal is
+[commit `b6276f9`](https://github.com/carolinecorrea26/material-design-template/tree/b6276f9b262b8c03cf775778103f40a0a673bf12/supabase).
+Migration exports under `src/migration` remain only as
 historical fixtures until the requirements refactor replaces them. Local startup does
 not generate or validate those migration fixtures. `mock:seed` generates operational
 examples only and does not overwrite the shared JSON catalog.
@@ -123,7 +133,10 @@ Business-rule reviews have their own acceptance checkpoints.
 The model, naming and layering rules are in the
 [requirements specification](docs/requirements-spec/README.md); explicitly requested
 changes are recorded in [`requirements/changelog.json`](requirements/changelog.json)
-and shown in Admin Center. `golden/` holds reference snapshots for comparison, not a target.
+and shown in Admin Center. `golden/` retains historical reference snapshots.
+Use `npm run golden:compare` to report matching, changed, missing and historical-only
+Sites. `npm run golden:check` requires every current Site to match its recorded
+baseline. Use the fresh-start suite to verify current Site behavior.
 
 ## Prototype verification
 
@@ -197,7 +210,7 @@ Use a typed CSF meta with the actual `component`, a short `parameters.docs.descr
 
 Application form fields use **FieldRenderer** with their authored field definitions and React Hook Form control. Components whose values are owned by a parent can use **ControlledFieldRenderer**, a small adapter to the same renderer. Input primitives such as RadioSelectionGroup are implementation details of the renderer. Presentation controls such as the monthly/annual display switch and documentation filters do not collect application answers.
 
-The standard Docs addon is not installed: the registry returned HTTP 403 when installing `@storybook/addon-docs` 10.5. The CSF descriptions are in place, but a generated Docs tab requires that official addon. There is no separate custom documentation renderer.
+Storybook uses CSF descriptions and the repository review tables. A generated Docs tab requires the official `@storybook/addon-docs` package.
 
 ## Storybook deployment
 

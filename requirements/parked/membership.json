@@ -18,10 +18,10 @@
       "help.coverage-options.intro",
       "help.quick-decision.title-prefix",
       "help.quick-decision.intro",
-      "help.quick-decision.what-to-expect-title",
-      "help.quick-decision.what-to-expect-items",
-      "help.quick-decision.important-to-know-title",
-      "help.quick-decision.important-to-know-items",
+      "help.quick-decision.intro-emphasis",
+      "help.quick-decision.data-access-title",
+      "help.quick-decision.data-access-items",
+      "help.quick-decision.legal",
       "help.coverage-portfolio.title",
       "help.coverage-portfolio.intro"
     ],
@@ -93,26 +93,7 @@
           "type": "ProgressStep"
         },
         {
-          "type": "PageHeader",
-          "components": [
-            {
-              "type": "PageHelp",
-              "mapping": "page-help",
-              "components": [
-                {
-                  "type": "PageHelpChips"
-                },
-                {
-                  "type": "PageHelpDrawer",
-                  "components": [
-                    {
-                      "type": "AppDrawer"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "type": "PageHeader"
         },
         {
           "type": "PageAlert",

@@ -1,0 +1,93 @@
+{
+  "labels": {
+    "default": "Default",
+    "allApplicants": "All applicants",
+    "emptyEligibility": "No additional eligibility details recorded",
+    "setting": "Setting",
+    "description": "Description",
+    "category": "Category",
+    "configuredValues": "Configured values",
+    "effectiveValue": "Effective value",
+    "options": "Options",
+    "scope": "Scope",
+    "usedIn": "Used in",
+    "globalTemplate": "Global template",
+    "applicationTemplate": "Application template",
+    "notConfigured": "Not configured",
+    "notSpecified": "Not specified",
+    "inherited": "Inherited",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "show": "Show",
+    "hide": "Hide",
+    "ratePresentation": "Rate presentation",
+    "praseConfigured": "PRASE configured",
+    "valuesAndExamples": "Values and examples"
+  },
+  "configurationViews": {
+    "applicants": "Applicants",
+    "coverage": "Coverage",
+    "theme": "Theme & branding",
+    "portal": "Portal settings",
+    "contacts": "Email contacts",
+    "url-parameters": "URL parameters",
+    "features": "Features"
+  },
+  "pageRequirements": {
+    "required": "Required",
+    "optional": "Optional",
+    "none": "Not used"
+  },
+  "configurationPresentation": {
+    "paths": {
+      "category-order": "coverages.categoryOrder",
+      "product-order": "coverages.productOrder",
+      "category-names": "coverages.categoryNames"
+    },
+    "applicationOnly": [
+      "product-description-notices",
+      "product-applicant-notes"
+    ],
+    "sharedCoverageDisplays": "Home · quote tools · About Coverage · application menu · Coverage"
+  },
+  "applicants": {
+    "member": {
+      "label": "Member",
+      "aliases": [
+        "self",
+        "you"
+      ]
+    },
+    "spouse": {
+      "label": "Spouse",
+      "aliases": [
+        "your spouse"
+      ]
+    },
+    "child": {
+      "label": "Child",
+      "aliases": [
+        "children",
+        "child(ren)",
+        "your child",
+        "your children",
+        "your child(ren)"
+      ]
+    }
+  },
+  "identifierRoles": {
+    "display": "product display",
+    "rating": "premium rating",
+    "issue": "policy issuance",
+    "xml": "XML files",
+    "pdf": "PDF documents",
+    "portalDummy": "portal placeholder (dummy)"
+  },
+  "identifierConditions": {
+    "associationKey": "Association",
+    "membershipType": "Membership type",
+    "applicantClass": "Applicant class",
+    "waitingPeriod": "Waiting period",
+    "benefitPeriod": "Benefit period"
+  }
+}

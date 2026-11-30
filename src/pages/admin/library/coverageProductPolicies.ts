@@ -1,0 +1,303 @@
+import library from "../../../../requirements/global/admin/library.json";
+import type { EffectiveSite } from "../../../domain/effectiveSite";
+import type { CoverageDefinition } from "../../../domain/coverage";
+import type { CoverageJourneyPolicy } from "../../../domain/coverageJourneyPolicy";
+import { isAmountCapPolicy } from "../../../domain/amountCapPolicy";
+import { isBenefitPolicy } from "../../../domain/benefitPolicy";
+import { isDependentPolicy } from "../../../domain/dependentPolicy";
+import { isResidencyPolicy, usJurisdictions } from "../../../domain/residencyPolicy";
+import { isSelectionPolicy, type RiderAmount } from "../../../domain/coverageSelectionPolicy";
+import { getSurfaceField } from "../../../config/fields/storedSurfaces";
+import { paymentFrequencyFieldValue, type PaymentFrequency } from "../../../domain/paymentPolicy";
+import { isAssociationEligibilityPolicy } from "../../../domain/associationEligibilityPolicy";
+import { formatUSD } from "../../../utils/formatUSD";
+import { applicantDetail, applicantLabel as label, coverageAmountDetails, detailBlock, distinctLines, formatCoverageDetails, type CoverageDetail } from "./coverageDetails";
+import { defaultDetail, humanize, readableValue } from "./libraryRecordColumns";
+
+type EffectiveProduct = EffectiveSite["configuration"]["products"][number];
+const money = (value: number) => formatUSD(value, 0);
+const percent = (value: number) => new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 2 }).format(value);
+const ages = (from?: number | null, through?: number | null, days?: number | null): string => {
+  if (days != null && from != null && from > 0) {
+    return distinctLines([ages(from, through), days > 0 && `Minimum age ${days} days`]);
+  }
+  const minimum = days != null ? `${days} days` : from;
+  if (minimum != null && through != null) return days != null ? `From ${days} days through age ${through}` : `Ages ${minimum}–${through}`;
+  if (minimum != null) return `Ages ${minimum} and older`;
+  return through != null ? `Through age ${through}` : "";
+};
+
+function dependencyScope(sameProduct: boolean, category: string | null) {
+  return sameProduct ? " on this product" : category ? ` in ${category}` : "";
+}
+
+function dependentEligibility(effective: EffectiveProduct, association: (key: string) => string, productName: (key: string) => string, categoryName: (key: string) => string): CoverageDetail[] {
+  return effective.dependentPolicies.flatMap(({ value }): CoverageDetail[] => {
+    if (!isDependentPolicy(value)) return ["Dependent eligibility unresolved"];
+    const format = (rules: typeof value.rules, scope = "") => rules.map(rule => {
+      const requirement = rule.requires?.applicantKeys.map(key => {
+        const dependency = effective.dependencies.find(({ value }) => value.applicantTypeKey === rule.applicantKey && value.requiresApplicantKey === key)?.value;
+        return `${label(key)} coverage${dependency ? dependencyScope(dependency.sameProduct, dependency.categoryKey && categoryName(dependency.categoryKey)) : ""}`;
+      });
+      const details = [
+        rule.requires && `Requires ${requirement?.join(" or ")}${rule.requires.mode === "selected" ? " in this application" : ""}`,
+        rule.maximumPlans && detailBlock(`Up to ${rule.maximumPlans.count} of these plans`, ...rule.maximumPlans.productKeys.map(productName)),
+        rule.memberCapMultiplier !== undefined && !rule.memberCapRequiresVerifiedCoverage && `${rule.capBehavior === "notice" ? "Advisory limit" : "Limit"} of ${percent(rule.memberCapMultiplier)} of member coverage`,
+        rule.derived && `${percent(rule.derived.multiplier)} of ${label(rule.derived.baseApplicantKey)} coverage${rule.derived.siblingApplicantKey && rule.derived.withSiblingMultiplier !== undefined ? `, or ${percent(rule.derived.withSiblingMultiplier)} when ${label(rule.derived.siblingApplicantKey)} also elects coverage` : ""}`,
+      ];
+      return applicantDetail(rule.applicantKey, scope ? detailBlock(scope, ...details) : distinctLines(details));
+    });
+    return [...format(value.rules), ...Object.entries(value.associationRules ?? {}).flatMap(([key, rules]) => format(rules, association(key)))];
+  });
+}
+
+export function productEligibility(site: EffectiveSite, product: CoverageDefinition, effective: EffectiveProduct, journey: CoverageJourneyPolicy | null, productName: (key: string) => string, categoryName: (key: string) => string) {
+  const association = (key: string) => journey?.associationChoices.find(choice => choice.key === key)?.label ?? humanize(key);
+  const applicants = site.products.find(row => row.productKey === product.id)?.applicants ?? [];
+  const details: CoverageDetail[] = [
+    ...applicants.map(({ applicantKey, constraints }) => {
+      const limits = constraints?.value;
+      return applicantDetail(applicantKey, ages(limits?.minimumAgeYears, limits?.maximumAgeYears, limits?.minimumAgeDays),
+        limits?.minimumWorkHours != null && `${limits.minimumWorkHours}+ hr/week`,
+        limits?.studentMaximumAgeYears != null && `Full-time students through age ${limits.studentMaximumAgeYears}`);
+    }),
+    ...effective.eligibilityFacts.map(fact => applicantDetail(fact.applicantKey, readableValue(fact.value))),
+    ...effective.associationEligibilityPolicies.flatMap(({ value }): CoverageDetail[] => !isAssociationEligibilityPolicy(value)
+      ? ["Association eligibility unresolved"] : value.rules.map(rule => applicantDetail(rule.applicantKey, detailBlock(association(rule.associationKey),
+        rule.eligible ? "Eligible" : "Ineligible",
+        ages(rule.minimumAgeYears, rule.maximumAgeYears, rule.minimumAgeDays),
+        rule.studentMaximumAgeYears !== undefined && `Full-time students through age ${rule.studentMaximumAgeYears}`,
+        rule.ageBounds === "replace" && "Replaces the general age bounds")))),
+    ...(product.requirementPolicy ?? []).flatMap(row => row.configuration === "coverage-minimum-annual-income" && typeof row.value === "number"
+      ? [applicantDetail(row.applicants, `Minimum annual income ${money(row.value)}`)] : []),
+    ...dependentEligibility(effective, association, productName, categoryName),
+    ...effective.maximumPlans.map(({ value }) => applicantDetail(value.applicantTypeKey, `Up to ${value.count} ${categoryName(value.categoryKey)} plans`)),
+    product.requirements?.exclusiveProducts?.length ? detailBlock("Cannot be combined with", ...product.requirements.exclusiveProducts.map(productName)) : "",
+    journey?.membershipRequired ? "Membership required" : "",
+    ...effective.selectionPolicies.flatMap(({ value }) => isSelectionPolicy(value) && value.childSchedule
+      ? [applicantDetail("child", ages(undefined, value.childSchedule.maximumAgeYears))] : []),
+    ...(journey?.dependentElections ?? []).map(election => applicantDetail(election.applicantKey, ages(undefined, election.maximumAgeYears))),
+    ...effective.dependencies.filter(rule => !effective.dependentPolicies.some(policy => isDependentPolicy(policy.value)
+      && policy.value.rules.some(dependency => dependency.applicantKey === rule.value.applicantTypeKey && dependency.requires)))
+      .map(({ value }) => applicantDetail(value.applicantTypeKey, `Requires ${label(value.requiresApplicantKey)} coverage${dependencyScope(value.sameProduct, value.categoryKey && categoryName(value.categoryKey))}`)),
+  ];
+  const covered = new Set(details.flatMap(detail => typeof detail === "string" || !detail.text ? [] : detail.applicants));
+  return formatCoverageDetails([...details, ...applicants.filter(applicant => !covered.has(applicant.applicantKey))
+    .map(applicant => applicantDetail(applicant.applicantKey, library.labels.emptyEligibility))]);
+}
+
+export function productResidency(product: CoverageDefinition, effective: EffectiveProduct, journey: CoverageJourneyPolicy | null) {
+  const association = (key: string) => journey?.associationChoices.find(choice => choice.key === key)?.label ?? key;
+  const residencyOverrides = product.requirementPolicy?.filter(row => row.configuration === "coverage-excluded-states") ?? [];
+  const residency = effective.residencyPolicies.flatMap(({ value }): CoverageDetail[] => {
+    if (!isResidencyPolicy(value)) return ["Product residency unresolved"];
+    const allowed = new Set(value.allowedJurisdictions);
+    const states = usJurisdictions.slice(0, usJurisdictions.indexOf("US-AS"));
+    const statesSet = new Set(states);
+    const excluded = states.filter(code => !allowed.has(code));
+    const otherAllowed = value.allowedJurisdictions.filter(code => !statesSet.has(code));
+    return [
+      excluded.length === states.length ? "No U.S. states or D.C." : excluded.length
+        ? `U.S. exclusions · ${excluded.map(code => code.slice(3)).join(", ")}` : "All U.S. states and D.C.",
+      otherAllowed.length ? `Other eligible jurisdictions · ${otherAllowed.join(", ")}` : "No other eligible jurisdictions",
+      ...Object.entries(value.applicantExcludedJurisdictions ?? {}).map(([applicant, jurisdictions]) => applicantDetail(applicant, `Excludes ${jurisdictions.join(", ")}`)),
+      ...Object.entries(value.associationAllowedJurisdictions ?? {}).map(([key, jurisdictions]) => `${association(key)} · Allowed jurisdictions ${jurisdictions.join(", ")}`),
+      ...(value.excludeActiveMilitary ? ["Active military excluded under product residency policy"] : []),
+      ...(value.provisional ? ["Product residency · Provisional"] : []),
+    ];
+  });
+  return formatCoverageDetails([...residency, ...residencyOverrides.map(row =>
+    applicantDetail(row.applicants, `Excludes ${Array.isArray(row.value) ? row.value.join(", ") : readableValue(row.value)}`))]);
+}
+
+export function productBenefitDetails(product: CoverageDefinition, effective: EffectiveProduct, journey: CoverageJourneyPolicy | null) {
+  const periods: CoverageDetail[] = [];
+  const details = effective.benefitPolicies.flatMap(({ value }): CoverageDetail[] => {
+    if (!isBenefitPolicy(value)) return ["Benefit policy unresolved"];
+    return value.applicants.map(rule => {
+      const scopedClass = (...lines: Parameters<typeof distinctLines>[0]) =>
+        rule.applicantClass ? detailBlock(humanize(rule.applicantClass), ...lines) : distinctLines(lines);
+      periods.push(applicantDetail(rule.applicantKey, scopedClass(
+        detailBlock("Waiting periods", ...rule.waitingPeriods.map(item => item.accidentDays === item.sicknessDays
+          ? `${item.accidentDays} days` : `${item.accidentDays} days accident / ${item.sicknessDays} days sickness`)),
+        detailBlock("Benefit periods", ...rule.benefitPeriods.map(humanize)),
+        detailBlock("Permitted combinations", ...(rule.periodPairs?.map(pair => `${humanize(pair.waitingKey)} waiting / ${humanize(pair.benefitPeriod)} benefit`) ?? [])),
+      )));
+      return applicantDetail(rule.applicantKey, scopedClass(
+        ...(rule.ageBands ?? []).map(band => `${ages(band.minimumAge, band.maximumAge)} · Maximum ${money(band.maximum)}`),
+        rule.income && `Maximum ${percent(rule.income.fraction)} of monthly income${rule.income.subtractExisting ? " after existing benefits" : ""}`,
+        ...(rule.income?.tiers ?? []).map(tier => `${percent(tier.fraction)} when monthly income is ${tier.inclusive ? "at or below" : "below"} ${money(tier.threshold)}`),
+        rule.requireMemberCoverage && "Member coverage required",
+        rule.memberBenefitMultiplier !== undefined && `Limit of ${percent(rule.memberBenefitMultiplier)} of member benefit`,
+        rule.loanPaymentCap && "Capped by monthly loan payment",
+        rule.expenseCap && "Capped by eligible expenses",
+        rule.retirement && `Retirement benefit ${money(rule.retirement.minimum)}–${money(rule.retirement.maximum)}`,
+        rule.selfEmployedOverride && `Self-employed under ${rule.selfEmployedOverride.lessThanYears} year(s) · ${money(rule.selfEmployedOverride.maximum)} maximum, ${rule.selfEmployedOverride.waitingDays} days waiting, ${humanize(rule.selfEmployedOverride.benefitPeriod)} benefit`,
+      ));
+    });
+  });
+  const underwriting = (product.underwritingBands ?? []).map(band => {
+    const minimum = band.minimumAmountExclusive ? `Over ${money(band.minimumAmount)}` : `From ${money(band.minimumAmount)}`;
+    const amount = band.maximumAmount === Number.MAX_SAFE_INTEGER
+      ? (band.minimumAmount === 0 ? "Any permitted amount" : minimum)
+      : band.minimumAmount === 0 ? `Up to ${money(band.maximumAmount)}` : `${minimum} up to ${money(band.maximumAmount)}`;
+    return applicantDetail(band.scope?.applicantType, [band.underwritingType, ages(band.minimumAgeYears, band.maximumAgeYears), amount].filter(Boolean).join(" · "));
+  });
+  const ageCaps = effective.amountCapPolicies.flatMap(({ value }): CoverageDetail[] => {
+    if (!isAmountCapPolicy(value)) return ["Amount cap policy unresolved"];
+    return value.limitKeys.map(key => {
+      const limit = effective.limits.find(row => row.key === key);
+      if (limit?.status !== "resolved") return "Amount cap unresolved";
+      return applicantDetail(limit.value.applicantTypeKey,
+        limit.value.maximum != null && `Maximum ${money(limit.value.maximum)}`,
+        ...limit.caps.map(({ value: cap }) => [ages(cap.minimumAgeYears, cap.maximumAgeYears), `Maximum ${money(cap.maximum)}`].filter(Boolean).join(" · ")));
+    });
+  });
+  const childAmounts = effective.selectionPolicies.flatMap(({ value }) => {
+    if (!isSelectionPolicy(value) || !value.childSchedule) return [];
+    const schedule = value.childSchedule;
+    const primary = schedule.primaryCoverageBasis === "member-or-spouse" ? "the higher of member or spouse coverage" : "member coverage";
+    return [applicantDetail("child",
+      ...schedule.bands.map(band => `Age ${band.minimumAgeDays}–${band.maximumAgeDays} days · ${money(band.amount)}`),
+      `Maximum ${percent(schedule.memberMaximumFraction)} of ${primary}`,
+    )];
+  });
+  return {
+    amountDetails: [...details, ...ageCaps, ...childAmounts, ...(journey?.dependentElections ?? []).map(election =>
+      applicantDetail(election.applicantKey, election.fixedAmount !== null ? money(election.fixedAmount) : distinctLines(election.amountChoices.map(money)),
+        election.visitsPerYear !== null && `Up to ${election.visitsPerYear} visits per year`, defaultDetail(election.defaultSelected ? "Selected" : "Unselected")))],
+    periods: formatCoverageDetails(periods.length ? periods : [
+      detailBlock("Waiting periods", ...(product.waitingPeriodOptions ?? []).map(item => item.label)),
+      detailBlock("Benefit periods", ...(product.maxBenefitPeriodOptions ?? []).map(item => item.label)),
+      ...Object.entries(product.waitingPeriodOptionsByApplicant ?? {}).map(([applicant, items]) =>
+        applicantDetail(applicant, detailBlock("Waiting periods", ...(items ?? []).map(item => item.label)))),
+      ...Object.entries(product.maxBenefitPeriodOptionsByApplicant ?? {}).map(([applicant, items]) =>
+        applicantDetail(applicant, detailBlock("Benefit periods", ...(items ?? []).map(item => item.label)))),
+    ]),
+    underwriting: formatCoverageDetails([
+      defaultDetail(product.underwritingType),
+      ...Object.entries(journey?.underwritingByApplicant ?? {}).map(([applicant, type]) => applicantDetail(applicant, type)),
+      ...underwriting,
+      ...(journey?.associationUnderwriting ?? []).map(({ associationKey, applicantKey, bands }) => applicantDetail(applicantKey,
+        detailBlock(journey?.associationChoices.find(choice => choice.key === associationKey)?.label ?? humanize(associationKey),
+          ...bands.map(band => readableValue(band))))),
+    ]),
+  };
+}
+
+export function productPayment(journey: CoverageJourneyPolicy | null, fieldSurfaces?: EffectiveSite["fieldSurfaces"]) {
+  if (!journey || !fieldSurfaces) return { paymentMethods: "", paymentFrequencies: "", billing: "" };
+  const { payment, billing } = journey;
+  const methodOptions = getSurfaceField("paymentControls", "payment-method", { fieldSurfaces })?.options ?? [];
+  const frequencyOptions = getSurfaceField("paymentControls", "payment-frequency", { fieldSurfaces })?.options ?? [];
+  const methodLabel = (method: string) => methodOptions.find(option => option.value === method)?.label ?? method;
+  const frequencyLabel = (frequency: PaymentFrequency) => {
+    const value = paymentFrequencyFieldValue(frequency);
+    return frequencyOptions.find(option => option.value === value)?.label ?? value;
+  };
+  const configuredMethods = new Map(payment.methods.map(option => [option.method as string, option]));
+  const methods = methodOptions.flatMap(({ value, label }) => {
+    const method = configuredMethods.get(value);
+    const allowed = new Set(method?.frequencies.map(paymentFrequencyFieldValue));
+    return method ? [{ label, frequencies: frequencyOptions.filter(option => allowed.has(option.value)).map(option => option.label) }] : [];
+  });
+  const options = new Set(methods.map(option => option.frequencies.join("\n")));
+  const frequenciesVary = options.size > 1;
+  const frequencies = frequenciesVary
+    ? methods.map(({ label, frequencies }) => detailBlock(label, ...frequencies)).join("\n\n")
+    : distinctLines(methods[0]?.frequencies ?? []);
+  const defaultFrequency = payment.defaultFrequency && [
+    frequencyLabel(payment.defaultFrequency),
+    frequenciesVary && payment.defaultMethod ? `(${methodLabel(payment.defaultMethod)})` : "",
+  ].filter(Boolean).join(" ");
+  return {
+    paymentMethods: distinctLines([
+      ...methods.map(method => method.label),
+      defaultDetail(payment.defaultMethod && methodLabel(payment.defaultMethod)),
+      payment.collection === "none" ? "No collection" : `${humanize(payment.collection)} collection`,
+    ]),
+    paymentFrequencies: [frequencies, distinctLines([
+      defaultDetail(defaultFrequency),
+      payment.frequencyLocked ? "Frequency locked" : "",
+      payment.synchronizeAcrossProducts ? "Frequency synchronized across products" : "",
+    ])].filter(Boolean).join(frequenciesVary ? "\n\n" : "\n"),
+    billing: payment.collection === "none" ? "" : [
+      `Annual credit · ${money(billing.annualCredit)}`,
+      detailBlock("Annual factors", ...Object.entries(billing.annualFactors).map(([frequency, factor]) => `${frequencyLabel(frequency as PaymentFrequency)} · ${factor}`)),
+      detailBlock("Fees per collection", ...Object.entries(billing.feePerCollection).map(([method, fee]) => `${methodLabel(method)} · ${money(fee)}`)),
+    ].filter(Boolean).join("\n\n"),
+  };
+}
+
+function riderAmount(amount: RiderAmount) {
+  if (amount.kind === "none") return "No separate amount";
+  if (amount.kind === "fixed") return money(amount.value);
+  if (amount.kind === "choices") {
+    const values = [...amount.values].sort((a, b) => a - b);
+    const increment = values[1] - values[0];
+    if (values.length > 2 && values.slice(1).every((value, index) => value - values[index] === increment)) {
+      return `${money(values[0])}–${money(values[values.length - 1])} · ${money(increment)} increments`;
+    }
+    return distinctLines(values.map(money));
+  }
+  return `${percent(amount.multiplier)} of base coverage, up to ${money(amount.maximum)}`;
+}
+
+export function productRiders(product: CoverageDefinition, effective: EffectiveProduct, journey: CoverageJourneyPolicy | null) {
+  const policies = effective.selectionPolicies.flatMap(policy => isSelectionPolicy(policy.value) ? policy.value.riders : []);
+  const names = new Map(effective.riders.map(rider => [rider.key, rider.definition?.value.name ?? rider.key]));
+  return (product.riders ?? []).map(rider => {
+    const key = effective.riders.find(row => row.definition?.value.id === rider.id)?.key;
+    const policy = policies.find(item => item.key === key);
+    const name = (key: string) => names.get(key) ?? key;
+    const amountsByApplicant = policy?.amountByApplicant ?? {};
+    const defaultApplicants = policy?.applicants.filter(applicant => !Object.hasOwn(amountsByApplicant, applicant)) ?? [];
+    const amountDetail = (applicants: readonly string[], amount: RiderAmount) =>
+      applicantDetail(applicants, riderAmount(amount), amount.kind === "choices" && defaultDetail(money(amount.default)));
+    const amounts = policy
+      ? [
+        ...(defaultApplicants.length ? [amountDetail(defaultApplicants, policy.amount)] : []),
+        ...Object.entries(amountsByApplicant).map(([applicant, amount]) => amountDetail([applicant], amount)),
+      ]
+      : coverageAmountDetails(rider.coverageAmounts);
+    const codes = new Map<string, CoverageDetail[]>();
+    for (const mapping of journey?.mappings ?? []) {
+      const code = key && mapping.riderCodes[key];
+      if (!code) continue;
+      const { applicantKey, associationKey, mode: _mode, ...conditions } = mapping.when;
+      const scopes = codes.get(code) ?? [];
+      scopes.push(applicantDetail(applicantKey, code,
+        associationKey ? `Association: ${journey?.associationChoices.find(choice => choice.key === associationKey)?.label ?? associationKey}` : "",
+        ...Object.entries(conditions).map(([dimension, value]) => `${humanize(dimension)}: ${humanize(value)}`),
+      ));
+      codes.set(code, scopes);
+    }
+    const inclusion = (policy?.included ?? rider.included) ? "Included" : "Optional";
+    return {
+      id: rider.id,
+      name: rider.name,
+      inclusion,
+      applicants: (policy?.applicants ?? rider.applicants ?? []).map(label),
+      codes: formatCoverageDetails(codes.size > 1 ? [...codes.values()].flat() : [...codes.keys()]),
+      amounts: formatCoverageDetails(amounts),
+      residency: policy?.excludedJurisdictions.join(", ") ?? "",
+      eligibility: formatCoverageDetails([
+        policy ? ages(policy.minimumAge, policy.maximumAge) : "",
+        policy && policy.minimumBase > 0 ? `Minimum base coverage ${money(policy.minimumBase)}` : "",
+        policy?.maximumBase !== undefined ? `Maximum base coverage ${money(policy.maximumBase)}` : "",
+        policy?.amountCap?.baseFraction !== undefined ? `Rider capped at ${percent(policy.amountCap.baseFraction)} of applicable base coverage` : "",
+        policy?.amountCap?.combinedMaximum !== undefined ? `Combined maximum ${money(policy.amountCap.combinedMaximum)}` : "",
+        policy?.requires.length ? `Requires ${policy.requires.map(name).join(", ")}` : "",
+        policy?.incompatible.length ? `Incompatible with ${policy.incompatible.map(name).join(", ")}` : "",
+      ]),
+      notes: formatCoverageDetails([
+        rider.description,
+        ...Object.entries(rider.applicantDescriptions ?? {}).map(([applicant, description]) => applicantDetail(applicant, description)),
+        rider.defaultSelected !== undefined ? defaultDetail(rider.defaultSelected ? "Selected" : "Unselected") : "",
+        !policy && rider.defaultAmount !== undefined ? defaultDetail(money(rider.defaultAmount)) : "",
+        rider.referenceRateTable?.title ?? "",
+        ...(rider.referenceRateTable?.notes ?? []),
+      ]),
+    };
+  });
+}

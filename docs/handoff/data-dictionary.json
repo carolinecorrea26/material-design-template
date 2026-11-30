@@ -145,7 +145,7 @@
     {
       "table": "amountBands",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 473,
+      "rowCount": 512,
       "rowType": "AmountBands",
       "properties": [
         {
@@ -274,7 +274,7 @@
     {
       "table": "amountOptions",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 172,
+      "rowCount": 182,
       "rowType": "AmountOptions",
       "properties": [
         {
@@ -1308,7 +1308,7 @@
     {
       "table": "benefitPeriodOptions",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 49,
+      "rowCount": 63,
       "rowType": "BenefitPeriodOptions",
       "properties": [
         {
@@ -1646,7 +1646,7 @@
     {
       "table": "components",
       "file": "public/catalog/components/components.json",
-      "rowCount": 110,
+      "rowCount": 109,
       "rowType": "ComponentRow",
       "properties": [
         {
@@ -2210,7 +2210,7 @@
     {
       "table": "configurationDefinitions",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 553,
+      "rowCount": 575,
       "rowType": "ConfigurationDefinitionRow",
       "properties": [
         {
@@ -2380,7 +2380,7 @@
     {
       "table": "configurationValues",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 1184,
+      "rowCount": 1295,
       "rowType": "ConfigurationValueRow",
       "properties": [
         {
@@ -2509,7 +2509,7 @@
     {
       "table": "contentEntries",
       "file": "public/catalog/content/content.json",
-      "rowCount": 859,
+      "rowCount": 881,
       "rowType": "ContentEntryRow",
       "properties": [
         {
@@ -2662,7 +2662,7 @@
     {
       "table": "contentValues",
       "file": "public/catalog/content/content.json",
-      "rowCount": 9434,
+      "rowCount": 10556,
       "rowType": "ContentValueRow",
       "properties": [
         {
@@ -2791,7 +2791,7 @@
     {
       "table": "coverageAmountPatterns",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 1070,
+      "rowCount": 1117,
       "rowType": "CoverageAmountPatterns",
       "properties": [
         {
@@ -3090,7 +3090,7 @@
     {
       "table": "coverageDependencies",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 3,
+      "rowCount": 4,
       "rowType": "CoverageDependencies",
       "properties": [
         {
@@ -3537,7 +3537,7 @@
     {
       "table": "eligibilityConstraints",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 713,
+      "rowCount": 734,
       "rowType": "EligibilityConstraints",
       "properties": [
         {
@@ -8475,7 +8475,7 @@
     {
       "table": "productAmountRules",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 676,
+      "rowCount": 697,
       "rowType": "ProductAmountRules",
       "properties": [
         {
@@ -8626,7 +8626,7 @@
     {
       "table": "productApplicantEligibility",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 1062,
+      "rowCount": 1083,
       "rowType": "ProductApplicantEligibility",
       "properties": [
         {
@@ -8936,7 +8936,7 @@
     {
       "table": "productIdentifiers",
       "file": "public/catalog/configurations/products.json",
-      "rowCount": 862,
+      "rowCount": 882,
       "rowType": "ProductIdentifierRow",
       "properties": [
         {
@@ -12724,7 +12724,7 @@
     {
       "table": "siteAssociations",
       "file": "public/catalog/overview/sites.json",
-      "rowCount": 32,
+      "rowCount": 33,
       "rowType": "SiteAssociationRow",
       "properties": [
         {
@@ -13180,7 +13180,7 @@
     {
       "table": "siteFeatures",
       "file": "public/catalog/configurations/features.json",
-      "rowCount": 160,
+      "rowCount": 176,
       "rowType": "SiteFeatureRow",
       "properties": [
         {
@@ -13287,7 +13287,7 @@
     {
       "table": "siteFieldConfigurations",
       "file": "public/catalog/fields/fields.json",
-      "rowCount": 3325,
+      "rowCount": 3654,
       "rowType": "SiteFieldConfigurationRow",
       "properties": [
         {
@@ -13584,7 +13584,7 @@
     {
       "table": "sitePages",
       "file": "public/catalog/pages/pages.json",
-      "rowCount": 328,
+      "rowCount": 356,
       "rowType": "SitePageRow",
       "properties": [
         {
@@ -13691,7 +13691,7 @@
     {
       "table": "sitePolicies",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 10,
+      "rowCount": 11,
       "rowType": "SitePolicyRow",
       "properties": [
         {
@@ -13846,7 +13846,7 @@
     {
       "table": "siteProductApplicants",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 278,
+      "rowCount": 299,
       "rowType": "SiteProductApplicantRow",
       "properties": [
         {
@@ -13953,7 +13953,7 @@
     {
       "table": "siteProducts",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 135,
+      "rowCount": 145,
       "rowType": "SiteProduct",
       "properties": [
         {
@@ -14189,7 +14189,7 @@
     {
       "table": "sites",
       "file": "public/catalog/overview/sites.json",
-      "rowCount": 10,
+      "rowCount": 11,
       "rowType": "Site",
       "properties": [
         {
@@ -14825,7 +14825,7 @@
     {
       "table": "underwritingBands",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 359,
+      "rowCount": 367,
       "rowType": "UnderwritingBands",
       "properties": [
         {
@@ -15144,7 +15144,7 @@
     {
       "table": "urlParameterValues",
       "file": "public/catalog/configurations/url-parameters.json",
-      "rowCount": 48,
+      "rowCount": 38,
       "rowType": "UrlParameterValues",
       "properties": [
         {

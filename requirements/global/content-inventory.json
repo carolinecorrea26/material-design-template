@@ -80,8 +80,8 @@
     },
     {
       "id": "help-group-insurance",
-      "location": "Help drawer \u203a Group insurance",
-      "component": "PageHelpDrawer",
+      "location": "Shared help topic",
+      "renderer": "src/content/helpContent.tsx",
       "when": "After opening the corresponding help topic",
       "keys": [
         "help.group-insurance.intro",
@@ -92,8 +92,8 @@
     },
     {
       "id": "help-why-asked",
-      "location": "Help drawer \u203a Why asked",
-      "component": "PageHelpDrawer",
+      "location": "Shared help topic",
+      "renderer": "src/content/helpContent.tsx",
       "when": "After opening the corresponding help topic",
       "keys": [
         "help.why-asked.intro",
@@ -103,8 +103,8 @@
     },
     {
       "id": "help-payment-handling",
-      "location": "Help drawer \u203a Payment handling",
-      "component": "PageHelpDrawer",
+      "location": "Virtual Application Assistant \u203a Payment handling",
+      "component": "InactivityHelpChat",
       "when": "After opening the corresponding help topic",
       "keys": [
         "help.payment-handling.intro",
@@ -486,6 +486,14 @@
       "channel": "Site"
     },
     {
+      "id": "loading-indicator",
+      "location": "Page, form and workspace loading",
+      "component": "LoadingSpinner",
+      "when": "While the page, form, or workspace is loading",
+      "keys": ["interface.loading-page", "insurer.logo"],
+      "channel": "Site"
+    },
+    {
       "id": "help-ribbon",
       "location": "Site help ribbon and scheduling dialog",
       "renderer": "src/components/layout/ClientHelpBanner.tsx",
@@ -497,6 +505,35 @@
         "interface.help-schedule",
         "interface.help-schedule-title",
         "interface.help-schedule-close"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "inactivity-help",
+      "location": "Portal pages with the application shell",
+      "renderer": "src/components/layout/InactivityHelpChat.tsx",
+      "when": "The launcher is always available. Chat opens when selected or after the effective Site’s inactivity delay, once per browser tab.",
+      "keys": [
+        "interface.inactivity-help-prompt",
+        "interface.inactivity-help-open",
+        "interface.inactivity-help-title",
+        "interface.inactivity-help-close",
+        "interface.inactivity-help-coverage",
+        "interface.inactivity-help-eligibility",
+        "interface.inactivity-help-eligibility-description",
+        "interface.inactivity-help-specialist",
+        "interface.inactivity-help-representative",
+        "interface.inactivity-help-support",
+        "interface.assistant-page-topics",
+        "interface.assistant-coverage-intro",
+        "interface.assistant-plan-brochure",
+        "interface.assistant-select-plan",
+        "interface.assistant-no-plan-criteria",
+        "interface.assistant-minimum-age-days",
+        "interface.assistant-minimum-age-years",
+        "interface.assistant-maximum-age-years",
+        "interface.assistant-student-maximum-age",
+        "interface.assistant-minimum-work-hours"
       ],
       "channel": "Site"
     },

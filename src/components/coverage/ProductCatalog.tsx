@@ -13,7 +13,6 @@ import { residencyExclusionDiagnostic } from "../../domain/residencyPolicy";
 import {
   Alert,
   Box,
-  CircularProgress,
   Collapse,
   Stack,
   Typography,
@@ -22,6 +21,7 @@ import FeaturedBadge from "./FeaturedBadge";
 import CategoryCard from "../layout/CategoryCard";
 import CategoryHeader from "../layout/CategoryHeader";
 import { ApplicantSectionLabel } from "../layout/ApplicantSectionDivider";
+import LoadingSpinner from "../feedback/LoadingSpinner";
 import ControlledFieldRenderer from "../forms/ControlledFieldRenderer";
 import FieldGrid from '../layout/FieldGrid';
 import ProductCardSurface from "../layout/ProductCard";
@@ -201,16 +201,7 @@ export default function ProductCatalog(props: ProductCatalogProps) {
 
   if (productsLoading) {
     return (
-      <Stack
-        spacing={2}
-        alignItems="center"
-        sx={{ py: 6 }}
-        role="status"
-        aria-live="polite"
-      >
-        <CircularProgress size={32} aria-hidden />
-        <Typography variant="body2" color="text.secondary">{requirementText("coverage.product-catalog.loading-your-coverage-options")}</Typography>
-      </Stack>
+      <LoadingSpinner variant="spinner" messages={requirementText("coverage.product-catalog.loading-your-coverage-options")} />
     );
   }
 

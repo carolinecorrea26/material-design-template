@@ -33,7 +33,7 @@ export const WithHelpChips: StoryObj = {
         <PageHelpChips
           items={[
             { id: "how-much", label: "How much does it cost?" },
-            { id: "quick-decision", label: "About QuickDecision" },
+            { id: "quick-decision", label: "About QuickDecision℠" },
           ]}
           onSelect={() => {}}
         />

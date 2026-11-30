@@ -6,5 +6,13 @@
   VITE_PORTAL_DATABASE_ENABLED = "true"
   VITE_STORYBOOK_URL = "https://material-design-template-storybook.netlify.app"
 
+[context.redesignv7.environment]
+  VITE_PORTAL_DATABASE_ENABLED = "false"
+  VITE_MOCK_PLATFORM_ENABLED = ""
+  VITE_STORYBOOK_URL = "https://material-design-template-storybook.netlify.app"
+
+[context.redesignv7.functions]
+  directory = "netlify/static-functions"
+
 [build.environment]
   NODE_VERSION = "24.15.0"

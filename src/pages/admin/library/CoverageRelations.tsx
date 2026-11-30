@@ -20,7 +20,7 @@ export default function CoverageRelations({ products, siteKey }: { products: Cov
     <BrowseTable label="Coverage amounts" rows={amounts} rowKey={r => r.key} columns={[
       { id: "displayId", label: "ID #", value: r => String(r.displayId) },
       { id: "key", label: "Key", value: r => r.key, width: 280 },
-      { id: "product", label: "Product", value: r => r.product.name, filter: true, render: r => <a href={`#product-${r.product.id}`}>{r.product.name}</a>, relations: r => [{ table: "products", key: r.product.id, label: r.product.name }] },
+      { id: "product", label: "Product", value: r => r.product.name, filter: true, render: r => <a href={`#product-${r.product.id}`}>{r.product.name}</a> },
       { id: "applicant", label: "Applicant", value: r => r.amount.scope?.applicantType ?? "All eligible", filter: true },
       { id: "class", label: "Class", value: r => r.amount.scope?.applicantClassId ?? "" },
       { id: "schedule", label: "Schedules / options", value: r => (r.amount.selections ?? []).map(s => s.type === "range" ? `${s.min}–${s.max}; increment ${s.increment}` : s.type === "amountList" ? s.values.join(", ") : s.options.map(o => `${o.value}: ${o.label}`).join("; ")).join("\n"), width: 300 },
@@ -32,8 +32,8 @@ export default function CoverageRelations({ products, siteKey }: { products: Cov
     <BrowseTable label="Product riders" rows={riders} rowKey={r => r.key} columns={[
       { id: "displayId", label: "ID #", value: r => String(r.displayId) },
       { id: "key", label: "Key", value: r => r.key, width: 260 },
-      { id: "product", label: "Product", value: r => r.product.name, filter: true, render: r => <a href={`#product-${r.product.id}`}>{r.product.name}</a>, relations: r => [{ table: "products", key: r.product.id, label: r.product.name }] },
-      { id: "rider", label: "Rider", value: r => r.rider.name, render: r => <a href={`#${r.riderKey}`}>{r.rider.name}</a>, relations: r => [{ table: "riders", key: r.riderKey, label: r.rider.name }] },
+      { id: "product", label: "Product", value: r => r.product.name, filter: true, render: r => <a href={`#product-${r.product.id}`}>{r.product.name}</a> },
+      { id: "rider", label: "Rider", value: r => r.rider.name, render: r => <a href={`#${r.riderKey}`}>{r.rider.name}</a> },
       { id: "applicants", label: "Eligible applicants", value: r => r.rider.applicants?.join(", ") ?? "" },
       { id: "providedBy", label: "Provided by", value: r => r.providedBy ?? "" },
       { id: "source", label: "Source", value: r => r.sourceReference ?? "" },

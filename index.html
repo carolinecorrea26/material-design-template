@@ -5,36 +5,10 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Insurance Application</title>
-    <style>
-      .portal-startup {
-        box-sizing: border-box;
-        width: min(100% - 2rem, 40rem);
-        margin: 3rem auto;
-        padding: 1.5rem;
-        border: 1px solid #dfe5ed;
-        border-radius: 0.5rem;
-      }
-      .portal-startup-block {
-        display: block;
-        height: 3rem;
-        margin-top: 1rem;
-        border-radius: 0.25rem;
-        background: #e9edf2;
-        animation: portal-startup-pulse 1.8s ease-in-out infinite;
-      }
-      .portal-startup-block:first-child { width: 45%; height: 1.5rem; margin-top: 0; }
-      @keyframes portal-startup-pulse { 50% { opacity: 0.55; } }
-      @media (prefers-reduced-motion: reduce) { .portal-startup-block { animation: none; } }
-    </style>
+    <style>body { margin: 0; }</style>
   </head>
   <body>
-    <div id="root">
-      <div class="portal-startup" role="status" aria-label="Loading portal">
-        <span class="portal-startup-block" aria-hidden="true"></span>
-        <span class="portal-startup-block" aria-hidden="true"></span>
-        <span class="portal-startup-block" aria-hidden="true"></span>
-      </div>
-    </div>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

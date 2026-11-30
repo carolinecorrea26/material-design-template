@@ -12,7 +12,7 @@ it('includes collected application/health/payment data and leaves iframe health 
   const text = lines.map(line => line.text).join('\n');
   expect(text).toContain('Avery'); expect(text).toContain('Synthetic detail'); expect(text).toContain('bill-me');
   expect(text).not.toContain('Never included');
-  expect(text).toContain('QuickDecision health history: ');
+  expect(text).toContain('QuickDecision℠ health history: ');
   expect(applicationPdfLines({ 'health-di-q1': 'yes', 'bank-institution': 'Mock bank' }, true).map(line => line.text).join('\n')).not.toContain('health di');
 });
 

@@ -1,0 +1,15 @@
+{
+  "page": "home",
+  "configurations": {
+    "form-template": "multi",
+    "home-variant": "hero-image"
+  },
+  "content": {
+    "home.hero.image": {
+      "src": "/images/heroes/family-with-dog.png",
+      "alt": "A family with their dog at the kitchen table"
+    },
+    "home.hero.title": "Graduate Guarantee Acceptance Program",
+    "home.hero.description": "Life, Disability, and Supplemental Health Insurance available exclusively to eligible SAVMA Members -- no health questions or medical exam required if applying within the [guaranteed acceptance coverages & limits](https://avmainsuranceservices.com/Downloads/AVMA/Flyers/AVMAIS-GGAP-FLYR.pdf)."
+  }
+}

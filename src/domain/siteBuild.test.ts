@@ -1,17 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { createReviewedMigrationDatabase } from '../migration/fixtures';
-import { LocalStorageAdapter } from '../persistence/localAdapter';
-import { createPortalDataRepository } from '../repositories/portalDataRepository';
+import { publishedCatalogRepository } from '../test/publishedCatalogRepository';
 import { createLibraryDraft, editDraftField, editDraftBenefitPolicy, editDraftEligibility, editDraftMemberId, editDraftMembershipQuestion, editDraftPageCopy, editDraftPageSetting } from './libraryDraft';
 import { isBenefitPolicy, resolveNormalizedBenefit } from './benefitPolicy';
 import { createSiteBuild, prefillAssociationFromTpa } from './siteBuild';
 import { resolvePrototypeLibrary } from './prototypeLibrary';
-async function source() {
-  const db = createReviewedMigrationDatabase();
-  const draft = createLibraryDraft(await createPortalDataRepository(new LocalStorageAdapter(db)).open(), 'asce');
-  draft.data.organizations = db.organizations;
-  draft.data.organizationProfiles = db.organizationProfiles;
-  return draft;
+
+const repository = publishedCatalogRepository();
+async function source(siteKey = 'asce') {
+  return createLibraryDraft(await repository.open(), siteKey);
 }
 describe('Site build identity and copied configuration', () => {
   it('retains stored fixed Association context when copying within the same host', async () => {
@@ -24,11 +20,11 @@ describe('Site build identity and copied configuration', () => {
       organizationKey: organization.key, organizationName: organization.name, newOrganization: false,
       hostingAssociationKey: association.key, associationName: association.name, newAssociation: false,
     });
-    const context = resolvePrototypeLibrary(draft.data, draft.siteKey, draft.baseRevision).associationContext;
+    const preview = resolvePrototypeLibrary(draft.data, draft.siteKey, draft.baseRevision);
+    const context = preview.associationContext;
     expect(context.selection).toMatchObject({ mode: 'fixed', fixedAssociationId: 'american-society-of-civil-engineers' });
     expect(context.associations.map(row => row.hostingAssociationId)).toEqual(['asce']);
     expect(draft.data.siteAssociations.some(row => row.siteKey === draft.siteKey)).toBe(true);
-    const preview = resolvePrototypeLibrary(draft.data, draft.siteKey, draft.baseRevision);
     const policy = preview.site.configuration.products.find(product => product.productKey === 'di-ltd')!.benefitPolicies[0].value;
     if (!isBenefitPolicy(policy)) throw new Error('Copied benefit references must resolve');
     expect(policy.amountSource).toBe('product-amount-rules');
@@ -42,17 +38,17 @@ describe('Site build identity and copied configuration', () => {
   it('creates a TPA and its first Association with isolated Site rules', async () => {
     const original = await source();
     const logo = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jTioAAAAASUVORK5CYII=';
+    const addressWithoutUnit = { street: '100 Example St', city: 'New York', state: 'NY', zip: '10001' };
     const identity = {
       siteKey: 'acceptance-site', siteName: 'Acceptance Site', template: 'single' as const,
       organizationKey: 'acceptance-tpa', organizationName: 'Acceptance Services', newOrganization: true,
       organizationWebsite: 'example.invalid', organizationEmail: 'admin@example.invalid', organizationPhone: '(212) 555-0100',
-      organizationAddress: { street: '100 Example St', unit: '4', city: 'New York', state: 'NY', zip: '10001' }, organizationLogo: logo,
+      organizationAddress: { ...addressWithoutUnit, unit: '4' }, organizationLogo: logo,
       hostingAssociationKey: 'acceptance-association', associationName: 'Acceptance Research Association', newAssociation: true,
       associationLogo: logo,
     };
     const prefill = prefillAssociationFromTpa(original, identity);
     expect(prefill).toEqual({ associationWebsite: identity.organizationWebsite, associationEmail: identity.organizationEmail, associationPhone: identity.organizationPhone, associationAddress: identity.organizationAddress });
-    const { unit: _unit, ...addressWithoutUnit } = identity.organizationAddress;
     expect(prefillAssociationFromTpa(original, {
       ...identity, organizationAddress: addressWithoutUnit, associationAddress: { unit: 'Old suite' },
     }).associationAddress).toEqual(addressWithoutUnit);
@@ -124,10 +120,11 @@ describe('Site build identity and copied configuration', () => {
     expect(draft.data.organizations!.some(o => o.name.startsWith('Compatibility'))).toBe(false);
   });
   it('rejects duplicate Sites, cross-TPA selection and a new TPA without an Association', async () => {
-    const draft = await source(); const association = draft.data.associationEntities.find(c => c.id === draft.data.sites.find(s => s.key === draft.siteKey)!.hostingAssociationId)!;
+    const draft = await source('avmalifetrust'); const association = draft.data.associationEntities.find(c => c.id === draft.data.sites.find(s => s.key === draft.siteKey)!.hostingAssociationId)!;
     const org = draft.data.organizations!.find(o => o.id === association.organizationId)!;
-    const identity = { siteKey: 'asce', siteName: 'Copy', template: 'multi' as const, newOrganization: false, organizationKey: org.key, organizationName: org.name, newAssociation: false, hostingAssociationKey: association.key, associationName: association.name };
+    const identity = { siteKey: draft.siteKey, siteName: 'Copy', template: 'multi' as const, newOrganization: false, organizationKey: org.key, organizationName: org.name, newAssociation: false, hostingAssociationKey: association.key, associationName: association.name };
     expect(() => createSiteBuild(draft, identity)).toThrow('already exists');
+    expect(() => createSiteBuild(draft, { ...identity, siteKey: 'avmalifetrustgrad' })).toThrow('already exists');
     const other = draft.data.organizations!.find(o => o.id !== org.id)!;
     expect(() => createSiteBuild(draft, { ...identity, siteKey: 'cross-tpa-site', organizationKey: other.key })).toThrow('belonging');
     expect(() => createSiteBuild(draft, { ...identity, siteKey: 'new-tpa-site', newOrganization: true })).toThrow('requires its first Association');

@@ -8,7 +8,6 @@ import { canonicalReference, mcrCoverageReport, mcrSource, parseAmount } from ".
 import { libraryDisplayId } from "../domain/provenance";
 import { resolveSiteCoverage } from "../data/resolvers";
 import { tableNames } from "../persistence/tableNames";
-import { exportLibraryCsv, exportLibraryXml } from "../services/libraryExport";
 
 const db = createMigrationDatabase();
 describe("canonical corrective Phase 4 gates", () => {
@@ -105,14 +104,8 @@ describe("canonical corrective Phase 4 gates", () => {
     expect(parseAmount("$10,000 - $100,000; check with UW")).toBeNull();
     expect(parseAmount("TBD")).toBeNull();
   });
-  it("exports the passed row order and XML relationships with safe escaping", () => {
-    const table = { name: "Example & table", rows: [{ text: "=1+1" }, { text: '<hello> "world"' }], columns: [{ id: "text", label: "Text", value: (r: {text: string}) => r.text, relations: () => [{ table: "products", key: "p&1", label: "Product", displayId: 5 }] }] };
-    expect(exportLibraryCsv(table)).toContain('"\'=1+1"');
-    const xml = exportLibraryXml(table);
-    expect(xml).toContain('key="p&amp;1" displayId="5"'); expect(xml).toContain("&lt;hello&gt;");
-  });
   it("has no client-ID conditionals in new behavioral logic", () => {
-    for (const file of ["src/migration/mcr.ts", "src/migration/normalizeCoverage.ts", "src/pages/admin/library/PatternsFlagsLibrary.tsx", "src/services/libraryExport.ts"]) expect(readFileSync(file, "utf8")).not.toMatch(/(?:clientId|hostingAssociationKey|siteId|siteKey)\s*===?\s*["'](?:ama|asce|waepa)/);
+    for (const file of ["src/migration/mcr.ts", "src/migration/normalizeCoverage.ts", "src/pages/admin/library/PatternsFlagsLibrary.tsx"]) expect(readFileSync(file, "utf8")).not.toMatch(/(?:clientId|hostingAssociationKey|siteId|siteKey)\s*===?\s*["'](?:ama|asce|waepa)/);
   });
   it("exports the coverage report for review", () => {
     if (process.env.MIGRATION_EXPORT_DIR) {

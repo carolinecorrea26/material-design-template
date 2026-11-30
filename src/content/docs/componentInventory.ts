@@ -44,7 +44,7 @@ export const componentsData: ComponentRow[] = [
     name: "QuickDecisionExplainer",
     category: "content",
     description:
-      "Explainer content for QuickDecision℠ with styled marks and drawer. Documented together with QuickDecisionInfoBox as \"QuickDecision content, two surfaces\" per the Phase 1 audit.",
+      "Explainer content for QuickDecision℠ with a shared service mark and drawer. Documented together with QuickDecisionInfoBox as \"QuickDecision℠ content, two surfaces\" per the Phase 1 audit.",
     sourcePath: "src/components/content/QuickDecisionExplainer.tsx",
     usedIn: "AppMenu (via HowApplyingWorksPanel), QuickDecisionInfoBox",
     storybookId: "content-quickdecision--drawer-explainer-content",
@@ -76,12 +76,12 @@ export const componentsData: ComponentRow[] = [
     storybookId: "feedback-pagealert--error",
   },
   {
-    name: "PageTransitionSkeleton",
+    name: "LoadingSpinner",
     category: "feedback",
-    description: "Skeleton placeholder during page transitions.",
-    sourcePath: "src/components/feedback/PageTransitionSkeleton.tsx",
-    usedIn: "RoutePage transition state",
-    storybookId: "feedback-pagetransitionskeleton--with-message",
+    description: "Branded loading indicator with optional status text.",
+    sourcePath: "src/components/feedback/LoadingSpinner.tsx",
+    usedIn: "Page startup, form submissions, and loading workspaces",
+    storybookId: "feedback-loadingspinner--page",
   },
   {
     name: "AppSnackbar",

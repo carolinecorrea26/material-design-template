@@ -9,7 +9,12 @@ import {
   useMediaQuery,
   useTheme,
 } from "@mui/material";
-import { useId, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { PageBackButton } from "./PageTitle";
+import { DrawerNavigation, type DrawerView } from './DrawerNavigation';
+export { useDrawerNavigation } from './DrawerNavigation';
+
+type DrawerEntry = DrawerView & { returnFocus: HTMLElement | null; returnScroll: number };
 
 type AppDrawerProps = {
   open: boolean;
@@ -19,6 +24,7 @@ type AppDrawerProps = {
   title?: ReactNode;
   /** Accessible name for the drawer when `title` is omitted or is not plain text. */
   ariaLabel?: string;
+  closeLabel?: string;
   /** Use SwipeableDrawer on mobile (recommended for user-initiated drawers). */
   swipeable?: boolean;
   children: ReactNode;
@@ -29,6 +35,7 @@ export default function AppDrawer({
   onClose,
   title,
   ariaLabel,
+  closeLabel = "Close drawer",
   swipeable = false,
   children,
 }: AppDrawerProps) {
@@ -36,8 +43,42 @@ export default function AppDrawer({
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
   const anchor = isDesktop ? "right" : "bottom";
   const titleId = useId();
+  const [history, setHistory] = useState<DrawerEntry[]>([]);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const pendingPosition = useRef<{ focus: HTMLElement | null; scroll: number } | null>(null);
+  const active = history.at(-1);
+  const visibleTitle = active ? active.title : title;
+
+  if (!open && history.length) setHistory([]);
+
+  function openDrawer(view: DrawerView) {
+    const trigger = document.activeElement;
+    pendingPosition.current = { focus: null, scroll: 0 };
+    setHistory(entries => [...entries, {
+      ...view,
+      returnFocus: trigger instanceof HTMLElement ? trigger : null,
+      returnScroll: body.current?.scrollTop ?? 0,
+    }]);
+  }
+
+  function goBack() {
+    if (!active) return;
+    pendingPosition.current = { focus: active.returnFocus, scroll: active.returnScroll };
+    setHistory(entries => entries.slice(0, -1));
+  }
+
+  useLayoutEffect(() => {
+    const position = pendingPosition.current;
+    if (!position) return;
+    pendingPosition.current = null;
+    if (body.current) body.current.scrollTop = position.scroll;
+    const target = position.focus?.isConnected ? position.focus : heading.current;
+    target?.focus({ preventScroll: true });
+  }, [history]);
+
   const paperAriaProps =
-    title != null
+    visibleTitle != null
       ? { "aria-labelledby": titleId }
       : ariaLabel
         ? { "aria-label": ariaLabel }
@@ -57,7 +98,7 @@ export default function AppDrawer({
         borderTopRightRadius: anchor === "bottom" ? 12 : 0,
       }}
     >
-      {title != null && (
+      {visibleTitle != null && (
         <Stack
           direction="row"
           alignItems="center"
@@ -70,25 +111,34 @@ export default function AppDrawer({
             bgcolor: "background.paper",
           }}
         >
-          <Typography component="h2" variant="h6" id={titleId} sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
-            {title}
-          </Typography>
-          <IconButton onClick={onClose} aria-label="Close drawer">
+          <Stack direction="row" alignItems="center" spacing={1} sx={{ minWidth: 0 }}>
+            {active && <PageBackButton onBack={goBack} />}
+            <Typography component="h2" variant="h6" id={titleId} ref={heading} tabIndex={-1} sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
+              {visibleTitle}
+            </Typography>
+          </Stack>
+          <IconButton onClick={onClose} aria-label={closeLabel}>
             <CloseRoundedIcon />
           </IconButton>
         </Stack>
       )}
       <Box
+        ref={body}
         sx={{
           px: 3,
           pb: 3,
-          pt: title != null ? 1 : 3,
+          pt: visibleTitle != null ? 1 : 3,
           overflowY: "auto",
           flex: 1,
           bgcolor: "background.paper",
         }}
       >
-        {children}
+        <DrawerNavigation.Provider value={openDrawer}>
+          <div hidden={Boolean(active)}>{children}</div>
+          {history.map((entry, index) => (
+            <div key={index} hidden={entry !== active}>{entry.content}</div>
+          ))}
+        </DrawerNavigation.Provider>
       </Box>
     </Box>
   );

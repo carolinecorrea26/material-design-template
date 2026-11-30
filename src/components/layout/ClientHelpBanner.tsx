@@ -5,7 +5,6 @@ import { useState } from "react";
 import {
   Box,
   Button,
-  Divider,
   Typography,
 } from "@mui/material";
 import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
@@ -34,115 +33,68 @@ export default function ClientHelpBanner({ client }: ClientHelpBannerProps) {
 
   return (
     <>
-      <Box
-        sx={{
-          width: "100vw",
-          position: "relative",
-          left: "50%",
-          right: "50%",
-          ml: "-50vw",
-          mr: "-50vw",
-          bgcolor: "primary.dark",
-        }}
-      >
-        <Box
-          sx={{
-            maxWidth: "100%",
-            mx: "auto",
-            px: 2,
-            py: 0.5,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexWrap: "wrap",
-            gap: 1.5,
-          }}
-        >
-          {/* Call button + hours */}
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 1,
-              flexWrap: "wrap",
-              justifyContent: "center",
-            }}
+      <Box sx={{ width: "100%", bgcolor: "primary.dark" }}>
+        <Box sx={{
+          boxSizing: "border-box",
+          px: { xs: 1.5, sm: 2 }, py: 0.75,
+          display: "flex", alignItems: "center", justifyContent: "center", flexWrap: "wrap",
+          gap: { xs: 0.75, sm: 1 },
+          "& .ClientHelpBanner-action": { minWidth: 0, maxWidth: "100%" },
+        }}>
+          <Button
+            className="ClientHelpBanner-action"
+            variant="outlined"
+            size="small"
+            href={`tel:${phone}`}
+            startIcon={<PhoneRoundedIcon />}
           >
+            {text('help-call', { phone: phoneDisplay || phone })}
+          </Button>
+          {chat && chatUrl && (
             <Button
               className="ClientHelpBanner-action"
               variant="outlined"
               size="small"
-              href={`tel:${phone}`}
-              startIcon={<PhoneRoundedIcon />}
+              onClick={handleChat}
+              startIcon={<ChatBubbleOutlineRoundedIcon />}
             >
-              {text('help-call', { phone: phoneDisplay || phone })}
+              {text('help-chat')}
             </Button>
-            {phoneHours && (
-              <Typography
-                variant="caption"
-                sx={theme => ({ color: alpha(theme.palette.getContrastText(theme.palette.primary.dark), 0.85), whiteSpace: "nowrap" })}
-              >
-                {phoneHours}
-              </Typography>
-            )}
-          </Box>
-
-          {chat && chatUrl && (
-            <>
-              <Divider
-                orientation="vertical"
-                flexItem
-                sx={theme => ({ borderColor: alpha(theme.palette.getContrastText(theme.palette.primary.dark), 0.3) })}
-              />
-              <Button
-                className="ClientHelpBanner-action"
-                variant="outlined"
-                size="small"
-                onClick={handleChat}
-                startIcon={<ChatBubbleOutlineRoundedIcon />}
-              >
-                {text('help-chat')}
-              </Button>
-            </>
           )}
-
           {linkUrl && (
-            <>
-              <Divider
-                orientation="vertical"
-                flexItem
-                sx={theme => ({ borderColor: alpha(theme.palette.getContrastText(theme.palette.primary.dark), 0.3) })}
-              />
-              <Button
-                className="ClientHelpBanner-action"
-                variant="outlined"
-                size="small"
-                href={linkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {linkLabel || text('help-link', { acronym: client.branding.acronym })}
-              </Button>
-            </>
+            <Button
+              className="ClientHelpBanner-action"
+              variant="outlined"
+              size="small"
+              href={linkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {linkLabel || text('help-link', { acronym: client.branding.acronym })}
+            </Button>
           )}
-
           {scheduleUrl && (
-            <>
-              <Divider
-                orientation="vertical"
-                flexItem
-                sx={theme => ({ borderColor: alpha(theme.palette.getContrastText(theme.palette.primary.dark), 0.3) })}
-              />
-              <Button
-                className="ClientHelpBanner-action"
-                variant="outlined"
-                size="small"
-                onClick={() => setScheduleOpen(true)}
-                startIcon={<CalendarMonthRoundedIcon />}
-              >
-                {text('help-schedule')}
-              </Button>
-            </>
+            <Button
+              className="ClientHelpBanner-action"
+              variant="outlined"
+              size="small"
+              onClick={() => setScheduleOpen(true)}
+              startIcon={<CalendarMonthRoundedIcon />}
+            >
+              {text('help-schedule')}
+            </Button>
+          )}
+          {phoneHours && (
+            <Typography
+              variant="caption"
+              sx={theme => ({
+                flexBasis: { xs: "100%", sm: "auto" },
+                textAlign: "center",
+                color: alpha(theme.palette.getContrastText(theme.palette.primary.dark), 0.85),
+              })}
+            >
+              {phoneHours}
+            </Typography>
           )}
         </Box>
       </Box>
@@ -154,7 +106,7 @@ export default function ClientHelpBanner({ client }: ClientHelpBannerProps) {
           <Box
             component="iframe"
             src={scheduleUrl}
-            title={text('help-schedule')}
+            title={text('help-schedule-title')}
             sx={{ width: "100%", height: 500, border: "none" }}
           />
       </AppModal>

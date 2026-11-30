@@ -1,20 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Box, Stack, Typography } from "@mui/material";
-import QuickDecisionDrawerContent, {
-  QuickDecisionMark,
-  QuickDecisionMarkStyled,
-  QuickDecisionMarkPlain,
-} from "./QuickDecisionExplainer";
+import QuickDecisionDrawerContent, { QuickDecisionMark } from "./QuickDecisionExplainer";
+import { useComponentContent } from "./ComponentContentContext";
 import QuickDecisionInfoBox from "./QuickDecisionInfoBox";
 import QuickDecisionIndicator from "../coverage/QuickDecisionIndicator";
 
-/** QuickDecision explainer content, inline disclosure, and brand marks. */
+/** QuickDecision℠ explainer content, inline disclosure, and brand marks. */
 const meta = {
   id: "content-quickdecision",
-  title: "Components/Coverage and pricing/QuickDecision information",
+  title: "Components/Coverage and pricing/QuickDecision℠ information",
   component: QuickDecisionDrawerContent,
   subcomponents: { QuickDecisionInfoBox, QuickDecisionIndicator },
-  parameters: { docs: { description: { component: "QuickDecision explainer, inline disclosure, and marks used by coverage components." } }, layout: "padded" },
+  parameters: { docs: { description: { component: "QuickDecision℠ explainer, inline disclosure, and marks used by coverage components." } }, layout: "padded" },
 } satisfies Meta;
 
 export default meta;
@@ -53,43 +50,17 @@ export const DrawerExplainerContent: StoryObj = {
   },
 };
 
-export const MarkVariants: StoryObj = {
-  name: "QuickDecisionMark family (styled / plain / bare)",
-  render: () => (
+function Marks() {
+  const { availability } = useComponentContent().help.quickDecision;
+  return (
     <Stack spacing={2} sx={{ maxWidth: 420 }}>
-      <Stack spacing={0.5}>
-        <Typography variant="caption" color="text.secondary">
-          QuickDecisionMarkStyled — bold, success green, lightning icon
-        </Typography>
-        <Typography variant="body2">
-          <QuickDecisionMarkStyled /> available!
-        </Typography>
-      </Stack>
-      <Stack spacing={0.5}>
-        <Typography variant="caption" color="text.secondary">
-          QuickDecisionMarkPlain — bold weight only, no color/icon
-        </Typography>
-        <Typography variant="body2">
-          <QuickDecisionMarkPlain /> available!
-        </Typography>
-      </Stack>
-      <Stack spacing={0.5}>
-        <Typography variant="caption" color="text.secondary">
-          QuickDecisionMark — bare text + superscript, no styling at all
-        </Typography>
-        <Typography variant="body2">
-          <QuickDecisionMark /> available!
-        </Typography>
-      </Stack>
-      <Stack spacing={0.5}>
-        <Typography variant="caption" color="text.secondary">
-          QuickDecisionIndicator — the visually inconsistent sibling: a bare
-          icon, no visible text at all (only a titleAccess tooltip)
-        </Typography>
-        <Typography variant="body2">
-          <QuickDecisionIndicator /> (icon only, no label)
-        </Typography>
-      </Stack>
+      <Typography variant="body2"><QuickDecisionMark /> {availability}</Typography>
+      <QuickDecisionIndicator />
     </Stack>
-  ),
+  );
+}
+
+export const MarkVariants: StoryObj = {
+  name: "QuickDecision℠ mark and indicator",
+  render: () => <Marks />,
 };

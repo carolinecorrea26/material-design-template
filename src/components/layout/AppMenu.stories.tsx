@@ -4,16 +4,7 @@ import { Box, Button } from "@mui/material";
 import AppMenu from "./AppMenu";
 import { getActiveClient } from "../../config/client/getActiveClient";
 
-/**
- * AppMenu is the full-screen hamburger nav drawer (opened from AppHeader),
- * with 4 nested sub-drawers: How Applying Works (see
- * Coverage & Commerce/HowApplyingWorksPanel), About Coverage (see
- * Coverage & Commerce/CoverageOptionsPanel), Coverage Needs Calculator
- * (see Coverage & Commerce/CoverageNeedsCalculator), and QuickDecision℠
- * (see Content/QuickDecision). Renders as a plain right-side `Drawer`
- * (not `AppDrawer`), unlike its own nested sub-drawers which do use
- * AppDrawer.
- */
+/** The menu and its tools use the same responsive drawer and Back history. */
 const meta = {
   id: "layout-appmenu",
   title: "Components/Navigation/Application menu",
@@ -41,7 +32,7 @@ export const Default: StoryObj = {
     docs: {
       description: {
         story:
-          "Try opening each of the 4 sub-drawer links — How Applying Works, About Coverage, Coverage Needs Calculator, and the QuickDecision℠ link inside How Applying Works' step text.",
+          "Open a tool from the menu. Use Back in the drawer header to return to the previous view.",
       },
     },
   },

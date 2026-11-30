@@ -1,0 +1,8 @@
+{
+  "page": "payment",
+  "requirement": "optional",
+  "configurations": {
+    "payment-share-method": true,
+    "payment-share-frequency": true
+  }
+}

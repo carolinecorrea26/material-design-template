@@ -1,0 +1,10 @@
+{
+  "page": "membership",
+  "include": [
+    "avma-vet-college",
+    "avma-graduation-year"
+  ],
+  "content": {
+    "membership.page-note": "This application Portal allows eligible SAVMA/AVMA members to enroll in the [Graduate Guaranteed Acceptance (GA) Program](https://avmainsuranceservices.com/Downloads/AVMA/Flyers/AVMAIS-GGAP-FLYR.pdf). GA coverage will become effective on the later of your Graduation Date or the Date your application is approved by New York Life provided the premium is paid within 31 days of being billed.\n\nNOTE: Eligible 3 rd and 4 th Year SAVMA members interested in Long-Term Disability Insurance that becomes effective upon approval, may apply now with Simplified Issue Underwriting—no health exam required—by visiting our Student Portal at [https://avmalifetruststudent.nylinsure.com/](https://avmalifetruststudent.nylinsure.com/)"
+  }
+}

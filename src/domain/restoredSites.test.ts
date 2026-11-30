@@ -17,6 +17,10 @@ import { getRiderOnlyOptions } from './coverageRiderOnly';
 import { financialQuestionnaireForApplication } from './financialQuestionnaire';
 import { buildSelectedCoverageEntries } from '../utils/coverageDecisions';
 import { beneficiaryQuestionsEnabled } from './beneficiaryParticipation';
+import { resolveCoverageJourneyPolicy } from './coverageJourneyPolicy';
+import { resolveJourneyUnderwriting } from './coverageJourneyUnderwriting';
+import { resolveQuestionParticipation } from './coverageJourney';
+import { coverageProductRows } from '../pages/admin/library/coverageProductRows';
 
 const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
 let projected: LibraryCatalog | undefined;
@@ -28,6 +32,43 @@ const expected = {
   'ama-gi': ['li-term', 'di-short-term'],
 };
 afterEach(() => installPrototypeLibrary(null));
+
+it('enrolls the Graduate Site as a distinct AVMA multipage Site using the shared projection', () => {
+  const siteKey = 'avmalifetrustgrad';
+  const main = resolvePrototypeLibrary(catalog.data, 'avma', 'avma-legacy-bookmark');
+  const prototype = resolvePrototypeLibrary(catalog.data, siteKey, 'graduate-site');
+  const story = templateSourceLibraries({ ...catalog, siteScope: [siteKey] })[0];
+  const library = projectLibraryCatalog(catalog, [siteKey]);
+  const rows = coverageProductRows(library.data, siteKey);
+
+  expect(main.site.siteKey).toBe('avmalifetrust');
+  expect(prototype.site.hostingAssociationKey).toBe(main.site.hostingAssociationKey);
+  expect(prototype.associationContext.tpa).toEqual(main.associationContext.tpa);
+  expect(prototype.client.branding.logo).toBe(main.client.branding.logo);
+  expect(prototype.client.support).toEqual(main.client.support);
+  expect(prototype.client.features?.defaultTemplate).toBe('multi');
+  expect(prototype.content.home.hero.title).toBe('Graduate Guarantee Acceptance Program');
+  expect(story.products).toEqual(prototype.products);
+  expect(rows.map(row => [row.id, row.name]).sort()).toEqual(prototype.products.map(product => [product.id, product.name]).sort());
+  expect(rows).toHaveLength(10);
+  expect(rows.every(row => !!row.brochureUrl && !/Basic Protection Package/.test(row.name))).toBe(true);
+  expect(rows.find(row => row.id === 'di-ltd')?.gNumbers.inline).toContain('G-14884-00');
+  expect(rows.find(row => row.id === 'li-group-term')?.aggregateDetails).toContain('$2,000,000');
+
+  installPrototypeLibrary(prototype);
+  window.history.replaceState(null, '', `/membership?site=${siteKey}`);
+  const fields = getClientPageFields('membership', { membership: 'yes' });
+  expect(fields.find(field => field.id === 'membership')?.label).toContain('or Student AVMA (SAVMA)');
+  expect(fields.find(field => field.id === 'avma-vet-college')?.label).toBe('Veterinary School');
+  expect(fields.find(field => field.id === 'avma-graduation-year')).toMatchObject({ format: 'digits', minLength: 4, maxLength: 4 });
+  expect(getClientPageFields('membership', { membership: 'no' }).some(field => field.id === 'avma-vet-college')).toBe(false);
+  expect(fields.some(field => field.id === 'avma-occupation')).toBe(false);
+  const familyLife = resolveCoverageJourneyPolicy(prototype.site, 'li-group-term')!;
+  const memberAttestation = familyLife.questions.find(question => question.applicantKey === 'member')!.attestationKey;
+  expect(resolveJourneyUnderwriting(prototype.site, 'li-group-term', 'member', 30, 100000)).toMatchObject({ pathway: 'GI', healthPage: null });
+  expect(resolveQuestionParticipation(prototype.site, 'li-group-term', 'member', 'new', {}, [memberAttestation], [], 'GI')).toMatchObject({ status: 'resolved', activeFields: [], healthPage: null });
+  expect(resolveJourneyUnderwriting(prototype.site, 'li-group-term', 'member', 30, 110000)).toMatchObject({ pathway: 'FUW', healthPage: 'health-tele' });
+}, 60000);
 
 it('inherits AMA child participation consistently in Eligibility and the assigned Coverage products', () => {
   const childProducts = ['li-10yr', 'li-15yr', 'li-20yr', 'li-preferred', 'li-premier-accident', 'sh-hospital-income'];
@@ -129,7 +170,7 @@ it.each(Object.keys(freshStartSource().fields.sites))('projects %s from authored
 
 it('keeps GI assignments independent from standard WAEPA and the global template', () => {
   const source = freshStartSource();
-  expect(Object.keys(source.fields.sites).sort()).toEqual(['abe', 'ama', 'ama-gi', 'asce', 'avma', 'csea', 'isitrust', 'nso', 'waepa', 'waepa-gi']);
+  expect(Object.keys(source.fields.sites).sort()).toEqual(['abe', 'ama', 'ama-gi', 'asce', 'avmalifetrust', 'avmalifetrustgrad', 'csea', 'isitrust', 'nso', 'waepa', 'waepa-gi']);
   const standard = resolvePrototypeLibrary(catalog.data, 'waepa', 'restored-sites');
   const gi = resolvePrototypeLibrary(catalog.data, 'waepa-gi', 'restored-sites');
   expect(standard.site.configuration.products.find(product => product.productKey === 'li-group-term')?.applicantRules.length).toBeGreaterThan(1);

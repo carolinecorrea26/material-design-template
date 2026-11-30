@@ -24,7 +24,6 @@ type EstimatorProductCardProps = {
     id: string;
     name: string;
     description?: string;
-    descriptionNotice?: string;
     definition?: string;
     categoryId: CoverageCategoryId;
     underwritingType?: string;
@@ -89,7 +88,6 @@ export default function EstimatorProductCard({
       selected={selected}
       productName={product.name}
       description={product.description ?? product.definition}
-      descriptionNotice={product.descriptionNotice}
       quickDecision={product.underwritingType === "QD"}
       headerAction={product.featured && <FeaturedBadge />}
     >

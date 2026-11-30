@@ -42,7 +42,7 @@ export function usePrototypeRates(requests: Array<{ productKey: string; applican
   useEffect(() => {
     if (!library) return;
     let current = true;
-    const ratingService = portalDatabaseEnabled ? syntheticRatingService(library.products) : candidateMockRatingService;
+    const ratingService = portalDatabaseEnabled || library.revision.startsWith('draft:builder:') ? syntheticRatingService(library.products) : candidateMockRatingService;
     const rows = JSON.parse(serialized) as Array<{ key: string; request: NonNullable<ReturnType<typeof prototypeRateRequest>> }>;
     void Promise.all(rows.map(async row => {
       const presentation = resolveRatePresentation(library.site, row.request.productKey, typeof row.request.facts.association === 'string' ? row.request.facts.association : undefined);

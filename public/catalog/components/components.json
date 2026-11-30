@@ -21,6 +21,7 @@
           "component-app-header",
           "component-app-snackbar",
           "component-cookie-dialog",
+          "component-inactivity-help-chat",
           "component-offline-banner"
         ],
         "parts": [],
@@ -373,7 +374,6 @@
           "component-app-drawer",
           "component-button",
           "component-how-applying-works-panel",
-          "component-link",
           "component-quick-decision-explainer"
         ],
         "parts": [],
@@ -1060,9 +1060,279 @@
       }
     },
     {
+      "id": "component-inactivity-help-chat",
+      "key": "component-inactivity-help-chat",
+      "position": 6,
+      "displayId": 8132400056684,
+      "providedBy": null,
+      "sourceReference": "src/components/layout/InactivityHelpChat.tsx",
+      "definition": {
+        "name": "InactivityHelpChat",
+        "section": "Components / Content and data display / Help and support",
+        "description": "Persistent Virtual Application Assistant with page-specific topics, distinct coverage and eligibility guides, and association support. The nonmodal chat opens on request or after the effective Site’s inactivity delay.",
+        "displayName": "Virtual Application Assistant",
+        "storyId": "layout-inactivity-help-chat--representative-chat",
+        "source": "src/components/layout/InactivityHelpChat.tsx",
+        "role": "shared-piece",
+        "contains": [
+          "component-button",
+          "component-page-help-chips",
+          "component-page-title"
+        ],
+        "parts": [],
+        "usages": [
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Advisor Login → App Shell",
+            "pageKey": "advisor-login"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Advisor Send Confirmation → App Shell",
+            "pageKey": "advisor-send-confirmation"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Application Edit Confirmation → App Shell",
+            "pageKey": "application-edit-confirmation"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Beneficiary → App Shell",
+            "pageKey": "beneficiary"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Contact → App Shell",
+            "pageKey": "contact"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Coverage → App Shell",
+            "pageKey": "coverage"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "DocuSign → App Shell",
+            "pageKey": "docusign"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Eligibility → App Shell",
+            "pageKey": "eligibility"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Error 400 → App Shell",
+            "pageKey": "error-400"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Error 404 → App Shell",
+            "pageKey": "error-404"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Error 500 → App Shell",
+            "pageKey": "error-500"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Health CIR → App Shell",
+            "pageKey": "health-cir"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Health DI SUPP → App Shell",
+            "pageKey": "health-di-supp"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Health QD → App Shell",
+            "pageKey": "health-qd"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Health SI → App Shell",
+            "pageKey": "health-si"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Health TELE → App Shell",
+            "pageKey": "health-tele"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Home → App Shell",
+            "pageKey": "home"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Maintenance → App Shell",
+            "pageKey": "maintenance"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Membership → App Shell",
+            "pageKey": "membership"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Payment → App Shell",
+            "pageKey": "payment"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Profile → App Shell",
+            "pageKey": "profile"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Receipt → App Shell",
+            "pageKey": "receipt"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Resume → App Shell",
+            "pageKey": "resume"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Resume Code → App Shell",
+            "pageKey": "resume-code"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Resume Method → App Shell",
+            "pageKey": "resume-method"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Review → App Shell",
+            "pageKey": "review"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Session Expired → App Shell",
+            "pageKey": "session-expired"
+          },
+          {
+            "source": "src/components/layout/AppShell.tsx",
+            "label": "Technical Error → App Shell",
+            "pageKey": "technical-error"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Virtual Application Assistant",
+            "storyId": "layout-inactivity-help-chat--representative-chat",
+            "section": "Components / Content and data display / Help and support"
+          },
+          {
+            "label": "Resume",
+            "storyId": "pages-resume-whole-page--email-request",
+            "section": "Components / Pages / Resume / Whole page",
+            "pageKey": "resume",
+            "position": 0
+          },
+          {
+            "label": "Resume",
+            "storyId": "pages-resume-whole-page--expired-magic-link",
+            "section": "Components / Pages / Resume / Whole page",
+            "pageKey": "resume",
+            "position": 0
+          },
+          {
+            "label": "Resume Method",
+            "storyId": "pages-resume-whole-page--delivery-method",
+            "section": "Components / Pages / Resume Method / Whole page",
+            "pageKey": "resume-method",
+            "position": 0
+          },
+          {
+            "label": "Resume Code",
+            "storyId": "pages-resume-whole-page--phone-code",
+            "section": "Components / Pages / Resume Code / Whole page",
+            "pageKey": "resume-code",
+            "position": 0
+          },
+          {
+            "label": "DocuSign",
+            "storyId": "pages-esign-whole-page--pending",
+            "section": "Components / Pages / DocuSign / Whole page",
+            "pageKey": "docusign",
+            "position": 0
+          },
+          {
+            "label": "Health CIR",
+            "storyId": "pages-health-chronic-illness-rider--member-only",
+            "section": "Components / Pages / Health CIR / Whole page",
+            "pageKey": "health-cir",
+            "position": 0
+          },
+          {
+            "label": "Health DI SUPP",
+            "storyId": "pages-health-di-supp--member-only",
+            "section": "Components / Pages / Health DI SUPP / Whole page",
+            "pageKey": "health-di-supp",
+            "position": 0
+          },
+          {
+            "label": "Health QD",
+            "storyId": "pages-health-quickdecision--processing",
+            "section": "Components / Pages / Health QD / Whole page",
+            "pageKey": "health-qd",
+            "position": 0
+          },
+          {
+            "label": "Health SI",
+            "storyId": "pages-health-simplified-issue--member-only",
+            "section": "Components / Pages / Health SI / Whole page",
+            "pageKey": "health-si",
+            "position": 0
+          },
+          {
+            "label": "Health TELE",
+            "storyId": "pages-health-tele--member-only",
+            "section": "Components / Pages / Health TELE / Whole page",
+            "pageKey": "health-tele",
+            "position": 0
+          },
+          {
+            "label": "Advisor Login",
+            "storyId": "pages-advisor-whole-page--start",
+            "section": "Components / Pages / Advisor Login / Whole page",
+            "pageKey": "advisor-login",
+            "position": 0
+          },
+          {
+            "label": "Advisor Send Confirmation",
+            "storyId": "pages-advisor-whole-page--sent-to-applicant",
+            "section": "Components / Pages / Advisor Send Confirmation / Whole page",
+            "pageKey": "advisor-send-confirmation",
+            "position": 0
+          },
+          {
+            "label": "Application Edit Confirmation",
+            "storyId": "pages-advisor-whole-page--edit-request-sent",
+            "section": "Components / Pages / Application Edit Confirmation / Whole page",
+            "pageKey": "application-edit-confirmation",
+            "position": 0
+          },
+          {
+            "key": "specialist-scheduling",
+            "label": "Specialist scheduling",
+            "storyId": "layout-inactivity-help-chat--specialist-scheduling",
+            "section": "Components / Content and data display / Help and support"
+          }
+        ],
+        "storybookPath": "?path=/story/layout-inactivity-help-chat--representative-chat"
+      }
+    },
+    {
       "id": "component-offline-banner",
       "key": "component-offline-banner",
-      "position": 6,
+      "position": 7,
       "displayId": 73543231637303,
       "providedBy": null,
       "sourceReference": "src/components/feedback/OfflineBanner.tsx",
@@ -1231,7 +1501,7 @@
     {
       "id": "component-progress-step",
       "key": "component-progress-step",
-      "position": 7,
+      "position": 8,
       "displayId": 96098936291993,
       "providedBy": null,
       "sourceReference": "src/components/navigation/ProgressStep.tsx",
@@ -1471,7 +1741,7 @@
     {
       "id": "component-form-route-page",
       "key": "component-form-route-page",
-      "position": 8,
+      "position": 9,
       "displayId": 30064764648959,
       "providedBy": null,
       "sourceReference": "src/app/RoutePage.tsx",
@@ -1485,11 +1755,11 @@
         "role": "application-frame",
         "contains": [
           "component-form-shell",
+          "component-loading-spinner",
           "component-page-alert",
           "component-page-header",
           "component-page-nav",
           "component-page-shell",
-          "component-page-transition-skeleton",
           "component-progress-saved-snackbar",
           "component-progress-step"
         ],
@@ -1738,7 +2008,7 @@
     {
       "id": "component-form-shell",
       "key": "component-form-shell",
-      "position": 9,
+      "position": 10,
       "displayId": 101406039160686,
       "providedBy": null,
       "sourceReference": "src/components/layout/FormShell.tsx",
@@ -2103,7 +2373,7 @@
     {
       "id": "component-page-shell",
       "key": "component-page-shell",
-      "position": 10,
+      "position": 11,
       "displayId": 38696221443659,
       "providedBy": null,
       "sourceReference": "src/components/layout/PageShell.tsx",
@@ -2471,7 +2741,7 @@
     {
       "id": "component-page-header",
       "key": "component-page-header",
-      "position": 11,
+      "position": 12,
       "displayId": 246226462349598,
       "providedBy": null,
       "sourceReference": "src/components/layout/PageHeader.tsx",
@@ -2945,7 +3215,7 @@
     {
       "id": "component-page-title",
       "key": "component-page-title",
-      "position": 12,
+      "position": 13,
       "displayId": 85565816019135,
       "providedBy": null,
       "sourceReference": "src/components/layout/PageTitle.tsx",
@@ -2968,9 +3238,29 @@
         ],
         "usages": [
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Advisor Login → App Drawer",
+            "pageKey": "advisor-login"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Advisor Login → Inactivity Help Chat",
+            "pageKey": "advisor-login"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Advisor Login → Page Header",
             "pageKey": "advisor-login"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Advisor Send Confirmation → App Drawer",
+            "pageKey": "advisor-send-confirmation"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Advisor Send Confirmation → Inactivity Help Chat",
+            "pageKey": "advisor-send-confirmation"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -2978,9 +3268,29 @@
             "pageKey": "advisor-send-confirmation"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Application Edit Confirmation → App Drawer",
+            "pageKey": "application-edit-confirmation"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Application Edit Confirmation → Inactivity Help Chat",
+            "pageKey": "application-edit-confirmation"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Application Edit Confirmation → Page Header",
             "pageKey": "application-edit-confirmation"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Beneficiary → App Drawer",
+            "pageKey": "beneficiary"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Beneficiary → Inactivity Help Chat",
+            "pageKey": "beneficiary"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -2988,9 +3298,29 @@
             "pageKey": "beneficiary"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Contact → App Drawer",
+            "pageKey": "contact"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Contact → Inactivity Help Chat",
+            "pageKey": "contact"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Contact → Page Header",
             "pageKey": "contact"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Coverage → App Drawer",
+            "pageKey": "coverage"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Coverage → Inactivity Help Chat",
+            "pageKey": "coverage"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -2998,9 +3328,29 @@
             "pageKey": "coverage"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "DocuSign → App Drawer",
+            "pageKey": "docusign"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "DocuSign → Inactivity Help Chat",
+            "pageKey": "docusign"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "DocuSign → Page Header",
             "pageKey": "docusign"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Eligibility → App Drawer",
+            "pageKey": "eligibility"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Eligibility → Inactivity Help Chat",
+            "pageKey": "eligibility"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -3008,9 +3358,29 @@
             "pageKey": "eligibility"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Error 400 → App Drawer",
+            "pageKey": "error-400"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Error 400 → Inactivity Help Chat",
+            "pageKey": "error-400"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Error 400 → Page Header",
             "pageKey": "error-400"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Error 404 → App Drawer",
+            "pageKey": "error-404"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Error 404 → Inactivity Help Chat",
+            "pageKey": "error-404"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -3018,9 +3388,29 @@
             "pageKey": "error-404"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Error 500 → App Drawer",
+            "pageKey": "error-500"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Error 500 → Inactivity Help Chat",
+            "pageKey": "error-500"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Error 500 → Page Header",
             "pageKey": "error-500"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Health CIR → App Drawer",
+            "pageKey": "health-cir"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health CIR → Inactivity Help Chat",
+            "pageKey": "health-cir"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -3028,9 +3418,29 @@
             "pageKey": "health-cir"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Health DI SUPP → App Drawer",
+            "pageKey": "health-di-supp"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health DI SUPP → Inactivity Help Chat",
+            "pageKey": "health-di-supp"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Health DI SUPP → Page Header",
             "pageKey": "health-di-supp"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Health QD → App Drawer",
+            "pageKey": "health-qd"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health QD → Inactivity Help Chat",
+            "pageKey": "health-qd"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -3038,9 +3448,29 @@
             "pageKey": "health-qd"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Health SI → App Drawer",
+            "pageKey": "health-si"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health SI → Inactivity Help Chat",
+            "pageKey": "health-si"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Health SI → Page Header",
             "pageKey": "health-si"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Health TELE → App Drawer",
+            "pageKey": "health-tele"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health TELE → Inactivity Help Chat",
+            "pageKey": "health-tele"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -3048,9 +3478,29 @@
             "pageKey": "health-tele"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Home → App Drawer",
+            "pageKey": "home"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Home → Inactivity Help Chat",
+            "pageKey": "home"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Home → Page Header",
             "pageKey": "home"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Maintenance → App Drawer",
+            "pageKey": "maintenance"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Maintenance → Inactivity Help Chat",
+            "pageKey": "maintenance"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -3058,9 +3508,29 @@
             "pageKey": "maintenance"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Membership → App Drawer",
+            "pageKey": "membership"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Membership → Inactivity Help Chat",
+            "pageKey": "membership"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Membership → Page Header",
             "pageKey": "membership"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Payment → App Drawer",
+            "pageKey": "payment"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Payment → Inactivity Help Chat",
+            "pageKey": "payment"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -3068,9 +3538,29 @@
             "pageKey": "payment"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Profile → App Drawer",
+            "pageKey": "profile"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Profile → Inactivity Help Chat",
+            "pageKey": "profile"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Profile → Page Header",
             "pageKey": "profile"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Receipt → App Drawer",
+            "pageKey": "receipt"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Receipt → Inactivity Help Chat",
+            "pageKey": "receipt"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -3078,9 +3568,29 @@
             "pageKey": "receipt"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Resume → App Drawer",
+            "pageKey": "resume"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Resume → Inactivity Help Chat",
+            "pageKey": "resume"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Resume → Page Header",
             "pageKey": "resume"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Resume Code → App Drawer",
+            "pageKey": "resume-code"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Resume Code → Inactivity Help Chat",
+            "pageKey": "resume-code"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -3088,9 +3598,29 @@
             "pageKey": "resume-code"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Resume Method → App Drawer",
+            "pageKey": "resume-method"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Resume Method → Inactivity Help Chat",
+            "pageKey": "resume-method"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Resume Method → Page Header",
             "pageKey": "resume-method"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Review → App Drawer",
+            "pageKey": "review"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Review → Inactivity Help Chat",
+            "pageKey": "review"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -3098,9 +3628,29 @@
             "pageKey": "review"
           },
           {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Session Expired → App Drawer",
+            "pageKey": "session-expired"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Session Expired → Inactivity Help Chat",
+            "pageKey": "session-expired"
+          },
+          {
             "source": "src/components/layout/PageHeader.tsx",
             "label": "Session Expired → Page Header",
             "pageKey": "session-expired"
+          },
+          {
+            "source": "src/components/layout/AppDrawer.tsx",
+            "label": "Technical Error → App Drawer",
+            "pageKey": "technical-error"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Technical Error → Inactivity Help Chat",
+            "pageKey": "technical-error"
           },
           {
             "source": "src/components/layout/PageHeader.tsx",
@@ -3324,7 +3874,7 @@
     {
       "id": "component-page-nav",
       "key": "component-page-nav",
-      "position": 13,
+      "position": 14,
       "displayId": 268845202734824,
       "providedBy": null,
       "sourceReference": "src/components/navigation/PageNav.tsx",
@@ -3566,7 +4116,7 @@
     {
       "id": "component-prototype-handoff-page",
       "key": "component-prototype-handoff-page",
-      "position": 14,
+      "position": 15,
       "displayId": 29652935673844,
       "providedBy": null,
       "sourceReference": "src/components/feedback/PrototypeHandoffPage.tsx",
@@ -3640,7 +4190,7 @@
     {
       "id": "component-print-action",
       "key": "component-print-action",
-      "position": 15,
+      "position": 16,
       "displayId": 213610340887823,
       "providedBy": null,
       "sourceReference": "src/components/content/PrintAction.tsx",
@@ -3828,7 +4378,7 @@
     {
       "id": "component-standalone-form-page",
       "key": "component-standalone-form-page",
-      "position": 16,
+      "position": 17,
       "displayId": 17358184501415,
       "providedBy": null,
       "sourceReference": "src/components/layout/StandaloneFormPage.tsx",
@@ -3911,7 +4461,7 @@
     {
       "id": "component-home-hero",
       "key": "component-home-hero",
-      "position": 17,
+      "position": 18,
       "displayId": 265379496790059,
       "providedBy": null,
       "sourceReference": "src/components/home/HomeHero.tsx",
@@ -3958,7 +4508,7 @@
     {
       "id": "component-association-introduction",
       "key": "component-association-introduction",
-      "position": 18,
+      "position": 19,
       "displayId": 255875546935453,
       "providedBy": null,
       "sourceReference": "src/components/home/AssociationIntroduction.tsx",
@@ -4001,7 +4551,7 @@
     {
       "id": "component-home-coverage-section",
       "key": "component-home-coverage-section",
-      "position": 19,
+      "position": 20,
       "displayId": 93092690538139,
       "providedBy": null,
       "sourceReference": "src/components/home/HomeCoverageSection.tsx",
@@ -4046,7 +4596,7 @@
     {
       "id": "component-underwriter-credentials",
       "key": "component-underwriter-credentials",
-      "position": 20,
+      "position": 21,
       "displayId": 120451583773607,
       "providedBy": null,
       "sourceReference": "src/components/home/UnderwriterCredentials.tsx",
@@ -4089,7 +4639,7 @@
     {
       "id": "component-membership-status",
       "key": "component-membership-status",
-      "position": 21,
+      "position": 22,
       "displayId": 266719163199892,
       "providedBy": null,
       "sourceReference": "src/components/membership/MembershipStatus.tsx",
@@ -4135,7 +4685,7 @@
     {
       "id": "component-member-information",
       "key": "component-member-information",
-      "position": 22,
+      "position": 23,
       "displayId": 219578099488218,
       "providedBy": null,
       "sourceReference": "src/components/membership/MemberInformation.tsx",
@@ -4181,7 +4731,7 @@
     {
       "id": "component-additional-membership-information",
       "key": "component-additional-membership-information",
-      "position": 23,
+      "position": 24,
       "displayId": 89118745380282,
       "providedBy": null,
       "sourceReference": "src/components/membership/AdditionalMembershipInformation.tsx",
@@ -4228,7 +4778,7 @@
     {
       "id": "component-eligibility-sections",
       "key": "component-eligibility-sections",
-      "position": 24,
+      "position": 25,
       "displayId": 118426915933987,
       "providedBy": null,
       "sourceReference": "src/components/eligibility/EligibilitySections.tsx",
@@ -4299,7 +4849,7 @@
     {
       "id": "component-coverage-questions",
       "key": "component-coverage-questions",
-      "position": 25,
+      "position": 26,
       "displayId": 44324094892749,
       "providedBy": null,
       "sourceReference": "src/components/coverage/CoverageQuestions.tsx",
@@ -4349,7 +4899,7 @@
     {
       "id": "component-product-catalog",
       "key": "component-product-catalog",
-      "position": 26,
+      "position": 27,
       "displayId": 240902442395776,
       "providedBy": null,
       "sourceReference": "src/components/coverage/ProductCatalog.tsx",
@@ -4370,6 +4920,7 @@
           "component-estimated-rate",
           "component-featured-badge",
           "component-field-grid",
+          "component-loading-spinner",
           "component-product-card",
           "component-product-cost-breakdown",
           "component-quick-decision-info-box"
@@ -4409,7 +4960,7 @@
     {
       "id": "component-coverage-category-selector",
       "key": "component-coverage-category-selector",
-      "position": 27,
+      "position": 28,
       "displayId": 27580178982038,
       "providedBy": null,
       "sourceReference": "src/components/coverage/CoverageCategorySelector.tsx",
@@ -4465,7 +5016,7 @@
     {
       "id": "component-coverage-cart",
       "key": "component-coverage-cart",
-      "position": 28,
+      "position": 29,
       "displayId": 85376798446398,
       "providedBy": null,
       "sourceReference": "src/components/coverage/CoverageCart.tsx",
@@ -4658,7 +5209,7 @@
     {
       "id": "component-coverage-portfolio-drawer",
       "key": "component-coverage-portfolio-drawer",
-      "position": 29,
+      "position": 30,
       "displayId": 40423359660374,
       "providedBy": null,
       "sourceReference": "src/components/coverage/CoveragePortfolioDrawer.tsx",
@@ -4701,7 +5252,7 @@
     {
       "id": "component-coverage-selection-feedback",
       "key": "component-coverage-selection-feedback",
-      "position": 30,
+      "position": 31,
       "displayId": 203761731212006,
       "providedBy": null,
       "sourceReference": "src/components/coverage/CoverageSelectionFeedback.tsx",
@@ -4745,7 +5296,7 @@
     {
       "id": "component-beneficiary-product-records",
       "key": "component-beneficiary-product-records",
-      "position": 31,
+      "position": 32,
       "displayId": 118387915539541,
       "providedBy": null,
       "sourceReference": "src/components/beneficiary/BeneficiaryProductRecords.tsx",
@@ -4797,7 +5348,7 @@
     {
       "id": "component-contact-sections",
       "key": "component-contact-sections",
-      "position": 32,
+      "position": 33,
       "displayId": 89742950052204,
       "providedBy": null,
       "sourceReference": "src/components/contact/ContactSections.tsx",
@@ -4846,7 +5397,7 @@
     {
       "id": "component-residential-address",
       "key": "component-residential-address",
-      "position": 33,
+      "position": 34,
       "displayId": 87112032570466,
       "providedBy": null,
       "sourceReference": "src/components/contact/ResidentialAddress.tsx",
@@ -4893,7 +5444,7 @@
     {
       "id": "component-business-information",
       "key": "component-business-information",
-      "position": 34,
+      "position": 35,
       "displayId": 276600099834942,
       "providedBy": null,
       "sourceReference": "src/components/contact/BusinessInformation.tsx",
@@ -4940,7 +5491,7 @@
     {
       "id": "component-profile-sections",
       "key": "component-profile-sections",
-      "position": 35,
+      "position": 36,
       "displayId": 223430450111559,
       "providedBy": null,
       "sourceReference": "src/components/profile/ProfileSections.tsx",
@@ -5010,7 +5561,7 @@
     {
       "id": "component-review-sections",
       "key": "component-review-sections",
-      "position": 36,
+      "position": 37,
       "displayId": 42654962021426,
       "providedBy": null,
       "sourceReference": "src/components/review/ReviewSections.tsx",
@@ -5070,7 +5621,7 @@
     {
       "id": "component-payment-sections",
       "key": "component-payment-sections",
-      "position": 37,
+      "position": 38,
       "displayId": 260431108054558,
       "providedBy": null,
       "sourceReference": "src/components/payment/PaymentSections.tsx",
@@ -5136,7 +5687,7 @@
     {
       "id": "component-health-question-list",
       "key": "component-health-question-list",
-      "position": 38,
+      "position": 39,
       "displayId": 111923246049387,
       "providedBy": null,
       "sourceReference": "src/components/forms/HealthQuestionList.tsx",
@@ -5223,7 +5774,7 @@
     {
       "id": "component-receipt-confirmation",
       "key": "component-receipt-confirmation",
-      "position": 39,
+      "position": 40,
       "displayId": 93243461693901,
       "providedBy": null,
       "sourceReference": "src/components/receipt/ReceiptConfirmation.tsx",
@@ -5267,7 +5818,7 @@
     {
       "id": "component-receipt-decisions",
       "key": "component-receipt-decisions",
-      "position": 40,
+      "position": 41,
       "displayId": 128011417935951,
       "providedBy": null,
       "sourceReference": "src/components/receipt/ReceiptDecisions.tsx",
@@ -5310,7 +5861,7 @@
     {
       "id": "component-expiring-code-alert",
       "key": "component-expiring-code-alert",
-      "position": 41,
+      "position": 42,
       "displayId": 15654955473512,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ExpiringCodeAlert.tsx",
@@ -5379,7 +5930,7 @@
     {
       "id": "component-resend-countdown-row",
       "key": "component-resend-countdown-row",
-      "position": 42,
+      "position": 43,
       "displayId": 203428937437735,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ResendCountdownRow.tsx",
@@ -5448,7 +5999,7 @@
     {
       "id": "component-details-table",
       "key": "component-details-table",
-      "position": 43,
+      "position": 44,
       "displayId": 146793657386438,
       "providedBy": null,
       "sourceReference": "src/components/layout/DetailsTable.tsx",
@@ -5508,7 +6059,7 @@
     {
       "id": "component-application-error-state",
       "key": "component-application-error-state",
-      "position": 44,
+      "position": 45,
       "displayId": 172061374794204,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ApplicationErrorState.tsx",
@@ -5621,7 +6172,7 @@
     {
       "id": "component-how-applying-works-panel",
       "key": "component-how-applying-works-panel",
-      "position": 45,
+      "position": 46,
       "displayId": 252495561985330,
       "providedBy": null,
       "sourceReference": "src/components/home/HowApplyingWorksPanel.tsx",
@@ -5634,7 +6185,6 @@
         "source": "src/components/home/HowApplyingWorksPanel.tsx",
         "role": "shared-piece",
         "contains": [
-          "component-app-drawer",
           "component-application-preview",
           "component-application-review-drawer-content",
           "component-quick-decision-explainer"
@@ -5819,7 +6369,7 @@
     {
       "id": "component-quote-calculator",
       "key": "component-quote-calculator",
-      "position": 46,
+      "position": 47,
       "displayId": 57361007709056,
       "providedBy": null,
       "sourceReference": "src/app/workflows/QuoteCalculator.tsx",
@@ -5871,7 +6421,7 @@
     {
       "id": "component-coverage-needs-calculator",
       "key": "component-coverage-needs-calculator",
-      "position": 47,
+      "position": 48,
       "displayId": 114157489094024,
       "providedBy": null,
       "sourceReference": "src/components/coverage/CoverageNeedsCalculator.tsx",
@@ -6043,7 +6593,7 @@
     {
       "id": "component-resume-session-warning",
       "key": "component-resume-session-warning",
-      "position": 48,
+      "position": 49,
       "displayId": 58782320978824,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ResumeSessionWarning.tsx",
@@ -6112,7 +6662,7 @@
     {
       "id": "component-button",
       "key": "component-button",
-      "position": 49,
+      "position": 50,
       "displayId": 124557679012979,
       "providedBy": null,
       "sourceReference": "@mui/material/Button",
@@ -6152,6 +6702,11 @@
             "pageKey": "advisor-login"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Advisor Login → Inactivity Help Chat",
+            "pageKey": "advisor-login"
+          },
+          {
             "source": "src/components/navigation/PageNav.tsx",
             "label": "Advisor Login → Page Nav",
             "pageKey": "advisor-login"
@@ -6182,6 +6737,11 @@
             "pageKey": "advisor-send-confirmation"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Advisor Send Confirmation → Inactivity Help Chat",
+            "pageKey": "advisor-send-confirmation"
+          },
+          {
             "source": "src/components/navigation/PageNav.tsx",
             "label": "Advisor Send Confirmation → Page Nav",
             "pageKey": "advisor-send-confirmation"
@@ -6209,6 +6769,11 @@
           {
             "source": "src/components/layout/ClientHelpBanner.tsx",
             "label": "Application Edit Confirmation → Client Help Banner",
+            "pageKey": "application-edit-confirmation"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Application Edit Confirmation → Inactivity Help Chat",
             "pageKey": "application-edit-confirmation"
           },
           {
@@ -6252,6 +6817,11 @@
             "pageKey": "beneficiary"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Beneficiary → Inactivity Help Chat",
+            "pageKey": "beneficiary"
+          },
+          {
             "source": "src/components/navigation/PageNav.tsx",
             "label": "Beneficiary → Page Nav",
             "pageKey": "beneficiary"
@@ -6274,6 +6844,11 @@
           {
             "source": "src/components/layout/ClientHelpBanner.tsx",
             "label": "Contact → Client Help Banner",
+            "pageKey": "contact"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Contact → Inactivity Help Chat",
             "pageKey": "contact"
           },
           {
@@ -6307,6 +6882,11 @@
             "pageKey": "coverage"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Coverage → Inactivity Help Chat",
+            "pageKey": "coverage"
+          },
+          {
             "source": "src/components/navigation/PageNav.tsx",
             "label": "Coverage → Page Nav",
             "pageKey": "coverage"
@@ -6329,6 +6909,11 @@
           {
             "source": "src/components/layout/ClientHelpBanner.tsx",
             "label": "DocuSign → Client Help Banner",
+            "pageKey": "docusign"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "DocuSign → Inactivity Help Chat",
             "pageKey": "docusign"
           },
           {
@@ -6367,6 +6952,11 @@
             "pageKey": "eligibility"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Eligibility → Inactivity Help Chat",
+            "pageKey": "eligibility"
+          },
+          {
             "source": "src/components/verification/MemberVerification.tsx",
             "label": "Eligibility → Member Verification",
             "pageKey": "eligibility"
@@ -6402,6 +6992,11 @@
             "pageKey": "error-400"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Error 400 → Inactivity Help Chat",
+            "pageKey": "error-400"
+          },
+          {
             "source": "src/components/content/PrintAction.tsx",
             "label": "Error 400 → Print Action",
             "pageKey": "error-400"
@@ -6427,6 +7022,11 @@
             "pageKey": "error-404"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Error 404 → Inactivity Help Chat",
+            "pageKey": "error-404"
+          },
+          {
             "source": "src/components/content/PrintAction.tsx",
             "label": "Error 404 → Print Action",
             "pageKey": "error-404"
@@ -6449,6 +7049,11 @@
           {
             "source": "src/components/layout/ClientHelpBanner.tsx",
             "label": "Error 500 → Client Help Banner",
+            "pageKey": "error-500"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Error 500 → Inactivity Help Chat",
             "pageKey": "error-500"
           },
           {
@@ -6479,6 +7084,11 @@
           {
             "source": "src/components/forms/DynamicListItem.tsx",
             "label": "Health CIR → Dynamic List Item",
+            "pageKey": "health-cir"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health CIR → Inactivity Help Chat",
             "pageKey": "health-cir"
           },
           {
@@ -6517,6 +7127,11 @@
             "pageKey": "health-di-supp"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health DI SUPP → Inactivity Help Chat",
+            "pageKey": "health-di-supp"
+          },
+          {
             "source": "src/components/navigation/PageNav.tsx",
             "label": "Health DI SUPP → Page Nav",
             "pageKey": "health-di-supp"
@@ -6539,6 +7154,11 @@
           {
             "source": "src/components/layout/ClientHelpBanner.tsx",
             "label": "Health QD → Client Help Banner",
+            "pageKey": "health-qd"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health QD → Inactivity Help Chat",
             "pageKey": "health-qd"
           },
           {
@@ -6577,6 +7197,11 @@
             "pageKey": "health-si"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health SI → Inactivity Help Chat",
+            "pageKey": "health-si"
+          },
+          {
             "source": "src/components/navigation/PageNav.tsx",
             "label": "Health SI → Page Nav",
             "pageKey": "health-si"
@@ -6609,6 +7234,11 @@
           {
             "source": "src/components/forms/DynamicListItem.tsx",
             "label": "Health TELE → Dynamic List Item",
+            "pageKey": "health-tele"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health TELE → Inactivity Help Chat",
             "pageKey": "health-tele"
           },
           {
@@ -6647,6 +7277,11 @@
             "pageKey": "home"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Home → Inactivity Help Chat",
+            "pageKey": "home"
+          },
+          {
             "source": "src/components/content/PrintAction.tsx",
             "label": "Home → Print Action",
             "pageKey": "home"
@@ -6677,6 +7312,11 @@
             "pageKey": "maintenance"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Maintenance → Inactivity Help Chat",
+            "pageKey": "maintenance"
+          },
+          {
             "source": "src/components/content/PrintAction.tsx",
             "label": "Maintenance → Print Action",
             "pageKey": "maintenance"
@@ -6694,6 +7334,11 @@
           {
             "source": "src/components/layout/ClientHelpBanner.tsx",
             "label": "Membership → Client Help Banner",
+            "pageKey": "membership"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Membership → Inactivity Help Chat",
             "pageKey": "membership"
           },
           {
@@ -6719,6 +7364,11 @@
           {
             "source": "src/components/layout/ClientHelpBanner.tsx",
             "label": "Payment → Client Help Banner",
+            "pageKey": "payment"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Payment → Inactivity Help Chat",
             "pageKey": "payment"
           },
           {
@@ -6757,6 +7407,11 @@
             "pageKey": "profile"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Profile → Inactivity Help Chat",
+            "pageKey": "profile"
+          },
+          {
             "source": "src/components/navigation/PageNav.tsx",
             "label": "Profile → Page Nav",
             "pageKey": "profile"
@@ -6787,6 +7442,11 @@
             "pageKey": "receipt"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Receipt → Inactivity Help Chat",
+            "pageKey": "receipt"
+          },
+          {
             "source": "src/components/content/PrintAction.tsx",
             "label": "Receipt → Print Action",
             "pageKey": "receipt"
@@ -6814,6 +7474,11 @@
           {
             "source": "src/components/layout/ClientHelpBanner.tsx",
             "label": "Resume → Client Help Banner",
+            "pageKey": "resume"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Resume → Inactivity Help Chat",
             "pageKey": "resume"
           },
           {
@@ -6852,6 +7517,11 @@
             "pageKey": "resume-code"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Resume Code → Inactivity Help Chat",
+            "pageKey": "resume-code"
+          },
+          {
             "source": "src/components/content/PrintAction.tsx",
             "label": "Resume Code → Print Action",
             "pageKey": "resume-code"
@@ -6882,6 +7552,11 @@
             "pageKey": "resume-method"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Resume Method → Inactivity Help Chat",
+            "pageKey": "resume-method"
+          },
+          {
             "source": "src/components/content/PrintAction.tsx",
             "label": "Resume Method → Print Action",
             "pageKey": "resume-method"
@@ -6904,6 +7579,11 @@
           {
             "source": "src/components/layout/ClientHelpBanner.tsx",
             "label": "Review → Client Help Banner",
+            "pageKey": "review"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Review → Inactivity Help Chat",
             "pageKey": "review"
           },
           {
@@ -6937,6 +7617,11 @@
             "pageKey": "session-expired"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Session Expired → Inactivity Help Chat",
+            "pageKey": "session-expired"
+          },
+          {
             "source": "src/components/content/PrintAction.tsx",
             "label": "Session Expired → Print Action",
             "pageKey": "session-expired"
@@ -6962,6 +7647,11 @@
             "pageKey": "technical-error"
           },
           {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Technical Error → Inactivity Help Chat",
+            "pageKey": "technical-error"
+          },
+          {
             "source": "src/components/content/PrintAction.tsx",
             "label": "Technical Error → Print Action",
             "pageKey": "technical-error"
@@ -6980,7 +7670,7 @@
     {
       "id": "component-confirmation-dialog",
       "key": "component-confirmation-dialog",
-      "position": 50,
+      "position": 51,
       "displayId": 271184001877173,
       "providedBy": null,
       "sourceReference": "src/components/layout/ConfirmationDialog.tsx",
@@ -7040,7 +7730,7 @@
     {
       "id": "component-page-alert",
       "key": "component-page-alert",
-      "position": 51,
+      "position": 52,
       "displayId": 16211747752075,
       "providedBy": null,
       "sourceReference": "src/components/feedback/PageAlert.tsx",
@@ -7530,7 +8220,7 @@
     {
       "id": "component-dynamic-list",
       "key": "component-dynamic-list",
-      "position": 52,
+      "position": 53,
       "displayId": 13922430657823,
       "providedBy": null,
       "sourceReference": "src/components/forms/DynamicList.tsx",
@@ -7642,7 +8332,7 @@
     {
       "id": "component-member-verification",
       "key": "component-member-verification",
-      "position": 53,
+      "position": 54,
       "displayId": 260535721282791,
       "providedBy": null,
       "sourceReference": "src/components/verification/MemberVerification.tsx",
@@ -7687,7 +8377,7 @@
     {
       "id": "component-verification-address",
       "key": "component-verification-address",
-      "position": 54,
+      "position": 55,
       "displayId": 184082160995785,
       "providedBy": null,
       "sourceReference": "src/components/verification/VerificationAddress.tsx",
@@ -7731,7 +8421,7 @@
     {
       "id": "component-estimated-rate",
       "key": "component-estimated-rate",
-      "position": 55,
+      "position": 56,
       "displayId": 150789068216044,
       "providedBy": null,
       "sourceReference": "src/components/coverage/EstimatedRate.tsx",
@@ -8114,7 +8804,7 @@
     {
       "id": "component-application-document-preview",
       "key": "component-application-document-preview",
-      "position": 56,
+      "position": 57,
       "displayId": 136694273028346,
       "providedBy": null,
       "sourceReference": "src/components/content/ApplicationDocumentPreview.tsx",
@@ -8162,7 +8852,7 @@
     {
       "id": "component-page-help-chips",
       "key": "component-page-help-chips",
-      "position": 57,
+      "position": 58,
       "displayId": 113037664069606,
       "providedBy": null,
       "sourceReference": "src/components/content/PageHelpChips.tsx",
@@ -8185,19 +8875,144 @@
         ],
         "usages": [
           {
-            "source": "src/components/content/PageHelp.tsx",
-            "label": "Beneficiary → Page Help",
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Advisor Login → Inactivity Help Chat",
+            "pageKey": "advisor-login"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Advisor Send Confirmation → Inactivity Help Chat",
+            "pageKey": "advisor-send-confirmation"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Application Edit Confirmation → Inactivity Help Chat",
+            "pageKey": "application-edit-confirmation"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Beneficiary → Inactivity Help Chat",
             "pageKey": "beneficiary"
           },
           {
-            "source": "src/components/content/PageHelp.tsx",
-            "label": "Membership → Page Help",
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Contact → Inactivity Help Chat",
+            "pageKey": "contact"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Coverage → Inactivity Help Chat",
+            "pageKey": "coverage"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "DocuSign → Inactivity Help Chat",
+            "pageKey": "docusign"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Eligibility → Inactivity Help Chat",
+            "pageKey": "eligibility"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Error 400 → Inactivity Help Chat",
+            "pageKey": "error-400"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Error 404 → Inactivity Help Chat",
+            "pageKey": "error-404"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Error 500 → Inactivity Help Chat",
+            "pageKey": "error-500"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health CIR → Inactivity Help Chat",
+            "pageKey": "health-cir"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health DI SUPP → Inactivity Help Chat",
+            "pageKey": "health-di-supp"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health QD → Inactivity Help Chat",
+            "pageKey": "health-qd"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health SI → Inactivity Help Chat",
+            "pageKey": "health-si"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Health TELE → Inactivity Help Chat",
+            "pageKey": "health-tele"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Home → Inactivity Help Chat",
+            "pageKey": "home"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Maintenance → Inactivity Help Chat",
+            "pageKey": "maintenance"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Membership → Inactivity Help Chat",
             "pageKey": "membership"
           },
           {
-            "source": "src/components/content/PageHelp.tsx",
-            "label": "Payment → Page Help",
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Payment → Inactivity Help Chat",
             "pageKey": "payment"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Profile → Inactivity Help Chat",
+            "pageKey": "profile"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Receipt → Inactivity Help Chat",
+            "pageKey": "receipt"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Resume → Inactivity Help Chat",
+            "pageKey": "resume"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Resume Code → Inactivity Help Chat",
+            "pageKey": "resume-code"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Resume Method → Inactivity Help Chat",
+            "pageKey": "resume-method"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Review → Inactivity Help Chat",
+            "pageKey": "review"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Session Expired → Inactivity Help Chat",
+            "pageKey": "session-expired"
+          },
+          {
+            "source": "src/components/layout/InactivityHelpChat.tsx",
+            "label": "Technical Error → Inactivity Help Chat",
+            "pageKey": "technical-error"
           }
         ],
         "examples": [
@@ -8217,24 +9032,94 @@
             "section": "Components / Layout / Containers"
           },
           {
-            "label": "Beneficiary",
-            "storyId": "pages-beneficiary-whole-page--empty",
-            "section": "Components / Pages / Beneficiary / Whole page",
-            "pageKey": "beneficiary",
+            "label": "Resume",
+            "storyId": "pages-resume-whole-page--email-request",
+            "section": "Components / Pages / Resume / Whole page",
+            "pageKey": "resume",
             "position": 0
           },
           {
-            "label": "Membership",
-            "storyId": "pages-membership-whole-page--standard-membership",
-            "section": "Components / Pages / Membership / Whole page",
-            "pageKey": "membership",
+            "label": "Resume",
+            "storyId": "pages-resume-whole-page--expired-magic-link",
+            "section": "Components / Pages / Resume / Whole page",
+            "pageKey": "resume",
             "position": 0
           },
           {
-            "label": "Payment",
-            "storyId": "pages-payment-whole-page--empty",
-            "section": "Components / Pages / Payment / Whole page",
-            "pageKey": "payment",
+            "label": "Resume Method",
+            "storyId": "pages-resume-whole-page--delivery-method",
+            "section": "Components / Pages / Resume Method / Whole page",
+            "pageKey": "resume-method",
+            "position": 0
+          },
+          {
+            "label": "Resume Code",
+            "storyId": "pages-resume-whole-page--phone-code",
+            "section": "Components / Pages / Resume Code / Whole page",
+            "pageKey": "resume-code",
+            "position": 0
+          },
+          {
+            "label": "DocuSign",
+            "storyId": "pages-esign-whole-page--pending",
+            "section": "Components / Pages / DocuSign / Whole page",
+            "pageKey": "docusign",
+            "position": 0
+          },
+          {
+            "label": "Health CIR",
+            "storyId": "pages-health-chronic-illness-rider--member-only",
+            "section": "Components / Pages / Health CIR / Whole page",
+            "pageKey": "health-cir",
+            "position": 0
+          },
+          {
+            "label": "Health DI SUPP",
+            "storyId": "pages-health-di-supp--member-only",
+            "section": "Components / Pages / Health DI SUPP / Whole page",
+            "pageKey": "health-di-supp",
+            "position": 0
+          },
+          {
+            "label": "Health QD",
+            "storyId": "pages-health-quickdecision--processing",
+            "section": "Components / Pages / Health QD / Whole page",
+            "pageKey": "health-qd",
+            "position": 0
+          },
+          {
+            "label": "Health SI",
+            "storyId": "pages-health-simplified-issue--member-only",
+            "section": "Components / Pages / Health SI / Whole page",
+            "pageKey": "health-si",
+            "position": 0
+          },
+          {
+            "label": "Health TELE",
+            "storyId": "pages-health-tele--member-only",
+            "section": "Components / Pages / Health TELE / Whole page",
+            "pageKey": "health-tele",
+            "position": 0
+          },
+          {
+            "label": "Advisor Login",
+            "storyId": "pages-advisor-whole-page--start",
+            "section": "Components / Pages / Advisor Login / Whole page",
+            "pageKey": "advisor-login",
+            "position": 0
+          },
+          {
+            "label": "Advisor Send Confirmation",
+            "storyId": "pages-advisor-whole-page--sent-to-applicant",
+            "section": "Components / Pages / Advisor Send Confirmation / Whole page",
+            "pageKey": "advisor-send-confirmation",
+            "position": 0
+          },
+          {
+            "label": "Application Edit Confirmation",
+            "storyId": "pages-advisor-whole-page--edit-request-sent",
+            "section": "Components / Pages / Application Edit Confirmation / Whole page",
+            "pageKey": "application-edit-confirmation",
             "position": 0
           }
         ],
@@ -8244,7 +9129,7 @@
     {
       "id": "component-legal-doc-list",
       "key": "component-legal-doc-list",
-      "position": 58,
+      "position": 59,
       "displayId": 58349778316742,
       "providedBy": null,
       "sourceReference": "src/components/content/LegalDocList.tsx",
@@ -8425,14 +9310,14 @@
     {
       "id": "component-quick-decision-explainer",
       "key": "component-quick-decision-explainer",
-      "position": 59,
+      "position": 60,
       "displayId": 61972106932686,
       "providedBy": null,
       "sourceReference": "src/components/content/QuickDecisionExplainer.tsx",
       "definition": {
         "name": "QuickDecisionExplainer",
         "section": "Components / Coverage and pricing",
-        "description": "Explains the QuickDecision process and possible outcomes.",
+        "description": "Explains the QuickDecision℠ process and possible outcomes.",
         "displayName": "Quick decision explainer",
         "storyId": "content-quickdecision--drawer-explainer-content",
         "source": "src/components/content/QuickDecisionExplainer.tsx",
@@ -9010,7 +9895,7 @@
         ],
         "examples": [
           {
-            "label": "QuickDecision information",
+            "label": "QuickDecision℠ information",
             "storyId": "content-quickdecision--drawer-explainer-content",
             "section": "Components / Coverage and pricing"
           },
@@ -9042,14 +9927,14 @@
     {
       "id": "component-quick-decision-indicator",
       "key": "component-quick-decision-indicator",
-      "position": 60,
+      "position": 61,
       "displayId": 41256990060603,
       "providedBy": null,
       "sourceReference": "src/components/coverage/QuickDecisionIndicator.tsx",
       "definition": {
         "name": "QuickDecisionIndicator",
         "section": "Components / Coverage and pricing",
-        "description": "Marks coverages that support QuickDecision with the configured client icon.",
+        "description": "Marks coverages that support QuickDecision℠ with the configured client icon.",
         "displayName": "Quick decision indicator",
         "storyId": "content-quickdecision--mark-variants",
         "source": "src/components/coverage/QuickDecisionIndicator.tsx",
@@ -9340,7 +10225,7 @@
         ],
         "examples": [
           {
-            "label": "QuickDecision information",
+            "label": "QuickDecision℠ information",
             "storyId": "content-quickdecision--mark-variants",
             "section": "Components / Coverage and pricing"
           },
@@ -9391,14 +10276,14 @@
     {
       "id": "component-quick-decision-info-box",
       "key": "component-quick-decision-info-box",
-      "position": 61,
+      "position": 62,
       "displayId": 231442232961222,
       "providedBy": null,
       "sourceReference": "src/components/content/QuickDecisionInfoBox.tsx",
       "definition": {
         "name": "QuickDecisionInfoBox",
         "section": "Components / Coverage and pricing",
-        "description": "Shared product-driven QuickDecision information notice with disclosure controls and optional one-second reveal attention; honors reduced motion and configured artwork.",
+        "description": "Shared product-driven QuickDecision℠ information notice with disclosure controls and optional one-second reveal attention; honors reduced motion and configured artwork.",
         "displayName": "Quick decision info box",
         "storyId": "content-quickdecision--info-box-inline-collapse",
         "source": "src/components/content/QuickDecisionInfoBox.tsx",
@@ -9556,7 +10441,7 @@
         ],
         "examples": [
           {
-            "label": "QuickDecision information",
+            "label": "QuickDecision℠ information",
             "storyId": "content-quickdecision--info-box-inline-collapse",
             "section": "Components / Coverage and pricing"
           },
@@ -9581,7 +10466,7 @@
     {
       "id": "component-coverage-options-panel",
       "key": "component-coverage-options-panel",
-      "position": 62,
+      "position": 63,
       "displayId": 106191856493145,
       "providedBy": null,
       "sourceReference": "src/components/coverage/CoverageOptionsPanel.tsx",
@@ -9765,7 +10650,7 @@
     {
       "id": "component-eligibility-fields",
       "key": "component-eligibility-fields",
-      "position": 63,
+      "position": 64,
       "displayId": 151807140526462,
       "providedBy": null,
       "sourceReference": "src/components/forms/EligibilityFields.tsx",
@@ -9827,7 +10712,7 @@
     {
       "id": "component-estimator-product-card",
       "key": "component-estimator-product-card",
-      "position": 64,
+      "position": 65,
       "displayId": 167564302120458,
       "providedBy": null,
       "sourceReference": "src/components/coverage/EstimatorProductCard.tsx",
@@ -9874,7 +10759,7 @@
     {
       "id": "component-featured-badge",
       "key": "component-featured-badge",
-      "position": 65,
+      "position": 66,
       "displayId": 201783219409711,
       "providedBy": null,
       "sourceReference": "src/components/coverage/FeaturedBadge.tsx",
@@ -9927,7 +10812,7 @@
     {
       "id": "component-physician-information",
       "key": "component-physician-information",
-      "position": 66,
+      "position": 67,
       "displayId": 251238327780122,
       "providedBy": null,
       "sourceReference": "src/components/forms/PhysicianInformation.tsx",
@@ -9973,7 +10858,7 @@
     {
       "id": "component-product-cost-breakdown",
       "key": "component-product-cost-breakdown",
-      "position": 67,
+      "position": 68,
       "displayId": 117486964430082,
       "providedBy": null,
       "sourceReference": "src/components/coverage/ProductCostBreakdown.tsx",
@@ -10016,7 +10901,7 @@
     {
       "id": "component-rate-frequency-control",
       "key": "component-rate-frequency-control",
-      "position": 68,
+      "position": 69,
       "displayId": 215048720385846,
       "providedBy": null,
       "sourceReference": "src/components/coverage/RateFrequencyControl.tsx",
@@ -10206,7 +11091,7 @@
     {
       "id": "component-rate-frequency-toggle",
       "key": "component-rate-frequency-toggle",
-      "position": 69,
+      "position": 70,
       "displayId": 225119595501325,
       "providedBy": null,
       "sourceReference": "src/components/coverage/RateFrequencyToggle.tsx",
@@ -10389,7 +11274,7 @@
     {
       "id": "component-total-cost-summary",
       "key": "component-total-cost-summary",
-      "position": 70,
+      "position": 71,
       "displayId": 172303131825910,
       "providedBy": null,
       "sourceReference": "src/components/coverage/TotalCostSummary.tsx",
@@ -10601,7 +11486,7 @@
     {
       "id": "component-app-snackbar",
       "key": "component-app-snackbar",
-      "position": 71,
+      "position": 72,
       "displayId": 230774131533662,
       "providedBy": null,
       "sourceReference": "src/components/feedback/AppSnackbar.tsx",
@@ -11010,7 +11895,7 @@
     {
       "id": "component-empty-state",
       "key": "component-empty-state",
-      "position": 72,
+      "position": 73,
       "displayId": 267276340433936,
       "providedBy": null,
       "sourceReference": "src/components/feedback/EmptyState.tsx",
@@ -11196,19 +12081,19 @@
       }
     },
     {
-      "id": "component-page-transition-skeleton",
-      "key": "component-page-transition-skeleton",
-      "position": 73,
-      "displayId": 234608256183496,
+      "id": "component-loading-spinner",
+      "key": "component-loading-spinner",
+      "position": 74,
+      "displayId": 142394894334661,
       "providedBy": null,
-      "sourceReference": "src/components/feedback/PageTransitionSkeleton.tsx",
+      "sourceReference": "src/components/feedback/LoadingSpinner.tsx",
       "definition": {
-        "name": "PageTransitionSkeleton",
+        "name": "LoadingSpinner",
         "section": "Components / Feedback and overlays / Loading and processing",
-        "description": "Shows loading placeholders while a submission or page is pending.",
-        "displayName": "Page transition skeleton",
-        "storyId": "feedback-pagetransitionskeleton--with-message",
-        "source": "src/components/feedback/PageTransitionSkeleton.tsx",
+        "description": "Shows the insurer logo at its original size with gentle vertical motion during page, form and workspace loading. Supports optional status text, timed messages and a spinner for inline progress.",
+        "displayName": "Loading indicator",
+        "storyId": "feedback-loadingspinner--home",
+        "source": "src/components/feedback/LoadingSpinner.tsx",
         "role": "shared-piece",
         "contains": [],
         "parts": [],
@@ -11237,6 +12122,11 @@
             "source": "src/app/RoutePage.tsx",
             "label": "Contact → Route Page",
             "pageKey": "contact"
+          },
+          {
+            "source": "src/components/coverage/ProductCatalog.tsx",
+            "label": "Coverage → Product Catalog",
+            "pageKey": "coverage"
           },
           {
             "source": "src/app/RoutePage.tsx",
@@ -11301,8 +12191,8 @@
         ],
         "examples": [
           {
-            "label": "Page loading",
-            "storyId": "feedback-pagetransitionskeleton--with-message",
+            "label": "Loading indicator",
+            "storyId": "feedback-loadingspinner--home",
             "section": "Components / Feedback and overlays / Loading and processing"
           },
           {
@@ -11423,15 +12313,27 @@
             "section": "Components / Pages / Review / Whole page",
             "pageKey": "review",
             "position": 0
+          },
+          {
+            "key": "page",
+            "label": "Page loading",
+            "storyId": "feedback-loadingspinner--page",
+            "section": "Components / Feedback and overlays / Loading and processing"
+          },
+          {
+            "key": "coverage",
+            "label": "Coverage",
+            "storyId": "feedback-loadingspinner--coverage",
+            "section": "Components / Feedback and overlays / Loading and processing"
           }
         ],
-        "storybookPath": "?path=/story/feedback-pagetransitionskeleton--with-message"
+        "storybookPath": "?path=/story/feedback-loadingspinner--home"
       }
     },
     {
       "id": "component-progress-saved-snackbar",
       "key": "component-progress-saved-snackbar",
-      "position": 74,
+      "position": 75,
       "displayId": 265009249736998,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ProgressSavedSnackbar.tsx",
@@ -11666,7 +12568,7 @@
     {
       "id": "component-conditional-group",
       "key": "component-conditional-group",
-      "position": 75,
+      "position": 76,
       "displayId": 72762340614535,
       "providedBy": null,
       "sourceReference": "src/components/forms/ConditionalGroup.tsx",
@@ -11724,7 +12626,7 @@
     {
       "id": "component-dynamic-list-item",
       "key": "component-dynamic-list-item",
-      "position": 76,
+      "position": 77,
       "displayId": 257327809594965,
       "providedBy": null,
       "sourceReference": "src/components/forms/DynamicListItem.tsx",
@@ -11839,7 +12741,7 @@
     {
       "id": "component-field-renderer",
       "key": "component-field-renderer",
-      "position": 77,
+      "position": 78,
       "displayId": 81534912325279,
       "providedBy": null,
       "sourceReference": "src/components/forms/FieldRenderer.tsx",
@@ -12388,7 +13290,7 @@
     {
       "id": "component-radio-selection-group",
       "key": "component-radio-selection-group",
-      "position": 78,
+      "position": 79,
       "displayId": 174155028818487,
       "providedBy": null,
       "sourceReference": "src/components/forms/RadioSelectionGroup.tsx",
@@ -12699,7 +13601,7 @@
     {
       "id": "component-selection-group",
       "key": "component-selection-group",
-      "position": 79,
+      "position": 80,
       "displayId": 22346990775817,
       "providedBy": null,
       "sourceReference": "src/components/forms/SelectionGroup.tsx",
@@ -13148,7 +14050,7 @@
     {
       "id": "component-application-preview",
       "key": "component-application-preview",
-      "position": 80,
+      "position": 81,
       "displayId": 22636187977518,
       "providedBy": null,
       "sourceReference": "src/components/home/ApplicationPreview.tsx",
@@ -13326,7 +14228,7 @@
     {
       "id": "component-applicant-section-divider",
       "key": "component-applicant-section-divider",
-      "position": 81,
+      "position": 82,
       "displayId": 36688433949233,
       "providedBy": null,
       "sourceReference": "src/components/layout/ApplicantSectionDivider.tsx",
@@ -13502,7 +14404,7 @@
     {
       "id": "component-category-card",
       "key": "component-category-card",
-      "position": 82,
+      "position": 83,
       "displayId": 14174639299828,
       "providedBy": null,
       "sourceReference": "src/components/layout/CategoryCard.tsx",
@@ -13569,7 +14471,7 @@
     {
       "id": "component-category-header",
       "key": "component-category-header",
-      "position": 83,
+      "position": 84,
       "displayId": 54109515873287,
       "providedBy": null,
       "sourceReference": "src/components/layout/CategoryHeader.tsx",
@@ -13651,7 +14553,7 @@
     {
       "id": "component-field-grid",
       "key": "component-field-grid",
-      "position": 84,
+      "position": 85,
       "displayId": 147632514038504,
       "providedBy": null,
       "sourceReference": "src/components/layout/FieldGrid.tsx",
@@ -14092,7 +14994,7 @@
     {
       "id": "component-mobile-preview-frame",
       "key": "component-mobile-preview-frame",
-      "position": 85,
+      "position": 86,
       "displayId": 276554757923264,
       "providedBy": null,
       "sourceReference": "src/components/layout/MobilePreviewFrame.tsx",
@@ -14268,7 +15170,7 @@
     {
       "id": "component-product-card",
       "key": "component-product-card",
-      "position": 86,
+      "position": 87,
       "displayId": 165946055643319,
       "providedBy": null,
       "sourceReference": "src/components/layout/ProductCard.tsx",
@@ -14518,14 +15420,14 @@
     {
       "id": "component-section-divider",
       "key": "component-section-divider",
-      "position": 87,
+      "position": 88,
       "displayId": 274818826791042,
       "providedBy": null,
       "sourceReference": "src/components/layout/SectionDivider.tsx",
       "definition": {
         "name": "SectionDivider",
         "section": "Components / Layout / Headings and dividers",
-        "description": "Labels field-group sections with the wrapping, uppercase theme label. Titled and untitled groups share a rounded FieldGroup surface with white inputs and increased section spacing.",
+        "description": "Labels field-group sections with compact caption text that uses the full space between the divider lines. Titled and untitled groups share a rounded FieldGroup surface with white inputs and increased section spacing.",
         "displayName": "Section divider",
         "storyId": "layout-sectiondivider--subsection-preset",
         "source": "src/components/layout/SectionDivider.tsx",
@@ -14716,19 +15618,21 @@
     {
       "id": "component-app-drawer",
       "key": "component-app-drawer",
-      "position": 88,
+      "position": 89,
       "displayId": 69774179816092,
       "providedBy": null,
       "sourceReference": "src/components/layout/AppDrawer.tsx",
       "definition": {
         "name": "AppDrawer",
         "section": "Components / Feedback and overlays / Dialogs and drawers / Containers",
-        "description": "Displays supporting content in a drawer with a close action.",
+        "description": "Shows a bottom sheet on smaller screens and a side drawer on larger screens. Its header provides a Back action for linked views and Close for the whole drawer.",
         "displayName": "Drawer",
         "storyId": "overlays-appdrawer--default",
         "source": "src/components/layout/AppDrawer.tsx",
         "role": "shared-piece",
-        "contains": [],
+        "contains": [
+          "component-page-title"
+        ],
         "parts": [],
         "usages": [
           {
@@ -14739,11 +15643,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Advisor Login → App Menu",
-            "pageKey": "advisor-login"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Advisor Login → How Applying Works Panel",
             "pageKey": "advisor-login"
           },
           {
@@ -14762,11 +15661,6 @@
             "pageKey": "advisor-send-confirmation"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Advisor Send Confirmation → How Applying Works Panel",
-            "pageKey": "advisor-send-confirmation"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Advisor Send Confirmation → Reference Rate Table Link",
             "pageKey": "advisor-send-confirmation"
@@ -14779,11 +15673,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Application Edit Confirmation → App Menu",
-            "pageKey": "application-edit-confirmation"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Application Edit Confirmation → How Applying Works Panel",
             "pageKey": "application-edit-confirmation"
           },
           {
@@ -14802,16 +15691,6 @@
             "pageKey": "beneficiary"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Beneficiary → How Applying Works Panel",
-            "pageKey": "beneficiary"
-          },
-          {
-            "source": "src/components/content/PageHelpDrawer.tsx",
-            "label": "Beneficiary → Page Help Drawer",
-            "pageKey": "beneficiary"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Beneficiary → Reference Rate Table Link",
             "pageKey": "beneficiary"
@@ -14824,11 +15703,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Contact → App Menu",
-            "pageKey": "contact"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Contact → How Applying Works Panel",
             "pageKey": "contact"
           },
           {
@@ -14857,11 +15731,6 @@
             "pageKey": "coverage"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Coverage → How Applying Works Panel",
-            "pageKey": "coverage"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Coverage → Reference Rate Table Link",
             "pageKey": "coverage"
@@ -14874,11 +15743,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "DocuSign → App Menu",
-            "pageKey": "docusign"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "DocuSign → How Applying Works Panel",
             "pageKey": "docusign"
           },
           {
@@ -14897,11 +15761,6 @@
             "pageKey": "eligibility"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Eligibility → How Applying Works Panel",
-            "pageKey": "eligibility"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Eligibility → Reference Rate Table Link",
             "pageKey": "eligibility"
@@ -14914,11 +15773,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Error 400 → App Menu",
-            "pageKey": "error-400"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Error 400 → How Applying Works Panel",
             "pageKey": "error-400"
           },
           {
@@ -14937,11 +15791,6 @@
             "pageKey": "error-404"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Error 404 → How Applying Works Panel",
-            "pageKey": "error-404"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Error 404 → Reference Rate Table Link",
             "pageKey": "error-404"
@@ -14954,11 +15803,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Error 500 → App Menu",
-            "pageKey": "error-500"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Error 500 → How Applying Works Panel",
             "pageKey": "error-500"
           },
           {
@@ -14977,11 +15821,6 @@
             "pageKey": "health-cir"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Health CIR → How Applying Works Panel",
-            "pageKey": "health-cir"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Health CIR → Reference Rate Table Link",
             "pageKey": "health-cir"
@@ -14994,11 +15833,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Health DI SUPP → App Menu",
-            "pageKey": "health-di-supp"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Health DI SUPP → How Applying Works Panel",
             "pageKey": "health-di-supp"
           },
           {
@@ -15017,11 +15851,6 @@
             "pageKey": "health-qd"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Health QD → How Applying Works Panel",
-            "pageKey": "health-qd"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Health QD → Reference Rate Table Link",
             "pageKey": "health-qd"
@@ -15037,11 +15866,6 @@
             "pageKey": "health-si"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Health SI → How Applying Works Panel",
-            "pageKey": "health-si"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Health SI → Reference Rate Table Link",
             "pageKey": "health-si"
@@ -15054,11 +15878,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Health TELE → App Menu",
-            "pageKey": "health-tele"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Health TELE → How Applying Works Panel",
             "pageKey": "health-tele"
           },
           {
@@ -15082,11 +15901,6 @@
             "pageKey": "home"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Home → How Applying Works Panel",
-            "pageKey": "home"
-          },
-          {
             "source": "src/app/workflows/QuoteCalculator.tsx",
             "label": "Home → Quote Calculator",
             "pageKey": "home"
@@ -15107,11 +15921,6 @@
             "pageKey": "maintenance"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Maintenance → How Applying Works Panel",
-            "pageKey": "maintenance"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Maintenance → Reference Rate Table Link",
             "pageKey": "maintenance"
@@ -15124,16 +15933,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Membership → App Menu",
-            "pageKey": "membership"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Membership → How Applying Works Panel",
-            "pageKey": "membership"
-          },
-          {
-            "source": "src/components/content/PageHelpDrawer.tsx",
-            "label": "Membership → Page Help Drawer",
             "pageKey": "membership"
           },
           {
@@ -15152,16 +15951,6 @@
             "pageKey": "payment"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Payment → How Applying Works Panel",
-            "pageKey": "payment"
-          },
-          {
-            "source": "src/components/content/PageHelpDrawer.tsx",
-            "label": "Payment → Page Help Drawer",
-            "pageKey": "payment"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Payment → Reference Rate Table Link",
             "pageKey": "payment"
@@ -15174,11 +15963,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Profile → App Menu",
-            "pageKey": "profile"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Profile → How Applying Works Panel",
             "pageKey": "profile"
           },
           {
@@ -15197,11 +15981,6 @@
             "pageKey": "receipt"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Receipt → How Applying Works Panel",
-            "pageKey": "receipt"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Receipt → Reference Rate Table Link",
             "pageKey": "receipt"
@@ -15214,11 +15993,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Resume → App Menu",
-            "pageKey": "resume"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Resume → How Applying Works Panel",
             "pageKey": "resume"
           },
           {
@@ -15237,11 +16011,6 @@
             "pageKey": "resume-code"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Resume Code → How Applying Works Panel",
-            "pageKey": "resume-code"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Resume Code → Reference Rate Table Link",
             "pageKey": "resume-code"
@@ -15254,11 +16023,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Resume Method → App Menu",
-            "pageKey": "resume-method"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Resume Method → How Applying Works Panel",
             "pageKey": "resume-method"
           },
           {
@@ -15277,11 +16041,6 @@
             "pageKey": "review"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Review → How Applying Works Panel",
-            "pageKey": "review"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Review → Reference Rate Table Link",
             "pageKey": "review"
@@ -15297,11 +16056,6 @@
             "pageKey": "session-expired"
           },
           {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Session Expired → How Applying Works Panel",
-            "pageKey": "session-expired"
-          },
-          {
             "source": "src/components/coverage/ReferenceRateTableLink.tsx",
             "label": "Session Expired → Reference Rate Table Link",
             "pageKey": "session-expired"
@@ -15314,11 +16068,6 @@
           {
             "source": "src/components/layout/AppMenu.tsx",
             "label": "Technical Error → App Menu",
-            "pageKey": "technical-error"
-          },
-          {
-            "source": "src/components/home/HowApplyingWorksPanel.tsx",
-            "label": "Technical Error → How Applying Works Panel",
             "pageKey": "technical-error"
           },
           {
@@ -15341,16 +16090,19 @@
             "position": 1
           },
           {
+            "label": "Panel variations",
+            "storyId": "coverage-commerce-howapplyingworkspanel--drawer-variant",
+            "section": "Components / Pages / Home / Sections / How applying works"
+          },
+          {
             "label": "Drawer",
             "storyId": "overlays-appdrawer--default",
             "section": "Components / Feedback and overlays / Dialogs and drawers / Containers"
           },
           {
-            "label": "Beneficiary",
-            "storyId": "pages-beneficiary-whole-page--empty",
-            "section": "Components / Pages / Beneficiary / Whole page",
-            "pageKey": "beneficiary",
-            "position": 0
+            "label": "Help and application tools",
+            "storyId": "components-feedback-and-overlays-dialogs-and-drawers-application-dialogs-help-and-application-tools--application-review",
+            "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs"
           },
           {
             "label": "Coverage",
@@ -15364,13 +16116,6 @@
             "storyId": "pages-home-whole-page--default",
             "section": "Components / Pages / Home / Whole page",
             "pageKey": "home",
-            "position": 0
-          },
-          {
-            "label": "Membership",
-            "storyId": "pages-membership-whole-page--standard-membership",
-            "section": "Components / Pages / Membership / Whole page",
-            "pageKey": "membership",
             "position": 0
           },
           {
@@ -15401,7 +16146,7 @@
     {
       "id": "component-app-modal",
       "key": "component-app-modal",
-      "position": 89,
+      "position": 90,
       "displayId": 140152494254474,
       "providedBy": null,
       "sourceReference": "src/components/layout/AppModal.tsx",
@@ -16156,7 +16901,7 @@
     {
       "id": "component-cookie-dialog",
       "key": "component-cookie-dialog",
-      "position": 90,
+      "position": 91,
       "displayId": 16560898014136,
       "providedBy": null,
       "sourceReference": "src/components/layout/CookieDialog.tsx",
@@ -16327,7 +17072,7 @@
     {
       "id": "component-send-application-dialog",
       "key": "component-send-application-dialog",
-      "position": 91,
+      "position": 92,
       "displayId": 7086285589645,
       "providedBy": null,
       "sourceReference": "src/components/layout/SendApplicationDialog.tsx",
@@ -16389,7 +17134,7 @@
     {
       "id": "component-controlled-field-renderer",
       "key": "component-controlled-field-renderer",
-      "position": 92,
+      "position": 93,
       "displayId": 65872322319952,
       "providedBy": null,
       "sourceReference": "src/components/forms/ControlledFieldRenderer.tsx",
@@ -16498,7 +17243,7 @@
     {
       "id": "component-application-recovery-actions",
       "key": "component-application-recovery-actions",
-      "position": 93,
+      "position": 94,
       "displayId": 254206907265611,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ApplicationRecoveryActions.tsx",
@@ -16614,7 +17359,7 @@
     {
       "id": "component-session-expiry-alert",
       "key": "component-session-expiry-alert",
-      "position": 94,
+      "position": 95,
       "displayId": 133404832193640,
       "providedBy": null,
       "sourceReference": "src/components/feedback/SessionExpiryAlert.tsx",
@@ -16785,7 +17530,7 @@
     {
       "id": "component-site-support",
       "key": "component-site-support",
-      "position": 95,
+      "position": 96,
       "displayId": 232359696677970,
       "providedBy": null,
       "sourceReference": "src/components/layout/SiteSupport.tsx",
@@ -16912,7 +17657,7 @@
     {
       "id": "component-reference-rate-table-link",
       "key": "component-reference-rate-table-link",
-      "position": 96,
+      "position": 97,
       "displayId": 263465544157711,
       "providedBy": null,
       "sourceReference": "src/components/coverage/ReferenceRateTableLink.tsx",
@@ -17124,7 +17869,7 @@
     {
       "id": "component-address-fields",
       "key": "component-address-fields",
-      "position": 97,
+      "position": 98,
       "displayId": 43577109598393,
       "providedBy": null,
       "sourceReference": "src/components/forms/AddressFields.tsx",
@@ -17197,7 +17942,7 @@
     {
       "id": "component-application-review-drawer-content",
       "key": "component-application-review-drawer-content",
-      "position": 98,
+      "position": 99,
       "displayId": 45570726306608,
       "providedBy": null,
       "sourceReference": "src/components/content/ApplicationReviewDrawerContent.tsx",
@@ -17377,7 +18122,7 @@
     {
       "id": "component-phone-field",
       "key": "component-phone-field",
-      "position": 99,
+      "position": 100,
       "displayId": 128975612629696,
       "providedBy": null,
       "sourceReference": "src/components/forms/PhoneField.tsx",
@@ -17686,7 +18431,7 @@
     {
       "id": "component-profile-personal-information",
       "key": "component-profile-personal-information",
-      "position": 100,
+      "position": 101,
       "displayId": 189269981480948,
       "providedBy": null,
       "sourceReference": "src/components/profile/ProfilePersonalInformation.tsx",
@@ -17731,7 +18476,7 @@
     {
       "id": "component-legal-review-section",
       "key": "component-legal-review-section",
-      "position": 101,
+      "position": 102,
       "displayId": 50451237895049,
       "providedBy": null,
       "sourceReference": "src/components/content/LegalReviewSection.tsx",
@@ -17787,7 +18532,7 @@
     {
       "id": "component-review-statement",
       "key": "component-review-statement",
-      "position": 102,
+      "position": 103,
       "displayId": 232510330536339,
       "providedBy": null,
       "sourceReference": "src/components/forms/ReviewStatement.tsx",
@@ -17828,7 +18573,7 @@
     {
       "id": "component-health-question",
       "key": "component-health-question",
-      "position": 103,
+      "position": 104,
       "displayId": 105538893014620,
       "providedBy": null,
       "sourceReference": "src/components/forms/HealthQuestion.tsx",
@@ -17948,7 +18693,7 @@
     {
       "id": "component-shared-payment-controls",
       "key": "component-shared-payment-controls",
-      "position": 104,
+      "position": 105,
       "displayId": 231632626208790,
       "providedBy": null,
       "sourceReference": "src/components/forms/SharedPaymentControls.tsx",
@@ -17999,7 +18744,7 @@
     {
       "id": "component-receipt-coverage-decision",
       "key": "component-receipt-coverage-decision",
-      "position": 105,
+      "position": 106,
       "displayId": 51252550946339,
       "providedBy": null,
       "sourceReference": "src/components/receipt/ReceiptCoverageDecision.tsx",
@@ -18050,7 +18795,7 @@
     {
       "id": "component-link",
       "key": "component-link",
-      "position": 106,
+      "position": 107,
       "displayId": 82583574790895,
       "providedBy": null,
       "sourceReference": "@mui/material/Link",
@@ -18075,8 +18820,13 @@
             "pageKey": "advisor-login"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Advisor Login → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Advisor Login → Assistant Coverage Topics",
+            "pageKey": "advisor-login"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Advisor Login → Association Contact Details",
             "pageKey": "advisor-login"
           },
           {
@@ -18087,6 +18837,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Advisor Login → Field Renderer",
+            "pageKey": "advisor-login"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Advisor Login → Inline Content Links",
             "pageKey": "advisor-login"
           },
           {
@@ -18110,8 +18865,13 @@
             "pageKey": "advisor-send-confirmation"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Advisor Send Confirmation → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Advisor Send Confirmation → Assistant Coverage Topics",
+            "pageKey": "advisor-send-confirmation"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Advisor Send Confirmation → Association Contact Details",
             "pageKey": "advisor-send-confirmation"
           },
           {
@@ -18122,6 +18882,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Advisor Send Confirmation → Field Renderer",
+            "pageKey": "advisor-send-confirmation"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Advisor Send Confirmation → Inline Content Links",
             "pageKey": "advisor-send-confirmation"
           },
           {
@@ -18145,8 +18910,13 @@
             "pageKey": "application-edit-confirmation"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Application Edit Confirmation → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Application Edit Confirmation → Assistant Coverage Topics",
+            "pageKey": "application-edit-confirmation"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Application Edit Confirmation → Association Contact Details",
             "pageKey": "application-edit-confirmation"
           },
           {
@@ -18157,6 +18927,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Application Edit Confirmation → Field Renderer",
+            "pageKey": "application-edit-confirmation"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Application Edit Confirmation → Inline Content Links",
             "pageKey": "application-edit-confirmation"
           },
           {
@@ -18180,8 +18955,13 @@
             "pageKey": "beneficiary"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Beneficiary → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Beneficiary → Assistant Coverage Topics",
+            "pageKey": "beneficiary"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Beneficiary → Association Contact Details",
             "pageKey": "beneficiary"
           },
           {
@@ -18192,6 +18972,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Beneficiary → Field Renderer",
+            "pageKey": "beneficiary"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Beneficiary → Inline Content Links",
             "pageKey": "beneficiary"
           },
           {
@@ -18215,8 +19000,13 @@
             "pageKey": "contact"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Contact → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Contact → Assistant Coverage Topics",
+            "pageKey": "contact"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Contact → Association Contact Details",
             "pageKey": "contact"
           },
           {
@@ -18227,6 +19017,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Contact → Field Renderer",
+            "pageKey": "contact"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Contact → Inline Content Links",
             "pageKey": "contact"
           },
           {
@@ -18250,8 +19045,13 @@
             "pageKey": "coverage"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Coverage → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Coverage → Assistant Coverage Topics",
+            "pageKey": "coverage"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Coverage → Association Contact Details",
             "pageKey": "coverage"
           },
           {
@@ -18262,6 +19062,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Coverage → Field Renderer",
+            "pageKey": "coverage"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Coverage → Inline Content Links",
             "pageKey": "coverage"
           },
           {
@@ -18285,8 +19090,13 @@
             "pageKey": "docusign"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "DocuSign → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "DocuSign → Assistant Coverage Topics",
+            "pageKey": "docusign"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "DocuSign → Association Contact Details",
             "pageKey": "docusign"
           },
           {
@@ -18297,6 +19107,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "DocuSign → Field Renderer",
+            "pageKey": "docusign"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "DocuSign → Inline Content Links",
             "pageKey": "docusign"
           },
           {
@@ -18320,8 +19135,13 @@
             "pageKey": "eligibility"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Eligibility → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Eligibility → Assistant Coverage Topics",
+            "pageKey": "eligibility"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Eligibility → Association Contact Details",
             "pageKey": "eligibility"
           },
           {
@@ -18332,6 +19152,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Eligibility → Field Renderer",
+            "pageKey": "eligibility"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Eligibility → Inline Content Links",
             "pageKey": "eligibility"
           },
           {
@@ -18355,13 +19180,18 @@
             "pageKey": "error-400"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Error 400 → App Menu",
+            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
+            "label": "Error 400 → Application Recovery Actions",
             "pageKey": "error-400"
           },
           {
-            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
-            "label": "Error 400 → Application Recovery Actions",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Error 400 → Assistant Coverage Topics",
+            "pageKey": "error-400"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Error 400 → Association Contact Details",
             "pageKey": "error-400"
           },
           {
@@ -18400,13 +19230,18 @@
             "pageKey": "error-404"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Error 404 → App Menu",
+            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
+            "label": "Error 404 → Application Recovery Actions",
             "pageKey": "error-404"
           },
           {
-            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
-            "label": "Error 404 → Application Recovery Actions",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Error 404 → Assistant Coverage Topics",
+            "pageKey": "error-404"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Error 404 → Association Contact Details",
             "pageKey": "error-404"
           },
           {
@@ -18445,13 +19280,18 @@
             "pageKey": "error-500"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Error 500 → App Menu",
+            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
+            "label": "Error 500 → Application Recovery Actions",
             "pageKey": "error-500"
           },
           {
-            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
-            "label": "Error 500 → Application Recovery Actions",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Error 500 → Assistant Coverage Topics",
+            "pageKey": "error-500"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Error 500 → Association Contact Details",
             "pageKey": "error-500"
           },
           {
@@ -18490,8 +19330,13 @@
             "pageKey": "health-cir"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Health CIR → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Health CIR → Assistant Coverage Topics",
+            "pageKey": "health-cir"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Health CIR → Association Contact Details",
             "pageKey": "health-cir"
           },
           {
@@ -18502,6 +19347,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Health CIR → Field Renderer",
+            "pageKey": "health-cir"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Health CIR → Inline Content Links",
             "pageKey": "health-cir"
           },
           {
@@ -18525,8 +19375,13 @@
             "pageKey": "health-di-supp"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Health DI SUPP → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Health DI SUPP → Assistant Coverage Topics",
+            "pageKey": "health-di-supp"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Health DI SUPP → Association Contact Details",
             "pageKey": "health-di-supp"
           },
           {
@@ -18537,6 +19392,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Health DI SUPP → Field Renderer",
+            "pageKey": "health-di-supp"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Health DI SUPP → Inline Content Links",
             "pageKey": "health-di-supp"
           },
           {
@@ -18560,8 +19420,13 @@
             "pageKey": "health-qd"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Health QD → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Health QD → Assistant Coverage Topics",
+            "pageKey": "health-qd"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Health QD → Association Contact Details",
             "pageKey": "health-qd"
           },
           {
@@ -18572,6 +19437,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Health QD → Field Renderer",
+            "pageKey": "health-qd"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Health QD → Inline Content Links",
             "pageKey": "health-qd"
           },
           {
@@ -18595,8 +19465,13 @@
             "pageKey": "health-si"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Health SI → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Health SI → Assistant Coverage Topics",
+            "pageKey": "health-si"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Health SI → Association Contact Details",
             "pageKey": "health-si"
           },
           {
@@ -18607,6 +19482,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Health SI → Field Renderer",
+            "pageKey": "health-si"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Health SI → Inline Content Links",
             "pageKey": "health-si"
           },
           {
@@ -18630,8 +19510,13 @@
             "pageKey": "health-tele"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Health TELE → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Health TELE → Assistant Coverage Topics",
+            "pageKey": "health-tele"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Health TELE → Association Contact Details",
             "pageKey": "health-tele"
           },
           {
@@ -18642,6 +19527,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Health TELE → Field Renderer",
+            "pageKey": "health-tele"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Health TELE → Inline Content Links",
             "pageKey": "health-tele"
           },
           {
@@ -18665,8 +19555,13 @@
             "pageKey": "home"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Home → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Home → Assistant Coverage Topics",
+            "pageKey": "home"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Home → Association Contact Details",
             "pageKey": "home"
           },
           {
@@ -18690,6 +19585,11 @@
             "pageKey": "home"
           },
           {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Home → Inline Content Links",
+            "pageKey": "home"
+          },
+          {
             "source": "src/components/layout/ProductCard.tsx",
             "label": "Home → Product Card",
             "pageKey": "home"
@@ -18710,13 +19610,18 @@
             "pageKey": "maintenance"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Maintenance → App Menu",
+            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
+            "label": "Maintenance → Application Recovery Actions",
             "pageKey": "maintenance"
           },
           {
-            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
-            "label": "Maintenance → Application Recovery Actions",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Maintenance → Assistant Coverage Topics",
+            "pageKey": "maintenance"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Maintenance → Association Contact Details",
             "pageKey": "maintenance"
           },
           {
@@ -18755,8 +19660,13 @@
             "pageKey": "membership"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Membership → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Membership → Assistant Coverage Topics",
+            "pageKey": "membership"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Membership → Association Contact Details",
             "pageKey": "membership"
           },
           {
@@ -18767,6 +19677,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Membership → Field Renderer",
+            "pageKey": "membership"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Membership → Inline Content Links",
             "pageKey": "membership"
           },
           {
@@ -18795,8 +19710,13 @@
             "pageKey": "payment"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Payment → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Payment → Assistant Coverage Topics",
+            "pageKey": "payment"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Payment → Association Contact Details",
             "pageKey": "payment"
           },
           {
@@ -18807,6 +19727,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Payment → Field Renderer",
+            "pageKey": "payment"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Payment → Inline Content Links",
             "pageKey": "payment"
           },
           {
@@ -18830,8 +19755,13 @@
             "pageKey": "profile"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Profile → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Profile → Assistant Coverage Topics",
+            "pageKey": "profile"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Profile → Association Contact Details",
             "pageKey": "profile"
           },
           {
@@ -18842,6 +19772,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Profile → Field Renderer",
+            "pageKey": "profile"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Profile → Inline Content Links",
             "pageKey": "profile"
           },
           {
@@ -18865,13 +19800,18 @@
             "pageKey": "receipt"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Receipt → App Menu",
+            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
+            "label": "Receipt → Application Recovery Actions",
             "pageKey": "receipt"
           },
           {
-            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
-            "label": "Receipt → Application Recovery Actions",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Receipt → Assistant Coverage Topics",
+            "pageKey": "receipt"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Receipt → Association Contact Details",
             "pageKey": "receipt"
           },
           {
@@ -18910,13 +19850,18 @@
             "pageKey": "resume"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Resume → App Menu",
+            "source": "src/components/demo/ApplicantMockOutbox.tsx",
+            "label": "Resume → Applicant Mock Outbox",
             "pageKey": "resume"
           },
           {
-            "source": "src/components/demo/ApplicantMockOutbox.tsx",
-            "label": "Resume → Applicant Mock Outbox",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Resume → Assistant Coverage Topics",
+            "pageKey": "resume"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Resume → Association Contact Details",
             "pageKey": "resume"
           },
           {
@@ -18955,13 +19900,18 @@
             "pageKey": "resume-code"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Resume Code → App Menu",
+            "source": "src/components/demo/ApplicantMockOutbox.tsx",
+            "label": "Resume Code → Applicant Mock Outbox",
             "pageKey": "resume-code"
           },
           {
-            "source": "src/components/demo/ApplicantMockOutbox.tsx",
-            "label": "Resume Code → Applicant Mock Outbox",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Resume Code → Assistant Coverage Topics",
+            "pageKey": "resume-code"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Resume Code → Association Contact Details",
             "pageKey": "resume-code"
           },
           {
@@ -19000,8 +19950,13 @@
             "pageKey": "resume-method"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Resume Method → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Resume Method → Assistant Coverage Topics",
+            "pageKey": "resume-method"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Resume Method → Association Contact Details",
             "pageKey": "resume-method"
           },
           {
@@ -19035,8 +19990,13 @@
             "pageKey": "review"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Review → App Menu",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Review → Assistant Coverage Topics",
+            "pageKey": "review"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Review → Association Contact Details",
             "pageKey": "review"
           },
           {
@@ -19047,6 +20007,11 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Review → Field Renderer",
+            "pageKey": "review"
+          },
+          {
+            "source": "src/components/content/InlineContentLinks.tsx",
+            "label": "Review → Inline Content Links",
             "pageKey": "review"
           },
           {
@@ -19075,13 +20040,18 @@
             "pageKey": "session-expired"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Session Expired → App Menu",
+            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
+            "label": "Session Expired → Application Recovery Actions",
             "pageKey": "session-expired"
           },
           {
-            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
-            "label": "Session Expired → Application Recovery Actions",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Session Expired → Assistant Coverage Topics",
+            "pageKey": "session-expired"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Session Expired → Association Contact Details",
             "pageKey": "session-expired"
           },
           {
@@ -19120,13 +20090,18 @@
             "pageKey": "technical-error"
           },
           {
-            "source": "src/components/layout/AppMenu.tsx",
-            "label": "Technical Error → App Menu",
+            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
+            "label": "Technical Error → Application Recovery Actions",
             "pageKey": "technical-error"
           },
           {
-            "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
-            "label": "Technical Error → Application Recovery Actions",
+            "source": "src/components/layout/AssistantCoverageTopics.tsx",
+            "label": "Technical Error → Assistant Coverage Topics",
+            "pageKey": "technical-error"
+          },
+          {
+            "source": "src/components/layout/AssociationContactDetails.tsx",
+            "label": "Technical Error → Association Contact Details",
             "pageKey": "technical-error"
           },
           {
@@ -19171,144 +20146,9 @@
       }
     },
     {
-      "id": "component-page-help",
-      "key": "component-page-help",
-      "position": 107,
-      "displayId": 276510371729188,
-      "providedBy": null,
-      "sourceReference": "src/components/content/PageHelp.tsx",
-      "definition": {
-        "name": "PageHelp",
-        "section": "Components / Content and data display / Help and support",
-        "description": "Shared page-help topics with chip selection and one active drawer; content is supplied.",
-        "displayName": "Page help",
-        "storyId": "components-content-and-data-display-help-and-support-page-help--multiple-topics",
-        "source": "src/components/content/PageHelp.tsx",
-        "role": "shared-piece",
-        "contains": [
-          "component-page-help-chips",
-          "component-page-help-drawer"
-        ],
-        "parts": [],
-        "usages": [
-          {
-            "source": "src/pages/Beneficiary.tsx",
-            "label": "Beneficiary → Beneficiary",
-            "pageKey": "beneficiary"
-          },
-          {
-            "source": "src/pages/Membership.tsx",
-            "label": "Membership → Membership",
-            "pageKey": "membership"
-          },
-          {
-            "source": "src/pages/Payment.tsx",
-            "label": "Payment → Payment",
-            "pageKey": "payment"
-          }
-        ],
-        "examples": [
-          {
-            "label": "Page help",
-            "storyId": "components-content-and-data-display-help-and-support-page-help--multiple-topics",
-            "section": "Components / Content and data display / Help and support"
-          },
-          {
-            "label": "Beneficiary",
-            "storyId": "pages-beneficiary-whole-page--empty",
-            "section": "Components / Pages / Beneficiary / Whole page",
-            "pageKey": "beneficiary",
-            "position": 0
-          },
-          {
-            "label": "Membership",
-            "storyId": "pages-membership-whole-page--standard-membership",
-            "section": "Components / Pages / Membership / Whole page",
-            "pageKey": "membership",
-            "position": 0
-          },
-          {
-            "label": "Payment",
-            "storyId": "pages-payment-whole-page--empty",
-            "section": "Components / Pages / Payment / Whole page",
-            "pageKey": "payment",
-            "position": 0
-          }
-        ],
-        "storybookPath": "?path=/story/components-content-and-data-display-help-and-support-page-help--multiple-topics"
-      }
-    },
-    {
-      "id": "component-page-help-drawer",
-      "key": "component-page-help-drawer",
-      "position": 108,
-      "displayId": 233880166396402,
-      "providedBy": null,
-      "sourceReference": "src/components/content/PageHelpDrawer.tsx",
-      "definition": {
-        "name": "PageHelpDrawer",
-        "section": "Components / Feedback and overlays / Dialogs and drawers",
-        "description": "Shared help drawer using AppDrawer with a supplied title and content.",
-        "displayName": "Page help drawer",
-        "storyId": "components-feedback-and-overlays-dialogs-and-drawers-page-help-drawer--default",
-        "source": "src/components/content/PageHelpDrawer.tsx",
-        "role": "shared-piece",
-        "contains": [
-          "component-app-drawer"
-        ],
-        "parts": [],
-        "usages": [
-          {
-            "source": "src/components/content/PageHelp.tsx",
-            "label": "Beneficiary → Page Help",
-            "pageKey": "beneficiary"
-          },
-          {
-            "source": "src/components/content/PageHelp.tsx",
-            "label": "Membership → Page Help",
-            "pageKey": "membership"
-          },
-          {
-            "source": "src/components/content/PageHelp.tsx",
-            "label": "Payment → Page Help",
-            "pageKey": "payment"
-          }
-        ],
-        "examples": [
-          {
-            "label": "Page help drawer",
-            "storyId": "components-feedback-and-overlays-dialogs-and-drawers-page-help-drawer--default",
-            "section": "Components / Feedback and overlays / Dialogs and drawers"
-          },
-          {
-            "label": "Beneficiary",
-            "storyId": "pages-beneficiary-whole-page--empty",
-            "section": "Components / Pages / Beneficiary / Whole page",
-            "pageKey": "beneficiary",
-            "position": 0
-          },
-          {
-            "label": "Membership",
-            "storyId": "pages-membership-whole-page--standard-membership",
-            "section": "Components / Pages / Membership / Whole page",
-            "pageKey": "membership",
-            "position": 0
-          },
-          {
-            "label": "Payment",
-            "storyId": "pages-payment-whole-page--empty",
-            "section": "Components / Pages / Payment / Whole page",
-            "pageKey": "payment",
-            "position": 0
-          }
-        ],
-        "storybookPath": "?path=/story/components-feedback-and-overlays-dialogs-and-drawers-page-help-drawer--default"
-      }
-    },
-    {
       "id": "component-information-alert",
       "key": "component-information-alert",
-      "position": 109,
+      "position": 108,
       "displayId": 190676956567188,
       "providedBy": null,
       "sourceReference": "src/components/feedback/InformationAlert.tsx",

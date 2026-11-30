@@ -1,10 +1,10 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
-import { getDatabase } from '@netlify/database';
 import { templateEditor } from '../../scripts/template-editor.mjs';
 import { createApplicantSaves } from '../../scripts/applicant-saves.mjs';
 import { connectPortalDatabase, digest, inTransaction, verifyPassword } from '../../scripts/portal-db.mjs';
+import { canonicalSiteKey } from '../../src/domain/siteIdentity.mjs';
 
 export const config = { path: '/api/portal/*' };
 const reply = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -229,6 +229,7 @@ export function createPortalHandler(db) {
         if (request.headers.has('origin') && request.headers.get('origin') !== url.origin) fail(403, 'Use this portal to submit requests.');
         if (!request.headers.get('content-type')?.startsWith('application/json')) fail(415, 'Send a JSON request.');
         body = await request.json().catch(() => fail(400, 'Invalid JSON request.'));
+        if (typeof body?.siteKey === 'string') body.siteKey = canonicalSiteKey(body.siteKey);
         if (!body || typeof body !== 'object' || Array.isArray(body)) fail(400, 'Send a JSON object.');
       }
       if (path === '/session') return await session(db, request, body, url);
@@ -263,11 +264,13 @@ export function createPortalHandler(db) {
 let handler;
 export default async request => {
   if (!handler) {
+    if (!process.env.DATABASE_URL && !process.env.NETLIFY_DB_URL) {
+      return reply({ error: 'Portal database connection is not configured.' }, 503);
+    }
     try {
-      const pool = process.env.DATABASE_URL ? connectPortalDatabase() : getDatabase().pool;
-      handler = createPortalHandler(pool);
+      handler = createPortalHandler(connectPortalDatabase());
     } catch (error) {
-      if (error.name !== 'MissingDatabaseConnectionError') console.error('Portal database initialization failed', error.name);
+      console.error('Portal database initialization failed', error.name);
       return reply({ error: 'Portal database connection is not configured.' }, 503);
     }
   }

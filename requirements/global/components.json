@@ -16,6 +16,7 @@
         "AppHeader",
         "AppSnackbar",
         "CookieDialog",
+        "InactivityHelpChat",
         "OfflineBanner"
       ]
     },
@@ -49,7 +50,6 @@
         "AppDrawer",
         "Button",
         "HowApplyingWorksPanel",
-        "Link",
         "QuickDecisionExplainer"
       ]
     },
@@ -95,6 +95,29 @@
       "contains": [
         "AppModal",
         "Button"
+      ]
+    },
+    {
+      "name": "InactivityHelpChat",
+      "description": "Persistent Virtual Application Assistant with page-specific topics, distinct coverage and eligibility guides, and association support. The nonmodal chat opens on request or after the effective Site’s inactivity delay.",
+      "displayName": "Virtual Application Assistant",
+      "registration": {
+        "source": "src/components/layout/InactivityHelpChat.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content and data display / Help and support",
+        "storyId": "layout-inactivity-help-chat--representative-chat",
+        "examples": [
+          {
+            "key": "specialist-scheduling",
+            "label": "Specialist scheduling",
+            "storyId": "layout-inactivity-help-chat--specialist-scheduling"
+          }
+        ]
+      },
+      "contains": [
+        "Button",
+        "PageHelpChips",
+        "PageTitle"
       ]
     },
     {
@@ -145,7 +168,7 @@
         "PageHeader",
         "PageNav",
         "PageShell",
-        "PageTransitionSkeleton",
+        "LoadingSpinner",
         "ProgressSavedSnackbar",
         "ProgressStep"
       ],
@@ -498,6 +521,7 @@
         "EstimatedRate",
         "FeaturedBadge",
         "FieldGrid",
+        "LoadingSpinner",
         "ProductCard",
         "ProductCostBreakdown",
         "QuickDecisionInfoBox"
@@ -866,7 +890,6 @@
         "storyId": "coverage-commerce-howapplyingworkspanel--page-variant"
       },
       "contains": [
-        "AppDrawer",
         "ApplicationPreview",
         "ApplicationReviewDrawerContent",
         "QuickDecisionExplainer"
@@ -1077,7 +1100,7 @@
     },
     {
       "name": "QuickDecisionExplainer",
-      "description": "Explains the QuickDecision process and possible outcomes.",
+      "description": "Explains the QuickDecision℠ process and possible outcomes.",
       "displayName": "Quick decision explainer",
       "registration": {
         "source": "src/components/content/QuickDecisionExplainer.tsx",
@@ -1091,7 +1114,7 @@
     },
     {
       "name": "QuickDecisionIndicator",
-      "description": "Marks coverages that support QuickDecision with the configured client icon.",
+      "description": "Marks coverages that support QuickDecision℠ with the configured client icon.",
       "displayName": "Quick decision indicator",
       "registration": {
         "source": "src/components/coverage/QuickDecisionIndicator.tsx",
@@ -1103,7 +1126,7 @@
     },
     {
       "name": "QuickDecisionInfoBox",
-      "description": "Shared product-driven QuickDecision information notice with disclosure controls and optional one-second reveal attention; honors reduced motion and configured artwork.",
+      "description": "Shared product-driven QuickDecision℠ information notice with disclosure controls and optional one-second reveal attention; honors reduced motion and configured artwork.",
       "displayName": "Quick decision info box",
       "registration": {
         "source": "src/components/content/QuickDecisionInfoBox.tsx",
@@ -1280,14 +1303,18 @@
       "contains": []
     },
     {
-      "name": "PageTransitionSkeleton",
-      "description": "Shows loading placeholders while a submission or page is pending.",
-      "displayName": "Page transition skeleton",
+      "name": "LoadingSpinner",
+      "description": "Shows the insurer logo at its original size with gentle vertical motion during page, form and workspace loading. Supports optional status text, timed messages and a spinner for inline progress.",
+      "displayName": "Loading indicator",
       "registration": {
-        "source": "src/components/feedback/PageTransitionSkeleton.tsx",
+        "source": "src/components/feedback/LoadingSpinner.tsx",
         "role": "shared-piece",
         "section": "Components / Feedback and overlays / Loading and processing",
-        "storyId": "feedback-pagetransitionskeleton--with-message"
+        "storyId": "feedback-loadingspinner--home",
+        "examples": [
+          { "key": "page", "label": "Page loading", "storyId": "feedback-loadingspinner--page" },
+          { "key": "coverage", "label": "Coverage", "storyId": "feedback-loadingspinner--coverage" }
+        ]
       },
       "contains": []
     },
@@ -1481,7 +1508,7 @@
     },
     {
       "name": "SectionDivider",
-      "description": "Labels field-group sections with the wrapping, uppercase theme label. Titled and untitled groups share a rounded FieldGroup surface with white inputs and increased section spacing.",
+      "description": "Labels field-group sections with compact caption text that uses the full space between the divider lines. Titled and untitled groups share a rounded FieldGroup surface with white inputs and increased section spacing.",
       "displayName": "Section divider",
       "registration": {
         "source": "src/components/layout/SectionDivider.tsx",
@@ -1501,7 +1528,7 @@
     },
     {
       "name": "AppDrawer",
-      "description": "Displays supporting content in a drawer with a close action.",
+      "description": "Shows a bottom sheet on smaller screens and a side drawer on larger screens. Its header provides a Back action for linked views and Close for the whole drawer.",
       "displayName": "Drawer",
       "registration": {
         "source": "src/components/layout/AppDrawer.tsx",
@@ -1509,7 +1536,7 @@
         "section": "Components / Feedback and overlays / Dialogs and drawers / Containers",
         "storyId": "overlays-appdrawer--default"
       },
-      "contains": []
+      "contains": ["PageTitle"]
     },
     {
       "name": "AppModal",
@@ -1839,35 +1866,6 @@
         }
       },
       "contains": []
-    },
-    {
-      "name": "PageHelp",
-      "displayName": "Page help",
-      "description": "Shared page-help topics with chip selection and one active drawer; content is supplied.",
-      "registration": {
-        "source": "src/components/content/PageHelp.tsx",
-        "role": "shared-piece",
-        "section": "Components / Content and data display / Help and support",
-        "storyId": "components-content-and-data-display-help-and-support-page-help--multiple-topics"
-      },
-      "contains": [
-        "PageHelpChips",
-        "PageHelpDrawer"
-      ]
-    },
-    {
-      "name": "PageHelpDrawer",
-      "displayName": "Page help drawer",
-      "description": "Shared help drawer using AppDrawer with a supplied title and content.",
-      "registration": {
-        "source": "src/components/content/PageHelpDrawer.tsx",
-        "role": "shared-piece",
-        "section": "Components / Feedback and overlays / Dialogs and drawers",
-        "storyId": "components-feedback-and-overlays-dialogs-and-drawers-page-help-drawer--default"
-      },
-      "contains": [
-        "AppDrawer"
-      ]
     },
     {
       "name": "InformationAlert",

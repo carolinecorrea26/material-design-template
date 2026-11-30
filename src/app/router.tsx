@@ -92,7 +92,7 @@ export const router = createRouter(
             <PageComponent />
           </InternalPageShell>
         ) : (
-          <AppShell variant={isSingleApplication ? "homepage" : variant} sessionActive={flow === 'application' && (type === 'form' || pageId === 'home' && getFormTemplate() === 'single')}>
+          <AppShell pageId={pageId} variant={isSingleApplication ? "homepage" : variant} sessionActive={flow === 'application' && (type === 'form' || pageId === 'home' && getFormTemplate() === 'single')}>
             {isSingleApplication ? <Home initialFormPageId={pageId} /> : <PageComponent />}
           </AppShell>
         ),
@@ -119,7 +119,8 @@ export const router = createRouter(
         { path: "applicant-admin", element: <ApplicantAdminWorkspace /> },
         { path: "tutorials", element: <TutorialsWorkspace /> },
         { path: "tutorials/:tutorialId", element: <TutorialsWorkspace /> },
-        { path: "site-builder", element: portalDatabaseEnabled ? <PortalBuilderWorkspace /> : <SiteBuilderWorkspace /> },
+        { path: "site-builder/browser-drafts", element: <SiteBuilderWorkspace browserDrafts /> },
+        { path: "site-builder", element: portalDatabaseEnabled ? <PortalBuilderWorkspace /> : <SiteBuilderWorkspace browserDrafts={!import.meta.env.VITE_MOCK_PLATFORM_ENABLED} /> },
         { path: "applications", element: <ApplicationsWorkspace /> },
         { path: "applications/:applicationId", element: <ApplicationsWorkspace /> },
         { path: "analytics", element: <AnalyticsWorkspace /> },

@@ -43,6 +43,7 @@ import PrintRounded from '@mui/icons-material/PrintRounded';
 import PrivacyTipRounded from '@mui/icons-material/PrivacyTipRounded';
 import SendRounded from '@mui/icons-material/SendRounded';
 import ShoppingCartRounded from '@mui/icons-material/ShoppingCartRounded';
+import SmartToyRounded from '@mui/icons-material/SmartToyRounded';
 import StarsRounded from '@mui/icons-material/StarsRounded';
 import SupervisorAccountRounded from '@mui/icons-material/SupervisorAccountRounded';
 import UndoRounded from '@mui/icons-material/UndoRounded';
@@ -50,7 +51,7 @@ import VerifiedUserRounded from '@mui/icons-material/VerifiedUserRounded';
 import WarningAmberRounded from '@mui/icons-material/WarningAmberRounded';
 
 export const applicantIcons = [
-  { Icon: AccessTimeRounded, name: "AccessTimeRounded", label: "AccessTimeRounded", sources: ["src/components/feedback/recoveryIcons.ts","src/components/layout/AppFooter.tsx","src/components/layout/AppMenu.tsx"] },
+  { Icon: AccessTimeRounded, name: "AccessTimeRounded", label: "AccessTimeRounded", sources: ["src/components/feedback/recoveryIcons.ts","src/components/layout/AppFooter.tsx","src/components/layout/AssociationContactDetails.tsx"] },
   { Icon: AccessibleRounded, name: "AccessibleRounded", label: "AccessibleRounded", sources: ["src/config/coverageCategories.ts"] },
   { Icon: AccountBalanceWalletRounded, name: "AccountBalanceWalletRounded", label: "AccountBalanceWalletRounded", sources: ["src/pages/Coverage.tsx"] },
   { Icon: AddCircleOutlineRounded, name: "AddCircleOutlineRounded", label: "AddCircleOutlineRounded", sources: ["src/components/beneficiary/BeneficiaryProductRecords.tsx","src/components/forms/DynamicList.tsx","src/pages/AdvisorSendConfirmation.tsx"] },
@@ -65,13 +66,13 @@ export const applicantIcons = [
   { Icon: ChatBubbleOutlineRounded, name: "ChatBubbleOutlineRounded", label: "ChatBubbleOutlineRounded", sources: ["src/components/layout/ClientHelpBanner.tsx"] },
   { Icon: CheckCircleRounded, name: "CheckCircleRounded", label: "CheckCircleRounded", sources: ["src/components/coverage/CoverageCart.tsx","src/components/feedback/recoveryIcons.ts","src/components/forms/fieldInputPresentation.tsx","src/components/navigation/ProgressStep.tsx","src/components/verification/MemberVerification.tsx","src/utils/mockEmail.ts"] },
   { Icon: CheckRounded, name: "CheckRounded", label: "CheckRounded", sources: ["src/components/forms/EligibilityFields.tsx","src/components/home/ApplicationPreview.tsx"] },
-  { Icon: CloseRounded, name: "CloseRounded", label: "CloseRounded", sources: ["src/components/coverage/CoverageCart.tsx","src/components/layout/AppDrawer.tsx","src/components/layout/AppMenu.tsx","src/components/layout/AppModal.tsx","src/components/layout/CookieDialog.tsx"] },
+  { Icon: CloseRounded, name: "CloseRounded", label: "CloseRounded", sources: ["src/components/coverage/CoverageCart.tsx","src/components/layout/AppDrawer.tsx","src/components/layout/AppModal.tsx","src/components/layout/CookieDialog.tsx","src/components/layout/InactivityHelpChat.tsx"] },
   { Icon: CreditCardOffRounded, name: "CreditCardOffRounded", label: "CreditCardOffRounded", sources: ["src/content/helpContent.tsx"] },
   { Icon: DeleteOutlineRounded, name: "DeleteOutlineRounded", label: "DeleteOutlineRounded", sources: ["src/components/coverage/CoverageCart.tsx","src/content/helpContent.tsx","src/utils/mockEmail.ts"] },
   { Icon: Diversity1Rounded, name: "Diversity1Rounded", label: "Diversity1Rounded", sources: ["src/config/coverageCategories.ts"] },
   { Icon: EditNotificationsRounded, name: "EditNotificationsRounded", label: "EditNotificationsRounded", sources: ["src/utils/mockEmail.ts"] },
   { Icon: EditRounded, name: "EditRounded", label: "EditRounded", sources: ["src/components/content/ApplicationDocumentPreview.tsx","src/components/coverage/CoverageCart.tsx","src/components/navigation/StepEditButton.tsx"] },
-  { Icon: EmailRounded, name: "EmailRounded", label: "EmailRounded", sources: ["src/components/layout/AppFooter.tsx","src/components/layout/AppMenu.tsx","src/components/layout/SiteSupport.tsx"] },
+  { Icon: EmailRounded, name: "EmailRounded", label: "EmailRounded", sources: ["src/components/layout/AppFooter.tsx","src/components/layout/AssociationContactDetails.tsx","src/components/layout/SiteSupport.tsx"] },
   { Icon: EscalatorWarningRounded, name: "EscalatorWarningRounded", label: "EscalatorWarningRounded", sources: ["src/config/formSectionTitle.ts"] },
   { Icon: FavoriteBorderRounded, name: "FavoriteBorderRounded", label: "FavoriteBorderRounded", sources: ["src/components/home/ApplicationPreview.tsx"] },
   { Icon: FileDownloadRounded, name: "FileDownloadRounded", label: "FileDownloadRounded", sources: ["src/components/receipt/ReceiptConfirmation.tsx"] },
@@ -79,7 +80,7 @@ export const applicantIcons = [
   { Icon: HomeRounded, name: "HomeRounded", label: "HomeRounded", sources: ["src/pages/ApplicationEditConfirmation.tsx"] },
   { Icon: InfoRounded, name: "InfoRounded", label: "InfoRounded", sources: ["src/components/coverage/CoverageCart.tsx","src/components/coverage/EstimatedRate.tsx","src/components/forms/fieldInputPresentation.tsx","src/content/helpContent.tsx"] },
   { Icon: InsertDriveFileRounded, name: "InsertDriveFileRounded", label: "InsertDriveFileRounded", sources: ["src/components/feedback/recoveryIcons.ts"] },
-  { Icon: LanguageRounded, name: "LanguageRounded", label: "LanguageRounded", sources: ["src/components/layout/AppFooter.tsx","src/components/layout/AppMenu.tsx","src/components/layout/SiteSupport.tsx"] },
+  { Icon: LanguageRounded, name: "LanguageRounded", label: "LanguageRounded", sources: ["src/components/layout/AppFooter.tsx","src/components/layout/AssociationContactDetails.tsx","src/components/layout/SiteSupport.tsx"] },
   { Icon: ListAltRounded, name: "ListAltRounded", label: "ListAltRounded", sources: ["src/components/layout/AppMenu.tsx"] },
   { Icon: LocalHospitalRounded, name: "LocalHospitalRounded", label: "LocalHospitalRounded", sources: ["src/config/coverageCategories.ts"] },
   { Icon: LockRounded, name: "LockRounded", label: "LockRounded", sources: ["src/components/forms/FieldRenderer.tsx","src/content/helpContent.tsx"] },
@@ -89,11 +90,12 @@ export const applicantIcons = [
   { Icon: PendingActionsRounded, name: "PendingActionsRounded", label: "PendingActionsRounded", sources: ["src/utils/mockEmail.ts"] },
   { Icon: PersonRounded, name: "PersonRounded", label: "PersonRounded", sources: ["src/config/formSectionTitle.ts"] },
   { Icon: PersonalInjuryRounded, name: "PersonalInjuryRounded", label: "PersonalInjuryRounded", sources: ["src/config/coverageCategories.ts"] },
-  { Icon: PhoneRounded, name: "PhoneRounded", label: "PhoneRounded", sources: ["src/components/layout/AppFooter.tsx","src/components/layout/AppMenu.tsx","src/components/layout/ClientHelpBanner.tsx","src/components/layout/SiteSupport.tsx"] },
+  { Icon: PhoneRounded, name: "PhoneRounded", label: "PhoneRounded", sources: ["src/components/layout/AppFooter.tsx","src/components/layout/AssociationContactDetails.tsx","src/components/layout/ClientHelpBanner.tsx","src/components/layout/SiteSupport.tsx"] },
   { Icon: PrintRounded, name: "PrintRounded", label: "PrintRounded", sources: ["src/components/content/PrintAction.tsx"] },
   { Icon: PrivacyTipRounded, name: "PrivacyTipRounded", label: "PrivacyTipRounded", sources: ["src/components/feedback/EmptyState.tsx","src/components/layout/AppMenu.tsx"] },
   { Icon: SendRounded, name: "SendRounded", label: "SendRounded", sources: ["src/components/layout/SendApplicationDialog.tsx","src/pages/AdvisorSendConfirmation.tsx","src/utils/mockEmail.ts"] },
   { Icon: ShoppingCartRounded, name: "ShoppingCartRounded", label: "ShoppingCartRounded", sources: ["src/components/coverage/CoverageCart.tsx","src/components/layout/AppHeader.tsx"] },
+  { Icon: SmartToyRounded, name: "SmartToyRounded", label: "SmartToyRounded", sources: ["src/components/layout/InactivityHelpChat.tsx"] },
   { Icon: StarsRounded, name: "StarsRounded", label: "StarsRounded", sources: ["src/components/coverage/FeaturedBadge.tsx"] },
   { Icon: SupervisorAccountRounded, name: "SupervisorAccountRounded", label: "SupervisorAccountRounded", sources: ["src/config/formSectionTitle.ts"] },
   { Icon: UndoRounded, name: "UndoRounded", label: "UndoRounded", sources: ["src/pages/ApplicationEditConfirmation.tsx"] },

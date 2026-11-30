@@ -3,6 +3,7 @@ import { advanceApplicationWorkflow } from '../services/applicantSaveService';
 import { portalDatabaseEnabled } from '../services/portalClient';
 import { getPrototypeLibrary } from "../domain/prototypeLibrary";
 import FormFieldDefinitions from '../components/forms/FormFieldDefinitions';
+import InlineContentLinks from "../components/content/InlineContentLinks";
 import { applicantHasSelectedCategory } from '../config/flowGates';
 import { configuredHealthQuestionnaire } from "../domain/configuredHealthQuestionnaire";
 import { attachPageAnalytics, emitPageAnalytics } from "../analytics/runtime";
@@ -48,7 +49,7 @@ import { generateFormDataUpToPage } from "../dev/utils/generateFormData";
 import { useApplicationSession } from "./ApplicationSessionContext";
 import { useSinglePageFlow } from "./SinglePageFlowContext";
 
-import PageTransitionSkeleton from "../components/feedback/PageTransitionSkeleton";
+import LoadingSpinner from "../components/feedback/LoadingSpinner";
 import ProgressSavedSnackbar from "../components/feedback/ProgressSavedSnackbar";
 import PageAlert from "../components/feedback/PageAlert";
 import { applicationRecovery } from '../content/applicationRecovery';
@@ -592,7 +593,7 @@ export default function FormRoutePage({
               <Breadcrumbs pageId={pageId} />
             </Box>
           )}
-          {isSubmitting && <PageTransitionSkeleton />}
+          {isSubmitting && <LoadingSpinner />}
           <Box hidden={isSubmitting}>
             {!noTitle && (
               <PageHeader
@@ -610,7 +611,7 @@ export default function FormRoutePage({
             {resolvedInfoNote && (
               <Box sx={{ mb: 2 }}>
                 <Alert severity="info" sx={{ width: "100%", whiteSpace: "pre-line" }}>
-                  {resolvedInfoNote}
+                  <InlineContentLinks text={resolvedInfoNote} />
                 </Alert>
               </Box>
             )}

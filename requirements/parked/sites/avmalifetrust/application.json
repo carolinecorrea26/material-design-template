@@ -1,5 +1,5 @@
 {
-  "site": "avma",
+  "site": "avmalifetrust",
   "records": {
     "configurationValues": [
       {
@@ -495,11 +495,11 @@
     ],
     "sites": [
       {
-        "id": "avma",
+        "id": "avmalifetrust",
         "hostingAssociationId": "avma",
-        "key": "avma",
-        "name": "AVMA Site",
-        "displayName": "AVMA Site",
+        "key": "avmalifetrust",
+        "name": "AVMA Life Trust",
+        "displayName": "AVMA Life Trust",
         "status": "active",
         "environment": "demo",
         "templateType": "multi",

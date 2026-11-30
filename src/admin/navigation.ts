@@ -13,6 +13,7 @@ import LibraryBooksRoundedIcon from "@mui/icons-material/LibraryBooksRounded";
 import AutoStoriesRoundedIcon from "@mui/icons-material/AutoStoriesRounded";
 import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded";
 import ConstructionRoundedIcon from "@mui/icons-material/ConstructionRounded";
+import DesignServicesRoundedIcon from "@mui/icons-material/DesignServicesRounded";
 import RocketLaunchRoundedIcon from "@mui/icons-material/RocketLaunchRounded";
 import ChangeCircleRoundedIcon from "@mui/icons-material/ChangeCircleRounded";
 import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded";
@@ -35,7 +36,7 @@ export const adminNavigation: AdminNavigationGroup[] = [
     { label: "Advisor Admin", path: "/admin-center/advisor-admin", icon: SupportAgentRoundedIcon },
   ] },
   { label: "SYSTEM", items: [
-    { label: "Template & Site Editor", path: "/admin-center/template-editor", icon: ConstructionRoundedIcon },
+    { label: "Template & Site Editor", path: "/admin-center/template-editor", icon: DesignServicesRoundedIcon },
     { label: "Portal Library", path: "/admin-center/library", icon: LibraryBooksRoundedIcon },
     { label: "Tutorials", path: "/admin-center/tutorials", icon: SchoolRoundedIcon },
     { label: "Storybook", path: getStorybookUrl(), icon: AutoStoriesRoundedIcon, external: true },
@@ -53,10 +54,9 @@ export const adminNavigation: AdminNavigationGroup[] = [
     { label: "Contentsquare", path: "/admin-center/contentsquare", icon: TrackChangesRoundedIcon },
   ] },
 ];
-const libraryNavigation = ['Portal Library', 'Storybook', 'Tutorials', 'Applicant Admin'];
-const siteNavigation = ['Sites', 'Site Builder'];
+const libraryNavigation = ['Portal Library', 'Storybook', 'Tutorials', 'Applicant Admin', 'Site Builder'];
 export const visibleAdminNavigation = (database = false, admin = false, mock = false) => adminNavigation
   .map(group => ({ ...group, items: group.items
-    .filter(item => libraryNavigation.includes(item.label) || (database || mock) && siteNavigation.includes(item.label) || database && (item.label === 'Applications' || admin && (item.masterAdminOnly || item.label === 'Template & Site Editor')))
+    .filter(item => libraryNavigation.includes(item.label) || (database || mock) && item.label === 'Sites' || database && (item.label === 'Applications' || admin && (item.masterAdminOnly || item.label === 'Template & Site Editor')))
     .map(item => database && item.masterAdminOnly ? { ...item, label: 'Portal users' } : item) }))
   .filter(group => group.items.length > 0);

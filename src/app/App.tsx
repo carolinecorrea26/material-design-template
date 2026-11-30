@@ -28,7 +28,7 @@ const theme = createAppTheme(client.theme, {
 
 export default function App() {
   useEffect(() => {
-    if (!import.meta.env.VITE_MOCK_PLATFORM_ENABLED) return;
+    if (!import.meta.env.VITE_MOCK_PLATFORM_ENABLED || getPrototypeLibrary()?.revision.startsWith('draft:builder:')) return;
     setAnalyticsSink(payload => { void mockRequest("/analytics/event", payload).catch(() => {}); });
     const track = () => {
       const page = getConfiguredPages().find(p => p.path === router.state.location.pathname && p.type !== 'internal');

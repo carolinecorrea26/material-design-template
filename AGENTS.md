@@ -39,6 +39,11 @@ This is an established architecture, not an open design question.
 
 ## Checks and reporting
 
+- For every project change, assign a separate read-only agent to review the
+  proposed diff against the fresh-start model before calling it complete. Give
+  the reviewer the change scope and verification results. Check ownership,
+  content and component reuse, and agreement across affected consumers. Resolve
+  actionable findings in the same change. Reuse relevant verification results.
 - Choose checks from the change's owner and affected behavior. For requirements
   edits, start with `npm run requirements:check`. Use `npm run catalog:check:source`
   to check authored contracts and bundle parity without analyzing every story or

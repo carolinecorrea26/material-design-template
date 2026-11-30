@@ -226,6 +226,78 @@
   "catalog": {
     "configurationDefinitions": [
       {
+        "id": "products.presentation.di-ltd.name",
+        "key": "products.presentation.di-ltd.name",
+        "position": 310,
+        "definition": {
+          "path": [
+            "products",
+            "presentation",
+            "di-ltd",
+            "name"
+          ],
+          "target": {
+            "kind": "product-presentation",
+            "productKey": "di-ltd",
+            "property": "name"
+          }
+        }
+      },
+      {
+        "id": "products.presentation.di-ltd-plus.name",
+        "key": "products.presentation.di-ltd-plus.name",
+        "position": 311,
+        "definition": {
+          "path": [
+            "products",
+            "presentation",
+            "di-ltd-plus",
+            "name"
+          ],
+          "target": {
+            "kind": "product-presentation",
+            "productKey": "di-ltd-plus",
+            "property": "name"
+          }
+        }
+      },
+      {
+        "id": "products.presentation.oo-professional.name",
+        "key": "products.presentation.oo-professional.name",
+        "position": 312,
+        "definition": {
+          "path": [
+            "products",
+            "presentation",
+            "oo-professional",
+            "name"
+          ],
+          "target": {
+            "kind": "product-presentation",
+            "productKey": "oo-professional",
+            "property": "name"
+          }
+        }
+      },
+      {
+        "id": "products.presentation.sh-critical-illness.name",
+        "key": "products.presentation.sh-critical-illness.name",
+        "position": 313,
+        "definition": {
+          "path": [
+            "products",
+            "presentation",
+            "sh-critical-illness",
+            "name"
+          ],
+          "target": {
+            "kind": "product-presentation",
+            "productKey": "sh-critical-illness",
+            "property": "name"
+          }
+        }
+      },
+      {
         "id": "coverages.categories",
         "key": "coverages.categories",
         "definition": {
@@ -7099,7 +7171,7 @@
         "providedBy": null,
         "sourceReference": "Global Coverage URL review November 16, 2026; shared runtime and confirmed user decisions",
         "parameter": "dprods",
-        "behavior": "Disables the listed products\u2019 Coverage amount dropdowns only when amt supplies one valid, unambiguous, currently permitted positive amount for that product/applicant. Missing, malformed, duplicate or unavailable amt values do not create a URL-driven lock. Fixed child benefits and other applicants validate independently. This does not select coverage, enable products or waive eligibility/amount limits. Explicit Site/product/applicant amount-lock configuration remains independent.",
+        "behavior": "Uses comma-separated G-numbers. Disables the listed products\u2019 Coverage amount dropdowns only when amt supplies one valid, unambiguous, currently permitted positive amount for that product/applicant. Missing, malformed, duplicate or unavailable amt values do not create a URL-driven lock. Fixed child benefits and other applicants validate independently. This does not select coverage, enable products or waive eligibility/amount limits. Explicit Site/product/applicant amount-lock configuration remains independent.",
         "status": "Migrated"
       },
       {
@@ -7169,7 +7241,7 @@
         "providedBy": null,
         "sourceReference": "src/content/docs/urlParameters.ts",
         "parameter": "association",
-        "behavior": "Resolves the value against enabled SiteAssociation records for the active Site; arbitrary strings are rejected.\nThe resolved Association supplies the membership attestation name and can supply the displayed logo when the Site enables Association branding.\nA missing or invalid required value produces a blocking validation state instead of choosing an arbitrary Association.",
+        "behavior": "Accepts a canonical Association ID, such as akron-bar-association, from the active Site’s enabled Association assignments; arbitrary strings are rejected.\nThe resolved Association supplies the membership attestation name and can supply the displayed logo when the Site enables Association branding.\nA missing or invalid required value produces a blocking validation state instead of choosing an arbitrary Association.",
         "status": "Migrated"
       },
       {
@@ -7355,15 +7427,6 @@
         "value": "ad"
       },
       {
-        "id": "category.Comma-separated values supported, e.g. li,di",
-        "key": "category.Comma-separated values supported, e.g. li,di",
-        "displayId": 265152748634764,
-        "providedBy": null,
-        "sourceReference": "src/content/docs/urlParameters.ts",
-        "urlParameterKey": "category",
-        "value": "Comma-separated values supported, e.g. li,di"
-      },
-      {
         "id": "categories.li",
         "key": "categories.li",
         "displayId": 63138301447256,
@@ -7409,15 +7472,6 @@
         "value": "ad"
       },
       {
-        "id": "categories.Comma-separated values supported, e.g. li,di",
-        "key": "categories.Comma-separated values supported, e.g. li,di",
-        "displayId": 166771037567180,
-        "providedBy": null,
-        "sourceReference": "src/content/docs/urlParameters.ts",
-        "urlParameterKey": "categories",
-        "value": "Comma-separated values supported, e.g. li,di"
-      },
-      {
         "id": "prods.G-0000-0",
         "key": "prods.G-0000-0",
         "displayId": 277726395218590,
@@ -7427,15 +7481,6 @@
         "value": "G-0000-0"
       },
       {
-        "id": "prods.Multiple products: comma-separated G-numbers",
-        "key": "prods.Multiple products: comma-separated G-numbers",
-        "displayId": 105273919989590,
-        "providedBy": null,
-        "sourceReference": "src/content/docs/urlParameters.ts",
-        "urlParameterKey": "prods",
-        "value": "Multiple products: comma-separated G-numbers"
-      },
-      {
         "id": "dprods.G-0000-0",
         "key": "dprods.G-0000-0",
         "displayId": 46903164618892,
@@ -7443,15 +7488,6 @@
         "sourceReference": "src/content/docs/urlParameters.ts",
         "urlParameterKey": "dprods",
         "value": "G-0000-0"
-      },
-      {
-        "id": "dprods.Multiple products: comma-separated G-numbers",
-        "key": "dprods.Multiple products: comma-separated G-numbers",
-        "displayId": 163471003374512,
-        "providedBy": null,
-        "sourceReference": "src/content/docs/urlParameters.ts",
-        "urlParameterKey": "dprods",
-        "value": "Multiple products: comma-separated G-numbers"
       },
       {
         "id": "featured_prod.G-0000-0",
@@ -7472,24 +7508,6 @@
         "value": "TRUE"
       },
       {
-        "id": "qt.\u2014",
-        "key": "qt.\u2014",
-        "displayId": 205221196034376,
-        "providedBy": null,
-        "sourceReference": "src/content/docs/urlParameters.ts",
-        "urlParameterKey": "qt",
-        "value": "\u2014"
-      },
-      {
-        "id": "pmt.\u2014",
-        "key": "pmt.\u2014",
-        "displayId": 220633988712614,
-        "providedBy": null,
-        "sourceReference": "src/content/docs/urlParameters.ts",
-        "urlParameterKey": "pmt",
-        "value": "\u2014"
-      },
-      {
         "id": "amt.G-0000-0_2000000",
         "key": "amt.G-0000-0_2000000",
         "displayId": 37885226661599,
@@ -7499,33 +7517,6 @@
         "value": "G-0000-0_2000000"
       },
       {
-        "id": "amt.Multiple product/amount pairs: comma-separated",
-        "key": "amt.Multiple product/amount pairs: comma-separated",
-        "displayId": 268260828440559,
-        "providedBy": null,
-        "sourceReference": "src/content/docs/urlParameters.ts",
-        "urlParameterKey": "amt",
-        "value": "Multiple product/amount pairs: comma-separated"
-      },
-      {
-        "id": "mrate.\u2014",
-        "key": "mrate.\u2014",
-        "displayId": 209701170515326,
-        "providedBy": null,
-        "sourceReference": "src/content/docs/urlParameters.ts",
-        "urlParameterKey": "mrate",
-        "value": "\u2014"
-      },
-      {
-        "id": "association.A canonical Association ID assigned to the active Site (for example, akron-bar-association).",
-        "key": "association.A canonical Association ID assigned to the active Site (for example, akron-bar-association).",
-        "displayId": 41429813431609,
-        "providedBy": null,
-        "sourceReference": "src/content/docs/urlParameters.ts",
-        "urlParameterKey": "association",
-        "value": "A canonical Association ID assigned to the active Site (for example, akron-bar-association)."
-      },
-      {
         "id": "campaign.abc",
         "key": "campaign.abc",
         "displayId": 277825661024355,
@@ -7533,15 +7524,6 @@
         "sourceReference": "src/content/docs/urlParameters.ts",
         "urlParameterKey": "campaign",
         "value": "abc"
-      },
-      {
-        "id": "nc.\u2014",
-        "key": "nc.\u2014",
-        "displayId": 123908698067978,
-        "providedBy": null,
-        "sourceReference": "src/content/docs/urlParameters.ts",
-        "urlParameterKey": "nc",
-        "value": "\u2014"
       },
       {
         "id": "URLClickedFrom.email",
@@ -8235,8 +8217,8 @@
         "key": "feature-health-flows",
         "definition": {
           "name": "Online medical questions + instant decisions",
-          "descriptionHtml": "Presents health questions on the pages that require them, based on the coverage and underwriting type selected, and returns an instant decision immediately after: Conditionally Approved, Unable to Offer, or Sent for Review. Simplified Issue and Tele-Supplemental (Life and Disability) present questions directly in the application; QuickDecision hands the applicant to a separate underwriting system to answer questions; Guaranteed Issue and non-underwritten products require none. Fully underwritten and Tele-Supplemental applications are always sent for review, even after answering questions online.",
-          "impactedAreasHtml": "Health question pages (Simplified Issue, Tele-Supplemental Life/Disability, QuickDecision, Chronic Illness Rider) and the Receipt page \u2014 determines what health questions an applicant sees and what decision they receive immediately after submitting."
+          "descriptionHtml": "Presents health questions on the pages that require them, based on the coverage and underwriting type selected, and returns an instant decision immediately after: Conditionally Approved, Unable to Offer, or Sent for Review. Simplified Issue and Tele-Supplemental (Life and Disability) present questions directly in the application; QuickDecision\u2120 hands the applicant to a separate underwriting system to answer questions; Guaranteed Issue and non-underwritten products require none. Fully underwritten and Tele-Supplemental applications are always sent for review, even after answering questions online.",
+          "impactedAreasHtml": "Health question pages (Simplified Issue, Tele-Supplemental Life/Disability, QuickDecision\u2120, Chronic Illness Rider) and the Receipt page \u2014 determines what health questions an applicant sees and what decision they receive immediately after submitting."
         },
         "position": 0,
         "displayId": 102508563315207,
@@ -8287,7 +8269,7 @@
         "key": "feature-coverage-brochure",
         "definition": {
           "name": "Coverage brochure panel",
-          "descriptionHtml": "Shows a brief description, amount range, and eligibility (who it&#x27;s available for) for each coverage category and product, with access to the full brochure/certificate for more detail, plus a QuickDecision callout for products eligible for an instant decision.",
+          "descriptionHtml": "Shows a brief description, amount range, and eligibility (who it&#x27;s available for) for each coverage category and product, with access to the full brochure/certificate for more detail, plus a QuickDecision\u2120 callout for products eligible for an instant decision.",
           "impactedAreasHtml": "Landing page (&quot;Your coverage options&quot;) and the application menu&#x27;s &quot;About Coverage&quot; option \u2014 lets prospective and in-progress applicants explore what&#x27;s available without starting or interrupting an application."
         },
         "position": 4,

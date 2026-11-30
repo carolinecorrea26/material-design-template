@@ -1,4 +1,4 @@
-import { getPagePath } from '../config/pages';
+import { getSitePagePrototypeUrl } from '../config/sitePrototype';
 import type { PageId } from '../types';
 import { mockRequest } from '../mock/client';
 import type { LibraryDraft } from '../domain/libraryDraft';
@@ -25,11 +25,13 @@ export const prototypeReleaseService = {
   cancel: (queueId: string) => mockRequest('/builder/cancel', { queueId }),
   rollback: (siteKey: string, releaseId: string, expectedHead: string) => mockRequest('/builder/rollback', { siteKey, releaseId, expectedHead }),
 };
-export function buildPreviewUrl(draft: LibraryDraft, environment?: 'uat' | 'production', page?: string) {
+export function buildPreviewUrl(draft: LibraryDraft, environment?: 'uat' | 'production', page?: string, browserDraftId?: string) {
   const source = draft.data.sites.find(s => s.key === draft.siteKey)!;
   const alias = draft.data.sites.find(s => s.legacyClientId === source.legacyClientId && !s.id.startsWith('build-site-'))?.key ?? draft.siteKey;
-  const url = new URL(page ? getPagePath(page as PageId) : '/', window.location.origin);
-  url.searchParams.set('site', alias); url.searchParams.set('buildSite', draft.siteKey); url.searchParams.set('template', source.templateType);
+  const url = new URL(getSitePagePrototypeUrl(alias, page ? page as PageId : 'home'));
+  url.searchParams.set('buildSite', draft.siteKey);
+  url.searchParams.set('template', source.templateType);
+  if (browserDraftId) url.searchParams.set('browserDraft', browserDraftId);
   if (environment) url.searchParams.set('environment', environment);
   if (page) url.searchParams.set('autofill', page);
   return url.toString();

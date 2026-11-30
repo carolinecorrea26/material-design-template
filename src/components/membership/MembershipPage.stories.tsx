@@ -5,7 +5,7 @@ import { readSharedCatalog, type SharedCatalog } from '../../persistence/sharedC
 const meta = { id: "pages-membership-whole-page",
   title: "Components/Pages/Membership/Whole page", component: Membership, loaders: [async () => ({ catalog: await readSharedCatalog() })], parameters: { layout: 'fullscreen' } } satisfies Meta<typeof Membership>;
 export default meta;
-const example = (membershipValue: string, membership?: ApplicationPageScenario['membership']): StoryObj => ({ render: (_args, context) => <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={{ capability: 'standard', membership, description: 'Fresh-start membership composition and outcome conditions. Synthetic configuration assignments and answers remain local to this example.', values: { membership: membershipValue } }}><Membership /></ApplicationPageExample> });
+const example = (membershipValue: string, membership?: ApplicationPageScenario['membership']): StoryObj => ({ render: (_args, context) => <ApplicationPageExample pageId="membership" key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={{ capability: 'standard', membership, description: 'Fresh-start membership composition and outcome conditions. Synthetic configuration assignments and answers remain local to this example.', values: { membership: membershipValue } }}><Membership /></ApplicationPageExample> });
 export const StandardMembership = example('');
 export const MemberConfirmed = example('yes');
 export const NotAMember = example('no');

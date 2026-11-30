@@ -5,7 +5,6 @@ import { useContext, useState, type ReactNode } from "react";
 import { Button, MenuItem, Stack, Table, TableBody, TableCell, TableHead, TablePagination, TableRow, TableSortLabel, TextField } from "@mui/material";
 import ResponsiveTableContainer from "./ResponsiveTableContainer";
 import ExpandableCell from "./ExpandableCell";
-import { downloadLibraryExport, type ExportRelation } from "../../services/libraryExport";
 
 export type BrowseColumn<T> = {
   id: string;
@@ -13,6 +12,7 @@ export type BrowseColumn<T> = {
   value: (row: T) => string;
   render?: (row: T) => ReactNode;
   filter?: boolean;
+  filterLabel?: string;
   /** Narrow choices to this parent filter and reset when the parent changes. */
   filterDependsOn?: string;
   /** Explicit categorical presentation; prose is always plain text by default. */
@@ -20,13 +20,13 @@ export type BrowseColumn<T> = {
   /** Explicit evidence gap, distinct from optional or inapplicable values. */
   missingDetails?: (row: T) => string | undefined;
   filterValues?: (row: T) => string[];
+  filterOptionLabel?: (value: string) => string;
   width?: number;
-  /** Keep long prose and lists compact without truncating search or exports. */
+  /** Keep long prose and lists compact without truncating search. */
   expandable?: boolean;
-  relations?: (row: T) => ExportRelation[];
 };
 
-type BrowseTableProps<T> = { initialFilters?: Record<string, string>; filterControls?: ReactNode; searchOnly?: boolean; stableFilterLayout?: boolean; hiddenColumns?: string[]; identityPosition?: 'first' | 'last'; tableName?: string; label: string; rows: T[]; columns: BrowseColumn<T>[]; rowKey: (row: T) => string; acceptUrlFilters?: boolean };
+type BrowseTableProps<T> = { wideLayout?: boolean; initialFilters?: Record<string, string>; filterControls?: ReactNode; searchOnly?: boolean; stableFilterLayout?: boolean; hiddenColumns?: string[]; identityPosition?: 'first' | 'last'; tableName?: string; label: string; rows: T[]; columns: BrowseColumn<T>[]; rowKey: (row: T) => string; acceptUrlFilters?: boolean };
 
 /** Reset local controls on navigation, including same-domain links and browser history. */
 export default function BrowseTable<T>(props: BrowseTableProps<T>) {
@@ -36,7 +36,7 @@ export default function BrowseTable<T>(props: BrowseTableProps<T>) {
 }
 
 /** Search/filter state belongs to one table, never every table on the destination page. */
-function BrowseTableView<T>({ initialFilters = {}, filterControls, searchOnly = false, stableFilterLayout = true, label, rows, columns: suppliedColumns, rowKey, tableName, hiddenColumns = [], identityPosition = 'last', acceptUrlFilters = true, urlSearch }: BrowseTableProps<T> & { urlSearch: string }) {
+function BrowseTableView<T>({ initialFilters = {}, filterControls, searchOnly = false, wideLayout = false, stableFilterLayout = true, label, rows, columns: suppliedColumns, rowKey, tableName, hiddenColumns = [], identityPosition = 'last', acceptUrlFilters = true, urlSearch }: BrowseTableProps<T> & { urlSearch: string }) {
   const identity = tableName ?? libraryTableNames[label] ?? label.toLowerCase().replaceAll(" ", "-");
   const columns = libraryColumns(identity, suppliedColumns, rowKey, identityPosition).filter(column => !hiddenColumns.includes(column.id));
   const incoming = new URLSearchParams(urlSearch);
@@ -61,18 +61,23 @@ function BrowseTableView<T>({ initialFilters = {}, filterControls, searchOnly = 
     } : undefined}>
       <TextField size="small" label={`Search ${label.toLowerCase()}`} value={query} onChange={(event) => { setQuery(event.target.value); setPage(0); }} sx={{ flex: "1 1 220px", maxWidth: 360 }} />
       {!searchOnly && filterControls}
-      {columns.filter((column) => !searchOnly && column.filter).map((column) => <TextField key={column.id} select size="small" label={column.label} slotProps={{ inputLabel: { shrink: true }, select: { displayEmpty: true } }} value={filters[column.id] ?? ""} onChange={(event) => { setFilters(Object.fromEntries(Object.entries({ ...filters, [column.id]: event.target.value }).filter(([id]) => !columns.some(c => c.id === id && c.filterDependsOn === column.id)))); setPage(0); }} sx={{ width: 180, flexShrink: 0 }}>
+      {columns.filter((column) => !searchOnly && column.filter).map((column) => <TextField key={column.id} select size="small" label={column.filterLabel ?? column.label} slotProps={{ inputLabel: { shrink: true }, select: { displayEmpty: true } }} value={filters[column.id] ?? ""} onChange={(event) => { setFilters(Object.fromEntries(Object.entries({ ...filters, [column.id]: event.target.value }).filter(([id]) => !columns.some(c => c.id === id && c.filterDependsOn === column.id)))); setPage(0); }} sx={{ width: 180, flexShrink: 0 }}>
         <MenuItem value="">All</MenuItem>
-        {[...new Set(rows.filter(row => { const parent = columns.find(c => c.id === column.filterDependsOn); return !parent || !filters[parent.id] || values(parent, row).includes(filters[parent.id]); }).flatMap((row) => values(column, row)))].sort().map((value) => <MenuItem key={value} value={value}>{value}</MenuItem>)}
+        {[...new Set(rows.filter(row => { const parent = columns.find(c => c.id === column.filterDependsOn); return !parent || !filters[parent.id] || values(parent, row).includes(filters[parent.id]); }).flatMap((row) => values(column, row)))].sort().map((value) => <MenuItem key={value} value={value}>{column.filterOptionLabel?.(value) ?? value}</MenuItem>)}
       </TextField>)}
       {(!searchOnly || query) && <Button size="small" variant="contained" color="primary" sx={{ ml: "auto", flexShrink: 0 }} disabled={!query && !Object.values(filters).some(Boolean)} onClick={() => { setQuery(""); setFilters({}); setPage(0); }}>{searchOnly ? "Clear search" : "Clear filters"}</Button>}
     </Stack>
-    <Stack direction="row" gap={1} useFlexGap flexWrap="wrap" aria-label={`${label} table actions`}>
-      <Button size="small" variant="outlined" onClick={() => downloadLibraryExport({ name: label, rows: filtered, columns }, "csv")}>Export CSV</Button>
-      <Button size="small" variant="outlined" onClick={() => downloadLibraryExport({ name: label, rows: filtered, columns }, "xml")}>Export XML</Button>
-    </Stack>
-    <ResponsiveTableContainer>
-      <Table size="small" aria-label={label} sx={{ tableLayout: "fixed", minWidth: widths.reduce((total, width) => total + width, 0) }}>
+    <ResponsiveTableContainer scrollLabel={wideLayout ? `${label} table scroll area` : undefined}>
+      <Table size="small" stickyHeader={wideLayout} aria-label={label} sx={{
+        tableLayout: "fixed", minWidth: widths.reduce((total, width) => total + width, 0),
+        ...(wideLayout && {
+          "& thead th": { whiteSpace: "nowrap", overflowWrap: "normal" },
+          "& tbody td": { whiteSpace: "pre-line", overflowWrap: "anywhere" },
+          "& th:first-of-type, & td:first-of-type": { position: "sticky", left: 0, zIndex: 1, bgcolor: "background.paper", borderRight: 1, borderRightColor: "divider" },
+          "& thead th:first-of-type": { zIndex: 3 },
+          "& tbody td:first-of-type": { fontWeight: 600 },
+        }),
+      }}>
         <colgroup>{columns.map((column, index) => <col key={column.id} style={{ width: widths[index] }} />)}</colgroup>
         <TableHead><TableRow>{columns.map((column) => <TableCell key={column.id} sortDirection={sort.id === column.id ? sort.direction : false}><TableSortLabel active={sort.id === column.id} direction={sort.id === column.id ? sort.direction : "asc"} onClick={() => { setSort({ id: column.id, direction: sort.id === column.id && sort.direction === "asc" ? "desc" : "asc" }); setPage(0); }}>{column.label}</TableSortLabel></TableCell>)}</TableRow></TableHead>
         <TableBody>{filtered.slice(activePage * pageSize, (activePage + 1) * pageSize).map((row) => <TableRow key={rowKey(row)}>{columns.map((column) => {

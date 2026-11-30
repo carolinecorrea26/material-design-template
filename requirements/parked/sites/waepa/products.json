@@ -1892,7 +1892,68 @@
       }
     ],
     "riderAmountRules": [],
-    "benefitCaps": [],
+    "benefitCaps": [
+      {
+        "id": "{{site}}.li-group-term.mcr-amount.member.age-cap.0",
+        "key": "{{site}}.li-group-term.mcr-amount.member.age-cap.0",
+        "displayId": 217064910951644,
+        "providedBy": null,
+        "sourceReference": "Main!H379",
+        "aggregateLimitKey": "{{site}}.li-group-term.mcr-amount.member.age-cap",
+        "minimumAgeYears": 60,
+        "maximumAgeYears": 64,
+        "maximum": 1200000,
+        "selfEmployedLessThanYears": null,
+        "requiredWaitingPeriod": null,
+        "requiredBenefitPeriod": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-group-term.mcr-amount.member.age-cap.1",
+        "key": "{{site}}.li-group-term.mcr-amount.member.age-cap.1",
+        "displayId": 218164422579855,
+        "providedBy": null,
+        "sourceReference": "Main!H379",
+        "aggregateLimitKey": "{{site}}.li-group-term.mcr-amount.member.age-cap",
+        "minimumAgeYears": 65,
+        "maximumAgeYears": null,
+        "maximum": 550000,
+        "selfEmployedLessThanYears": null,
+        "requiredWaitingPeriod": null,
+        "requiredBenefitPeriod": null,
+        "position": 1
+      },
+      {
+        "id": "{{site}}.li-group-term.mcr-amount.spouse.age-cap.0",
+        "key": "{{site}}.li-group-term.mcr-amount.spouse.age-cap.0",
+        "displayId": 38046973251017,
+        "providedBy": null,
+        "sourceReference": "Main!I379",
+        "aggregateLimitKey": "{{site}}.li-group-term.mcr-amount.spouse.age-cap",
+        "minimumAgeYears": 60,
+        "maximumAgeYears": 64,
+        "maximum": 500000,
+        "selfEmployedLessThanYears": null,
+        "requiredWaitingPeriod": null,
+        "requiredBenefitPeriod": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-group-term.mcr-amount.spouse.age-cap.1",
+        "key": "{{site}}.li-group-term.mcr-amount.spouse.age-cap.1",
+        "displayId": 36947461622806,
+        "providedBy": null,
+        "sourceReference": "Main!I379",
+        "aggregateLimitKey": "{{site}}.li-group-term.mcr-amount.spouse.age-cap",
+        "minimumAgeYears": 65,
+        "maximumAgeYears": null,
+        "maximum": 275000,
+        "selfEmployedLessThanYears": null,
+        "requiredWaitingPeriod": null,
+        "requiredBenefitPeriod": null,
+        "position": 1
+      }
+    ],
     "coverageAmountPatterns": [
       {
         "id": "waepa.li-group-term.amount.1",

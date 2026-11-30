@@ -5,6 +5,7 @@ import { isBenefitPolicy } from "./benefitPolicy";
 export type AggregateInspectionRow = {
   key: string; siteKey: string; hostingAssociationKey: string; category: string;
   applicants: string; maximum: string; included: string[]; excluded: string[];
+  productKeys: string[];
   notes: string[]; sources: string[];
 };
 const money = (amount: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
@@ -24,13 +25,17 @@ export function inspectSiteAggregates(site: EffectiveSite): AggregateInspectionR
   const row = (key: string, category: string, productKeys: string[], applicants: string, maximum: string, notes: string[], sources: string[]): AggregateInspectionRow => {
     validateProducts(productKeys);
     return { key, siteKey: site.siteKey, hostingAssociationKey: site.hostingAssociationKey, category, applicants, maximum,
-      included: productKeys.map(label), excluded: products.filter(product => product.catalog?.value.categoryKey === category && !productKeys.includes(product.productKey)).map(product => label(product.productKey)), notes, sources: [...new Set(sources)] };
+      productKeys, included: productKeys.map(label), excluded: products.filter(product => product.catalog?.value.categoryKey === category && !productKeys.includes(product.productKey)).map(product => label(product.productKey)), notes, sources: [...new Set(sources)] };
   };
   const result: AggregateInspectionRow[] = [];
   const lifeParticipation = resolveLifeAggregateParticipation(site);
   if (lifeParticipation === 'unresolved') throw new Error(`Invalid life aggregate participation: ${site.siteKey}`);
   if (lifeParticipation === 'individual-only' && products.some(product => product.catalog?.value.categoryKey === 'LI')) {
-    result.push(row(`${site.siteKey}.LI.individual-only`, 'LI', [], 'Per applicant', 'Individual product limits only', ['No combined Life aggregate applies.'], site.configuration.lifeAggregateParticipation.flatMap(policy => policy.provenance.flatMap(source => source.sourceReference ? [source.sourceReference] : []))));
+    const policies = site.configuration.lifeAggregateParticipation;
+    const provisional = policies.some(({ value }) => value && typeof value === "object" && "provisional" in value && value.provisional === true);
+    result.push(row(`${site.siteKey}.LI.individual-only`, 'LI', [], 'Per applicant', 'Individual product limits only',
+      provisional ? ['Aggregate participation is provisional.'] : ['No combined Life aggregate applies.'],
+      policies.flatMap(policy => policy.provenance.flatMap(source => source.sourceReference ? [source.sourceReference] : []))));
   }
   if (site.configuration.lifeAggregates.length > 1) throw new Error(`Ambiguous life aggregate policy: ${site.siteKey}`);
   for (const policy of site.configuration.lifeAggregates) {
@@ -71,7 +76,7 @@ export function inspectSiteAggregates(site: EffectiveSite): AggregateInspectionR
   result.push(...[...groups.values()].map(group => group.row));
   for (const category of ["LI", "DI"]) {
     if (!result.some(item => item.category === category) && products.some(product => product.catalog?.value.categoryKey === category)) {
-      result.push({ key: `${site.siteKey}.${category}.pending`, siteKey: site.siteKey, hostingAssociationKey: site.hostingAssociationKey, category, applicants: "—", maximum: "Not yet migrated", included: [], excluded: [], notes: ["No reviewed aggregate policy is recorded. Individual product limits are separate."], sources: [] });
+      result.push({ key: `${site.siteKey}.${category}.pending`, siteKey: site.siteKey, hostingAssociationKey: site.hostingAssociationKey, category, applicants: "—", maximum: "Not yet migrated", productKeys: [], included: [], excluded: [], notes: ["No reviewed aggregate policy is recorded. Individual product limits are separate."], sources: [] });
     }
   }
   return result;

@@ -1,26 +1,17 @@
-/** Internal Library terminology; applicant-facing copy and stored keys stay intact. */
-export const libraryApplicantLabels = {
-  member: "Member",
-  spouse: "Spouse",
-  child: "Child",
-} as const;
+import library from "../../../../requirements/global/admin/library.json";
 
-type LibraryApplicant = keyof typeof libraryApplicantLabels;
-export const libraryApplicantAliases: Record<string, LibraryApplicant> = {
-  member: "member", self: "member", you: "member",
-  spouse: "spouse", "your spouse": "spouse",
-  child: "child", children: "child", "child(ren)": "child",
-  "your child": "child", "your children": "child", "your child(ren)": "child",
-};
+type LibraryApplicant = keyof typeof library.applicants;
+const applicants = Object.entries(library.applicants) as [LibraryApplicant, (typeof library.applicants)[LibraryApplicant]][];
+const aliases = new Map(applicants.flatMap(([key, definition]) => [key, ...definition.aliases].map(alias => [alias, definition.label] as const)));
 
+/** Review labels use the template’s role names alongside applicant-facing wording. */
 export function libraryApplicantLabel(value: string): string | undefined {
-  const key = libraryApplicantAliases[value.trim().toLowerCase()];
-  return key ? libraryApplicantLabels[key] : undefined;
+  return aliases.get(value.trim().toLowerCase());
 }
 
-const aliases = Object.keys(libraryApplicantAliases).sort((a, b) => b.length - a.length)
+const terms = [...aliases.keys()].sort((a, b) => b.length - a.length)
   .map(alias => alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-const applicantTerms = new RegExp(`(?<![\\w-])(?:${aliases.join("|")})(?![\\w-])`, "gi");
+const applicantTerms = new RegExp(`(?<![\\w-])(?:${terms.join("|")})(?![\\w-])`, "gi");
 
 /** Normalize descriptive headings without rewriting field IDs embedded in them. */
 export function libraryApplicantText(value: string): string {

@@ -1,4 +1,9 @@
 {
+  "home.startup-messages": [
+    "Loading your insurance application...",
+    "Coverage underwritten by {{insurer}}...",
+    "Just a moment..."
+  ],
   "home.hero.tagline": "{{clientAcronym}} Member Insurance",
   "home.hero.title": "Coverage for what matters most.",
   "home.hero.description": "Discover insurance options available exclusively to {{clientAcronym}} members. Compare coverage, see your estimated rate, and apply online with ease.",

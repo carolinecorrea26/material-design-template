@@ -2,10 +2,11 @@ import { canonicalSiteKey } from '../../../domain/siteIdentity.mjs';
 import { useEffect, useState } from "react";
 import { readLibraryIdentities } from "../../../services/libraryCatalogService";
 import type { AssociationEntity, Site } from "../../../persistence/types";
-import { Alert, Autocomplete, Button, Paper, TextField, Typography } from "@mui/material";
+import { Alert, Autocomplete, Button, ListSubheader, Paper, TextField, Typography } from "@mui/material";
 import { useSearchParams } from "react-router-dom";
 import { getSite, siteEntities, type SiteId } from "../../../data";
 import { usePortalUser } from '../../../admin/AccountContext';
+import library from '../../../../requirements/global/admin/library.json';
 
 export type LibrarySelection = SiteId | "all";
 export function getLibrarySelection(search: URLSearchParams): LibrarySelection {
@@ -14,7 +15,7 @@ export function getLibrarySelection(search: URLSearchParams): LibrarySelection {
   if (search.get("scope") === "global" || !requested || requested === "all" || (!getSite(requested) && !/^[a-z][a-z0-9-]{2,79}$/.test(requested))) return "all";
   return requested;
 }
-export function useLibrarySelection(): [LibrarySelection, (selection: LibrarySelection) => void] {
+export function useLibrarySelection(preserveView = false): [LibrarySelection, (selection: LibrarySelection) => void] {
   const [search, setSearch] = useSearchParams();
   const user = usePortalUser();
   const requestedSelection = getLibrarySelection(search);
@@ -25,7 +26,12 @@ export function useLibrarySelection(): [LibrarySelection, (selection: LibrarySel
       const next = new URLSearchParams(previous); next.set('site', canonicalSiteKey(requested)); return next;
     }, { replace: true });
   }, [search, setSearch]);
-  return [selection, nextSelection => setSearch(new URLSearchParams({ site: nextSelection }), { replace: true })];
+  return [selection, nextSelection => {
+    const next = new URLSearchParams({ site: nextSelection });
+    const view = search.get("view");
+    if (preserveView && view) next.set("view", view);
+    setSearch(next, { replace: true });
+  }];
 }
 /** A concrete Site is required by legacy effective inspectors; All inspectors
  * read their complete catalogs and do not use this fallback as their inventory. */
@@ -48,16 +54,23 @@ export default function LibrarySiteSelector({ siteId, onChange }: { siteId: Libr
   if (!catalog) return <Typography role="status">Loading Site identities…</Typography>;
   const { sites, associationEntities } = catalog;
   const visibleSites = user?.roleKey === 'account-manager' ? sites.filter(site => user.siteKeys.includes(site.key)) : sites;
-  const options = [{ id: "all", label: "Global template", group: "Global template" }, ...visibleSites.map(site => {
-    const client = associationEntities.find(c => c.id === site.hostingAssociationId);
-    const hostingAssociationKey = client?.key;
-    return { id: site.key, label: `${client?.acronym ?? site.hostingAssociationId} · ${site.key}${site.key === hostingAssociationKey ? '' : ` · ${site.name}`}`, group: client?.acronym ?? site.hostingAssociationId };
-  }).sort((a, b) => a.group.localeCompare(b.group) || a.id.localeCompare(b.id))];
+  const associations = new Map(associationEntities.map(association => [association.id, association]));
+  const groupLabel = (group: string) => group === 'all' ? library.labels.globalTemplate : associations.get(group)?.acronym ?? group;
+  const siteCounts = new Map<string, number>();
+  for (const site of visibleSites) siteCounts.set(site.hostingAssociationId, (siteCounts.get(site.hostingAssociationId) ?? 0) + 1);
+  const options = [{ id: "all", label: library.labels.globalTemplate, group: "all" }, ...visibleSites.map(site => {
+    const group = site.hostingAssociationId;
+    const showName = siteCounts.get(group)! > 1 || site.key !== associations.get(group)?.key;
+    const label = [groupLabel(group), site.key, showName && (site.displayName || site.name)].filter(Boolean).join(" · ");
+    return { id: site.key, label, group };
+  }).sort((a, b) => groupLabel(a.group).localeCompare(groupLabel(b.group)) || a.group.localeCompare(b.group) || a.id.localeCompare(b.id))];
   const selected = options.find(option => option.id === siteId);
   if (!selected) return <Alert severity="error">The selected Site is unavailable in the stored catalog.<Button onClick={() => onChange('all')}>Show all Sites</Button></Alert>;
   return <Paper component="section" aria-label="Site scope selector" variant="outlined" sx={{ p: 2 }}>
     <Typography variant="subtitle2">Effective Site scope</Typography>
     <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>Browse shared definitions or choose a Site to see its effective configuration.</Typography>
-    <Autocomplete options={options} value={selected} disableClearable groupBy={option => option.group} getOptionLabel={option => option.label} isOptionEqualToValue={(a, b) => a.id === b.id} onChange={(_, option) => onChange(option.id)} sx={{ maxWidth: 640 }} renderInput={params => <TextField {...params} label="Search sites by association or Site name" placeholder="Search by association or Site name" />} />
+    <Autocomplete options={options} value={selected} disableClearable groupBy={option => option.group}
+      renderGroup={({ key, group, children }) => <li key={key}><ListSubheader component="div">{groupLabel(group)}</ListSubheader><ul style={{ padding: 0 }}>{children}</ul></li>}
+      getOptionLabel={option => option.label} isOptionEqualToValue={(a, b) => a.id === b.id} onChange={(_, option) => onChange(option.id)} sx={{ maxWidth: 640 }} renderInput={params => <TextField {...params} label="Search sites by association or Site name" placeholder="Search by association or Site name" />} />
   </Paper>;
 }

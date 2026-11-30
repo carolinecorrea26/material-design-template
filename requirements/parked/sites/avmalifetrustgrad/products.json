@@ -1,0 +1,4680 @@
+{
+  "products": {
+    "li-group-term": {
+      "name": "Family Group Life",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-FGL-BRO.pdf",
+      "groupPolicySitus": "AL"
+    },
+    "li-10yr": {
+      "name": "10-Year Level Term Life Insurance",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-LTL-BRO.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "li-20yr": {
+      "name": "20-Year Level Term Life Insurance",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-LTL-BRO.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "li-add": {
+      "name": "Large Scale Accidental Death and Dismemberment Insurance",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMALIFE-ADD-BRO.pdf",
+      "groupPolicySitus": "AL"
+    },
+    "di-ltd": {
+      "name": "Long-Term Disability",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-DI-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "The baseline Guaranteed Acceptance member benefit is $1,000 to $3,500 per month. Higher amounts and the combined Future Purchase Option limit depend on the graduate program’s work and income rules."
+    },
+    "di-ltd-plus": {
+      "name": "Student Loan Disability Income (Supplemental Disability)",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-SDI-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "The monthly benefit cannot exceed the required monthly loan payment, rounded up to the next $100. Loan details are required. The 10-year plan and amounts above $500 require financial statements. The statement requirement is waived for the 5-year plan at $500 or less during the first 60 days after graduation."
+    },
+    "di-short-term": {
+      "name": "Short-Term Disability",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-FGL-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "Guaranteed Acceptance limit of $500 per month. Higher amounts for applicants working at least 20 hours per week depend on age and average monthly income."
+    },
+    "sh-critical-illness": {
+      "name": "Critical Illness",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-CI-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "The Guaranteed Acceptance limits are $10,000 for the member and $5,000 for the spouse. Higher limits are subject to satisfactory evidence of insurability."
+    },
+    "oo-professional": {
+      "name": "Professional Overhead Expense",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-POE-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "Guaranteed Acceptance limit of $300 per month. Higher amounts for applicants working at least 20 hours per week depend on eligible monthly business expenses."
+    },
+    "sh-hospital-income": {
+      "name": "Hospital Indemnity Insurance",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-HIP-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "Child eligibility through age 25 requires unmarried status. The graduate records also describe extended eligibility for qualifying honorably discharged children through age 29."
+    }
+  },
+  "catalog": {
+    "configurationValues": [
+      {
+        "id": "{{site}}.template.product-dependent-policy.li-group-term",
+        "key": "{{site}}.template.product-dependent-policy.li-group-term",
+        "sourceReference": "Main!S205:T205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.product-dependent-policy.li-group-term",
+        "value": {
+          "version": 1,
+          "rules": [
+            {
+              "applicantKey": "child",
+              "requires": {
+                "applicantKeys": [
+                  "member",
+                  "spouse"
+                ],
+                "mode": "selected"
+              },
+              "maximumPlans": {
+                "count": 1,
+                "productKeys": [
+                  "li-group-term",
+                  "li-10yr",
+                  "li-20yr"
+                ]
+              }
+            }
+          ]
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.template.product-journey-policy.li-group-term",
+        "key": "{{site}}.template.product-journey-policy.li-group-term",
+        "sourceReference": "Main!E205:G205; Main!U205:Z205; Main!AF205:AH205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.product-journey-policy.li-group-term",
+        "value": {
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "GI",
+          "underwritingByApplicant": {
+            "child": "NA"
+          },
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "methods": [],
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "healthPageByUnderwriting": {
+            "GI": null,
+            "NA": null,
+            "FUW": "health-tele"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.li-group-term.member.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.li-group-term.spouse.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.li-group-term.child.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Confirm graduate application attestation wording."
+          ]
+        },
+        "position": 1
+      },
+      {
+        "id": "{{site}}.template.product-selection-policy.li-group-term",
+        "key": "{{site}}.template.product-selection-policy.li-group-term",
+        "sourceReference": "Main!H205:J205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.product-selection-policy.li-group-term",
+        "value": {
+          "version": 1,
+          "modes": [
+            "new"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": false,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 2
+      },
+      {
+        "id": "{{site}}.template.li-10yr.reviewed-dependent-policy",
+        "key": "{{site}}.template.li-10yr.reviewed-dependent-policy",
+        "sourceReference": "Main!S206:T206",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.li-10yr.reviewed-dependent-policy",
+        "value": {
+          "version": 1,
+          "rules": [
+            {
+              "applicantKey": "child",
+              "requires": {
+                "applicantKeys": [
+                  "member",
+                  "spouse"
+                ],
+                "mode": "selected"
+              },
+              "maximumPlans": {
+                "count": 1,
+                "productKeys": [
+                  "li-group-term",
+                  "li-10yr",
+                  "li-20yr"
+                ]
+              }
+            }
+          ]
+        },
+        "position": 3
+      },
+      {
+        "id": "{{site}}.template.li-10yr.journey-policy",
+        "key": "{{site}}.template.li-10yr.journey-policy",
+        "sourceReference": "Main!E206:G206; Main!U206:Z206; Main!AF206:AH206",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.li-10yr.journey-policy",
+        "value": {
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "QD",
+          "underwritingByApplicant": {
+            "child": "NA"
+          },
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ],
+            "defaultMethod": "bill-me",
+            "defaultFrequency": "semiannual",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "healthPageByUnderwriting": {
+            "GI": null,
+            "NA": null,
+            "FUW": "health-tele"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.li-10yr.member.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.li-10yr.spouse.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.li-10yr.child.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14885-0",
+                  "rating": "G-14885-0",
+                  "issue": "G-14885-0",
+                  "xml": "G-14885-0",
+                  "pdf": "G-14885-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14885-0",
+                  "rating": "G-14885-0",
+                  "issue": "G-14885-0",
+                  "xml": "G-14885-0",
+                  "pdf": "G-14885-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14885-0",
+                  "rating": "G-14885-0",
+                  "issue": "G-14885-0",
+                  "xml": "G-14885-0",
+                  "pdf": "G-14885-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Confirm graduate application attestation wording."
+          ]
+        },
+        "position": 4
+      },
+      {
+        "id": "{{site}}.template.li-10yr.selection-policy",
+        "key": "{{site}}.template.li-10yr.selection-policy",
+        "sourceReference": "Main!H206:J206",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.li-10yr.selection-policy",
+        "value": {
+          "version": 1,
+          "modes": [
+            "new"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": false,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 5
+      },
+      {
+        "id": "{{site}}.template.li-20yr.reviewed-dependent-policy",
+        "key": "{{site}}.template.li-20yr.reviewed-dependent-policy",
+        "sourceReference": "Main!S207:T207",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.li-20yr.reviewed-dependent-policy",
+        "value": {
+          "version": 1,
+          "rules": [
+            {
+              "applicantKey": "child",
+              "requires": {
+                "applicantKeys": [
+                  "member"
+                ],
+                "mode": "selected"
+              },
+              "maximumPlans": {
+                "count": 1,
+                "productKeys": [
+                  "li-group-term",
+                  "li-10yr",
+                  "li-20yr"
+                ]
+              }
+            }
+          ]
+        },
+        "position": 6
+      },
+      {
+        "id": "{{site}}.template.li-20yr.journey-policy",
+        "key": "{{site}}.template.li-20yr.journey-policy",
+        "sourceReference": "Main!E207:G207; Main!U207:Z207; Main!AF207:AH207",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.li-20yr.journey-policy",
+        "value": {
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "QD",
+          "underwritingByApplicant": {
+            "child": "NA"
+          },
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ],
+            "defaultMethod": "bill-me",
+            "defaultFrequency": "semiannual",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "healthPageByUnderwriting": {
+            "GI": null,
+            "NA": null,
+            "FUW": "health-tele"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.li-20yr.member.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.li-20yr.spouse.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.li-20yr.child.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14886-0",
+                  "rating": "G-14886-0",
+                  "issue": "G-14886-0",
+                  "xml": "G-14886-0",
+                  "pdf": "G-14886-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14886-0",
+                  "rating": "G-14886-0",
+                  "issue": "G-14886-0",
+                  "xml": "G-14886-0",
+                  "pdf": "G-14886-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14886-0",
+                  "rating": "G-14886-0",
+                  "issue": "G-14886-0",
+                  "xml": "G-14886-0",
+                  "pdf": "G-14886-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Confirm graduate application attestation wording."
+          ]
+        },
+        "position": 7
+      },
+      {
+        "id": "{{site}}.template.li-20yr.selection-policy",
+        "key": "{{site}}.template.li-20yr.selection-policy",
+        "sourceReference": "Main!H207:J207",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.li-20yr.selection-policy",
+        "value": {
+          "version": 1,
+          "modes": [
+            "new"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": false,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 8
+      },
+      {
+        "id": "{{site}}.template.li-add.journey-policy",
+        "key": "{{site}}.template.li-add.journey-policy",
+        "sourceReference": "Main!E208:G208; Main!U208:Z208; Main!AF208:AH208",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.li-add.journey-policy",
+        "value": {
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "GI",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "methods": [],
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "healthPageByUnderwriting": {
+            "GI": null,
+            "NA": null,
+            "FUW": "health-tele"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.li-add.member.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.li-add.spouse.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-10",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": "G-14884-10"
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-10",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": "G-14884-10"
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Confirm graduate application attestation wording."
+          ]
+        },
+        "position": 9
+      },
+      {
+        "id": "{{site}}.template.li-add.selection-policy",
+        "key": "{{site}}.template.li-add.selection-policy",
+        "sourceReference": "Main!H208:J208",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.li-add.selection-policy",
+        "value": {
+          "version": 1,
+          "modes": [
+            "new"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": false,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 10
+      },
+      {
+        "id": "{{site}}.template.di-ltd.journey-policy",
+        "key": "{{site}}.template.di-ltd.journey-policy",
+        "sourceReference": "Main!E209:G209; Main!U209:Z209; Main!AF209:AH209",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.di-ltd.journey-policy",
+        "value": {
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "GI",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "methods": [],
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "healthPageByUnderwriting": {
+            "GI": null,
+            "NA": null,
+            "FUW": "health-tele"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.di-ltd.member.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.di-ltd.spouse.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-00",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": "G-14884-00"
+                },
+                "planCode": {
+                  "display": "601-a",
+                  "rating": "601-a",
+                  "issue": "601-a",
+                  "xml": "601-a",
+                  "pdf": "601-a",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-00",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": "G-14884-00"
+                },
+                "planCode": {
+                  "display": "601-a",
+                  "rating": "601-a",
+                  "issue": "601-a",
+                  "xml": "601-a",
+                  "pdf": "601-a",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Confirm graduate application attestation wording."
+          ]
+        },
+        "position": 11
+      },
+      {
+        "id": "{{site}}.template.di-ltd.selection-policy",
+        "key": "{{site}}.template.di-ltd.selection-policy",
+        "sourceReference": "Main!H209:J209",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.di-ltd.selection-policy",
+        "value": {
+          "version": 1,
+          "modes": [
+            "new"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": false,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 12
+      },
+      {
+        "id": "{{site}}.template.di-ltd-plus.journey-policy",
+        "key": "{{site}}.template.di-ltd-plus.journey-policy",
+        "sourceReference": "Main!E210:G210; Main!U210:Z210; Main!AF210:AH210",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.di-ltd-plus.journey-policy",
+        "value": {
+          "version": 1,
+          "applicants": [
+            "member"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "GI",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "methods": [],
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "healthPageByUnderwriting": {
+            "GI": null,
+            "NA": null,
+            "FUW": "health-tele"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.di-ltd-plus.member.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-7",
+                  "rating": "G-14884-7",
+                  "issue": "G-14884-7",
+                  "xml": "G-14884-7",
+                  "pdf": "G-14884-7",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601-b",
+                  "rating": "601-b",
+                  "issue": "601-b",
+                  "xml": "601-b",
+                  "pdf": "601-b",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Confirm graduate application attestation wording."
+          ]
+        },
+        "position": 13
+      },
+      {
+        "id": "{{site}}.template.di-ltd-plus.selection-policy",
+        "key": "{{site}}.template.di-ltd-plus.selection-policy",
+        "sourceReference": "Main!H210:J210",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.di-ltd-plus.selection-policy",
+        "value": {
+          "version": 1,
+          "modes": [
+            "new"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": false,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 14
+      },
+      {
+        "id": "{{site}}.template.product-journey-policy.di-short-term",
+        "key": "{{site}}.template.product-journey-policy.di-short-term",
+        "sourceReference": "Main!E211:G211; Main!U211:Z211; Main!AF211:AH211",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.product-journey-policy.di-short-term",
+        "value": {
+          "version": 1,
+          "applicants": [
+            "member"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "GI",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "methods": [],
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "healthPageByUnderwriting": {
+            "GI": null,
+            "NA": null,
+            "FUW": "health-tele"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.di-short-term.member.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-000",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": "G-14884-000"
+                },
+                "planCode": {
+                  "display": "401",
+                  "rating": "401",
+                  "issue": "401",
+                  "xml": "401",
+                  "pdf": "401",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Confirm graduate application attestation wording."
+          ]
+        },
+        "position": 15
+      },
+      {
+        "id": "{{site}}.template.product-selection-policy.di-short-term",
+        "key": "{{site}}.template.product-selection-policy.di-short-term",
+        "sourceReference": "Main!H211:J211",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.product-selection-policy.di-short-term",
+        "value": {
+          "version": 1,
+          "modes": [
+            "new"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": false,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 16
+      },
+      {
+        "id": "{{site}}.template.sh-critical-illness.journey-policy",
+        "key": "{{site}}.template.sh-critical-illness.journey-policy",
+        "sourceReference": "Main!E212:G212; Main!U212:Z212; Main!AF212:AH212",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.sh-critical-illness.journey-policy",
+        "value": {
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "GI",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "methods": [],
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "healthPageByUnderwriting": {
+            "GI": null,
+            "NA": null,
+            "FUW": "health-tele"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.sh-critical-illness.member.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.sh-critical-illness.spouse.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-6",
+                  "rating": "G-14884-6",
+                  "issue": "G-14884-6",
+                  "xml": "G-14884-6",
+                  "pdf": "G-14884-6",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "305",
+                  "rating": "305",
+                  "issue": "305",
+                  "xml": "305",
+                  "pdf": "305",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-6",
+                  "rating": "G-14884-6",
+                  "issue": "G-14884-6",
+                  "xml": "G-14884-6",
+                  "pdf": "G-14884-6",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "305",
+                  "rating": "305",
+                  "issue": "305",
+                  "xml": "305",
+                  "pdf": "305",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Confirm graduate application attestation wording."
+          ]
+        },
+        "position": 17
+      },
+      {
+        "id": "{{site}}.template.sh-critical-illness.selection-policy",
+        "key": "{{site}}.template.sh-critical-illness.selection-policy",
+        "sourceReference": "Main!H212:J212",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.sh-critical-illness.selection-policy",
+        "value": {
+          "version": 1,
+          "modes": [
+            "new"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": false,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 18
+      },
+      {
+        "id": "{{site}}.template.oo-professional.journey-policy",
+        "key": "{{site}}.template.oo-professional.journey-policy",
+        "sourceReference": "Main!E213:G213; Main!U213:Z213; Main!AF213:AH213",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.oo-professional.journey-policy",
+        "value": {
+          "version": 1,
+          "applicants": [
+            "member"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "GI",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "methods": [],
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "healthPageByUnderwriting": {
+            "GI": null,
+            "NA": null,
+            "FUW": "health-tele"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.oo-professional.member.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0000",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": "G-14884-0000"
+                },
+                "planCode": {
+                  "display": "603",
+                  "rating": "603",
+                  "issue": "603",
+                  "xml": "603",
+                  "pdf": "603",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Confirm graduate application attestation wording."
+          ]
+        },
+        "position": 19
+      },
+      {
+        "id": "{{site}}.template.oo-professional.selection-policy",
+        "key": "{{site}}.template.oo-professional.selection-policy",
+        "sourceReference": "Main!H213:J213",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.oo-professional.selection-policy",
+        "value": {
+          "version": 1,
+          "modes": [
+            "new"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": false,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 20
+      },
+      {
+        "id": "{{site}}.template.product-dependent-policy.sh-hospital-income",
+        "key": "{{site}}.template.product-dependent-policy.sh-hospital-income",
+        "sourceReference": "Main!S215:T215",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.product-dependent-policy.sh-hospital-income",
+        "value": {
+          "version": 1,
+          "rules": [
+            {
+              "applicantKey": "child",
+              "requires": {
+                "applicantKeys": [
+                  "member",
+                  "spouse"
+                ],
+                "mode": "selected"
+              }
+            }
+          ]
+        },
+        "position": 21
+      },
+      {
+        "id": "{{site}}.template.product-journey-policy.sh-hospital-income",
+        "key": "{{site}}.template.product-journey-policy.sh-hospital-income",
+        "sourceReference": "Main!E215:G215; Main!U215:Z215; Main!AF215:AH215",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.product-journey-policy.sh-hospital-income",
+        "value": {
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "GI",
+          "underwritingByApplicant": {
+            "child": "NA"
+          },
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "methods": [],
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "healthPageByUnderwriting": {
+            "GI": null,
+            "NA": null,
+            "FUW": "health-tele"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.sh-hospital-income.member.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.sh-hospital-income.spouse.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "{{site}}.sh-hospital-income.child.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-9",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": "G-14884-9"
+                },
+                "planCode": {
+                  "display": "303",
+                  "rating": "303",
+                  "issue": "303",
+                  "xml": "303",
+                  "pdf": "303",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-9",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": "G-14884-9"
+                },
+                "planCode": {
+                  "display": "303",
+                  "rating": "303",
+                  "issue": "303",
+                  "xml": "303",
+                  "pdf": "303",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-9",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": "G-14884-9"
+                },
+                "planCode": {
+                  "display": "303",
+                  "rating": "303",
+                  "issue": "303",
+                  "xml": "303",
+                  "pdf": "303",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Confirm graduate application attestation wording."
+          ]
+        },
+        "position": 22
+      },
+      {
+        "id": "{{site}}.template.product-selection-policy.sh-hospital-income",
+        "key": "{{site}}.template.product-selection-policy.sh-hospital-income",
+        "sourceReference": "Main!H215:J215",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.product-selection-policy.sh-hospital-income",
+        "value": {
+          "version": 1,
+          "modes": [
+            "new"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": false,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 23
+      },
+      {
+        "id": "{{site}}.template.coveragePolicy.lifeAggregate",
+        "key": "{{site}}.template.coveragePolicy.lifeAggregate",
+        "sourceReference": "Main!H205:I205; Main!K205:K207",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.coveragePolicy.lifeAggregate",
+        "value": {
+          "version": 1,
+          "groups": [
+            {
+              "key": "{{site}}.life-per-person",
+              "applicantKeys": [
+                "member"
+              ],
+              "productKeys": [
+                "li-group-term",
+                "li-10yr",
+                "li-20yr"
+              ],
+              "maximum": 2000000
+            },
+            {
+              "key": "{{site}}.life-spouse",
+              "applicantKeys": [
+                "spouse"
+              ],
+              "productKeys": [
+                "li-group-term",
+                "li-10yr",
+                "li-20yr"
+              ],
+              "maximum": 1000000
+            }
+          ]
+        },
+        "position": 24
+      },
+      {
+        "id": "{{site}}.template.coveragePolicy.lifeAggregateParticipation",
+        "key": "{{site}}.template.coveragePolicy.lifeAggregateParticipation",
+        "sourceReference": "Main!H205:I205; Main!K205:K207",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.coveragePolicy.lifeAggregateParticipation",
+        "value": {
+          "version": 1,
+          "mode": "configured",
+          "provisional": false,
+          "reason": "Graduate Life portfolio limits"
+        },
+        "position": 25
+      },
+      {
+        "id": "{{site}}.rates.reviewed-presentation",
+        "key": "{{site}}.rates.reviewed-presentation",
+        "sourceReference": "Graduate rate access and premiums are unconfirmed",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "rates.reviewed-presentation",
+        "value": {
+          "version": 1,
+          "praseConfigured": false,
+          "quoteToolEnabled": false,
+          "coverageQuoteEnabled": false
+        },
+        "position": 26
+      },
+      {
+        "id": "{{site}}.template.product-residency-policy.li-group-term",
+        "key": "{{site}}.template.product-residency-policy.li-group-term",
+        "sourceReference": "Main!M205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.product-residency-policy.li-group-term",
+        "value": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "US-PR"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 27
+      },
+      {
+        "id": "{{site}}.template.li-10yr.journey-residency",
+        "key": "{{site}}.template.li-10yr.journey-residency",
+        "sourceReference": "Main!M205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.li-10yr.journey-residency",
+        "value": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "US-PR"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 28
+      },
+      {
+        "id": "{{site}}.template.li-20yr.journey-residency",
+        "key": "{{site}}.template.li-20yr.journey-residency",
+        "sourceReference": "Main!M205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.li-20yr.journey-residency",
+        "value": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "US-PR"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 29
+      },
+      {
+        "id": "{{site}}.template.li-add.journey-residency",
+        "key": "{{site}}.template.li-add.journey-residency",
+        "sourceReference": "Main!M205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.li-add.journey-residency",
+        "value": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "US-PR"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 30
+      },
+      {
+        "id": "{{site}}.template.coveragePolicy.residency.di-ltd",
+        "key": "{{site}}.template.coveragePolicy.residency.di-ltd",
+        "sourceReference": "Main!M205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.coveragePolicy.residency.di-ltd",
+        "value": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "US-PR"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 31
+      },
+      {
+        "id": "{{site}}.template.di-ltd-plus.journey-residency",
+        "key": "{{site}}.template.di-ltd-plus.journey-residency",
+        "sourceReference": "Main!M205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.di-ltd-plus.journey-residency",
+        "value": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "US-PR"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 32
+      },
+      {
+        "id": "{{site}}.template.product-residency-policy.di-short-term",
+        "key": "{{site}}.template.product-residency-policy.di-short-term",
+        "sourceReference": "Main!M205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.product-residency-policy.di-short-term",
+        "value": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "US-PR"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 33
+      },
+      {
+        "id": "{{site}}.template.sh-critical-illness.journey-residency",
+        "key": "{{site}}.template.sh-critical-illness.journey-residency",
+        "sourceReference": "Main!M205; Main!N212",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.sh-critical-illness.journey-residency",
+        "value": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CO",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MA",
+            "US-MI",
+            "US-MS",
+            "US-MO",
+            "US-NE",
+            "US-NV",
+            "US-NJ",
+            "US-NM",
+            "US-NC",
+            "US-ND",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "US-PR"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 34
+      },
+      {
+        "id": "{{site}}.template.oo-professional.journey-residency",
+        "key": "{{site}}.template.oo-professional.journey-residency",
+        "sourceReference": "Main!M205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.oo-professional.journey-residency",
+        "value": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "US-PR"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 35
+      },
+      {
+        "id": "{{site}}.template.product-residency-policy.sh-hospital-income",
+        "key": "{{site}}.template.product-residency-policy.sh-hospital-income",
+        "sourceReference": "Main!M205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "template.product-residency-policy.sh-hospital-income",
+        "value": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "US-PR"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 36
+      }
+    ],
+    "siteProducts": [
+      {
+        "id": "{{site}}.li-group-term",
+        "key": "{{site}}.li-group-term",
+        "sourceReference": "Main!C205:G205",
+        "siteId": "{{siteId}}",
+        "productKey": "li-group-term",
+        "enabled": true
+      },
+      {
+        "id": "{{site}}.li-10yr",
+        "key": "{{site}}.li-10yr",
+        "sourceReference": "Main!C206:G206",
+        "siteId": "{{siteId}}",
+        "productKey": "li-10yr",
+        "enabled": true
+      },
+      {
+        "id": "{{site}}.li-20yr",
+        "key": "{{site}}.li-20yr",
+        "sourceReference": "Main!C207:G207",
+        "siteId": "{{siteId}}",
+        "productKey": "li-20yr",
+        "enabled": true
+      },
+      {
+        "id": "{{site}}.li-add",
+        "key": "{{site}}.li-add",
+        "sourceReference": "Main!C208:G208",
+        "siteId": "{{siteId}}",
+        "productKey": "li-add",
+        "enabled": true
+      },
+      {
+        "id": "{{site}}.di-ltd",
+        "key": "{{site}}.di-ltd",
+        "sourceReference": "Main!C209:G209",
+        "siteId": "{{siteId}}",
+        "productKey": "di-ltd",
+        "enabled": true
+      },
+      {
+        "id": "{{site}}.di-ltd-plus",
+        "key": "{{site}}.di-ltd-plus",
+        "sourceReference": "Main!C210:G210",
+        "siteId": "{{siteId}}",
+        "productKey": "di-ltd-plus",
+        "enabled": true
+      },
+      {
+        "id": "{{site}}.di-short-term",
+        "key": "{{site}}.di-short-term",
+        "sourceReference": "Main!C211:G211",
+        "siteId": "{{siteId}}",
+        "productKey": "di-short-term",
+        "enabled": true
+      },
+      {
+        "id": "{{site}}.sh-critical-illness",
+        "key": "{{site}}.sh-critical-illness",
+        "sourceReference": "Main!C212:G212",
+        "siteId": "{{siteId}}",
+        "productKey": "sh-critical-illness",
+        "enabled": true
+      },
+      {
+        "id": "{{site}}.oo-professional",
+        "key": "{{site}}.oo-professional",
+        "sourceReference": "Main!C213:G213",
+        "siteId": "{{siteId}}",
+        "productKey": "oo-professional",
+        "enabled": true
+      },
+      {
+        "id": "{{site}}.sh-hospital-income",
+        "key": "{{site}}.sh-hospital-income",
+        "sourceReference": "Main!C215:G215",
+        "siteId": "{{siteId}}",
+        "productKey": "sh-hospital-income",
+        "enabled": true
+      }
+    ],
+    "siteProductApplicants": [
+      {
+        "id": "{{site}}.li-group-term.member",
+        "key": "{{site}}.li-group-term.member",
+        "sourceReference": "Main!H205:T205",
+        "siteKey": "{{site}}",
+        "productKey": "li-group-term",
+        "applicantKey": "member",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-group-term.spouse",
+        "key": "{{site}}.li-group-term.spouse",
+        "sourceReference": "Main!H205:T205",
+        "siteKey": "{{site}}",
+        "productKey": "li-group-term",
+        "applicantKey": "spouse",
+        "position": 1
+      },
+      {
+        "id": "{{site}}.li-group-term.child",
+        "key": "{{site}}.li-group-term.child",
+        "sourceReference": "Main!H205:T205",
+        "siteKey": "{{site}}",
+        "productKey": "li-group-term",
+        "applicantKey": "child",
+        "position": 2
+      },
+      {
+        "id": "{{site}}.li-10yr.member",
+        "key": "{{site}}.li-10yr.member",
+        "sourceReference": "Main!H206:T206",
+        "siteKey": "{{site}}",
+        "productKey": "li-10yr",
+        "applicantKey": "member",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-10yr.spouse",
+        "key": "{{site}}.li-10yr.spouse",
+        "sourceReference": "Main!H206:T206",
+        "siteKey": "{{site}}",
+        "productKey": "li-10yr",
+        "applicantKey": "spouse",
+        "position": 1
+      },
+      {
+        "id": "{{site}}.li-10yr.child",
+        "key": "{{site}}.li-10yr.child",
+        "sourceReference": "Main!H206:T206",
+        "siteKey": "{{site}}",
+        "productKey": "li-10yr",
+        "applicantKey": "child",
+        "position": 2
+      },
+      {
+        "id": "{{site}}.li-20yr.member",
+        "key": "{{site}}.li-20yr.member",
+        "sourceReference": "Main!H207:T207",
+        "siteKey": "{{site}}",
+        "productKey": "li-20yr",
+        "applicantKey": "member",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-20yr.spouse",
+        "key": "{{site}}.li-20yr.spouse",
+        "sourceReference": "Main!H207:T207",
+        "siteKey": "{{site}}",
+        "productKey": "li-20yr",
+        "applicantKey": "spouse",
+        "position": 1
+      },
+      {
+        "id": "{{site}}.li-20yr.child",
+        "key": "{{site}}.li-20yr.child",
+        "sourceReference": "Main!H207:T207",
+        "siteKey": "{{site}}",
+        "productKey": "li-20yr",
+        "applicantKey": "child",
+        "position": 2
+      },
+      {
+        "id": "{{site}}.li-add.member",
+        "key": "{{site}}.li-add.member",
+        "sourceReference": "Main!H208:T208",
+        "siteKey": "{{site}}",
+        "productKey": "li-add",
+        "applicantKey": "member",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-add.spouse",
+        "key": "{{site}}.li-add.spouse",
+        "sourceReference": "Main!H208:T208",
+        "siteKey": "{{site}}",
+        "productKey": "li-add",
+        "applicantKey": "spouse",
+        "position": 1
+      },
+      {
+        "id": "{{site}}.di-ltd.member",
+        "key": "{{site}}.di-ltd.member",
+        "sourceReference": "Main!H209:T209",
+        "siteKey": "{{site}}",
+        "productKey": "di-ltd",
+        "applicantKey": "member",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd.spouse",
+        "key": "{{site}}.di-ltd.spouse",
+        "sourceReference": "Main!H209:T209",
+        "siteKey": "{{site}}",
+        "productKey": "di-ltd",
+        "applicantKey": "spouse",
+        "position": 1
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.member",
+        "key": "{{site}}.di-ltd-plus.member",
+        "sourceReference": "Main!H210:T210",
+        "siteKey": "{{site}}",
+        "productKey": "di-ltd-plus",
+        "applicantKey": "member",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-short-term.member",
+        "key": "{{site}}.di-short-term.member",
+        "sourceReference": "Main!H211:T211",
+        "siteKey": "{{site}}",
+        "productKey": "di-short-term",
+        "applicantKey": "member",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.member",
+        "key": "{{site}}.sh-critical-illness.member",
+        "sourceReference": "Main!H212:T212",
+        "siteKey": "{{site}}",
+        "productKey": "sh-critical-illness",
+        "applicantKey": "member",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.spouse",
+        "key": "{{site}}.sh-critical-illness.spouse",
+        "sourceReference": "Main!H212:T212",
+        "siteKey": "{{site}}",
+        "productKey": "sh-critical-illness",
+        "applicantKey": "spouse",
+        "position": 1
+      },
+      {
+        "id": "{{site}}.oo-professional.member",
+        "key": "{{site}}.oo-professional.member",
+        "sourceReference": "Main!H213:T213",
+        "siteKey": "{{site}}",
+        "productKey": "oo-professional",
+        "applicantKey": "member",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.member",
+        "key": "{{site}}.sh-hospital-income.member",
+        "sourceReference": "Main!H215:T215",
+        "siteKey": "{{site}}",
+        "productKey": "sh-hospital-income",
+        "applicantKey": "member",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.spouse",
+        "key": "{{site}}.sh-hospital-income.spouse",
+        "sourceReference": "Main!H215:T215",
+        "siteKey": "{{site}}",
+        "productKey": "sh-hospital-income",
+        "applicantKey": "spouse",
+        "position": 1
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.child",
+        "key": "{{site}}.sh-hospital-income.child",
+        "sourceReference": "Main!H215:T215",
+        "siteKey": "{{site}}",
+        "productKey": "sh-hospital-income",
+        "applicantKey": "child",
+        "position": 2
+      }
+    ],
+    "productApplicantEligibility": [
+      {
+        "id": "{{site}}.li-group-term.member",
+        "key": "{{site}}.li-group-term.member",
+        "sourceReference": "Main!O205:T205",
+        "siteKey": "{{site}}",
+        "productKey": "li-group-term",
+        "applicantTypeKey": "member",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-group-term.spouse",
+        "key": "{{site}}.li-group-term.spouse",
+        "sourceReference": "Main!O205:T205",
+        "siteKey": "{{site}}",
+        "productKey": "li-group-term",
+        "applicantTypeKey": "spouse",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-group-term.child",
+        "key": "{{site}}.li-group-term.child",
+        "sourceReference": "Main!O205:T205",
+        "siteKey": "{{site}}",
+        "productKey": "li-group-term",
+        "applicantTypeKey": "child",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-10yr.member",
+        "key": "{{site}}.li-10yr.member",
+        "sourceReference": "Main!O206:T206",
+        "siteKey": "{{site}}",
+        "productKey": "li-10yr",
+        "applicantTypeKey": "member",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-10yr.spouse",
+        "key": "{{site}}.li-10yr.spouse",
+        "sourceReference": "Main!O206:T206",
+        "siteKey": "{{site}}",
+        "productKey": "li-10yr",
+        "applicantTypeKey": "spouse",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-10yr.child",
+        "key": "{{site}}.li-10yr.child",
+        "sourceReference": "Main!O206:T206",
+        "siteKey": "{{site}}",
+        "productKey": "li-10yr",
+        "applicantTypeKey": "child",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-20yr.member",
+        "key": "{{site}}.li-20yr.member",
+        "sourceReference": "Main!O207:T207",
+        "siteKey": "{{site}}",
+        "productKey": "li-20yr",
+        "applicantTypeKey": "member",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-20yr.spouse",
+        "key": "{{site}}.li-20yr.spouse",
+        "sourceReference": "Main!O207:T207",
+        "siteKey": "{{site}}",
+        "productKey": "li-20yr",
+        "applicantTypeKey": "spouse",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-20yr.child",
+        "key": "{{site}}.li-20yr.child",
+        "sourceReference": "Main!O207:T207",
+        "siteKey": "{{site}}",
+        "productKey": "li-20yr",
+        "applicantTypeKey": "child",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-add.member",
+        "key": "{{site}}.li-add.member",
+        "sourceReference": "Main!O208:T208",
+        "siteKey": "{{site}}",
+        "productKey": "li-add",
+        "applicantTypeKey": "member",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-add.spouse",
+        "key": "{{site}}.li-add.spouse",
+        "sourceReference": "Main!O208:T208",
+        "siteKey": "{{site}}",
+        "productKey": "li-add",
+        "applicantTypeKey": "spouse",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.di-ltd.member",
+        "key": "{{site}}.di-ltd.member",
+        "sourceReference": "Main!O209:T209",
+        "siteKey": "{{site}}",
+        "productKey": "di-ltd",
+        "applicantTypeKey": "member",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.di-ltd.spouse",
+        "key": "{{site}}.di-ltd.spouse",
+        "sourceReference": "Main!O209:T209",
+        "siteKey": "{{site}}",
+        "productKey": "di-ltd",
+        "applicantTypeKey": "spouse",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.member",
+        "key": "{{site}}.di-ltd-plus.member",
+        "sourceReference": "Main!O210:T210",
+        "siteKey": "{{site}}",
+        "productKey": "di-ltd-plus",
+        "applicantTypeKey": "member",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.di-short-term.member",
+        "key": "{{site}}.di-short-term.member",
+        "sourceReference": "Main!O211:T211",
+        "siteKey": "{{site}}",
+        "productKey": "di-short-term",
+        "applicantTypeKey": "member",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.member",
+        "key": "{{site}}.sh-critical-illness.member",
+        "sourceReference": "Main!O212:T212",
+        "siteKey": "{{site}}",
+        "productKey": "sh-critical-illness",
+        "applicantTypeKey": "member",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.spouse",
+        "key": "{{site}}.sh-critical-illness.spouse",
+        "sourceReference": "Main!O212:T212",
+        "siteKey": "{{site}}",
+        "productKey": "sh-critical-illness",
+        "applicantTypeKey": "spouse",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.oo-professional.member",
+        "key": "{{site}}.oo-professional.member",
+        "sourceReference": "Main!O213:T213",
+        "siteKey": "{{site}}",
+        "productKey": "oo-professional",
+        "applicantTypeKey": "member",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.member",
+        "key": "{{site}}.sh-hospital-income.member",
+        "sourceReference": "Main!O215:T215",
+        "siteKey": "{{site}}",
+        "productKey": "sh-hospital-income",
+        "applicantTypeKey": "member",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.spouse",
+        "key": "{{site}}.sh-hospital-income.spouse",
+        "sourceReference": "Main!O215:T215",
+        "siteKey": "{{site}}",
+        "productKey": "sh-hospital-income",
+        "applicantTypeKey": "spouse",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.child",
+        "key": "{{site}}.sh-hospital-income.child",
+        "sourceReference": "Main!O215:T215",
+        "siteKey": "{{site}}",
+        "productKey": "sh-hospital-income",
+        "applicantTypeKey": "child",
+        "eligible": true,
+        "conditionKey": null
+      }
+    ],
+    "underwritingBands": [
+      {
+        "id": "{{site}}.li-group-term.member.gi",
+        "key": "{{site}}.li-group-term.member.gi",
+        "sourceReference": "Main!H205; Main!U205:AA205",
+        "productKey": "li-group-term",
+        "applicantTypeKey": "member",
+        "siteKey": "{{site}}",
+        "pathway": "GI",
+        "minimumAge": 17,
+        "maximumAge": 69,
+        "minimumAmount": 100000,
+        "maximumAmount": 100000,
+        "minimumAmountExclusive": false,
+        "applicantClass": null,
+        "mortalityMorbidity": null,
+        "conditionKey": null,
+        "status": "documented"
+      },
+      {
+        "id": "{{site}}.li-group-term.member.fuw",
+        "key": "{{site}}.li-group-term.member.fuw",
+        "sourceReference": "Main!H205; Main!U205:AA205",
+        "productKey": "li-group-term",
+        "applicantTypeKey": "member",
+        "siteKey": "{{site}}",
+        "pathway": "FUW",
+        "minimumAge": 17,
+        "maximumAge": 69,
+        "minimumAmount": 110000,
+        "maximumAmount": 2000000,
+        "minimumAmountExclusive": false,
+        "applicantClass": null,
+        "mortalityMorbidity": null,
+        "conditionKey": null,
+        "status": "documented"
+      },
+      {
+        "id": "{{site}}.li-group-term.spouse.gi",
+        "key": "{{site}}.li-group-term.spouse.gi",
+        "sourceReference": "Main!I205; Main!U205:AA205",
+        "productKey": "li-group-term",
+        "applicantTypeKey": "spouse",
+        "siteKey": "{{site}}",
+        "pathway": "GI",
+        "minimumAge": 17,
+        "maximumAge": 69,
+        "minimumAmount": 50000,
+        "maximumAmount": 50000,
+        "minimumAmountExclusive": false,
+        "applicantClass": null,
+        "mortalityMorbidity": null,
+        "conditionKey": null,
+        "status": "documented"
+      },
+      {
+        "id": "{{site}}.li-group-term.spouse.fuw",
+        "key": "{{site}}.li-group-term.spouse.fuw",
+        "sourceReference": "Main!I205; Main!U205:AA205",
+        "productKey": "li-group-term",
+        "applicantTypeKey": "spouse",
+        "siteKey": "{{site}}",
+        "pathway": "FUW",
+        "minimumAge": 17,
+        "maximumAge": 69,
+        "minimumAmount": 60000,
+        "maximumAmount": 1000000,
+        "minimumAmountExclusive": false,
+        "applicantClass": null,
+        "mortalityMorbidity": null,
+        "conditionKey": null,
+        "status": "documented"
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.member.gi",
+        "key": "{{site}}.di-ltd-plus.member.gi",
+        "sourceReference": "Main!H210; Main!U210:AA210",
+        "productKey": "di-ltd-plus",
+        "applicantTypeKey": "member",
+        "siteKey": "{{site}}",
+        "pathway": "GI",
+        "minimumAge": 17,
+        "maximumAge": 49,
+        "minimumAmount": 200,
+        "maximumAmount": 500,
+        "minimumAmountExclusive": false,
+        "applicantClass": null,
+        "mortalityMorbidity": null,
+        "conditionKey": null,
+        "status": "documented"
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.member.fuw",
+        "key": "{{site}}.di-ltd-plus.member.fuw",
+        "sourceReference": "Main!H210; Main!U210:AA210",
+        "productKey": "di-ltd-plus",
+        "applicantTypeKey": "member",
+        "siteKey": "{{site}}",
+        "pathway": "FUW",
+        "minimumAge": 17,
+        "maximumAge": 49,
+        "minimumAmount": 600,
+        "maximumAmount": 2000,
+        "minimumAmountExclusive": false,
+        "applicantClass": null,
+        "mortalityMorbidity": null,
+        "conditionKey": null,
+        "status": "documented"
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.member.gi",
+        "key": "{{site}}.sh-critical-illness.member.gi",
+        "sourceReference": "Main!H212; Main!U212:AA212",
+        "productKey": "sh-critical-illness",
+        "applicantTypeKey": "member",
+        "siteKey": "{{site}}",
+        "pathway": "GI",
+        "minimumAge": 17,
+        "maximumAge": 64,
+        "minimumAmount": 10000,
+        "maximumAmount": 10000,
+        "minimumAmountExclusive": false,
+        "applicantClass": null,
+        "mortalityMorbidity": null,
+        "conditionKey": null,
+        "status": "documented"
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.member.fuw",
+        "key": "{{site}}.sh-critical-illness.member.fuw",
+        "sourceReference": "Main!H212; Main!U212:AA212",
+        "productKey": "sh-critical-illness",
+        "applicantTypeKey": "member",
+        "siteKey": "{{site}}",
+        "pathway": "FUW",
+        "minimumAge": 17,
+        "maximumAge": 64,
+        "minimumAmount": 15000,
+        "maximumAmount": 100000,
+        "minimumAmountExclusive": false,
+        "applicantClass": null,
+        "mortalityMorbidity": null,
+        "conditionKey": null,
+        "status": "documented"
+      }
+    ],
+    "coverageDependencies": [
+      {
+        "id": "{{site}}.di-ltd.spouse.requires-member",
+        "key": "{{site}}.di-ltd.spouse.requires-member",
+        "sourceReference": "Main!S209",
+        "productKey": "di-ltd",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "spouse",
+        "requiresApplicantKey": "member",
+        "categoryKey": "DI",
+        "sameProduct": true
+      }
+    ],
+    "maximumPlanRules": [],
+    "aggregateLimits": [],
+    "benefitPeriodOptions": [
+      {
+        "id": "{{site}}.di-ltd.member.waiting.30",
+        "key": "{{site}}.di-ltd.member.waiting.30",
+        "sourceReference": "Main!H209",
+        "productKey": "di-ltd",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "waiting",
+        "value": "30",
+        "label": "30 days",
+        "days": 30,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd.member.waiting.60",
+        "key": "{{site}}.di-ltd.member.waiting.60",
+        "sourceReference": "Main!H209",
+        "productKey": "di-ltd",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "waiting",
+        "value": "60",
+        "label": "60 days",
+        "days": 60,
+        "position": 1
+      },
+      {
+        "id": "{{site}}.di-ltd.member.waiting.90",
+        "key": "{{site}}.di-ltd.member.waiting.90",
+        "sourceReference": "Main!H209",
+        "productKey": "di-ltd",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "waiting",
+        "value": "90",
+        "label": "90 days",
+        "days": 90,
+        "position": 2
+      },
+      {
+        "id": "{{site}}.di-ltd.member.waiting.180",
+        "key": "{{site}}.di-ltd.member.waiting.180",
+        "sourceReference": "Main!H209",
+        "productKey": "di-ltd",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "waiting",
+        "value": "180",
+        "label": "180 days",
+        "days": 180,
+        "position": 3
+      },
+      {
+        "id": "{{site}}.di-ltd.spouse.waiting.30",
+        "key": "{{site}}.di-ltd.spouse.waiting.30",
+        "sourceReference": "Main!I209",
+        "productKey": "di-ltd",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "spouse",
+        "kind": "waiting",
+        "value": "30",
+        "label": "30 days",
+        "days": 30,
+        "position": 4
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.member.benefit.5-years",
+        "key": "{{site}}.di-ltd-plus.member.benefit.5-years",
+        "sourceReference": "Main!H210",
+        "productKey": "di-ltd-plus",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "benefit",
+        "value": "5-years",
+        "label": "5 years",
+        "days": null,
+        "position": 5
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.member.benefit.10-years",
+        "key": "{{site}}.di-ltd-plus.member.benefit.10-years",
+        "sourceReference": "Main!H210",
+        "productKey": "di-ltd-plus",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "benefit",
+        "value": "10-years",
+        "label": "10 years",
+        "days": null,
+        "position": 6
+      },
+      {
+        "id": "{{site}}.di-short-term.member.waiting.accident-1-sickness-8",
+        "key": "{{site}}.di-short-term.member.waiting.accident-1-sickness-8",
+        "sourceReference": "Main!H211",
+        "productKey": "di-short-term",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "waiting",
+        "value": "accident-1-sickness-8",
+        "label": "1st day accident / 8th day sickness",
+        "days": null,
+        "position": 7
+      },
+      {
+        "id": "{{site}}.di-short-term.member.waiting.30",
+        "key": "{{site}}.di-short-term.member.waiting.30",
+        "sourceReference": "Main!H211",
+        "productKey": "di-short-term",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "waiting",
+        "value": "30",
+        "label": "30 days",
+        "days": 30,
+        "position": 8
+      },
+      {
+        "id": "{{site}}.di-short-term.member.benefit.6-months",
+        "key": "{{site}}.di-short-term.member.benefit.6-months",
+        "sourceReference": "Main!H211",
+        "productKey": "di-short-term",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "benefit",
+        "value": "6-months",
+        "label": "6 months",
+        "days": null,
+        "position": 9
+      },
+      {
+        "id": "{{site}}.oo-professional.member.waiting.15",
+        "key": "{{site}}.oo-professional.member.waiting.15",
+        "sourceReference": "Main!H213",
+        "productKey": "oo-professional",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "waiting",
+        "value": "15",
+        "label": "15 days",
+        "days": 15,
+        "position": 10
+      },
+      {
+        "id": "{{site}}.oo-professional.member.waiting.30",
+        "key": "{{site}}.oo-professional.member.waiting.30",
+        "sourceReference": "Main!H213",
+        "productKey": "oo-professional",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "waiting",
+        "value": "30",
+        "label": "30 days",
+        "days": 30,
+        "position": 11
+      },
+      {
+        "id": "{{site}}.oo-professional.member.benefit.12-months",
+        "key": "{{site}}.oo-professional.member.benefit.12-months",
+        "sourceReference": "Main!H213",
+        "productKey": "oo-professional",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "benefit",
+        "value": "12-months",
+        "label": "12 months",
+        "days": null,
+        "position": 12
+      },
+      {
+        "id": "{{site}}.oo-professional.member.benefit.24-months",
+        "key": "{{site}}.oo-professional.member.benefit.24-months",
+        "sourceReference": "Main!H213",
+        "productKey": "oo-professional",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "member",
+        "kind": "benefit",
+        "value": "24-months",
+        "label": "24 months",
+        "days": null,
+        "position": 13
+      }
+    ],
+    "productAmountRules": [
+      {
+        "id": "{{site}}.li-group-term.member.benefit",
+        "key": "{{site}}.li-group-term.member.benefit",
+        "sourceReference": "Main!H205",
+        "productKey": "li-group-term",
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.li-group-term.member.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-group-term.spouse.benefit",
+        "key": "{{site}}.li-group-term.spouse.benefit",
+        "sourceReference": "Main!I205",
+        "productKey": "li-group-term",
+        "applicantTypeKey": "spouse",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.li-group-term.spouse.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 1
+      },
+      {
+        "id": "{{site}}.li-group-term.child.benefit",
+        "key": "{{site}}.li-group-term.child.benefit",
+        "sourceReference": "Main!J205",
+        "productKey": "li-group-term",
+        "applicantTypeKey": "child",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.li-group-term.child.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 2
+      },
+      {
+        "id": "{{site}}.li-10yr.member.benefit",
+        "key": "{{site}}.li-10yr.member.benefit",
+        "sourceReference": "Main!H206",
+        "productKey": "li-10yr",
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.li-10yr.member.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 3
+      },
+      {
+        "id": "{{site}}.li-10yr.spouse.benefit",
+        "key": "{{site}}.li-10yr.spouse.benefit",
+        "sourceReference": "Main!I206",
+        "productKey": "li-10yr",
+        "applicantTypeKey": "spouse",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.li-10yr.spouse.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 4
+      },
+      {
+        "id": "{{site}}.li-10yr.child.benefit",
+        "key": "{{site}}.li-10yr.child.benefit",
+        "sourceReference": "Main!J206",
+        "productKey": "li-10yr",
+        "applicantTypeKey": "child",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.li-10yr.child.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 5
+      },
+      {
+        "id": "{{site}}.li-20yr.member.benefit",
+        "key": "{{site}}.li-20yr.member.benefit",
+        "sourceReference": "Main!H207",
+        "productKey": "li-20yr",
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.li-20yr.member.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 6
+      },
+      {
+        "id": "{{site}}.li-20yr.spouse.benefit",
+        "key": "{{site}}.li-20yr.spouse.benefit",
+        "sourceReference": "Main!I207",
+        "productKey": "li-20yr",
+        "applicantTypeKey": "spouse",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.li-20yr.spouse.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 7
+      },
+      {
+        "id": "{{site}}.li-20yr.child.benefit",
+        "key": "{{site}}.li-20yr.child.benefit",
+        "sourceReference": "Main!J207",
+        "productKey": "li-20yr",
+        "applicantTypeKey": "child",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.li-20yr.child.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 8
+      },
+      {
+        "id": "{{site}}.li-add.member.benefit",
+        "key": "{{site}}.li-add.member.benefit",
+        "sourceReference": "Main!H208",
+        "productKey": "li-add",
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.li-add.member.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 9
+      },
+      {
+        "id": "{{site}}.li-add.spouse.benefit",
+        "key": "{{site}}.li-add.spouse.benefit",
+        "sourceReference": "Main!I208",
+        "productKey": "li-add",
+        "applicantTypeKey": "spouse",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.li-add.spouse.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 10
+      },
+      {
+        "id": "{{site}}.di-ltd.member.benefit",
+        "key": "{{site}}.di-ltd.member.benefit",
+        "sourceReference": "Main!H209",
+        "productKey": "di-ltd",
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.di-ltd.member.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 11
+      },
+      {
+        "id": "{{site}}.di-ltd.spouse.benefit",
+        "key": "{{site}}.di-ltd.spouse.benefit",
+        "sourceReference": "Main!I209",
+        "productKey": "di-ltd",
+        "applicantTypeKey": "spouse",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.di-ltd.spouse.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 12
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.member.benefit",
+        "key": "{{site}}.di-ltd-plus.member.benefit",
+        "sourceReference": "Main!H210",
+        "productKey": "di-ltd-plus",
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.di-ltd-plus.member.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 13
+      },
+      {
+        "id": "{{site}}.di-short-term.member.benefit",
+        "key": "{{site}}.di-short-term.member.benefit",
+        "sourceReference": "Main!H211",
+        "productKey": "di-short-term",
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.di-short-term.member.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 14
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.member.benefit",
+        "key": "{{site}}.sh-critical-illness.member.benefit",
+        "sourceReference": "Main!H212",
+        "productKey": "sh-critical-illness",
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.sh-critical-illness.member.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 15
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.spouse.benefit",
+        "key": "{{site}}.sh-critical-illness.spouse.benefit",
+        "sourceReference": "Main!I212",
+        "productKey": "sh-critical-illness",
+        "applicantTypeKey": "spouse",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.sh-critical-illness.spouse.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 16
+      },
+      {
+        "id": "{{site}}.oo-professional.member.benefit",
+        "key": "{{site}}.oo-professional.member.benefit",
+        "sourceReference": "Main!H213",
+        "productKey": "oo-professional",
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.oo-professional.member.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 17
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.member.benefit",
+        "key": "{{site}}.sh-hospital-income.member.benefit",
+        "sourceReference": "Main!H215",
+        "productKey": "sh-hospital-income",
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.sh-hospital-income.member.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 18
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.spouse.benefit",
+        "key": "{{site}}.sh-hospital-income.spouse.benefit",
+        "sourceReference": "Main!I215",
+        "productKey": "sh-hospital-income",
+        "applicantTypeKey": "spouse",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.sh-hospital-income.spouse.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 19
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.child.benefit",
+        "key": "{{site}}.sh-hospital-income.child.benefit",
+        "sourceReference": "Main!J215",
+        "productKey": "sh-hospital-income",
+        "applicantTypeKey": "child",
+        "applicantClass": null,
+        "amountPatternKey": "{{site}}.sh-hospital-income.child.benefit",
+        "conditionKey": null,
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "position": 20
+      }
+    ],
+    "productIdentifiers": [
+      {
+        "id": "{{site}}.li-group-term.gNumber",
+        "key": "{{site}}.li-group-term.gNumber",
+        "sourceReference": "Main!E205:G205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "li-group-term",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-0"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-group-term.planCode",
+        "key": "{{site}}.li-group-term.planCode",
+        "sourceReference": "Main!E205:G205",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "li-group-term",
+        "kind": "planCode",
+        "definition": {
+          "primary": "101"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-10yr.gNumber",
+        "key": "{{site}}.li-10yr.gNumber",
+        "sourceReference": "Main!E206:G206",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "li-10yr",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14885-0"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-10yr.planCode",
+        "key": "{{site}}.li-10yr.planCode",
+        "sourceReference": "Main!E206:G206",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "li-10yr",
+        "kind": "planCode",
+        "definition": {
+          "primary": "102"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-20yr.gNumber",
+        "key": "{{site}}.li-20yr.gNumber",
+        "sourceReference": "Main!E207:G207",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "li-20yr",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14886-0"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-20yr.planCode",
+        "key": "{{site}}.li-20yr.planCode",
+        "sourceReference": "Main!E207:G207",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "li-20yr",
+        "kind": "planCode",
+        "definition": {
+          "primary": "121"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-add.gNumber",
+        "key": "{{site}}.li-add.gNumber",
+        "sourceReference": "Main!E208:G208",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "li-add",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-10"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-add.planCode",
+        "key": "{{site}}.li-add.planCode",
+        "sourceReference": "Main!E208:G208",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "li-add",
+        "kind": "planCode",
+        "definition": {
+          "primary": "999"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd.gNumber",
+        "key": "{{site}}.di-ltd.gNumber",
+        "sourceReference": "Main!E209:G209",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "di-ltd",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-00"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd.planCode",
+        "key": "{{site}}.di-ltd.planCode",
+        "sourceReference": "Main!E209:G209",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "di-ltd",
+        "kind": "planCode",
+        "definition": {
+          "primary": "601-a"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.gNumber",
+        "key": "{{site}}.di-ltd-plus.gNumber",
+        "sourceReference": "Main!E210:G210",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "di-ltd-plus",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-7"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.planCode",
+        "key": "{{site}}.di-ltd-plus.planCode",
+        "sourceReference": "Main!E210:G210",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "di-ltd-plus",
+        "kind": "planCode",
+        "definition": {
+          "primary": "601-b"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-short-term.gNumber",
+        "key": "{{site}}.di-short-term.gNumber",
+        "sourceReference": "Main!E211:G211",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "di-short-term",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-000"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-short-term.planCode",
+        "key": "{{site}}.di-short-term.planCode",
+        "sourceReference": "Main!E211:G211",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "di-short-term",
+        "kind": "planCode",
+        "definition": {
+          "primary": "401"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.gNumber",
+        "key": "{{site}}.sh-critical-illness.gNumber",
+        "sourceReference": "Main!E212:G212",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "sh-critical-illness",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-6"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.planCode",
+        "key": "{{site}}.sh-critical-illness.planCode",
+        "sourceReference": "Main!E212:G212",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "sh-critical-illness",
+        "kind": "planCode",
+        "definition": {
+          "primary": "305"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.oo-professional.gNumber",
+        "key": "{{site}}.oo-professional.gNumber",
+        "sourceReference": "Main!E213:G213",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "oo-professional",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-0000"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.oo-professional.planCode",
+        "key": "{{site}}.oo-professional.planCode",
+        "sourceReference": "Main!E213:G213",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "oo-professional",
+        "kind": "planCode",
+        "definition": {
+          "primary": "603"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.gNumber",
+        "key": "{{site}}.sh-hospital-income.gNumber",
+        "sourceReference": "Main!E215:G215",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "sh-hospital-income",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-9"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.planCode",
+        "key": "{{site}}.sh-hospital-income.planCode",
+        "sourceReference": "Main!E215:G215",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "productKey": "sh-hospital-income",
+        "kind": "planCode",
+        "definition": {
+          "primary": "303"
+        },
+        "position": 0
+      }
+    ],
+    "productRiders": [],
+    "siteRiders": [],
+    "riderAmountRules": [],
+    "benefitCaps": [],
+    "coverageAmountPatterns": [
+      {
+        "id": "{{site}}.li-group-term.member.benefit",
+        "key": "{{site}}.li-group-term.member.benefit",
+        "sourceReference": "Main!H205",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 100000,
+        "maximum": 2000000,
+        "increment": 10000,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.li-group-term.spouse.benefit",
+        "key": "{{site}}.li-group-term.spouse.benefit",
+        "sourceReference": "Main!I205",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 50000,
+        "maximum": 1000000,
+        "increment": 10000,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.li-group-term.child.benefit",
+        "key": "{{site}}.li-group-term.child.benefit",
+        "sourceReference": "Main!J205",
+        "patternKey": "coverage-amount-options",
+        "amountType": "set",
+        "minimum": 5000,
+        "maximum": 10000,
+        "increment": null,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.li-10yr.member.benefit",
+        "key": "{{site}}.li-10yr.member.benefit",
+        "sourceReference": "Main!H206",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 100000,
+        "maximum": 2000000,
+        "increment": 10000,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.li-10yr.spouse.benefit",
+        "key": "{{site}}.li-10yr.spouse.benefit",
+        "sourceReference": "Main!I206",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 100000,
+        "maximum": 1000000,
+        "increment": 10000,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.li-10yr.child.benefit",
+        "key": "{{site}}.li-10yr.child.benefit",
+        "sourceReference": "Main!J206",
+        "patternKey": "coverage-amount-options",
+        "amountType": "set",
+        "minimum": 5000,
+        "maximum": 10000,
+        "increment": null,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.li-20yr.member.benefit",
+        "key": "{{site}}.li-20yr.member.benefit",
+        "sourceReference": "Main!H207",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 100000,
+        "maximum": 2000000,
+        "increment": 10000,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.li-20yr.spouse.benefit",
+        "key": "{{site}}.li-20yr.spouse.benefit",
+        "sourceReference": "Main!I207",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 100000,
+        "maximum": 1000000,
+        "increment": 10000,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.li-20yr.child.benefit",
+        "key": "{{site}}.li-20yr.child.benefit",
+        "sourceReference": "Main!J207",
+        "patternKey": "coverage-amount-options",
+        "amountType": "set",
+        "minimum": 5000,
+        "maximum": 10000,
+        "increment": null,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.li-add.member.benefit",
+        "key": "{{site}}.li-add.member.benefit",
+        "sourceReference": "Main!H208",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 100000,
+        "maximum": 200000,
+        "increment": 10000,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.li-add.spouse.benefit",
+        "key": "{{site}}.li-add.spouse.benefit",
+        "sourceReference": "Main!I208",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 50000,
+        "maximum": 100000,
+        "increment": 10000,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.di-ltd.member.benefit",
+        "key": "{{site}}.di-ltd.member.benefit",
+        "sourceReference": "Main!H209",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 1000,
+        "maximum": 3500,
+        "increment": 100,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.di-ltd.spouse.benefit",
+        "key": "{{site}}.di-ltd.spouse.benefit",
+        "sourceReference": "Main!I209",
+        "patternKey": "coverage-amount-options",
+        "amountType": "fixed",
+        "minimum": 500,
+        "maximum": 500,
+        "increment": null,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.member.benefit",
+        "key": "{{site}}.di-ltd-plus.member.benefit",
+        "sourceReference": "Main!H210",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 200,
+        "maximum": 2000,
+        "increment": 100,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.di-short-term.member.benefit",
+        "key": "{{site}}.di-short-term.member.benefit",
+        "sourceReference": "Main!H211",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 200,
+        "maximum": 500,
+        "increment": 100,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.member.benefit",
+        "key": "{{site}}.sh-critical-illness.member.benefit",
+        "sourceReference": "Main!H212",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 10000,
+        "maximum": 100000,
+        "increment": 5000,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.spouse.benefit",
+        "key": "{{site}}.sh-critical-illness.spouse.benefit",
+        "sourceReference": "Main!I212",
+        "patternKey": "coverage-amount-options",
+        "amountType": "fixed",
+        "minimum": 5000,
+        "maximum": 5000,
+        "increment": null,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.oo-professional.member.benefit",
+        "key": "{{site}}.oo-professional.member.benefit",
+        "sourceReference": "Main!H213",
+        "patternKey": "coverage-amount-options",
+        "amountType": "fixed",
+        "minimum": 300,
+        "maximum": 300,
+        "increment": null,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.member.benefit",
+        "key": "{{site}}.sh-hospital-income.member.benefit",
+        "sourceReference": "Main!H215",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 100,
+        "maximum": 400,
+        "increment": 50,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.spouse.benefit",
+        "key": "{{site}}.sh-hospital-income.spouse.benefit",
+        "sourceReference": "Main!I215",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 100,
+        "maximum": 400,
+        "increment": 50,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.child.benefit",
+        "key": "{{site}}.sh-hospital-income.child.benefit",
+        "sourceReference": "Main!J215",
+        "patternKey": "coverage-amount-options",
+        "amountType": "range",
+        "minimum": 100,
+        "maximum": 200,
+        "increment": 50,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      }
+    ],
+    "amountBands": [
+      {
+        "id": "{{site}}.li-group-term.member.benefit.band",
+        "key": "{{site}}.li-group-term.member.benefit.band",
+        "sourceReference": "Main!H205",
+        "amountPatternKey": "{{site}}.li-group-term.member.benefit",
+        "minimum": 100000,
+        "maximum": 2000000,
+        "increment": 10000,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-group-term.spouse.benefit.band",
+        "key": "{{site}}.li-group-term.spouse.benefit.band",
+        "sourceReference": "Main!I205",
+        "amountPatternKey": "{{site}}.li-group-term.spouse.benefit",
+        "minimum": 50000,
+        "maximum": 1000000,
+        "increment": 10000,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-10yr.member.benefit.band",
+        "key": "{{site}}.li-10yr.member.benefit.band",
+        "sourceReference": "Main!H206",
+        "amountPatternKey": "{{site}}.li-10yr.member.benefit",
+        "minimum": 100000,
+        "maximum": 2000000,
+        "increment": 10000,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-10yr.spouse.benefit.band",
+        "key": "{{site}}.li-10yr.spouse.benefit.band",
+        "sourceReference": "Main!I206",
+        "amountPatternKey": "{{site}}.li-10yr.spouse.benefit",
+        "minimum": 100000,
+        "maximum": 1000000,
+        "increment": 10000,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-20yr.member.benefit.band",
+        "key": "{{site}}.li-20yr.member.benefit.band",
+        "sourceReference": "Main!H207",
+        "amountPatternKey": "{{site}}.li-20yr.member.benefit",
+        "minimum": 100000,
+        "maximum": 2000000,
+        "increment": 10000,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-20yr.spouse.benefit.band",
+        "key": "{{site}}.li-20yr.spouse.benefit.band",
+        "sourceReference": "Main!I207",
+        "amountPatternKey": "{{site}}.li-20yr.spouse.benefit",
+        "minimum": 100000,
+        "maximum": 1000000,
+        "increment": 10000,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-add.member.benefit.band",
+        "key": "{{site}}.li-add.member.benefit.band",
+        "sourceReference": "Main!H208",
+        "amountPatternKey": "{{site}}.li-add.member.benefit",
+        "minimum": 100000,
+        "maximum": 200000,
+        "increment": 10000,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-add.spouse.benefit.band",
+        "key": "{{site}}.li-add.spouse.benefit.band",
+        "sourceReference": "Main!I208",
+        "amountPatternKey": "{{site}}.li-add.spouse.benefit",
+        "minimum": 50000,
+        "maximum": 100000,
+        "increment": 10000,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd.member.benefit.band",
+        "key": "{{site}}.di-ltd.member.benefit.band",
+        "sourceReference": "Main!H209",
+        "amountPatternKey": "{{site}}.di-ltd.member.benefit",
+        "minimum": 1000,
+        "maximum": 3500,
+        "increment": 100,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.member.benefit.band",
+        "key": "{{site}}.di-ltd-plus.member.benefit.band",
+        "sourceReference": "Main!H210",
+        "amountPatternKey": "{{site}}.di-ltd-plus.member.benefit",
+        "minimum": 200,
+        "maximum": 2000,
+        "increment": 100,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-short-term.member.benefit.band",
+        "key": "{{site}}.di-short-term.member.benefit.band",
+        "sourceReference": "Main!H211",
+        "amountPatternKey": "{{site}}.di-short-term.member.benefit",
+        "minimum": 200,
+        "maximum": 500,
+        "increment": 100,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-critical-illness.member.benefit.band",
+        "key": "{{site}}.sh-critical-illness.member.benefit.band",
+        "sourceReference": "Main!H212",
+        "amountPatternKey": "{{site}}.sh-critical-illness.member.benefit",
+        "minimum": 10000,
+        "maximum": 100000,
+        "increment": 5000,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.member.benefit.band",
+        "key": "{{site}}.sh-hospital-income.member.benefit.band",
+        "sourceReference": "Main!H215",
+        "amountPatternKey": "{{site}}.sh-hospital-income.member.benefit",
+        "minimum": 100,
+        "maximum": 400,
+        "increment": 50,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.spouse.benefit.band",
+        "key": "{{site}}.sh-hospital-income.spouse.benefit.band",
+        "sourceReference": "Main!I215",
+        "amountPatternKey": "{{site}}.sh-hospital-income.spouse.benefit",
+        "minimum": 100,
+        "maximum": 400,
+        "increment": 50,
+        "conditionKey": null,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.child.benefit.band",
+        "key": "{{site}}.sh-hospital-income.child.benefit.band",
+        "sourceReference": "Main!J215",
+        "amountPatternKey": "{{site}}.sh-hospital-income.child.benefit",
+        "minimum": 100,
+        "maximum": 200,
+        "increment": 50,
+        "conditionKey": null,
+        "position": 0
+      }
+    ],
+    "amountOptions": [
+      {
+        "id": "{{site}}.li-group-term.child.benefit.option.0",
+        "key": "{{site}}.li-group-term.child.benefit.option.0",
+        "sourceReference": "Main!J205",
+        "amountPatternKey": "{{site}}.li-group-term.child.benefit",
+        "value": "5000",
+        "label": "5000",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-group-term.child.benefit.option.1",
+        "key": "{{site}}.li-group-term.child.benefit.option.1",
+        "sourceReference": "Main!J205",
+        "amountPatternKey": "{{site}}.li-group-term.child.benefit",
+        "value": "10000",
+        "label": "10000",
+        "position": 1
+      },
+      {
+        "id": "{{site}}.li-10yr.child.benefit.option.0",
+        "key": "{{site}}.li-10yr.child.benefit.option.0",
+        "sourceReference": "Main!J206",
+        "amountPatternKey": "{{site}}.li-10yr.child.benefit",
+        "value": "5000",
+        "label": "5000",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-10yr.child.benefit.option.1",
+        "key": "{{site}}.li-10yr.child.benefit.option.1",
+        "sourceReference": "Main!J206",
+        "amountPatternKey": "{{site}}.li-10yr.child.benefit",
+        "value": "10000",
+        "label": "10000",
+        "position": 1
+      },
+      {
+        "id": "{{site}}.li-20yr.child.benefit.option.0",
+        "key": "{{site}}.li-20yr.child.benefit.option.0",
+        "sourceReference": "Main!J207",
+        "amountPatternKey": "{{site}}.li-20yr.child.benefit",
+        "value": "5000",
+        "label": "5000",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-20yr.child.benefit.option.1",
+        "key": "{{site}}.li-20yr.child.benefit.option.1",
+        "sourceReference": "Main!J207",
+        "amountPatternKey": "{{site}}.li-20yr.child.benefit",
+        "value": "10000",
+        "label": "10000",
+        "position": 1
+      }
+    ],
+    "siteFeatures": [
+      {
+        "id": "{{site}}.feature-health-flows",
+        "key": "{{site}}.feature-health-flows",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-health-flows",
+        "enabled": true,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.feature-instant-quote",
+        "key": "{{site}}.feature-instant-quote",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-instant-quote",
+        "enabled": false,
+        "position": 1
+      },
+      {
+        "id": "{{site}}.feature-ecart",
+        "key": "{{site}}.feature-ecart",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-ecart",
+        "enabled": false,
+        "position": 2
+      },
+      {
+        "id": "{{site}}.feature-rate-toggle",
+        "key": "{{site}}.feature-rate-toggle",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-rate-toggle",
+        "enabled": false,
+        "position": 3
+      },
+      {
+        "id": "{{site}}.feature-coverage-brochure",
+        "key": "{{site}}.feature-coverage-brochure",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-coverage-brochure",
+        "enabled": true,
+        "position": 4
+      },
+      {
+        "id": "{{site}}.feature-coverage-portfolio",
+        "key": "{{site}}.feature-coverage-portfolio",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-coverage-portfolio",
+        "enabled": true,
+        "position": 5
+      },
+      {
+        "id": "{{site}}.feature-page-helpers",
+        "key": "{{site}}.feature-page-helpers",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-page-helpers",
+        "enabled": true,
+        "position": 6
+      },
+      {
+        "id": "{{site}}.feature-advisor-flow",
+        "key": "{{site}}.feature-advisor-flow",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-advisor-flow",
+        "enabled": false,
+        "position": 7
+      },
+      {
+        "id": "{{site}}.feature-abandoned-leads",
+        "key": "{{site}}.feature-abandoned-leads",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-abandoned-leads",
+        "enabled": false,
+        "position": 8
+      },
+      {
+        "id": "{{site}}.feature-autosave",
+        "key": "{{site}}.feature-autosave",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-autosave",
+        "enabled": true,
+        "position": 9
+      },
+      {
+        "id": "{{site}}.feature-reminder-emails",
+        "key": "{{site}}.feature-reminder-emails",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-reminder-emails",
+        "enabled": false,
+        "position": 10
+      },
+      {
+        "id": "{{site}}.feature-resume",
+        "key": "{{site}}.feature-resume",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-resume",
+        "enabled": true,
+        "position": 11
+      },
+      {
+        "id": "{{site}}.feature-tpa-integration",
+        "key": "{{site}}.feature-tpa-integration",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-tpa-integration",
+        "enabled": false,
+        "position": 12
+      },
+      {
+        "id": "{{site}}.feature-financial-questionnaire",
+        "key": "{{site}}.feature-financial-questionnaire",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-financial-questionnaire",
+        "enabled": false,
+        "position": 13
+      },
+      {
+        "id": "{{site}}.feature-online-payment",
+        "key": "{{site}}.feature-online-payment",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-online-payment",
+        "enabled": true,
+        "position": 14
+      },
+      {
+        "id": "{{site}}.feature-online-beneficiary",
+        "key": "{{site}}.feature-online-beneficiary",
+        "sourceReference": "Graduate Site prototype content and coverage participation",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-online-beneficiary",
+        "enabled": true,
+        "position": 15
+      }
+    ],
+    "siteUrlParameters": [],
+    "sitePolicies": [
+      {
+        "id": "{{site}}",
+        "key": "{{site}}",
+        "definition": {
+          "associationSelection": {
+            "mode": "fixed",
+            "fixedAssociationId": "american-veterinary-medical-association"
+          }
+        },
+        "position": 0,
+        "siteKey": "{{site}}",
+        "sourceReference": "User confirmed the AVMA association for the graduate Site"
+      }
+    ]
+  }
+}

@@ -1,7 +1,12 @@
+import library from "../../../../requirements/global/admin/library.json";
 import type { BrowseColumn } from '../../../components/docs/BrowseTable';
 import type { StoredRow } from './storedLibraryModel';
 
 export const humanize = (key: string) => key.replace(/Html$/, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[._-]/g, ' ').replace(/^./, letter => letter.toUpperCase());
+export const labelledDetail = (label: string, value: string) => `${label}:${value.includes('\n') ? '\n' : ' '}${value}`;
+export function defaultDetail(value: string | null | undefined) {
+  return value ? labelledDetail(library.labels.default, value) : "";
+}
 export const libraryEvidenceKeys = new Set(['source', 'sourceReference', 'sourceReferences', 'sourcePath', 'provenance', 'ref', 'authority']);
 /** Library owners are functional records or code paths; evidence citations stay internal. */
 export function libraryImplementation(reference: string | undefined, fallback: string): string {
@@ -13,7 +18,8 @@ export function readableValue(value: unknown): string {
   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
   if (Array.isArray(value)) return value.map(readableValue).join('\n') || '—';
   if (typeof value === 'object') return Object.entries(value).filter(([key, item]) => key !== 'id' && !libraryEvidenceKeys.has(key) && item !== null && item !== undefined).map(([key, item]) => `${humanize(key)}: ${readableValue(item)}`).join('\n') || '—';
-  return String(value).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim();
+  return String(value).replace(/<br\s*\/?\s*>|<\/(?:li|p)>/gi, '\n').replace(/<[^>]*>/g, ' ')
+    .replace(/&quot;/g, '"').replace(/&#x27;|&#39;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim();
 }
 const hidden = new Set(['id', 'key', 'position', 'displayId', 'providedBy', 'sourceReference', 'definition', 'createdAt', 'updatedAt', 'deletedAt', 'siteKey', 'hostingAssociationKey', 'scope', 'enabled', 'include', 'status', 'kind', 'categoryKey', 'templateType', 'value', 'rule', 'name', 'label', 'type', 'area']);
 const excludedDefinition = new Set(['id', 'name', 'label', 'rule', 'type', 'area', 'metadata', 'ref', 'source', 'sourceReferences']);

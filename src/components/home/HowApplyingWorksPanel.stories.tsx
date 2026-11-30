@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Box } from "@mui/material";
 import HowApplyingWorksPanel from "./HowApplyingWorksPanel";
+import AppDrawer from "../layout/AppDrawer";
+import { menuTools } from "../../content/interactionLabels";
 
 /**
  * HowApplyingWorksPanel renders the step-by-step "how applying works"
  * explainer in two shapes: full-width `page` variant (Home page) or a
- * narrower `drawer` variant (AppMenu), which also manages its own
- * QuickDecision/Application-Review sub-drawers when the step text contains
- * a linked term. The page variant defaults to regular images; clients can select an animated
+ * narrower `drawer` variant (AppMenu), which opens QuickDecision℠ and
+ * Application Review in the current drawer. The page variant defaults to regular images; clients can select an animated
  * application preview; the drawer always uses the illustrated small-viewport
  * layout, stacking each image above its step text.
  */
@@ -32,15 +33,15 @@ export const PageVariant: StoryObj = {
 export const DrawerVariant: StoryObj = {
   name: 'variant="drawer" (AppMenu, with sub-drawers)',
   render: () => (
-    <Box sx={{ maxWidth: 420 }}>
+    <AppDrawer open title={menuTools["how-applying-works"].title} onClose={() => {}}>
       <HowApplyingWorksPanel variant="drawer" />
-    </Box>
+    </AppDrawer>
   ),
   parameters: {
     docs: {
       description: {
         story:
-          'The drawer shares the landing-page illustrations and steps, with each image stacked above its text at every viewport width. The "review your application" and QuickDecision℠ links open nested AppDrawer sub-panels.',
+          'The illustrations and steps stack at every viewport width. The review and QuickDecision℠ links open views in the same drawer.',
       },
     },
   },

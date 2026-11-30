@@ -3,17 +3,21 @@ import type { ReactNode } from "react";
 import { Paper, TableContainer } from "@mui/material";
 
 export default function ResponsiveTableContainer({
-  children, libraryTable,
+  children, libraryTable, scrollLabel,
 }: {
-  children: ReactNode; libraryTable?: string;
+  children: ReactNode; libraryTable?: string; scrollLabel?: string;
 }) {
   return (
     <TableContainer
       component={Paper}
       variant="outlined"
+      role={scrollLabel ? "region" : undefined}
+      aria-label={scrollLabel}
+      tabIndex={scrollLabel ? 0 : undefined}
       sx={{
         overflowX: "auto",
         width: "100%",
+        ...(scrollLabel && { maxHeight: { xs: "60vh", md: "65vh" } }),
         "& td, & th": { minWidth: 120 },
         "& td": { whiteSpace: "normal", overflowWrap: "break-word", wordBreak: "normal", verticalAlign: "top", maxWidth: 400 },
         "& td .MuiTypography-root, & td a": { overflowWrap: "break-word" },

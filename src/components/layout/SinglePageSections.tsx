@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Box, Stack, Step, StepLabel, Stepper, Typography } from "@mui/material";
 import StepEditButton from "../navigation/StepEditButton";
 import AppSnackbar from "../feedback/AppSnackbar";
@@ -7,6 +7,7 @@ import { getActiveProgressSteps } from "../../config/progressSteps";
 import { useApplicationForm } from "../../app/ApplicationFormContext";
 import { useApplicationSession } from "../../app/ApplicationSessionContext";
 import { SinglePageFlowContext } from "../../app/SinglePageFlowContext";
+import { AssistantPageContext } from "../../app/AssistantPageContext";
 import type { PageId } from "../../types";
 
 /** A persistent application embedded in the landing page. */
@@ -17,6 +18,11 @@ export default function SinglePageSections({ initialPageId = "membership", rende
   const { values } = useApplicationForm();
   const { reviewSubmitted, advisorApplicantFlow } = useApplicationSession();
   const [pageId, setPageId] = useState(initialPageId);
+  const reportPage = useContext(AssistantPageContext);
+  useEffect(() => {
+    reportPage?.(pageId);
+    return () => reportPage?.(null);
+  }, [pageId, reportPage]);
   const [furthestPageId, setFurthestPageId] = useState(initialPageId);
   useEffect(() => { setPageId(initialPageId); setFurthestPageId(initialPageId); }, [initialPageId]);
   const [scrollTarget, setScrollTarget] = useState<PageId | null>(null);

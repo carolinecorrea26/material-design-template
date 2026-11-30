@@ -161,7 +161,7 @@ export function withRequirementFields(
 }
 
 /** Definitions for generated product controls; only the answer binding and policy options vary. */
-export function requirementCoverageControl(id: string, applicant: "member" | "spouse" | "child" = "member", library: PrototypeLibrary | null = getPrototypeLibrary()): FieldDefinition {
+export function requirementCoverageControl(id: string, applicant: "member" | "spouse" | "child" = "member", library: Pick<PrototypeLibrary, "fieldSurfaces"> | null = getPrototypeLibrary()): FieldDefinition {
   if (library) {
     const name = applicant === "member" ? "coverageControls" : applicant === "spouse" ? "coverageSpouseControls" : "coverageChildControls";
     const surface = library.fieldSurfaces[name];

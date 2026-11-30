@@ -53,16 +53,16 @@ export const DynamicFeedbackAndStatus = () => (
       </DocsTable>
       <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5, maxWidth: 720 }}>
         The same mapping applies to <code>DynamicList</code>'s add/edit/remove
-        announcements, <code>PageTransitionSkeleton</code>'s
+        announcements, <code>LoadingSpinner</code>'s
         loading announcements (always polite — a loading state is never
         urgent enough to interrupt), and every other live region in the app.
       </Typography>
     </DocsSection>
 
-    <DocsSection title="Loading & processing states" description="PageTransitionSkeleton displays during pending form submissions or workspace loads; PrototypeHandoffPage presents the supplied external-screen images.">
+    <DocsSection title="Loading & processing states" description="LoadingSpinner displays the New York Life logo during page startup, pending form submissions and workspace loads.">
       <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 720, mb: 1 }}>
-        <code>PageTransitionSkeleton</code> is shown by <code>FormRoutePage</code> while form submission is pending.
-        <code>PrototypeHandoffPage</code> replaces the viewport with configured QuickDecision or DocuSign prototype images; clicking the final image continues through the normal save and transition flow.
+        <code>LoadingSpinner</code> announces its status and respects reduced motion for the logo. <code>FormRoutePage</code> uses it while form submission is pending.
+        <code>PrototypeHandoffPage</code> replaces the viewport with configured QuickDecision℠ or DocuSign prototype images; clicking the final image continues through the normal save and transition flow.
         The temporary external processing loaders have been removed. Use the existing amount reservation for inline cost calculation.
       </Typography>
     </DocsSection>

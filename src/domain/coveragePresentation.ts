@@ -52,14 +52,14 @@ export function isCoverageProductOrder(value: unknown, knownProducts?: readonly 
 }
 
 /** URL feature selection explicitly overrides category and product presentation order. */
-export function orderCoveragePresentation<T extends CoverageDefinition>(products: readonly T[], config: ClientCoverages, featuredParam: string | null = null, firstCategory: string | null = null) {
+export function orderCoveragePresentation<T extends Pick<CoverageDefinition, "id" | "categoryId" | "gNumber">>(products: readonly T[], config: ClientCoverages, featuredParam: string | null = null, firstCategory: string | null = null) {
   if (config.productOrder !== undefined && !isCoverageProductOrder(config.productOrder)) throw new Error("Invalid configured product order");
   const configuredProducts = new Map((config.productOrder ?? []).map((key, index) => [key, index]));
   const defaultProducts = new Map(defaultProductOrder.map((key, index) => [key, index]));
-  const configuredRank = (product: CoverageDefinition) => configuredProducts.get(product.id) ?? Number.MAX_SAFE_INTEGER;
-  const defaultRank = (product: CoverageDefinition) => defaultProducts.get(product.id) ?? Number.MAX_SAFE_INTEGER;
+  const configuredRank = (product: T) => configuredProducts.get(product.id) ?? Number.MAX_SAFE_INTEGER;
+  const defaultRank = (product: T) => defaultProducts.get(product.id) ?? Number.MAX_SAFE_INTEGER;
   const identifiers = new Set((featuredParam ?? "").split(",").map(value => value.trim()).filter(Boolean));
-  const featured = (product: CoverageDefinition) => identifiers.has(product.id) || !!product.gNumber && [product.gNumber.primary, ...(product.gNumber.scoped ?? []).map(row => row.value.primary)].some(id => !!id && identifiers.has(id));
+  const featured = (product: T) => identifiers.has(product.id) || !!product.gNumber && [product.gNumber.primary, ...(product.gNumber.scoped ?? []).map(row => row.value.primary)].some(id => !!id && identifiers.has(id));
   const configured = config.categoryOrder ?? config.categories ?? [];
   const prioritizedCategory = firstCategory?.trim().toUpperCase();
   const categories = [...new Set([...configured, ...defaultCategoryOrder])];

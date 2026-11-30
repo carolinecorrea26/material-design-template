@@ -16,7 +16,7 @@
       "id": "health-external-qd-boundary",
       "name": "Keep provider-owned Health questionnaires separate from portal answers",
       "status": "confirmed",
-      "statement": "The effective product journey may route Health processing to the external QuickDecision provider. That provider owns its questionnaire, state variations and validation. Provider completion and underwriting outcomes must come from verified results, not portal navigation. Review statements follow the separately modeled product-based underwriting flag, independently of online Health participation.",
+      "statement": "The effective product journey may route Health processing to the external QuickDecision℠ provider. That provider owns its questionnaire, state variations and validation. Provider completion and underwriting outcomes must come from verified results, not portal navigation. Review statements follow the separately modeled product-based underwriting flag, independently of online Health participation.",
       "source": "User external handoff request November 10, 2026; confirmed Review policy CHG-061; Master Client Requirements v78, SUP DI Health questions!A19:F19; requirements/parked/sites/asce/coverage-policies.json; requirements/parked/sites/asce/prototype-handoffs.json"
     }
   ]

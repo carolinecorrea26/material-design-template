@@ -51,15 +51,11 @@
     },
     {
       "id": "page-help",
-      "implementation": "PageHelp"
+      "implementation": "InactivityHelpChat"
     },
     {
       "id": "page-help-chips",
       "implementation": "PageHelpChips"
-    },
-    {
-      "id": "page-help-drawer",
-      "implementation": "PageHelpDrawer"
     }
   ]
 }

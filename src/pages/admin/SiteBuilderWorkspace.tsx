@@ -1,6 +1,6 @@
-import { useCanEdit } from '../../admin/AccountContext';
+import { useCanEdit, usePortalUser } from '../../admin/AccountContext';
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { Alert, Autocomplete, Button, Paper, Stack, Step, StepLabel, Stepper, Tab, Tabs, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material';
 import { mockRequest } from '../../mock/client';
 import LibraryDraftEditor from './LibraryDraftEditor';
@@ -11,6 +11,8 @@ import SiteBuilderIdentityFields, { BuilderText } from './SiteBuilderIdentityFie
 import { createPortalDataRepository } from '../../repositories/portalDataRepository';
 import { persistence } from '../../persistence/client';
 import type { Json } from '../../persistence/types';
+import { prototypeCatalogData, readSharedCatalog } from '../../persistence/sharedCatalog';
+import { browserSiteDrafts } from '../../services/browserSiteDrafts';
 import { readLibraryIdentities } from '../../services/libraryCatalogService';
 import { siteBuilderService, type BuilderDraftView } from '../../services/siteBuilderService';
 import { buildPreviewUrl } from '../../services/prototypeReleaseService';
@@ -33,14 +35,20 @@ const steps = ['TPA', 'Association', 'Site and template', 'Library configuration
 const initial: SiteBuildIdentity = { siteKey: '', siteName: '', template: 'multi', organizationKey: '', organizationName: '', hostingAssociationKey: '', associationName: '', newOrganization: true, newAssociation: true };
 const required = (value?: string) => !!value?.trim();
 const tpaChoices = [{ value: 'new', label: 'New TPA' }, { value: 'existing', label: 'Existing TPA' }];
-const editable = (row: BuilderDraftView) => row.canEdit ?? row.ownerId === DEMO_ACTOR;
-export default function SiteBuilderWorkspace() {
+export default function SiteBuilderWorkspace({ browserDrafts = false }: { browserDrafts?: boolean }) {
   const [search] = useSearchParams();
   const [previewSite, setPreviewSite] = useLibrarySelection();
   const canEdit = useCanEdit();
-  const { data, error, loading, refresh } = useServiceData(() => siteBuilderService.getDrafts({ includeArchived: true }));
+  const user = usePortalUser();
+  const ownerId = user?.id ?? DEMO_ACTOR;
+  const editable = (row: BuilderDraftView) => row.canEdit ?? row.ownerId === ownerId;
+  const { data, error, loading, refresh } = useServiceData(
+    () => browserDrafts ? browserSiteDrafts.list(ownerId) : siteBuilderService.getDrafts({ includeArchived: true }),
+    [browserDrafts, ownerId],
+  );
   const identities = useServiceData(readLibraryIdentities);
-  const [tab, setTab] = useState(search.get('view') === 'theme' ? 'theme' : 'new'), [step, setStep] = useState(0), [identity, setIdentity] = useState(initial);
+  const browserCatalog = useServiceData(() => browserDrafts ? readSharedCatalog() : Promise.resolve(null), [browserDrafts]);
+  const [tab, setTab] = useState(search.get('view') === 'theme' ? 'theme' : search.get('view') === 'progress' ? 'progress' : 'new'), [step, setStep] = useState(0), [identity, setIdentity] = useState(initial);
   const [editing, setEditing] = useState<{ id: string; draft: LibraryDraft } | null>(null);
   const [selectedSite, setSelectedSite] = useState(''), [draftError, setDraftError] = useState(''), [busy, setBusy] = useState(false);
   const [activeBuildStep, setActiveBuildStep] = useState(3);
@@ -52,9 +60,20 @@ export default function SiteBuilderWorkspace() {
   })).sort((a, b) => a.label.localeCompare(b.label));
   const selection = sources.find(site => site.key === selectedSite) ?? sources[0] ?? null;
   const draftSite = selection?.key;
+  const usesMockServer = !browserDrafts && !!import.meta.env.VITE_MOCK_PLATFORM_ENABLED;
+  const openSaved = (row: BuilderDraftView) => {
+    if (hasLibraryDraftSnapshot(row.draftDataJson)) {
+      setEditing({ id: row.id, draft: row.draftDataJson });
+      setActiveBuildStep(3);
+    }
+  };
   const loadLibrary = async () => {
     if (!draftSite) throw new Error('Choose an enrolled Site.');
-    if (import.meta.env.VITE_MOCK_PLATFORM_ENABLED) {
+    if (browserDrafts) {
+      const catalog = await readSharedCatalog();
+      return { formatVersion: 1, siteKey: draftSite, baseRevision: catalog.revision, editVersion: 0, data: prototypeCatalogData(catalog) } satisfies LibraryDraft;
+    }
+    if (usesMockServer) {
       const [saved, catalog, added] = await Promise.all([
         mockRequest<{ payload: LibraryDraft; draft: LibraryDraft['mockTransport'] }>('/prototype/library', { siteKey: draftSite }),
         mockRequest<{ data: Pick<LibraryDraft['data'], 'organizations' | 'organizationProfiles' | 'associationEntities'> }>('/library/catalog', { siteKey: 'all', tables: ['organizations', 'organizationProfiles', 'associationEntities'], includeAnalytics: false }),
@@ -79,7 +98,8 @@ export default function SiteBuilderWorkspace() {
   const organizations = [...(source?.data.organizations ?? [])].filter(o => !/Compatibility TPA|not recorded in MCR/.test(o.name)).sort((a, b) => a.name.localeCompare(b.name));
   const associations = source?.data.associationEntities.filter(c => c.organizationId === organizations.find(o => o.key === identity.organizationKey)?.id).sort((a, b) => a.acronym.localeCompare(b.acronym)) ?? [];
   const stepIssue = step < 2 ? siteBuildIdentityIssue(identity, step === 0 ? 'tpa' : 'association') : required(identity.siteName) ? undefined : 'Enter a Site name.';
-  return <Workspace><WorkspaceHeader title="Site Builder" description="Build a Site, review its complete journey, then schedule its prototype release." />
+  return <Workspace><WorkspaceHeader title="Site Builder" description={browserDrafts ? "Build, save, and preview Site drafts in this browser." : "Build a Site and review its configuration and applicant journey."} />
+    {browserDrafts && <Alert severity="info">Drafts are saved in this browser profile. Open their preview links here.</Alert>}
     <Tabs value={tab} onChange={(_, value) => { setTab(value); setDraftError(''); }} aria-label="Site Builder views" variant="scrollable" scrollButtons="auto"><Tab value="new" label="Build new site" /><Tab value="progress" label="Sites in progress" /><Tab value="theme" label="Application theme preview" /></Tabs>
     {tab === 'theme' && <><LibrarySiteSelector siteId={previewSite} onChange={setPreviewSite} /><LibraryCatalogProvider siteKey={previewSite}><SavedThemePreview siteKey={previewSite} /></LibraryCatalogProvider></>}
     {draftError && <Alert severity="error">{draftError}</Alert>}
@@ -99,7 +119,8 @@ export default function SiteBuilderWorkspace() {
       </Stack> : <Stack component="form" noValidate onSubmit={event => { event.preventDefault(); if (!canEdit || busy) return; if (stepIssue) { setAttemptedStep(step); return; } if (step < 2) { setStep(step + 1); return; } void run(async () => {
         const draft = createSiteBuild(source, identity);
         const site = draft.data.sites.find(s => s.key === draft.siteKey)!;
-        const row = await siteBuilderService.createDraft({ hostingAssociationId: site.hostingAssociationId, siteKey: site.key, siteName: site.name, status: 'Draft', currentStep: 'Library configuration', draftDataJson: draft as unknown as Json });
+        const input = { hostingAssociationId: site.hostingAssociationId, siteKey: site.key, siteName: site.name, status: 'Draft', currentStep: 'Library configuration', draftDataJson: draft as unknown as Json } as const;
+        const row = await (browserDrafts ? browserSiteDrafts.create(input, ownerId) : siteBuilderService.createDraft(input));
         setEditing({ id: row.id, draft: isLibraryDraft(row.draftDataJson) ? row.draftDataJson : draft }); setActiveBuildStep(3); setTab('progress'); setSource(null); await refresh();
       }); }} spacing={2} sx={{ maxWidth: 640 }}>
         {step === 0 && <>
@@ -133,18 +154,57 @@ export default function SiteBuilderWorkspace() {
       </Stack>}
     </Stack></Paper>}
     {tab === 'progress' && <>
-      <Typography color="text.secondary">See all builds. Caroline can edit, resume, or archive the Sites she started.</Typography>
+      <Typography color="text.secondary">Resume a saved build or open its saved coverage and applicant previews.</Typography>
       {error && <Alert severity="error">{error.message}</Alert>}{loading && <Typography>Loading builds…</Typography>}
-      <ResponsiveTableContainer><Table size="small"><TableHead><TableRow><TableCell>Site</TableCell><TableCell>Started by</TableCell><TableCell>Progress</TableCell><TableCell>Status</TableCell><TableCell>Actions</TableCell></TableRow></TableHead><TableBody>{data?.map(draft => <TableRow key={draft.id}><TableCell>{draft.siteName}</TableCell><TableCell>{draft.ownerId ?? 'Unassigned'}</TableCell><TableCell>{draft.currentStep}</TableCell><TableCell><StatusChip label={draft.deletedAt ? 'Archived' : draft.status} /></TableCell><TableCell><Stack direction="row" flexWrap="wrap">{hasLibraryDraftSnapshot(draft.draftDataJson) && <Button component="a" href={buildPreviewUrl(draft.draftDataJson)} target="_blank" rel="noopener noreferrer">View site</Button>}{canEdit && editable(draft) ? <><Button disabled={!!draft.deletedAt || !hasLibraryDraftSnapshot(draft.draftDataJson)} onClick={() => { if (hasLibraryDraftSnapshot(draft.draftDataJson)) { setEditing({ id: draft.id, draft: draft.draftDataJson }); setActiveBuildStep(3); } }}>Resume build / review</Button><Button disabled={!canEdit || busy} onClick={() => void run(async () => { await (draft.deletedAt ? siteBuilderService.restoreDraft(draft.id) : siteBuilderService.archiveDraft(draft.id)); if (editing?.id === draft.id) setEditing(null); await refresh(); })}>{draft.deletedAt ? 'Restore' : 'Archive'}</Button></> : <Typography variant="caption" sx={{ p: 1 }}>View only</Typography>}</Stack></TableCell></TableRow>)}{!loading && !data?.length && <TableRow><TableCell colSpan={5}>No builds started yet.</TableCell></TableRow>}</TableBody></Table></ResponsiveTableContainer>
-      {editing && <><Stepper activeStep={activeBuildStep} alternativeLabel sx={{ overflowX: 'auto' }}>{steps.map(label => <Step key={label}><StepLabel>{label}</StepLabel></Step>)}</Stepper><LibraryDraftEditor key={editing.id} draft={editing.draft} onViewChange={view => setActiveBuildStep(view === 'configure' ? 3 : 4)} onSave={async draft => {
-        let savedDraft = draft;
-        if (import.meta.env.VITE_MOCK_PLATFORM_ENABLED) {
-          const { mockTransport, ...payload } = draft;
-          const saved = await mockRequest<{ id: string; version: number; baseReleaseId: string | null }>('/library/save', { id: mockTransport?.id, expectedVersion: mockTransport?.version ?? 0, payload });
-          savedDraft = { ...payload, mockTransport: { id: saved.id, version: saved.version, baseReleaseId: saved.baseReleaseId } };
-        }
-        await siteBuilderService.updateDraft(editing.id, { draftDataJson: savedDraft as unknown as Json, currentStep: 'Site review', status: 'In Progress' }); setEditing({ id: editing.id, draft: savedDraft }); await refresh(); return savedDraft;
-      }} /></>}
+      <ResponsiveTableContainer>
+        <Table size="small" aria-label="Sites in progress">
+          <TableHead><TableRow><TableCell>Site</TableCell><TableCell>Started by</TableCell><TableCell>Progress</TableCell><TableCell>Status</TableCell><TableCell>Actions</TableCell></TableRow></TableHead>
+          <TableBody>
+            {data?.map(row => {
+              const draft = hasLibraryDraftSnapshot(row.draftDataJson) ? row.draftDataJson : null;
+              const needsCurrentLibrary = !!(browserDrafts && draft && draft.baseRevision !== browserCatalog.data?.revision);
+              const coverageQuery = new URLSearchParams({ [browserDrafts ? "browserDraft" : "siteBuilderDraft"]: row.id });
+              return <TableRow key={row.id}>
+                <TableCell>{row.siteName}</TableCell><TableCell>{row.ownerId === ownerId && user ? user.displayName : row.ownerId ?? 'Unassigned'}</TableCell>
+                <TableCell>{needsCurrentLibrary ? browserCatalog.loading ? "Checking Library revision…" : browserCatalog.error ? "Library revision unavailable" : "Earlier Library revision" : row.currentStep}</TableCell><TableCell><StatusChip label={row.deletedAt ? 'Archived' : row.status} /></TableCell>
+                <TableCell><Stack direction="row" flexWrap="wrap">
+                  {draft && !row.deletedAt && !needsCurrentLibrary && <>
+                    <Button component={RouterLink} to={`/admin-center/library/coverage?${coverageQuery}`}>View coverage</Button>
+                    <Button component="a" href={buildPreviewUrl(draft, undefined, undefined, browserDrafts ? row.id : undefined)} target="_blank" rel="noopener noreferrer">View site</Button>
+                  </>}
+                  {canEdit && editable(row) && <>
+                    <Button disabled={!!row.deletedAt || !draft || needsCurrentLibrary} onClick={() => openSaved(row)}>Resume build / review</Button>
+                    <Button disabled={busy} onClick={() => void run(async () => {
+                      if (browserDrafts) await browserSiteDrafts.update(row.id, ownerId, { deletedAt: row.deletedAt ? null : new Date().toISOString() });
+                      else await (row.deletedAt ? siteBuilderService.restoreDraft(row.id) : siteBuilderService.archiveDraft(row.id));
+                      if (editing?.id === row.id) setEditing(null);
+                      await refresh();
+                    })}>{row.deletedAt ? 'Restore' : 'Archive'}</Button>
+                  </>}
+                </Stack></TableCell>
+              </TableRow>;
+            })}
+            {!loading && !data?.length && <TableRow><TableCell colSpan={5}>No builds started yet.</TableCell></TableRow>}
+          </TableBody>
+        </Table>
+      </ResponsiveTableContainer>
+      {editing && canEdit && <>
+        <Stepper activeStep={activeBuildStep} alternativeLabel sx={{ overflowX: 'auto' }}>{(browserDrafts ? steps.slice(0, -1) : steps).map(label => <Step key={label}><StepLabel>{label}</StepLabel></Step>)}</Stepper>
+        <LibraryDraftEditor key={editing.id} draft={editing.draft} browserDraft={browserDrafts} onViewChange={view => setActiveBuildStep(view === 'configure' ? 3 : 4)} onSave={async draft => {
+          let savedDraft = draft;
+          if (usesMockServer) {
+            const { mockTransport, ...payload } = draft;
+            const saved = await mockRequest<{ id: string; version: number; baseReleaseId: string | null }>('/library/save', { id: mockTransport?.id, expectedVersion: mockTransport?.version ?? 0, payload });
+            savedDraft = { ...payload, mockTransport: { id: saved.id, version: saved.version, baseReleaseId: saved.baseReleaseId } };
+          }
+          const patch = { draftDataJson: savedDraft as unknown as Json, currentStep: 'Site review', status: 'In Progress' } as const;
+          if (browserDrafts) await browserSiteDrafts.update(editing.id, ownerId, patch, editing.draft.editVersion);
+          else await siteBuilderService.updateDraft(editing.id, patch);
+          setEditing({ id: editing.id, draft: savedDraft });
+          await refresh();
+          return savedDraft;
+        }} />
+      </>}
     </>}
   </Workspace>;
 }

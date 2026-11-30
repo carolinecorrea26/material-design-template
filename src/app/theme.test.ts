@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createTheme, getContrastRatio } from "@mui/material/styles";
 import { createAppTheme } from "./theme";
 import type { ThemeColorId } from "../config/clients/types";
-import SectionDivider from "../components/layout/SectionDivider";
+import SectionDivider, { subsectionTextColor } from "../components/layout/SectionDivider";
 import FormShell from "../components/layout/FormShell";
 import PageTitle from "../components/layout/PageTitle";
 import { ApplicantSectionLabel } from "../components/layout/ApplicantSectionDivider";
@@ -49,7 +49,7 @@ describe("createAppTheme", () => {
     expect(html).toMatch(/MuiTab-wrapped\{font-size:0.875rem;\}/);
     expect(html).toMatch(/MuiTableCell-root\{[^}]*font-size:0.875rem;[^}]*color:#49596f;/);
     expect(html).toMatch(/MuiTypography-caption[^>]*>Member information/);
-    expect(html).toMatch(/MuiTypography-overline[^>]*>Additional information/);
+    expect(html).toMatch(/MuiTypography-caption[^>]*>Additional information/);
     // Emotion can retain MUI's earlier declarations; the final declaration wins.
     const controlRules = [...html.matchAll(/\.css-[^{} >:]+-Mui(?:Button-root|Chip-root|Badge-badge|ToggleButton-root|FormHelperText-root)\{([^}]+)\}/g)];
     expect(controlRules.length).toBeGreaterThanOrEqual(5);
@@ -89,15 +89,22 @@ describe("createAppTheme", () => {
     expect(html).toContain('font-size:0.875rem');
     expect(html).toContain('font-weight:600');
   });
-  it.each(["default", "teal"] as const)("styles field groups with uppercase labels, a light %s surface and white inputs", preset => {
+  it.each(["default", "teal"] as const)("styles field groups with compact labels, a light %s surface and white inputs", preset => {
     const theme = createAppTheme(preset);
     const html = renderToStaticMarkup(createElement(ThemeProvider, { theme },
       createElement(SectionDivider, { label: "Personal information", variant: "subsection" },
         createElement(TextField, { label: "Weight", defaultValue: "150" })),
     ));
     expect(html).toMatch(/<section\b[^>]*aria-label="Personal information"/);
-    expect(html).toContain("text-transform:uppercase");
-    expect(html).toContain("letter-spacing:0.06em");
+    expect(html).toMatch(/MuiTypography-caption[^>]*>Personal information/);
+    expect(html).toContain("font-weight:600;line-height:1.25");
+    const label = subsectionTextColor(theme);
+    expect(html).toContain(`color:${label}`);
+    for (const background of [theme.palette.background.default, theme.palette.background.paper]) {
+      expect(getContrastRatio(label, background)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(label, background)).toBeLessThan(getContrastRatio(theme.palette.text.secondary, background));
+    }
+    expect(html).toMatch(/::before,[^{]*::after\{[^}]*flex:1 1 0;[^}]*width:auto;/);
     expect(html).not.toContain("MuiChip-root");
     expect(html).toContain("FieldGroup-root");
     expect(html).toContain("border-radius:16px");

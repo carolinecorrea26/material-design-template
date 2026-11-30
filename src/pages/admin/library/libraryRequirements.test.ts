@@ -3,7 +3,9 @@ import * as requirementCompiler from '../../../domain/requirementCatalog.mjs';
 import { readFileSync } from 'node:fs';
 import { normalizedSnapshotTables } from '../../../persistence/snapshot';
 import { configurationOwner, flagOwner, libraryOwners } from '../../../domain/libraryOwnership';
-import type { LibraryCatalog } from '../../../services/libraryCatalogService';
+import { projectLibraryCatalog, type LibraryCatalog } from '../../../services/libraryCatalogService';
+import { resolveCompiledPrototypeLibrary } from '../../../domain/prototypeLibrary';
+import library from '../../../../requirements/global/admin/library.json';
 import { libraryRequirementRows } from './libraryRequirementRows';
 import { configurationRows } from './configurationRows';
 import { urlParameterRows } from './UrlParametersLibrary';
@@ -73,14 +75,31 @@ describe('Library requirements ownership and relationships', () => {
   }, 60000);
   it('derives collection settings from canonical Site page assignments despite stale saved values', () => {
     const rows = configurationRows(catalog, 'asce');
-    expect(rows.find(row => row.key === 'pages.requirements.beneficiary')).toMatchObject({ owner: 'configurations', values: 'Optional', source: 'site_pages.requirement' });
-    expect(rows.find(row => row.key === 'pages.requirements.payment')).toMatchObject({ owner: 'configurations', values: 'Optional' });
+    expect(rows.find(row => row.key === 'pages.requirements.beneficiary')).toMatchObject({ owner: 'configurations', values: 'Default: Optional', source: 'site_pages.requirement' });
+    expect(rows.find(row => row.key === 'pages.requirements.payment')).toMatchObject({ owner: 'configurations', values: 'Optional\nDefault: Required' });
     const changed = structuredClone(catalog);
     changed.data.sitePages.find(row => row.siteKey === 'asce' && row.pageKey === 'payment')!.requirement = 'none';
-    expect(configurationRows(changed, 'asce').find(row => row.key === 'pages.requirements.payment')?.values).toBe('Optional');
+    expect(configurationRows(changed, 'asce').find(row => row.key === 'pages.requirements.payment')?.values).toBe('Optional\nDefault: Required');
     expect(rows.some(row => row.key === 'ownership.asce.page-participation')).toBe(false);
     expect(rows.some(row => row.key === 'config-pages-requirements-beneficiary-payment')).toBe(false);
   });
+  it.skipIf(!catalog.data.sites.some(site => site.key === 'ama'))('shows the assigned product order once and keeps applicant scope explicit', () => {
+    const compiled = projectLibraryCatalog(catalog);
+    const ama = resolveCompiledPrototypeLibrary(compiled.data, 'ama', compiled.revision);
+    const settings = configurationRows(compiled, 'ama');
+    const order = settings.filter(row => row.key === 'requirements:product-order' || row.path === 'coverages.productOrder');
+    expect(order).toHaveLength(1);
+    expect(order[0].values.split('\n\n')[0].split('\n')).toEqual(ama.client.coverages.productOrder);
+    expect(order[0].values.split('\n\n')[1]).toMatch(/^Default:\n/);
+    expect(settings.filter(row => row.name === 'Coverage amount dropdown order')).toHaveLength(1);
+    expect(configurationRows(compiled, 'all').find(row => row.key === order[0].key)?.values).toContain(`${ama.site.name.value}:\n${ama.client.coverages.productOrder?.join('\n')}`);
+
+    const asce = configurationRows(compiled, 'asce');
+    const notes = asce.find(row => row.key === 'requirements:product-applicant-notes')!;
+    const spouseLabel = library.applicants.spouse.label;
+    expect(notes.values).toContain(`${spouseLabel}:\nSpouse benefit amount may not exceed`);
+    expect(asce.find(row => row.path === 'applicantExperience.coveredPeople')?.options).toBe(Object.values(library.applicants).map(role => role.label).join('\n'));
+  }, 60000);
   it('shows shared routing execution under Rules while configuration contains references', () => {
     const rows = libraryRequirementRows(catalog, 'asce');
     const routing = rows.find(row => row.key === 'rule-application-flow-beneficiary-routing');
@@ -103,13 +122,23 @@ describe('Library requirements ownership and relationships', () => {
     expect(libraryRequirementRows(changed, 'asce').some(row => row.product === product && row.dataset !== 'siteProducts')).toBe(true);
     expect(libraryRequirementRows(changed, 'asce').find(row => row.product === product && row.dataset === 'siteProducts')?.status).toBe('Enabled assignment');
   }, 60000);
+  it('shows WAEPA age-band criteria without exposing the limit relationship or copying caps to WAEPA GI', () => {
+    const caps = (site: string) => libraryRequirementRows(catalog, site).filter(row => row.dataset === 'aggregateLimits' && row.product === 'li-group-term');
+    const standard = caps('waepa');
+    const member = standard.find(row => row.applicant === 'member')!;
+    const spouse = standard.find(row => row.applicant === 'spouse')!;
+    expect(member.behavior).toContain('Minimum Age Years: 60\nMaximum Age Years: 64\nMaximum: 1200000');
+    expect(spouse.behavior).toContain('Minimum Age Years: 60\nMaximum Age Years: 64\nMaximum: 500000');
+    expect(standard.every(row => !row.behavior.includes('Aggregate Limit Key:'))).toBe(true);
+    expect(caps('waepa-gi').some(row => standard.some(cap => cap.key === row.key))).toBe(false);
+  }, 60000);
   it('keeps planned requirements visible and their status explicit', () => {
     const rows = libraryRequirementRows(catalog, 'all');
     expect(rows.some(row => row.status === 'Planned')).toBe(true);
   }, 60000);
   it('joins canonical URL definitions and ignores superseded saved Site assignments', () => {
     const rows = urlParameterRows(catalog, 'asce');
-    expect(rows.find(row => row.parameter === 'category')?.values.length).toBeGreaterThan(0);
+    expect(rows.find(row => row.parameter === 'category')?.values).toEqual(['li', 'di', 'oo', 'sh', 'ad', 'all']);
     expect(rows.every(row => row.siteSettings === 'No site assignment recorded')).toBe(true);
     const changed = structuredClone(catalog);
     const key = rows[0].key;

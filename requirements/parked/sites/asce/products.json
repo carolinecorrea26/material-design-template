@@ -8,20 +8,20 @@
       }
     },
     "li-10yr": {
+      "descriptionNotice": "Please note: If you are already insured under this policy, a new application will be based on your current age and amount of coverage requested.",
       "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/brochures/ASCE-10-or-20-Year-Level-Term-Life-Brochure.pdf",
       "description": "Family financial protection at an exclusive-member group rate guaranteed not to increase for 10 years.",
       "applicantNotes": {
         "spouse": "Spouse benefit amount may not exceed the member benefit amount (whether already insured or applying now)."
-      },
-      "descriptionNotice": "Please note: If you are already insured under this policy, a new application will be based on your current age and amount of coverage requested."
+      }
     },
     "li-20yr": {
+      "descriptionNotice": "Please note: If you are already insured under this policy, a new application will be based on your current age and amount of coverage requested.",
       "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/brochures/ASCE-10-or-20-Year-Level-Term-Life-Brochure.pdf",
       "description": "Family financial protection at an exclusive-member group rate guaranteed not to increase for 20 years.",
       "applicantNotes": {
         "spouse": "Spouse benefit amount may not exceed the member benefit amount (whether already insured or applying now)."
-      },
-      "descriptionNotice": "Please note: If you are already insured under this policy, a new application will be based on your current age and amount of coverage requested."
+      }
     },
     "li-add": {
       "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/brochures/ASCE-HLA-Brochure.pdf",

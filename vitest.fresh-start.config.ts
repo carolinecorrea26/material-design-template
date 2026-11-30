@@ -1,8 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import prototype from './vitest.config';
 
-// Catalog reconstruction is CPU-heavy. Keep these explicit checks predictable on
-// smaller hosted workers without relaxing the ordinary behavior-test timeout.
+// Select only the ownership, inheritance and enrollment cases.
 export default defineConfig({
   ...prototype,
   test: {
@@ -12,7 +11,5 @@ export default defineConfig({
       'src/domain/restoredSites.test.ts',
       'src/domain/amaGiSite.test.ts',
     ],
-    maxWorkers: 2,
-    testTimeout: 60_000,
   },
 });
