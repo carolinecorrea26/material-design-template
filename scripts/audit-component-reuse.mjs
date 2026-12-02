@@ -19,12 +19,8 @@ if (uncovered.length) throw new Error(`Canonical sources missing from scan: ${un
 const declarations = Object.values(JSON.parse(fs.readFileSync('requirements/global/components.json','utf8'))).flat().filter(row => row?.name);
 const catalogNames = new Set(components.map(row => row.name));
 const report = {
-  reviewedAt: '2026-11-13',
-  scope: 'Global template and ASCE; applicant pages, chrome, shared pieces and binding adapters. Other real-Site rollouts, Admin/reference/demo UI and dependency internals are excluded.',
-  method: 'Source inventory, JSX shape comparison and manual review recorded in component-reuse-audit.md. Shapes ignore literal values and most local variable names; candidates do not prove interchangeable behavior. Placements include conditional source branches, not mounted instances.',
-  applicationSourceChanged: true,
-  completedFindings: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7'],
-  pendingFindings: [],
+  scope: 'Current global applicant UI source and shared bindings for the enrolled Sites. Admin, reference and demo UI are excluded. This inventory describes source placements rather than visual or policy coverage for each Site.',
+  method: 'Source inventory and JSX shape comparison. Shapes ignore literal values and most local variable names; review candidates for equivalent behavior before consolidating. Historical and current dispositions appear in component-reuse-audit.md and full-project-audit.md.',
   catalogSha256: createHash('sha256').update(catalogBytes).digest('hex'),
   pageIds: catalog.pages.filter(row => row.definition.flow !== 'internal').map(row => row.key).sort(),
   summary: { pages: catalog.pages.filter(row => row.definition.flow !== 'internal').length, canonicalComponents: components.length, localUiModules: inventory.length, multiplePlacementRecords: components.filter(row => row.placements >= 2).length, multipleDirectConsumerFiles: components.filter(row => row.directConsumerFiles.length >= 2).length, uncoveredCanonicalSources: uncovered.length },

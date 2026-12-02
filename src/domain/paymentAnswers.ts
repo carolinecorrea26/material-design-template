@@ -1,6 +1,6 @@
 import { paymentProducts } from './paymentProducts';
 import { resolveCoverageJourneyPolicy } from './coverageJourneyPolicy';
-import type { PaymentPolicy } from './paymentPolicy';
+import { readPaymentFrequency, type PaymentPolicy } from './paymentPolicy';
 
 /** Hidden answers may remain in a saved draft, but only current applicable answers
  * belong to generated payment documents or a future production submission. */
@@ -16,8 +16,8 @@ export function activePaymentAnswers(values: Record<string, unknown>, products: 
     if (!method) continue;
     answers[methodKey] = method.method;
     const raw = String(values[frequencyKey] ?? '');
-    const frequency = raw === 'annually' ? 'annual' : raw === 'semiannually' ? 'semiannual' : raw;
-    if (method.frequencies.some(value => value === frequency)) answers[frequencyKey] = raw;
+    const frequency = readPaymentFrequency(raw);
+    if (frequency && method.frequencies.includes(frequency)) answers[frequencyKey] = raw;
     bank ||= method.method === 'bank-account';
   }
   if (bank) for (const id of bankFieldIds) if (values[id] !== undefined) answers[id] = values[id];

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { act, useEffect, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { usePrototypeRates } from './usePrototypeRates';
+import { prototypeRateRequest, usePrototypeRates } from './usePrototypeRates';
 import { useCoverageState } from './useCoverageState';
 import { ApplicationFormContext, type ApplicationFormValues } from './ApplicationFormContext';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
@@ -35,6 +35,13 @@ beforeEach(() => {
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
 });
 afterEach(async () => { await act(async () => root.unmount()); container.remove(); installPrototypeLibrary(null); quote.mockReset(); vi.unstubAllGlobals(); });
+it('keeps monthly cart and preview requests independent of the saved annual payment frequency', () => {
+  installPrototypeLibrary(resolvePrototypeLibrary(data, 'abe', 'test:split-billing'));
+  expect(prototypeRateRequest('li-term', 'member', 100000, coverageStoryBaseValues, 'annual')?.payment).toEqual({ method: 'bill-me', frequency: 'annual' });
+  const values = { ...coverageStoryBaseValues, 'payment-method:li-term': 'bill-me', 'payment-frequency:li-term': 'annually' };
+  expect(prototypeRateRequest('li-term', 'member', 100000, values, 'monthly')?.payment).toEqual({ method: 'bank-account', frequency: 'monthly' });
+  expect(prototypeRateRequest('li-term', 'member', 100000, values, 'selected')?.payment).toEqual({ method: 'bill-me', frequency: 'annual' });
+});
 it('shows loading rather than unavailable before the initial mock response', async () => {
   let complete!: (value: ReturnType<typeof response>) => void;
   quote.mockImplementation(() => new Promise(resolve => { complete = resolve; }));

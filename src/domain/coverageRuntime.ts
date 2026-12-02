@@ -1,4 +1,5 @@
 import { requirementText } from './requirementContent';
+import { getResolvedApplicantLabels } from '../config/formSectionTitle';
 import { applicantSupportPhone } from './configuration';
 import { verifiedPortfolioAmount, verifiedCoverageElections } from "./tpaPortfolioAmounts";
 import { applicationRiderOptions } from "./applicationRiders";
@@ -113,16 +114,16 @@ export function resolveApplicationCoverage(product: CoverageDefinition, applican
   const residencyMessage = quote ? undefined : requirementCoverageResidencyMessage(product, applicant, values);
   const amountControl = getCoverageAmountControl(product, applicant, amounts, library?.client.coverages ?? {}, values.coverageEntryScope);
   amounts = amountControl.choices;
-  const relationshipErrors = quote ? [] : coverageRelationshipErrors(products, selections, library ? verifiedCoverageElections(library.client, library.products, values) : []);
+  const relationshipErrors = quote ? [] : coverageRelationshipErrors(products, selections, library ? verifiedCoverageElections(library.client, library.products, values) : [], getResolvedApplicantLabels(library?.client.applicantLabels), library?.client.coverages.categoryNames);
   const messages = [
     ...(!product.applicants.includes(applicant) ? [requirementText("coverage.error.unsupported-applicant")] : []),
     ...(eligibility === "needs-information" ? [applicant === "child" ? requirementText("coverage.error.child-eligibility-information") : requirementText("coverage.error.applicant-eligibility-information")] : []),
     ...(eligibility === "ineligible" ? [requirementText("coverage.error.applicant-ineligible")] : []),
     ...(limit && limit.maximum === undefined ? [requirementText("coverage.error.income-employment-information")] : []),
     ...relationshipErrors,
-    ...(amounts.length === 0 && (!limit || limit.maximum !== undefined) ? [requirementText("coverage.error.no-benefit-amount")] : []),
-    ...(normalized?.messages ?? []),
     ...(residencyMessage ? [residencyMessage] : []),
+    ...(normalized?.messages ?? []),
+    ...(amounts.length === 0 && !normalized?.messages.length && (!limit || limit.maximum !== undefined) ? [requirementText("coverage.error.no-benefit-amount")] : []),
   ];
   const waitingOptions = normalized?.waitingPeriods?.map(p => ({ value: p.key, label: p.accidentDays === p.sicknessDays ? `${p.sicknessDays} days` : `${p.accidentDays}-day Accident / ${p.sicknessDays}-day Sickness`, days: p.sicknessDays })) ?? product.waitingPeriodOptionsByApplicant?.[applicant] ?? product.waitingPeriodOptions;
   const benefitOptions = normalized?.benefitPeriods ? (normalized.benefitPeriods.length ? normalized.benefitPeriods.map(value => ({ value, label: value.replaceAll("-", " ") })) : undefined) : product.maxBenefitPeriodOptionsByApplicant?.[applicant] ?? product.maxBenefitPeriodOptions;

@@ -9,7 +9,7 @@ const name = source => source.split('/').at(-1).replace(/\.[jt]sx?$/, '').replac
 export function createComponentUsage(analyzer, pages, sources = walkFiles('src').filter(source => analyzer.uiSource(source))) {
  const traced = new Map(sources.map(source => [source, analyzer.trace(source, analyzer.module(source).ast)]));
  const graph = new Map([...traced].map(([source, result]) => [source, result.components.map(component => component.source)]));
- const routerFile = 'src/app/router.tsx';
+ const registryFile = 'src/app/pageComponents.tsx';
  function entries(file, node, ancestry = new Set()) {
   if (!node) throw new Error(`Missing page component registry in ${file}`);
   const identity = `${file}:${node.pos}:${node.end}`;
@@ -28,7 +28,7 @@ export function createComponentUsage(analyzer, pages, sources = walkFiles('src')
   });
  }
  // Object spreads retain their module's bindings; later keys replace earlier ones.
- const registry = new Map(entries(routerFile, analyzer.module(routerFile).top.get('pageComponents')).map(entry => [entry.pageKey, entry]));
+ const registry = new Map(entries(registryFile, analyzer.module(registryFile).top.get('applicantPageRenderers')).map(entry => [entry.pageKey, entry]));
  const roots = [...registry.values()].flatMap(({ file, pageKey, expression }) => {
   const page = pages.find(page => page.key === pageKey && page.definition.flow !== 'internal');
   const source = analyzer.module(file).imports.get(expression.getText())?.source ?? analyzer.trace(file, expression).components[0]?.source;

@@ -1,6 +1,5 @@
 import type { RateDisplayState } from '../../domain/rateDisplay';
 import type { FieldDefinition } from "../../config/fields/types";
-import { residencyExclusionDiagnostic } from "../../domain/residencyPolicy";
 import EstimatedRate from "./EstimatedRate";
 import {
   Alert,
@@ -95,7 +94,7 @@ export default function EstimatorProductCard({
     >
       <FieldGrid>
       {/* Select for myself row */}
-      {unavailableReason && unavailableReason !== residencyExclusionDiagnostic && <Alert severity="info">{unavailableReason}</Alert>}
+      {unavailableReason && <Alert severity="info">{unavailableReason}</Alert>}
       {selectionField && <ControlledFieldRenderer
         field={{ ...selectionField, id: `${product.id}-selection`, disabled: selectionField.disabled || !selected && !!unavailableReason }}
         value={selected}

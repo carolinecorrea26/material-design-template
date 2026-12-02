@@ -1,12 +1,11 @@
 import library from "../../../../requirements/global/admin/library.json";
 import { resolveAssociationAmounts } from "../../../domain/associationAmountPolicy";
 import { inspectSiteAggregates } from "../../../domain/aggregateInspection";
-import type { CoverageAmountSelection, CoverageDefinition } from "../../../domain/coverage";
+import type { CoverageDefinition } from "../../../domain/coverage";
 import { resolveCoverageJourneyPolicy, type CoverageJourneyPolicy, type IdentifierRoles, type MappingDimensions } from "../../../domain/coverageJourneyPolicy";
 import { getRiderOnlyOptions } from "../../../domain/coverageRiderOnly";
 import { requirementCoverageMinimumAmounts } from "../../../domain/requirementCoveragePolicy";
-import { coverageMinimumAmount } from "../../../domain/coverageMinimumAmount";
-import { getCoverageAmountControl, orderCoveragePresentation, singleCoverageAmount } from "../../../domain/coveragePresentation";
+import { getCoverageAmountControl, orderCoveragePresentation, selectableAmountSchedule, singleCoverageAmount } from "../../../domain/coveragePresentation";
 import { resolveCompiledEffectiveSite, type EffectiveSiteData } from "../../../domain/effectiveSite";
 import { getCoverageAmountAssignment, getCoverageAmountChoices } from "../../../utils/coverageAmounts";
 import { requirementCoverageControl } from "../../../domain/requirementFields";
@@ -98,23 +97,10 @@ function amountPolicyDetails(product: CoverageProduct): CoverageDetail[] {
 }
 
 function selectableAmountDetails(product: CoverageProduct) {
-  return coverageAmountDetails(product.coverageAmounts?.map(assignment => {
-    const minimum = coverageMinimumAmount(product.requirementPolicy, product.id, assignment.scope?.applicantType ?? "");
-    const selections = assignment.selections?.flatMap((selection): CoverageAmountSelection[] => {
-      if (selection.type === "optionList") return [selection];
-      if (selection.type === "amountList") {
-        const values = selection.values.filter(amount => amount > 0 && amount >= (minimum ?? 0));
-        return values.length ? [{ ...selection, values }] : [];
-      }
-      const { min, max, increment } = selection;
-      // Keep range steps aligned with the configured schedule when applying a minimum.
-      const positiveStep = min <= 0 ? Math.floor(-min / increment) + 1 : 0;
-      const minimumStep = Math.ceil(((minimum ?? 0) - min) / increment);
-      const first = min + increment * Math.max(positiveStep, minimumStep);
-      return first <= max ? [{ ...selection, min: first }] : [];
-    });
-    return { ...assignment, selections };
-  }));
+  return coverageAmountDetails(product.coverageAmounts?.map(assignment => ({
+    ...assignment,
+    selections: assignment.selections && selectableAmountSchedule(product, assignment.scope?.applicantType ?? '', assignment.selections),
+  })));
 }
 
 export function coverageProductRows(data: EffectiveSiteData, siteKey: string) {

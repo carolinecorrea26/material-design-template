@@ -79,8 +79,8 @@ it("uses an explicit association override in applicant and submission consumers 
   expect(decide("alabama-state-bar").allowed).toBe(false);
   expect(validateMigrationDatabase(edited)).toEqual([]);
   installPrototypeLibrary(resolvePrototypeLibrary(edited, "isitrust", "association-edit"));
-  expect(prototypeCoverageDecision("li-group-term", "member", { association: "akron-bar-association", state: "FL" }, [100000])?.messages).not.toContain(residencyExclusionDiagnostic);
-  expect(prototypeCoverageDecision("li-group-term", "member", { association: "alabama-state-bar", state: "FL" }, [100000])?.messages).toContain(residencyExclusionDiagnostic);
+  expect(prototypeCoverageDecision("li-group-term", "member", { association: "akron-bar-association", state: "FL" }, [100000])?.diagnostics).not.toContain(residencyExclusionDiagnostic);
+  expect(prototypeCoverageDecision("li-group-term", "member", { association: "alabama-state-bar", state: "FL" }, [100000])?.diagnostics).toContain(residencyExclusionDiagnostic);
   const input = { productKey: "li-group-term", applicantKey: "member", mode: "new" as const, amount: 100000, membershipConfirmed: true, eligibility: { ageYears: 40 }, jurisdiction: "US-FL", election: { riders: [], riderAmounts: {} } };
   const services = { policies: createMockPolicyVerificationService([]) };
   expect((await evaluateCoverageJourney(site, { ...input, associationKey: "akron-bar-association" }, services)).errors).not.toContain(residencyExclusionDiagnostic);

@@ -18,6 +18,7 @@ it('preserves incomplete, unavailable and suppressed rate states rather than pre
 it('shows the actual billing period for a common frequency and labels mixed periods as a monthly equivalent', () => {
  const annual = { period: 'annually', display: { status: 'available' as const, amount: 120 }, monthly: { status: 'available' as const, amount: 10 } };
  expect(estimateSummary([annual])).toMatchObject({ display: { amount: 120 }, label: 'Estimated annual cost', suffix: '/yr' });
+ expect(estimateSummary([{ ...annual, period: 'semiannually' }])).toMatchObject({ label: 'Estimated semiannual cost', suffix: '/6 months' });
  expect(estimateSummary([annual, { period: 'monthly', display: { status: 'available', amount: 25 }, monthly: { status: 'available', amount: 25 } }])).toMatchObject({ display: { amount: 35 }, label: 'Estimated monthly equivalent' });
 });
 

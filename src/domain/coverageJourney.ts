@@ -240,16 +240,16 @@ export function resolveScheduledChildren(site: EffectiveSite, productKey: string
   const product = site.configuration.products.find(p => p.productKey === productKey);
   const policy = product?.selectionPolicies[0]?.value;
   if (!product || product.selectionPolicies.length !== 1 || !isSelectionPolicy(policy) || !policy.childSchedule || !children.length || new Set(children.map(c => c.key)).size !== children.length || children.some(c => !c.key)) return { status: "unresolved" as const, allowed: false, children: [] };
-  // Spouse-linked benefit uses the same 50% cap provisionally. Explicit zero is
-  // different from missing coverage. Revisit the insurer's spouse schedule.
   if (!finite(primaryAmounts.member) || !finite(primaryAmounts.spouse)) return { status: "needs-information" as const, allowed: false, children: [] };
-  const base = Math.max(primaryAmounts.member, primaryAmounts.spouse);
+  const schedule = policy.childSchedule;
+  const base = schedule.primaryCoverageBasis === 'member-or-spouse' ? Math.max(primaryAmounts.member, primaryAmounts.spouse) : primaryAmounts.member;
   const decisions = children.map(c => {
     const age = applicantAge(c.birthDate, applicationDate);
-    if (!age) return { key: c.key, allowed: false, amount: null, reason: "Invalid child dates" };
-    if (age.ageYears > (policy.childSchedule!.maximumAgeYears ?? 25) || base <= 0) return { key: c.key, allowed: false, amount: null, reason: "Child or primary coverage is unavailable" };
+    if (!age) return { key: c.key, allowed: false, amount: null, reason: "Invalid child dates", issue: 'missing-information' as const };
+    if (age.ageYears > (schedule.maximumAgeYears ?? 25)) return { key: c.key, allowed: false, amount: null, reason: "Child is outside the maximum age", issue: 'age-ineligible' as const };
+    if (base <= 0) return { key: c.key, allowed: false, amount: null, reason: "Primary coverage is unavailable", issue: 'primary-required' as const };
     const result = reconcileCoverageSelection(policy, { mode: "new", applicantKey: "child", baseAmount: 1, memberAmount: primaryAmounts.member, spouseAmount: primaryAmounts.spouse, ageYears: age.ageYears, childAgeDays: age.ageDays }, { riders: [], riderAmounts: {} });
-    return { key: c.key, allowed: result.allowed, amount: result.childAmount, reason: result.errors.join("; ") };
+    return { key: c.key, allowed: result.allowed, amount: result.childAmount, reason: result.errors.join("; "), issue: result.allowed ? undefined : 'amount-unavailable' as const };
   });
   return { status: "resolved" as const, allowed: decisions.every(c => c.allowed), children: decisions };
 }

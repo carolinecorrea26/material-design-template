@@ -1,0 +1,198 @@
+{
+  "evidence": [
+    {
+      "changedSections": [
+        "associationContext",
+        "client",
+        "clientIdentity",
+        "content",
+        "fieldCollections",
+        "fieldSurfaces",
+        "fields",
+        "pageData",
+        "pages",
+        "products",
+        "settings",
+        "site",
+        "components"
+      ],
+      "reference": "golden/effective-sites/abe.json",
+      "sha256": "ac9a7b02110bc138f23619944ea06e59b715dc6111a3484e851efd00c61bbb41",
+      "site": "abe",
+      "status": "changed"
+    },
+    {
+      "changedSections": [
+        "associationContext",
+        "client",
+        "clientIdentity",
+        "content",
+        "fieldCollections",
+        "fieldSurfaces",
+        "fields",
+        "pageData",
+        "pages",
+        "products",
+        "settings",
+        "site",
+        "components"
+      ],
+      "reference": "golden/effective-sites/ama.json",
+      "sha256": "41f665eb30f58ed86da71c6bb46ae141262c76d7270892a76ce80dbf787d2d03",
+      "site": "ama",
+      "status": "changed"
+    },
+    {
+      "changedSections": [],
+      "reference": null,
+      "sha256": "30d3b92f9d29c7c5f97a1f10b40e527d3c0065a4b9de1ac0f260ebb1d2360f14",
+      "site": "ama-gi",
+      "status": "missing reference"
+    },
+    {
+      "changedSections": [
+        "associationContext",
+        "client",
+        "clientIdentity",
+        "content",
+        "fieldCollections",
+        "fieldSurfaces",
+        "fields",
+        "pageData",
+        "pages",
+        "products",
+        "settings",
+        "site",
+        "components"
+      ],
+      "reference": "golden/effective-sites/asce.json",
+      "sha256": "d8e2382c7b1a87b5d1957a2e59eb2dec6820006e639cd57dc239e0318c8b47dc",
+      "site": "asce",
+      "status": "changed"
+    },
+    {
+      "changedSections": [],
+      "reference": null,
+      "sha256": "64e9e2a5eb689a563a4e76ddabc99517a36dcdb374dffeb01f3a7e2ae458cfc4",
+      "site": "avmalifetrust",
+      "status": "missing reference"
+    },
+    {
+      "changedSections": [],
+      "reference": null,
+      "sha256": "e9a74a65a98ba0a2f4443d35006ac564f94fd857765c3bff4e1a1def928fca56",
+      "site": "avmalifetrustgrad",
+      "status": "missing reference"
+    },
+    {
+      "changedSections": [
+        "associationContext",
+        "client",
+        "clientIdentity",
+        "content",
+        "fieldCollections",
+        "fieldSurfaces",
+        "fields",
+        "pageData",
+        "pages",
+        "products",
+        "settings",
+        "site",
+        "components"
+      ],
+      "reference": "golden/effective-sites/csea.json",
+      "sha256": "a367a732ad8cff799e31f84d8b025cbc99d3ed6795d0cc1a42b6e6a5c4a92a3d",
+      "site": "csea",
+      "status": "changed"
+    },
+    {
+      "changedSections": [
+        "associationContext",
+        "client",
+        "clientIdentity",
+        "content",
+        "fieldCollections",
+        "fieldSurfaces",
+        "fields",
+        "pageData",
+        "pages",
+        "products",
+        "settings",
+        "site",
+        "components"
+      ],
+      "reference": "golden/effective-sites/isitrust.json",
+      "sha256": "7cb53589877b666ee5b8196792065b23ae2a4fa8353d86aaf5b8f8dfa802f339",
+      "site": "isitrust",
+      "status": "changed"
+    },
+    {
+      "changedSections": [
+        "associationContext",
+        "client",
+        "clientIdentity",
+        "content",
+        "fieldCollections",
+        "fieldSurfaces",
+        "fields",
+        "pageData",
+        "pages",
+        "products",
+        "settings",
+        "site",
+        "components"
+      ],
+      "reference": "golden/effective-sites/nso.json",
+      "sha256": "1392146fe49e8f5646280523dac2ca0d2c9af81773b8869ebaaf4b140d3a3acc",
+      "site": "nso",
+      "status": "changed"
+    },
+    {
+      "changedSections": [
+        "associationContext",
+        "client",
+        "clientIdentity",
+        "content",
+        "fieldCollections",
+        "fieldSurfaces",
+        "fields",
+        "pageData",
+        "pages",
+        "products",
+        "settings",
+        "site",
+        "components"
+      ],
+      "reference": "golden/effective-sites/waepa.json",
+      "sha256": "5b501b8d587cff955a0fc25e986c8543177ebff0107082fd1a3159b87211d42d",
+      "site": "waepa",
+      "status": "changed"
+    },
+    {
+      "changedSections": [
+        "associationContext",
+        "client",
+        "clientIdentity",
+        "content",
+        "fieldCollections",
+        "fieldSurfaces",
+        "fields",
+        "pageData",
+        "pages",
+        "products",
+        "settings",
+        "site",
+        "components"
+      ],
+      "reference": "golden/effective-sites/waepa-gi.json",
+      "sha256": "c143b357126c0c22ee4bb822c89787fc470bb2e82b76eef6f623c4af9d0f09a0",
+      "site": "waepa-gi",
+      "status": "changed"
+    }
+  ],
+  "historical": [
+    "avma",
+    "demo"
+  ],
+  "scope": "Effective projection section comparison. Changed sections and missing references await policy reconciliation before new golden snapshots are accepted."
+}

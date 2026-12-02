@@ -2509,7 +2509,7 @@
     {
       "table": "contentEntries",
       "file": "public/catalog/content/content.json",
-      "rowCount": 901,
+      "rowCount": 918,
       "rowType": "ContentEntryRow",
       "properties": [
         {
@@ -2662,7 +2662,7 @@
     {
       "table": "contentValues",
       "file": "public/catalog/content/content.json",
-      "rowCount": 10796,
+      "rowCount": 11000,
       "rowType": "ContentValueRow",
       "properties": [
         {
@@ -13859,7 +13859,7 @@
               "typeDeclarations": [
                 {
                   "file": "src/domain/paymentPolicy.ts",
-                  "line": 8
+                  "line": 14
                 }
               ]
             }

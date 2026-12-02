@@ -1,10 +1,10 @@
 import { paymentDefaultSections } from '../config/fields/paymentFields';
+import { readFileSync } from 'node:fs';
 import { act, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import Payment from "./Payment";
-import { createReviewedMigrationDatabase } from "../migration/fixtures";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prototypeLibrary";
 import { resolveCoverageJourneyPolicy } from "../domain/coverageJourneyPolicy";
 import { mockRequest } from "../mock/client";
@@ -21,7 +21,7 @@ vi.mock("../app/RoutePage", () => ({ default: function Route({ children, validat
 } }));
 vi.mock("../components/forms/FieldRenderer", () => ({ default: ({ field }: { field: FieldDefinition }) => <output data-field={field.id}>{field.options?.map(option => option.label).join("|")}</output> }));
 vi.mock("../app/usePrototypeRates", () => ({ usePrototypeRates: () => ({ enabled: true, premium: () => NaN, display: () => ({ status: "needs-information" }) }) }));
-beforeAll(() => { db = createReviewedMigrationDatabase(); }, 120000);
+beforeAll(() => { db = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data; }, 120000);
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   window.history.replaceState(null, "", "/payment?site=asce");

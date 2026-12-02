@@ -1,4 +1,5 @@
 import { getStorybookUrl } from "../config/storybook";
+import plannedAdmin from '../../requirements/global/admin/planned-workspaces.json';
 import type { SvgIconComponent } from "@mui/icons-material";
 import BugReportRoundedIcon from "@mui/icons-material/BugReportRounded";
 import DashboardRoundedIcon from "@mui/icons-material/DashboardRounded";
@@ -22,6 +23,9 @@ import TrackChangesRoundedIcon from "@mui/icons-material/TrackChangesRounded";
 import AccessibilityNewRoundedIcon from "@mui/icons-material/AccessibilityNewRounded";
 export type AdminNavigationItem = { label: string; path: string; icon: SvgIconComponent; external?: boolean; masterAdminOnly?: boolean };
 export type AdminNavigationGroup = { label: string; items: AdminNavigationItem[] };
+const plannedWorkspace = (key: keyof typeof plannedAdmin.workspaces, icon: SvgIconComponent): AdminNavigationItem => ({
+  label: plannedAdmin.workspaces[key], path: `/admin-center/${key}`, icon,
+});
 export const adminNavigation: AdminNavigationGroup[] = [
   { label: "HOME", items: [
     { label: "Dashboard", path: "/admin-center", icon: DashboardRoundedIcon },
@@ -30,10 +34,10 @@ export const adminNavigation: AdminNavigationGroup[] = [
   ] },
   { label: "ADMIN", items: [
     { label: "Account Management", path: "/admin-center/administration", icon: ManageAccountsRoundedIcon, masterAdminOnly: true },
-    { label: "TPA Admin", path: "/admin-center/tpa-admin", icon: BusinessRoundedIcon },
-    { label: "Customer Admin", path: "/admin-center/customer-admin", icon: GroupsRoundedIcon },
+    plannedWorkspace('tpa-admin', BusinessRoundedIcon),
+    plannedWorkspace('customer-admin', GroupsRoundedIcon),
     { label: "Applicant Admin", path: "/admin-center/applicant-admin", icon: PersonSearchRoundedIcon },
-    { label: "Advisor Admin", path: "/admin-center/advisor-admin", icon: SupportAgentRoundedIcon },
+    plannedWorkspace('advisor-admin', SupportAgentRoundedIcon),
   ] },
   { label: "SYSTEM", items: [
     { label: "Template & Site Editor", path: "/admin-center/template-editor", icon: DesignServicesRoundedIcon },
@@ -50,8 +54,8 @@ export const adminNavigation: AdminNavigationGroup[] = [
   { label: "INSIGHTS", items: [
     { label: "Issue Log", path: "/admin-center/issue-log", icon: BugReportRoundedIcon },
     { label: "Accessibility", path: "/admin-center/accessibility", icon: AccessibilityNewRoundedIcon },
-    { label: "Adobe Analytics", path: "/admin-center/adobe-analytics", icon: BarChartRoundedIcon },
-    { label: "Contentsquare", path: "/admin-center/contentsquare", icon: TrackChangesRoundedIcon },
+    plannedWorkspace('adobe-analytics', BarChartRoundedIcon),
+    plannedWorkspace('contentsquare', TrackChangesRoundedIcon),
   ] },
 ];
 const libraryNavigation = ['Portal Library', 'Storybook', 'Tutorials', 'Applicant Admin', 'Site Builder'];

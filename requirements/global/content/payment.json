@@ -10,6 +10,7 @@
   "payment.error.available-choices": "Choose an available payment method and frequency.",
   "payment.error.policy-choices": "Choose a payment method and frequency available in the Library.",
   "payment.estimated-cost": "Estimated {{frequency}} cost",
+  "payment.estimated-monthly-equivalent": "Estimated monthly equivalent",
   "payment.shared.no-common-method": "These products do not have a payment method in common. Contact us for help with payment options.",
   "payment.shared.no-common-frequency": "Select payment methods with a frequency available for every product.",
   "payment.notes": [],

@@ -14,7 +14,7 @@ import MockEmailPreview from "../MockEmailPreview";
 import BrowseTable from "../../components/docs/BrowseTable";
 import { readLibraryCatalog, readLibraryIdentities, type LibraryCatalog } from "../../services/libraryCatalogService";
 
-import { analyticsTagId, type AnalyticsTag } from "../../domain/analytics";
+import { analyticsProperties, analyticsTagId, type AnalyticsTag } from "../../domain/analytics";
 import { requirementChanges } from "./library/RequirementChangesLibrary";
 import { formulas } from "./library/FormulasLibrary";
 import { applicationFormRows } from "../../domain/applicationForms";
@@ -23,7 +23,14 @@ vi.mock("../../services/libraryCatalogService", async importOriginal => ({
   readLibraryCatalog: vi.fn(),
   readLibraryIdentities: vi.fn(),
 }));
-const savedTag: AnalyticsTag = { id: analyticsTagId("eligibility", "field", "stored-test"), elementKey: "stored-test", pageId: "eligibility", label: "Stored analytics control", kind: "field", events: ["change"], sites: ["waepa"], status: "proposed", trigger: "change", permittedProperties: ["siteKey"], description: "Stored description", source: "prototype-definition", sourceFile: "test", condition: "Child selected", adobe: { mapping: null, status: "not-configured" }, contentsquare: { mapping: null, status: "not-configured" } };
+const savedTag: AnalyticsTag = {
+  id: analyticsTagId("eligibility", "field", "birth-date"),
+  elementKey: "birth-date", pageId: "eligibility", label: "Stored analytics control", kind: "field",
+  events: ["change"], sites: ["waepa"], status: "proposed", trigger: "change",
+  permittedProperties: analyticsProperties, description: "Stored description", source: "prototype-definition",
+  sourceFile: "test", condition: "",
+  adobe: { mapping: null, status: "not-configured" }, contentsquare: { mapping: null, status: "not-configured" },
+};
 const catalog: LibraryCatalog = { revision: "test", data: JSON.parse(readFileSync("public/catalog/portal.json", "utf8")).data, analyticsTags: [savedTag] };
 let root: Root;
 let container: HTMLDivElement;
@@ -47,6 +54,7 @@ afterEach(async () => { await act(async () => root.unmount()); container.remove(
 function Location() { return h("output", { "data-location": true }, useLocation().pathname + useLocation().search); }
 async function render(path: string, element: ReactNode = h(PortalLibrary), route = "/admin-center/library/:domainId?") {
   await act(async () => root.render(h(ThemeProvider, { theme: createAppTheme({ type: "preset", preset: "default" }) }, h(MemoryRouter, { key: path, initialEntries: [path] }, h(Routes, null, h(Route, { path: route, element: h(ApplicationFormProvider, null, element) })), h(Location)))));
+  await act(() => vi.dynamicImportSettled());
 }
 
 it('opens the local Library overview using only Site identities', async () => {
@@ -94,7 +102,10 @@ it("shows field requirements in Validation instead of the field catalog", async 
   expect(container.querySelector('table[aria-label="Validation"]')?.textContent).toContain("required");
 });
 const tab = (label: string) => [...container.querySelectorAll<HTMLElement>('[role="tab"]')].find((element) => element.textContent === label)!;
-async function click(element: HTMLElement) { await act(async () => element.click()); }
+async function click(element: HTMLElement) {
+  await act(async () => element.click());
+  await act(() => vi.dynamicImportSettled());
+}
 const location = () => container.querySelector("output")!.textContent!;
 async function chooseSite(id: string) {
   const selector = container.querySelector('[aria-label="Site scope selector"]')!;
@@ -128,13 +139,13 @@ describe("stored Portal Library navigation", () => {
     await click(tab('Configurations'));
     await click(tab('URL parameters'));
     const table = container.querySelector('table[aria-label="URL parameters"]')!;
-    expect(table.textContent).toContain('Allowed values');
+    expect(table.textContent).toContain('Values and examples');
     expect(table.textContent).toContain('No site assignment recorded');
     expect(container.querySelectorAll('table')).toHaveLength(1);
   });
   it('keeps foundation references and exposes the Storybook component reference in Library', async () => {
     await render('/admin-center/library/themes?site=asce');
-    expect(container.querySelector('a[href*="foundations-design-foundations--foundations"]')).not.toBeNull();
+    expect(container.textContent).toContain('Application theme preview');
     expect(container.querySelector('a[href*="foundations-icons--icons"]')).not.toBeNull();
     await render('/admin-center/library/accessibility?site=asce');
     expect(container.querySelector('table[aria-label="Accessibility concerns"]')).not.toBeNull();
@@ -388,10 +399,10 @@ describe("stored Portal Library navigation", () => {
     expect(container.querySelector('table[aria-label="Fields"] tbody tr')).not.toBeNull();
     expect(container.querySelector('table[aria-label="Field usage"]')?.textContent).toContain("Eligibility page · Child");
   });
-  it("shows saved records without substituting generated analytics inventory", async () => {
+  it("uses authored analytics specifications for effective controls", async () => {
     await render("/admin-center/library/analytics?site=waepa&kind=field");
     const table = container.querySelector('table[aria-label="Analytics"]')!;
-    expect(table.textContent).toContain("Stored analytics control");
+    expect(table.textContent).toContain("Stored description");
     expect(table.querySelectorAll("tbody tr")).toHaveLength(1);
     const labels = [...container.querySelectorAll('[aria-label="Analytics filters"] label')].map(label => label.textContent);
     expect(labels[0]).toBe("Search analytics");

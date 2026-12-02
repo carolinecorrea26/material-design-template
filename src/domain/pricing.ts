@@ -2,6 +2,7 @@ import pricingDocument from "../../requirements/global/formulas/pricing.json";
 import type { CoverageApplicantId, CoverageDefinition, RiderDefinition } from "./coverage";
 import { categoryMonthly, monthlyPremium, premiumForFrequency, pricingFormulas, syntheticQuotePrice, type RiderCharge } from "./pricingFormulas.mjs";
 import type { MockRatingService } from './mockRating';
+import { readPaymentFrequency } from './paymentPolicy';
 
 /** Mock pricing from requirements/global/formulas/pricing.json; PRASE is not connected. */
 const formulas = pricingFormulas(pricingDocument);
@@ -62,11 +63,9 @@ export function monthlyToFrequency(monthly: number, frequency: "monthly" | "quar
   return premiumForFrequency(formulas, monthly, frequency);
 }
 
-const frequencyAliases: Record<string, "monthly" | "quarterly" | "semiannual" | "annual"> = { monthly: "monthly", quarterly: "quarterly", semiannual: "semiannual", semiannually: "semiannual", annual: "annual", annually: "annual" };
-
 /** Months covered by one payment; accepts the payment field values ("annually") and policy values ("annual"). */
 export function monthsPerPayment(frequency: string): number {
-  const canonical = frequencyAliases[frequency];
+  const canonical = readPaymentFrequency(frequency);
   if (!canonical) throw new Error(`Unknown payment frequency ${frequency}`);
   return formulas.frequency.factors[canonical];
 }

@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ProductCard } from "../../app/sections/ConfiguredProductCatalog";
 import EstimatorProductCard from "./EstimatorProductCard";
 import { residencyExclusionDiagnostic } from "../../domain/residencyPolicy";
+import { requirementText } from "../../domain/requirementContent";
 import CoverageCart from "../../app/sections/ConfiguredCoverageCart";
 import { ApplicationFormContext, type ApplicationFormValues } from "../../app/ApplicationFormContext";
 import { useCoverageState } from "../../app/useCoverageState";
@@ -102,13 +103,16 @@ it("keeps residency validation without automatically displaying its internal dia
   await act(async () => root.render(<Harness />));
   const behavior = resolveApplicationCoverage(catalog.products[0], "member", state.values, catalog.products);
   expect(behavior.selectable).toBe(false);
-  expect(behavior.messages).toContain(residencyExclusionDiagnostic);
-  expect(state.validate(state.values)).toContain(residencyExclusionDiagnostic);
+  const applicantMessage = requirementText('coverage.error.residency-ineligible');
+  expect(behavior.diagnostics).toContain(residencyExclusionDiagnostic);
+  expect(behavior.messages).toContain(applicantMessage);
+  expect(state.validate(state.values)).toContain(applicantMessage);
   expect(container.textContent).not.toContain(residencyExclusionDiagnostic);
-  await act(async () => root.render(<EstimatorProductCard product={catalog.products[0]} unavailableReason={residencyExclusionDiagnostic}
+  await act(async () => root.render(<EstimatorProductCard product={catalog.products[0]} unavailableReason={applicantMessage}
     currentAmount={100000} amountChoices={behavior.amounts} selected={false} isCalculating={false} displayedPremium={0} rateSuffix="/mo"
     onToggleSelected={() => {}} onAmountChange={() => {}} />));
   expect(container.textContent).not.toContain(residencyExclusionDiagnostic);
+  expect(container.textContent).toContain(applicantMessage);
   expect(container.querySelector<HTMLInputElement>('input[type="checkbox"]')?.disabled).toBe(true);
 }, 15000);
 

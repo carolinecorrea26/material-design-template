@@ -24,7 +24,11 @@ export type DependentFacts = {
 export function resolveDependentCoverage(site: EffectiveSite, productKey: string, applicantKey: string, facts: DependentFacts = {}) {
   const policies = site.configuration.products.find(product => product.productKey === productKey)?.dependentPolicies ?? [];
   const provenance = policies.flatMap(policy => policy.provenance);
-  const result = { status: "unresolved" as "resolved" | "needs-information" | "unresolved", allowed: false, derivedAmount: null as number | null, maximum: null as number | null, maximumAdvisory: false, locked: false, missingFacts: [] as string[], errors: [] as string[], notices: [] as string[], applicationRole: "applicant" as "applicant" | "included-benefit", provenance, provisional: false, revisit: [] as string[] };
+  const result = { status: "unresolved" as "resolved" | "needs-information" | "unresolved", allowed: false, derivedAmount: null as number | null, maximum: null as number | null, maximumAdvisory: false, locked: false, missingFacts: [] as string[], errors: [] as string[], messages: [] as string[], notices: [] as string[], applicationRole: "applicant" as "applicant" | "included-benefit", provenance, provisional: false, revisit: [] as string[] };
+  const reject = (message: string, diagnostic = message) => {
+    result.errors.push(diagnostic);
+    result.messages.push(message);
+  };
   if (policies.length !== 1 || !isDependentPolicy(policies[0].value)) return { ...result, errors: ["No unique valid dependent policy"] };
   const policy = policies[0].value;
   const mode = facts.mode ?? "new";
@@ -38,23 +42,27 @@ export function resolveDependentCoverage(site: EffectiveSite, productKey: string
   }
   const rules = facts.associationKey && Object.hasOwn(policy.associationRules ?? {}, facts.associationKey) ? policy.associationRules![facts.associationKey] : policy.rules;
   const rule = rules.find(rule => rule.applicantKey === applicantKey);
-  if (!["spouse", "child"].includes(applicantKey) || !site.products.find(product => product.productKey === productKey)?.applicants.some(applicant => applicant.applicantKey === applicantKey)) return { ...result, status: "resolved" as const, errors: ["Dependent is unavailable"] };
+  if (!["spouse", "child"].includes(applicantKey) || !site.products.find(product => product.productKey === productKey)?.applicants.some(applicant => applicant.applicantKey === applicantKey)) {
+    reject(requirementText("coverage.error.unsupported-applicant"), "Dependent is unavailable");
+    return { ...result, status: "resolved" as const };
+  }
   if (!rule) {
     if (facts.amount === undefined) return { ...result, status: "needs-information" as const, missingFacts: ["amount"] };
     const numeric = validateNormalizedCoverageAmount(site, productKey, applicantKey, facts.amount, undefined, facts.associationKey, mode, facts.verifiedExistingAmount);
-    return { ...result, status: numeric.status, allowed: numeric.allowed, errors: numeric.allowed ? [] : [numeric.reason] };
+    if (!numeric.allowed) reject(requirementText("coverage.error.dependent-amount"), numeric.reason);
+    return { ...result, status: numeric.status, allowed: numeric.allowed };
   }
   result.applicationRole = rule.applicationRole ?? "applicant";
   result.maximumAdvisory = rule.capBehavior === "notice";
   if (rule.requires) {
     const values = rule.requires.mode === "selected" ? facts.selectedApplicants : facts.coveredApplicants;
     if (!isDistinctStringList(values)) result.missingFacts.push(rule.requires.mode === "selected" ? "selectedApplicants" : "coveredApplicants");
-    else if (!rule.requires.applicantKeys.some(applicant => values.includes(applicant))) result.errors.push(requirementText("coverage.error.dependent-primary"));
+    else if (!rule.requires.applicantKeys.some(applicant => values.includes(applicant))) reject(requirementText("coverage.error.dependent-primary"));
   }
   if (rule.maximumPlans) {
     if (!isDistinctStringList(facts.selectedProductKeys)) result.missingFacts.push("selectedProductKeys");
-    else if (facts.selectedProductKeys.some(key => !site.configuration.products.some(product => product.productKey === key))) result.errors.push("Unknown selected product");
-    else if (new Set([...facts.selectedProductKeys, productKey].filter(key => rule.maximumPlans!.productKeys.includes(key))).size > rule.maximumPlans.count) result.errors.push(requirementText("coverage.error.dependent-plan-count"));
+    else if (facts.selectedProductKeys.some(key => !site.configuration.products.some(product => product.productKey === key))) reject(requirementText("coverage.error.product-unavailable"), "Unknown selected product");
+    else if (new Set([...facts.selectedProductKeys, productKey].filter(key => rule.maximumPlans!.productKeys.includes(key))).size > rule.maximumPlans.count) reject(requirementText("coverage.error.dependent-plan-count"));
   }
   if (rule.memberCapMultiplier !== undefined && (!rule.memberCapRequiresVerifiedCoverage || isNonnegativeNumber(facts.verifiedMemberAmount) && facts.verifiedMemberAmount > 0)) {
     const member = facts.baseAmounts?.member;
@@ -69,20 +77,20 @@ export function resolveDependentCoverage(site: EffectiveSite, productKey: string
     const base = facts.baseAmounts?.[rule.derived.baseApplicantKey];
     if (!isNonnegativeNumber(base) || base === 0) result.missingFacts.push(`baseAmounts.${rule.derived.baseApplicantKey}`);
     else {
-      if (!validateNormalizedCoverageAmount(site, productKey, rule.derived.baseApplicantKey, base, undefined, facts.associationKey).allowed) result.errors.push("Primary amount is outside its normalized choices");
+      if (!validateNormalizedCoverageAmount(site, productKey, rule.derived.baseApplicantKey, base, undefined, facts.associationKey).allowed) reject(requirementText("coverage.error.dependent-amount"), "Primary amount is outside its normalized choices");
       let multiplier = rule.derived.multiplier;
       if (rule.derived.siblingApplicantKey !== undefined) {
         if (!isDistinctStringList(facts.selectedApplicants)) result.missingFacts.push("selectedApplicants");
         else if (facts.selectedApplicants.includes(rule.derived.siblingApplicantKey)) multiplier = rule.derived.withSiblingMultiplier!;
       }
       const amount = base * multiplier;
-      if (!Number.isFinite(amount)) result.errors.push("Invalid derived benefit");
+      if (!Number.isFinite(amount)) reject(requirementText("coverage.error.dependent-policy-unavailable"), "Invalid derived benefit");
       else { result.derivedAmount = amount; result.locked = true; }
     }
   } else if (facts.amount === undefined) result.missingFacts.push("amount");
   else {
     const numeric = validateNormalizedCoverageAmount(site, productKey, applicantKey, facts.amount, undefined, facts.associationKey, mode, facts.verifiedExistingAmount);
-    if (!numeric.allowed) result.errors.push(numeric.reason);
+    if (!numeric.allowed) reject(requirementText("coverage.error.dependent-amount"), numeric.reason);
   }
   const amount = result.derivedAmount ?? facts.amount;
   if (amount !== undefined && result.maximum !== null && amount > result.maximum) {
@@ -92,7 +100,8 @@ export function resolveDependentCoverage(site: EffectiveSite, productKey: string
       if (content.length !== 1 || typeof content[0].value !== "string" || !content[0].value.trim()) return { ...result, errors: ["Dependent advisory content is unavailable"] };
       message = content[0].value;
     }
-    (rule.capBehavior === "notice" ? result.notices : result.errors).push(message);
+    if (rule.capBehavior === "notice") result.notices.push(message);
+    else reject(message);
   }
   if (rule.derived && facts.amount !== undefined && facts.amount !== result.derivedAmount) result.errors.push("Derived amount must recalculate from primary coverage");
   result.missingFacts = [...new Set(result.missingFacts)].sort();

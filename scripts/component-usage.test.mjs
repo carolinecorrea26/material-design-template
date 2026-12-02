@@ -11,7 +11,8 @@ afterEach(() => roots.splice(0).forEach(root => fs.rmSync(root, { recursive: tru
 function fixture(registry = 'inline') {
  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'portal-component-usage-')); roots.push(root);
  const files = {
-  'src/app/router.tsx': `import One from '../pages/One'; import Two from '../pages/Two'; import Internal from '../pages/Internal'; import AppShell from '../components/layout/AppShell'; const pageComponents = {one: One, two: Two, internal: Internal}; function Route(){return <AppShell/>;}`,
+  'src/app/router.tsx': `import AppShell from '../components/layout/AppShell'; function Route(){return <AppShell/>;}`,
+  'src/app/pageComponents.tsx': `import One from '../pages/One'; import Two from '../pages/Two'; import Internal from '../pages/Internal'; const applicantPageRenderers = {one: One, two: Two, internal: Internal};`,
   'src/pages/One.tsx': `import Common from '../components/Common'; import Single from '../components/Single'; import Unused from '../components/Unused'; import {Button} from '@mui/material'; export default function One(){return <><Common/><Single/><Single/><Button>Continue</Button></>;}`,
   'src/pages/Two.tsx': `import Common from '../components/Common'; export default function Two(){return <Common/>;}`,
   'src/pages/Internal.tsx': `import Single from '../components/Single'; export default function Internal(){return <Single/>;}`,
@@ -24,8 +25,8 @@ function fixture(registry = 'inline') {
   'src/components/layout/Header.tsx': 'export default function Header(){return <header/>;}',
  };
  if (registry !== 'inline') {
-  files['src/app/pageComponents.tsx'] = `import One from '../pages/One'; import Two from '../pages/Two'; export const applicationPages = {one: One, two: Two} satisfies Record<string, unknown>;`;
-  files['src/app/router.tsx'] = `import {applicationPages as sharedPages} from './pageComponents'; import Two from '../pages/Two'; import Internal from '../pages/Internal'; import AppShell from '../components/layout/AppShell'; const pageComponents = {...sharedPages, ${registry === 'override' ? 'one: Two,' : ''} internal: Internal}; function Route(){return <AppShell/>;}`;
+  files['src/app/sharedPages.tsx'] = `import One from '../pages/One'; import Two from '../pages/Two'; export const applicationPages = {one: One, two: Two} satisfies Record<string, unknown>;`;
+  files['src/app/pageComponents.tsx'] = `import {applicationPages as sharedPages} from './sharedPages'; import Two from '../pages/Two'; const applicantPageRenderers = {...sharedPages, ${registry === 'override' ? 'one: Two,' : ''}};`;
  }
  for (const [file, source] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(root, file)), {recursive:true}); fs.writeFileSync(path.join(root, file), source); }
  const analyzer = createComponentAnalyzer(root);

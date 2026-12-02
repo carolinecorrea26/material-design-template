@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 /**
  * Centralizes the column-width state + resize callback every resizable
  * table needs (pair with ResizableHeaderCell for the header cells and a
- * matching <colgroup> — see Effective Fields in ClientSiteDetailsPanel for
+ * matching <colgroup> — see EmailTemplatesTable for
  * the reference shape). One instance per table; keys are that table's
  * column identifiers.
  */

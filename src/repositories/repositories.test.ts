@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createSiteRepository } from "./siteRepository";
 import { staticSiteAdapter } from "./staticSiteAdapter";
 import { createFoundationRepositories } from "./persistedRepositories";
-import { createLibraryRepository, curatedLibrarySnapshot } from "./libraryRepository";
+import { createLibraryRepository, curatedLibrarySnapshot } from "../migration/historicalLibraryRepository";
 import { LocalStorageAdapter } from "../persistence/localAdapter";
 import { createSeedDatabase } from "../persistence/seed";
 import { clients } from "../config/clients";

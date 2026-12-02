@@ -1,11 +1,28 @@
-import type { CoverageDefinition } from "./coverage";
+import type { CoverageAmountSelection, CoverageDefinition } from "./coverage";
 import type { ClientCoverages } from "./configuration";
 import type { CoverageCategoryId } from "../config/coverageCategories";
 import presentationConfiguration from "../../requirements/global/configurations/product-presentation.json";
 import amountConfiguration from "../../requirements/global/configurations/coverage-amount-controls.json";
 import type { CoverageApplicantId } from "./coverage";
-import { getCoverageAmountChoices } from '../utils/coverageAmounts';
-import { requirementCoverageMinimumAmounts } from './requirementCoveragePolicy';
+import { getCoverageAmountAssignment } from '../utils/coverageAmounts';
+import { coverageMinimumAmount } from './coverageMinimumAmount';
+
+/** Preserve the authored increments when clipping a new-application offering. */
+export function selectableAmountSchedule(product: Pick<CoverageDefinition, 'id' | 'requirementPolicy'>, applicant: string, selections: readonly CoverageAmountSelection[]) {
+  const minimum = coverageMinimumAmount(product.requirementPolicy, product.id, applicant) ?? 0;
+  return selections.flatMap((selection): CoverageAmountSelection[] => {
+    if (selection.type === 'optionList') return [selection];
+    if (selection.type === 'amountList') {
+      const values = selection.values.filter(amount => amount > 0 && amount >= minimum);
+      return values.length ? [{ ...selection, values }] : [];
+    }
+    const { min, max, increment } = selection;
+    const firstPositiveStep = min <= 0 ? Math.floor(-min / increment) + 1 : 0;
+    const first = min + increment * Math.max(firstPositiveStep, Math.ceil((minimum - min) / increment));
+    const last = min + increment * Math.floor((max - min) / increment);
+    return first <= last ? [{ ...selection, min: first, max: last }] : [];
+  });
+}
 
 /** General base-coverage offering, scoped to each configured applicant/class.
  * Zero represents no base election, including rider-only paths; it is not a benefit.
@@ -16,8 +33,11 @@ export function getCoverageOfferingRanges(product: CoverageDefinition) {
     const classes = new Set([undefined, ...(product.coverageAmounts ?? [])
       .filter(assignment => !assignment.scope?.applicantType || assignment.scope.applicantType === applicant)
       .map(assignment => assignment.scope?.applicantClassId)]);
-    const choices = requirementCoverageMinimumAmounts(product, applicant,
-      [...classes].flatMap(applicantClass => getCoverageAmountChoices(product, applicant, applicantClass)).filter(amount => amount > 0));
+    const choices = [...classes].flatMap(applicantClass => {
+      const assignment = getCoverageAmountAssignment(product, applicant, applicantClass);
+      return selectableAmountSchedule(product, applicant, assignment?.selections ?? []).flatMap(selection =>
+        selection.type === 'range' ? [selection.min, selection.max] : selection.type === 'amountList' ? selection.values : []);
+    });
     return { applicant, minAmount: choices.length ? Math.min(...choices) : undefined, maxAmount: choices.length ? Math.max(...choices) : undefined };
   });
 }

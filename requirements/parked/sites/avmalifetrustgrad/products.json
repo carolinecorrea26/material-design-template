@@ -62,8 +62,8 @@
       "id": "basic-protection-package",
       "name": "Basic Protection Package",
       "status": "planned",
-      "source": "Main!C214:AA214; supplied graduate program brochure",
-      "statement": "Record BPP in Disability as DI · BPP. The captured prerequisite is $1,000 of Long-Term Disability and the package has no separate benefit election. Confirm how to enforce and display the prerequisite and included benefits."
+      "source": "Main!C214:AA214, especially Main!H214; supplied graduate program brochure; user decision December 2, 2026",
+      "statement": "BPP remains planned. Record BPP in Disability as DI · BPP. Main!H214 describes Decreasing Term Life, Accidental Death & Dismemberment, and a $600 annual Rabies Prophylaxis benefit including titers. The workbook requires the member to apply for at least $1,000/month of Long-Term Disability and supplies no separate BPP benefit amount. Confirm how to evaluate and display the prerequisite before enabling BPP."
     },
     {
       "id": "family-group-life-chronic-illness-rider",
@@ -90,8 +90,8 @@
       "id": "long-term-disability-and-riders",
       "name": "Long-Term Disability and rider limits",
       "status": "planned",
-      "source": "Main!C209:AA209; Riders!A7:G7; Riders!A38:H39",
-      "statement": "Confirm the amount and income calculation at 20 or more work hours, the combined LTD and FPO limit, and which pathways permit COLA (R4a), FPO (R32a), and Own Occupation Plus (R33). The captured FPO guaranteed-acceptance ceilings are $1,500 and $2,000."
+      "source": "Main!C209:AA209, especially Main!H209; Riders!A7:G7; Riders!A38:H39, especially Riders!C38; user decision December 2, 2026",
+      "statement": "Confirm the amount and income calculation at 20 or more work hours, the combined LTD and FPO limit, and which pathways permit COLA (R4a), FPO (R32a), and Own Occupation Plus (R33). Riders!C38 specifies $100–$1,500 in $100 increments for guaranteed issue. Main!H209 instead describes up to $2,000 of FPO within a combined $5,500 guaranteed-acceptance amount. The guaranteed-issue FPO ceiling remains unresolved."
     },
     {
       "id": "student-loan-disability",

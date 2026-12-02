@@ -5,9 +5,9 @@ export function Workspace({ children }: { children: ReactNode }) {
   return <Stack spacing={2.5} sx={{ p: { xs: 2, md: 3 }, maxWidth: 1500, mx: "auto" }}>{children}</Stack>;
 }
 
-export function WorkspaceHeader({ title, description, actions }: { title: string; description: string; actions?: ReactNode }) {
+export function WorkspaceHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
   return <Stack direction={{ xs: "column", sm: "row" }} gap={2} justifyContent="space-between" alignItems={{ sm: "flex-start" }}>
-    <Box sx={{ minWidth: 0, overflowWrap: "anywhere" }}><Typography component="h1" variant="h3">{title}</Typography><Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, maxWidth: "65ch" }}>{description}</Typography></Box>
+    <Box sx={{ minWidth: 0, overflowWrap: "anywhere" }}><Typography component="h1" variant="h3">{title}</Typography>{description && <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, maxWidth: "65ch" }}>{description}</Typography>}</Box>
     {actions}
   </Stack>;
 }

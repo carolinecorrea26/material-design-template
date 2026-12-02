@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { getOrderedLibraryPages, ruleRelations, ruleDisplayType } from "./libraryInspection";
-import { libraryHref } from "./LibraryLink";
-import { templateStandards } from "../../../content/docs/templateStandards";
-import { libraryRepository } from "../../../repositories/libraryRepository";
-import { getSiteDetailsPageOrder } from "../../../config/resolvers/resolveClientPages";
-import { formFlow } from "../../../config/formFlow";
+import { getOrderedLibraryPages, ruleRelations, ruleDisplayType } from "./historicalLibraryInspection";
+import { libraryHref } from "../pages/admin/library/LibraryLink";
+import { templateStandards } from "../content/docs/templateStandards";
+import { libraryRepository } from "./historicalLibraryRepository";
+import { getSiteDetailsPageOrder } from "../config/resolvers/resolveClientPages";
+import { formFlow } from "../config/formFlow";
 
 describe("Library inspection contracts", () => {
   it("derives applicant order without mutating catalog order", () => {

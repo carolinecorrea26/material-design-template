@@ -38,7 +38,7 @@
         {
           "icon": "AccessibilityNewRounded",
           "file": "src/admin/navigation.ts",
-          "line": 22,
+          "line": 23,
           "scope": "admin",
           "used": true
         }
@@ -154,13 +154,6 @@
         },
         {
           "icon": "ArrowForwardRounded",
-          "file": "src/components/docs/GlobalSiteDetailsPanel.tsx",
-          "line": 17,
-          "scope": "development-and-reference",
-          "used": true
-        },
-        {
-          "icon": "ArrowForwardRounded",
           "file": "src/components/forms/Button.stories.tsx",
           "line": 4,
           "scope": "examples-and-tests",
@@ -226,7 +219,7 @@
         {
           "icon": "AutoStoriesRounded",
           "file": "src/admin/navigation.ts",
-          "line": 13,
+          "line": 14,
           "scope": "admin",
           "used": true
         },
@@ -257,7 +250,7 @@
         {
           "icon": "BarChartRounded",
           "file": "src/admin/navigation.ts",
-          "line": 20,
+          "line": 21,
           "scope": "admin",
           "used": true
         }
@@ -269,7 +262,7 @@
         {
           "icon": "BugReportRounded",
           "file": "src/admin/navigation.ts",
-          "line": 3,
+          "line": 4,
           "scope": "admin",
           "used": true
         }
@@ -293,7 +286,7 @@
         {
           "icon": "BusinessRounded",
           "file": "src/admin/navigation.ts",
-          "line": 8,
+          "line": 9,
           "scope": "admin",
           "used": true
         },
@@ -324,7 +317,7 @@
         {
           "icon": "CalendarMonthRounded",
           "file": "src/admin/navigation.ts",
-          "line": 19,
+          "line": 20,
           "scope": "admin",
           "used": true
         },
@@ -395,7 +388,7 @@
         {
           "icon": "ChangeCircleRounded",
           "file": "src/admin/navigation.ts",
-          "line": 18,
+          "line": 19,
           "scope": "admin",
           "used": true
         }
@@ -601,7 +594,7 @@
         {
           "icon": "ConstructionRounded",
           "file": "src/admin/navigation.ts",
-          "line": 15,
+          "line": 16,
           "scope": "admin",
           "used": true
         }
@@ -625,7 +618,7 @@
         {
           "icon": "DashboardRounded",
           "file": "src/admin/navigation.ts",
-          "line": 4,
+          "line": 5,
           "scope": "admin",
           "used": true
         }
@@ -663,7 +656,7 @@
         {
           "icon": "DescriptionRounded",
           "file": "src/admin/navigation.ts",
-          "line": 6,
+          "line": 7,
           "scope": "admin",
           "used": true
         },
@@ -682,7 +675,7 @@
         {
           "icon": "DesignServicesRounded",
           "file": "src/admin/navigation.ts",
-          "line": 16,
+          "line": 17,
           "scope": "admin",
           "used": true
         }
@@ -859,13 +852,6 @@
         },
         {
           "icon": "ExpandMoreRounded",
-          "file": "src/components/docs/RuleReferenceList.tsx",
-          "line": 15,
-          "scope": "development-and-reference",
-          "used": true
-        },
-        {
-          "icon": "ExpandMoreRounded",
           "file": "src/pages/admin/PortalPortfolio.tsx",
           "line": 2,
           "scope": "admin",
@@ -977,7 +963,7 @@
         {
           "icon": "GroupsRounded",
           "file": "src/admin/navigation.ts",
-          "line": 9,
+          "line": 10,
           "scope": "admin",
           "used": true
         }
@@ -1070,7 +1056,7 @@
         {
           "icon": "LanguageRounded",
           "file": "src/admin/navigation.ts",
-          "line": 5,
+          "line": 6,
           "scope": "admin",
           "used": true
         },
@@ -1134,7 +1120,7 @@
         {
           "icon": "LibraryBooksRounded",
           "file": "src/admin/navigation.ts",
-          "line": 12,
+          "line": 13,
           "scope": "admin",
           "used": true
         }
@@ -1246,7 +1232,7 @@
         {
           "icon": "ManageAccountsRounded",
           "file": "src/admin/navigation.ts",
-          "line": 7,
+          "line": 8,
           "scope": "admin",
           "used": true
         }
@@ -1279,13 +1265,6 @@
     {
       "icon": "OpenInNewRounded",
       "usages": [
-        {
-          "icon": "OpenInNewRounded",
-          "file": "src/components/docs/ClientSiteDetailsPanel.tsx",
-          "line": 5,
-          "scope": "development-and-reference",
-          "used": true
-        },
         {
           "icon": "OpenInNewRounded",
           "file": "src/components/forms/Links.stories.tsx",
@@ -1382,7 +1361,7 @@
         {
           "icon": "PersonSearchRounded",
           "file": "src/admin/navigation.ts",
-          "line": 10,
+          "line": 11,
           "scope": "admin",
           "used": true
         }
@@ -1518,7 +1497,7 @@
         {
           "icon": "RocketLaunchRounded",
           "file": "src/admin/navigation.ts",
-          "line": 17,
+          "line": 18,
           "scope": "admin",
           "used": true
         }
@@ -1542,7 +1521,7 @@
         {
           "icon": "SchoolRounded",
           "file": "src/admin/navigation.ts",
-          "line": 14,
+          "line": 15,
           "scope": "admin",
           "used": true
         }
@@ -1668,7 +1647,7 @@
         {
           "icon": "SupportAgentRounded",
           "file": "src/admin/navigation.ts",
-          "line": 11,
+          "line": 12,
           "scope": "admin",
           "used": true
         },
@@ -1730,7 +1709,7 @@
         {
           "icon": "TrackChangesRounded",
           "file": "src/admin/navigation.ts",
-          "line": 21,
+          "line": 22,
           "scope": "admin",
           "used": true
         }

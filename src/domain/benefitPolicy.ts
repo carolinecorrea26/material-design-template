@@ -67,6 +67,7 @@ export type BenefitDecision = {
   benefitPeriods?: string[];
   missingFacts: string[];
   errors: string[];
+  applicantMessageKeys: string[];
   provisional: boolean;
   revisit: string[];
   provenance: RuleProvenance[];
@@ -126,7 +127,7 @@ export function isBenefitPolicy(value: unknown): value is BenefitPolicy {
 export function resolveNormalizedBenefit(site: EffectiveSite, productKey: string, applicantKey: string, facts: BenefitFacts = {}): BenefitDecision {
   const policies = site.configuration.products.find(product => product.productKey === productKey)?.benefitPolicies ?? [];
   const provenance = policies.flatMap(policy => policy.provenance);
-  const result: BenefitDecision = { status: "unresolved", allowed: false, missingFacts: [], errors: [], provisional: false, revisit: [], provenance };
+  const result: BenefitDecision = { status: "unresolved", allowed: false, missingFacts: [], errors: [], applicantMessageKeys: [], provisional: false, revisit: [], provenance };
   if (policies.length !== 1 || !isBenefitPolicy(policies[0].value)) return { ...result, errors: ["No unique valid executable benefit policy"] };
   const policy = policies[0].value;
   result.provisional = policy.provisional;
@@ -165,7 +166,10 @@ export function resolveNormalizedBenefit(site: EffectiveSite, productKey: string
   }
   if (row.requireMemberCoverage) {
     if (typeof facts.memberCoverage !== "boolean") result.missingFacts.push("memberCoverage");
-    else if (!facts.memberCoverage) result.errors.push("Member coverage is required");
+    else if (!facts.memberCoverage) {
+      result.errors.push("Member coverage is required");
+      result.applicantMessageKeys.push("coverage.error.dependent-primary");
+    }
   }
   if (row.memberBenefitMultiplier !== undefined) {
     const member = need("memberRequestedBenefit");
@@ -197,7 +201,10 @@ export function resolveNormalizedBenefit(site: EffectiveSite, productKey: string
   }
   if (policy.exclusiveProducts.length) {
     if (!strings(facts.selectedProducts)) result.missingFacts.push("selectedProducts");
-    else if (policy.exclusiveProducts.some(product => facts.selectedProducts!.includes(product))) result.errors.push("Mutually exclusive disability products selected");
+    else if (policy.exclusiveProducts.some(product => facts.selectedProducts!.includes(product))) {
+      result.errors.push("Mutually exclusive disability products selected");
+      result.applicantMessageKeys.push("coverage.error.exclusive-disability-products");
+    }
   }
   const group = policy.aggregate;
   if (group && !(retirement && group.excludeRetirement)) {
@@ -228,8 +235,11 @@ export function resolveNormalizedBenefit(site: EffectiveSite, productKey: string
   Object.assign(result, { minimum, maximum, increment: row.increment, amountChoices: row.amountChoices, waitingPeriods, benefitPeriods, ...(maximum === minimum ? { lockedAmount: minimum } : {}) });
   if (maximum < minimum) result.errors.push("No benefit is available for these facts");
   if (facts.amount !== undefined && (!finite(facts.amount) || facts.amount < minimum || facts.amount > maximum || row.amountChoices && !row.amountChoices.includes(facts.amount) || Math.abs((facts.amount - minimum) / row.increment - Math.round((facts.amount - minimum) / row.increment)) > 1e-9)) result.errors.push("Amount is outside the recalculated benefit choices");
-  if (facts.waitingPeriod !== undefined && !waitingPeriods.some(period => period.key === facts.waitingPeriod)) result.errors.push("Waiting period is unavailable for these facts");
-  if (facts.benefitPeriod !== undefined && !benefitPeriods.includes(facts.benefitPeriod)) result.errors.push("Benefit period is unavailable for these facts");
+  const invalidWaitingPeriod = facts.waitingPeriod !== undefined && !waitingPeriods.some(period => period.key === facts.waitingPeriod);
+  const invalidBenefitPeriod = facts.benefitPeriod !== undefined && !benefitPeriods.includes(facts.benefitPeriod);
+  if (invalidWaitingPeriod) result.errors.push("Waiting period is unavailable for these facts");
+  if (invalidBenefitPeriod) result.errors.push("Benefit period is unavailable for these facts");
+  if (invalidWaitingPeriod || invalidBenefitPeriod) result.applicantMessageKeys.push("coverage.error.benefit-options");
   result.missingFacts = [...new Set(result.missingFacts)].sort();
   result.status = result.missingFacts.length ? "needs-information" : "resolved";
   result.allowed = result.status === "resolved" && result.errors.length === 0;

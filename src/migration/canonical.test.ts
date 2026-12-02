@@ -105,7 +105,7 @@ describe("canonical corrective Phase 4 gates", () => {
     expect(parseAmount("TBD")).toBeNull();
   });
   it("has no client-ID conditionals in new behavioral logic", () => {
-    for (const file of ["src/migration/mcr.ts", "src/migration/normalizeCoverage.ts", "src/pages/admin/library/PatternsFlagsLibrary.tsx"]) expect(readFileSync(file, "utf8")).not.toMatch(/(?:clientId|hostingAssociationKey|siteId|siteKey)\s*===?\s*["'](?:ama|asce|waepa)/);
+    for (const file of ["src/migration/mcr.ts", "src/migration/normalizeCoverage.ts", "src/pages/admin/library/StoredLibraryDomain.tsx"]) expect(readFileSync(file, "utf8")).not.toMatch(/(?:clientId|hostingAssociationKey|siteId|siteKey)\s*===?\s*["'](?:ama|asce|waepa)/);
   });
   it("exports the coverage report for review", () => {
     if (process.env.MIGRATION_EXPORT_DIR) {

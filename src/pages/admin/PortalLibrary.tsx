@@ -6,7 +6,6 @@ import { portalDatabaseEnabled } from '../../services/portalClient';
 import { Workspace } from "../../components/admin/AdminPrimitives";
 import SitePreview from "../../components/docs/SitePreview";
 import LibrarySiteSelector, { useLibrarySelection } from "./library/LibrarySiteSelector";
-import { LibraryScopeContext, type LibraryScope } from "./library/LibraryScope";
 import { libraryHref } from "./library/LibraryLink";
 import { LibraryCatalogProvider, useLibraryCatalog } from "./library/LibraryCatalogContext";
 import { resolvePageCatalog } from "../../domain/pageCatalog";
@@ -114,7 +113,6 @@ export default function PortalLibrary() {
   const desktop = useMediaQuery((theme) => theme.breakpoints.up("lg"));
   const [search] = useSearchParams();
   const [selection, setSelection] = useLibrarySelection(true);
-  const scope: LibraryScope = selection === "all" ? "global" : "effective";
   const domains = libraryTabs;
   const requested = domainId === "content" && search.get("view") === "emails" ? "emails" : aliases[domainId ?? ""] ?? domainId;
   const domain = domains.find(entry => entry.id === requested) ?? libraryTabs[0];
@@ -131,9 +129,8 @@ export default function PortalLibrary() {
   }
   return <Workspace>
     <Typography component="h1" variant="h3">Portal Library</Typography>
-    <LibraryScopeContext.Provider value={scope}>
-      <LibrarySiteSelector siteId={selection} onChange={setSelection} />
-      <Box sx={{ display: "flex", flexDirection: { xs: "column", lg: "row" }, gap: 3, minWidth: 0 }}>
+    <LibrarySiteSelector siteId={selection} onChange={setSelection} />
+    <Box sx={{ display: "flex", flexDirection: { xs: "column", lg: "row" }, gap: 3, minWidth: 0 }}>
       <Tabs orientation={desktop ? "vertical" : "horizontal"} value={domain.id} variant="scrollable" scrollButtons="auto" aria-label="Portal Library domains" sx={{ borderRight: { lg: 1 }, borderBottom: { xs: 1, lg: 0 }, borderColor: "divider", flexShrink: 0, width: { lg: 210 }, "& .MuiTab-root": { alignItems: { lg: "flex-start" }, textAlign: "left", maxWidth: "none", minHeight: 44 } }}>
         {domains.map((entry) => <Tab key={entry.id} value={entry.id} label={entry.label} component={RouterLink} to={libraryHref(entry.id, search)} />)}
       </Tabs>
@@ -152,7 +149,6 @@ export default function PortalLibrary() {
         </LibraryCatalogProvider>}
         </Suspense>
       </Stack>
-      </Box>
-    </LibraryScopeContext.Provider>
+    </Box>
   </Workspace>;
 }

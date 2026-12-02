@@ -5,6 +5,12 @@ export type PaymentFrequency = "monthly" | "quarterly" | "semiannual" | "annual"
 export function paymentFrequencyFieldValue(frequency: PaymentFrequency): string {
   return frequency === 'annual' ? 'annually' : frequency === 'semiannual' ? 'semiannually' : frequency;
 }
+
+export function readPaymentFrequency(value: unknown): PaymentFrequency | undefined {
+  if (value === 'annually') return 'annual';
+  if (value === 'semiannually') return 'semiannual';
+  if (value === 'monthly' || value === 'quarterly' || value === 'semiannual' || value === 'annual') return value;
+}
 export type PaymentPolicy = {
   collection: "required" | "optional" | "none";
   methods: Array<{ method: PaymentMethod; frequencies: PaymentFrequency[] }>;

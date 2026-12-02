@@ -15,6 +15,16 @@ export type RateDisplayState =
 export function rateDisplayForAmount(amount: number): RateDisplayState {
   return Number.isFinite(amount) && amount >= 0 ? { status: 'available', amount } : { status: 'needs-information' };
 }
+
+export function scaleRateDisplay(display: RateDisplayState, factor: number): RateDisplayState {
+  if (factor === 1) return display;
+  if (display.status === 'available') {
+    const breakdown = display.breakdown?.map(row => ({ ...row, amount: row.amount * factor }));
+    return { status: 'available', amount: display.amount * factor, ...(breakdown && { breakdown }) };
+  }
+  if (display.status === 'loading' && display.previousAmount !== undefined) return { ...display, previousAmount: display.previousAmount * factor };
+  return display;
+}
 export function rateDisplayFromQuote(quote: Awaited<ReturnType<typeof quoteCandidateWithMock>>): RateDisplayState {
   if (quote.displayPrice && quote.amount !== null) return { ...rateDisplayForAmount(quote.amount), ...('breakdown' in quote && quote.breakdown ? { breakdown: quote.breakdown } : {}) };
   if ('failureKind' in quote && quote.failureKind === 'technical') return { status: 'unavailable', reason: 'technical' };

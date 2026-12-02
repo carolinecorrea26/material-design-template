@@ -104,6 +104,7 @@
       "payment.error.available-choices",
       "payment.error.policy-choices",
       "payment.estimated-cost",
+      "payment.estimated-monthly-equivalent",
       "payment.help.handling",
       "payment.shared.no-common-method",
       "payment.shared.no-common-frequency",

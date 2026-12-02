@@ -1,0 +1,12 @@
+{
+  "status": "planned",
+  "workspaces": {
+    "tpa-admin": "TPA Admin",
+    "customer-admin": "Customer Admin",
+    "advisor-admin": "Advisor Admin",
+    "adobe-analytics": "Adobe Analytics",
+    "contentsquare": "Contentsquare"
+  },
+  "heading": "This workspace is planned",
+  "statusLabel": "Coming soon"
+}

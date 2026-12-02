@@ -4,7 +4,6 @@ import { pageNotesFor, validatePageNotes } from '../domain/pageNotes.mjs';
 import { hasDependentsSelected } from '../utils/applicantVisibility';
 import { getResolvedApplicantLabels } from '../config/formSectionTitle';
 import { requirementValidationMessage } from "../domain/requirementValidations";
-import { requirementText } from "../domain/requirementContent";
 import { getSurfaceField, getSurfaceFields, paymentControlField } from "../config/fields/storedSurfaces";
 import SharedPaymentControls from "../components/forms/SharedPaymentControls";
 import { sharedPaymentState, SHARED_METHOD_FIELD, SHARED_FREQUENCY_FIELD } from "../domain/sharedPaymentChoices";
@@ -15,7 +14,8 @@ import { usePrototypeRates } from "../app/usePrototypeRates";
 import type { CoverageApplicantId } from "../domain/coverage";
 import { getPrototypeLibrary } from "../domain/prototypeLibrary";
 import { resolveCoverageJourneyPolicy } from "../domain/coverageJourneyPolicy";
-import { paymentFrequencyFieldValue, paymentSelectionAllowed } from "../domain/paymentPolicy";
+import { paymentFrequencyFieldValue, paymentSelectionAllowed, readPaymentFrequency, type PaymentMethod } from "../domain/paymentPolicy";
+import { estimateCostTitle } from '../app/estimates/useApplicationEstimates';
 import { PAYMENT_INFO_OPT_IN_FIELD_ID } from "../config/fields/paymentFields";
 import PaymentSections from "../components/payment/PaymentSections";
 import FormRoutePage from "../app/RoutePage";
@@ -80,11 +80,6 @@ function getPaymentPageError(
 
 function getApplicantLabel(applicant: string): string {
   return getResolvedApplicantLabels(getActiveClient().applicantLabels)[applicant as CoverageApplicantId];
-}
-
-function getFrequencyLabel(frequency: string): string {
-  const options = getSurfaceField('paymentControls', 'payment-frequency')!.options!;
-  return (options.find(option => option.value === frequency) ?? options.find(option => option.value === 'monthly'))!.label;
 }
 
 function paymentLibrary() {
@@ -215,11 +210,11 @@ function prototypePaymentError(values: Record<string, unknown>): string | undefi
     if (!policy || policy.collection === 'none') continue;
     const method = values[`payment-method:${product.coverageId}`];
     const raw = String(values[`payment-frequency:${product.coverageId}`] ?? '');
-    const frequency = ({ annually: 'annual', semiannually: 'semiannual' } as Record<string, string>)[raw] ?? raw;
+    const frequency = readPaymentFrequency(raw);
     const methodField = paymentControlField('payment-method', `payment-method:${product.coverageId}`, prototypePaymentMethods(product.coverageId));
     const frequencyField = paymentControlField('payment-frequency', `payment-frequency:${product.coverageId}`, prototypePaymentFrequencies(product.coverageId, method));
     if (!methodField?.options?.some(option => option.value === method) || !frequencyField?.options?.some(option => option.value === raw)) return requirementValidationMessage('payment-available-choices');
-    if (!paymentSelectionAllowed(policy, method as 'bank-account', frequency as 'monthly')) return requirementValidationMessage('payment-policy-choices');
+    if (!frequency || !paymentSelectionAllowed(policy, method as PaymentMethod, frequency)) return requirementValidationMessage('payment-policy-choices');
   }
 }
 
@@ -237,14 +232,13 @@ function prototypePaymentFrequencies(productKey: string, method: unknown) {
 }
 
 function PrototypePaymentCosts({ product, values }: { product: AppliedPaymentProduct; values: Record<string, unknown> }) {
-  const rates = usePrototypeRates(product.applicants.map(a => ({ productKey: product.coverageId, applicant: a.applicant as CoverageApplicantId, amount: a.amount })), values, "monthly", "coverage");
+  const rates = usePrototypeRates(product.applicants.map(a => ({ productKey: product.coverageId, applicant: a.applicant as CoverageApplicantId, amount: a.amount })), values, "selected", "coverage");
   const library = getPrototypeLibrary();
   const table = library ? resolveRatePresentation(library.site, product.coverageId).referenceTable : null;
   const prices = product.applicants.map(a => ({ label: getApplicantLabel(a.applicant), amount: rates.premium(`${product.coverageId}:${a.applicant}`), display: rates.display(`${product.coverageId}:${a.applicant}`) }));
   const total = prices.reduce((sum, p) => sum + p.amount, 0);
-  const frequency = getFrequencyLabel(String(values[`payment-frequency:${product.coverageId}`] ?? "monthly"));
   if (table) return <ReferenceRateTableLink table={table} />;
-  return <TotalCostSummary showItems={hasDependentsSelected(values)} title={requirementText('payment.estimated-cost', { frequency: frequency.toLowerCase().replace('annually', 'annual') })} items={prices.map((price, index) => ({ id: `${product.coverageId}:${product.applicants[index].applicant}`, name: price.label, amount: price.amount, display: price.display }))} total={total} totalSuffix="" />;
+  return <TotalCostSummary showItems={hasDependentsSelected(values)} title={estimateCostTitle(values[`payment-frequency:${product.coverageId}`])} items={prices.map((price, index) => ({ id: `${product.coverageId}:${product.applicants[index].applicant}`, name: price.label, amount: price.amount, display: price.display }))} total={total} totalSuffix="" />;
 }
 
 function getSharedPaymentState(values: Record<string, unknown>) {
@@ -274,7 +268,7 @@ function productPaymentField(productKey: string, kind: 'method' | 'frequency', v
   if (!policy || policy.collection === 'none') return;
   const method = values[`payment-method:${productKey}`] ?? policy.defaultMethod;
   const options = kind === 'method' ? prototypePaymentMethods(productKey) : prototypePaymentFrequencies(productKey, method);
-  const preferred = kind === 'method' ? policy.defaultMethod : policy.defaultFrequency === 'annual' ? 'annually' : policy.defaultFrequency === 'semiannual' ? 'semiannually' : policy.defaultFrequency;
+  const preferred = kind === 'method' ? policy.defaultMethod : policy.defaultFrequency && paymentFrequencyFieldValue(policy.defaultFrequency);
   const field = paymentControlField(`payment-${kind}`, `payment-${kind}:${productKey}`, options);
   return field ? { ...field, ...(preferred && options.some(option => option.value === preferred) ? { defaultValue: preferred } : {}), ...(kind === 'frequency' ? { disabled: policy.frequencyLocked } : {}) } : undefined;
 }

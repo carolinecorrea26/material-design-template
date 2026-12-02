@@ -1,5 +1,8 @@
 import { eligibilityFactSatisfied, eligibilityAgeMaximumSatisfied } from "./eligibilityFacts";
 import type { CoverageApplicantId, CoverageDefinition, CoverageRequirements } from "./coverage";
+import { getResolvedApplicantLabels } from '../config/formSectionTitle';
+import { defaultCategorySectionLabels } from '../config/coverageCategories';
+import { requirementText } from './requirementContent';
 
 export type ApplicantFacts = {
   ageYears?: number; ageDays?: number; honorablyDischargedServiceMember?: boolean; fullTimeStudent?: boolean;
@@ -45,23 +48,30 @@ export function resolveBenefitLimit(requirements: CoverageRequirements | undefin
 
 export type ExistingCoverage = { productKey: string; categoryId: CoverageDefinition["categoryId"]; applicant: CoverageApplicantId; amount: number };
 
-export function coverageRelationshipErrors(products: CoverageDefinition[], selections: Record<string, CoverageApplicantId[]>, existing: ExistingCoverage[] = []): string[] {
+export function coverageRelationshipErrors(products: CoverageDefinition[], selections: Record<string, CoverageApplicantId[]>, existing: ExistingCoverage[] = [], labels = getResolvedApplicantLabels(), categoryLabels: Partial<typeof defaultCategorySectionLabels> = {}): string[] {
   const errors = new Set<string>();
   for (const product of products) {
     if (!selections[product.id]?.length) continue;
     for (const excluded of product.requirements?.exclusiveProducts ?? []) {
       if (selections[excluded]?.length) {
         const other = products.find(candidate => candidate.id === excluded);
-        errors.add(`${product.name} and ${other?.name ?? excluded} cannot be selected together.`);
+        if (other) errors.add(requirementText('coverage.error.exclusive-products', { product: product.name, otherProduct: other.name }));
       }
     }
   }
   for (const product of products) for (const applicant of selections[product.id] ?? []) {
     for (const rule of product.requirements?.dependencies ?? []) {
-      if (rule.applicantType === applicant && !products.some((candidate) => candidate.categoryId === rule.categoryId && (!rule.sameProduct || candidate.id === product.id) && selections[candidate.id]?.includes(rule.requiresApplicant)) && !existing.some(candidate => candidate.amount > 0 && candidate.applicant === rule.requiresApplicant && candidate.categoryId === rule.categoryId && (!rule.sameProduct || candidate.productKey === product.id))) errors.add(`${applicant} ${product.categoryId} coverage requires ${rule.requiresApplicant} ${rule.categoryId} coverage.`);
+      if (rule.applicantType !== applicant) continue;
+      const matching = (category: string, key: string) => category === rule.categoryId && (!rule.sameProduct || key === product.id);
+      const covered = products.some(candidate => matching(candidate.categoryId, candidate.id) && selections[candidate.id]?.includes(rule.requiresApplicant)) || existing.some(candidate => candidate.amount > 0 && candidate.applicant === rule.requiresApplicant && matching(candidate.categoryId, candidate.productKey));
+      if (!covered) errors.add(requirementText(rule.sameProduct ? 'coverage.error.same-plan-coverage' : 'coverage.error.related-coverage', {
+        applicant: labels[applicant], primaryApplicant: labels[rule.requiresApplicant].toLowerCase(), category: categoryLabels[rule.categoryId] ?? defaultCategorySectionLabels[rule.categoryId],
+      }));
     }
     for (const rule of product.requirements?.maximumPlans ?? []) {
-      if (rule.applicantType === applicant && products.filter((candidate) => candidate.categoryId === rule.categoryId && selections[candidate.id]?.includes(applicant)).length > rule.count) errors.add(`${applicant} may be covered under only ${rule.count} ${rule.categoryId} plan.`);
+      if (rule.applicantType === applicant && products.filter(candidate => candidate.categoryId === rule.categoryId && selections[candidate.id]?.includes(applicant)).length > rule.count) {
+        errors.add(requirementText('coverage.error.maximum-plans', { applicant: labels[applicant], count: String(rule.count), category: categoryLabels[rule.categoryId] ?? defaultCategorySectionLabels[rule.categoryId] }));
+      }
     }
   }
   return [...errors];

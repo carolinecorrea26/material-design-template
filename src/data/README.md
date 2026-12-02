@@ -8,7 +8,7 @@ The full `src` tree was inventoried before this phase. The implementation alread
 Client → Site → Association normalization described below, plus compatibility adapters into the
 legacy `ClientConfig` runtime. This phase extends that work; it does not replace it.
 
-Current ownership found by the audit:
+Ownership recorded by the September audit follows below. The current Portal Library Rules view reads the compiled catalog through `RulesLibrary` and `libraryRequirementRows`. The retired Site Details routes redirect into the Portal Library.
 
 | Concern | Canonical/source input | Derived consumers and compatibility paths |
 | --- | --- | --- |

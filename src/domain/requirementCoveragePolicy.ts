@@ -90,7 +90,7 @@ export function requirementCoverageAmounts(product: CoverageDefinition, applican
 export function requirementCoverageResidencyMessage(product: CoverageDefinition, applicant: CoverageApplicantId, values: Record<string, unknown>) {
   const excluded = coverageRequirementValue(product, applicant, "coverage-excluded-states");
   const state = String(values["state-province"] ?? values.state ?? "").replace(/^US-/, "");
-  return Array.isArray(excluded) && excluded.includes(state) ? "This coverage is not available in your state of residence." : undefined;
+  return Array.isArray(excluded) && excluded.includes(state) ? requirementText("coverage.error.state-unavailable") : undefined;
 }
 
 /** Called only by page submission validation. Selection and reveal do not run this joint-election check. */

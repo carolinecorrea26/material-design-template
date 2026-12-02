@@ -1,17 +1,8 @@
 import { lazy } from "react";
+import plannedAdmin from '../../requirements/global/admin/planned-workspaces.json';
 import Home from "../pages/Home";
 import ErrorPage from "../pages/ErrorPage";
-// src/app/router.tsx
-
 import { applicationPageComponents } from "./pageComponents";
-import MockEmailPreview from "../pages/MockEmailPreview";
-import SiteFeatures from "../pages/SiteFeatures";
-import SiteDetails from "../pages/SiteDetails";
-import DesignSystem from "../pages/DesignSystem";
-import PortalAdmin from "../pages/PortalAdmin";
-import PortalTemplateProject from "../pages/PortalTemplateProject";
-import PortalRequirementsProject from "../pages/PortalRequirementsProject";
-import Cms from "../pages/Cms";
 
 import { createBrowserRouter, createHashRouter, replace, type LoaderFunctionArgs } from "react-router-dom";
 import AppShell from "../components/layout/AppShell";
@@ -23,13 +14,16 @@ import { getResolvedFormFlow } from "../config/formFlow";
 import { portalDatabaseEnabled } from '../services/portalClient';
 import { acceptsCoverageEntry, coverageEntryRedirect } from './coverageEntryNavigation';
 
-/**
- * Maps each page ID to its React component.
- * To add a new page: add its entry to config/pages.ts and add a mapping here.
- */
-
-
-const pageComponents = { ...applicationPageComponents, "mock-email-preview": MockEmailPreview, "site-features": SiteFeatures, "site-details": SiteDetails, "design-system": DesignSystem, "portal-admin": PortalAdmin, "portal-template-project": PortalTemplateProject, "portal-requirements-project": PortalRequirementsProject, "cms": Cms };
+const internalPages = {
+  "mock-email-preview": () => import("../pages/MockEmailPreview"),
+  "site-features": () => import("../pages/SiteFeatures"),
+  "site-details": () => import("../pages/SiteDetails"),
+  "design-system": () => import("../pages/DesignSystem"),
+  "portal-admin": () => import("../pages/PortalAdmin"),
+  "portal-template-project": () => import("../pages/PortalTemplateProject"),
+  "portal-requirements-project": () => import("../pages/PortalRequirementsProject"),
+  "cms": () => import("../pages/Cms"),
+};
 
 const IssueLogWorkspace = lazy(() => import("../pages/admin/IssueLogWorkspace"));
 const AdminPlaceholder = lazy(() => import("../pages/admin/AdminPlaceholder"));
@@ -66,7 +60,19 @@ export const router = createRouter(
     { path: "*", element: <AppShell variant={pageShellVariant({ type: 'error' })}><ErrorPage status={404} /></AppShell> },
     ...configuredPages.map(page => {
     const { id: pageId, type, flow } = page;
-    const PageComponent = pageComponents[pageId];
+    if (type === "internal") {
+      const load = internalPages[pageId as keyof typeof internalPages];
+      if (!load) throw new Error(`No renderer registered for stored internal page: ${pageId}`);
+      return {
+        path: getPagePath(pageId),
+        lazy: async () => {
+          const { default: PageComponent } = await load();
+          return { element: <InternalPageShell pageId={pageId}><PageComponent /></InternalPageShell> };
+        },
+        errorElement: <AppShell variant={pageShellVariant({ type: 'error' })}><ErrorPage status="technical-error" /></AppShell>,
+      };
+    }
+    const PageComponent = applicationPageComponents[pageId];
     if (!PageComponent) throw new Error(`No renderer registered for stored page: ${pageId}`);
     const variant = pageShellVariant(page);
     const isSingleApplication = getFormTemplate() === "single" && getResolvedFormFlow().includes(pageId);
@@ -75,16 +81,9 @@ export const router = createRouter(
       path: getPagePath(pageId),
       ...(acceptsCoverageEntry(page) && { loader: validateCoverageEntry }),
       errorElement: <AppShell variant={pageShellVariant({ type: 'error' })}><ErrorPage status="technical-error" /></AppShell>,
-      element:
-        type === "internal" ? (
-          <InternalPageShell pageId={pageId}>
-            <PageComponent />
-          </InternalPageShell>
-        ) : (
-          <AppShell pageId={pageId} variant={isSingleApplication ? embeddedShell : variant} sessionActive={flow === 'application' && (type === 'form' || pageId === 'home' && getFormTemplate() === 'single')}>
-            {isSingleApplication ? <Home initialFormPageId={pageId} /> : <PageComponent />}
-          </AppShell>
-        ),
+      element: <AppShell pageId={pageId} variant={isSingleApplication ? embeddedShell : variant} sessionActive={flow === 'application' && (type === 'form' || pageId === 'home' && getFormTemplate() === 'single')}>
+        {isSingleApplication ? <Home initialFormPageId={pageId} /> : <PageComponent />}
+      </AppShell>,
     };
     }),
     {
@@ -95,7 +94,7 @@ export const router = createRouter(
         { path: "account", element: <AccountSettings /> },
         { path: "account/profile", element: <AccountSettings /> },
         { path: "account/settings", element: <AccountSettings /> },
-        ...['TPA Admin', 'Customer Admin', 'Advisor Admin', 'Adobe Analytics', 'Contentsquare'].map(title => ({ path: title.toLowerCase().replaceAll(' ', '-'), element: <AdminPlaceholder title={title} /> })),
+        ...Object.entries(plannedAdmin.workspaces).map(([path, title]) => ({ path, element: <AdminPlaceholder title={title} /> })),
         { path: "migration-schedule", element: <MigrationScheduleWorkspace /> },
         { path: "sites", element: portalDatabaseEnabled ? <PortalPortfolio /> : <SitesWorkspace /> },
         { path: "template-editor", element: <TemplateEditorWorkspace /> },

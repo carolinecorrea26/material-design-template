@@ -1,5 +1,6 @@
 import { afterEach, expect, it } from "vitest";
-import { createReviewedMigrationDatabase } from "../migration/fixtures";
+import { readFileSync } from 'node:fs';
+import type { SharedCatalog } from '../persistence/sharedCatalog';
 import { resolvePageCatalog } from "./pageCatalog";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "./prototypeLibrary";
 import { getActiveProgressSteps } from "../config/progressSteps";
@@ -8,10 +9,8 @@ import { getResolvedFormFlow, getNextFormPageId, getPreviousFormPageId } from ".
 import { storedApplicationPageRows } from "../pages/admin/library/storedLibraryModel";
 import { getGlobalPages, getSiteDetailsPageOrder } from "../config/resolvers/resolveClientPages";
 import { resolveSitePages } from "../data/resolvers";
-import { getLibraryPages, getOrderedLibraryPages } from "../pages/admin/library/libraryInspection";
-import { libraryRepository } from "../repositories/libraryRepository";
 
-const baseline = createReviewedMigrationDatabase();
+const baseline = (JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as SharedCatalog).data;
 afterEach(() => installPrototypeLibrary(null));
 
 it("keeps global routes and order authoritative across Library, prototype and navigation", () => {
@@ -26,10 +25,10 @@ it("keeps global routes and order authoritative across Library, prototype and na
   expect(getConfiguredPages().find(page => page.id === 'eligibility')?.path).toBe('/eligibility');
   expect(getGlobalPages().find(page => page.id === 'eligibility')?.path).toBe('/eligibility');
   expect(getSiteDetailsPageOrder().slice(0, 3)).toEqual(['home', 'membership', 'eligibility']);
-  expect(getOrderedLibraryPages().slice(0, 3).map(page => page.id)).toEqual(['home', 'membership', 'eligibility']);
-  expect(libraryRepository.read('pages').find(page => page.id === 'eligibility')?.path).toBe('/eligibility');
+  expect(before.slice(0, 3).map(page => page.key)).toEqual(['home', 'membership', 'eligibility']);
+  expect(before.find(page => page.key === 'eligibility')?.route).toBe('/eligibility');
   expect(resolveSitePages('asce').find(page => page.id === 'contact')?.effective.included).toBe(true);
-  expect(getLibraryPages('effective', 'asce').some(page => page.id === 'contact')).toBe(true);
+  expect(before.some(page => page.key === 'contact')).toBe(true);
   expect(getResolvedFormFlow().slice(0, 3)).toEqual(['membership', 'eligibility', 'coverage']);
   expect(getNextFormPageId('membership')).toBe('eligibility');
   expect(getPreviousFormPageId('eligibility')).toBe('membership');
