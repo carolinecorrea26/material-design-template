@@ -178,15 +178,16 @@ export function buildSelectedCoverageEntries(
 
     const applicants = selectedProductApplicants(values, coverage);
 
-    return applicants.map(
-      (applicant) =>
-        ({
-          coverageId,
-          applicant,
-          coverage: { ...coverage, name: applicationCoverageName(coverage, values, library), underwritingType: applicationUnderwriting(coverage, applicant, values, library).underwritingType ?? "UNRESOLVED" },
-          underwriting: applicationUnderwriting(coverage, applicant, values, library),
-        }) satisfies SelectedCoverageEntry,
-    );
+    const name = applicationCoverageName(coverage, values, library);
+    return applicants.map((applicant): SelectedCoverageEntry => {
+      const underwriting = applicationUnderwriting(coverage, applicant, values, library);
+      return {
+        coverageId,
+        applicant,
+        coverage: { ...coverage, name, underwritingType: underwriting.underwritingType ?? "UNRESOLVED" },
+        underwriting,
+      };
+    });
   });
 }
 

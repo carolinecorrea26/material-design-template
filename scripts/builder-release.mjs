@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
 /** Prototype release records deliberately have no access to the production activation pointer. */
-export async function builderRelease({ path, body, state, commit, clock, drafts, currentPayload, quotes, analyticsTags, validatePayload, actor }) {
+export async function builderRelease({ path, body, state, commit, clock, drafts, currentPayload, quotes, validatePayload, actor }) {
   state.prototypeReleases ??= {}; state.prototypeHeads ??= {}; state.buildReviews ??= {}; state.launchQueue ??= {};
   state.builderDrafts ??= {};
   const hydrate = row => { const library = drafts[row.libraryDraftId]; return { ...row, canEdit: row.ownerId === actor, draftDataJson: library ? { ...currentPayload(library.payload), mockTransport: { id: library.id, version: library.version, baseReleaseId: library.baseReleaseId } } : null }; };
@@ -48,11 +48,10 @@ export async function builderRelease({ path, body, state, commit, clock, drafts,
   if (path === '/builder/review') {
     strict(['id','expectedVersion','payloadHash','visualChecks','serviceChecks']); current();
     const blockers = [];
+    let pages = [], effectiveTags = [];
     if (!validatePayload) blockers.push('Executable Library validator unavailable');
-    else { try { await validatePayload(currentPayload(draft.payload)); } catch (e) { blockers.push(`Library validation: ${e.message}`); } }
-    const applicableTag = t => t.sites.some(key => key === draft.siteKey || !!draft.payload.data.sites.find(s => s.key === draft.siteKey)?.legacyClientId && draft.payload.data.sites.find(s => s.key === key)?.legacyClientId === draft.payload.data.sites.find(s => s.key === draft.siteKey)?.legacyClientId);
-    const applicablePages = new Set(analyticsTags.filter(t => applicableTag(t) && t.kind === 'page').map(t => t.pageId));
-    const pages = draft.payload.data.sitePages.filter(p => { const page = draft.payload.data.pages?.find(d => d.key === p.pageKey)?.definition; return p.siteKey === draft.siteKey && p.requirement !== 'none' && page?.type !== 'internal' && (!page?.healthGate || applicablePages.has(p.pageKey)); }).map(p => p.pageKey);
+    else { try { ({ pages, analytics: effectiveTags } = await validatePayload(currentPayload(draft.payload))); } catch (e) { blockers.push(`Library validation: ${e.message}`); } }
+
     if (!Array.isArray(body.visualChecks) || pages.some(page => !body.visualChecks.some(c => c.page === page && c.desktop === true && c.mobile === true && typeof c.notes === 'string' && c.notes.trim()))) blockers.push('Record desktop and mobile visual acceptance with notes for every included page');
     const revision = `prototype:${draft.payloadHash}`;
     const checks = body.serviceChecks ?? [];
@@ -68,8 +67,9 @@ export async function builderRelease({ path, body, state, commit, clock, drafts,
       else if (!valid(approved, 'authorized') || !valid(declined, 'declined')) blockers.push(`${product}: run approved and declined mock payment scenarios on this revision`);
     }
     const events = state.analytics.filter(e => e.properties.siteKey === draft.siteKey && e.properties.revision === revision);
-    const expectedTags = analyticsTags.filter(t => applicableTag(t) && t.kind === 'page' && t.events.includes('view') && pages.includes(t.pageId));
-    if (!expectedTags.length || expectedTags.some(t => !events.some(e => e.tagId === t.id && e.event === 'view'))) blockers.push('Open every included journey page to verify revision-matched analytics');
+    const pageViews = new Map(effectiveTags.filter(tag => tag.kind === 'page' && tag.events.includes('view')).map(tag => [tag.pageId, tag.id]));
+    const observed = new Set(events.filter(event => event.event === 'view').map(event => event.tagId));
+    if (!pages.length || pages.some(page => !observed.has(pageViews.get(page)))) blockers.push('Open every included journey page to verify revision-matched analytics');
     if (drafts[body.id]?.version !== body.expectedVersion || drafts[body.id]?.payloadHash !== body.payloadHash) fail(409, 'Draft changed during review');
     const review = { id: randomUUID(), siteKey: draft.siteKey, draftId: draft.id, version: draft.version, payloadHash: draft.payloadHash, revision, blockers, visualChecks: body.visualChecks, serviceChecks: checks, analyticsCount: events.length, reviewedAt: clock(), scope: 'provisional-prototype' };
     commit(() => { state.buildReviews[draft.siteKey] = review; }); return review;

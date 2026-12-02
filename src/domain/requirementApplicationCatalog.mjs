@@ -32,6 +32,9 @@ export function validateApplicationCatalog(document, scope) {
           (!Number.isSafeInteger(row.value) || row.value < 0 || row.value * 60_000 > 2_147_483_647)) {
         throw new Error('Inactivity help delay must be a whole number of minutes within the browser timer range');
       }
+      if (table === 'configurationValues' && row.configurationKey === 'features.virtualAssistantEnabled' && typeof row.value !== 'boolean') {
+        throw new Error('Virtual assistant visibility must be a boolean');
+      }
     }
   }
   return document.records;

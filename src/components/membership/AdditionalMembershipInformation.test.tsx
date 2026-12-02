@@ -1,3 +1,4 @@
+import { membershipFollowUpLayout } from '../../domain/membershipFollowUpPresentation';
 import { readFileSync } from 'node:fs';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -6,6 +7,7 @@ import { expect, it, vi } from 'vitest';
 import AdditionalMembershipInformation from './AdditionalMembershipInformation';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
 import { getClientPageFields } from '../../config/clientFields/getClientPageFields';
+import { getResolvedFieldsForSite } from '../../config/fields/resolvedFieldRegistry';
 import { resolveMappedFields } from '../../domain/requirementFields';
 
 it('uses person-specific military wording and renders the selected declaration last', async () => {
@@ -16,11 +18,12 @@ it('uses person-specific military wording and renders the selected declaration l
   installPrototypeLibrary(library);
   const values = { membership: 'new', 'waepa-attestation': 'federal-active' };
   const section = library.site.configuration.pages.find(page => page.key === 'membership')!.sections.find(section => section.definition.value.id === 'membershipInformation')!.definition.value;
-  expect(section.fieldIds.at(-1)).toBe('waepa-declaration');
   const fields = getClientPageFields('membership', values).filter(field => section.fieldIds.some(id => id === field.id));
+  const presentation = library.pages.find(page => page.key === 'membership')!.definition.membershipFollowUp!;
+  const layout = membershipFollowUpLayout(presentation, new Set(getResolvedFieldsForSite('membership', 'waepa').map(field => field.id)));
   function Example() {
     const form = useForm<Record<string, string | boolean | string[]>>({ defaultValues: values });
-    return <AdditionalMembershipInformation fields={fields} client={library.client} control={form.control} errors={{}} setValue={form.setValue} qualificationValue="federal-active" />;
+    return <AdditionalMembershipInformation fields={fields} client={library.client} control={form.control} errors={{}} setValue={form.setValue} values={values} presentation={presentation} layout={layout} content={library.site.configuration.content} />;
   }
   const host = document.createElement('div'), root = createRoot(host); document.body.append(host);
   try {

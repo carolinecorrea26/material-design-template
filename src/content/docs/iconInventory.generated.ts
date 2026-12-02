@@ -43,9 +43,9 @@ import PrintRounded from '@mui/icons-material/PrintRounded';
 import PrivacyTipRounded from '@mui/icons-material/PrivacyTipRounded';
 import SendRounded from '@mui/icons-material/SendRounded';
 import ShoppingCartRounded from '@mui/icons-material/ShoppingCartRounded';
-import SmartToyRounded from '@mui/icons-material/SmartToyRounded';
 import StarsRounded from '@mui/icons-material/StarsRounded';
 import SupervisorAccountRounded from '@mui/icons-material/SupervisorAccountRounded';
+import SupportAgentRounded from '@mui/icons-material/SupportAgentRounded';
 import UndoRounded from '@mui/icons-material/UndoRounded';
 import VerifiedUserRounded from '@mui/icons-material/VerifiedUserRounded';
 import WarningAmberRounded from '@mui/icons-material/WarningAmberRounded';
@@ -95,9 +95,9 @@ export const applicantIcons = [
   { Icon: PrivacyTipRounded, name: "PrivacyTipRounded", label: "PrivacyTipRounded", sources: ["src/components/feedback/EmptyState.tsx","src/components/layout/AppMenu.tsx"] },
   { Icon: SendRounded, name: "SendRounded", label: "SendRounded", sources: ["src/components/layout/SendApplicationDialog.tsx","src/pages/AdvisorSendConfirmation.tsx","src/utils/mockEmail.ts"] },
   { Icon: ShoppingCartRounded, name: "ShoppingCartRounded", label: "ShoppingCartRounded", sources: ["src/components/coverage/CoverageCart.tsx","src/components/layout/AppHeader.tsx"] },
-  { Icon: SmartToyRounded, name: "SmartToyRounded", label: "SmartToyRounded", sources: ["src/components/layout/InactivityHelpChat.tsx"] },
   { Icon: StarsRounded, name: "StarsRounded", label: "StarsRounded", sources: ["src/components/coverage/FeaturedBadge.tsx"] },
   { Icon: SupervisorAccountRounded, name: "SupervisorAccountRounded", label: "SupervisorAccountRounded", sources: ["src/config/formSectionTitle.ts"] },
+  { Icon: SupportAgentRounded, name: "SupportAgentRounded", label: "SupportAgentRounded", sources: ["src/components/layout/InactivityHelpChat.tsx"] },
   { Icon: UndoRounded, name: "UndoRounded", label: "UndoRounded", sources: ["src/pages/ApplicationEditConfirmation.tsx"] },
   { Icon: VerifiedUserRounded, name: "VerifiedUserRounded", label: "VerifiedUserRounded", sources: ["src/components/home/HomeHero.tsx","src/pages/Home.tsx"] },
   { Icon: WarningAmberRounded, name: "WarningAmberRounded", label: "WarningAmberRounded", sources: ["src/utils/mockEmail.ts"] },

@@ -8,6 +8,7 @@ import { resolveNormalizedResidency } from "./residencyPolicy";
 import { freshStartSource } from "./freshStartCatalog";
 import { compileRequirementCatalog } from "./requirementCatalog.mjs";
 import { buildGlobalTemplate } from "../dev/storybook/globalTemplate";
+import { getCoverageAmountChoices } from "../utils/coverageAmounts";
 
 const catalog = { ...validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8"))), revision: "test:asce-next-rules" };
 const library = resolvePrototypeLibrary(catalog.data, "asce", catalog.revision);
@@ -17,6 +18,20 @@ beforeEach(() => { vi.setSystemTime(new Date("2026-11-08T17:00:00Z")); installPr
 afterEach(() => { vi.useRealTimers(); installPrototypeLibrary(null); });
 
 describe("ASCE confirmed Coverage Next and residency rules", () => {
+  it.each([
+    ["li-term", [10000, 1000000, 10000], [10000, 1000000, 10000], [10000]],
+    ["li-10yr", [100000, 2000000, 10000], [100000, 2000000, 10000], [10000]],
+    ["li-20yr", [100000, 2000000, 10000], [100000, 2000000, 10000], [10000]],
+    ["li-add", [50000, 500000, 50000], [50000, 250000, 50000], [10000]],
+    ["di-ltd", [150, 8550, 150], [500], []],
+  ] as const)("projects the confirmed offering amounts for %s", (key, member, spouse, child) => {
+    const product = library.products.find(row => row.id === key)!;
+    for (const [role, schedule] of [["member", member], ["spouse", spouse], ["child", child]] as const) {
+      const [minimum, maximum, increment] = schedule;
+      const expected = schedule.length === 3 ? Array.from({ length: (maximum - minimum) / increment + 1 }, (_, index) => minimum + index * increment) : [...schedule];
+      expect(getCoverageAmountChoices(product, role)).toEqual(expected);
+    }
+  });
   it("rejects combined selections over the MCR ceiling on Coverage Next", () => {
     const values = life(1500000, 1500000);
     expect(validateApplicationCoverages(library.products, values, { deferProfileUnderwriting: true })).toBeUndefined();

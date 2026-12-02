@@ -36,12 +36,15 @@ it("projects the same ASCE product schedules and riders as the prototype and eff
   expect(term.planCodes.summary).toBe("101");
   expect(term.gNumbers.inline).toBe("G-10500-1");
   expect(term.brochureUrl).toMatch(/\.pdf$/);
-  expect(term.eligibility).toMatch(/Child:\n.*(?:\n[^\n]+)*\nRequires Member coverage/);
+  expect(term.eligibility).toMatch(/Child:\n[^\n]+(?:\n[^\n]+)*\nRequires Life coverage for the member\nUp to 1 Life plan(?:\n|$)/);
+  expect(term.eligibility.match(/Up to 1 Life plan/g)).toHaveLength(1);
+  expect(term.eligibility).not.toContain("of these plans");
   expect(term.eligibility).toContain("Membership required");
   expect(`${term.eligibility}\n${term.amounts}`).not.toMatch(/application options|\bnew\b|\bincreases?\b|verifi|rider-only/i);
   expect(term.aggregateDetails).toContain("$2,000,000");
   expect(term.riderDetails[0]?.residency).toBeTruthy();
   expect(term.amountControl).toContain("Member:\nDropdown\nDefault: $10,000");
+  expect(term.amountControl).toContain("Child:\nDisplay only\nDefault: $10,000");
   expect(term.paymentMethods).toContain("Bank account\nDefault: Bank account");
   expect(term.paymentFrequencies).toContain("Monthly\nQuarterly\nSemiannually\nAnnually\nDefault: Monthly");
   expect(coverageRiderRows(data, rows, "asce")).toContainEqual(expect.objectContaining({ baseId: term.id, name: "Chronic Illness Rider (CIR)", inclusion: "Optional" }));
@@ -69,6 +72,11 @@ it("lists effective product terms for every enrolled Site and preserves web broc
   expect(avmaTerm.gNumbers.inline).toMatch(/G-14884-0[^\n]*premium rating.*policy issuance/i);
   expect(avma.find(row => row.id === "sh-hospital-income")?.subtype).toBe("HI");
   expect(avma.find(row => row.id === "sh-critical-illness")?.subtype).toBe("CI");
+  const avmaGroupLife = avma.find(row => row.id === "li-group-term")!;
+  expect(avmaGroupLife.eligibility).toContain("Requires coverage for the member or spouse");
+  expect(avmaGroupLife.eligibility).toContain(`Choose up to 1 of these plans:\n${avmaGroupLife.name}`);
+  const amaHospital = coverageProductRows(data, "ama").find(row => row.id === "sh-hospital-income")!;
+  expect(amaHospital.eligibility).toContain("Requires coverage for the member in this application");
   const waepa = coverageProductRows(data, "waepa").find(row => row.id === "li-group-term")!;
   expect(waepa.amounts).toContain("Ages 60–64 · Maximum $1,200,000");
   expect(waepa.amounts).toContain("Age 183");

@@ -585,6 +585,7 @@
         "minimumAmountExclusive": false,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented"
       }
     ],

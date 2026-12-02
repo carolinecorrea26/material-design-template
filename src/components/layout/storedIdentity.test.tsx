@@ -1,7 +1,7 @@
-import { afterEach, beforeAll, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { afterEach, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
-import { createReviewedMigrationDatabase } from "../../migration/fixtures";
 import type { DatabaseSchema } from "../../persistence/types";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "../../domain/prototypeLibrary";
 import { getTpaForAssociation } from "../../repositories/sites";
@@ -9,8 +9,7 @@ import { readMockEmailPreviews } from "../../utils/mockEmail";
 import AppFooter from "./AppFooter";
 import ClientHelpBanner from "./ClientHelpBanner";
 
-let database: DatabaseSchema;
-beforeAll(() => { database = createReviewedMigrationDatabase(); }, 120000);
+const database = JSON.parse(readFileSync("public/catalog/portal.json", "utf8")).data as DatabaseSchema;
 afterEach(() => { installPrototypeLibrary(null); window.history.replaceState(null, "", "/"); window.sessionStorage.clear(); window.localStorage.clear(); });
 
 function install(siteKey: string) {
@@ -21,7 +20,7 @@ function install(siteKey: string) {
 }
 
 it.each([
-  ["asce", "Pearl Insurance", "8006502723", "800-650-2723"],
+  ["asce", "Pearl Insurance", "8006502723", "(800) 650-2723"],
   ["ama", "AMA Insurance Agency, Inc.", "8004585736", "800-458-5736"],
   ["csea", "Pearl Carroll & Associates, LLC", "8778472732", "(877) 847-2732"],
   ["waepa", "Worldwide Assurance for Employees of Public Agencies, Inc.", "8003683484", "800-368-3484"],
@@ -64,5 +63,6 @@ it("uses captured administrator identity in applicant emails without substitutin
 it("retains original contact evidence separately from the executable saved support profile", () => {
   const decision = database.semanticRequirements.find(row => row.key === "business-decision.step1.waepa-program-contact");
   expect(decision?.value).toMatchObject({ sourceReference: "Associations!D346", previousSupport: { email: "support@waepa.org", address: { city: "Richmond" } } });
-  expect(database.sourceRequirements.find(row => row.sheetKey === "associations" && row.cell === "D346")?.value).toContain("433 Park Ave");
+  const { cells } = JSON.parse(readFileSync("src/migration/sources/mcr-v78.json", "utf8")) as { cells: Array<{ sheet: string; cell: string; value: unknown }> };
+  expect(cells.find(row => row.sheet === "Associations" && row.cell === "D346")?.value).toContain("433 Park Ave");
 });

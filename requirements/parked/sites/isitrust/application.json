@@ -1,6 +1,19 @@
 {
   "site": "isitrust",
   "records": {
+    "contentValues": [
+      {
+        "id": "{{site}}.dependent.spouse-half-member-advisory",
+        "key": "{{site}}.dependent.spouse-half-member-advisory",
+        "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+        "position": 0,
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "contentKey": "dependent.spouse-half-member-advisory",
+        "value": "Spouse coverage should not exceed 50% of member coverage. This is an advisory comparison and does not prevent applying for an amount within the available range.",
+        "hostingAssociationKey": null
+      }
+    ],
     "configurationValues": [
       {
         "id": "site:{{site}}.theme.type",

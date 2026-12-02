@@ -7,7 +7,7 @@ import InlineContentLinks from "../components/content/InlineContentLinks";
 import { applicantHasSelectedCategory } from '../config/flowGates';
 import { configuredHealthQuestionnaire } from "../domain/configuredHealthQuestionnaire";
 import { attachPageAnalytics, emitPageAnalytics } from "../analytics/runtime";
-import { getAnalyticsInventory } from "../analytics/inventory";
+import { installedAnalyticsTags } from "../analytics/effectiveTags";
 import { resolveSiteId } from "../data/activeSite";
 import { getFormTemplate } from "../config/template/resolveTemplate";
 import {
@@ -49,7 +49,7 @@ import { generateFormDataUpToPage } from "../dev/utils/generateFormData";
 import { useApplicationSession } from "./ApplicationSessionContext";
 import { useSinglePageFlow } from "./SinglePageFlowContext";
 
-import LoadingSpinner from "../components/feedback/LoadingSpinner";
+import PageTransitionSkeleton from "../components/feedback/PageTransitionSkeleton";
 import ProgressSavedSnackbar from "../components/feedback/ProgressSavedSnackbar";
 import PageAlert from "../components/feedback/PageAlert";
 import { applicationRecovery } from '../content/applicationRecovery';
@@ -269,7 +269,7 @@ export default function FormRoutePage({
   useEffect(() => {
     if (!analyticsRoot.current) return;
     const siteKey = resolveSiteId();
-    return attachPageAnalytics(analyticsRoot.current, pageId, { siteKey, template: getFormTemplate(), revision: getPrototypeLibrary(siteKey)?.revision ?? "prototype" }, getAnalyticsInventory(siteKey));
+    return attachPageAnalytics(analyticsRoot.current, pageId, { siteKey, template: getFormTemplate(), revision: getPrototypeLibrary(siteKey)?.revision ?? "prototype" }, installedAnalyticsTags(siteKey));
   }, [pageId]);
   const navigate = useNavigate();
   const location = useLocation();
@@ -460,7 +460,7 @@ export default function FormRoutePage({
 
   function analyticsEvent(event: "submit" | "validation-failed") {
     const siteKey = resolveSiteId();
-    emitPageAnalytics(pageId, event, { siteKey, template: getFormTemplate(), revision: getPrototypeLibrary(siteKey)?.revision ?? "prototype" }, getAnalyticsInventory(siteKey));
+    emitPageAnalytics(pageId, event, { siteKey, template: getFormTemplate(), revision: getPrototypeLibrary(siteKey)?.revision ?? "prototype" }, installedAnalyticsTags(siteKey));
   }
   async function onSubmit(formValues: FormRoutePageValues) {
     const submittedValues = { ...values, ...formValues };
@@ -593,7 +593,7 @@ export default function FormRoutePage({
               <Breadcrumbs pageId={pageId} />
             </Box>
           )}
-          {isSubmitting && <LoadingSpinner />}
+          {isSubmitting && <PageTransitionSkeleton />}
           <Box hidden={isSubmitting}>
             {!noTitle && (
               <PageHeader

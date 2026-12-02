@@ -10,12 +10,11 @@ async function readEditorCatalog(db) {
     (SELECT jsonb_agg(value) FROM json_array_elements(payload->'data'->'contentValues') AS record(value)
       WHERE value->>'contentKey' = ANY($1::text[])) AS "contentValues",
     (SELECT jsonb_agg(value) FROM json_array_elements(payload->'data'->'coverageAmountPatterns') AS record(value)
-      WHERE value->>'sourceReference' = ANY($2::text[])) AS "coverageAmountPatterns",
+      WHERE value->>'key' LIKE 'requirements.%.amount.%') AS "coverageAmountPatterns",
     (SELECT jsonb_agg(jsonb_build_object('key', site_key, 'name', identity->>'name') ORDER BY identity->>'name')
       FROM portal_sites WHERE active) AS sites
     FROM portal_catalog WHERE id = 1`, [
     templateProperties.flatMap(property => property.projection ? [property.projection] : []),
-    [...new Set(templateProperties.filter(property => property.productAmount).map(property => property.source))],
   ]);
   if (!result?.contentValues) fail(503, 'The published editor values are unavailable.');
   const { sites, ...catalog } = result;

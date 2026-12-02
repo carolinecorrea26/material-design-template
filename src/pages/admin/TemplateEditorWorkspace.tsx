@@ -119,7 +119,7 @@ function PropertyEditor({ property, data, site, busy, initialEdit, draftReason, 
           {property.productAmount && site && <Typography variant="body2">A change to this limit applies to every Site that uses the shared amount.</Typography>}
           <Typography variant="body2" color="text.secondary">Used in {property.usage}.</Typography>
           <Typography variant="caption" color="text.secondary" sx={{ overflowWrap: 'anywhere' }}>
-            {provenance === 'Overridden' ? templateAssignmentPath(site) : property.source}
+            {provenance === 'Overridden' ? templateAssignmentPath(site, property) : property.source}
           </Typography>
         </Stack>
         {property.siteOverride && <TextField select label="Change applies to" value={scope} onChange={event => setScope(event.target.value)}>

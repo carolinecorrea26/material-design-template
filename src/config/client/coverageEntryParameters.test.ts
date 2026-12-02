@@ -7,7 +7,7 @@ import { activeFeaturedProduct, activeFirstCoverageCategory, captureCoverageAmou
 import { getActiveClientCoverages, getEntryScopedCoverages } from './getActiveClientCoverages';
 import { getCoverageAmountControl, orderCoveragePresentation } from '../../domain/coveragePresentation';
 import { coveragePreselection } from '../../domain/coveragePreselection';
-import { normalizeInitialCoverageEntry } from '../../app/coverageEntryNavigation';
+import { coverageEntryRedirect, normalizeInitialApplicationEntry, normalizeInitialCoverageEntry } from '../../app/coverageEntryNavigation';
 import { resolveCoverageJourneyPolicy, resolveSubmissionMapping } from '../../domain/coverageJourneyPolicy';
 
 const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
@@ -40,6 +40,20 @@ it('gives explicit category precedence and treats empty scope as empty even with
   expect(enter('categories=%20ALL%20')).toHaveLength(library.products.length);
 });
 
+it('opens effective landing-entry routes while preserving existing URL context', () => {
+  const normalize = (url: string) => normalizeInitialApplicationEntry(new URL(url, 'https://portal.example.test'), '/preview/', false)?.href;
+  expect(normalize('/preview/?site=asce&apply=form&category=li&template=multi')).toBe('https://portal.example.test/preview/membership?site=asce&category=li&template=multi');
+  expect(normalize('/preview/?site=asce&form=advisor&apply=form')).toBe('https://portal.example.test/preview/advisor-login?site=asce');
+  expect(normalize('/preview/?form=Coverage')).toBe('https://portal.example.test/preview/coverage');
+  expect(normalize('/preview/?form=admin-center')).toBeUndefined();
+  expect(normalize('/preview/?form=pageName&apply=unknown')).toBeUndefined();
+  expect(normalize('/preview/resume?apply=form')).toBeUndefined();
+  const standalone = new URL('file:///portal.html?site=asce&apply=form#/?category=li');
+  const destination = normalizeInitialApplicationEntry(standalone, './', true);
+  expect(destination?.hash).toBe('#/membership?site=asce&category=li');
+  expect(destination?.searchParams.get('category')).toBe('li');
+});
+
 it('sends invalid product links to the shared 400 page before campaign capture', () => {
   const g = term.gNumber!.primary!;
   enter('categories=di&applicant=member');
@@ -54,6 +68,15 @@ it('sends invalid product links to the shared 400 page before campaign capture',
   expect(normalizeInitialCoverageEntry(new URL(`https://portal.example.test/admin-center?prods=${g}`), '/', false)).toBeNull();
   const file = new URL(`file:///portal.html#/coverage?prods=${g}`);
   expect(normalizeInitialCoverageEntry(file, './', true)?.href).toBe('file:///portal.html#/400');
+  for (const context of [`prods=${g}#/?category=li`, `category=li#/?prods=${g}`]) {
+    const split = new URL(`file:///portal.html?site=asce&apply=form&${context}`);
+    expect(normalizeInitialCoverageEntry(split, './', true)).toBeNull();
+    const destination = normalizeInitialApplicationEntry(split, './', true)!;
+    const route = new URL(destination.hash.slice(1), destination);
+    expect(destination.searchParams.get('category')).toBe('li');
+    expect(route.searchParams.get('prods')).toBe(g);
+    expect(coverageEntryRedirect(route.searchParams)).toBeNull();
+  }
   expect(capturedCoverageEntryScope('asce')).toEqual(scope);
 });
 

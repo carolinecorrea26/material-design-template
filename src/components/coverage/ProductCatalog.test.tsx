@@ -12,11 +12,11 @@ import { useCoverageState } from "../../app/useCoverageState";
 import type { CoverageDefinition } from "../../domain/coverage";
 import { resolveApplicationCoverage } from "../../domain/coverageRuntime";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "../../domain/prototypeLibrary";
-import { createReviewedMigrationDatabase } from "../../migration/fixtures";
 import dayjs from "dayjs";
 import { journeyLibrary, journeyFormValues } from "../../migration/freshStartJourneyFixtures";
 import { createCoverageJourneyFixture } from "../../migration/coverageJourneyExceptionAcceptance";
 import { resolveCoverageJourneyPolicy } from "../../domain/coverageJourneyPolicy";
+import { validateNormalizedCoverageAmount } from "../../domain/normalizedCoverageAmounts";
 import { formatUSD } from "../../utils/formatUSD";
 
 const catalog = vi.hoisted(() => ({ products: [] as CoverageDefinition[] }));
@@ -93,7 +93,7 @@ it("renders WAEPA age-capped choices without a CIR-only election", async () => {
 }, 15000);
 
 it("keeps residency validation without automatically displaying its internal diagnostic in Coverage or quote cards", async () => {
-  const library = resolvePrototypeLibrary(createReviewedMigrationDatabase(), "waepa", "test:residency-presentation");
+  const library = journeyLibrary("waepa");
   installPrototypeLibrary(library);
   window.history.replaceState(null, "", "/?site=waepa");
   catalog.products = library.products.filter(product => product.id === "li-group-term");
@@ -113,7 +113,7 @@ it("keeps residency validation without automatically displaying its internal dia
 }, 15000);
 
 it("keeps CSEA spouse and child benefits independently optional with the sourced amount controls", async () => {
-  const library = resolvePrototypeLibrary(createReviewedMigrationDatabase(), "csea", "test:optional-dependent-benefits");
+  const library = journeyLibrary("csea");
   installPrototypeLibrary(library); window.history.replaceState(null, "", "/?site=csea");
   catalog.products = library.products.filter(product => product.id === "di-ltd");
   initialValues = { membership: "yes", "birth-date": "1990-01-01", "state-province": "NY", "hours-worked-per-week": 40, "average-monthly-income": 5000, "csea-occupation-group": "group-1-clerical", dependents: ["spouse", "child"], coverageSelections: ["di-ltd"], productApplicants: { "di-ltd": ["member"] }, coverageAmounts: { "di-ltd:member": 1000 } };
@@ -151,13 +151,70 @@ it("reveals rider choices only after adding coverage and hides them when removed
   expect(container.textContent).not.toContain("Other benefit description");
 });
 
+it("displays one available base amount as text in Coverage and quotes", async () => {
+  const product = fixture();
+  product.coverageAmounts![0].selections = [{ type: "amountList", values: [100] }];
+  product.riders = [];
+  catalog.products = [product];
+  initialValues = { selectedCategoryChips: ["DI"] };
+  await act(async () => root.render(<Harness />));
+  expect(container.querySelector('dl[id="di-ltd:member-amount"] dd')?.textContent).toBe("$100");
+  expect(container.querySelector('[role="combobox"][aria-labelledby~="di-ltd:member-amount-label"]')).toBeNull();
+  expect(state.selectedCoverageIds).toEqual([]);
+  await act(async () => checkbox("Add coverage").click());
+  expect(state.storedAmounts["di-ltd:member"]).toBe(100);
+  expect(state.selectedCoverageIds).toEqual(["di-ltd"]);
+
+  await act(async () => root.render(<EstimatorProductCard product={product}
+    currentAmount={100} amountChoices={[100]} selected={false} isCalculating={false} displayedPremium={0} rateSuffix="/mo"
+    onToggleSelected={() => {}} onAmountChange={() => {}} />));
+  expect(container.querySelector('dl[id="di-ltd-member-amount"] dd')?.textContent).toBe("$100");
+  expect(container.querySelector('[role="combobox"]')).toBeNull();
+});
+
+it("lets a saved zero selection be corrected before displaying a single base amount as text", async () => {
+  const product = fixture();
+  product.coverageAmounts![0].selections = [{ type: "amountList", values: [100] }];
+  product.riders = [];
+  catalog.products = [product];
+  initialValues = { coverageSelections: ["di-ltd"], productApplicants: { "di-ltd": ["member"] }, coverageAmounts: { "di-ltd:member": 0 } };
+  await act(async () => root.render(<Harness />));
+  expect(select("di-ltd:member-amount-label").textContent).toBe("$0");
+  await choose("di-ltd:member-amount-label", "100");
+  expect(state.storedAmounts["di-ltd:member"]).toBe(100);
+  expect(container.querySelector('dl[id="di-ltd:member-amount"] dd')?.textContent).toBe("$100");
+});
+
+it("renders the assigned ASCE notices as information and the spouse Disability amount as text", async () => {
+  const library = journeyLibrary("asce");
+  installPrototypeLibrary(library);
+  window.history.replaceState(null, "", "/?site=asce");
+  catalog.products = library.products.filter(product => product.id === "di-ltd");
+  initialValues = {
+    membership: "yes", dependents: ["spouse"], "birth-date": "1990-01-01", "spouse-birth-date": "1990-01-01",
+    "state-province": "NY", "spouse-hours-worked-per-week": 40, coverageSelections: ["di-ltd"],
+    productApplicants: { "di-ltd": ["spouse"] }, coverageAmounts: { "di-ltd:spouse": 500 },
+  };
+  await act(async () => root.render(<Harness />));
+  expect(container.querySelector('dl[id="di-ltd:spouse-amount"] dd')?.textContent).toBe("$500");
+  expect(container.querySelector('[aria-labelledby~="di-ltd:spouse-amount-label"][role="combobox"]')).toBeNull();
+  expect(container.querySelector('.MuiAlert-standardInfo')?.textContent).toBe("Member must be insured for a minimum of $600 a month.");
+  expect(container.querySelector('.MuiAlert-standardWarning')).toBeNull();
+});
+
 it("renders the ATPE 50% comparison as information while keeping the full spouse amount range", async () => {
-  const library = resolvePrototypeLibrary(createReviewedMigrationDatabase(), "isitrust", "test:atpe-advisory");
+  const library = journeyLibrary("isitrust");
+  for (const association of ['usa-fencing', 'us-equestrian-federation']) {
+    expect(validateNormalizedCoverageAmount(library.site, 'li-group-term', 'member', 500000, undefined, association).allowed).toBe(true);
+    expect(validateNormalizedCoverageAmount(library.site, 'li-group-term', 'member', 510000, undefined, association).allowed).toBe(false);
+  }
   installPrototypeLibrary(library); window.history.replaceState(null, "", "/?site=isitrust");
   catalog.products = library.products.filter(product => product.id === "li-group-term");
   initialValues = { membership: "association-of-texas-professional-educators", dependents: ["spouse"], "birth-date": "1986-01-01", "spouse-birth-date": "1986-01-01", "state-province": "PA",
     coverageSelections: ["li-group-term"], productApplicants: { "li-group-term": ["member", "spouse"] }, coverageAmounts: { "li-group-term:member": 100000, "li-group-term:spouse": 500000 } };
   await act(async () => root.render(<Harness />));
+  const spouse = resolveApplicationCoverage(catalog.products[0], 'spouse', state.values, catalog.products);
+  expect(spouse.notices).toContainEqual(expect.stringContaining('50% of member coverage'));
   expect([...container.querySelectorAll('.MuiAlert-standardInfo')].some(alert => alert.textContent?.includes("50% of member coverage"))).toBe(true);
   await openSelect("li-group-term:spouse-amount-label");
   expect(option('500000')).not.toBeNull();
@@ -165,7 +222,7 @@ it("renders the ATPE 50% comparison as information while keeping the full spouse
 });
 
 it("renders ATPE's Graded Benefit Life label from its captured Association assignment", async () => {
-  const library = resolvePrototypeLibrary(createReviewedMigrationDatabase(), "isitrust", "test:atpe-label");
+  const library = journeyLibrary("isitrust");
   installPrototypeLibrary(library); window.history.replaceState(null, "", "/?site=isitrust");
   catalog.products = library.products.filter(product => product.id === "li-50plus");
   initialValues = { membership: "association-of-texas-professional-educators", "birth-date": "1986-01-01", "state-province": "KS" };
@@ -175,6 +232,8 @@ it("renders ATPE's Graded Benefit Life label from its captured Association assig
 });
 
 it("selects a standalone rider at $0, locks other controls, preserves Add, and unlocks on a positive amount", async () => {
+  catalog.products[0].coverageAmounts![0].selections = [{ type: "amountList", values: [200] }];
+  initialValues = { coverageAmounts: { "di-ltd:member": 200 } };
   await act(async () => root.render(<Harness />));
   await openSelect("di-ltd:member-amount-label");
   expect([...document.querySelectorAll('[role="option"]')].find(item => item.textContent?.startsWith("$0 - Applying for"))?.textContent).toBe("$0 - Applying for Standalone Benefit only");

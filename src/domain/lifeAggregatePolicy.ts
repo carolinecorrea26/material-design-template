@@ -18,9 +18,12 @@ export function resolveLifeAggregateParticipation(site: EffectiveSite): 'configu
 export function isLifeAggregatePolicy(value: unknown): value is LifeAggregatePolicy {
   if (!object(value) || value.version !== 1 || !Array.isArray(value.groups) || !value.groups.length) return false;
   const seen = new Set<string>();
+  const applicants = new Set<string>();
   for (const group of value.groups) {
     if (!object(group) || typeof group.key !== "string" || !group.key || seen.has(group.key) || !strings(group.applicantKeys) || !group.applicantKeys.length || !strings(group.productKeys) || !group.productKeys.length || !number(group.maximum) || group.maximum <= 0) return false;
+    if (group.applicantKeys.some(key => !['member', 'spouse', 'child'].includes(key) || applicants.has(key))) return false;
     seen.add(group.key);
+    group.applicantKeys.forEach(key => applicants.add(key));
   }
   return true;
 }

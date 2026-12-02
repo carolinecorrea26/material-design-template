@@ -1,13 +1,15 @@
+import { getPrototypeLibrary } from '../domain/prototypeLibrary';
+import { membershipFollowUpLayout } from '../domain/membershipFollowUpPresentation';
 import { Fragment, type ReactNode } from "react";
 import { useApplicationForm, type ApplicationFormValues } from "../app/ApplicationFormContext";
 import MembershipStatus from "../components/membership/MembershipStatus";
 import MemberInformation from "../components/membership/MemberInformation";
 import { FieldGroup } from "../components/layout/SectionDivider";
 import AdditionalMembershipInformation from "../components/membership/AdditionalMembershipInformation";
-import { clearWAEPAFields } from "../components/membership/membershipFieldReset";
+import { clearMembershipFollowUps } from "../components/membership/membershipFieldReset";
 
 import { getActiveClient } from "../config/client/getActiveClient";
-import { getPageSectionNote } from "../config/pages";
+import { getPageDefinitions, getPageSectionNote } from "../config/pages";
 import FormRoutePage from "../app/RoutePage";
 import { membershipIneligibilityMessage } from "../domain/applicantExperience";
 import { requirementText } from "../domain/requirementContent";
@@ -30,7 +32,11 @@ export default function Membership() {
   const site = getActiveSite();
   const { setActiveAssociationId } = useApplicationForm();
   const pageId = "membership";
-  const membershipDefinition = getResolvedFieldsForSite(pageId, site.id).find(field => field.id === 'membership');
+  const assignedFields = getResolvedFieldsForSite(pageId, site.id);
+  const membershipDefinition = assignedFields.find(field => field.id === 'membership');
+  const presentation = getPageDefinitions(site.id).find(page => page.id === pageId)?.membershipFollowUp;
+  if (!presentation) throw new Error('Missing fresh-start Membership follow-up presentation');
+  const followUp = membershipFollowUpLayout(presentation, new Set(assignedFields.map(field => field.id)));
   const fieldForValues = (values: ApplicationFormValues) => membershipDefinition && resolveAssociationMembershipField(membershipDefinition, site, getAssociationsForSite(site.id), resolveActiveAssociationFromApplication(site.id, values));
 
   return (
@@ -76,7 +82,7 @@ export default function Membership() {
           if (component.type === "MemberInformation") return fields.length ? <MemberInformation fields={fields} control={control} errors={errors} /> : null;
           if (component.type === "AdditionalMembershipInformation") return fields.length ? <AdditionalMembershipInformation
             fields={fields} client={client} control={control} errors={errors}
-            qualificationValue={watchedValues["waepa-attestation"]} setValue={setValue}
+            values={watchedValues} presentation={presentation} layout={followUp} content={getPrototypeLibrary()?.site.configuration.content} setValue={setValue}
             note={getPageSectionNote(pageId, "membershipInformation")}
           /> : null;
           if (component.type !== "MembershipStatus") throw new Error(`Unsupported Membership component: ${component.type}`);
@@ -98,9 +104,7 @@ export default function Membership() {
                     }).association?.id ?? null,
                   );
                 }
-                if (getResolvedFieldsForSite("membership", site.id).some(field => field.id === "waepa-attestation")) {
-                  clearWAEPAFields(setValue);
-                }
+                clearMembershipFollowUps(setValue, followUp?.clearOnMembershipChange);
               }}
             />;
         };

@@ -1,6 +1,9 @@
 {
   "labels": {
     "default": "Default",
+    "projectResourcesEmpty": "The Portal Requirements Project has no resources assigned in this view.",
+    "projectMilestonesEmpty": "No milestones are tracked for this project yet.",
+    "displayOnly": "Display only",
     "allApplicants": "All applicants",
     "emptyEligibility": "No additional eligibility details recorded",
     "setting": "Setting",
@@ -49,6 +52,17 @@
       "product-applicant-notes"
     ],
     "sharedCoverageDisplays": "Home · quote tools · About Coverage · application menu · Coverage"
+  },
+  "coverageEligibility": {
+    "requires": "Requires {coverage}",
+    "requiresInApplication": "Requires {coverage} in this application",
+    "applicantCoverage": "{coverage} for the {applicants}",
+    "coverage": "coverage",
+    "categoryCoverage": "{category} coverage",
+    "sameProductCoverage": "coverage on this product",
+    "categoryPlanLimit": "Up to {count} {category} plan",
+    "categoryPlanLimitPlural": "Up to {count} {category} plans",
+    "listedPlanLimit": "Choose up to {count} of these plans"
   },
   "applicants": {
     "member": {

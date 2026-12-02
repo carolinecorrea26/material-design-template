@@ -1,5 +1,5 @@
 import { forwardRef, type ReactNode } from "react";
-import { Link, Paper, Stack, Typography, type PaperProps } from "@mui/material";
+import { Alert, Link, Paper, Stack, Typography, type PaperProps } from "@mui/material";
 import { alpha, styled } from "@mui/material/styles";
 import QuickDecisionIndicator from "../coverage/QuickDecisionIndicator";
 import presentation from '../../../requirements/global/presentation-tokens.json';
@@ -43,7 +43,7 @@ const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(function Produc
         {headerAction}
       </Stack>
       {description && <Typography variant="body2" color="text.secondary">{description}</Typography>}
-      {descriptionNotice && <Typography variant="body2" color="text.secondary" component="strong" sx={{ display: 'block', fontWeight: 700 }}>{descriptionNotice}</Typography>}
+      {descriptionNotice && <Alert severity="info" sx={{ mt: 1 }}>{descriptionNotice}</Alert>}
     </Stack>}
     {children}
   </ProductSurface>;

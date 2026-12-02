@@ -1,17 +1,5 @@
 {
-  "contentEntries": [
-    {
-      "id": "dependent.spouse-half-member-advisory",
-      "key": "dependent.spouse-half-member-advisory",
-      "displayId": 116111961263941,
-      "providedBy": null,
-      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
-      "position": 0,
-      "definition": {
-        "path": null
-      }
-    }
-  ],
+  "contentEntries": [],
   "contentValues": [
     {
       "id": "site:abe.home.hero.title",
@@ -144,19 +132,6 @@
       "displayId": 29661418324708,
       "providedBy": null,
       "sourceReference": "prototype:contentValues/site:waepa-gi.pages.membership.infoNote",
-      "hostingAssociationKey": null
-    },
-    {
-      "id": "isitrust.dependent.spouse-half-member-advisory",
-      "key": "isitrust.dependent.spouse-half-member-advisory",
-      "displayId": 226842212520586,
-      "providedBy": null,
-      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
-      "position": 0,
-      "scope": "site",
-      "siteKey": "isitrust",
-      "contentKey": "dependent.spouse-half-member-advisory",
-      "value": "Spouse coverage should not exceed 50% of member coverage. This is an advisory comparison and does not prevent applying for an amount within the available range.",
       "hostingAssociationKey": null
     },
     {

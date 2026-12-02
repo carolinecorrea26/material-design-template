@@ -10,8 +10,34 @@ import { applicationUnderwritingContext } from './quickDecisionPolicy';
 import { getClientPageFields } from '../config/clientFields/getClientPageFields';
 import { resolveCoverageQuestionSections } from '../config/resolvers/resolveCoverageQuestionSections';
 import { getPageSections } from '../config/pageSections/getPageSections';
+import { resolveDependentCoverage } from './dependentPolicy';
+import { validateNormalizedLifeAggregate } from './normalizedCoverageAmounts';
 
 afterEach(() => { installPrototypeLibrary(null); sessionStorage.clear(); });
+
+it('requires the same-plan member election for Graduate child Life and preserves the Hospital Indemnity rule', () => {
+  const { site } = journeyLibrary('avmalifetrustgrad');
+  for (const product of ['li-group-term', 'li-10yr', 'li-20yr']) {
+    const facts = { amount: 5000, selectedProductKeys: [product] };
+    expect(resolveDependentCoverage(site, product, 'child', { ...facts, selectedApplicants: ['spouse'] }).errors)
+      .toContain('Required primary coverage is absent');
+    expect(resolveDependentCoverage(site, product, 'child', { ...facts, selectedApplicants: ['member'] }).allowed)
+      .toBe(true);
+  }
+  expect(resolveDependentCoverage(site, 'sh-hospital-income', 'child', { amount: 100, selectedApplicants: ['spouse'] }).allowed)
+    .toBe(true);
+  expect(validateNormalizedLifeAggregate(site, 'child', [{ productKey: 'li-group-term', amount: 5000 }]))
+    .toMatchObject({ status: 'resolved', allowed: true });
+  expect(validateNormalizedLifeAggregate(site, 'child', [{ productKey: 'unassigned-product', amount: 5000 }]))
+    .toMatchObject({ status: 'unresolved', allowed: false });
+  expect(validateNormalizedLifeAggregate(site, 'spouse', [{ productKey: 'li-group-term', amount: 50000 }]))
+    .toMatchObject({ status: 'needs-information', allowed: false });
+  const invalid = structuredClone(site);
+  const policy = invalid.configuration.lifeAggregates[0].value as { groups: Array<{ productKeys: string[] }> };
+  policy.groups[0].productKeys.push('unassigned-product');
+  expect(validateNormalizedLifeAggregate(invalid, 'child', [{ productKey: 'li-group-term', amount: 5000 }], 0))
+    .toMatchObject({ status: 'unresolved', allowed: false });
+});
 
 // These are configuration/adapter parity checks, not repeated global validation
 // scenarios. Each enrolled product/applicant/class must project the same contract.

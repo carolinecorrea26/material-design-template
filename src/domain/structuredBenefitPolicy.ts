@@ -10,7 +10,7 @@ export type BenefitAmountSource = {
   provenance: RuleProvenance[];
   amount: null | {
     status: string;
-    pattern: { value: { amountType: string; increment: number | null }; provenance: RuleProvenance[] };
+    pattern: { value: { amountType: string; minimum: number | null; increment: number | null }; provenance: RuleProvenance[] };
     bands: { value: { minimum: number | null; maximum: number | null; increment: number | null }; provenance: RuleProvenance[] }[];
     options: { value: { value: string }; provenance: RuleProvenance[] }[];
   };
@@ -50,6 +50,9 @@ export function materializeBenefitPolicy(value: unknown, sources: BenefitAmountS
     if (amount.pattern.value.amountType === "range" && amount.bands.length === 1 && !amount.options.length) {
       const { minimum, maximum, increment } = amount.bands[0].value;
       base = { minimum, maximum, increment };
+    } else if (amount.pattern.value.amountType === "fixed" && !amount.bands.length && !amount.options.length) {
+      const fixed = amount.pattern.value.minimum;
+      base = { minimum: fixed, maximum: fixed, increment: 1, ...(fixed !== null && { amountChoices: [fixed] }) };
     } else if (amount.pattern.value.amountType === "set" && !amount.bands.length && amount.options.length) {
       const choices = amount.options.map(option => Number(option.value.value));
       base = { minimum: Math.min(...choices), maximum: Math.max(...choices), increment: amount.pattern.value.increment, amountChoices: choices };

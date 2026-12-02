@@ -33,6 +33,8 @@ export function compiledFieldSurfaceRows(catalog: LibraryCatalog, siteKey: strin
 
 function buildFieldSurfaceRows(catalog: LibraryCatalog, siteKey: string): FieldSurfaceRow[] {
   const fields = compiledStoredFieldRows(catalog, siteKey);
+  const assignedFollowUps = siteKey === 'all' ? undefined : new Set(fields.filter(field =>
+    field.placements.some(placement => placement.page === 'membership' && placement.section === 'membershipInformation')).map(field => field.key));
   const inlineKeys = (page: string) => catalog.data.pages.find(row => row.key === page)?.definition.inlineFieldKeys;
   const pageName = (page: string) => catalog.data.pages.find(row => row.key === page)?.definition.displayName ?? page;
   const quoteOrder = new Map<string, number>();
@@ -88,7 +90,7 @@ function buildFieldSurfaceRows(catalog: LibraryCatalog, siteKey: string): FieldS
     // are owned by the quote tool, rather than an inline Home form.
     if (placement?.page === "home" && inlineKeys(placement.page) && !inlineKeys(placement.page)!.includes(row.key)) continue;
     if (siteKey !== "all" && placement?.page === "home" && toolRows.some(tool => tool.field.id === row.key && tool.placements.some(placement => placement.pageId === "home" && placement.presentation === "inline"))) continue;
-    const surface = !placement ? "Unassigned" : placement.page === "home" ? "Home eligibility card" : fieldSurfaceLabel(catalog, placement.page, placement.section, row.key);
+    const surface = !placement ? "Unassigned" : placement.page === "home" ? "Home eligibility card" : fieldSurfaceLabel(catalog, placement.page, placement.section, row.key, siteKey, assignedFollowUps);
     const section = catalog.data.pageSections.find(section => section.pageKey === placement?.page && section.definition.id === placement?.section);
     // Sites loading from requirements JSON render the Home card from the quote mapping.
     const jsonField = siteUsesRequirementFields(siteKey) && surface === "Home eligibility card" ? resolveMappedFields({ component: "quote-calculator" }, { siteId: siteKey }).find(field => field.id === row.key) : undefined;
@@ -109,7 +111,7 @@ function buildFieldSurfaceRows(catalog: LibraryCatalog, siteKey: string): FieldS
     const field = siteKey === "all" ? saved ?? row.field : effectiveFields.get(identity) ?? saved ?? row.field;
     const section = catalog.data.pageSections.find(section => section.pageKey === page && section.definition.id === row.area);
     const area = libraryApplicantText(row.area);
-    const surface = section ? fieldSurfaceLabel(catalog, page, section.definition.id, field.id)
+    const surface = section ? fieldSurfaceLabel(catalog, page, section.definition.id, field.id, siteKey, assignedFollowUps)
       : `${pageName(page)} page${row.area === "Page" ? "" : ` · ${area}`}`;
     rows.push({ position: (section?.position ?? catalog.data.pageSections.length) * 10000 + rows.filter(existing => existing.surface === surface).length, key: identity, field, definitionKey: row.definitionKey ?? (saved ? field.id : undefined), surface, pages: [page], order: rows.filter(existing => existing.surface === surface).length + 1,
       optionsNote: !field.options?.length && ["dropdown", "radio", "checkbox-group"].includes(field.inputType) ? "Determined by selected products" : undefined });

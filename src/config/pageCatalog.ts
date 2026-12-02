@@ -1,62 +1,10 @@
+import type { Page } from '../domain/pages';
+
 // Authored defaults are compiled into stored page definitions and Site assignments.
 // Runtime consumers use the saved catalog once a Library revision is installed.
-export const defaultApplicationOrder = [
-  "home", "membership", "eligibility", "coverage", "beneficiary", "contact", "profile", "review",
-  "health-si", "health-tele", "health-qd", "health-di-supp", "health-cir", "payment", "docusign", "receipt",
-] as const;
 export type PageFlow = "application" | "resume" | "advisor" | "utility" | "internal";
 
-const definitions = [
-  { id: "home", path: "/", type: "home", inlineFieldKeys: ["birth-date", "zip-postal-code", "state-province"] },
-  {
-    id: "membership",
-    path: "/membership",
-    type: "form",
-    groupId: "get-started",
-  },
-  {
-    id: "eligibility",
-    path: "/eligibility",
-    type: "form",
-    groupId: "get-started",
-  },
-  { id: "coverage", path: "/coverage", type: "form", groupId: "coverage" },
-  {
-    id: "beneficiary",
-    path: "/beneficiary",
-    type: "form",
-    groupId: "coverage",
-  },
-  { id: "contact", path: "/contact", type: "form", groupId: "profile" },
-  { id: "review", path: "/review", type: "form", groupId: "review" },
-  { id: "docusign", path: "/docusign", type: "form", groupId: "review" },
-  { id: "health-si", path: "/health-si", type: "form", groupId: "health" },
-  { id: "health-tele", path: "/health-tele", type: "form", groupId: "health" },
-  { id: "health-qd", path: "/health-qd", type: "form", groupId: "health" },
-  { id: "health-di-supp", path: "/health-di-supp", type: "form", groupId: "health" },
-  { id: "health-cir", path: "/health-cir", type: "form", groupId: "health" },
-  { id: "payment", path: "/payment", type: "form", groupId: "payment" },
-  { id: "receipt", path: "/receipt", type: "receipt" },
-  { id: "resume", path: "/resume", type: "resume" },
-  { id: "resume-method", path: "/resume-method", type: "resume" },
-  { id: "resume-code", path: "/resume-code", type: "resume" },
-  { id: "error-400", path: "/400", type: "error" },
-  { id: "error-404", path: "/404", type: "error" },
-  { id: "error-500", path: "/500", type: "error" },
-  { id: "session-expired", path: "/session-expired", type: "error" },
-  { id: "technical-error", path: "/technical-error", type: "error" },
-  { id: "maintenance", path: "/maintenance", type: "error" },
-  { id: "advisor-login", path: "/advisor-login", type: "form" },
-  {
-    id: "advisor-send-confirmation",
-    path: "/advisor-send-confirmation",
-    type: "form",
-  },
-  {
-    id: "application-edit-confirmation",
-    path: "/application-edit-confirmation",
-    type: "form",
-  },
+const internalDefinitions = [
   { id: "mock-email-preview", path: "/mock-email-preview", type: "internal" },
   {
     id: "site-features",
@@ -93,18 +41,21 @@ const definitions = [
     path: "/portal-requirements-project",
     type: "internal",
   },
-  { id: "profile", path: "/profile", type: "form", groupId: "profile" },
 ] as const;
+export type InternalPageId = typeof internalDefinitions[number]['id'];
 
+const sharedPages = Object.values(import.meta.glob<{ definition?: Page; position?: number }>(
+  '../../requirements/parked/*.json', { eager: true, import: 'default' },
+)).flatMap(page => page.definition && page.position !== undefined ? [{ definition: page.definition, position: page.position }] : []);
+sharedPages.sort((a, b) => a.position - b.position);
 
-export const defaultPages = definitions.map(page => ({
-  ...page,
-  inlineFieldKeys: "inlineFieldKeys" in page ? [...page.inlineFieldKeys] : undefined,
-  displayName: page.id.split("-").map(part => ["si", "tele", "qd", "di", "supp", "cir"].includes(part) ? part.toUpperCase() : part.charAt(0).toUpperCase() + part.slice(1)).join(" "),
-  flow: (page.type === "internal" ? "internal" : page.type === "error" ? "utility" : page.type === "resume" ? "resume"
-    : ["advisor-login", "advisor-send-confirmation", "application-edit-confirmation"].includes(page.id) ? "advisor" : "application") as PageFlow,
-})).sort((a, b) => {
-  const flows: PageFlow[] = ["application", "resume", "advisor", "utility", "internal"];
-  return flows.indexOf(a.flow) - flows.indexOf(b.flow)
-    || (a.flow === "application" ? defaultApplicationOrder.indexOf(a.id as typeof defaultApplicationOrder[number]) - defaultApplicationOrder.indexOf(b.id as typeof defaultApplicationOrder[number]) : 0);
-});
+export const defaultPages: Page[] = [
+  ...sharedPages.map(page => page.definition),
+  ...internalDefinitions.map((page): Page => ({
+    ...page,
+    flow: 'internal',
+    displayName: page.id.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' '),
+  })),
+];
+
+export const defaultApplicationOrder = defaultPages.filter(page => page.flow === 'application').map(page => page.id);

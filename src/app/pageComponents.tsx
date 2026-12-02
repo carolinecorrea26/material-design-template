@@ -23,7 +23,7 @@ import Resume from "../pages/Resume";
 import ResumeCode from "../pages/ResumeCode";
 import ResumeMethod from "../pages/ResumeMethod";
 import Review from "../pages/Review";
-export const applicationPageComponents: Partial<Record<PageId, ComponentType>> = {
+const applicantPageRenderers = {
   home: Home,
   membership: Membership,
   eligibility: Eligibility,
@@ -52,4 +52,7 @@ export const applicationPageComponents: Partial<Record<PageId, ComponentType>> =
   "advisor-login": AdvisorLogin,
   "advisor-send-confirmation": AdvisorSendConfirmation,
   "application-edit-confirmation": ApplicationEditConfirmation,
-};
+} satisfies Record<string, ComponentType>;
+
+export type ApplicantPageId = keyof typeof applicantPageRenderers;
+export const applicationPageComponents: Partial<Record<PageId, ComponentType>> = applicantPageRenderers;

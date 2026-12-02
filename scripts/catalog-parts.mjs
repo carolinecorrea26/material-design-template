@@ -7,8 +7,9 @@ import { normalizeSiteReferences } from '../src/domain/siteIdentity.mjs';
 
 const directory = 'public/catalog';
 export const bundlePath = `${directory}/portal.json`;
+export const analyticsRequirementsPath = 'requirements/global/admin/analytics-events.json';
 const owners = Object.entries(libraryOwners);
-const ownerFor = table => table === 'analyticsTags' ? 'analytics' : owners.find(([, tables]) => tables.includes(table))?.[0];
+const ownerFor = table => owners.find(([, tables]) => tables.includes(table))?.[0];
 // File boundaries follow entity identity; Library navigation can still group them.
 const identityParts = {
   organizations: 'tpas', organizationProfiles: 'tpas',
@@ -29,7 +30,7 @@ export const catalogPartPath = table => {
 /** Authoring files follow the Library owners. portal.json is an atomic deployment bundle. */
 export function writeCatalogParts(catalog) {
   const parts = new Map();
-  for (const [table, rows] of Object.entries({ ...catalog.data, analyticsTags: catalog.analyticsTags })) {
+  for (const [table, rows] of Object.entries(catalog.data)) {
     const file = catalogPartPath(table);
     if (!parts.has(file)) parts.set(file, {});
     parts.get(file)[table] = rows;
@@ -54,7 +55,8 @@ export function readCatalogParts() {
       data[table] = rows;
     }
   }
-  const { analyticsTags, ...tables } = data;
+  const { analyticsTags } = JSON.parse(fs.readFileSync(analyticsRequirementsPath, 'utf8'));
+  const tables = data;
   if (!Array.isArray(analyticsTags)) throw new Error('Missing analytics catalog');
   for (const table of new Set(normalizedSnapshotTables)) if (!Array.isArray(tables[table])) throw new Error(`Missing catalog table: ${table}`);
   const unexpected = Object.keys(tables).find(table => !normalizedSnapshotTables.includes(table));

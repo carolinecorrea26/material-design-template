@@ -57,12 +57,91 @@
       "coverageNote": "Child eligibility through age 25 requires unmarried status. The graduate records also describe extended eligibility for qualifying honorably discharged children through age 29."
     }
   },
+  "plannedRequirements": [
+    {
+      "id": "basic-protection-package",
+      "name": "Basic Protection Package",
+      "status": "planned",
+      "source": "Main!C214:AA214; supplied graduate program brochure",
+      "statement": "Record BPP in Disability as DI · BPP. The captured prerequisite is $1,000 of Long-Term Disability and the package has no separate benefit election. Confirm how to enforce and display the prerequisite and included benefits."
+    },
+    {
+      "id": "family-group-life-chronic-illness-rider",
+      "name": "Family Group Life Chronic Illness Rider",
+      "status": "planned",
+      "source": "Main!C205:AA205; Riders!A50:H50",
+      "statement": "Confirm applicant-specific base thresholds and health questions for R44 before enabling the rider."
+    },
+    {
+      "id": "level-term-processing",
+      "name": "10-Year and 20-Year Level Term processing",
+      "status": "planned",
+      "source": "Main!C206:AA207",
+      "statement": "Confirm QuickDecision and Tele-Supplemental routing for mixed portfolios, final rates, and form/signature assignments."
+    },
+    {
+      "id": "large-scale-add-amounts",
+      "name": "Large Scale AD&D amount schedule",
+      "status": "planned",
+      "source": "Main!C208:AA208",
+      "statement": "Confirm the member $100,000–$200,000 schedule where the captured cell also includes BPP wording."
+    },
+    {
+      "id": "long-term-disability-and-riders",
+      "name": "Long-Term Disability and rider limits",
+      "status": "planned",
+      "source": "Main!C209:AA209; Riders!A7:G7; Riders!A38:H39",
+      "statement": "Confirm the amount and income calculation at 20 or more work hours, the combined LTD and FPO limit, and which pathways permit COLA (R4a), FPO (R32a), and Own Occupation Plus (R33). The captured FPO guaranteed-acceptance ceilings are $1,500 and $2,000."
+    },
+    {
+      "id": "student-loan-disability",
+      "name": "Student Loan Disability Income evidence",
+      "status": "planned",
+      "source": "Main!C210:AA210",
+      "statement": "Confirm the form for loan details, the required financial statements, and how loan repayment is verified and applied as a cap."
+    },
+    {
+      "id": "short-term-disability",
+      "name": "Short-Term Disability formula",
+      "status": "planned",
+      "source": "Main!C211:AA211",
+      "statement": "Confirm the age and income formula and the above-guaranteed-acceptance monthly maximum at 20 or more work hours."
+    },
+    {
+      "id": "professional-overhead-expense",
+      "name": "Professional Overhead Expense calculations",
+      "status": "planned",
+      "source": "Main!C213:AA213",
+      "statement": "Confirm the eligible expense percentage, the above-guaranteed-acceptance calculation, and paired waiting and benefit periods."
+    },
+    {
+      "id": "critical-illness-spouse",
+      "name": "Critical Illness spouse processing",
+      "status": "planned",
+      "source": "Main!C212:AA212",
+      "statement": "Confirm the spouse underwriting route above $5,000, questionnaire participation, and the spouse-to-member benefit cap."
+    },
+    {
+      "id": "hospital-indemnity-child-evidence",
+      "name": "Hospital Indemnity child evidence",
+      "status": "planned",
+      "source": "Main!C215:AA215",
+      "statement": "Confirm the unmarried attestation and evidence for the age extension through 29 for honorably discharged applicants."
+    },
+    {
+      "id": "graduate-production-assignments",
+      "name": "Graduate rate, legal and service assignments",
+      "status": "planned",
+      "source": "Main!C205:AA215; Graduate product plan",
+      "statement": "Confirm access to rate tables, approved Read & Sign copy, and production form and integration assignments."
+    }
+  ],
   "catalog": {
     "configurationValues": [
       {
         "id": "{{site}}.template.product-dependent-policy.li-group-term",
         "key": "{{site}}.template.product-dependent-policy.li-group-term",
-        "sourceReference": "Main!S205:T205",
+        "sourceReference": "Main!S205:T205; user confirmation December 2, 2026: member coverage on the same plan is required for child Life",
         "scope": "site",
         "hostingAssociationKey": null,
         "siteKey": "{{site}}",
@@ -74,8 +153,7 @@
               "applicantKey": "child",
               "requires": {
                 "applicantKeys": [
-                  "member",
-                  "spouse"
+                  "member"
                 ],
                 "mode": "selected"
               },
@@ -88,7 +166,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "provisional": false,
+          "revisit": []
         },
         "position": 0
       },
@@ -291,7 +371,7 @@
       {
         "id": "{{site}}.template.li-10yr.reviewed-dependent-policy",
         "key": "{{site}}.template.li-10yr.reviewed-dependent-policy",
-        "sourceReference": "Main!S206:T206",
+        "sourceReference": "Main!S206:T206; user confirmation December 2, 2026: member coverage on the same plan is required for child Life",
         "scope": "site",
         "hostingAssociationKey": null,
         "siteKey": "{{site}}",
@@ -303,8 +383,7 @@
               "applicantKey": "child",
               "requires": {
                 "applicantKeys": [
-                  "member",
-                  "spouse"
+                  "member"
                 ],
                 "mode": "selected"
               },
@@ -317,7 +396,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "provisional": false,
+          "revisit": []
         },
         "position": 3
       },
@@ -536,7 +617,7 @@
       {
         "id": "{{site}}.template.li-20yr.reviewed-dependent-policy",
         "key": "{{site}}.template.li-20yr.reviewed-dependent-policy",
-        "sourceReference": "Main!S207:T207",
+        "sourceReference": "Main!S207:T207; user confirmation December 2, 2026: member coverage on the same plan is required for child Life",
         "scope": "site",
         "hostingAssociationKey": null,
         "siteKey": "{{site}}",
@@ -561,7 +642,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "provisional": false,
+          "revisit": []
         },
         "position": 6
       },
@@ -1623,7 +1706,9 @@
                 "mode": "selected"
               }
             }
-          ]
+          ],
+          "provisional": false,
+          "revisit": []
         },
         "position": 21
       },

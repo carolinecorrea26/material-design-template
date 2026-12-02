@@ -44,11 +44,15 @@ export type ClientSupportContact = {
 };
 
 export type ClientSupport = ClientSupportContact & {
-  /** A separately sourced phone for the help ribbon and coverage breakdown. */
+  /** Applicant support phone. Without an override, support uses the Site administrator phone. */
   helpPhone?: { phone: string; phoneDisplay: string };
   /** Preserve sales contacts separately from the program administrator. */
   salesContact?: ClientSupportContact;
 };
+
+export function applicantSupportPhone(support: ClientSupport) {
+  return support.helpPhone ?? support;
+}
 
 export type ClientPages = {
   /** Derived compatibility view; authored participation lives in sitePages. */
@@ -271,6 +275,7 @@ export type ClientFeatures = {
   chat?: boolean;
   chatUrl?: string;
   scheduleUrl?: string;
+  virtualAssistantEnabled?: boolean;
   inactivityHelpMinutes?: number | null;
   linkUrl?: string;
   linkLabel?: string;

@@ -67,8 +67,8 @@ export function getSiteFieldInventory(siteId: string, library?: PrototypeLibrary
   const surfaceFields = (name: string, fallback: FieldDefinition[]) => library ? library.fieldSurfaces[name].mapping.fields : fallback;
   const surface = (name: string): ResolvedFieldSurface | undefined => library?.fieldSurfaces[name];
   const coverageFields = new Set<string>([
-    ...resolveCoverageQuestionSections({sections:pageSections.coverage ?? [],selectedCategories:products.map(p=>p.categoryId),coverageQuestions:client.coverageQuestions}).flatMap(s=>s.fieldIds),
-    ...coverageFactFieldIds(products),
+    ...resolveCoverageQuestionSections({sections:pageSections.coverage ?? [],selectedCategories:products.map(p=>p.categoryId),coverageQuestions:client.coverageQuestions}, library).flatMap(s=>s.fieldIds),
+    ...coverageFactFieldIds(products, undefined, "selected", library),
   ]);
   // Saved assignments include conditional portfolio routes as well as simple
   // product gates. Inventory all possible inputs without evaluating a journey.

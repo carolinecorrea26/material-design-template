@@ -40,6 +40,7 @@
     }
   ],
   "definition": {
+    "shellVariant": "resumeEmailCode",
     "id": "resume",
     "path": "/resume",
     "type": "resume",

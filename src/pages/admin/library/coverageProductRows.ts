@@ -3,9 +3,10 @@ import { resolveAssociationAmounts } from "../../../domain/associationAmountPoli
 import { inspectSiteAggregates } from "../../../domain/aggregateInspection";
 import type { CoverageAmountSelection, CoverageDefinition } from "../../../domain/coverage";
 import { resolveCoverageJourneyPolicy, type CoverageJourneyPolicy, type IdentifierRoles, type MappingDimensions } from "../../../domain/coverageJourneyPolicy";
+import { getRiderOnlyOptions } from "../../../domain/coverageRiderOnly";
 import { requirementCoverageMinimumAmounts } from "../../../domain/requirementCoveragePolicy";
 import { coverageMinimumAmount } from "../../../domain/coverageMinimumAmount";
-import { getCoverageAmountControl, orderCoveragePresentation } from "../../../domain/coveragePresentation";
+import { getCoverageAmountControl, orderCoveragePresentation, singleCoverageAmount } from "../../../domain/coveragePresentation";
 import { resolveCompiledEffectiveSite, type EffectiveSiteData } from "../../../domain/effectiveSite";
 import { getCoverageAmountAssignment, getCoverageAmountChoices } from "../../../utils/coverageAmounts";
 import { requirementCoverageControl } from "../../../domain/requirementFields";
@@ -189,10 +190,12 @@ export function coverageProductRows(data: EffectiveSiteData, siteKey: string) {
           .map(assignment => assignment.scope?.applicantClassId)]);
         const election = journey?.dependentElections.find(election => election.applicantKey === applicant);
         const controlType = requirementCoverageControl("coverage-amount", applicant === "spouse" || applicant === "child" ? applicant : "member", { fieldSurfaces }).inputType;
+        const hasStandaloneOption = getRiderOnlyOptions(projected, applicant).length > 0;
         return [...applicantClassIds].flatMap(classId => {
           const assignment = getCoverageAmountAssignment(projected, applicant, classId);
           const choices = requirementCoverageMinimumAmounts(projected, applicant, getCoverageAmountChoices(projected, applicant, classId));
-          const input = assignment?.selections?.length ? humanize(controlType) : assignment?.derivedFrom ? "Derived benefit"
+          const displayOnly = controlType === "dropdown" && singleCoverageAmount(choices, hasStandaloneOption) !== undefined;
+          const input = assignment?.selections?.length ? displayOnly ? library.labels.displayOnly : humanize(controlType) : assignment?.derivedFrom ? "Derived benefit"
             : election && !classId ? election.fixedAmount === null ? humanize(controlType) : "Fixed benefit" : "";
           if (!input) return [];
           const control = getCoverageAmountControl(projected, applicant, choices, client.coverages, null);

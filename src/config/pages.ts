@@ -3,7 +3,12 @@ import { getContent, resolveTemplate } from "../content";
 export { defaultPages as pages } from "./pageCatalog";
 import { defaultPages } from "./pageCatalog";
 import { getPrototypeLibrary, getPrototypePageCatalog } from "../domain/prototypeLibrary";
-import type { Page } from "../domain/pages";
+import type { AppShellVariant, Page } from "../domain/pages";
+import { recoveryTemplate } from "../content/applicationRecovery";
+
+export function pageShellVariant(page: Pick<Page, 'type' | 'shellVariant'>): AppShellVariant {
+  return page.type === 'error' ? recoveryTemplate.header as AppShellVariant : page.shellVariant ?? 'applicationForm';
+}
 
 /** Page inventories and reference views read the installed saved catalog. */
 export function getPageDefinitions(siteKey?: string): Page[] {

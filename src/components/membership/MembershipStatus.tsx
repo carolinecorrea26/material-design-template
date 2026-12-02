@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 import type { ClientConfig } from "../../config/clients/types";
 import FieldRenderer from "../forms/FieldRenderer";
 import { requirementText } from "../../domain/requirementContent";
+import { applicantSupportPhone } from "../../domain/configuration";
 
 type Props = Pick<ComponentProps<typeof FieldRenderer>, "control" | "errors"> & {
   membershipField?: ComponentProps<typeof FieldRenderer>["field"];
@@ -19,7 +20,8 @@ export default function MembershipStatus({ membershipField, client, control, err
   associationLinkError, membershipIneligibility, showMembershipIneligibleAlert, onMembershipChange }: Props) {
   const messages = useComponentContent().pages.membership?.messages;
   if (!messages) throw new Error('Missing fresh-start Membership guidance');
-  const [beforeWebsite, afterWebsite] = requirementText("notMemberContact", { clientPhone: client.support.phoneDisplay ?? client.support.phone ?? "" }, messages).split("{{clientWebsite}}");
+  const { phone, phoneDisplay } = applicantSupportPhone(client.support);
+  const [beforeWebsite, afterWebsite] = requirementText("notMemberContact", { clientPhone: phoneDisplay ?? phone ?? "" }, messages).split("{{clientWebsite}}");
   return <>
     {associationLinkError && (
       <Alert severity="error" sx={{ mb: 2 }}>

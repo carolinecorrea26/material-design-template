@@ -190,7 +190,7 @@ export async function evaluateCoverageJourney(site: EffectiveSite, input: Covera
       errors.push(...benefit.errors); missingFacts.push(...benefit.missingFacts);
       if (benefit.status === "unresolved") errors.push("Benefit policy is unresolved");
     } else if (input.applicantKey !== "member" && product.dependentPolicies.length) {
-      const dependent = resolveDependentCoverage(site, input.productKey, input.applicantKey, { ...input.dependent, associationKey: input.associationKey, amount: input.amount });
+      const dependent = resolveDependentCoverage(site, input.productKey, input.applicantKey, { ...input.dependent, mode: input.mode, associationKey: input.associationKey, amount: input.amount });
       errors.push(...dependent.errors); missingFacts.push(...dependent.missingFacts);
       if (dependent.status === "unresolved") errors.push("Dependent policy is unresolved");
       if (dependent.derivedAmount !== null) finalAmount = dependent.derivedAmount;

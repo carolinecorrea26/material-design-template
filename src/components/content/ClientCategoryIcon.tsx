@@ -20,7 +20,7 @@ export function clientCategoryIcon(category: CoverageCategoryId, Fallback: Compo
     const [failed, setFailed] = useState<string>();
     const { sx, titleAccess, fontSize = "medium" } = props;
     const badgeSx = [...(Array.isArray(sx) ? sx : sx ? [sx] : []), categoryBadgeSx];
-    if (!source || source === failed) return <Fallback {...props} sx={badgeSx} />;
+    if (!source || source === failed) return <Fallback color="primary" {...props} sx={badgeSx} />;
     const size = { inherit: "inherit", small: "1.25rem", medium: "1.5rem", large: "2.1875rem" }[fontSize];
     return <Box component="img" src={source} alt={titleAccess ?? `${category} coverage`} onError={() => setFailed(source)} sx={[{ width: "1em", height: "1em", fontSize: size, objectFit: "contain", flexShrink: 0 }, ...badgeSx]} />;
   }

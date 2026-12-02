@@ -6,6 +6,7 @@ import { buildGlobalTemplate } from "../dev/storybook/globalTemplate";
 import { resolveApplicationCoverage } from "./coverageRuntime";
 import { coverageRelationshipErrors, evaluateEligibility } from "./coverageRequirements";
 import { coverageFactFieldIds } from "../config/fields/coverageFactFields";
+import { getCategoryQuestionFieldIds } from "../config/coverageQuestionRequirements";
 import { coverageConfigurationDefinitions, coverageRequirementAssignments, applyRequirementCoveragePolicy, requirementCoverageAmounts, requirementCoverageSubmitAlert } from "./requirementCoveragePolicy";
 import { parseCoverageAssignments } from "./requirementCoverageValidation.mjs";
 import { configurationRows } from "../pages/admin/library/configurationRows";
@@ -79,14 +80,19 @@ describe("reviewed Coverage JSON policies", () => {
     const di = library.products.find(product => product.id === "di-ltd")!;
     for (const state of ["NC", "US-NC", "VT", "WA"]) expect(resolveApplicationCoverage(di, person, { ...base, "state-province": state }, library.products).selectable).toBe(false);
     if (person === "spouse") expect(resolveApplicationCoverage(di, person, { ...base, "state-province": "NH" }, library.products).selectable).toBe(false);
-    expect(resolveApplicationCoverage(library.products.find(product => product.id === "li-term")!, person, { ...base, "state-province": "NC" }, library.products).selectable).toBe(true);
+    expect(resolveApplicationCoverage(library.products.find(product => product.id === "li-term")!, person, {
+      ...base, "state-province": "NC", coverageSelections: ["li-term"], productApplicants: { "li-term": ["member"] },
+      coverageAmounts: { "li-term:member": 100000 },
+    }, library.products).selectable).toBe(true);
   });
 
-  it("keeps spouse DI selectable below 600 and alerts on joint submission only", () => {
+  it("offers fixed spouse DI with work hours and an informational note", () => {
     const product = library.products.find(product => product.id === "di-ltd")!;
     const below = { ...base, coverageAmounts: { "di-ltd:member": 450, "di-ltd:spouse": 500 } };
-    expect(resolveApplicationCoverage(product, "spouse", below, library.products).selectable).toBe(true);
-    expect(requirementCoverageSubmitAlert(library.products, below)).toContain("$600");
+    expect(getCategoryQuestionFieldIds(["DI"], "spouse", undefined, library)).toEqual(["spouse-hours-worked-per-week"]);
+    expect(resolveApplicationCoverage(product, "spouse", below, library.products)).toMatchObject({ selectable: true, amounts: [500] });
+    expect(product.applicantNotes?.spouse).toBe("Member must be insured for a minimum of $600 a month.");
+    expect(requirementCoverageSubmitAlert(library.products, below)).toBeUndefined();
     expect(requirementCoverageSubmitAlert(library.products, { ...below, coverageAmounts: { "di-ltd:member": 600, "di-ltd:spouse": 500 } })).toBeUndefined();
     for (const patch of [{ productApplicants: { "di-ltd": ["member"] } }, { productApplicants: { "di-ltd": ["spouse"] } }, { coverageSelections: [] }, { coverageAmounts: { "di-ltd:member": 0, "di-ltd:spouse": 500 } }]) expect(requirementCoverageSubmitAlert(library.products, { ...below, ...patch })).toBeUndefined();
   });
@@ -95,7 +101,10 @@ describe("reviewed Coverage JSON policies", () => {
     const product = library.products.find(product => product.id === "li-term")!;
     for (const person of ["member", "spouse"] as const) {
       const prefix = person === "member" ? "" : "spouse-";
-      const result = resolveApplicationCoverage(product, person, { ...base, [`${prefix}birth-date`]: `${2026 - age}-01-01` }, library.products);
+      const result = resolveApplicationCoverage(product, person, {
+        ...base, [`${prefix}birth-date`]: `${2026 - age}-01-01`,
+        coverageSelections: [product.id], productApplicants: { [product.id]: ["member"] }, coverageAmounts: { [`${product.id}:member`]: 1000000 },
+      }, library.products);
       expect(result.amounts[0]).toBe(10000);
       expect(result.amounts.at(-1)).toBe(age >= 73 ? 350000 : age >= 70 ? 500000 : 1000000);
     }
@@ -106,13 +115,13 @@ describe("reviewed Coverage JSON policies", () => {
     expect(evaluateEligibility(library.products.find(product => product.id === "li-add")!.requirements, "child", { ageDays: days, ageYears: years }) === "eligible").toBe(expected);
   });
 
-  it("requires member Life for child benefits and leaves unverified spouse amounts informational", () => {
+  it("requires member Life for child benefits and caps spouse amounts using the requested member benefit", () => {
     expect(coverageRelationshipErrors(library.products, { "li-term": ["spouse", "child"] })).not.toEqual([]);
     expect(coverageRelationshipErrors(library.products, { "li-term": ["member", "child"] })).toEqual([]);
     const life = library.products.find(product => product.id === "li-term")!;
     const spouse = resolveApplicationCoverage(life, "spouse", { ...base, coverageSelections: [life.id], productApplicants: { [life.id]: ["member", "spouse"] }, coverageAmounts: { [`${life.id}:member`]: 50000, [`${life.id}:spouse`]: 100000 } }, library.products);
-    expect(spouse.selectable).toBe(true);
-    expect(spouse.amounts).toContain(100000);
+    expect(spouse.selectable).toBe(false);
+    expect(spouse.amounts.at(-1)).toBe(50000);
   });
 
   it("exposes shared values, rules, fields and notes in the Library", () => {

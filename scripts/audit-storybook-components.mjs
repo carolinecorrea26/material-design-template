@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-import { createComponentAnalyzer } from './storybook-component-analysis.mjs';
+import { createComponentAnalyzer, unwrap } from './storybook-component-analysis.mjs';
 import { readStoryInventory, walkFiles } from './storybook-inventory.mjs';
 
 const analyzer = createComponentAnalyzer();
@@ -65,7 +65,9 @@ const legacyExamples = analyzer.module('src/content/docs/componentInventory.ts')
 // The shared application registry owns these renderers. The router also adds
 // internal/admin pages and spreads this registry; it is not another inventory.
 const registry = analyzer.module('src/app/pageComponents.tsx');
-const pageMap = registry.top.get('applicationPageComponents');
+const exportedPageMap = unwrap(registry.top.get('applicationPageComponents'));
+const pageMap = exportedPageMap?.properties ? exportedPageMap : unwrap(registry.top.get(exportedPageMap?.getText()));
+if (!pageMap?.properties) throw new Error('Could not resolve the shared application page registry');
 const pages = pageMap.properties.map(property => {
  const pageId = property.name.getText().replace(/^['"]|['"]$/g, ''), binding = property.initializer.getText();
  const source = registry.imports.get(binding)?.source ?? analyzer.trace('src/app/pageComponents.tsx', property.initializer).components[0]?.source;

@@ -14,7 +14,7 @@ const hover = keyframes`
   50% { transform: translateY(-4px); }
 `;
 
-export default function LoadingSpinner({ messages, fullPage = false, variant = 'logo', ariaLabel }: {
+export default function LoadingSpinner({ messages, fullPage = false, variant = 'spinner', ariaLabel }: {
   messages?: string | readonly string[];
   fullPage?: boolean;
   variant?: 'logo' | 'spinner';

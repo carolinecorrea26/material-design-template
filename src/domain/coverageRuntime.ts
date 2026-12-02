@@ -1,4 +1,5 @@
 import { requirementText } from './requirementContent';
+import { applicantSupportPhone } from './configuration';
 import { verifiedPortfolioAmount, verifiedCoverageElections } from "./tpaPortfolioAmounts";
 import { applicationRiderOptions } from "./applicationRiders";
 import { applicantPortfolioProcessing, applicantPortfolioProducts, portfolioLifeHealthPage } from "./portfolioHealthParticipation";
@@ -83,7 +84,8 @@ export function noEligibleProductsMessage(products: CoverageDefinition[], values
   if (candidates.some(result => result !== 'ineligible')) return undefined;
   const library = getPrototypeLibrary();
   if (!library) throw new Error('Missing fresh-start eligibility projection');
-  const contact = [library.client.branding.name, library.client.support.phoneDisplay || library.client.support.phone, library.client.support.email, library.client.support.website].filter(Boolean).join(' · ');
+  const { phoneDisplay, phone } = applicantSupportPhone(library.client.support);
+  const contact = [library.client.branding.name, phoneDisplay || phone, library.client.support.email, library.client.support.website].filter(Boolean).join(' · ');
   return requirementText('eligibility.no-eligible-products', { contact });
 }
 
@@ -113,19 +115,19 @@ export function resolveApplicationCoverage(product: CoverageDefinition, applican
   amounts = amountControl.choices;
   const relationshipErrors = quote ? [] : coverageRelationshipErrors(products, selections, library ? verifiedCoverageElections(library.client, library.products, values) : []);
   const messages = [
-    ...(!product.applicants.includes(applicant) ? ["This applicant is not supported."] : []),
-    ...(eligibility === "needs-information" ? [applicant === "child" ? "Complete each child’s birth date and student information on Eligibility before adding coverage." : "Complete the applicant eligibility information before adding coverage."] : []),
-    ...(eligibility === "ineligible" ? ["This applicant does not meet the coverage eligibility requirements."] : []),
-    ...(limit && limit.maximum === undefined ? ["Complete income and employment information to determine available benefits."] : []),
+    ...(!product.applicants.includes(applicant) ? [requirementText("coverage.error.unsupported-applicant")] : []),
+    ...(eligibility === "needs-information" ? [applicant === "child" ? requirementText("coverage.error.child-eligibility-information") : requirementText("coverage.error.applicant-eligibility-information")] : []),
+    ...(eligibility === "ineligible" ? [requirementText("coverage.error.applicant-ineligible")] : []),
+    ...(limit && limit.maximum === undefined ? [requirementText("coverage.error.income-employment-information")] : []),
     ...relationshipErrors,
-    ...(amounts.length === 0 && (!limit || limit.maximum !== undefined) ? ["No benefit amount is available for these applicant facts."] : []),
+    ...(amounts.length === 0 && (!limit || limit.maximum !== undefined) ? [requirementText("coverage.error.no-benefit-amount")] : []),
     ...(normalized?.messages ?? []),
     ...(residencyMessage ? [residencyMessage] : []),
   ];
   const waitingOptions = normalized?.waitingPeriods?.map(p => ({ value: p.key, label: p.accidentDays === p.sicknessDays ? `${p.sicknessDays} days` : `${p.accidentDays}-day Accident / ${p.sicknessDays}-day Sickness`, days: p.sicknessDays })) ?? product.waitingPeriodOptionsByApplicant?.[applicant] ?? product.waitingPeriodOptions;
   const benefitOptions = normalized?.benefitPeriods ? (normalized.benefitPeriods.length ? normalized.benefitPeriods.map(value => ({ value, label: value.replaceAll("-", " ") })) : undefined) : product.maxBenefitPeriodOptionsByApplicant?.[applicant] ?? product.maxBenefitPeriodOptions;
   return {
-    eligibility, limit, amounts, amountControl, messages, notices: normalized?.notices ?? [], selectable: messages.length === 0,
+    eligibility, limit, amounts, amountControl, messages, diagnostics: normalized?.diagnostics ?? [], notices: normalized?.notices ?? [], selectable: messages.length === 0,
     eligibilityStatus: (!product.requirements?.eligibility?.some(rule => rule.applicantType === applicant) ? "no-rule" : eligibility === "needs-information" ? "needs-information" : "resolved") as ResolutionStatus,
     benefitLimitStatus: (!limit ? "no-rule" : limit.maximum === undefined ? "needs-information" : "resolved") as ResolutionStatus,
     requirementsStatus: (product.requirements?.unresolved?.length ? "unresolved" : !product.requirements ? "no-rule" : eligibility === "needs-information" || (limit && limit.maximum === undefined) ? "needs-information" : "resolved") as ResolutionStatus,
@@ -139,39 +141,39 @@ export function resolveApplicationCoverage(product: CoverageDefinition, applican
 export function validateApplicationCoverages(products: CoverageDefinition[], values: Record<string, unknown>, options?: { deferProfileUnderwriting?: boolean; deferUnansweredMembership?: boolean; purpose?: "quote" }): string | undefined {
   const selected = Array.isArray(values.coverageSelections) ? values.coverageSelections : [];
   const applicants = selectedApplicationApplicants(values, products);
-  if (!selected.length) return "Please select at least one coverage to continue.";
+  if (!selected.length) return requirementText("coverage.error.select-product");
   for (const id of selected) {
     const product = products.find(p => p.id === id);
-    if (!product) return "A selected product is no longer available.";
-    if (!applicants[product.id]?.length) return "Please select an applicant for each selected coverage.";
+    if (!product) return requirementText("coverage.error.product-unavailable");
+    if (!applicants[product.id]?.length) return requirementText("coverage.error.select-applicant");
     for (const applicant of applicants[product.id] ?? []) {
       const result = resolveApplicationCoverage(product, applicant, values, products, options);
-      if (!result.selectable) return `${product.name}: ${result.messages[0]}`;
+      if (!result.selectable) return requirementText("coverage.error.product-validation", { product: product.name, message: result.messages[0] });
       const key = `${product.id}:${applicant}`;
       const amount = (values.coverageAmounts as Record<string, number> | undefined)?.[key];
       const standalone = selectedRiderOnly(product, applicant, values);
       if (standalone) {
         const riderKey = `${product.id}:${standalone.id}:${applicant}`;
-        if (!(values.coverageRiders as Record<string, boolean> | undefined)?.[riderKey]) return `${product.name}: select ${standalone.name} for the rider-only application.`;
+        if (!(values.coverageRiders as Record<string, boolean> | undefined)?.[riderKey]) return requirementText("coverage.error.rider-only-selection", { product: product.name, rider: standalone.name });
         if (standalone.hasAmount) {
           const riderAmount = (values.coverageRiderAmounts as Record<string, number> | undefined)?.[riderKey];
-          if (riderAmount === undefined || !getCoverageAmountChoices({ coverageAmounts: standalone.coverageAmounts }, applicant).includes(riderAmount)) return `${standalone.name}: select an available rider amount.`;
+          if (riderAmount === undefined || !getCoverageAmountChoices({ coverageAmounts: standalone.coverageAmounts }, applicant).includes(riderAmount)) return requirementText("coverage.error.rider-amount", { rider: standalone.name });
         }
-      } else if (!amount || !result.amounts.includes(amount) || result.amountControl.locked && amount !== result.amountControl.defaultAmount) return `${product.name}: select an available benefit amount for ${applicant}.`;
+      } else if (!amount || !result.amounts.includes(amount) || result.amountControl.locked && amount !== result.amountControl.defaultAmount) return requirementText("coverage.error.applicant-amount", { product: product.name, applicant });
       for (const rider of product.riders ?? []) {
         const riderKey = `${product.id}:${rider.id}:${applicant}`;
         if (!(values.coverageRiders as Record<string, boolean> | undefined)?.[riderKey]) continue;
         const riderOptions = applicationRiderOptions(product, rider, applicant, values, options);
         const riderAmount = (values.coverageRiderAmounts as Record<string, number> | undefined)?.[riderKey];
-        if (!riderOptions.available || rider.hasAmount && (riderAmount === undefined || !riderOptions.choices.includes(riderAmount))) return `${rider.name}: select an available rider amount.`;
+        if (!riderOptions.available || rider.hasAmount && (riderAmount === undefined || !riderOptions.choices.includes(riderAmount))) return requirementText("coverage.error.rider-amount", { rider: rider.name });
       }
       for (const [field, constraint] of standalone ? [] : [["coverageWaitingPeriods", result.waitingPeriod], ["coverageMaxBenefitPeriods", result.benefitPeriod]] as const) {
         const stored = values[field] as Record<string, string> | undefined;
         const value = stored?.[key] ?? stored?.[product.id] ?? constraint.requiredValue ?? constraint.options?.[0]?.value;
-        if ((constraint.requiredValue && value !== constraint.requiredValue) || (constraint.options && !constraint.options.some(o => o.value === value))) return `${product.name}: update the required coverage options for ${applicant}.`;
+        if ((constraint.requiredValue && value !== constraint.requiredValue) || (constraint.options && !constraint.options.some(o => o.value === value))) return requirementText("coverage.error.applicant-options", { product: product.name, applicant });
       }
-      if (result.underwriting.status === "unresolved") return `${product.name}: underwriting requirements are unresolved for this applicant and benefit amount. Please contact support.`;
-      if (result.underwriting.status === "needs-information" && !(options?.deferProfileUnderwriting && result.underwriting.missingFacts?.length && result.underwriting.missingFacts.every(fact => fact === "existingLifeAmount"))) return `${product.name}: complete ${result.underwriting.missingFacts?.includes("existingLifeAmount") ? "existing Life coverage information on Profile" : "applicant age and benefit information"}.`;
+      if (result.underwriting.status === "unresolved") return requirementText("coverage.error.underwriting-unresolved", { product: product.name });
+      if (result.underwriting.status === "needs-information" && !(options?.deferProfileUnderwriting && result.underwriting.missingFacts?.length && result.underwriting.missingFacts.every(fact => fact === "existingLifeAmount"))) return requirementText(result.underwriting.missingFacts?.includes("existingLifeAmount") ? "coverage.error.existing-life-information" : "coverage.error.age-benefit-information", { product: product.name });
     }
   }
 }

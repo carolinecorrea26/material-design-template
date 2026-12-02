@@ -62,6 +62,14 @@ export function libraryRequirementRows(catalog: LibraryCatalog, siteKey: string,
   const source = (row: { sourceReference?: string | null }) => row.sourceReference ?? 'Source not recorded';
   const scope = (row: StoredRow) => String(row.siteKey ?? row.hostingAssociationKey ?? row.scope ?? 'Global');
   const rows: LibraryRequirementRow[] = [];
+  for (const effective of site ? [site] : data.sites) {
+    for (const record of sourceModel.siteProducts[effective.key]?.plannedRequirements ?? []) rows.push({
+      id: `requirements:${effective.key}:planned:${record.id}`, key: record.id, dataset: 'rules',
+      name: record.name, behavior: record.statement, hierarchy: ['requirements', 'coverage'],
+      categories: ['Coverage requirements'], sequence: 6000, dependsOn: [], source: record.source,
+      site: effective.key, product: '', applicant: '', status: 'Planned', requirementsJson: true,
+    });
+  }
   for (const assignment of data.siteProducts.filter(row => !site || row.siteId === site.id)) {
     const assignedSite = data.sites.find(row => row.id === assignment.siteId);
     const applicants = data.siteProductApplicants.filter(row => row.siteKey === assignedSite?.key && row.productKey === assignment.productKey);

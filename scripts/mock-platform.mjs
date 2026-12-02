@@ -475,14 +475,19 @@ export function createMockPlatform({ database, prototypeTables = Object.keys(dat
       if (path === '/analytics/event') {
         strictKeys(body, ['schemaVersion','tagId','event','properties']);
         strictKeys(body.properties, ['siteKey','template','revision']);
-        const tag = analyticsTags.find(t => t.id === body.tagId);
-        if (body.schemaVersion !== 1 || !tag || !tag.events.includes(body.event) || !tag.sites.includes(body.properties.siteKey) && !(availableSite(body.properties.siteKey) && tag.sites.some(key => { const rows = prototypePayload(body.properties.siteKey).data.sites; const alias = rows.find(s => s.key === body.properties.siteKey)?.legacyClientId; return alias && rows.find(s => s.key === key)?.legacyClientId === alias; })) || !['single','multi'].includes(body.properties.template) || !/^(prototype(?::[a-f0-9]{64})?|draft:[a-z0-9-]+|(?:local|postgres):v1:sha256:[a-f0-9]{64})$/.test(body.properties.revision)) fail(400, 'Invalid analytics metadata');
+        const { siteKey, template, revision } = body.properties;
+        if (body.schemaVersion !== 1 || !availableSite(siteKey) || !['single','multi'].includes(template)
+          || !/^(prototype(?::[a-f0-9]{64})?|draft:[a-z0-9-]+|(?:local|postgres):v1:sha256:[a-f0-9]{64})$/.test(revision)) fail(400, 'Invalid analytics metadata');
+        const environment = ['uat', 'production'].find(value => state.prototypeHeads?.[siteKey]?.[value] && prototypeRevision(siteKey, value) === revision);
+        const specs = validatePayload ? (await validatePayload(prototypePayload(siteKey, environment))).analytics : analyticsTags;
+        const tag = specs.find(item => item.id === body.tagId && item.sites.includes(siteKey));
+        if (!tag || !tag.events.includes(body.event)) fail(400, 'Invalid analytics metadata');
         state.analytics ??= []; state.analytics.push(structuredClone(body)); if (state.analytics.length > 1000) state.analytics.shift(); persist(); return respond(200, { accepted: true });
       }
       requireAdmin();
       const readPaths = ['/builder/catalog', '/builder/drafts', '/builder/status', '/builder/queue', '/library/catalog', '/library/history', '/analytics/events'];
       if (!readPaths.includes(path)) requireEditor();
-      if (path.startsWith('/builder/')) return respond(200, await builderRelease({ path, body, state, commit, clock, drafts: state.drafts, currentPayload, quotes, analyticsTags, validatePayload, actor: account().username }));
+      if (path.startsWith('/builder/')) return respond(200, await builderRelease({ path, body, state, commit, clock, drafts: state.drafts, currentPayload, quotes, validatePayload, actor: account().username }));
       if (path === '/library/catalog') {
         strictKeys(body, ['siteKey', 'tables', 'includeAnalytics']);
         if (body.includeAnalytics !== undefined && typeof body.includeAnalytics !== 'boolean') fail(400, 'Invalid Library analytics option');

@@ -7,7 +7,7 @@ const temporaryStores = [];
 afterEach(() => { for (const path of temporaryStores.splice(0)) rmSync(path, { recursive: true, force: true }); });
 import { createMockPlatform, totp, base32 } from './mock-platform.mjs';
 
-const sites = ['demo','abe','ama','asce','avma','csea','nso','isitrust','waepa','waepa-gi'];
+const sites = ['demo','abe','ama','asce','avmalifetrust','csea','nso','isitrust','waepa','waepa-gi'];
 const database = { sites: sites.map(key => ({ id: key, key })), siteProducts: sites.map(siteId => ({ siteId, productKey: 'test-life', enabled: true })) };
 let server;
 afterEach(async () => { if (server) await new Promise(resolve => server.close(resolve)); server = null; });
@@ -399,7 +399,7 @@ it('upgrades existing accounts without replacing credentials or saved data and p
 
 it('reviews matching revisions, stages UAT, schedules production and rolls back without activating published data', async () => {
   const tag = { id: 'portal.v1/eligibility/page/page', kind: 'page', pageId: 'eligibility', events: ['view'], sites: ['demo'] };
-  const client = await api({ validatePayload: async () => {}, analyticsTags: [tag] });
+  const client = await api({ validatePayload: async () => ({ pages: ['eligibility'], analytics: [tag] }), analyticsTags: [tag] });
   const enrollment = await client.request('/auth/setup', { username: 'caroline', password: 'a-long-mock-password' });
   await client.request('/auth/verify', { code: client.code(enrollment.data.secret) });
   const payload = { formatVersion: 1, siteKey: 'demo', data: { ...database, sitePages: [{ id: 'page', siteKey: 'demo', pageKey: 'eligibility', requirement: 'required' }], configurationValues: [], configurationDefinitions: [] } };

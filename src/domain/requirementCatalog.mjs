@@ -182,13 +182,13 @@ export function compileRequirementCatalog(data, source, selectedSite, siteScope)
   };
   const contentOwners = new Map(Object.entries(source.content).map(([key]) => [key, canonicalContentKey(key, source.contentReferences)]));
   for (const [key, targets] of Object.entries(source.contentBindings)) for (const target of [targets].flat()) contentOwners.set(target, canonicalContentKey(key, source.contentReferences));
-  const setContent = (site, key, value, reference, owner = contentOwners.get(key)) => {
+  const setContent = (site, key, value, reference, owner = contentOwners.get(key), authoredOverride = false) => {
     if (owner) contentOwners.set(key, canonicalContentKey(owner, source.contentReferences));
     output.contentEntries = output.contentEntries.filter(entry => entry.key !== key);
     output.contentEntries.push(row('contentEntries', key, reference, { position: output.contentEntries.length, definition: { path: key.split('.') } }));
     output.contentValues = output.contentValues.filter(entry => entry.contentKey !== key || !(entry.scope === 'global' || entry.siteKey === site.key || entry.scope === 'association' && entry.hostingAssociationKey === hostingAssociationKey(site)));
     const identity = `requirements.${site.key}.${key}`;
-    output.contentValues.push(row('contentValues', identity, reference, scoped(site.key, { contentKey: key, value, position: output.contentValues.length })));
+    output.contentValues.push(row('contentValues', identity, reference, scoped(site.key, { contentKey: key, value, ...(authoredOverride && { authoringScope: 'site' }), position: output.contentValues.length })));
   };
   const globalContent = new Map();
   const setGlobalContent = (key, value, reference) => { globalContent.delete(key); globalContent.set(key, { value, reference }); };
@@ -570,8 +570,12 @@ export function compileRequirementCatalog(data, source, selectedSite, siteScope)
     output.configurationValues.push(row('configurationValues', `requirements.global.${target}`, 'requirements/global/configuration-bindings.json', { configurationKey: key, scope: 'global', siteKey: null, hostingAssociationKey: null, value: structuredClone(projectedConfigurationValue(configuration, configuration.default)), position: 0 }));
   }
   for (const site of sites) {
+    const authored = source.siteCoverage[site.key];
+    const productApplicants = Object.fromEntries(output.siteProducts.filter(product => product.siteId === site.id && product.enabled)
+      .map(product => [product.productKey, output.siteProductApplicants.filter(row => row.siteKey === site.key && row.productKey === product.productKey).map(row => row.applicantKey)]));
+    const assignments = authored ? parseCoverageAssignments(authored, source.configurations, site.key, productApplicants) : [];
     resumePolicy(recoveryDefinitions, definition => effectiveRequirementConfiguration(site, definition.id));
-    compileCoveragePolicies(output, source, site, row, setConfiguration);
+    compileCoveragePolicies(output, source, site, row, setConfiguration, assignments);
     // Template mode has one stored consumer owner: Site.templateType. The
     // compatibility features.defaultTemplate property is derived by the adapter.
     const templateDefinition = source.configurations.find(configuration => configuration.id === 'form-template');
@@ -639,17 +643,13 @@ export function compileRequirementCatalog(data, source, selectedSite, siteScope)
       }
     }
     for (const [key, targets] of Object.entries(source.contentBindings)) {
-      const reference = siteContentSources.get(site.key)?.[key] ?? 'requirements/global/content-bindings.json';
-      for (const target of [targets].flat()) setContent(site, target, text(key, site.key), reference);
+      const sourcePath = siteContentSources.get(site.key)?.[key];
+      for (const target of [targets].flat()) setContent(site, target, text(key, site.key), sourcePath ?? 'requirements/global/content-bindings.json', undefined, sourcePath !== undefined);
     }
     for (const [role, key] of [['member', 'self'], ['spouse', 'spouse'], ['child', 'child']]) {
       setConfiguration(site, `applicantLabels.${role}`, text(`people.${key}`), 'requirements/global/content/people.json');
     }
-    const authored = source.siteCoverage[site.key];
     if (!authored) continue;
-    const productApplicants = Object.fromEntries(output.siteProducts.filter(product => product.siteId === site.id && product.enabled)
-      .map(product => [product.productKey, output.siteProductApplicants.filter(row => row.siteKey === site.key && row.productKey === product.productKey).map(row => row.applicantKey)]));
-    const assignments = parseCoverageAssignments(authored, source.configurations, site.key, productApplicants);
     setConfiguration(site, 'coverageRequirements', assignments, `requirements/parked/sites/${site.key}/coverage.json`);
     const grouped = new Map();
     for (const assignment of assignments.filter(assignment => properties[assignment.configuration])) for (const applicant of assignment.applicants) {

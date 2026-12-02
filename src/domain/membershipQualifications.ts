@@ -1,3 +1,5 @@
+import membership from '../../requirements/parked/membership.json';
+import type { MembershipFollowUpPresentation } from './membershipFollowUpPresentation';
 import fieldDetails from '../../requirements/parked/field-details.json';
 import { requirementText } from './requirementContent';
 import type { FieldOption } from './fields';
@@ -9,8 +11,10 @@ export const waepaQualifications = fieldDetails.fields.find(field => field.id ==
 export const associateQualificationValues = waepaQualifications.filter(option => option.value.endsWith("-associate")).map(option => option.value);
 
 export function associatedMemberNotice(qualification: unknown, associationName = "WAEPA"): string | undefined {
-  if (qualification === "spouse-associate") return requirementText('membership.associate-notices.spouse', { associationName });
-  if (qualification === "child-associate") return requirementText('membership.associate-notices.child', { associationName });
-  if (qualification === "parent-associate" || qualification === "sibling-associate") return requirementText('membership.associate-notices.other', { associationName });
+  const presentation = membership.definition.membershipFollowUp as MembershipFollowUpPresentation;
+  for (const layout of presentation.layouts) for (const row of layout.rows) {
+    const key = row.notice?.content[String(qualification ?? '')];
+    if (key) return requirementText(key, { associationName });
+  }
   return undefined;
 }

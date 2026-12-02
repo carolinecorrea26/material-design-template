@@ -56,6 +56,19 @@ it("holds the completed page until the intermediate-step callback continues", as
   await act(async () => resume!());
   expect(container.querySelector("[data-location]")?.textContent).toBe("/eligibility");
 });
+
+it("shows shared placeholders while the current page saves before navigation", async () => {
+  let finish: (value: null) => void = () => {};
+  save.mockReturnValueOnce(new Promise(resolve => { finish = resolve; }));
+  await render();
+  await submit();
+  const status = container.querySelector('[role="status"][aria-label="Loading page"]');
+  expect(status?.querySelectorAll('.MuiSkeleton-root')).toHaveLength(3);
+  expect(status?.querySelector('img')).toBeNull();
+  await act(async () => finish(null));
+  expect(container.querySelector('.MuiSkeleton-root')).toBeNull();
+  expect(container.querySelector('[data-location]')?.textContent).toBe('/eligibility');
+});
 it("hides Back at entry and after submitted Review, and exposes it before submission", async () => {
   await render(); expect(container.querySelector('[aria-label="Go back"]')).toBeNull();
   await render({ pageId: "payment" }); expect(container.querySelector('[aria-label="Go back"]')).not.toBeNull();

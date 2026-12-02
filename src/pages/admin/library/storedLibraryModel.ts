@@ -1,3 +1,4 @@
+import { membershipFollowUpLayout } from '../../../domain/membershipFollowUpPresentation';
 import { withFreshStartCatalog } from "../../../domain/freshStartCatalog";
 import { resolveStoredFieldSurfaces } from "../../../domain/fieldSurfaces";
 import { resolveStoredFieldCollections } from "../../../domain/fieldCollections";
@@ -162,13 +163,21 @@ export function storedPageFieldGroups(catalog: LibraryCatalog, siteKey: string, 
     const placement = field.placements.find(row => row.page === pageKey);
     if (!placement) continue;
     let group = groups.find(group => group.section === placement.section);
+    const placedField = { ...field, placements: [placement] };
     if (!group) {
-      group = { key: `${pageKey}.${placement.section}`, section: placement.section, label: storedSectionLabel(catalog, field), collection: placement.collection, fields: [], notice: undefined };
+      group = { key: `${pageKey}.${placement.section}`, section: placement.section, label: storedSectionLabel(catalog, placedField, siteKey), collection: placement.collection, fields: [], notice: undefined };
       if (placement.section === "Page") groups.unshift(group); else groups.push(group);
     }
     group.fields.push(field);
   }
-  return groups.filter(group => group.fields.length || group.notice).map(group => ({ ...group, fields: group.fields.sort((a, b) => a.placements[0].order - b.placements[0].order) }));
+  return groups.filter(group => group.fields.length || group.notice).map(group => {
+    if (group.section === 'membershipInformation' && group.fields.length && siteKey !== 'all') {
+      const [first] = group.fields;
+      const field = { ...first, placements: first.placements.filter(row => row.page === pageKey) };
+      group.label = storedSectionLabel(catalog, field, siteKey, new Set(group.fields.map(row => row.key)));
+    }
+    return { ...group, fields: group.fields.sort((a, b) => a.placements[0].order - b.placements[0].order) };
+  });
 }
 
 export function storedFieldVisibility(catalog: LibraryCatalog, field: StoredFieldRow, fields: StoredFieldRow[]): string {
@@ -190,10 +199,18 @@ export function storedFieldVisibility(catalog: LibraryCatalog, field: StoredFiel
   return descriptions.join("; ") || "When this page is shown";
 }
 
-export function storedSectionLabel(catalog: LibraryCatalog, field: StoredFieldRow): string {
+export function storedSectionLabel(catalog: LibraryCatalog, field: StoredFieldRow, siteKey = 'all', assignedFollowUps?: ReadonlySet<string>): string {
   const placement = field.placements[0];
   if (!placement) return "Unassigned";
-  if (placement.section === "membershipInformation") return field.key.startsWith("ama-physician-") ? "Physician Information" : field.key === "member-id" ? "Additional Membership Information" : "Membership Information";
+  if (placement.section === 'membershipInformation') {
+    const presentation = catalog.data.pages.find(row => row.key === placement.page)?.definition.membershipFollowUp;
+    if (presentation) {
+      const layout = membershipFollowUpLayout(presentation, assignedFollowUps ?? new Set([field.key]));
+      const values = catalog.data.contentValues.filter(value => value.contentKey === (layout?.title ?? presentation.title));
+      const label = values.find(value => value.siteKey === siteKey)?.value ?? values.find(value => value.scope === 'global')?.value;
+      if (typeof label === 'string') return label;
+    }
+  }
   const section = catalog.data.pageSections.find(row => row.pageKey === placement.page && row.definition.id === placement.section)?.definition;
   return section?.title ?? section?.description ?? (placement.section === "default" || placement.section === "Page" ? "Page fields" : placement.section.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, letter => letter.toUpperCase()));
 }

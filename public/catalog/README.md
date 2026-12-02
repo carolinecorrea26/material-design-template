@@ -14,7 +14,7 @@ Start with the [developer handoff guide](../../docs/handoff/README.md). Folders 
 | Configurations | `configurations/`: configurations, products, features, themes, url-parameters | Settings, products/riders, capabilities, branding and entry parameters |
 | Content | `content/content.json`, `content/emails.json` | CMS entries and values, documents and email templates |
 | Accessibility | [Reference folder](accessibility/README.md) | Existing criteria and review sources; assessment pending, no runtime tables |
-| Analytics | `analytics/analytics.json` | Analytics tags |
+| Analytics | [Global analytics events](../../requirements/global/admin/analytics-events.json) | Event specifications with retained source scope evidence |
 | Supporting relationships | `shared/shared.json` | Patterns, flags and assignments |
 | Supporting evidence | `evidence/evidence.json` | Source requirements and provenance |
 

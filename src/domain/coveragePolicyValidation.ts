@@ -69,7 +69,7 @@ export type ExecutableUnderwritingBand = UnderwritingBand & {
 
 /** Narrow only the properties checked by the supported underwriting contract. */
 export function validateUnderwritingBand(band: UnderwritingBand, siteKey: string, applicantKey: string): asserts band is ExecutableUnderwritingBand {
-  const pathways = siteKey === "waepa-gi" ? ["QD", "FUW", "GI"] : ["QD", "FUW"];
+  const pathways = ["QD", "FUW", "GI"];
   const supportedScope = band.siteKey === siteKey && band.applicantTypeKey === applicantKey;
   const unconditional = band.conditionKey === null && band.applicantClass === null && band.mortalityMorbidity === null;
   const supportedPathway = band.status === "documented" && pathways.includes(band.pathway ?? "");

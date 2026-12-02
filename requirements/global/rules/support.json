@@ -2,10 +2,26 @@
   "rules": [
     {
       "id": "inactivity-help-chat",
-      "name": "Keep help available and open it after inactivity",
+      "name": "Show and open the configured virtual assistant",
       "status": "confirmed",
-      "statement": "Show the Virtual Assistant launcher at the bottom right of every portal page using the application shell. Open it on request or once per Site per browser tab after the effective inactivity delay. When it opens automatically it leaves focus where it was. Browser interaction or returning to a hidden tab starts the delay again. Closing the panel keeps it closed until the applicant reopens it. Sites inherit the global delay and can set zero to keep the launcher manual. The assistant shows active-page help chips and separate coverage and eligibility guides from the assigned offering, association contact information for general support, specialist scheduling when a scheduling URL exists, and representative chat when chat is enabled with a destination. The application session expiry warning and deadline keep their existing behavior.",
-      "source": "User request November 26, 2026; src/app/useInactivityHelp.ts; src/components/layout/InactivityHelpChat.tsx"
+      "appliesTo": "all-pages",
+      "statement": "Sites inherit a disabled Virtual Assistant by default. When enabled for the effective Site, show its launcher with the SupportAgent icon at the bottom right of application shell pages. Open it on request or once per Site per browser tab after the effective inactivity delay. When it opens automatically it leaves focus where it was. Browser interaction or returning to a hidden tab starts the delay again. Closing the panel keeps it closed until the applicant reopens it. Sites inherit the global delay and can set zero to keep the launcher manual. The assistant shows active-page help, coverage and eligibility guides, general support, and configured scheduling and representative chat options. The application session deadline follows its own policy.",
+      "source": "User requests November 26 and December 2, 2026; src/app/useInactivityHelp.ts; src/components/layout/InactivityHelpChat.tsx"
+    },
+    {
+      "id": "support-and-tpa-phone-profiles",
+      "name": "Configure applicant support and administrator phones separately",
+      "status": "confirmed",
+      "statement": "The effective Site support profile supplies the administrator phone and optional applicant support phone. The footer uses the administrator phone. The help banner, application support panels, Receipt and email support use the assigned applicant support phone, falling back to the administrator phone when an applicant phone is unassigned. An explicit email support contact override retains its existing precedence for the shared support card.",
+      "source": "User prototype review December 2, 2026; supportProfiles definition.phone, definition.phoneDisplay and definition.helpPhone; src/data/siteSupport.ts; src/components/layout/AppFooter.tsx"
+    },
+    {
+      "id": "application-shell-feedback-and-navigation",
+      "name": "Application shell feedback and navigation",
+      "status": "confirmed",
+      "appliesTo": "all-pages",
+      "statement": "Place the cookie alert at the bottom left of the application shell and keep it clear of the assistant launcher on small screens. When the application menu is available, open it from the right at all viewport sizes, with full viewport height on small screens. Standard drawers keep their responsive behavior. Show the insurer logo during application startup and use a page skeleton while an application page submission is pending.",
+      "source": "User prototype review December 2, 2026; src/components/layout/AppShell.tsx; src/components/layout/AppMenu.tsx; src/components/feedback/PageTransitionSkeleton.tsx"
     }
   ]
 }

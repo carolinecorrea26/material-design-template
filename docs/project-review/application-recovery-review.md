@@ -291,7 +291,7 @@ Implemented for the prototype:
 
 Searched both checked-in MCR sources (`mcr.json`, workbook `04-MCR-new-version-full.xlsx`, and `mcr-v78.json`, workbook `Master Client Requirements_09_28_2026_v78 (1).xlsx`) for session expiry, timeout, and 45/90-minute rules. Neither extract specifies an applicant session duration. `src/docs/pageflows.md` names session timeout as a utility state; the component inventories describe timeout feedback as a gap. The 30-minute cookie timeout in `docs/archive/migration-continuation-2026-10-02.md` applies to administrator authentication, not the applicant form.
 
-`src/config/applicationSessionPolicy.ts` explicitly marks **45 minutes of inactivity, with a 2-minute warning**, as provisional prototype timing. Confirm both the limit and inactivity-versus-absolute-duration behavior with the application session service before production. No MCR requirement is claimed for these numbers.
+The November 17 decision confirmed **45 minutes of inactivity with a two-minute warning** as fixed global settings. It supersedes the provisional timing at this checkpoint. Resume MFA retains its separate 30-minute deadline. [Session settings](../../requirements/global/configurations/application-session.json) · [Recovery placement](recovery-state-plan.md#non-copy-configuration-review-chg-111)
 
 ## Remaining distinct states for a later page review
 

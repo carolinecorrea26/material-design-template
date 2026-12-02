@@ -137,6 +137,137 @@
   },
   "definition": {
     "id": "membership",
+    "membershipFollowUp": {
+      "title": "membership.additional.title",
+      "layouts": [
+        {
+          "whenAssigned": [
+            "ama-physician-type",
+            "ama-physician-title",
+            "ama-physician-first-name",
+            "ama-physician-last-name",
+            "ama-physician-birth-date",
+            "ama-physician-email"
+          ],
+          "title": "membership.physician.title",
+          "note": "membership.physician.note",
+          "rows": [
+            {
+              "fields": [
+                "ama-physician-type"
+              ]
+            },
+            {
+              "fields": [
+                "ama-physician-title",
+                "ama-physician-first-name",
+                "ama-physician-last-name"
+              ],
+              "columns": "120px 1fr 1fr"
+            },
+            {
+              "fields": [
+                "ama-physician-birth-date",
+                "ama-physician-email"
+              ]
+            }
+          ]
+        },
+        {
+          "whenAssigned": [
+            "waepa-attestation",
+            "waepa-declaration",
+            "waepa-employer",
+            "waepa-start-date",
+            "waepa-retired-employer",
+            "waepa-retirement-date",
+            "waepa-member-first-name",
+            "waepa-member-middle-initial",
+            "waepa-member-last-name",
+            "waepa-member-id"
+          ],
+          "rows": [
+            {
+              "fields": [
+                "waepa-attestation"
+              ],
+              "clearOnChange": [
+                "waepa-employer",
+                "waepa-start-date",
+                "waepa-retired-employer",
+                "waepa-retirement-date",
+                "waepa-member-first-name",
+                "waepa-member-middle-initial",
+                "waepa-member-last-name",
+                "waepa-member-id"
+              ]
+            },
+            {
+              "fields": [
+                "waepa-employer",
+                "waepa-start-date"
+              ],
+              "requireAll": true
+            },
+            {
+              "fields": [
+                "waepa-retired-employer",
+                "waepa-retirement-date"
+              ],
+              "requireAll": true
+            },
+            {
+              "fields": [
+                "waepa-member-first-name",
+                "waepa-member-middle-initial",
+                "waepa-member-last-name"
+              ],
+              "columns": "1fr 100px 1fr",
+              "whenVisible": "waepa-member-id",
+              "notice": {
+                "field": "waepa-attestation",
+                "content": {
+                  "spouse-associate": "membership.associate-notices.spouse",
+                  "child-associate": "membership.associate-notices.child",
+                  "parent-associate": "membership.associate-notices.other",
+                  "sibling-associate": "membership.associate-notices.other"
+                }
+              }
+            },
+            {
+              "fields": [
+                "waepa-member-id"
+              ]
+            },
+            {
+              "fields": [
+                "active-military"
+              ]
+            },
+            {
+              "remaining": true
+            },
+            {
+              "fields": [
+                "waepa-declaration"
+              ]
+            }
+          ],
+          "clearOnMembershipChange": {
+            "waepa-attestation": "",
+            "waepa-employer": "",
+            "waepa-start-date": "",
+            "waepa-retired-employer": "",
+            "waepa-retirement-date": "",
+            "waepa-member-first-name": "",
+            "waepa-member-middle-initial": "",
+            "waepa-member-last-name": "",
+            "waepa-member-id": "",
+            "waepa-declaration": false
+          }
+        }
+      ]
+    },
     "path": "/membership",
     "type": "form",
     "groupId": "get-started",

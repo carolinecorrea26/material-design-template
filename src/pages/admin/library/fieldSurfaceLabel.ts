@@ -3,11 +3,12 @@ import { libraryApplicantLabel, libraryApplicantText } from "./libraryApplicants
 import { storedSectionLabel } from "./storedLibraryModel";
 
 /** Follow configured section descriptions, applicant ownership and nesting. */
-export function fieldSurfaceLabel(catalog: LibraryCatalog, pageId: string, sectionId: string, fieldKey: string): string {
+export function fieldSurfaceLabel(catalog: LibraryCatalog, pageId: string, sectionId: string, fieldKey: string, siteKey = 'all', assignedFollowUps?: ReadonlySet<string>): string {
   const sections = catalog.data.pageSections.filter(row => row.pageKey === pageId).sort((a, b) => a.position - b.position);
   const index = sections.findIndex(row => row.definition.id === sectionId);
   const section = sections[index]?.definition;
   const page = catalog.data.pages.find(page => page.key === pageId)?.definition.displayName ?? pageId;
+  const sectionLabel = storedSectionLabel(catalog, { key: fieldKey, placements: [{ page: pageId, section: sectionId, order: 0, collection: "" }] } as Parameters<typeof storedSectionLabel>[1], siteKey, assignedFollowUps);
   if (section?.applicant) {
     const applicant = libraryApplicantLabel(section.applicant) ?? section.applicant;
     // A conditional group without its own heading belongs to the preceding
@@ -17,10 +18,9 @@ export function fieldSurfaceLabel(catalog: LibraryCatalog, pageId: string, secti
       : undefined;
     const title = section.title && !libraryApplicantLabel(section.title) ? section.title : undefined;
     const parentTitle = parent?.title && !libraryApplicantLabel(parent.title) ? parent.title : undefined;
-    const label = section.description ?? title ?? parent?.description ?? parentTitle;
+    const label = sectionId === 'membershipInformation' ? sectionLabel : section.description ?? title ?? parent?.description ?? parentTitle;
     if (label && libraryApplicantText(label) !== applicant) return `${page} page · ${applicant} · ${libraryApplicantText(label)}`;
     return `${page} page · ${applicant}`;
   }
-  const label = storedSectionLabel(catalog, { key: fieldKey, placements: [{ page: pageId, section: sectionId, order: 0, collection: "" }] } as Parameters<typeof storedSectionLabel>[1]);
-  return `${page} page${label === "Page fields" ? "" : ` · ${libraryApplicantText(label)}`}`;
+  return `${page} page${sectionLabel === "Page fields" ? "" : ` · ${libraryApplicantText(sectionLabel)}`}`;
 }

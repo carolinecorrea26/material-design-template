@@ -1,3 +1,4 @@
+import { membershipFollowUpLayout, type MembershipFollowUpLayout, type MembershipFollowUpPresentation } from '../src/domain/membershipFollowUpPresentation';
 import FormFieldDefinitions from '../src/components/forms/FormFieldDefinitions';
 import { useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
@@ -22,6 +23,7 @@ type Props = {
   children: (props: Pick<FormRouteRenderProps, "control" | "errors" | "setValue" | "allFields"> & {
     values: ApplicationFormValues;
     client: ClientConfig;
+    followUp: { presentation: MembershipFollowUpPresentation; layout?: MembershipFollowUpLayout; content: PrototypeLibrary['site']['configuration']['content'] };
     componentFields: (type: string) => FieldDefinition[];
     associationResolution: ReturnType<typeof resolveActiveAssociationFromApplication>;
   }) => ReactNode;
@@ -47,9 +49,16 @@ function MembershipForm({ initialValues = {}, children, fixture }: Omit<Props, '
     const ids = section?.definition.value.fieldIds ?? page.sections.flatMap(section => find(section.definition.value.composition ?? []));
     return ids.flatMap(id => allFields.filter(field => field.id === id));
   };
+  const presentation = fixture.pages.find(page => page.key === 'membership')?.definition.membershipFollowUp;
+  if (!presentation) throw new Error('Missing fresh-start Membership follow-up presentation');
+  const followUp = {
+    presentation,
+    layout: membershipFollowUpLayout(presentation, new Set(allFields.map(field => field.id))),
+    content: fixture.site.configuration.content,
+  };
   return (
     <FormFieldDefinitions fields={allFields}><Box component="form" noValidate onSubmit={form.handleSubmit(() => setValidated(true), () => setValidated(false))} sx={{ width: "100%", maxWidth: 640, mx: "auto", p: { xs: 2, sm: 4 } }}>
-      {children({ control: form.control, errors: form.formState.errors, setValue: form.setValue, allFields, componentFields, values, client, associationResolution })}
+      {children({ control: form.control, errors: form.formState.errors, setValue: form.setValue, allFields, componentFields, values, client, associationResolution, followUp })}
       <Button type="submit" variant="outlined" sx={{ mt: 3 }}>Check required fields</Button>
       <Typography role="status" variant="body2" sx={{ mt: 1 }}>{validated ? "Required fields are complete." : ""}</Typography>
     </Box></FormFieldDefinitions>

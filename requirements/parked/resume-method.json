@@ -32,6 +32,7 @@
     }
   ],
   "definition": {
+    "shellVariant": "resumeEmailCode",
     "id": "resume-method",
     "path": "/resume-method",
     "type": "resume",

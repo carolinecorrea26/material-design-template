@@ -30,7 +30,7 @@ type AppMenuProps = {
 
 export default function AppMenu({ open, onClose, client }: AppMenuProps) {
   return (
-    <AppDrawer open={open} onClose={onClose} title="Menu" closeLabel="Close application navigation menu">
+    <AppDrawer open={open} onClose={onClose} title="Menu" closeLabel="Close application navigation menu" mobilePresentation="side-panel">
       <AppMenuContent onClose={onClose} client={client} />
     </AppDrawer>
   );

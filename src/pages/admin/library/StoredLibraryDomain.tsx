@@ -36,6 +36,8 @@ function StoredDatasetDomain({ domain, siteKey }: { domain: string; siteKey: str
   const changeDataset = (next: string) => setSearch(previous => { const params = new URLSearchParams(); params.set("site", previous.get("site") ?? "all"); params.set("dataset", next); return params; });
   const collection = childCollection(catalog, siteKey);
   const fields = storedFieldRows(catalog, siteKey);
+  const assignedFollowUps = siteKey === 'all' ? undefined : new Set(fields.filter(field =>
+    field.placements.some(placement => placement.page === 'membership' && placement.section === 'membershipInformation')).map(field => field.key));
   const rows: StoredRow[] = table === "fields" ? fields : storedLibraryRows(catalog, table, siteKey);
   const pageGroups = new Map(table === "pages" ? rows.map(row => [String(row.key), storedPageFieldGroups(catalog, siteKey, String(row.key), fields, collection)] as const) : []);
   const recordLabel = (row: StoredRow) => table === "pages" ? getSiteDetailsPageLabel(String(row.key) as PageId) : text((row.definition as Record<string, unknown>)?.label ?? (row.definition as Record<string, unknown>)?.name ?? (row.definition as Record<string, unknown>)?.rule ?? row.name ?? row.key ?? row.id);
@@ -54,8 +56,8 @@ function StoredDatasetDomain({ domain, siteKey }: { domain: string; siteKey: str
     columns.push({ id: "section", label: "Section / collection", value: row => {
       const field = row as StoredFieldRow;
       const placement = field.placements[0];
-      return `${storedSectionLabel(catalog, field)}${placement?.collection ? ` · ${placement.collection}[].${String(row.key).replace(/^child-/, "").replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase())}` : ""}`;
-    }, filter: true, filterValues: row => [storedSectionLabel(catalog, row as StoredFieldRow)] });
+      return `${storedSectionLabel(catalog, field, siteKey, assignedFollowUps)}${placement?.collection ? ` · ${placement.collection}[].${String(row.key).replace(/^child-/, "").replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase())}` : ""}`;
+    }, filter: true, filterValues: row => [storedSectionLabel(catalog, row as StoredFieldRow, siteKey, assignedFollowUps)] });
     columns.push({ id: "visibility", label: "When shown", width: 280, value: row => storedFieldVisibility(catalog, row as StoredFieldRow, fields) });
     columns.push({ id: "input", label: "Input", value: row => text((row.definition as Record<string, unknown>).inputType), filter: true, tag: true }, { id: "required", label: "Required", width: 100, value: row => fieldRequirednessLabel(row.definition as FieldDefinition), filter: true, tag: true });
   } else {

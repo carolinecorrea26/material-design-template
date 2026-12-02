@@ -4,7 +4,7 @@ import Example from '../../../.storybook/CompanyRecordExample';
 import { openOverlay } from '../../../.storybook/previewInteractions';
 
 const meta = { id: 'forms-dynamiclist', title: 'Components/Feedback and overlays/Dialogs and drawers/Application dialogs/Repeated records',
-  component: DynamicList, parameters: { standalone: true, layout: 'padded' },
+  component: DynamicList, parameters: { layout: 'padded' },
 } satisfies Meta<typeof DynamicList>;
 export default meta;
 export const AddRecord: StoryObj = { render: () => <Example />, play: openOverlay('Add Company') };

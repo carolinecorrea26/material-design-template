@@ -12,10 +12,11 @@ export async function templateSourceWrites(changes, readDocument) {
   for (const edit of changes) {
     const definition = templateProperty(edit.property);
     if (!definition || (edit.site !== null && (!definition.siteOverride || !/^[a-z][a-z0-9-]*$/.test(edit.site)))) throw new Error('Unsupported release property or scope.');
-    const path = edit.site === null ? definition.source : templateAssignmentPath(edit.site);
+    const path = edit.site === null ? definition.source : templateAssignmentPath(edit.site, definition);
     if (!files.has(path)) {
       const original = await readDocument(path);
-      files.set(path, { original, document: original === null ? { page: 'contact' } : JSON.parse(original) });
+      if (original === null && edit.site === null) throw new Error(`Missing global requirement source: ${path}`);
+      files.set(path, { original, document: original === null ? { page: definition.sitePage } : JSON.parse(original) });
     }
     const file = files.get(path);
     if (templateSourceValue(file.document, edit) !== edit.previous) throw new Error('A requirement changed since staging. Review the current source before publishing.');

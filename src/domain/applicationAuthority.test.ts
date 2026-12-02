@@ -11,6 +11,7 @@ import { applicantPortfolioProducts } from './portfolioHealthParticipation';
 import { coverageLifeMaximumError } from './coverageSubmitValidation';
 import { freshStartSource } from './freshStartCatalog';
 import { selectedApplicationApplicants } from './applicantParticipation';
+import { requirementText } from './requirementContent';
 
 const data = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data;
 const base = { membership: 'yes', 'birth-date': '1990-01-01', 'spouse-birth-date': '1940-01-01', 'state-province': 'NY', gender: 'male', smoker: 'no' };
@@ -33,7 +34,7 @@ it('rejects a selected product with no remaining active applicants and ignores s
   const library = load();
   const values = { ...base, dependents: [], coverageSelections: ['li-10yr'], productApplicants: { 'li-10yr': ['spouse'], 'li-20yr': ['member'] }, coverageAmounts: { 'li-10yr:spouse': 100000, 'li-20yr:member': 100000 } };
   expect(selectedApplicationApplicants(values, library.products)).toEqual({ 'li-10yr': [] });
-  expect(validateCoverageSubmission(library.products, values)).toContain('select an applicant');
+  expect(validateCoverageSubmission(library.products, values)).toBe(requirementText('coverage.error.select-applicant'));
   expect(applicationUnderwritingContext(library.site, 'li-10yr', 'member', values).portfolio).toEqual([]);
 });
 
@@ -42,7 +43,7 @@ it('keeps missing-map defaults distinct from explicitly empty elections across a
   const values = { ...base, dependents: [], coverageSelections: ['li-10yr'], coverageAmounts: { 'li-10yr:member': 100000 } };
   expect(validateCoverageSubmission(library.products, values)).toBeUndefined();
   expect(applicantPortfolioProducts(library.site, 'member', values)).toEqual(['li-10yr']);
-  expect(validateCoverageSubmission(library.products, { ...values, productApplicants: { 'li-10yr': [] } })).toContain('select an applicant');
+  expect(validateCoverageSubmission(library.products, { ...values, productApplicants: { 'li-10yr': [] } })).toBe(requirementText('coverage.error.select-applicant'));
 });
 
 it('enforces the same effective Life ceiling at Coverage and final Review checkpoints', () => {
@@ -57,11 +58,12 @@ it('enforces the same effective Life ceiling at Coverage and final Review checkp
   expect(validateCoverageSubmission(library.products, { ...values, coverageAmounts: { 'li-10yr:member': 1500000, 'li-20yr:member': 1000000 } })).toBeUndefined();
 });
 
-it('enforces the joint-election submit rule at both checkpoints without counting a removed spouse', () => {
+it('keeps the ASCE Disability spouse note informational at both checkpoints', () => {
   const library = load();
   const values = { ...base, 'spouse-birth-date': '1990-01-01', dependents: ['spouse'], 'hours-worked-per-week': 40, 'spouse-hours-worked-per-week': 40, 'average-monthly-income': 10000, 'spouse-average-monthly-income': 1000, 'self-employed-under-one-year': 'no', coverageSelections: ['di-ltd'], productApplicants: { 'di-ltd': ['member', 'spouse'] }, coverageAmounts: { 'di-ltd:member': 300, 'di-ltd:spouse': 500 } };
-  for (const options of [undefined, { deferProfileUnderwriting: true }]) expect(validateCoverageSubmission(library.products, values, options)).toContain('$600');
+  for (const options of [undefined, { deferProfileUnderwriting: true }]) expect(validateCoverageSubmission(library.products, values, options)).toBeUndefined();
   expect(validateCoverageSubmission(library.products, { ...values, dependents: [] })).toBeUndefined();
+  expect(validateCoverageSubmission(library.products, { ...values, productApplicants: { 'di-ltd': ['spouse'] } })).toBeUndefined();
 });
 
 it('blocks only definitive whole-offering ineligibility and uses the effective support contact', () => {

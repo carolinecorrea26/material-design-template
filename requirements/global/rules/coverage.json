@@ -30,10 +30,10 @@
     },
     {
       "id": "coverage-product-copy-and-verified-spouse-cap",
-      "name": "Shared product wording and verified member/spouse caps",
+      "name": "Shared product wording and member/spouse caps",
       "status": "confirmed",
-      "statement": "Product definitions declare shared presentation slots for names, descriptions, separate bold description notices and applicant-specific notes. Effective Sites assign their wording through product presentation, reused by Coverage, quotes, offering overviews and Library. A dependent policy may enable memberCapRequiresVerifiedCoverage alongside memberCapMultiplier for spouse coverage. Only positive TPA-verified matching member coverage activates this cap; without it, display configured applicant guidance without applying that cap. When active, compare each person’s verified existing plus currently selected requested amount for the same product. Existing spouse coverage consumes capacity; never borrow another product’s member coverage. Choices and validation use the same result, and unselected/removed amounts do not participate. Source definitions and rules are global; effective values belong to Sites.",
-      "source": "User Coverage confirmation November 17, 2026; src/domain/dependentPolicy.ts; src/domain/prototypeCoverageDecision.ts; src/domain/coverageHousehold.ts; requirements/global/products.json; requirements/parked/sites/asce/products.json"
+      "statement": "Product definitions declare shared slots for marketing descriptions, informational product alerts and applicant-specific notes. Coverage product cards reserve alerts for informational content. Eligibility and election feedback follows page validation. An effective spouse cap can compare the requested and verified existing totals for the same product. A policy explicitly requiring verified member coverage only activates its cap when positive matching member coverage is verified. The same cap applies to choices and validation. Removed or unselected elections are excluded. Product card estimates use the primary theme color.",
+      "source": "User prototype review December 2, 2026; src/domain/dependentPolicy.ts; src/domain/prototypeCoverageDecision.ts; src/domain/coverageHousehold.ts; requirements/global/products.json; requirements/parked/sites/asce/products.json"
     },
     {
       "id": "coverage-rider-controls-after-selection",

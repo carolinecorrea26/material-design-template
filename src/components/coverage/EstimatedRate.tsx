@@ -7,7 +7,7 @@ import { rateDisplayForAmount, type RateDisplayState } from '../../domain/rateDi
 import ReferenceRateTableLink from './ReferenceRateTableLink';
 
 export type EstimatedRateProps = Omit<TypographyProps, 'children' | 'display'> & {
-  /** Product and summary prices use 1rem, bold, normal text color. The summary total supplies primary emphasis; inline inherits its context. */
+  /** Product prices use the primary theme color. Summary prices and inline rates keep their surrounding text treatment. */
   appearance?: 'inline' | 'product' | 'summary';
   amount?: number;
   display?: RateDisplayState;
@@ -22,7 +22,7 @@ export default function EstimatedRate({ appearance = 'product', amount = NaN, di
   const state = requested.status === 'available' ? rateDisplayForAmount(requested.amount) : requested;
   if (state.status === 'hidden') return null;
   if (state.status === 'reference-table') return <ReferenceRateTableLink table={state.table} />;
-  const priceSx = appearance === 'inline' ? {} : { color: 'text.primary', fontWeight: 'fontWeightBold' };
+  const priceSx = appearance === 'inline' ? {} : { color: appearance === 'product' ? 'primary.main' : 'text.primary', fontWeight: 'fontWeightBold' };
   const withLabel = (content: ReactNode) => label ? <Box component="span" sx={{ display: 'inline-flex', alignItems: 'baseline', flexWrap: 'wrap', columnGap: 0.5 }}><Typography component="span" variant="caption" color="text.secondary">{label}</Typography>{content}</Box> : content;
   if (state.status === 'unavailable') return withLabel(<Typography component="span" variant="body2" color="text.secondary" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}><InfoRoundedIcon aria-hidden="true" sx={{ fontSize: 16, flexShrink: 0 }} />{requirementText("coverage.estimated-rate.estimate-unavailable")}</Typography>);
   if (state.status === 'needs-information') return null;

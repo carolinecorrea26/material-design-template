@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
+import { getPrototypeLibrary, installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { resolveSiteSupportContact, resolveApplicationSupportReference } from './siteSupport';
 import { buildContent } from '../content';
 import SiteSupport from '../components/layout/SiteSupport';
+import ClientHelpBanner from '../components/layout/ClientHelpBanner';
+import AppFooter from '../components/layout/AppFooter';
 import { readMockEmailPreviews } from '../utils/mockEmail';
 import { rememberSavedApplication } from '../services/applicantSaveService';
 import { emailTemplateRows } from '../components/docs/emailTemplateRows';
@@ -33,6 +35,20 @@ it.each(['asce'])('uses the same Site administrator and contact in %s pages and 
     expect(email).toBeDefined();
     expect(new DOMParser().parseFromString(email!.html, 'text/html').body.textContent).toContain(contact.name);
   }
+});
+it('projects the separate ASCE applicant and administrator phone numbers', () => {
+  const client = getPrototypeLibrary('asce')!.client;
+  for (const html of [
+    renderToStaticMarkup(<ClientHelpBanner client={client} />),
+    renderToStaticMarkup(<SiteSupport confirmationId="CONF-12345678" />),
+    ...readMockEmailPreviews('asce').filter(email => email.html.includes('data-component="site-support"')).map(email => email.html),
+  ]) {
+    const document = new DOMParser().parseFromString(html, 'text/html');
+    expect(document.querySelector('a[href="tel:8885547255"]')?.textContent).toContain('(888) 554-7255');
+    expect(document.querySelector('a[href="tel:8006502723"]')).toBeNull();
+  }
+  const footer = new DOMParser().parseFromString(renderToStaticMarkup(<AppFooter client={client} />), 'text/html');
+  expect(footer.querySelector('a[href="tel:8006502723"]')?.textContent).toBe('(800) 650-2723');
 });
 it('keeps email-only hiding separate from required site support and respects captured overrides', () => {
   window.history.replaceState(null, '', '/?site=asce');

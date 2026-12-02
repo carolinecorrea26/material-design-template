@@ -37,7 +37,7 @@ it.each(['prototype', 'storybook'] as const)('uses the 10k Term Life minimum for
   installPrototypeLibrary(current);
   const product = current.products.find(product => product.id === 'li-term')!;
   for (const applicant of ['member', 'spouse'] as const) {
-    const values = { ...base, ...verified, coverageSelections: ['li-term'], productApplicants: { 'li-term': [applicant] }, coverageAmounts: { [`li-term:${applicant}`]: 10000 } };
+    const values = { ...base, ...verified, coverageSelections: ['li-term'], productApplicants: { 'li-term': applicant === 'spouse' ? ['member', 'spouse'] : ['member'] }, coverageAmounts: { 'li-term:member': 10000, [`li-term:${applicant}`]: 10000 } };
     const amount = verifiedPortfolioAmount(current.client, values, applicant, [product.id]);
     expect(amount).toBeGreaterThan(0);
     expect(resolveApplicationCoverage(product, applicant, values, current.products).amounts[0]).toBe(10000);
@@ -68,27 +68,28 @@ it('keeps the 10k minimum without TPA while verified portfolio amounts remain pr
 });
 it.each(['member', 'spouse'] as const)('uses only this applicant’s verified existing plus requested Term Life for CIR: %s', applicant => {
   const product = library.products.find(product => product.id === 'li-term')!, rider = product.riders![0];
-  const values = { ...base, ...verified, coverageSelections: ['li-term'], productApplicants: { 'li-term': [applicant] }, coverageAmounts: { [`li-term:${applicant}`]: 50000 }, coverageRiders: { [`li-term:${rider.id}:${applicant}`]: true }, coverageRiderAmounts: { [`li-term:${rider.id}:${applicant}`]: applicant === 'member' ? 300000 : 150000 } };
+  const values = { ...base, ...verified, coverageSelections: ['li-term'], productApplicants: { 'li-term': ['member', ...(applicant === 'spouse' ? ['spouse'] : [])] }, coverageAmounts: { 'li-term:member': 50000, [`li-term:${applicant}`]: 50000 }, coverageRiders: { [`li-term:${rider.id}:${applicant}`]: true }, coverageRiderAmounts: { [`li-term:${rider.id}:${applicant}`]: applicant === 'member' ? 300000 : 150000 } };
   expect(applicationRiderOptions(product, rider, applicant, values).choices.at(-1)).toBe(applicant === 'member' ? 300000 : 150000);
   expect(validateApplicationCoverages(library.products, values, { deferProfileUnderwriting: true })).toBeUndefined();
-  expect(applicationRiderOptions(product, rider, applicant, { ...values, 'tpa-verified': false }).available).toBe(false);
+  expect(applicationRiderOptions(product, rider, applicant, { ...values, 'tpa-verified': false }).available).toBe(applicant === 'spouse');
   expect(validateApplicationCoverages(library.products, { ...values, 'tpa-verified': false }, { deferProfileUnderwriting: true })).toContain('select an available rider amount');
 });
-it.each(['member', 'spouse'] as const)('requires 100k supporting Term Life for CIR and retains the %s rider minimum', applicant => {
+it.each([['member', 100000], ['spouse', 50000]] as const)('uses the confirmed %s minimum supporting Term Life for CIR', (applicant, minimum) => {
   const policy = library.site.configuration.products.find(product => product.productKey === 'li-term')!.selectionPolicies[0].value;
   if (!isSelectionPolicy(policy)) throw new Error('Invalid test policy');
   const rider = policy.riders[0];
-  for (const [requested, existing, allowed] of [[90000, 0, false], [100000, 0, true], [10000, 80000, false], [10000, 90000, true]] as const) {
+  for (const [requested, existing, allowed] of [[minimum - 10000, 0, false], [minimum, 0, true], [10000, minimum - 20000, false], [10000, minimum - 10000, true]] as const) {
     const result = reconcileCoverageSelection(policy, { mode: 'new', applicantKey: applicant, baseAmount: requested, verifiedExistingAmount: existing, ageYears: 35, jurisdiction: 'US-VA' }, { riders: [rider.key], riderAmounts: {} });
     expect(result.election.riders.includes(rider.key), `${requested}+${existing}`).toBe(allowed);
     if (allowed) expect(result.election.riderAmounts[rider.key]).toBe(applicant === 'member' ? 50000 : 25000);
   }
 });
-it.each(['li-term', 'li-10yr', 'li-20yr'])('caps total spouse coverage only with verified matching member coverage: %s', product => {
+it.each(['li-term', 'li-10yr', 'li-20yr'])('caps total spouse coverage for the same product with or without verified coverage: %s', product => {
   const facts = { amount: 150000, verifiedMemberAmount: 100000, verifiedExistingAmount: 50000, baseAmounts: { member: 200000, spouse: 200000 } };
   expect(resolveDependentCoverage(library.site, product, 'spouse', facts)).toMatchObject({ allowed: true, maximum: 150000 });
   expect(resolveDependentCoverage(library.site, product, 'spouse', { ...facts, amount: 160000 })).toMatchObject({ allowed: false, maximum: 150000 });
-  expect(resolveDependentCoverage(library.site, product, 'spouse', { ...facts, verifiedMemberAmount: 0, amount: 300000, baseAmounts: { member: 0 } })).toMatchObject({ allowed: true, maximum: null });
+  expect(resolveDependentCoverage(library.site, product, 'spouse', { ...facts, mode: 'increase', amount: 160000 })).toMatchObject({ allowed: true, maximum: 200000 });
+  expect(resolveDependentCoverage(library.site, product, 'spouse', { ...facts, verifiedMemberAmount: 0, amount: 300000, baseAmounts: { member: 200000 } })).toMatchObject({ allowed: false, maximum: 150000 });
   expect(resolveDependentCoverage(library.site, product, 'spouse', { ...facts, verifiedExistingAmount: 200000 })).toMatchObject({ allowed: false, maximum: 0 });
   const policy = library.site.configuration.products.find(row => row.productKey === product)!.dependentPolicies[0].value;
   expect(isDependentPolicy(policy)).toBe(true);
@@ -100,11 +101,11 @@ it('uses verified same-policy totals in the real Coverage choices and validation
   expect(resolveApplicationCoverage(term, 'spouse', values, library.products).amounts.at(-1)).toBe(250000);
   expect(validateApplicationCoverages(library.products, values, { deferProfileUnderwriting: true })).toBeUndefined();
   expect(validateApplicationCoverages(library.products, { ...values, coverageAmounts: { ...values.coverageAmounts, 'li-term:spouse': 260000 } }, { deferProfileUnderwriting: true })).toBeDefined();
-  expect(resolveApplicationCoverage(term, 'spouse', { ...values, 'tpa-verified': false }, library.products).amounts).toContain(500000);
+  expect(resolveApplicationCoverage(term, 'spouse', { ...values, 'tpa-verified': false }, library.products).amounts.at(-1)).toBe(100000);
   const level = library.products.find(product => product.id === 'li-10yr')!;
   const levelValues = { ...base, ...verified, coverageSelections: ['li-10yr'], productApplicants: { 'li-10yr': ['spouse'] }, coverageAmounts: { 'li-10yr:spouse': 500000 } };
-  expect(validateApplicationCoverages(library.products, levelValues, { deferProfileUnderwriting: true })).toBeUndefined();
-  expect(resolveApplicationCoverage(level, 'spouse', levelValues, library.products).amounts).toContain(500000);
+  expect(validateApplicationCoverages(library.products, levelValues, { deferProfileUnderwriting: true })).toBeDefined();
+  expect(resolveApplicationCoverage(level, 'spouse', levelValues, library.products).amounts).toEqual([]);
 });
 it('preselects all offered base products and participating applicants once, without adding riders', () => {
   const values = { ...base, coverageEntryScope: { preselect: 'TRUE' } };

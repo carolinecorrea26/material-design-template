@@ -18,6 +18,7 @@ const storybook = {
   url: 'https://material-design-template-storybook.netlify.app', context: 'production',
 };
 const targets = [portal, storybook];
+const staticTargets = targets.map(target => ({ ...target, url: `https://redesignv7--${target.name}.netlify.app` }));
 const catalogPath = 'catalog/portal.json';
 const catalogText = await readFile(new URL(`../public/${catalogPath}`, import.meta.url), 'utf8');
 const hash = digest(catalogText);
@@ -102,6 +103,15 @@ async function fetchArtifact(target, path) {
 
 async function staticHash(target) {
   return digest(Buffer.from(await (await fetchArtifact(target, catalogPath)).arrayBuffer()));
+}
+
+async function verifyStaticPair() {
+  for (const target of staticTargets) {
+    if (await staticHash(target) !== hash) {
+      throw new Error(`${target.url} does not match the catalog in this checkout.`);
+    }
+  }
+  console.log(`Redesignv7 prototype and Storybook match catalog ${hash}.`);
 }
 
 function preflight() {
@@ -269,11 +279,14 @@ try {
     case 'verify':
       await verifyRelease(assertReleaseCheckout());
       break;
+    case 'verify-static':
+      await verifyStaticPair();
+      break;
     case 'publish':
       await publish();
       break;
     default:
-      throw new Error('Expected db-status, db-check, check-artifacts, verify, publish, editor-dev, editor-local or editor-hosted.');
+      throw new Error('Expected db-status, db-check, check-artifacts, verify, verify-static, publish, editor-dev, editor-local or editor-hosted.');
   }
 } catch (error) {
   console.error(error.message);

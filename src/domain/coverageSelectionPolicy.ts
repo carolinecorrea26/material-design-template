@@ -12,6 +12,7 @@ export type SelectionPolicy = {
     key: string; applicants: string[]; included: boolean;
     baseAmountSource?: "requested-and-verified-existing";
     minimumBase: number; maximumBase?: number; maximumAge: number | null;
+    minimumBaseByApplicant?: Record<string, number>;
     requires: string[]; incompatible: string[];
     amount: RiderAmount;
     amountByApplicant?: Record<string, RiderAmount>;
@@ -42,6 +43,9 @@ export function isSelectionPolicy(v: unknown): v is SelectionPolicy {
   for (const r of v.riders) {
     if (!object(r) || typeof r.key !== "string" || !r.key || keys.has(r.key) || !strings(r.applicants) || !r.applicants.length || typeof r.included !== "boolean" || !finite(r.minimumBase) || r.maximumBase !== undefined && (!finite(r.maximumBase) || r.maximumBase < r.minimumBase) || r.maximumAge !== null && (!finite(r.maximumAge) || !Number.isInteger(r.maximumAge)) || !strings(r.requires) || !strings(r.incompatible) || !strings(r.excludedJurisdictions) || !object(r.amount)) return false;
     if (r.baseAmountSource !== undefined && r.baseAmountSource !== "requested-and-verified-existing") return false;
+    if (r.minimumBaseByApplicant !== undefined && (!object(r.minimumBaseByApplicant)
+      || Object.entries(r.minimumBaseByApplicant).some(([key, amount]) => !(r.applicants as string[]).includes(key)
+        || !finite(amount) || (finite(r.maximumBase) && amount > r.maximumBase)))) return false;
     keys.add(r.key);
     if (!validAmount(r.amount) || r.amountByApplicant !== undefined && (!object(r.amountByApplicant) || !Object.entries(r.amountByApplicant).every(([key, a]) => (r.applicants as string[]).includes(key) && validAmount(a)))) return false;
     if (r.minimumAge !== undefined && (!finite(r.minimumAge) || !Number.isInteger(r.minimumAge) || r.maximumAge !== null && r.minimumAge > Number(r.maximumAge))) return false;
@@ -99,7 +103,8 @@ export function reconcileCoverageSelection(policy: SelectionPolicy, facts: Selec
   const eligible = policy.riders.filter(r => {
     const base = supportingBase(r);
     if (!r.applicants.includes(facts.applicantKey)) return false;
-    if (!finite(base) || base < r.minimumBase || r.maximumBase !== undefined && base > r.maximumBase) return false;
+    const minimum = r.minimumBaseByApplicant?.[facts.applicantKey] ?? r.minimumBase;
+    if (!finite(base) || base < minimum || r.maximumBase !== undefined && base > r.maximumBase) return false;
     // Quotes use the elected base and rider dependencies, without enforcing
     // eligibility facts that belong to the application.
     if (options?.purpose !== "quote") {

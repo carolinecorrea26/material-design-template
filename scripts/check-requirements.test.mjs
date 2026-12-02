@@ -8,6 +8,25 @@ import { spawnSync } from 'node:child_process';
 
 const script = path.resolve('scripts/check-requirements.mjs');
 
+test('rejects a dependent policy missing its applicability status', () => withRequirements(dir => {
+  const file = path.join(dir, 'requirements/parked/sites/avmalifetrustgrad/products.json');
+  const document = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const policy = document.catalog.configurationValues.find(row => row.configurationKey === 'template.li-10yr.reviewed-dependent-policy');
+  const original = structuredClone(policy.value);
+  for (const invalidate of [
+    value => { delete value.provisional; },
+    value => { value.rules[0].applicantKey = ['child']; },
+    value => { value.rules[0].requires.mode = ['selected']; },
+  ]) {
+    policy.value = structuredClone(original);
+    invalidate(policy.value);
+    fs.writeFileSync(file, JSON.stringify(document));
+    const result = check(dir);
+    assert.equal(result.status, 1);
+    assert.match(result.output, /Expected one valid dependent policy for li-10yr/);
+  }
+}));
+
 test('accepts documented content usages and rejects unknown inventory keys', () => withRequirements(dir => {
   assert.equal(check(dir).status, 0);
   const file = path.join(dir, 'requirements/global/content-inventory.json');
@@ -364,7 +383,7 @@ test('one shared address rule is reviewed from Home and Eligibility without dupl
     assert.match(result.output, /state-province-from-postal-code \[confirmed\]/);
     if (page === 'eligibility') {
       assert.doesNotMatch(result.output, /home-quote-entry-handoff/);
-      assert.match(result.output, /page-validation-callback \[draft\]/);
+      assert.match(result.output, /page-validation-callback \[confirmed\]/);
     }
   }
   const homeRules = JSON.parse(fs.readFileSync(path.join(dir, 'requirements/global/rules/home.json'), 'utf8')).rules;
@@ -543,8 +562,8 @@ test('eligible-state settings are reusable across application and quote entry', 
   for (const page of ['home', 'eligibility', 'contact']) {
     const result = check(dir, '--page', page);
     assert.equal(result.status, 0, result.output);
-    assert.match(result.output, /eligible-states-only \[draft\]/);
-    assert.match(result.output, /eligible-states \[draft\]/);
+    assert.match(result.output, /eligible-states-only \[confirmed\]/);
+    assert.match(result.output, /eligible-states \[confirmed\]/);
     assert.match(result.output, /eligible-state-options \[confirmed\]/);
     assert.match(result.output, /filtered by eligible state codes/);
   }

@@ -35,7 +35,7 @@ export const Selected: StoryObj = {
 
 export const SharedTitle: StoryObj = {
   render: () => <Stack spacing={2} sx={{ maxWidth: 440 }}>
-    <ProductCard productName="Term Life Insurance" quickDecision brochureUrl="/" description="Coverage and quote examples can include a description and brochure link." descriptionNotice="A configured product notice appears in bold on its own line.">
+    <ProductCard productName="Term Life Insurance" quickDecision brochureUrl="/" description="Coverage and quote examples can include a description and brochure link." descriptionNotice="A configured product notice appears in an informational alert.">
       <Typography variant="body2">Coverage controls appear here.</Typography>
     </ProductCard>
     <ProductCard productName="Term Life Insurance" quickDecision>

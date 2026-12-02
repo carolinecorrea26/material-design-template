@@ -25,6 +25,12 @@ export function getCoverageOfferingRanges(product: CoverageDefinition) {
 export const defaultCategoryOrder = presentationConfiguration.configurations.find(row => row.id === "category-order")!.default as CoverageCategoryId[];
 const defaultProductOrder = presentationConfiguration.configurations.find(row => row.id === "product-order")!.default as string[];
 
+/** A zero placeholder is not a benefit. A standalone rider is a separate choice. */
+export function singleCoverageAmount(choices: readonly number[], hasAlternative = false): number | undefined {
+  const amounts = new Set(choices.filter(amount => amount > 0));
+  return !hasAlternative && amounts.size === 1 ? amounts.values().next().value : undefined;
+}
+
 /** Presentation controls operate only on already policy-filtered amounts. */
 export function getCoverageAmountControl(product: CoverageDefinition, applicant: CoverageApplicantId, available: number[], config: ClientCoverages, entry: unknown) {
   const setting = (id: string, property: keyof NonNullable<ClientCoverages["amountSelection"]>) =>

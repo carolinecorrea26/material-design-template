@@ -15,6 +15,7 @@
     }
   ],
   "definition": {
+    "shellVariant": "advisorSend",
     "id": "advisor-send-confirmation",
     "path": "/advisor-send-confirmation",
     "type": "form",

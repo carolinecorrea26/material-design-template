@@ -3,6 +3,7 @@ import { getHostingAssociationForSite, getEffectiveSiteConfig, getTpaForAssociat
 import type { SiteId } from '../domain/sites';
 import { applicationSupportReference, type ApplicationSupportIds } from '../domain/applicationSupportReference';
 import { readSavedApplication } from '../services/applicantSaveService';
+import { applicantSupportPhone } from '../domain/configuration';
 
 export function resolveApplicationSupportReference(siteId: SiteId, ids: ApplicationSupportIds = {}) {
   const explicit = applicationSupportReference(ids);
@@ -27,12 +28,13 @@ export function resolveSiteSupportContact(siteId: SiteId, library: PrototypeLibr
   if (!client) throw new Error(`Unknown support Site: ${siteId}`);
   const configuration = library?.client ?? getEffectiveSiteConfig(siteId);
   const support = configuration.support;
+  const { phone, phoneDisplay } = applicantSupportPhone(support);
   const email = configuration.emailSupport;
   const administrator = getTpaForAssociation(client.id);
   return {
     name: email?.contactOverride?.name || administrator?.name || client.name,
     acronym: email?.contactOverride?.acronym || administrator?.acronym || client.acronym,
-    phone: email?.supportOverride?.phone || support.phoneDisplay || support.phone || '',
+    phone: email?.supportOverride?.phone || phoneDisplay || phone || '',
     email: email?.supportOverride?.email || support.email || '',
     website: email?.supportOverride?.website || support.website || '',
     hideInEmail: Boolean(email?.hideContactBox),

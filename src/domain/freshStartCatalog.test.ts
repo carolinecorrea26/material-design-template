@@ -812,16 +812,21 @@ describe("fresh-start reviewed page ownership", () => {
     const defaultValue = source.application.records.configurationValues.find(row => row.configurationKey === key)!.value;
     for (const enrolled of templateSourceLibraries(deployed)) {
       expect(enrolled.client.features.inactivityHelpMinutes, enrolled.site.siteKey).toBe(defaultValue);
+      expect(enrolled.client.features.virtualAssistantEnabled, enrolled.site.siteKey).toBe(false);
     }
     const prototype = resolvePrototypeLibrary(inherited, 'asce', 'inactivity-help-default', source);
     expect(prototype.client.features.inactivityHelpMinutes).toBe(defaultValue);
     expect(configurationRows({ ...catalog, data: inherited }, 'asce').find(row => row.key === key)?.values).toContain(String(defaultValue));
     expect(prototype.content.shared.interfaceMessages['inactivity-help-prompt']).toBe(source.content['interface.inactivity-help-prompt']);
 
-    source.siteApplication.asce.records.configurationValues.push(assignment);
+    source.siteApplication.asce.records.configurationValues.push(
+      { ...assignment, id: 'assistant-opt-in', key: 'assistant-opt-in', configurationKey: 'features.virtualAssistantEnabled', value: true },
+      assignment,
+    );
     const assigned = compileRequirementCatalog(input, source, 'asce');
     const effective = resolvePrototypeLibrary(assigned, 'asce', 'inactivity-help-override', source);
     expect(effective.client.features.inactivityHelpMinutes).toBe(0);
+    expect(effective.client.features.virtualAssistantEnabled).toBe(true);
     expect(effective.settings.applicationSessionPolicy).toEqual(prototype.settings.applicationSessionPolicy);
     for (const invalid of ['3', -1, 1.5, 50_000]) {
       source.siteApplication.asce.records.configurationValues.at(-1)!.value = invalid;

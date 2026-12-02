@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { activeCatalog, readCatalogParts } from './catalog-parts.mjs';
 import { validateIdentityCatalog } from '../src/persistence/identityCatalog.ts';
+import { normalizeSiteReferences } from '../src/domain/siteIdentity.mjs';
 const saved = () => JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
 it('preserves every bundled record across separate entity files', () => {
   const parts = readCatalogParts();
@@ -12,7 +13,7 @@ it('preserves every bundled record across separate entity files', () => {
     sites: ['sites', 'siteEnvironmentLinks', 'siteAssociations', 'siteAssociationContexts'],
   };
   for (const [file, tables] of Object.entries(groups)) {
-    const part = JSON.parse(readFileSync(`public/catalog/overview/${file}.json`, 'utf8'));
+    const part = normalizeSiteReferences(JSON.parse(readFileSync(`public/catalog/overview/${file}.json`, 'utf8')));
     expect(Object.keys(part)).toEqual(tables);
     for (const table of tables) expect(new Set(parts.data[table].map(row => row.id))).toEqual(new Set([...part[table].map(row => row.id), ...parts.data[table].filter(row => row.sourceReference?.startsWith("requirements/")).map(row => row.id)]));
   }

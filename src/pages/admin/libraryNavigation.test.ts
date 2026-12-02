@@ -450,7 +450,8 @@ describe("stored Portal Library navigation", () => {
     expect(container.querySelector('table[aria-label="Coverages"] tbody')?.textContent).toContain('Group Term Life Insurance');
     await render('/admin-center/library/coverage?site=asce&dataset=productApplicantEligibility&product=li-term&table=rules');
     const products = container.querySelector('table[aria-label="Coverages"] tbody')!;
-    expect(products.textContent).toContain('Requires Member coverage');
+    expect(products.textContent).toContain('Requires Life coverage for the member');
+    expect(products.textContent?.match(/Up to 1 Life plan/g)).toHaveLength(1);
     expect(products.querySelectorAll('tr')).toHaveLength(1);
     expect(products.querySelector('button')).toBeNull();
     await render('/admin-center/library/products?site=asce&dataset=productRiders&product=li-term');

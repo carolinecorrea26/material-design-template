@@ -10,6 +10,7 @@ import { createSiteBuild } from '../src/domain/siteBuild';
 import { withFreshStartCatalog } from '../src/domain/freshStartCatalog';
 import { coverageProductRows } from '../src/pages/admin/library/coverageProductRows';
 import { resolvePrototypeLibrary } from '../src/domain/prototypeLibrary';
+import { applicablePrototypePages } from '../src/domain/buildReviewPages';
 import { effectiveSiteSnapshotTables, normalizedSnapshotTables } from '../src/persistence/catalogTables';
 let dir;
 afterEach(() => { if (dir) rmSync(dir, { recursive: true, force: true }); });
@@ -22,7 +23,8 @@ it('reopens the JSON Builder draft after restart and projects it for the applica
   let time = Date.now();
   const start = () => createMockPlatform({ clock: () => time, database, prototypeTables: effectiveSiteSnapshotTables, libraryTables: normalizedSnapshotTables, analyticsTags, statePath: join(dir, 'state.json'), validatePayload: async payload => {
     if (!isLibraryDraft(payload)) throw new Error('Invalid Library snapshot');
-    resolvePrototypeLibrary(payload.data, payload.siteKey, payload.baseRevision);
+    const library = resolvePrototypeLibrary(payload.data, payload.siteKey, payload.baseRevision);
+    return { pages: applicablePrototypePages(library).map(page => page.key), analytics: [] };
   } });
   let [handle] = start().listeners('request');
   let cookie = '';

@@ -11,6 +11,7 @@ import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
 import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineRounded";
 import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded";
 import type { ClientConfig } from "../../config/clients/types";
+import { applicantSupportPhone } from "../../domain/configuration";
 
 type ClientHelpBannerProps = {
   client: ClientConfig;
@@ -21,7 +22,7 @@ export default function ClientHelpBanner({ client }: ClientHelpBannerProps) {
   const [scheduleOpen, setScheduleOpen] = useState(false);
 
   const { phoneHours } = client.support;
-  const { phone, phoneDisplay } = client.support.helpPhone ?? client.support;
+  const { phone, phoneDisplay } = applicantSupportPhone(client.support);
   const { chat, chatUrl, scheduleUrl, linkUrl, linkLabel } =
     client.features ?? {};
 

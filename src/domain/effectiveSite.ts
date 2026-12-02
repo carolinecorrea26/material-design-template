@@ -60,6 +60,11 @@ export function resolveEffectiveSite(data: EffectiveSiteData, siteKey: string, o
 export function resolveCompiledEffectiveSite(data: EffectiveSiteData, siteKey: string): EffectiveSite {
   return resolveSiteProjection(data, siteKey, false);
 }
+function historicalUnderwritingScope(siteKey: string, productKey: string, applicantKey: string, bands: EffectiveSiteData['underwritingBands']) {
+  return siteKey === 'asce' && ['li-10yr', 'li-20yr'].includes(productKey) && ['member', 'spouse'].includes(applicantKey)
+    || siteKey === 'waepa-gi' && productKey === 'li-group-term' && applicantKey === 'member' && bands.some(band => band.pathway === 'GI' && band.sourceReference === 'Main!O386/U386');
+}
+
 function resolveSiteProjection(data: EffectiveSiteData, siteKey: string, snapshot: boolean): EffectiveSite {
   const sites = data.sites.filter(s => s.key === siteKey);
   if (sites.length !== 1 || sites[0].deletedAt || sites[0].status !== "active") throw new Error(`Unavailable Site: ${siteKey}`);
@@ -78,7 +83,6 @@ function resolveSiteProjection(data: EffectiveSiteData, siteKey: string, snapsho
     if (!applicants.length) throw new Error(`Missing applicants: ${product.productKey}`);
     return { productKey: product.productKey, provenance: [provenance("siteProducts", product)], applicants: applicants.sort((a, b) => a.position - b.position || compare(a.key, b.key)).map(applicant => {
       const result: EffectiveApplicant = { applicantKey: applicant.applicantKey, provenance: [provenance("siteProductApplicants", applicant)], eligibility: null, constraints: null, underwriting: [] };
-      const supported = siteKey === "asce" && ["li-10yr", "li-20yr"].includes(product.productKey) && ["member", "spouse"].includes(applicant.applicantKey) || siteKey === "waepa-gi" && product.productKey === "li-group-term" && applicant.applicantKey === "member" && data.underwritingBands.some(band => band.siteKey === siteKey && band.productKey === product.productKey && band.pathway === "GI" && band.sourceReference === "Main!O386/U386");
       const constraints = data.eligibilityConstraints.filter(r => r.siteKey === siteKey && r.productKey === product.productKey && r.applicantTypeKey === applicant.applicantKey);
       if (constraints.length > 1) throw new Error(`Ambiguous eligibility: ${product.productKey}/${applicant.applicantKey}`);
       if (constraints.length === 1) {
@@ -87,8 +91,16 @@ function resolveSiteProjection(data: EffectiveSiteData, siteKey: string, snapsho
         validateEligibilityConstraint(c);
         result.constraints = { value: { minimumAgeDays, minimumAgeYears, maximumAgeYears, studentMaximumAgeYears, minimumWorkHours }, provenance: [provenance("eligibilityConstraints", c)] };
       }
-      if (!supported) return result;
       const inScope = (r: { siteKey: string | null; productKey: string; applicantTypeKey: string | null }) => (r.siteKey === siteKey || r.siteKey === null) && r.productKey === product.productKey && (r.applicantTypeKey === applicant.applicantKey || r.applicantTypeKey === null);
+      const bands = data.underwritingBands.filter(inScope);
+      // Detached historical snapshots retain their original evidence scope.
+      const supported = snapshot
+        ? historicalUnderwritingScope(siteKey, product.productKey, applicant.applicantKey, bands)
+        : bands.some(band => band.evaluation === 'age-and-amount');
+      if (!supported) return result;
+      if (!snapshot && bands.some(band => band.evaluation !== 'age-and-amount')) {
+        throw new Error(`Mixed underwriting evaluation: ${product.productKey}/${applicant.applicantKey}`);
+      }
       const eligibility = data.eligibilityConstraints.filter(inScope);
       // No implicit global/site precedence or silent first-match selection.
       if (eligibility.length !== 1) throw new Error(`Ambiguous eligibility: ${product.productKey}/${applicant.applicantKey}`);
@@ -101,7 +113,7 @@ function resolveSiteProjection(data: EffectiveSiteData, siteKey: string, snapsho
       };
       result.eligibility = { value: { minimumAge: row.minimumAgeYears!, maximumAge: row.maximumAgeYears! }, provenance: evidenceFor("eligibilityConstraints", row) };
       result.constraints!.provenance = result.eligibility.provenance;
-      const bands = data.underwritingBands.filter(inScope).sort((a, b) => compare(a.key, b.key));
+      bands.sort((a, b) => compare(a.key, b.key));
       unique(bands, b => b.key, "underwriting rule");
       if (!bands.length) throw new Error(`Missing underwriting: ${product.productKey}`);
       result.underwriting = bands.map(b => {

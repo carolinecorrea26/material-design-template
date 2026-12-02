@@ -16,6 +16,7 @@ import { getCoverageAmountChoices } from "../utils/coverageAmounts";
 import { requirementCoverageFacts } from "./requirementCoveragePolicy";
 import { coverageInForceAmount, coverageInForceLife, verifiedCoverageElections, verifiedPortfolioAmount } from "./tpaPortfolioAmounts";
 import { selectedApplicationApplicants } from './applicantParticipation';
+import { requirementText } from './requirementContent';
 
 export function prototypeCoverageDecision(productKey: string, applicant: CoverageApplicantId, values: Record<string, unknown>, choices: number[]) {
   const library = getPrototypeLibrary();
@@ -41,6 +42,7 @@ export function prototypeCoverageDecision(productKey: string, applicant: Coverag
   const operand = (name: string) => prototypeApplicantOperand(library, productKey, applicant, values, name);
   const messages: string[] = [];
   const notices: string[] = [];
+  const diagnostics: string[] = [];
   const jurisdiction = String(values['state-province'] ?? values.state ?? '');
   const association = values.association ?? values.membership;
   const assignedAmounts = resolveAssociationAmounts(library.site, productKey, typeof association === "string" ? association : undefined);
@@ -96,9 +98,19 @@ export function prototypeCoverageDecision(productKey: string, applicant: Coverag
         && (selectedAmount(candidate.id, rule.requiresApplicant) > 0 || existing.some(row => row.productKey === candidate.id && row.applicant === rule.requiresApplicant)))) coveredApplicants.push(rule.requiresApplicant);
     }
     const dependent = resolveDependentCoverage(library.site, productKey, applicant, { verifiedMemberAmount: verifiedPortfolioAmount(library.client, values, 'member', [productKey]), verifiedExistingAmount: verifiedPortfolioAmount(library.client, values, applicant, [productKey]), associationKey: typeof association === "string" ? association : undefined, amount: numericFact(amounts[`${productKey}:${applicant}`]) ?? choices[0], selectedApplicants, coveredApplicants: [...new Set(coveredApplicants)], baseAmounts: Object.fromEntries(['member', 'spouse'].map(a => [a, selectedAmount(productKey, a as CoverageApplicantId) + verifiedPortfolioAmount(library.client, values, a as CoverageApplicantId, [productKey])])), selectedProductKeys: selectedProducts.filter(key => selections[key]?.includes(applicant)) });
-    messages.push(...dependent.errors.filter(error => error !== 'Derived amount must recalculate from primary coverage'), ...dependent.missingFacts.filter(key => key !== 'amount').map(key => `Complete ${key} to determine dependent benefits.`));
+    if (dependent.status === 'unresolved') {
+      diagnostics.push(...dependent.errors);
+      messages.push(requirementText('coverage.error.dependent-policy-unavailable'));
+    } else {
+      messages.push(...dependent.errors.filter(error => error !== 'Derived amount must recalculate from primary coverage'));
+      const missing = dependent.missingFacts.filter(key => key !== 'amount');
+      if (missing.length) {
+        diagnostics.push(...missing);
+        messages.push(requirementText('coverage.error.dependent-information'));
+      }
+    }
     notices.push(...dependent.notices);
     choices = dependent.derivedAmount !== null ? [dependent.derivedAmount] : choices.filter(amount => dependent.maximumAdvisory || dependent.maximum === null || amount <= dependent.maximum);
   }
-  return { amounts: capped(choices), messages, notices, waitingPeriods: undefined, benefitPeriods: undefined };
+  return { amounts: capped(choices), messages, notices, diagnostics, waitingPeriods: undefined, benefitPeriods: undefined };
 }

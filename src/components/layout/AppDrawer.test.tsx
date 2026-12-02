@@ -4,6 +4,24 @@ import { expect, it, vi } from 'vitest';
 import AppDrawer, { useDrawerNavigation } from './AppDrawer';
 import navigationCopy from '../../../requirements/global/content/navigation.json';
 
+it("opens the side-panel variation from the right at full height on mobile", async () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  vi.stubGlobal('matchMedia', (media: string) => ({ media, matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+  const host = document.createElement('div');
+  document.body.appendChild(host);
+  const root = createRoot(host);
+  try {
+    await act(async () => root.render(<AppDrawer open title="Menu" onClose={() => {}} mobilePresentation="side-panel">Navigation</AppDrawer>));
+    const paper = document.querySelector<HTMLElement>('.MuiDrawer-paperAnchorRight');
+    expect(paper?.textContent).toContain('Navigation');
+    expect(getComputedStyle(paper!.firstElementChild!).height).toBe('100dvh');
+  } finally {
+    await act(async () => root.unmount());
+    host.remove();
+    vi.unstubAllGlobals();
+  }
+});
+
 function OpenView({ label, nextTitle, children }: { label: string; nextTitle: string; children: React.ReactNode }) {
   const openDrawer = useDrawerNavigation()!;
   return <button onClick={() => openDrawer({ title: nextTitle, content: children })}>{label}</button>;

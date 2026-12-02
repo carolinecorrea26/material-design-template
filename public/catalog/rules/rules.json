@@ -46772,23 +46772,6 @@
       "multiplier": null
     },
     {
-      "id": "shared.range.50000-1500000-by-50000",
-      "key": "shared.range.50000-1500000-by-50000",
-      "displayId": 130205726945710,
-      "providedBy": null,
-      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
-      "patternKey": "coverage-amount-options",
-      "amountType": "range",
-      "minimum": null,
-      "maximum": null,
-      "increment": null,
-      "formula": null,
-      "baseProductKey": null,
-      "baseApplicantKey": null,
-      "baseApplicantClass": null,
-      "multiplier": null
-    },
-    {
       "id": "shared.range.50000-500000-by-50000",
       "key": "shared.range.50000-500000-by-50000",
       "displayId": 2915089096103,
@@ -46796,23 +46779,6 @@
       "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
       "patternKey": "coverage-amount-options",
       "amountType": "range",
-      "minimum": null,
-      "maximum": null,
-      "increment": null,
-      "formula": null,
-      "baseProductKey": null,
-      "baseApplicantKey": null,
-      "baseApplicantClass": null,
-      "multiplier": null
-    },
-    {
-      "id": "shared.choices.5000-10000",
-      "key": "shared.choices.5000-10000",
-      "displayId": 34129258544258,
-      "providedBy": null,
-      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
-      "patternKey": "coverage-amount-options",
-      "amountType": "set",
       "minimum": null,
       "maximum": null,
       "increment": null,
@@ -52196,19 +52162,6 @@
       "position": 0
     },
     {
-      "id": "shared.range.50000-1500000-by-50000.band",
-      "key": "shared.range.50000-1500000-by-50000.band",
-      "displayId": 129161520978878,
-      "providedBy": null,
-      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
-      "amountPatternKey": "shared.range.50000-1500000-by-50000",
-      "minimum": 50000,
-      "maximum": 1500000,
-      "increment": 50000,
-      "conditionKey": null,
-      "position": 0
-    },
-    {
       "id": "shared.range.50000-500000-by-50000.band",
       "key": "shared.range.50000-500000-by-50000.band",
       "displayId": 119181122755163,
@@ -53939,28 +53892,6 @@
       "value": "2000",
       "label": "2000",
       "position": 8
-    },
-    {
-      "id": "shared.choices.5000-10000.0",
-      "key": "shared.choices.5000-10000.0",
-      "displayId": 120812183601261,
-      "providedBy": null,
-      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
-      "amountPatternKey": "shared.choices.5000-10000",
-      "value": "5000",
-      "label": "5000",
-      "position": 0
-    },
-    {
-      "id": "shared.choices.5000-10000.1",
-      "key": "shared.choices.5000-10000.1",
-      "displayId": 119712671973050,
-      "providedBy": null,
-      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
-      "amountPatternKey": "shared.choices.5000-10000",
-      "value": "10000",
-      "label": "10000",
-      "position": 1
     },
     {
       "id": "shared.choices.100-200-300-400.0",

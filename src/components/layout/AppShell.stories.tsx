@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Typography } from "@mui/material";
 import AppShell from "./AppShell";
+import { getConfiguredPages, pageShellVariant } from "../../config/pages";
 import {
   ApplicationFormContext,
   type ApplicationFormValues,
@@ -52,7 +53,7 @@ export const ApplicationFormVariant: StoryObj = {
     function Demo() {
       useSetPathname("/coverage");
       return (
-        <AppShell variant="applicationForm">
+        <AppShell variant={pageShellVariant(getConfiguredPages().find(page => page.id === "coverage")!)}>
           <Typography variant="body2" color="text.secondary">
             Form page content goes here.
           </Typography>
@@ -72,7 +73,7 @@ export const HomepageVariant: StoryObj = {
     function Demo() {
       useSetPathname("/");
       return (
-        <AppShell variant="homepage">
+        <AppShell variant={pageShellVariant(getConfiguredPages().find(page => page.id === "home")!)}>
           <Typography variant="body2" color="text.secondary">
             Homepage content goes here.
           </Typography>
@@ -93,7 +94,7 @@ export const AdvisorLoginVariant: StoryObj = {
     function Demo() {
       useSetPathname("/advisor-login");
       return (
-        <AppShell variant="advisorLogin">
+        <AppShell variant={pageShellVariant(getConfiguredPages().find(page => page.id === "advisor-login")!)}>
           <Typography variant="body2" color="text.secondary">
             Advisor login page content goes here.
           </Typography>

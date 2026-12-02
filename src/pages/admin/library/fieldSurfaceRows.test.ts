@@ -38,6 +38,11 @@ describe("field component placements", () => {
     expect(!!physician.find(row => row.field.id === "ama-physician-title")?.field.required).toBe(false);
     expect(physician.find(row => row.field.id === "ama-physician-email")?.field.required).toBe(true);
   });
+  it("uses the effective Membership follow-up heading for AMA-GI", () => {
+    const rows = fieldSurfaceRows(catalog, "ama-gi");
+    expect(rows.find(row => row.field.id === "ama-physician-first-name" && row.pages.includes("membership"))?.surface)
+      .toBe("Membership page · Member · Medical Student Information");
+  });
   it("separates shared drawers from Home's eligibility card", () => {
     const asce = fieldSurfaceRows(catalog, "asce");
     expect(asce.some(row => row.surface === "Quote calculator drawer" && row.field.id === "gender")).toBe(true);
@@ -103,7 +108,7 @@ describe("field component placements", () => {
       expect(personal.map(row => row.field.id)).toEqual([`${prefix}gender`, `${prefix}smoker`, `${prefix}tobacco-last-used`, `${prefix}tobacco-products`]);
       expect(personal.map(row => row.order)).toEqual([1, 2, 3, 4]);
       const work = rows.filter(row => row.surface === `Coverage page · ${label} · Work & Income`);
-      expect(work.map(row => row.field.id)).toEqual([`${prefix}hours-worked-per-week`, `${prefix}average-monthly-income`, ...(applicant === "self" ? ["self-employed-under-one-year", "actively-at-work"] : [])]);
+      expect(work.map(row => row.field.id)).toEqual([`${prefix}hours-worked-per-week`, ...(applicant === "self" ? ["average-monthly-income", "self-employed-under-one-year", "actively-at-work"] : [])]);
     }
   });
   it("ignores obsolete saved subsection headings and order on reviewed Coverage", () => {

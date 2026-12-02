@@ -1,3 +1,4 @@
+import { resumePageRedirect } from '../config/resumePageRedirect';
 import PageAlert from "../components/feedback/PageAlert";
 import StandaloneFormPage from "../components/layout/StandaloneFormPage";
 import { resumeFailureMessage, resumePageIssue, type ResumePageIssue } from '../domain/resumeFeedback';
@@ -11,7 +12,7 @@ import FieldRenderer from '../components/forms/FieldRenderer';
 import { getPageFieldDefinition } from '../config/fields/resolvedFieldRegistry';
 import { getPagePath, getPageTitle, getPageSubhead } from '../config/pages';
 import { resolveSiteId } from '../data/activeSite';
-import { applicantRecovery, recoveryFromSearch, resumeSessionFromSearch, resumeMfaParameter, rememberResumeSession, forgetResumeSession, mfaDetails, resumeSessionQuery, resumeSessionForChallenge, resumeEntryQuery } from '../services/applicantSaveService';
+import { applicantRecovery, recoveryFromSearch, resumeSessionFromSearch, resumeMfaParameter, rememberResumeSession, forgetResumeSession, mfaDetails, resumeSessionQuery, resumeSessionForChallenge } from '../services/applicantSaveService';
 import useResumeMfaDeadline from '../hooks/useResumeMfaDeadline';
 import ResumeSessionWarning from '../components/feedback/ResumeSessionWarning';
 
@@ -46,8 +47,7 @@ export default function ResumeMethod() {
       else setError(resumeFailureMessage(reason));
     } finally { setBusy(false); }
   }
-  if (terminalIssue) return <Navigate replace to={`${getPagePath(terminalIssue.kind === 'mfa-expired' ? 'session-expired' : 'resume')}?${resumeEntryQuery(siteKey, session?.advisorFlow ?? isAdvisorReviewQuery(search))}`} state={terminalIssue.kind === 'mfa-expired' ? undefined : { resumeIssue: terminalIssue }} />;
-  if (!details) return <Navigate replace to={`${getPagePath(search.has(resumeMfaParameter) ? 'session-expired' : 'resume')}?${resumeEntryQuery(siteKey, session?.advisorFlow ?? isAdvisorReviewQuery(search))}`} state={{ resumeIssue: { kind: search.has(resumeMfaParameter) ? 'mfa-expired' : 'link' } }} />;
+  if (terminalIssue || !details) return <Navigate {...resumePageRedirect(siteKey, session?.advisorFlow ?? isAdvisorReviewQuery(search), terminalIssue, search.has(resumeMfaParameter))} />;
   return <StandaloneFormPage title={getPageTitle('resume-method')} subhead={getPageSubhead('resume-method')} onBack={() => navigate(-1)}>
 
       <ResumeSessionWarning secondsLeft={remaining} />

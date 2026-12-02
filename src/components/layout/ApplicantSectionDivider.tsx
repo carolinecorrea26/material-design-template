@@ -42,7 +42,7 @@ export function ApplicantSectionLabel({
         <Icon
           sx={{
             fontSize: "1.25rem",
-            color: "primary.dark",
+            color: "primary.main",
             backgroundColor: "grey.200",
             borderRadius: "9999px",
             padding: "2px",

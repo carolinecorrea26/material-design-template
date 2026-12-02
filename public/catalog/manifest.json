@@ -1,7 +1,6 @@
 {
   "formatVersion": 1,
   "parts": [
-    "analytics/analytics.json",
     "components/components.json",
     "configurations/configurations.json",
     "configurations/features.json",

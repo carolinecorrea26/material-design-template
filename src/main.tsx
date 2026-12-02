@@ -8,7 +8,7 @@ const root = createRoot(document.getElementById('root')!);
 const standalone = Boolean(import.meta.env.VITE_STANDALONE_HTML);
 if (!standalone) {
   const messages = startupMessages(new URL(window.location.href), import.meta.env.BASE_URL);
-  root.render(<ThemeProvider theme={createAppTheme()}><LoadingSpinner fullPage messages={messages} /></ThemeProvider>);
+  root.render(<ThemeProvider theme={createAppTheme()}><LoadingSpinner fullPage variant="logo" messages={messages} /></ThemeProvider>);
 }
 
 function showStartupError(error: unknown, message = 'The shared catalog is unavailable. Restore the catalog and reload to continue.') {

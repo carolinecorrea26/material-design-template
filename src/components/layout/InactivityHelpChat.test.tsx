@@ -25,6 +25,7 @@ it.each(['asce', 'ama', 'nso'])('offers the effective support options and guided
   try {
     await act(async () => root.render(preview()));
     const launcher = button(host, 'Virtual Assistant');
+    expect(launcher.querySelector('svg[data-testid="SupportAgentRoundedIcon"]')).not.toBeNull();
     expect(launcher.getAttribute('aria-expanded')).toBe('false');
     const field = host.querySelector('input')!;
     field.focus();

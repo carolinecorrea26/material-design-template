@@ -135,10 +135,18 @@ describe('Library requirements ownership and relationships', () => {
   it('keeps planned requirements visible and their status explicit', () => {
     const rows = libraryRequirementRows(catalog, 'all');
     expect(rows.some(row => row.status === 'Planned')).toBe(true);
+    const plan = rows.find(row => row.key === 'basic-protection-package');
+    expect(plan).toMatchObject({ site: 'avmalifetrustgrad', status: 'Planned' });
+    expect(libraryRequirementRows(catalog, 'avmalifetrustgrad')).toContainEqual(plan);
+    expect(libraryRequirementRows(catalog, 'avmalifetrust')).not.toContainEqual(plan);
+    const library = resolveCompiledPrototypeLibrary(projectLibraryCatalog(catalog).data, 'avmalifetrustgrad', catalog.revision);
+    expect(library.products.some(product => product.name.includes('Basic Protection Package'))).toBe(false);
   }, 60000);
   it('joins canonical URL definitions and ignores superseded saved Site assignments', () => {
     const rows = urlParameterRows(catalog, 'asce');
     expect(rows.find(row => row.parameter === 'category')?.values).toEqual(['li', 'di', 'oo', 'sh', 'ad', 'all']);
+    expect(rows.find(row => row.parameter === 'app')?.status).toBe('Unresolved');
+    expect(rows.filter(row => ['campaign', 'URLClickedFrom'].includes(row.parameter)).every(row => row.status === 'Planned')).toBe(true);
     expect(rows.every(row => row.siteSettings === 'No site assignment recorded')).toBe(true);
     const changed = structuredClone(catalog);
     const key = rows[0].key;

@@ -5,22 +5,25 @@ import { getPrototypeLibrary } from '../src/domain/prototypeLibrary';
 import { renderDisabilityCompanySummary } from '../src/components/profile/ProfileSections';
 import examples from '../requirements/global/prototype-fixtures/company-records.json';
 
-export default function CompanyRecordExample({ populated = false, maxItems, legacyOrdering = false }: { populated?: boolean; maxItems?: number; legacyOrdering?: boolean }) {
+export default function CompanyRecordExample({ populated = false, atLimit = false }: { populated?: boolean; atLimit?: boolean }) {
   const collection = getPrototypeLibrary()?.fieldCollections.selfDisabilityCompanies;
   if (!collection) throw new Error('Missing fresh-start disability-company collection');
-  const mapping = collection.mapping;
+  const companies = atLimit ? Array.from({ length: collection.maxItems }, (_, index) => {
+    const company = examples.companies[index % examples.companies.length];
+    return { ...company, company: `${company.company} ${index + 1}` };
+  }) : populated ? structuredClone(examples.companies) : [];
   const { control } = useForm<Record<string, unknown>>({
-    defaultValues: { [collection.name]: populated ? structuredClone(examples.companies) : [] },
+    defaultValues: { [collection.name]: companies },
   });
   return <Box sx={{ maxWidth: 480 }}>
     <DynamicList
       control={control}
       name={collection.name}
       label={collection.label}
-      mapping={legacyOrdering ? { ...mapping, gridFields: mapping.fields.slice(0, 2).map(field => field.id) } : mapping}
+      mapping={collection.mapping}
       renderItem={renderDisabilityCompanySummary}
       getItemLabel={item => item.company}
-      maxItems={maxItems ?? collection.maxItems}
+      maxItems={collection.maxItems}
     />
   </Box>;
 }

@@ -11,7 +11,7 @@ import { getSitePagePrototypeUrl } from '../../config/sitePrototype';
 import { resolveCompiledEffectiveSite } from '../../domain/effectiveSite';
 import { resolvePageCatalog } from '../../domain/pageCatalog';
 import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
-import { templateProperties, usesTemplateAmount, type TemplateProperty } from '../../domain/templateEdits.mjs';
+import { globalTemplateAmountTarget, templateProperties, usesTemplateAmount, type TemplateProperty } from '../../domain/templateEdits.mjs';
 import type { Page } from '../../domain/pages';
 import type { LibraryCatalog } from '../../services/libraryCatalogService';
 import type { TemplateEditorData } from '../../services/templateEditor';
@@ -240,7 +240,7 @@ export default function TemplateEditorMap({ catalog, editor, site, path, renderP
           const limits = (policy?.amounts ?? []).flatMap(row => {
             const amount = row.amount;
             if (!amount || settings.some(({ entry }) => usesTemplateAmount({
-              key: amount.pattern.key, sourceReference: amount.pattern.provenance[0]?.sourceReference ?? null,
+              key: amount.pattern.key,
             }, entry))) return [];
             return [{ row, amount }];
           });
@@ -261,7 +261,7 @@ export default function TemplateEditorMap({ catalog, editor, site, path, renderP
                 const value = bands.length ? bands.map(band => amountRange(band.value)).filter(Boolean).join('\n')
                   : options.length ? options.map(option => option.value.label ?? option.value.value).join(', ')
                     : amountRange(pattern.value) ?? pattern.value.formula ?? 'See the eligibility and coverage rules for this amount.';
-                const scope = pattern.provenance[0]?.sourceReference?.startsWith('requirements/global/') || !row.value.siteKey ? 'Inherited' : 'Site assignment';
+                const scope = globalTemplateAmountTarget(pattern.key) || !row.value.siteKey ? 'Inherited' : 'Site assignment';
                 return { key: row.key, name: row.value.applicantClass ? `${name} · ${humanize(row.value.applicantClass)}` : name, value, scope };
               })} />}
               {!settings.length && !limits.length && <Alert severity="info">{site ? 'No coverage limit is recorded for this product.' : 'Choose a Site to see its coverage limits.'}</Alert>}

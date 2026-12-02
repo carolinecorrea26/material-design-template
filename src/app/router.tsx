@@ -1,5 +1,4 @@
 import { lazy } from "react";
-import { recoveryTemplate } from '../content/applicationRecovery';
 import Home from "../pages/Home";
 import ErrorPage from "../pages/ErrorPage";
 // src/app/router.tsx
@@ -15,10 +14,9 @@ import PortalRequirementsProject from "../pages/PortalRequirementsProject";
 import Cms from "../pages/Cms";
 
 import { createBrowserRouter, createHashRouter, replace, type LoaderFunctionArgs } from "react-router-dom";
-import AppShell, { type AppShellVariant } from "../components/layout/AppShell";
+import AppShell from "../components/layout/AppShell";
 import InternalPageShell from "../components/layout/InternalPageShell";
-import { getPagePath, getConfiguredPages } from "../config/pages";
-import type { PageId } from "../types";
+import { getPagePath, getConfiguredPages, pageShellVariant } from "../config/pages";
 import AdminCenterShell from "../components/admin/AdminCenterShell";
 import { getFormTemplate } from "../config/template/resolveTemplate";
 import { getResolvedFormFlow } from "../config/formFlow";
@@ -55,17 +53,8 @@ const PortalBuilderWorkspace = lazy(() => import('../pages/admin/PortalBuilderWo
 const PortalUsers = lazy(() => import('../pages/admin/PortalUsers'));
 
 const configuredPages = getConfiguredPages();
-const pageTypeById = new Map(configuredPages.map(page => [page.id, page.type]));
-
-const pageVariants: Partial<Record<PageId, AppShellVariant>> = {
-  home: "homepage",
-  resume: "resumeEmailCode",
-  "resume-method": "resumeEmailCode",
-  "resume-code": "resumeEmailCode",
-  "advisor-login": "advisorLogin",
-  "advisor-send-confirmation": "advisorSend",
-  "application-edit-confirmation": "advisorSend",
-};
+const homePage = configuredPages.find(page => page.id === 'home');
+const embeddedShell = homePage ? pageShellVariant(homePage) : undefined;
 
 const createRouter = import.meta.env.VITE_STANDALONE_HTML ? createHashRouter : createBrowserRouter;
 const validateCoverageEntry = ({ request }: LoaderFunctionArgs) => {
@@ -74,25 +63,25 @@ const validateCoverageEntry = ({ request }: LoaderFunctionArgs) => {
 };
 export const router = createRouter(
   [
-    { path: "*", element: <AppShell variant={recoveryTemplate.header as AppShellVariant}><ErrorPage status={404} /></AppShell> },
+    { path: "*", element: <AppShell variant={pageShellVariant({ type: 'error' })}><ErrorPage status={404} /></AppShell> },
     ...configuredPages.map(page => {
     const { id: pageId, type, flow } = page;
     const PageComponent = pageComponents[pageId];
     if (!PageComponent) throw new Error(`No renderer registered for stored page: ${pageId}`);
-    const variant = type === "error" ? recoveryTemplate.header as AppShellVariant : pageVariants[pageId] ?? "applicationForm";
+    const variant = pageShellVariant(page);
     const isSingleApplication = getFormTemplate() === "single" && getResolvedFormFlow().includes(pageId);
 
     return {
       path: getPagePath(pageId),
       ...(acceptsCoverageEntry(page) && { loader: validateCoverageEntry }),
-      errorElement: <AppShell variant={recoveryTemplate.header as AppShellVariant}><ErrorPage status="technical-error" /></AppShell>,
+      errorElement: <AppShell variant={pageShellVariant({ type: 'error' })}><ErrorPage status="technical-error" /></AppShell>,
       element:
-        pageTypeById.get(pageId) === "internal" ? (
+        type === "internal" ? (
           <InternalPageShell pageId={pageId}>
             <PageComponent />
           </InternalPageShell>
         ) : (
-          <AppShell pageId={pageId} variant={isSingleApplication ? "homepage" : variant} sessionActive={flow === 'application' && (type === 'form' || pageId === 'home' && getFormTemplate() === 'single')}>
+          <AppShell pageId={pageId} variant={isSingleApplication ? embeddedShell : variant} sessionActive={flow === 'application' && (type === 'form' || pageId === 'home' && getFormTemplate() === 'single')}>
             {isSingleApplication ? <Home initialFormPageId={pageId} /> : <PageComponent />}
           </AppShell>
         ),

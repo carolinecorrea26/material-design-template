@@ -26,10 +26,16 @@
     "li-add": {
       "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/brochures/ASCE-HLA-Brochure.pdf",
       "description": "Unexpected accidents happen every day. This insurance can help to provide some financial security should a covered accident happen to you.",
-      "name": "High-Limit Accident Insurance"
+      "name": "High-Limit Accident Insurance",
+      "applicantNotes": {
+        "spouse": "Spouse benefit amount may not exceed the member benefit amount (whether already insured or applying now)."
+      }
     },
     "di-ltd": {
-      "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/brochures/ASCE-DI-Brochure.pdf"
+      "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/brochures/ASCE-DI-Brochure.pdf",
+      "applicantNotes": {
+        "spouse": "Member must be insured for a minimum of $600 a month."
+      }
     }
   },
   "catalog": {
@@ -730,32 +736,6 @@
         "sourceReference": "prototype:configurationValues/client:asce.coverages.overrides.di-ltd.maxBenefitPeriodOptionsByApplicant.spouse"
       },
       {
-        "id": "client:{{site}}.coverages.overrides.di-ltd.applicantNotes.member",
-        "key": "client:{{site}}.coverages.overrides.di-ltd.applicantNotes.member",
-        "scope": "site",
-        "hostingAssociationKey": null,
-        "siteKey": "{{site}}",
-        "configurationKey": "coverages.overrides.di-ltd.applicantNotes.member",
-        "value": "Waiting period options: 30, 90, 180, or 365 days. Benefit options: Option A (Five-Year Plan) or Option B (Career Plan).",
-        "position": 66,
-        "displayId": 44127361218075,
-        "providedBy": null,
-        "sourceReference": "prototype:configurationValues/client:asce.coverages.overrides.di-ltd.applicantNotes.member"
-      },
-      {
-        "id": "client:{{site}}.coverages.overrides.di-ltd.applicantNotes.spouse",
-        "key": "client:{{site}}.coverages.overrides.di-ltd.applicantNotes.spouse",
-        "scope": "site",
-        "hostingAssociationKey": null,
-        "siteKey": "{{site}}",
-        "configurationKey": "coverages.overrides.di-ltd.applicantNotes.spouse",
-        "value": "Spouse coverage is $500 with a 30-day waiting period and a 2-year benefit option.",
-        "position": 67,
-        "displayId": 261528533743650,
-        "providedBy": null,
-        "sourceReference": "prototype:configurationValues/client:asce.coverages.overrides.di-ltd.applicantNotes.spouse"
-      },
-      {
         "id": "{{site}}.di-ltd.reviewed-benefit-policy",
         "key": "{{site}}.di-ltd.reviewed-benefit-policy",
         "displayId": 38125208699479,
@@ -839,7 +819,6 @@
                   "maximum": 500
                 }
               ],
-              "requireMemberCoverage": true,
               "amountRuleKey": "{{site}}.di-ltd.reviewed-numeric.spouse.amount"
             }
           ],
@@ -866,7 +845,7 @@
             {
               "applicantKey": "spouse",
               "memberCapMultiplier": 1,
-              "memberCapRequiresVerifiedCoverage": true
+              "memberCapBasis": "total"
             },
             {
               "applicantKey": "child",
@@ -907,7 +886,7 @@
             {
               "applicantKey": "spouse",
               "memberCapMultiplier": 1,
-              "memberCapRequiresVerifiedCoverage": true
+              "memberCapBasis": "total"
             },
             {
               "applicantKey": "child",
@@ -948,7 +927,7 @@
             {
               "applicantKey": "spouse",
               "memberCapMultiplier": 1,
-              "memberCapRequiresVerifiedCoverage": true
+              "memberCapBasis": "total"
             },
             {
               "applicantKey": "child",
@@ -1148,6 +1127,9 @@
               ],
               "included": false,
               "minimumBase": 100000,
+              "minimumBaseByApplicant": {
+                "spouse": 50000
+              },
               "maximumAge": 64,
               "requires": [],
               "incompatible": [],
@@ -2995,7 +2977,6 @@
               ],
               "healthPage": null,
               "financialFields": [
-                "spouse-average-monthly-income",
                 "spouse-hours-worked-per-week"
               ],
               "tobaccoFields": [],
@@ -3009,7 +2990,6 @@
               ],
               "healthPage": null,
               "financialFields": [
-                "spouse-average-monthly-income",
                 "spouse-hours-worked-per-week"
               ],
               "tobaccoFields": [],
@@ -4019,11 +3999,14 @@
               "average-monthly-income",
               "hours-worked-per-week",
               "self-employed-under-one-year"
+            ],
+            "spouse": [
+              "spouse-hours-worked-per-week"
             ]
           }
         },
         "position": 0,
-        "sourceReference": "User November 19, 2026: self-employed-under-one-year applies to ASCE only; retain shared field definition and Site question participation."
+        "sourceReference": "User November 19, 2026: ASCE member self-employment; user December 2, 2026: ASCE spouse Disability work hours only."
       }
     ],
     "siteProducts": [
@@ -5292,6 +5275,7 @@
         "minimumAmountExclusive": false,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented"
       },
       {
@@ -5312,6 +5296,7 @@
         "minimumAmountExclusive": true,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented"
       },
       {
@@ -5332,6 +5317,7 @@
         "minimumAmountExclusive": true,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented"
       },
       {
@@ -5349,6 +5335,7 @@
         "applicantClass": null,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented",
         "displayId": 202335701579612,
         "providedBy": null,
@@ -5372,6 +5359,7 @@
         "minimumAmountExclusive": false,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented"
       },
       {
@@ -5392,6 +5380,7 @@
         "minimumAmountExclusive": true,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented"
       },
       {
@@ -5412,6 +5401,7 @@
         "minimumAmountExclusive": true,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented"
       },
       {
@@ -5429,6 +5419,7 @@
         "applicantClass": null,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented",
         "displayId": 197937655066768,
         "providedBy": null,
@@ -5452,6 +5443,7 @@
         "minimumAmountExclusive": false,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented"
       },
       {
@@ -5472,6 +5464,7 @@
         "minimumAmountExclusive": true,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented"
       },
       {
@@ -5489,6 +5482,7 @@
         "applicantClass": null,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented",
         "displayId": 157914058415012,
         "providedBy": null,
@@ -5512,6 +5506,7 @@
         "minimumAmountExclusive": false,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented"
       },
       {
@@ -5532,6 +5527,7 @@
         "minimumAmountExclusive": true,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented"
       },
       {
@@ -5549,6 +5545,7 @@
         "applicantClass": null,
         "mortalityMorbidity": null,
         "conditionKey": null,
+        "evaluation": "age-and-amount",
         "status": "documented",
         "displayId": 156814546786801,
         "providedBy": null,
@@ -6600,9 +6597,9 @@
         "providedBy": null,
         "sourceReference": "Main!H169; Main!I169; Main!J169; Disability!A11; Disability!D11; Disability!A12; Disability!D12",
         "patternKey": "coverage-amount-options",
-        "amountType": "range",
-        "minimum": null,
-        "maximum": null,
+        "amountType": "fixed",
+        "minimum": 500,
+        "maximum": 500,
         "increment": null,
         "formula": null,
         "baseProductKey": null,
@@ -7056,19 +7053,6 @@
         "minimum": 150,
         "maximum": 8550,
         "increment": 150,
-        "conditionKey": null,
-        "position": 0
-      },
-      {
-        "id": "{{site}}.di-ltd.benefit-amount.spouse.pattern.band",
-        "key": "{{site}}.di-ltd.benefit-amount.spouse.pattern.band",
-        "displayId": 222907784289965,
-        "providedBy": null,
-        "sourceReference": "Main!H169; Main!I169; Main!J169; Disability!A11; Disability!D11; Disability!A12; Disability!D12",
-        "amountPatternKey": "{{site}}.di-ltd.benefit-amount.spouse.pattern",
-        "minimum": 500,
-        "maximum": 500,
-        "increment": 100,
         "conditionKey": null,
         "position": 0
       },

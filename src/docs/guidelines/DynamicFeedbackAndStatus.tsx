@@ -59,9 +59,9 @@ export const DynamicFeedbackAndStatus = () => (
       </Typography>
     </DocsSection>
 
-    <DocsSection title="Loading & processing states" description="LoadingSpinner displays the New York Life logo during page startup, pending form submissions and workspace loads.">
+    <DocsSection title="Loading & processing states" description="The application displays the New York Life logo during startup.">
       <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 720, mb: 1 }}>
-        <code>LoadingSpinner</code> announces its status and respects reduced motion for the logo. <code>FormRoutePage</code> uses it while form submission is pending.
+        <code>LoadingSpinner</code> announces its status and respects reduced motion for the logo. <code>FormRoutePage</code> uses the shared page skeleton while submission is pending.
         <code>PrototypeHandoffPage</code> replaces the viewport with configured QuickDecision℠ or DocuSign prototype images; clicking the final image continues through the normal save and transition flow.
         The temporary external processing loaders have been removed. Use the existing amount reservation for inline cost calculation.
       </Typography>

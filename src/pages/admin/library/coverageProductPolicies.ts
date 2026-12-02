@@ -4,7 +4,7 @@ import type { CoverageDefinition } from "../../../domain/coverage";
 import type { CoverageJourneyPolicy } from "../../../domain/coverageJourneyPolicy";
 import { isAmountCapPolicy } from "../../../domain/amountCapPolicy";
 import { isBenefitPolicy } from "../../../domain/benefitPolicy";
-import { isDependentPolicy } from "../../../domain/dependentPolicy";
+import { isDependentPolicy, type DependentRule } from "../../../domain/dependentPolicy";
 import { isResidencyPolicy, usJurisdictions } from "../../../domain/residencyPolicy";
 import { isSelectionPolicy, type RiderAmount } from "../../../domain/coverageSelectionPolicy";
 import { getSurfaceField } from "../../../config/fields/storedSurfaces";
@@ -27,25 +27,50 @@ const ages = (from?: number | null, through?: number | null, days?: number | nul
   return through != null ? `Through age ${through}` : "";
 };
 
-function dependencyScope(sameProduct: boolean, category: string | null) {
-  return sameProduct ? " on this product" : category ? ` in ${category}` : "";
+const eligibility = library.coverageEligibility;
+const alternatives = new Intl.ListFormat("en-US", { type: "disjunction" });
+
+function dependencyCoverage(dependency: EffectiveProduct["dependencies"][number]["value"] | undefined, categoryName: (key: string) => string) {
+  if (dependency?.sameProduct) return eligibility.sameProductCoverage;
+  return dependency?.categoryKey
+    ? eligibility.categoryCoverage.replace("{category}", categoryName(dependency.categoryKey))
+    : eligibility.coverage;
 }
 
-function dependentEligibility(effective: EffectiveProduct, association: (key: string) => string, productName: (key: string) => string, categoryName: (key: string) => string): CoverageDetail[] {
+function dependencyRequirement(applicants: readonly string[], coverageFor: (key: string) => string, inApplication = false) {
+  const scopes = new Map<string, string[]>();
+  for (const key of applicants) {
+    const coverage = coverageFor(key);
+    const roles = scopes.get(coverage) ?? [];
+    roles.push(label(key).toLowerCase());
+    scopes.set(coverage, roles);
+  }
+  const options = Array.from(scopes, ([coverage, roles]) => eligibility.applicantCoverage
+    .replace("{coverage}", coverage).replace("{applicants}", alternatives.format(roles)));
+  return (inApplication ? eligibility.requiresInApplication : eligibility.requires).replace("{coverage}", alternatives.format(options));
+}
+
+function categoryPlanLimit(count: number, category: string) {
+  return (count === 1 ? eligibility.categoryPlanLimit : eligibility.categoryPlanLimitPlural)
+    .replace("{count}", String(count)).replace("{category}", category);
+}
+
+function dependentEligibility(effective: EffectiveProduct, association: (key: string) => string, maximumPlans: (limit: NonNullable<DependentRule["maximumPlans"]>) => string, categoryName: (key: string) => string): CoverageDetail[] {
   return effective.dependentPolicies.flatMap(({ value }): CoverageDetail[] => {
     if (!isDependentPolicy(value)) return ["Dependent eligibility unresolved"];
-    const format = (rules: typeof value.rules, scope = "") => rules.map(rule => {
-      const requirement = rule.requires?.applicantKeys.map(key => {
+    const format = (rules: typeof value.rules, scope = "") => rules.flatMap(rule => {
+      const requirement = rule.requires && dependencyRequirement(rule.requires.applicantKeys, key => {
         const dependency = effective.dependencies.find(({ value }) => value.applicantTypeKey === rule.applicantKey && value.requiresApplicantKey === key)?.value;
-        return `${label(key)} coverage${dependency ? dependencyScope(dependency.sameProduct, dependency.categoryKey && categoryName(dependency.categoryKey)) : ""}`;
-      });
+        return dependencyCoverage(dependency, categoryName);
+      }, rule.requires.mode === "selected");
       const details = [
-        rule.requires && `Requires ${requirement?.join(" or ")}${rule.requires.mode === "selected" ? " in this application" : ""}`,
-        rule.maximumPlans && detailBlock(`Up to ${rule.maximumPlans.count} of these plans`, ...rule.maximumPlans.productKeys.map(productName)),
+        requirement,
+        rule.maximumPlans && maximumPlans(rule.maximumPlans),
         rule.memberCapMultiplier !== undefined && !rule.memberCapRequiresVerifiedCoverage && `${rule.capBehavior === "notice" ? "Advisory limit" : "Limit"} of ${percent(rule.memberCapMultiplier)} of member coverage`,
         rule.derived && `${percent(rule.derived.multiplier)} of ${label(rule.derived.baseApplicantKey)} coverage${rule.derived.siblingApplicantKey && rule.derived.withSiblingMultiplier !== undefined ? `, or ${percent(rule.derived.withSiblingMultiplier)} when ${label(rule.derived.siblingApplicantKey)} also elects coverage` : ""}`,
       ];
-      return applicantDetail(rule.applicantKey, scope ? detailBlock(scope, ...details) : distinctLines(details));
+      return scope ? [applicantDetail(rule.applicantKey, detailBlock(scope, ...details))]
+        : details.map(detail => applicantDetail(rule.applicantKey, detail));
     });
     return [...format(value.rules), ...Object.entries(value.associationRules ?? {}).flatMap(([key, rules]) => format(rules, association(key)))];
   });
@@ -54,6 +79,12 @@ function dependentEligibility(effective: EffectiveProduct, association: (key: st
 export function productEligibility(site: EffectiveSite, product: CoverageDefinition, effective: EffectiveProduct, journey: CoverageJourneyPolicy | null, productName: (key: string) => string, categoryName: (key: string) => string) {
   const association = (key: string) => journey?.associationChoices.find(choice => choice.key === key)?.label ?? humanize(key);
   const applicants = site.products.find(row => row.productKey === product.id)?.applicants ?? [];
+  // A product list and a category limit share wording only when their plan sets match.
+  const categoryProducts = new Set(site.configuration.products.filter(row => row.catalog?.value.categoryKey === product.categoryId).map(row => row.productKey));
+  const maximumPlans = ({ count, productKeys }: NonNullable<DependentRule["maximumPlans"]>) =>
+    categoryProducts.size === productKeys.length && productKeys.every(key => categoryProducts.has(key))
+      ? categoryPlanLimit(count, categoryName(product.categoryId))
+      : detailBlock(eligibility.listedPlanLimit.replace("{count}", String(count)), ...productKeys.map(productName));
   const details: CoverageDetail[] = [
     ...applicants.map(({ applicantKey, constraints }) => {
       const limits = constraints?.value;
@@ -70,8 +101,8 @@ export function productEligibility(site: EffectiveSite, product: CoverageDefinit
         rule.ageBounds === "replace" && "Replaces the general age bounds")))),
     ...(product.requirementPolicy ?? []).flatMap(row => row.configuration === "coverage-minimum-annual-income" && typeof row.value === "number"
       ? [applicantDetail(row.applicants, `Minimum annual income ${money(row.value)}`)] : []),
-    ...dependentEligibility(effective, association, productName, categoryName),
-    ...effective.maximumPlans.map(({ value }) => applicantDetail(value.applicantTypeKey, `Up to ${value.count} ${categoryName(value.categoryKey)} plans`)),
+    ...dependentEligibility(effective, association, maximumPlans, categoryName),
+    ...effective.maximumPlans.map(({ value }) => applicantDetail(value.applicantTypeKey, categoryPlanLimit(value.count, categoryName(value.categoryKey)))),
     product.requirements?.exclusiveProducts?.length ? detailBlock("Cannot be combined with", ...product.requirements.exclusiveProducts.map(productName)) : "",
     journey?.membershipRequired ? "Membership required" : "",
     ...effective.selectionPolicies.flatMap(({ value }) => isSelectionPolicy(value) && value.childSchedule
@@ -79,7 +110,7 @@ export function productEligibility(site: EffectiveSite, product: CoverageDefinit
     ...(journey?.dependentElections ?? []).map(election => applicantDetail(election.applicantKey, ages(undefined, election.maximumAgeYears))),
     ...effective.dependencies.filter(rule => !effective.dependentPolicies.some(policy => isDependentPolicy(policy.value)
       && policy.value.rules.some(dependency => dependency.applicantKey === rule.value.applicantTypeKey && dependency.requires)))
-      .map(({ value }) => applicantDetail(value.applicantTypeKey, `Requires ${label(value.requiresApplicantKey)} coverage${dependencyScope(value.sameProduct, value.categoryKey && categoryName(value.categoryKey))}`)),
+      .map(({ value }) => applicantDetail(value.applicantTypeKey, dependencyRequirement([value.requiresApplicantKey], () => dependencyCoverage(value, categoryName)))),
   ];
   const covered = new Set(details.flatMap(detail => typeof detail === "string" || !detail.text ? [] : detail.applicants));
   return formatCoverageDetails([...details, ...applicants.filter(applicant => !covered.has(applicant.applicantKey))
@@ -283,7 +314,10 @@ export function productRiders(product: CoverageDefinition, effective: EffectiveP
       residency: policy?.excludedJurisdictions.join(", ") ?? "",
       eligibility: formatCoverageDetails([
         policy ? ages(policy.minimumAge, policy.maximumAge) : "",
-        policy && policy.minimumBase > 0 ? `Minimum base coverage ${money(policy.minimumBase)}` : "",
+        ...(policy?.minimumBaseByApplicant ? policy.applicants.map(applicant => {
+          const minimum = policy.minimumBaseByApplicant?.[applicant] ?? policy.minimumBase;
+          return minimum > 0 ? applicantDetail(applicant, `Minimum base coverage ${money(minimum)}`) : "";
+        }) : [policy && policy.minimumBase > 0 ? `Minimum base coverage ${money(policy.minimumBase)}` : ""]),
         policy?.maximumBase !== undefined ? `Maximum base coverage ${money(policy.maximumBase)}` : "",
         policy?.amountCap?.baseFraction !== undefined ? `Rider capped at ${percent(policy.amountCap.baseFraction)} of applicable base coverage` : "",
         policy?.amountCap?.combinedMaximum !== undefined ? `Combined maximum ${money(policy.amountCap.combinedMaximum)}` : "",

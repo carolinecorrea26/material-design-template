@@ -575,7 +575,8 @@ A field can be referenced on several pages or in repeated records. Product, appl
 | Page | Section or tool | Field references |
 | --- | --- | --- |
 | `home` | Home eligibility card | `zip-postal-code`; `state-province`; `birth-date` |
-| `membership` | Membership page · Member | `membership`; `title`; `first-name`; `last-name`; `email`; `phone`; `phone-type`; `abe-member-id` |
+| `membership` | Membership page · Member | `membership`; `title`; `first-name`; `last-name`; `email`; `phone`; `phone-type` |
+| `membership` | Membership page · Member · Additional Membership Information | `abe-member-id` |
 | `eligibility` | Eligibility page · Member | `zip-postal-code`; `state-province`; `birth-date`; `dependents` |
 | `eligibility` | Eligibility page · Spouse | `spouse-membership`; `spouse-first-name`; `spouse-last-name`; `spouse-birth-date` |
 | `eligibility` | Eligibility page · Child | `child-first-name`; `child-last-name`; `child-birth-date`; `child-gender` |
@@ -778,7 +779,8 @@ This first-pass Components inventory comes from the same saved catalog as Portal
 | `component-total-cost-summary` | TotalCostSummary | Estimated cost summary with optional item breakdown and shared rate states. All costs use 1rem; item amounts use normal text color and only the final total amount uses primary color. | Components / Coverage and pricing | `coverage-commerce-totalcostsummary--default` |
 | `component-app-snackbar` | AppSnackbar | Shows a temporary feedback message with an optional action. | Components / Feedback and overlays | `feedback-appsnackbar--success` |
 | `component-empty-state` | EmptyState | Explains why a section has no items and offers a next action. | Components / Feedback and overlays | `feedback-emptystate--default` |
-| `component-loading-spinner` | LoadingSpinner | Shows the insurer logo at its original size with gentle vertical motion during page, form and workspace loading. Supports optional status text, timed messages and a spinner for inline progress. | Components / Feedback and overlays / Loading and processing | `feedback-loadingspinner--home` |
+| `component-loading-spinner` | LoadingSpinner | Shows the insurer logo during application startup and a spinner during other loading states. Supports status text and timed messages. | Components / Feedback and overlays / Loading and processing | `feedback-loadingspinner--home` |
+| `component-page-transition-skeleton` | PageTransitionSkeleton | Shows accessible placeholders while an application page submission is pending. | Components / Feedback and overlays / Loading and processing | `feedback-pagetransitionskeleton--default` |
 | `component-progress-saved-snackbar` | ProgressSavedSnackbar | Confirms that application progress has been saved. | Components / Feedback and overlays | `feedback-appsnackbar--progress-saved-preset` |
 | `component-conditional-group` | ConditionalGroup | ConditionalGroup renders a left-bordered, indented container that visually groups follow-up questions which are conditional on a prior answer. This is a pure visual wrapper — the parent is responsible for deciding when to render it. It does not own show/hide logic. | Components / Forms | `forms-conditionalgroup--hidden-and-revealed` |
 | `component-dynamic-list-item` | DynamicListItem | Displays one repeated record with its edit and remove controls. | Components / Forms / Repeated records | `forms-dynamiclistitem--default` |
@@ -793,7 +795,7 @@ This first-pass Components inventory comes from the same saved catalog as Portal
 | `component-mobile-preview-frame` | MobilePreviewFrame | Presentation-only mobile viewport shared by previews with otherwise unrelated data and interaction models. | Components / Content and data display / Application illustrations | `layout-mobilepreviewframe--default` |
 | `component-product-card` | ProductCard | Shared product container with the theme card title, optional brochure link, QD indicator, secondary description, optional bold separate-line notice and supplied flow content. | Components / Content and data display / Cards | `layout-productcard--unselected` |
 | `component-section-divider` | SectionDivider | Labels field-group sections with compact caption text that uses the full space between the divider lines. Titled and untitled groups share a rounded FieldGroup surface with white inputs and increased section spacing. | Components / Layout / Headings and dividers | `layout-sectiondivider--subsection-preset` |
-| `component-app-drawer` | AppDrawer | Shows a bottom sheet on smaller screens and a side drawer on larger screens. Its header provides a Back action for linked views and Close for the whole drawer. | Components / Feedback and overlays / Dialogs and drawers / Containers | `overlays-appdrawer--default` |
+| `component-app-drawer` | AppDrawer | Shows a bottom sheet on smaller screens and a side drawer on larger screens. The application menu uses the full-height right-side presentation on smaller screens. A shared header provides Back and Close actions. | Components / Feedback and overlays / Dialogs and drawers / Containers | `overlays-appdrawer--default` |
 | `component-app-modal` | AppModal | Displays a focused dialog with primary and secondary actions. | Components / Feedback and overlays / Dialogs and drawers / Containers | `overlays-appmodal--default` |
 | `component-cookie-dialog` | CookieDialog | Displays cookie information and consent controls. | Components / Feedback and overlays / Banners | `overlays-cookiedialog--default` |
 | `component-send-application-dialog` | SendApplicationDialog | Lets advisors send an application or request an edit from an applicant. | Components / Feedback and overlays / Dialogs and drawers / Application dialogs | `overlays-sendapplicationdialog--default` |

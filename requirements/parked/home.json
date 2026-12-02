@@ -29,6 +29,7 @@
     }
   ],
   "definition": {
+    "shellVariant": "homepage",
     "id": "home",
     "path": "/",
     "type": "home",

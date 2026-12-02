@@ -1755,11 +1755,11 @@
         "role": "application-frame",
         "contains": [
           "component-form-shell",
-          "component-loading-spinner",
           "component-page-alert",
           "component-page-header",
           "component-page-nav",
           "component-page-shell",
+          "component-page-transition-skeleton",
           "component-progress-saved-snackbar",
           "component-progress-step"
         ],
@@ -12090,10 +12090,63 @@
       "definition": {
         "name": "LoadingSpinner",
         "section": "Components / Feedback and overlays / Loading and processing",
-        "description": "Shows the insurer logo at its original size with gentle vertical motion during page, form and workspace loading. Supports optional status text, timed messages and a spinner for inline progress.",
+        "description": "Shows the insurer logo during application startup and a spinner during other loading states. Supports status text and timed messages.",
         "displayName": "Loading indicator",
         "storyId": "feedback-loadingspinner--home",
         "source": "src/components/feedback/LoadingSpinner.tsx",
+        "role": "shared-piece",
+        "contains": [],
+        "parts": [],
+        "usages": [
+          {
+            "source": "src/components/coverage/ProductCatalog.tsx",
+            "label": "Coverage → Product Catalog",
+            "pageKey": "coverage"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Loading indicator",
+            "storyId": "feedback-loadingspinner--home",
+            "section": "Components / Feedback and overlays / Loading and processing"
+          },
+          {
+            "label": "Coverage",
+            "storyId": "pages-coverage-whole-page--interactive",
+            "section": "Components / Pages / Coverage / Whole page",
+            "pageKey": "coverage",
+            "position": 0
+          },
+          {
+            "key": "page",
+            "label": "Page loading",
+            "storyId": "feedback-loadingspinner--page",
+            "section": "Components / Feedback and overlays / Loading and processing"
+          },
+          {
+            "key": "coverage",
+            "label": "Coverage",
+            "storyId": "feedback-loadingspinner--coverage",
+            "section": "Components / Feedback and overlays / Loading and processing"
+          }
+        ],
+        "storybookPath": "?path=/story/feedback-loadingspinner--home"
+      }
+    },
+    {
+      "id": "component-page-transition-skeleton",
+      "key": "component-page-transition-skeleton",
+      "position": 75,
+      "displayId": 234608256183496,
+      "providedBy": null,
+      "sourceReference": "src/components/feedback/PageTransitionSkeleton.tsx",
+      "definition": {
+        "name": "PageTransitionSkeleton",
+        "section": "Components / Feedback and overlays / Loading and processing",
+        "description": "Shows accessible placeholders while an application page submission is pending.",
+        "displayName": "Page transition",
+        "storyId": "feedback-pagetransitionskeleton--default",
+        "source": "src/components/feedback/PageTransitionSkeleton.tsx",
         "role": "shared-piece",
         "contains": [],
         "parts": [],
@@ -12122,11 +12175,6 @@
             "source": "src/app/RoutePage.tsx",
             "label": "Contact → Route Page",
             "pageKey": "contact"
-          },
-          {
-            "source": "src/components/coverage/ProductCatalog.tsx",
-            "label": "Coverage → Product Catalog",
-            "pageKey": "coverage"
           },
           {
             "source": "src/app/RoutePage.tsx",
@@ -12191,8 +12239,8 @@
         ],
         "examples": [
           {
-            "label": "Loading indicator",
-            "storyId": "feedback-loadingspinner--home",
+            "label": "Page transition",
+            "storyId": "feedback-pagetransitionskeleton--default",
             "section": "Components / Feedback and overlays / Loading and processing"
           },
           {
@@ -12313,27 +12361,15 @@
             "section": "Components / Pages / Review / Whole page",
             "pageKey": "review",
             "position": 0
-          },
-          {
-            "key": "page",
-            "label": "Page loading",
-            "storyId": "feedback-loadingspinner--page",
-            "section": "Components / Feedback and overlays / Loading and processing"
-          },
-          {
-            "key": "coverage",
-            "label": "Coverage",
-            "storyId": "feedback-loadingspinner--coverage",
-            "section": "Components / Feedback and overlays / Loading and processing"
           }
         ],
-        "storybookPath": "?path=/story/feedback-loadingspinner--home"
+        "storybookPath": "?path=/story/feedback-pagetransitionskeleton--default"
       }
     },
     {
       "id": "component-progress-saved-snackbar",
       "key": "component-progress-saved-snackbar",
-      "position": 75,
+      "position": 76,
       "displayId": 265009249736998,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ProgressSavedSnackbar.tsx",
@@ -12568,7 +12604,7 @@
     {
       "id": "component-conditional-group",
       "key": "component-conditional-group",
-      "position": 76,
+      "position": 77,
       "displayId": 72762340614535,
       "providedBy": null,
       "sourceReference": "src/components/forms/ConditionalGroup.tsx",
@@ -12626,7 +12662,7 @@
     {
       "id": "component-dynamic-list-item",
       "key": "component-dynamic-list-item",
-      "position": 77,
+      "position": 78,
       "displayId": 257327809594965,
       "providedBy": null,
       "sourceReference": "src/components/forms/DynamicListItem.tsx",
@@ -12741,7 +12777,7 @@
     {
       "id": "component-field-renderer",
       "key": "component-field-renderer",
-      "position": 78,
+      "position": 79,
       "displayId": 81534912325279,
       "providedBy": null,
       "sourceReference": "src/components/forms/FieldRenderer.tsx",
@@ -13290,7 +13326,7 @@
     {
       "id": "component-radio-selection-group",
       "key": "component-radio-selection-group",
-      "position": 79,
+      "position": 80,
       "displayId": 174155028818487,
       "providedBy": null,
       "sourceReference": "src/components/forms/RadioSelectionGroup.tsx",
@@ -13601,7 +13637,7 @@
     {
       "id": "component-selection-group",
       "key": "component-selection-group",
-      "position": 80,
+      "position": 81,
       "displayId": 22346990775817,
       "providedBy": null,
       "sourceReference": "src/components/forms/SelectionGroup.tsx",
@@ -14050,7 +14086,7 @@
     {
       "id": "component-application-preview",
       "key": "component-application-preview",
-      "position": 81,
+      "position": 82,
       "displayId": 22636187977518,
       "providedBy": null,
       "sourceReference": "src/components/home/ApplicationPreview.tsx",
@@ -14228,7 +14264,7 @@
     {
       "id": "component-applicant-section-divider",
       "key": "component-applicant-section-divider",
-      "position": 82,
+      "position": 83,
       "displayId": 36688433949233,
       "providedBy": null,
       "sourceReference": "src/components/layout/ApplicantSectionDivider.tsx",
@@ -14404,7 +14440,7 @@
     {
       "id": "component-category-card",
       "key": "component-category-card",
-      "position": 83,
+      "position": 84,
       "displayId": 14174639299828,
       "providedBy": null,
       "sourceReference": "src/components/layout/CategoryCard.tsx",
@@ -14471,7 +14507,7 @@
     {
       "id": "component-category-header",
       "key": "component-category-header",
-      "position": 84,
+      "position": 85,
       "displayId": 54109515873287,
       "providedBy": null,
       "sourceReference": "src/components/layout/CategoryHeader.tsx",
@@ -14553,7 +14589,7 @@
     {
       "id": "component-field-grid",
       "key": "component-field-grid",
-      "position": 85,
+      "position": 86,
       "displayId": 147632514038504,
       "providedBy": null,
       "sourceReference": "src/components/layout/FieldGrid.tsx",
@@ -14994,7 +15030,7 @@
     {
       "id": "component-mobile-preview-frame",
       "key": "component-mobile-preview-frame",
-      "position": 86,
+      "position": 87,
       "displayId": 276554757923264,
       "providedBy": null,
       "sourceReference": "src/components/layout/MobilePreviewFrame.tsx",
@@ -15170,7 +15206,7 @@
     {
       "id": "component-product-card",
       "key": "component-product-card",
-      "position": 87,
+      "position": 88,
       "displayId": 165946055643319,
       "providedBy": null,
       "sourceReference": "src/components/layout/ProductCard.tsx",
@@ -15420,7 +15456,7 @@
     {
       "id": "component-section-divider",
       "key": "component-section-divider",
-      "position": 88,
+      "position": 89,
       "displayId": 274818826791042,
       "providedBy": null,
       "sourceReference": "src/components/layout/SectionDivider.tsx",
@@ -15618,14 +15654,14 @@
     {
       "id": "component-app-drawer",
       "key": "component-app-drawer",
-      "position": 89,
+      "position": 90,
       "displayId": 69774179816092,
       "providedBy": null,
       "sourceReference": "src/components/layout/AppDrawer.tsx",
       "definition": {
         "name": "AppDrawer",
         "section": "Components / Feedback and overlays / Dialogs and drawers / Containers",
-        "description": "Shows a bottom sheet on smaller screens and a side drawer on larger screens. Its header provides a Back action for linked views and Close for the whole drawer.",
+        "description": "Shows a bottom sheet on smaller screens and a side drawer on larger screens. The application menu uses the full-height right-side presentation on smaller screens. A shared header provides Back and Close actions.",
         "displayName": "Drawer",
         "storyId": "overlays-appdrawer--default",
         "source": "src/components/layout/AppDrawer.tsx",
@@ -16146,7 +16182,7 @@
     {
       "id": "component-app-modal",
       "key": "component-app-modal",
-      "position": 90,
+      "position": 91,
       "displayId": 140152494254474,
       "providedBy": null,
       "sourceReference": "src/components/layout/AppModal.tsx",
@@ -16901,7 +16937,7 @@
     {
       "id": "component-cookie-dialog",
       "key": "component-cookie-dialog",
-      "position": 91,
+      "position": 92,
       "displayId": 16560898014136,
       "providedBy": null,
       "sourceReference": "src/components/layout/CookieDialog.tsx",
@@ -17072,7 +17108,7 @@
     {
       "id": "component-send-application-dialog",
       "key": "component-send-application-dialog",
-      "position": 92,
+      "position": 93,
       "displayId": 7086285589645,
       "providedBy": null,
       "sourceReference": "src/components/layout/SendApplicationDialog.tsx",
@@ -17134,7 +17170,7 @@
     {
       "id": "component-controlled-field-renderer",
       "key": "component-controlled-field-renderer",
-      "position": 93,
+      "position": 94,
       "displayId": 65872322319952,
       "providedBy": null,
       "sourceReference": "src/components/forms/ControlledFieldRenderer.tsx",
@@ -17157,6 +17193,11 @@
             "pageKey": "beneficiary"
           },
           {
+            "source": "src/components/coverage/CoverageAmountField.tsx",
+            "label": "Coverage → Coverage Amount Field",
+            "pageKey": "coverage"
+          },
+          {
             "source": "src/components/coverage/CoverageCategorySelector.tsx",
             "label": "Coverage → Coverage Category Selector",
             "pageKey": "coverage"
@@ -17170,6 +17211,11 @@
             "source": "src/components/forms/EligibilityFields.tsx",
             "label": "Eligibility → Eligibility Fields",
             "pageKey": "eligibility"
+          },
+          {
+            "source": "src/components/coverage/CoverageAmountField.tsx",
+            "label": "Home → Coverage Amount Field",
+            "pageKey": "home"
           },
           {
             "source": "src/components/coverage/CoverageCategorySelector.tsx",
@@ -17243,7 +17289,7 @@
     {
       "id": "component-application-recovery-actions",
       "key": "component-application-recovery-actions",
-      "position": 94,
+      "position": 95,
       "displayId": 254206907265611,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ApplicationRecoveryActions.tsx",
@@ -17359,7 +17405,7 @@
     {
       "id": "component-session-expiry-alert",
       "key": "component-session-expiry-alert",
-      "position": 95,
+      "position": 96,
       "displayId": 133404832193640,
       "providedBy": null,
       "sourceReference": "src/components/feedback/SessionExpiryAlert.tsx",
@@ -17530,7 +17576,7 @@
     {
       "id": "component-site-support",
       "key": "component-site-support",
-      "position": 96,
+      "position": 97,
       "displayId": 232359696677970,
       "providedBy": null,
       "sourceReference": "src/components/layout/SiteSupport.tsx",
@@ -17657,7 +17703,7 @@
     {
       "id": "component-reference-rate-table-link",
       "key": "component-reference-rate-table-link",
-      "position": 97,
+      "position": 98,
       "displayId": 263465544157711,
       "providedBy": null,
       "sourceReference": "src/components/coverage/ReferenceRateTableLink.tsx",
@@ -17869,7 +17915,7 @@
     {
       "id": "component-address-fields",
       "key": "component-address-fields",
-      "position": 98,
+      "position": 99,
       "displayId": 43577109598393,
       "providedBy": null,
       "sourceReference": "src/components/forms/AddressFields.tsx",
@@ -17942,7 +17988,7 @@
     {
       "id": "component-application-review-drawer-content",
       "key": "component-application-review-drawer-content",
-      "position": 99,
+      "position": 100,
       "displayId": 45570726306608,
       "providedBy": null,
       "sourceReference": "src/components/content/ApplicationReviewDrawerContent.tsx",
@@ -18122,7 +18168,7 @@
     {
       "id": "component-phone-field",
       "key": "component-phone-field",
-      "position": 100,
+      "position": 101,
       "displayId": 128975612629696,
       "providedBy": null,
       "sourceReference": "src/components/forms/PhoneField.tsx",
@@ -18431,7 +18477,7 @@
     {
       "id": "component-profile-personal-information",
       "key": "component-profile-personal-information",
-      "position": 101,
+      "position": 102,
       "displayId": 189269981480948,
       "providedBy": null,
       "sourceReference": "src/components/profile/ProfilePersonalInformation.tsx",
@@ -18476,7 +18522,7 @@
     {
       "id": "component-legal-review-section",
       "key": "component-legal-review-section",
-      "position": 102,
+      "position": 103,
       "displayId": 50451237895049,
       "providedBy": null,
       "sourceReference": "src/components/content/LegalReviewSection.tsx",
@@ -18532,7 +18578,7 @@
     {
       "id": "component-review-statement",
       "key": "component-review-statement",
-      "position": 103,
+      "position": 104,
       "displayId": 232510330536339,
       "providedBy": null,
       "sourceReference": "src/components/forms/ReviewStatement.tsx",
@@ -18573,7 +18619,7 @@
     {
       "id": "component-health-question",
       "key": "component-health-question",
-      "position": 104,
+      "position": 105,
       "displayId": 105538893014620,
       "providedBy": null,
       "sourceReference": "src/components/forms/HealthQuestion.tsx",
@@ -18693,7 +18739,7 @@
     {
       "id": "component-shared-payment-controls",
       "key": "component-shared-payment-controls",
-      "position": 105,
+      "position": 106,
       "displayId": 231632626208790,
       "providedBy": null,
       "sourceReference": "src/components/forms/SharedPaymentControls.tsx",
@@ -18744,7 +18790,7 @@
     {
       "id": "component-receipt-coverage-decision",
       "key": "component-receipt-coverage-decision",
-      "position": 106,
+      "position": 107,
       "displayId": 51252550946339,
       "providedBy": null,
       "sourceReference": "src/components/receipt/ReceiptCoverageDecision.tsx",
@@ -18795,7 +18841,7 @@
     {
       "id": "component-link",
       "key": "component-link",
-      "position": 107,
+      "position": 108,
       "displayId": 82583574790895,
       "providedBy": null,
       "sourceReference": "@mui/material/Link",
@@ -20148,7 +20194,7 @@
     {
       "id": "component-information-alert",
       "key": "component-information-alert",
-      "position": 108,
+      "position": 109,
       "displayId": 190676956567188,
       "providedBy": null,
       "sourceReference": "src/components/feedback/InformationAlert.tsx",

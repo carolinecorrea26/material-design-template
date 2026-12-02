@@ -45,6 +45,7 @@
     "editor:publish:local": "node --env-file-if-exists=.env scripts/portal-release.mjs editor-local",
     "editor:publish:hosted": "node scripts/portal-release.mjs editor-hosted",
     "release:verify": "node scripts/portal-release.mjs verify",
+    "release:verify:static": "node scripts/portal-release.mjs verify-static",
     "mock:dev": "npm run catalog:build && npm run mock:seed && node scripts/start-mock-dev.mjs",
     "dev:catalog": "npm run catalog:build && vite",
     "pages:migrate-snapshot": "node scripts/migrate-page-snapshot.mjs",

@@ -1,3 +1,4 @@
+import type { AppShellVariant } from '../../domain/pages';
 import { ComponentContentContext } from "../content/ComponentContentContext";
 import { getContent } from "../../content";
 import { ClientIconContext } from "../content/ClientIconContext";
@@ -39,13 +40,7 @@ import type { PageId } from '../../types';
  * - "resumeEmailCode"  Utility chrome: header with logo only, no menu,
  *   no progress bar. Used for the resume magic-link / phone-code pages.
  */
-export type AppShellVariant =
-  | "applicationForm"
-  | "homepage"
-  | "advisorLogin"
-  | "advisorSend"
-  | "resumeEmailCode"
-  | "recovery";
+export type { AppShellVariant } from '../../domain/pages';
 
 type AppShellProps = {
   children: ReactNode;
@@ -64,7 +59,8 @@ export default function AppShell({
   const siteId = resolveSiteId();
   const location = useLocation();
   const navigate = useNavigate();
-  const { openOnInactivity, dismissInactivityHelp } = useInactivityHelp(siteId, client.features?.inactivityHelpMinutes);
+  const assistantEnabled = client.features?.virtualAssistantEnabled === true;
+  const { openOnInactivity, dismissInactivityHelp } = useInactivityHelp(siteId, assistantEnabled ? client.features?.inactivityHelpMinutes : undefined);
   const [embedded, setEmbedded] = useState<{ route?: PageId; page: PageId | null }>();
   const reportEmbeddedPage = useCallback((page: PageId | null) => setEmbedded({ route: pageId, page }), [pageId]);
   const helpPage = (embedded?.route === pageId ? embedded?.page : null) ?? pageId;
@@ -85,6 +81,7 @@ export default function AppShell({
     localStorage.setItem("cookieConsent", "accepted");
     setShowCookieBanner(false);
   }
+  const cookieNotice = showCookieBanner && <CookieDialog inline={assistantEnabled} onClose={handleCloseCookieBanner} />;
 
   return (
     <ComponentContentContext value={getContent()}><ClientIconContext value={client.branding}><Box
@@ -102,9 +99,9 @@ export default function AppShell({
       <AppHeader client={client} variant={variant} />
       <AppBody><ApplicationSessionGuard active={sessionActive}><AssistantPageContext value={reportEmbeddedPage}>{children}</AssistantPageContext></ApplicationSessionGuard></AppBody>
       <AppFooter client={client} />
-      <InactivityHelpChat key={siteId} client={client} openOnInactivity={openOnInactivity} onClose={dismissInactivityHelp}
+      {assistantEnabled ? <InactivityHelpChat key={siteId} client={client} openOnInactivity={openOnInactivity} onClose={dismissInactivityHelp}
         pageId={helpPage} pageHelp={helpPage ? pageHelpItems(helpPage) : undefined}
-        notice={showCookieBanner && <CookieDialog inline onClose={handleCloseCookieBanner} />} />
+        notice={cookieNotice} /> : cookieNotice}
       <DevTools />
       <AppSnackbar open={showResumeLoaded} onClose={() => setShowResumeLoaded(false)} message={requirementText('recovery.resume-loaded')} severity="success" autoHideDuration={4000} />
     </Box></ClientIconContext></ComponentContentContext>

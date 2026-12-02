@@ -21,6 +21,7 @@
     }
   ],
   "definition": {
+    "shellVariant": "advisorLogin",
     "id": "advisor-login",
     "path": "/advisor-login",
     "type": "form",

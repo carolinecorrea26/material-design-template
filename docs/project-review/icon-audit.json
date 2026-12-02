@@ -2,7 +2,7 @@
   "scope": "All explicit MUI icon imports under src and .storybook, separated by applicant, admin, development/reference and examples/tests. Import references are source evidence, not exhaustive runtime reachability. MUI internal default glyphs are owned by their controls.",
   "summary": {
     "applicantIcons": 50,
-    "allImportedIcons": 107,
+    "allImportedIcons": 106,
     "unusedImports": 0
   },
   "icons": [
@@ -1632,18 +1632,6 @@
       ]
     },
     {
-      "icon": "SmartToyRounded",
-      "usages": [
-        {
-          "icon": "SmartToyRounded",
-          "file": "src/components/layout/InactivityHelpChat.tsx",
-          "line": 1,
-          "scope": "applicant",
-          "used": true
-        }
-      ]
-    },
-    {
       "icon": "StarsRounded",
       "usages": [
         {
@@ -1682,6 +1670,13 @@
           "file": "src/admin/navigation.ts",
           "line": 11,
           "scope": "admin",
+          "used": true
+        },
+        {
+          "icon": "SupportAgentRounded",
+          "file": "src/components/layout/InactivityHelpChat.tsx",
+          "line": 1,
+          "scope": "applicant",
           "used": true
         },
         {

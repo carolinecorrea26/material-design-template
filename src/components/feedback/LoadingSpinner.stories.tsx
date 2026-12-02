@@ -13,7 +13,7 @@ export default meta;
 
 function HomeExample() {
   const { home } = useComponentContent();
-  return <LoadingSpinner fullPage messages={homeStartupMessages(home.startupMessages)} />;
+  return <LoadingSpinner fullPage variant="logo" messages={homeStartupMessages(home.startupMessages)} />;
 }
 
 export const Home: StoryObj = {

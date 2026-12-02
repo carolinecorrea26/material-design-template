@@ -9,7 +9,7 @@
 [context.redesignv7.environment]
   VITE_PORTAL_DATABASE_ENABLED = "false"
   VITE_MOCK_PLATFORM_ENABLED = ""
-  VITE_STORYBOOK_URL = "https://material-design-template-storybook.netlify.app"
+  VITE_STORYBOOK_URL = "https://redesignv7--material-design-template-storybook.netlify.app"
 
 [context.redesignv7.functions]
   directory = "netlify/static-functions"

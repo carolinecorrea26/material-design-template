@@ -4,12 +4,12 @@ import { requirementText } from "../../domain/requirementContent";
 import { requirementConfigurationValue } from '../../domain/requirementConfiguration';
 import { requirementCoverageControl } from "../../domain/requirementFields";
 import { combineRateDisplays, rateDisplayForAmount, type RateDisplayState } from '../../domain/rateDisplay';
-import { orderCoveragePresentation } from "../../domain/coveragePresentation";
+import { orderCoveragePresentation, singleCoverageAmount } from "../../domain/coveragePresentation";
+import CoverageAmountField from "./CoverageAmountField";
 import EstimatedRate from "./EstimatedRate";
 import { getRiderOnlyOptions, selectedRiderOnly } from "../../domain/coverageRiderOnly";
 import { applicationRiderOptions } from "../../domain/applicationRiders";
 import type { resolveApplicationCoverage } from "../../domain/coverageRuntime";
-import { residencyExclusionDiagnostic } from "../../domain/residencyPolicy";
 import {
   Alert,
   Box,
@@ -22,6 +22,7 @@ import CategoryCard from "../layout/CategoryCard";
 import CategoryHeader from "../layout/CategoryHeader";
 import { ApplicantSectionLabel } from "../layout/ApplicantSectionDivider";
 import LoadingSpinner from "../feedback/LoadingSpinner";
+import { applicantSupportPhone } from "../../domain/configuration";
 import ControlledFieldRenderer from "../forms/ControlledFieldRenderer";
 import FieldGrid from '../layout/FieldGrid';
 import ProductCardSurface from "../layout/ProductCard";
@@ -182,6 +183,7 @@ export default function ProductCatalog(props: ProductCatalogProps) {
 
   const presentation = props.presentation ?? defaultPresentation;
   const { coverageConfig } = presentation;
+  const supportPhone = applicantSupportPhone(activeClient.support);
 
   const categorySectionLabelOverrides = coverageConfig.categorySectionLabels;
 
@@ -353,8 +355,8 @@ export default function ProductCatalog(props: ProductCatalogProps) {
                 >
                   <Typography variant="subtitle2" sx={{ mb: 1 }}>{requirementText("coverage.product-catalog.you-are-not-eligible-for-any-coverage-options")}</Typography>
                   <Typography variant="body2" sx={{ mb: 1 }}>{requirementText("coverage.product-catalog.based-on-your-answers-you-are-not-currently")}</Typography>
-                  {activeClient.support.phoneDisplay && (
-                    <Typography variant="body2">{requirementText("coverage.product-catalog.phone")}{activeClient.support.phoneDisplay}
+                  {(supportPhone.phoneDisplay || supportPhone.phone) && (
+                    <Typography variant="body2">{requirementText("coverage.product-catalog.phone")}{supportPhone.phoneDisplay || supportPhone.phone}
                     </Typography>
                   )}
                   {activeClient.support.email && (
@@ -494,7 +496,7 @@ export function ProductCard({
     >
       {/* Product-level warning alert */}
       {coverage.productWarning && (
-        <Alert severity={coverage.productWarning.severity}>
+        <Alert severity="info">
           {coverage.productWarning.title && (
             <Typography variant="subtitle2" sx={{ mb: 1 }}>
               {coverage.productWarning.title}
@@ -598,6 +600,8 @@ export function ProductCard({
           const premium = calcApplicantPremium(coverage, applicantId);
           const displayedPremium = getDisplayedPremium(premium, rateFrequency);
           const applicantNote = coverage.applicantNotes?.[applicantId];
+          const disabledChild = !isSelected && applicantId === "child" && behavior?.selectable === false;
+          const selectionField = controlDefinition("add-coverage", applicantId);
           const waitingPeriodOptions = behavior?.waitingPeriod.options ??
             coverage.waitingPeriodOptionsByApplicant?.[applicantId] ??
             coverage.waitingPeriodOptions;
@@ -623,12 +627,11 @@ export function ProductCard({
                 </Alert>
               )}
 
-              {behavior?.messages.filter(message => message !== residencyExclusionDiagnostic).map(message => <Alert key={message} severity="warning" sx={{ mb: 1 }}>{message}</Alert>)}
               {behavior?.notices.map(notice => <Alert key={notice} severity="info" sx={{ mb: 1 }}>{notice}</Alert>)}
-              {behavior?.underwriting.status === "unresolved" && <Alert severity="warning">{requirementText("coverage.product-catalog.underwriting-requirements-for-this-selection-are-unresolved-contact")}</Alert>}
               {/* Benefit amount & cost */}
               <FieldGrid sx={{ mt: 1.5 }}>
-                <ControlledFieldRenderer
+                <CoverageAmountField
+                  displayAmount={singleCoverageAmount(choices, standaloneOptions.length > 0 || isSelected && hasAmountSelection && currentAmount === 0)}
                   field={{ ...controlDefinition("coverage-amount", applicantId), id: `${key}-amount`, label: controlDefinition("coverage-amount", applicantId).label, disabled: behavior?.amountControl?.locked, options: [
                     ...standaloneOptions.map(rider => ({ value: `rider-only:${rider.id}`, label: requirementText("coverage.rider.only-label", { rider: rider.name }) })),
                     ...choices.filter(amount => amount !== 0 || !standaloneOptions.length).map(amount => ({ value: String(amount), label: formatUSD(amount, 0) })),
@@ -642,7 +645,7 @@ export function ProductCard({
                 />
                 <Box>
                   <ControlledFieldRenderer
-                    field={{ ...controlDefinition("add-coverage", applicantId), id: `${key}-selected`, disabled: !isSelected && applicantId === "child" && behavior?.selectable === false }}
+                    field={{ ...selectionField, id: `${key}-selected`, disabled: disabledChild, helperText: disabledChild ? behavior.messages[0] ?? selectionField.helperText : selectionField.helperText }}
                     value={isSelected}
                     onChange={() => onToggleApplicant(coverage.id, applicantId)}
                   />

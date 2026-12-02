@@ -7,6 +7,7 @@ export interface UnderwritingBands extends LibraryMetadata {
   applicantTypeKey: string | null;
   siteKey: string | null;
   pathway: string | null;
+  evaluation?: 'age-and-amount';
   minimumAge: number | null;
   maximumAge: number | null;
   minimumAmount: number | null;

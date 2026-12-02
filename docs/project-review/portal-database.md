@@ -118,7 +118,9 @@ same published revision. [Netlify Functions limits](https://docs.netlify.com/bui
 
 The Portal Admin navigation includes a separate Template & Site Editor alongside
 the Portal Library. The pilot supports shared Continue wording, the Contact
-heading (global or selected Sites), and the Add Beneficiary dialog title. The
+heading (global or selected Sites), the Add Beneficiary dialog title, and the global
+Term Life adult maximum. The [structured editor targets](../../requirements/global/admin/template-editor.json)
+own the pilot scope. The
 editor previews the compiled applicant page for a selected Site. Shared changes
 show each affected Site and preserved overrides. Drafts are private to Portal
 Admins. A published edit can be reverted by staging its previous assignments,

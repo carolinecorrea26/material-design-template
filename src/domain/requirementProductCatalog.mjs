@@ -1,4 +1,5 @@
 import { libraryMetadata } from './provenance.ts';
+import { isDependentPolicy } from './dependentPolicyDefinition.ts';
 
 const globalTables = new Set(['products', 'coverageCategories', 'riders', 'productIdentifiers', 'configurationDefinitions', 'configurationValues', 'urlParameters', 'urlParameterValues', 'features']);
 const siteTables = new Set(['configurationValues', 'siteProducts', 'siteProductApplicants', 'productApplicantEligibility', 'underwritingBands', 'coverageDependencies', 'maximumPlanRules', 'aggregateLimits', 'benefitCaps', 'benefitPeriodOptions', 'productAmountRules', 'productIdentifiers', 'productRiders', 'siteRiders', 'riderAmountRules', 'coverageAmountPatterns', 'amountBands', 'amountOptions', 'siteUrlParameters', 'siteFeatures', 'sitePolicies']);
@@ -19,11 +20,42 @@ export function validateProductCatalog(catalog, scope) {
       if (!object(row) || typeof row.id !== 'string' || !row.id || typeof identity(row) !== 'string' || !identity(row) || ids.has(row.id) || keys.has(identity(row))) throw new Error(`Invalid fresh-start product identity: ${table}`);
       ids.add(row.id); keys.add(identity(row));
       if (table === 'riders' && row.definition?.applicantDescriptions !== undefined && (!object(row.definition.applicantDescriptions) || Object.entries(row.definition.applicantDescriptions).some(([applicant, text]) => !['member', 'spouse', 'child'].includes(applicant) || typeof text !== 'string' || !text.trim()))) throw new Error(`Invalid rider applicant descriptions: ${identity(row)}`);
+      if (table === 'underwritingBands' && row.evaluation !== undefined && (scope !== 'site' || row.evaluation !== 'age-and-amount')) throw new Error(`Invalid underwriting evaluation: ${identity(row)}`);
       if (scope === 'global' && (row.siteKey != null || row.siteId != null || row.hostingAssociationKey != null || row.scope && row.scope !== 'global')) throw new Error(`Site assignment in global product definitions: ${table}/${identity(row)}`);
       if (scope === 'site' && (row.siteKey != null && row.siteKey !== '{{site}}' || row.siteId != null && row.siteId !== '{{siteId}}' || row.hostingAssociationKey != null || row.scope && row.scope !== 'site')) throw new Error(`Invalid effective-Site product assignment: ${table}/${identity(row)}`);
     }
   }
   return catalog;
+}
+
+export function validateProductConfigurationValues(values, definitions) {
+  const assignedKeys = new Set();
+  const dependentProducts = new Set();
+  for (const row of values) {
+    if (assignedKeys.has(row.configurationKey)) throw new Error(`Ambiguous fresh-start product configuration: ${row.configurationKey}`);
+    assignedKeys.add(row.configurationKey);
+    const definition = definitions.get(row.configurationKey);
+    if (!definition) throw new Error(`Missing fresh-start configuration definition: ${row.configurationKey}`);
+    if (definition.target?.kind !== 'product-dependent-policy') continue;
+    const { productKey } = definition.target;
+    if (dependentProducts.has(productKey) || !isDependentPolicy(row.value)) {
+      throw new Error(`Expected one valid dependent policy for ${productKey}: ${identity(row)}`);
+    }
+    dependentProducts.add(productKey);
+  }
+}
+
+export function validatePlannedProductRequirements(records = []) {
+  if (!Array.isArray(records)) throw new Error('Planned product requirements must be a list');
+  const ids = new Set();
+  for (const record of records) {
+    if (!object(record) || typeof record.id !== 'string' || !/^[a-z][a-z0-9-]+$/.test(record.id)
+      || ids.has(record.id) || record.status !== 'planned'
+      || [record.name, record.source, record.statement].some(value => typeof value !== 'string' || !value.trim())) {
+      throw new Error(`Invalid planned product requirement: ${record?.id}`);
+    }
+    ids.add(record.id);
+  }
 }
 
 const instantiate = (value, site) => {
@@ -71,7 +103,7 @@ export function compileProductCatalog(data, source, sites) {
   output.configurationValues = output.configurationValues.filter(row => !retiredPresentation.has(row.configurationKey));
   const globalProducts = new Set(global.products.map(row => row.key));
   for (const product of source.products.products) if (!globalProducts.has(product.id)) throw new Error(`Missing fresh-start product definition: ${product.id}`);
-  for (const value of global.configurationValues) if (!definitions.has(value.configurationKey)) throw new Error(`Missing fresh-start configuration definition: ${value.configurationKey}`);
+  validateProductConfigurationValues(global.configurationValues, definitions);
   for (const [table, rows] of Object.entries(global)) {
     const records = rows.map(row => {
       if (table === 'coverageCategories') {
@@ -88,10 +120,12 @@ export function compileProductCatalog(data, source, sites) {
     merge(table, records, 'requirements/global/products.json');
   }
   for (const site of sites) {
-    const authored = source.siteProducts[site.key]?.catalog;
+    const siteSource = source.siteProducts[site.key];
+    const authored = siteSource?.catalog;
     if (!authored) throw new Error(`Missing fresh-start product assignments: ${site.key}`);
+    validatePlannedProductRequirements(siteSource.plannedRequirements);
     const catalog = instantiate(validateProductCatalog(authored, 'site'), { ...site, lifeMaximum: source.siteCoveragePolicies[site.key]?.lifeMaximum?.maximum });
-    for (const value of catalog.configurationValues) if (!definitions.has(value.configurationKey)) throw new Error(`Missing fresh-start configuration definition: ${value.configurationKey}`);
+    validateProductConfigurationValues(catalog.configurationValues, definitions);
     for (const assignment of catalog.siteProducts) if (!globalProducts.has(assignment.productKey)) throw new Error(`Missing fresh-start product definition: ${assignment.productKey}`);
     const hostingAssociationKey = data.associationEntities.find(client => client.id === site.hostingAssociationId)?.key;
     const productKeys = new Set(catalog.siteProducts.map(row => row.productKey));

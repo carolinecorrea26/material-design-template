@@ -1,10 +1,11 @@
+import { installAnalyticsSpecifications } from '../analytics/effectiveTags';
 import { freshStartSource, withFreshStartCatalog } from '../domain/freshStartCatalog';
 import { compileApplicationSiteIdentities } from '../domain/requirementApplicationCatalog.mjs';
 import { canonicalSiteKey } from '../domain/siteIdentity.mjs';
 import React from "react";
 import type { Root } from "react-dom/client";
 import { resolveSiteId } from "../data/activeSite";
-import { installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolvePrototypeLibrary, validatePrototypeEnvelope } from "../domain/prototypeLibrary";
+import { getPrototypeLibrary, installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolvePrototypeLibrary, validatePrototypeEnvelope } from "../domain/prototypeLibrary";
 import { prototypeCatalogData, PublishedCatalogMismatchError, readSharedCatalog } from '../persistence/sharedCatalog';
 import { mockRequest } from "../mock/client";
 import { portalDatabaseEnabled, portalPageInspection, portalRequest } from '../services/portalClient';
@@ -75,14 +76,21 @@ export async function startPortal(root: Root) {
     const compiled = withFreshStartCatalog(identities, sourceSite, catalog.siteScope);
     installPrototypeLibrary(resolveCompiledPrototypeLibrary(compiled, sourceSite, catalog.revision));
   }
+  const installed = getPrototypeLibrary();
+  if (installed && !isAdmin) {
+    installAnalyticsSpecifications(installed, catalog.analyticsTags);
+  }
   if (window.location.pathname.includes('/admin-center/tutorial-preview/')) {
     const { renderTutorialPreview } = await import('../dev/preview/TutorialPreviewApp');
     renderTutorialPreview(root);
     return;
   }
-  const { normalizeInitialCoverageEntry } = await import('./coverageEntryNavigation');
-  const invalidEntry = normalizeInitialCoverageEntry(new URL(window.location.href), import.meta.env.BASE_URL, !!import.meta.env.VITE_STANDALONE_HTML);
-  if (invalidEntry) window.history.replaceState(window.history.state, '', invalidEntry);
+  const { normalizeInitialApplicationEntry, normalizeInitialCoverageEntry } = await import('./coverageEntryNavigation');
+  const incoming = new URL(window.location.href);
+  const standalone = Boolean(import.meta.env.VITE_STANDALONE_HTML);
+  const entry = normalizeInitialCoverageEntry(incoming, import.meta.env.BASE_URL, standalone)
+    ?? normalizeInitialApplicationEntry(incoming, import.meta.env.BASE_URL, standalone);
+  if (entry) window.history.replaceState(window.history.state, '', entry);
   // Applicant modules capture their configuration at import time.
   const { default: App } = await import('./App');
   const browserPreviewExit = browserDraftId ? (await import('../config/sitePrototype')).getSitePrototypeUrl(sourceSite) : null;

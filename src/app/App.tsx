@@ -1,5 +1,5 @@
 import { getConfiguredPages } from '../config/pages';
-import { getAnalyticsInventory } from '../analytics/inventory';
+import { installedAnalyticsTags } from '../analytics/effectiveTags';
 import { emitPageAnalytics } from '../analytics/runtime';
 import { resolveSiteId } from '../data/activeSite';
 import { getPrototypeLibrary } from "../domain/prototypeLibrary";
@@ -33,7 +33,7 @@ export default function App() {
     const track = () => {
       const page = getConfiguredPages().find(p => p.path === router.state.location.pathname && p.type !== 'internal');
       const library = getPrototypeLibrary();
-      if (page && library) emitPageAnalytics(page.id, 'view', { siteKey: resolveSiteId(), template: getFormTemplate(), revision: library.revision }, getAnalyticsInventory(resolveSiteId()));
+      if (page && library) emitPageAnalytics(page.id, 'view', { siteKey: resolveSiteId(), template: getFormTemplate(), revision: library.revision }, installedAnalyticsTags(resolveSiteId()));
     };
     track();
     const unsubscribe = router.subscribe(track);

@@ -145,7 +145,7 @@
     {
       "table": "amountBands",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 512,
+      "rowCount": 511,
       "rowType": "AmountBands",
       "properties": [
         {
@@ -380,8 +380,8 @@
     },
     {
       "table": "analyticsTags",
-      "file": "public/catalog/analytics/analytics.json",
-      "rowCount": 935,
+      "file": "requirements/global/admin/analytics-events.json",
+      "rowCount": 943,
       "rowType": "AnalyticsTag",
       "properties": [
         {
@@ -1168,7 +1168,7 @@
           "description": "Stored row identity. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 79
+            "line": 80
           }
         },
         {
@@ -1179,7 +1179,7 @@
           "description": "Semantic identity used by key-based relationships. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 80
+            "line": 81
           }
         },
         {
@@ -1190,7 +1190,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 81
+            "line": 82
           }
         },
         {
@@ -1201,7 +1201,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 82
+            "line": 83
           }
         },
         {
@@ -1212,7 +1212,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 83
+            "line": 84
           }
         },
         {
@@ -1223,7 +1223,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 84
+            "line": 85
           }
         },
         {
@@ -1234,7 +1234,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 85
+            "line": 86
           }
         },
         {
@@ -1245,7 +1245,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 86
+            "line": 87
           }
         },
         {
@@ -1256,7 +1256,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 87
+            "line": 88
           }
         },
         {
@@ -1267,7 +1267,7 @@
           "description": "Ordering within the owning collection; not a universal journey sequence.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 88
+            "line": 89
           }
         },
         {
@@ -1319,7 +1319,7 @@
           "description": "Stored row identity. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 36
+            "line": 37
           }
         },
         {
@@ -1330,7 +1330,7 @@
           "description": "Semantic identity used by key-based relationships. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 37
+            "line": 38
           }
         },
         {
@@ -1341,7 +1341,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 38
+            "line": 39
           }
         },
         {
@@ -1352,7 +1352,7 @@
           "description": "Site selector; scope rules differ between scoped and Site assignment tables.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 39
+            "line": 40
           }
         },
         {
@@ -1363,7 +1363,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 40
+            "line": 41
           }
         },
         {
@@ -1374,7 +1374,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 41
+            "line": 42
           }
         },
         {
@@ -1385,7 +1385,7 @@
           "description": "Stored value for the referenced definition; interpretation belongs to its resolver.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 42
+            "line": 43
           }
         },
         {
@@ -1396,7 +1396,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 43
+            "line": 44
           }
         },
         {
@@ -1407,7 +1407,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 44
+            "line": 45
           }
         },
         {
@@ -1418,7 +1418,7 @@
           "description": "Ordering within the owning collection; not a universal journey sequence.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 45
+            "line": 46
           }
         },
         {
@@ -1646,7 +1646,7 @@
     {
       "table": "components",
       "file": "public/catalog/components/components.json",
-      "rowCount": 109,
+      "rowCount": 110,
       "rowType": "ComponentRow",
       "properties": [
         {
@@ -2210,7 +2210,7 @@
     {
       "table": "configurationDefinitions",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 575,
+      "rowCount": 576,
       "rowType": "ConfigurationDefinitionRow",
       "properties": [
         {
@@ -2380,7 +2380,7 @@
     {
       "table": "configurationValues",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 1295,
+      "rowCount": 1297,
       "rowType": "ConfigurationValueRow",
       "properties": [
         {
@@ -2509,7 +2509,7 @@
     {
       "table": "contentEntries",
       "file": "public/catalog/content/content.json",
-      "rowCount": 881,
+      "rowCount": 901,
       "rowType": "ContentEntryRow",
       "properties": [
         {
@@ -2662,7 +2662,7 @@
     {
       "table": "contentValues",
       "file": "public/catalog/content/content.json",
-      "rowCount": 10556,
+      "rowCount": 10796,
       "rowType": "ContentValueRow",
       "properties": [
         {
@@ -2692,6 +2692,17 @@
           "required": true,
           "nullable": false,
           "type": "string",
+          "description": "See the property declaration and owning domain contract.",
+          "declaration": {
+            "file": "src/persistence/types/siteConfiguration.ts",
+            "line": 18
+          }
+        },
+        {
+          "name": "authoringScope",
+          "required": false,
+          "nullable": false,
+          "type": "\"site\" | undefined",
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/siteConfiguration.ts",
@@ -3101,7 +3112,7 @@
           "description": "Stored row identity. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 60
+            "line": 61
           }
         },
         {
@@ -3112,7 +3123,7 @@
           "description": "Semantic identity used by key-based relationships. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 61
+            "line": 62
           }
         },
         {
@@ -3123,7 +3134,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 62
+            "line": 63
           }
         },
         {
@@ -3134,7 +3145,7 @@
           "description": "Site selector; scope rules differ between scoped and Site assignment tables.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 63
+            "line": 64
           }
         },
         {
@@ -3145,7 +3156,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 64
+            "line": 65
           }
         },
         {
@@ -3156,7 +3167,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 65
+            "line": 66
           }
         },
         {
@@ -3167,7 +3178,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 66
+            "line": 67
           }
         },
         {
@@ -3178,7 +3189,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 67
+            "line": 68
           }
         },
         {
@@ -3548,7 +3559,7 @@
           "description": "Stored row identity. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 48
+            "line": 49
           }
         },
         {
@@ -3559,7 +3570,7 @@
           "description": "Semantic identity used by key-based relationships. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 49
+            "line": 50
           }
         },
         {
@@ -3570,7 +3581,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 50
+            "line": 51
           }
         },
         {
@@ -3581,7 +3592,7 @@
           "description": "Site selector; scope rules differ between scoped and Site assignment tables.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 51
+            "line": 52
           }
         },
         {
@@ -3592,7 +3603,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 52
+            "line": 53
           }
         },
         {
@@ -3603,7 +3614,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 53
+            "line": 54
           }
         },
         {
@@ -3614,7 +3625,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 54
+            "line": 55
           }
         },
         {
@@ -3625,7 +3636,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 55
+            "line": 56
           }
         },
         {
@@ -3636,7 +3647,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 56
+            "line": 57
           }
         },
         {
@@ -3647,7 +3658,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 57
+            "line": 58
           }
         },
         {
@@ -5376,18 +5387,24 @@
               "name": "pageId",
               "required": false,
               "nullable": false,
-              "type": "\"payment\" | \"beneficiary\" | \"resume\" | \"home\" | \"membership\" | \"eligibility\" | \"coverage\" | \"contact\" | \"profile\" | \"review\" | \"docusign\" | \"health-si\" | \"health-tele\" | \"health-qd\" | \"health-di-supp\" | \"health-cir\" | \"receipt\" | \"resume-method\" | \"resume-code\" | \"error-400\" | \"error-404\" | \"error-500\" | \"session-expired\" | \"technical-error\" | \"maintenance\" | \"advisor-login\" | \"advisor-send-confirmation\" | \"application-edit-confirmation\" | \"mock-email-preview\" | \"site-features\" | \"site-details\" | \"design-system\" | \"portal-admin\" | \"cms\" | \"portal-template-project\" | \"portal-requirements-project\" | undefined",
+              "type": "PageId | undefined",
               "description": "Only present when kind === \"page\" — the real page this node represents.",
               "declaration": {
                 "file": "src/domain/flows.ts",
                 "line": 28
-              }
+              },
+              "typeDeclarations": [
+                {
+                  "file": "src/domain/identities.ts",
+                  "line": 9
+                }
+              ]
             },
             {
               "name": "pageGroupId",
               "required": false,
               "nullable": false,
-              "type": "\"payment\" | \"get-started\" | \"coverage\" | \"profile\" | \"review\" | \"health\" | undefined",
+              "type": "\"payment\" | \"coverage\" | \"profile\" | \"review\" | \"get-started\" | \"health\" | undefined",
               "description": "A summary of the enabled saved pages in this group; never expands the graph.",
               "declaration": {
                 "file": "src/domain/flows.ts",
@@ -5910,7 +5927,7 @@
           "description": "Stored row identity. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 70
+            "line": 71
           }
         },
         {
@@ -5921,7 +5938,7 @@
           "description": "Semantic identity used by key-based relationships. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 71
+            "line": 72
           }
         },
         {
@@ -5932,7 +5949,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 72
+            "line": 73
           }
         },
         {
@@ -5943,7 +5960,7 @@
           "description": "Site selector; scope rules differ between scoped and Site assignment tables.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 73
+            "line": 74
           }
         },
         {
@@ -5954,7 +5971,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 74
+            "line": 75
           }
         },
         {
@@ -5965,7 +5982,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 75
+            "line": 76
           }
         },
         {
@@ -5976,7 +5993,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 76
+            "line": 77
           }
         },
         {
@@ -6093,6 +6110,17 @@
               }
             },
             {
+              "name": "provisional",
+              "required": false,
+              "nullable": false,
+              "type": "boolean | undefined",
+              "description": "Compatibility TPAs require confirmation from the business data owner.",
+              "declaration": {
+                "file": "src/domain/organizations.ts",
+                "line": 26
+              }
+            },
+            {
               "name": "branding",
               "required": false,
               "nullable": false,
@@ -6168,17 +6196,6 @@
                   "line": 19
                 }
               ]
-            },
-            {
-              "name": "provisional",
-              "required": false,
-              "nullable": false,
-              "type": "boolean | undefined",
-              "description": "Compatibility TPAs require confirmation from the business data owner.",
-              "declaration": {
-                "file": "src/domain/organizations.ts",
-                "line": 26
-              }
             }
           ]
         },
@@ -6506,7 +6523,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/pages.ts",
-                "line": 7
+                "line": 10
               },
               "typeDeclarations": [
                 {
@@ -6523,7 +6540,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/pages.ts",
-                "line": 7
+                "line": 10
               },
               "typeDeclarations": [
                 {
@@ -6568,12 +6585,18 @@
               "name": "id",
               "required": true,
               "nullable": false,
-              "type": "\"payment\" | \"beneficiary\" | \"resume\" | \"home\" | \"membership\" | \"eligibility\" | \"coverage\" | \"contact\" | \"profile\" | \"review\" | \"docusign\" | \"health-si\" | \"health-tele\" | \"health-qd\" | \"health-di-supp\" | \"health-cir\" | \"receipt\" | \"resume-method\" | \"resume-code\" | \"error-400\" | \"error-404\" | \"error-500\" | \"session-expired\" | \"technical-error\" | \"maintenance\" | \"advisor-login\" | \"advisor-send-confirmation\" | \"application-edit-confirmation\" | \"mock-email-preview\" | \"site-features\" | \"site-details\" | \"design-system\" | \"portal-admin\" | \"cms\" | \"portal-template-project\" | \"portal-requirements-project\"",
+              "type": "PageId",
               "description": "Stored row identity. Preserve existing values.",
               "declaration": {
                 "file": "src/domain/pages.ts",
-                "line": 7
-              }
+                "line": 10
+              },
+              "typeDeclarations": [
+                {
+                  "file": "src/domain/identities.ts",
+                  "line": 9
+                }
+              ]
             },
             {
               "name": "displayName",
@@ -6583,8 +6606,36 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/pages.ts",
-                "line": 7
+                "line": 10
               }
+            },
+            {
+              "name": "shellVariant",
+              "required": false,
+              "nullable": false,
+              "type": "\"applicationForm\" | \"homepage\" | \"advisorLogin\" | \"advisorSend\" | \"resumeEmailCode\" | \"recovery\" | undefined",
+              "description": "See the property declaration and owning domain contract.",
+              "declaration": {
+                "file": "src/domain/pages.ts",
+                "line": 10
+              }
+            },
+            {
+              "name": "membershipFollowUp",
+              "required": false,
+              "nullable": false,
+              "type": "MembershipFollowUpPresentation | undefined",
+              "description": "See the property declaration and owning domain contract.",
+              "declaration": {
+                "file": "src/domain/pages.ts",
+                "line": 10
+              },
+              "typeDeclarations": [
+                {
+                  "file": "src/domain/membershipFollowUpPresentation.ts",
+                  "line": 17
+                }
+              ]
             },
             {
               "name": "saveProgress",
@@ -6594,7 +6645,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/pages.ts",
-                "line": 7
+                "line": 10
               }
             },
             {
@@ -6605,7 +6656,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/pages.ts",
-                "line": 7
+                "line": 10
               },
               "typeDeclarations": [
                 {
@@ -6650,11 +6701,11 @@
               "name": "previewPageIds",
               "required": false,
               "nullable": false,
-              "type": "(\"payment\" | \"beneficiary\" | \"resume\" | \"home\" | \"membership\" | \"eligibility\" | \"coverage\" | \"contact\" | \"profile\" | \"review\" | \"docusign\" | \"health-si\" | \"health-tele\" | \"health-qd\" | \"health-di-supp\" | \"health-cir\" | \"receipt\" | \"resume-method\" | \"resume-code\" | \"error-400\" | \"error-404\" | \"error-500\" | \"session-expired\" | \"technical-error\" | \"maintenance\" | \"advisor-login\" | \"advisor-send-confirmation\" | \"application-edit-confirmation\" | \"mock-email-preview\" | \"site-features\" | \"site-details\" | \"design-system\" | \"portal-admin\" | \"cms\" | \"portal-template-project\" | \"portal-requirements-project\")[] | undefined",
+              "type": "PageId[] | undefined",
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/pages.ts",
-                "line": 7
+                "line": 10
               },
               "typeDeclarations": [
                 {
@@ -6699,11 +6750,11 @@
               "name": "groupId",
               "required": false,
               "nullable": false,
-              "type": "\"payment\" | \"get-started\" | \"coverage\" | \"profile\" | \"review\" | \"health\" | undefined",
+              "type": "\"payment\" | \"coverage\" | \"profile\" | \"review\" | \"get-started\" | \"health\" | undefined",
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/pages.ts",
-                "line": 7
+                "line": 10
               }
             },
             {
@@ -6714,7 +6765,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/pages.ts",
-                "line": 7
+                "line": 10
               }
             },
             {
@@ -6725,7 +6776,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/pages.ts",
-                "line": 7
+                "line": 10
               }
             },
             {
@@ -6736,12 +6787,12 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/pages.ts",
-                "line": 7
+                "line": 10
               },
               "typeDeclarations": [
                 {
                   "file": "src/config/pageCatalog.ts",
-                  "line": 7
+                  "line": 5
                 }
               ]
             },
@@ -6960,7 +7011,7 @@
               "name": "role",
               "required": false,
               "nullable": false,
-              "type": "\"summary\" | \"questions\" | \"categories\" | \"portfolio\" | \"reveal\" | \"products\" | undefined",
+              "type": "\"summary\" | \"products\" | \"categories\" | \"questions\" | \"portfolio\" | \"reveal\" | undefined",
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/config/pageSections/types.ts",
@@ -7163,12 +7214,18 @@
               "name": "pageId",
               "required": true,
               "nullable": false,
-              "type": "\"payment\" | \"beneficiary\" | \"resume\" | \"home\" | \"membership\" | \"eligibility\" | \"coverage\" | \"contact\" | \"profile\" | \"review\" | \"docusign\" | \"health-si\" | \"health-tele\" | \"health-qd\" | \"health-di-supp\" | \"health-cir\" | \"receipt\" | \"resume-method\" | \"resume-code\" | \"error-400\" | \"error-404\" | \"error-500\" | \"session-expired\" | \"technical-error\" | \"maintenance\" | \"advisor-login\" | \"advisor-send-confirmation\" | \"application-edit-confirmation\" | \"mock-email-preview\" | \"site-features\" | \"site-details\" | \"design-system\" | \"portal-admin\" | \"cms\" | \"portal-template-project\" | \"portal-requirements-project\"",
+              "type": "PageId",
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/config/pageSections/types.ts",
                 "line": 52
-              }
+              },
+              "typeDeclarations": [
+                {
+                  "file": "src/domain/identities.ts",
+                  "line": 9
+                }
+              ]
             },
             {
               "name": "title",
@@ -9489,14 +9546,42 @@
               }
             },
             {
-              "name": "requirementPolicy",
+              "name": "description",
               "required": false,
               "nullable": false,
-              "type": "import(\"src/domain/requirementCoverageValidation\").CoverageAssignment[] | undefined",
-              "description": "Reviewed fresh-start site assignments; numeric values are authored in requirements JSON.",
+              "type": "string | undefined",
+              "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/coverage.ts",
-                "line": 140
+                "line": 158
+              }
+            },
+            {
+              "name": "underwritingType",
+              "required": true,
+              "nullable": false,
+              "type": "CoverageUnderwritingType",
+              "description": "See the property declaration and owning domain contract.",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 156
+              },
+              "typeDeclarations": [
+                {
+                  "file": "src/domain/coverage.ts",
+                  "line": 58
+                }
+              ]
+            },
+            {
+              "name": "applicants",
+              "required": true,
+              "nullable": false,
+              "type": "CoverageApplicantId[]",
+              "description": "See the property declaration and owning domain contract.",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 178
               },
               "typeDeclarations": [
                 {
@@ -9555,14 +9640,109 @@
               ]
             },
             {
-              "name": "underwritingBands",
+              "name": "underwritingBandsStatus",
               "required": false,
               "nullable": false,
-              "type": "CoverageUnderwritingBand[] | undefined",
+              "type": "\"requires-age-reconciliation\" | \"confirmed\" | undefined",
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/coverage.ts",
-                "line": 142
+                "line": 143
+              }
+            },
+            {
+              "name": "waitingPeriodOptionsByApplicant",
+              "required": false,
+              "nullable": false,
+              "type": "Partial<Record<CoverageApplicantId, WaitingPeriodOption[]>> | undefined",
+              "description": "See the property declaration and owning domain contract.",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 188
+              },
+              "typeDeclarations": [
+                {
+                  "file": "node_modules/typescript/lib/lib.es5.d.ts",
+                  "line": 1585
+                }
+              ]
+            },
+            {
+              "name": "maxBenefitPeriodOptionsByApplicant",
+              "required": false,
+              "nullable": false,
+              "type": "Partial<Record<CoverageApplicantId, MaxBenefitPeriodOption[]>> | undefined",
+              "description": "See the property declaration and owning domain contract.",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 192
+              },
+              "typeDeclarations": [
+                {
+                  "file": "node_modules/typescript/lib/lib.es5.d.ts",
+                  "line": 1585
+                }
+              ]
+            },
+            {
+              "name": "brochureUrl",
+              "required": false,
+              "nullable": false,
+              "type": "string | undefined",
+              "description": "External product brochure or certificate URL.",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 154
+              }
+            },
+            {
+              "name": "descriptionNotice",
+              "required": false,
+              "nullable": false,
+              "type": "string | undefined",
+              "description": "Product notice shown in bold on its own line after the description.",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 160
+              }
+            },
+            {
+              "name": "applicantNotes",
+              "required": false,
+              "nullable": false,
+              "type": "Partial<Record<CoverageApplicantId, string>> | undefined",
+              "description": "Per-applicant info notes displayed above the applicant fields",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 164
+              },
+              "typeDeclarations": [
+                {
+                  "file": "node_modules/typescript/lib/lib.es5.d.ts",
+                  "line": 1585
+                }
+              ]
+            },
+            {
+              "name": "featured",
+              "required": false,
+              "nullable": false,
+              "type": "boolean | undefined",
+              "description": "See the property declaration and owning domain contract.",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 155
+              }
+            },
+            {
+              "name": "waitingPeriodOptions",
+              "required": false,
+              "nullable": false,
+              "type": "WaitingPeriodOption[] | undefined",
+              "description": "See the property declaration and owning domain contract.",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 187
               },
               "typeDeclarations": [
                 {
@@ -9604,124 +9784,51 @@
               ]
             },
             {
-              "name": "underwritingBandsStatus",
+              "name": "maxBenefitPeriodOptions",
               "required": false,
               "nullable": false,
-              "type": "\"requires-age-reconciliation\" | \"confirmed\" | undefined",
+              "type": "MaxBenefitPeriodOption[] | undefined",
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/coverage.ts",
-                "line": 143
-              }
-            },
-            {
-              "name": "groupPolicySitus",
-              "required": false,
-              "nullable": false,
-              "type": "string | undefined",
-              "description": "Policy-issuing jurisdiction; independent from residency availability rules.",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 152
-              }
-            },
-            {
-              "name": "brochureUrl",
-              "required": false,
-              "nullable": false,
-              "type": "string | undefined",
-              "description": "External product brochure or certificate URL.",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 154
-              }
-            },
-            {
-              "name": "featured",
-              "required": false,
-              "nullable": false,
-              "type": "boolean | undefined",
-              "description": "See the property declaration and owning domain contract.",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 155
-              }
-            },
-            {
-              "name": "underwritingType",
-              "required": true,
-              "nullable": false,
-              "type": "CoverageUnderwritingType",
-              "description": "See the property declaration and owning domain contract.",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 156
-              },
-              "typeDeclarations": [
-                {
-                  "file": "src/domain/coverage.ts",
-                  "line": 58
-                }
-              ]
-            },
-            {
-              "name": "definition",
-              "required": true,
-              "nullable": false,
-              "type": "string",
-              "description": "Typed definition payload. Follow the linked TypeScript declarations for nested properties.",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 157
-              }
-            },
-            {
-              "name": "description",
-              "required": false,
-              "nullable": false,
-              "type": "string | undefined",
-              "description": "See the property declaration and owning domain contract.",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 158
-              }
-            },
-            {
-              "name": "descriptionNotice",
-              "required": false,
-              "nullable": false,
-              "type": "string | undefined",
-              "description": "Product notice shown in bold on its own line after the description.",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 160
-              }
-            },
-            {
-              "name": "coverageNote",
-              "required": false,
-              "nullable": false,
-              "type": "string | undefined",
-              "description": "Note displayed per-applicant inside the product card (supports {maxAmount} placeholder)",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 162
-              }
-            },
-            {
-              "name": "applicantNotes",
-              "required": false,
-              "nullable": false,
-              "type": "Partial<Record<CoverageApplicantId, string>> | undefined",
-              "description": "Per-applicant info notes displayed above the applicant fields",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 164
+                "line": 191
               },
               "typeDeclarations": [
                 {
                   "file": "node_modules/typescript/lib/lib.es5.d.ts",
-                  "line": 1585
+                  "line": 1325
+                },
+                {
+                  "file": "node_modules/typescript/lib/lib.es5.d.ts",
+                  "line": 1524
+                },
+                {
+                  "file": "node_modules/typescript/lib/lib.es2015.core.d.ts",
+                  "line": 19
+                },
+                {
+                  "file": "node_modules/typescript/lib/lib.es2015.iterable.d.ts",
+                  "line": 76
+                },
+                {
+                  "file": "node_modules/typescript/lib/lib.es2015.symbol.wellknown.d.ts",
+                  "line": 92
+                },
+                {
+                  "file": "node_modules/typescript/lib/lib.es2016.array.include.d.ts",
+                  "line": 19
+                },
+                {
+                  "file": "node_modules/typescript/lib/lib.es2019.array.d.ts",
+                  "line": 53
+                },
+                {
+                  "file": "node_modules/typescript/lib/lib.es2022.array.d.ts",
+                  "line": 19
+                },
+                {
+                  "file": "node_modules/typescript/lib/lib.es2023.array.d.ts",
+                  "line": 19
                 }
               ]
             },
@@ -9743,63 +9850,25 @@
               ]
             },
             {
-              "name": "productContent",
-              "required": false,
-              "nullable": false,
-              "type": "({ type: \"heading\"; text: string; } | { type: \"paragraph\"; text: string; } | { type: \"list\"; items: string[]; } | { type: \"section\"; heading: string; body: string[]; })[] | undefined",
-              "description": "Structured content block displayed below the product warning",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 172
-              },
-              "typeDeclarations": [
-                {
-                  "file": "node_modules/typescript/lib/lib.es5.d.ts",
-                  "line": 1325
-                },
-                {
-                  "file": "node_modules/typescript/lib/lib.es5.d.ts",
-                  "line": 1524
-                },
-                {
-                  "file": "node_modules/typescript/lib/lib.es2015.core.d.ts",
-                  "line": 19
-                },
-                {
-                  "file": "node_modules/typescript/lib/lib.es2015.iterable.d.ts",
-                  "line": 76
-                },
-                {
-                  "file": "node_modules/typescript/lib/lib.es2015.symbol.wellknown.d.ts",
-                  "line": 92
-                },
-                {
-                  "file": "node_modules/typescript/lib/lib.es2016.array.include.d.ts",
-                  "line": 19
-                },
-                {
-                  "file": "node_modules/typescript/lib/lib.es2019.array.d.ts",
-                  "line": 53
-                },
-                {
-                  "file": "node_modules/typescript/lib/lib.es2022.array.d.ts",
-                  "line": 19
-                },
-                {
-                  "file": "node_modules/typescript/lib/lib.es2023.array.d.ts",
-                  "line": 19
-                }
-              ]
-            },
-            {
-              "name": "applicants",
+              "name": "definition",
               "required": true,
               "nullable": false,
-              "type": "CoverageApplicantId[]",
+              "type": "string",
+              "description": "Typed definition payload. Follow the linked TypeScript declarations for nested properties.",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 157
+              }
+            },
+            {
+              "name": "options",
+              "required": true,
+              "nullable": false,
+              "type": "{ id: string; type: string; label?: string; choices: unknown[]; }[]",
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/coverage.ts",
-                "line": 178
+                "line": 180
               },
               "typeDeclarations": [
                 {
@@ -9890,14 +9959,14 @@
               ]
             },
             {
-              "name": "options",
-              "required": true,
+              "name": "requirementPolicy",
+              "required": false,
               "nullable": false,
-              "type": "{ id: string; type: string; label?: string; choices: unknown[]; }[]",
-              "description": "See the property declaration and owning domain contract.",
+              "type": "import(\"src/domain/requirementCoverageValidation\").CoverageAssignment[] | undefined",
+              "description": "Reviewed fresh-start site assignments; numeric values are authored in requirements JSON.",
               "declaration": {
                 "file": "src/domain/coverage.ts",
-                "line": 180
+                "line": 140
               },
               "typeDeclarations": [
                 {
@@ -9939,14 +10008,14 @@
               ]
             },
             {
-              "name": "waitingPeriodOptions",
+              "name": "underwritingBands",
               "required": false,
               "nullable": false,
-              "type": "WaitingPeriodOption[] | undefined",
+              "type": "CoverageUnderwritingBand[] | undefined",
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/coverage.ts",
-                "line": 187
+                "line": 142
               },
               "typeDeclarations": [
                 {
@@ -9988,31 +10057,36 @@
               ]
             },
             {
-              "name": "waitingPeriodOptionsByApplicant",
+              "name": "groupPolicySitus",
               "required": false,
               "nullable": false,
-              "type": "Partial<Record<CoverageApplicantId, WaitingPeriodOption[]>> | undefined",
-              "description": "See the property declaration and owning domain contract.",
+              "type": "string | undefined",
+              "description": "Policy-issuing jurisdiction; independent from residency availability rules.",
               "declaration": {
                 "file": "src/domain/coverage.ts",
-                "line": 188
-              },
-              "typeDeclarations": [
-                {
-                  "file": "node_modules/typescript/lib/lib.es5.d.ts",
-                  "line": 1585
-                }
-              ]
+                "line": 152
+              }
             },
             {
-              "name": "maxBenefitPeriodOptions",
+              "name": "coverageNote",
               "required": false,
               "nullable": false,
-              "type": "MaxBenefitPeriodOption[] | undefined",
-              "description": "See the property declaration and owning domain contract.",
+              "type": "string | undefined",
+              "description": "Note displayed per-applicant inside the product card (supports {maxAmount} placeholder)",
               "declaration": {
                 "file": "src/domain/coverage.ts",
-                "line": 191
+                "line": 162
+              }
+            },
+            {
+              "name": "productContent",
+              "required": false,
+              "nullable": false,
+              "type": "({ type: \"heading\"; text: string; } | { type: \"paragraph\"; text: string; } | { type: \"list\"; items: string[]; } | { type: \"section\"; heading: string; body: string[]; })[] | undefined",
+              "description": "Structured content block displayed below the product warning",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 172
               },
               "typeDeclarations": [
                 {
@@ -10050,23 +10124,6 @@
                 {
                   "file": "node_modules/typescript/lib/lib.es2023.array.d.ts",
                   "line": 19
-                }
-              ]
-            },
-            {
-              "name": "maxBenefitPeriodOptionsByApplicant",
-              "required": false,
-              "nullable": false,
-              "type": "Partial<Record<CoverageApplicantId, MaxBenefitPeriodOption[]>> | undefined",
-              "description": "See the property declaration and owning domain contract.",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 192
-              },
-              "typeDeclarations": [
-                {
-                  "file": "node_modules/typescript/lib/lib.es5.d.ts",
-                  "line": 1585
                 }
               ]
             },
@@ -10903,7 +10960,7 @@
           "description": "Stored row identity. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 30
+            "line": 31
           }
         },
         {
@@ -10914,7 +10971,7 @@
           "description": "Semantic identity used by key-based relationships. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 31
+            "line": 32
           }
         },
         {
@@ -10925,7 +10982,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 32
+            "line": 33
           }
         },
         {
@@ -10936,7 +10993,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 33
+            "line": 34
           }
         },
         {
@@ -10988,7 +11045,7 @@
           "description": "Stored row identity. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 21
+            "line": 22
           }
         },
         {
@@ -10999,7 +11056,7 @@
           "description": "Semantic identity used by key-based relationships. Preserve existing values.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 22
+            "line": 23
           }
         },
         {
@@ -11010,7 +11067,7 @@
           "description": "Site selector; scope rules differ between scoped and Site assignment tables.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 23
+            "line": 24
           }
         },
         {
@@ -11021,7 +11078,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 24
+            "line": 25
           }
         },
         {
@@ -11032,7 +11089,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 25
+            "line": 26
           }
         },
         {
@@ -11043,7 +11100,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 26
+            "line": 27
           }
         },
         {
@@ -11054,7 +11111,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 27
+            "line": 28
           }
         },
         {
@@ -11343,14 +11400,14 @@
               ]
             },
             {
-              "name": "coverageAmounts",
+              "name": "riderOnlyApplicants",
               "required": false,
               "nullable": false,
-              "type": "CoverageAmountAssignment[] | undefined",
-              "description": "See the property declaration and owning domain contract.",
+              "type": "CoverageApplicantId[] | undefined",
+              "description": "Applicants who may elect this rider without requesting new base coverage.",
               "declaration": {
                 "file": "src/domain/coverage.ts",
-                "line": 86
+                "line": 72
               },
               "typeDeclarations": [
                 {
@@ -11392,31 +11449,14 @@
               ]
             },
             {
-              "name": "applicantDescriptions",
+              "name": "coverageAmounts",
               "required": false,
               "nullable": false,
-              "type": "Partial<Record<CoverageApplicantId, string>> | undefined",
-              "description": "Wording for an applicant-specific election; generic description remains for overviews.",
+              "type": "CoverageAmountAssignment[] | undefined",
+              "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/coverage.ts",
-                "line": 70
-              },
-              "typeDeclarations": [
-                {
-                  "file": "node_modules/typescript/lib/lib.es5.d.ts",
-                  "line": 1585
-                }
-              ]
-            },
-            {
-              "name": "riderOnlyApplicants",
-              "required": false,
-              "nullable": false,
-              "type": "CoverageApplicantId[] | undefined",
-              "description": "Applicants who may elect this rider without requesting new base coverage.",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 72
+                "line": 86
               },
               "typeDeclarations": [
                 {
@@ -11469,6 +11509,34 @@
               }
             },
             {
+              "name": "defaultAmount",
+              "required": false,
+              "nullable": false,
+              "type": "number | undefined",
+              "description": "See the property declaration and owning domain contract.",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 77
+              }
+            },
+            {
+              "name": "applicantDescriptions",
+              "required": false,
+              "nullable": false,
+              "type": "Partial<Record<CoverageApplicantId, string>> | undefined",
+              "description": "Wording for an applicant-specific election; generic description remains for overviews.",
+              "declaration": {
+                "file": "src/domain/coverage.ts",
+                "line": 70
+              },
+              "typeDeclarations": [
+                {
+                  "file": "node_modules/typescript/lib/lib.es5.d.ts",
+                  "line": 1585
+                }
+              ]
+            },
+            {
               "name": "defaultSelected",
               "required": false,
               "nullable": false,
@@ -11488,17 +11556,6 @@
               "declaration": {
                 "file": "src/domain/coverage.ts",
                 "line": 76
-              }
-            },
-            {
-              "name": "defaultAmount",
-              "required": false,
-              "nullable": false,
-              "type": "number | undefined",
-              "description": "See the property declaration and owning domain contract.",
-              "declaration": {
-                "file": "src/domain/coverage.ts",
-                "line": 77
               }
             },
             {
@@ -12408,7 +12465,7 @@
               "name": "documentedIn",
               "required": false,
               "nullable": false,
-              "type": "\"rules\" | \"fields\" | \"components\" | \"configurations\" | \"validation\" | undefined",
+              "type": "\"fields\" | \"rules\" | \"components\" | \"configurations\" | \"validation\" | undefined",
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/rules.ts",
@@ -13091,7 +13148,7 @@
           "name": "linkType",
           "required": true,
           "nullable": false,
-          "type": "\"launch\" | \"campaign\" | \"apply\" | \"returning\" | \"reference\"",
+          "type": "\"apply\" | \"campaign\" | \"launch\" | \"returning\" | \"reference\"",
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/domain/sites.ts",
@@ -14756,7 +14813,7 @@
               "required": false,
               "nullable": false,
               "type": "{ phone: string; phoneDisplay: string; } | undefined",
-              "description": "A separately sourced phone for the help ribbon and coverage breakdown.",
+              "description": "Applicant support phone. Without an override, support uses the Site administrator phone.",
               "declaration": {
                 "file": "src/domain/configuration.ts",
                 "line": 48
@@ -14895,10 +14952,10 @@
           }
         },
         {
-          "name": "minimumAge",
-          "required": true,
-          "nullable": true,
-          "type": "number | null",
+          "name": "evaluation",
+          "required": false,
+          "nullable": false,
+          "type": "\"age-and-amount\" | undefined",
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
@@ -14906,7 +14963,7 @@
           }
         },
         {
-          "name": "maximumAge",
+          "name": "minimumAge",
           "required": true,
           "nullable": true,
           "type": "number | null",
@@ -14917,7 +14974,7 @@
           }
         },
         {
-          "name": "minimumAmount",
+          "name": "maximumAge",
           "required": true,
           "nullable": true,
           "type": "number | null",
@@ -14928,7 +14985,7 @@
           }
         },
         {
-          "name": "maximumAmount",
+          "name": "minimumAmount",
           "required": true,
           "nullable": true,
           "type": "number | null",
@@ -14939,6 +14996,17 @@
           }
         },
         {
+          "name": "maximumAmount",
+          "required": true,
+          "nullable": true,
+          "type": "number | null",
+          "description": "See the property declaration and owning domain contract.",
+          "declaration": {
+            "file": "src/persistence/types/underwritingCanonical.ts",
+            "line": 14
+          }
+        },
+        {
           "name": "minimumAmountExclusive",
           "required": true,
           "nullable": false,
@@ -14946,7 +15014,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 14
+            "line": 15
           }
         },
         {
@@ -14957,7 +15025,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 15
+            "line": 16
           }
         },
         {
@@ -14968,7 +15036,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 16
+            "line": 17
           }
         },
         {
@@ -14979,7 +15047,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 17
+            "line": 18
           }
         },
         {
@@ -14990,7 +15058,7 @@
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/persistence/types/underwritingCanonical.ts",
-            "line": 18
+            "line": 19
           }
         },
         {

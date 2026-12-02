@@ -4,10 +4,12 @@ import LanguageRoundedIcon from '@mui/icons-material/LanguageRounded';
 import PhoneRoundedIcon from '@mui/icons-material/PhoneRounded';
 import { Link, Stack, Typography } from '@mui/material';
 import type { ClientConfig } from '../../config/clients/types';
+import { applicantSupportPhone } from '../../domain/configuration';
 import { supportPhoneHref, supportWebsiteHref } from '../../data/siteSupport';
 
 export default function AssociationContactDetails({ client }: { client: ClientConfig }) {
-  const { website, email, phone, phoneDisplay, phoneHours } = client.support;
+  const { website, email, phoneHours } = client.support;
+  const { phone, phoneDisplay } = applicantSupportPhone(client.support);
   const iconSx = { fontSize: 18, color: 'text.secondary', flexShrink: 0 };
   return (
     <Stack spacing={1} sx={{ overflowWrap: 'anywhere' }}>

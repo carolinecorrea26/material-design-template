@@ -1,4 +1,4 @@
-import SmartToyRoundedIcon from '@mui/icons-material/SmartToyRounded';
+import SupportAgentIcon from '@mui/icons-material/SupportAgentRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { Box, Button, IconButton, Paper, Stack, Typography } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
@@ -89,8 +89,9 @@ export default function InactivityHelpChat({ client, openOnInactivity = false, o
 
   return (
     <Stack spacing={1.5} useFlexGap alignItems="flex-end" sx={{
-      position: 'fixed', zIndex: theme => theme.zIndex.speedDial, right: { xs: 12, sm: 24 },
-      bottom: 'max(16px, env(safe-area-inset-bottom))', width: 'fit-content', maxWidth: 'calc(100% - 24px)',
+      position: 'fixed', zIndex: theme => theme.zIndex.speedDial,
+      left: { xs: 12, sm: 24 }, right: { xs: 12, sm: 24 },
+      bottom: 'max(16px, env(safe-area-inset-bottom))',
       maxHeight: 'calc(100dvh - max(16px, env(safe-area-inset-bottom)) - 12px)',
       pointerEvents: 'none',
     }}>
@@ -98,7 +99,7 @@ export default function InactivityHelpChat({ client, openOnInactivity = false, o
       <Button
         ref={launcher}
         variant="contained"
-        startIcon={<SmartToyRoundedIcon />}
+        startIcon={<SupportAgentIcon />}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => open ? close() : setManualOpen(true)}
@@ -127,7 +128,7 @@ export default function InactivityHelpChat({ client, openOnInactivity = false, o
         >
           <Stack direction="row" spacing={1} alignItems="center" sx={{ px: 2, py: 1, borderBottom: 1, borderColor: 'divider', flexShrink: 0 }}>
             {showDetails && <PageBackButton onBack={goBack} />}
-            <SmartToyRoundedIcon color="primary" />
+            <SupportAgentIcon color="primary" />
             <Typography id={titleId} component="h2" variant="subtitle1" fontWeight={700} sx={{ flex: 1 }}>
               {text('inactivity-help-title')}
             </Typography>
@@ -180,7 +181,11 @@ export default function InactivityHelpChat({ client, openOnInactivity = false, o
           </Box>
         </Paper>
       )}
-      {notice && <Box sx={{ order: 1, width: 510, maxWidth: '100%', flexShrink: 0, pointerEvents: 'auto' }}>{notice}</Box>}
+      {notice && <Box sx={{
+        order: 1, alignSelf: 'flex-start', width: 510, maxWidth: { xs: '100%', md: 'calc(100% - 444px)' },
+        position: { xs: 'relative', md: 'absolute' }, left: { md: 0 }, bottom: { md: 0 },
+        flexShrink: 0, pointerEvents: 'auto',
+      }}>{notice}</Box>}
     </Stack>
   );
 }

@@ -84,7 +84,7 @@
       "type": "content-map",
       "contentProperty": "descriptionNotice",
       "default": {},
-      "source": "Global optional plain-text notice slot for application Coverage. Effective Site products.json#products.<product>.descriptionNotice renders in bold on a separate line after the product description in the application Product Catalog; offering summaries and quote estimates show the product description only."
+      "source": "Global optional plain-text notice slot for application Coverage. Effective Site products.json#products.<product>.descriptionNotice renders in an informational alert below the marketing description. Offering summaries and quote estimates show the product description."
     },
     {
       "id": "product-applicant-notes",

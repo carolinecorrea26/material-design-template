@@ -15,7 +15,7 @@ export interface SiteFeatureRow extends Partial<LibraryMetadata> { id: string; k
 export interface SiteFlowRow extends Partial<LibraryMetadata>, Scope { id: string; key: string; flowKey: string; flowId: string; position: number }
 export interface RuleAssignmentRow extends Partial<LibraryMetadata>, Scope { id: string; key: string; ruleKey: string; position: number }
 export interface ConfigurationValueRow extends Partial<LibraryMetadata>, Scope { id: string; key: string; configurationKey: string; value: Json; position: number }
-export interface ContentValueRow extends Partial<LibraryMetadata>, Scope { id: string; key: string; contentKey: string; value: Json; position: number }
+export interface ContentValueRow extends Partial<LibraryMetadata>, Scope { id: string; key: string; contentKey: string; authoringScope?: 'site'; value: Json; position: number }
 export type BrandingProfileRow = Scope & LibraryRow<Partial<ClientBranding>>;
 export type SupportProfileRow = Scope & LibraryRow<Partial<ClientSupport>>;
 export interface SiteEmailTemplateRow extends Partial<LibraryMetadata> { id: string; key: string; siteKey: string; emailTemplateKey: string; enabled: boolean; position: number }

@@ -27,6 +27,7 @@ type AppDrawerProps = {
   closeLabel?: string;
   /** Use SwipeableDrawer on mobile (recommended for user-initiated drawers). */
   swipeable?: boolean;
+  mobilePresentation?: "bottom-sheet" | "side-panel";
   children: ReactNode;
 };
 
@@ -37,11 +38,12 @@ export default function AppDrawer({
   ariaLabel,
   closeLabel = "Close drawer",
   swipeable = false,
+  mobilePresentation = "bottom-sheet",
   children,
 }: AppDrawerProps) {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
-  const anchor = isDesktop ? "right" : "bottom";
+  const anchor = isDesktop || mobilePresentation === "side-panel" ? "right" : "bottom";
   const titleId = useId();
   const [history, setHistory] = useState<DrawerEntry[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -89,7 +91,7 @@ export default function AppDrawer({
       role="presentation"
       sx={{
         width: anchor === "right" ? { xs: "100vw", sm: 420, md: 480 } : "100%",
-        height: anchor === "bottom" ? "75vh" : "100%",
+        height: anchor === "bottom" ? "75vh" : isDesktop ? "100%" : "100dvh",
         maxWidth: "100%",
         display: "flex",
         flexDirection: "column",
@@ -143,7 +145,7 @@ export default function AppDrawer({
     </Box>
   );
 
-  if (!isDesktop && swipeable) {
+  if (anchor === "bottom" && swipeable) {
     return (
       <SwipeableDrawer
         anchor="bottom"

@@ -1,12 +1,12 @@
-export const templateProperties = [
-  { id: 'continue', label: 'Continue label', source: 'requirements/global/content/common.json', key: 'action.continue', projection: 'home.landing-notice.continue', siteOverride: false, pages: ['home', 'eligibility', 'coverage'], usage: 'Home entry notice, Eligibility verification and Coverage dependent dialog' },
-  { id: 'contact-title', label: 'Contact page title', source: 'requirements/global/content/contact.json', key: 'contact.title', projection: 'pages.contact.title', siteOverride: true, pages: ['contact'], usage: 'Contact page header' },
-  { id: 'beneficiary-dialog', label: 'Add Beneficiary dialog title', source: 'requirements/global/content/beneficiary.json', key: 'beneficiary.dialog.add-title', projection: 'dialogs.beneficiary.addTitle', siteOverride: false, pages: ['beneficiary'], usage: 'Beneficiary add dialog' },
-  { id: 'term-life-adult-maximum', label: 'Maximum for members and spouses', source: 'requirements/global/products.json',
-    productAmount: { product: 'li-term', group: 'adult' }, siteOverride: false, pages: ['coverage'], usage: 'Term Life coverage options for members and spouses' },
-];
+import editor from '../../requirements/global/admin/template-editor.json' with { type: 'json' };
 
-export const templateAssignmentPath = site => `requirements/parked/sites/${site}/pages/contact.json`;
+export const templateProperties = editor.properties;
+
+export function templateAssignmentPath(site, property) {
+  if (!property?.siteOverride || !property.sitePage) throw new Error('This property has no Site assignment');
+  return `requirements/parked/sites/${site}/pages/${property.sitePage}.json`;
+}
+
 export const templateTarget = ({ property, site }) => `${property}/${site ?? 'global'}`;
 
 export function templateProperty(id) {
@@ -32,9 +32,17 @@ export function validateTemplateChanges(input, sites) {
   });
 }
 
+/** Global amount projections use the compiled Site/product/group identity. */
+export function globalTemplateAmountTarget(key) {
+  const parts = key.split('.');
+  if (parts.length !== 5 || parts[0] !== 'requirements' || parts[3] !== 'amount') return null;
+  const [, site, product, , group] = parts;
+  return { site, product, group };
+}
+
 export function usesTemplateAmount(pattern, property) {
-  const { product, group } = property.productAmount;
-  return pattern.sourceReference === property.source && pattern.key.startsWith('requirements.') && pattern.key.endsWith(`.${product}.amount.${group}`);
+  const target = globalTemplateAmountTarget(pattern.key);
+  return target !== null && target.product === property.productAmount?.product && target.group === property.productAmount.group;
 }
 
 function projectedAmounts(data, property) {
@@ -70,7 +78,7 @@ export function templateValue(data, edit) {
   const fallback = values.find(row => row.scope === 'global');
   if (typeof fallback?.value !== 'string') throw new Error('Published template value is unavailable.');
   if (edit.site === null) return { assigned: fallback.value, effective: fallback.value };
-  const override = values.find(row => row.siteKey === edit.site && row.sourceReference === templateAssignmentPath(edit.site));
+  const override = values.find(row => row.siteKey === edit.site && row.authoringScope === 'site');
   return { assigned: override?.value ?? null, effective: override?.value ?? fallback.value };
 }
 
@@ -128,8 +136,9 @@ export function applyTemplateEdits(source, changes) {
       continue;
     }
     const pages = { ...sitePages[edit.site] };
-    const page = { page: 'contact', ...pages.contact };
-    sitePages[edit.site] = { ...pages, contact: withTemplateSourceValue(page, edit) };
+    const pageKey = templateProperty(edit.property).sitePage;
+    const page = { page: pageKey, ...pages[pageKey] };
+    sitePages[edit.site] = { ...pages, [pageKey]: withTemplateSourceValue(page, edit) };
   }
   return { ...source, content, products, fields: { ...source.fields, sitePages } };
 }

@@ -10,6 +10,7 @@ import { withApplicantsApplying } from '../../utils/applicantsApplying';
 import InactivityHelpChat from '../../components/layout/InactivityHelpChat';
 import { pageHelpItems } from '../../content/helpContent';
 import type { PageId } from '../../types';
+import { installAnalyticsSpecifications } from '../../analytics/effectiveTags';
 
 import { buildGlobalTemplate, type TemplateCapability, type MembershipExampleConfiguration, type EligibilityExampleConfiguration, type BeneficiaryExampleConfiguration, type ContactExampleConfiguration, type ProfileExampleConfiguration, type ReviewExampleConfiguration, type HealthExampleConfiguration, type PaymentExampleConfiguration, type HomeExampleConfiguration } from '../storybook/globalTemplate';
 
@@ -21,6 +22,7 @@ export default function ApplicationPageExample({ catalog, scenario, children, li
     if (suppliedLibrary) return suppliedLibrary;
     if (!catalog) throw new Error('A resolved preview Library or shared catalog is required');
     const library = scenario.siteKey ? resolvePrototypeLibrary(catalog.data, scenario.siteKey, 'storybook:effective-site') : buildGlobalTemplate(catalog, scenario.capability, scenario.membership, scenario.eligibility, undefined, scenario.beneficiary, scenario.contact, scenario.profile, scenario.review, scenario.health, scenario.payment, scenario.home);
+    installAnalyticsSpecifications(library, catalog.analyticsTags);
     return library;
   }, [catalog, scenario, suppliedLibrary]);
   return <PreviewRuntime library={fixture} estimatedRates={scenario.estimatedRates}><ApplicationPageState scenario={scenario} onSave={onSave}>

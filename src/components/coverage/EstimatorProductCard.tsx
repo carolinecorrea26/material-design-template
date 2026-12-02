@@ -14,6 +14,8 @@ import ControlledFieldRenderer from "../forms/ControlledFieldRenderer";
 import FieldGrid from '../layout/FieldGrid';
 import type { CoverageCategoryId } from "../../config/coverages/types";
 import { formatUSD } from "../../utils/formatUSD";
+import { singleCoverageAmount } from "../../domain/coveragePresentation";
+import CoverageAmountField from "./CoverageAmountField";
 
 type EstimatorProductCardProps = {
   amountField?: FieldDefinition | null;
@@ -93,7 +95,7 @@ export default function EstimatorProductCard({
     >
       <FieldGrid>
       {/* Select for myself row */}
-      {unavailableReason && unavailableReason !== residencyExclusionDiagnostic && <Alert severity="warning">{unavailableReason}</Alert>}
+      {unavailableReason && unavailableReason !== residencyExclusionDiagnostic && <Alert severity="info">{unavailableReason}</Alert>}
       {selectionField && <ControlledFieldRenderer
         field={{ ...selectionField, id: `${product.id}-selection`, disabled: selectionField.disabled || !selected && !!unavailableReason }}
         value={selected}
@@ -102,7 +104,8 @@ export default function EstimatorProductCard({
 
       {/* Benefit amount + estimated cost */}
       {amountField && <Box>
-        <ControlledFieldRenderer
+        <CoverageAmountField
+          displayAmount={singleCoverageAmount(amountChoices)}
           field={{ ...amountField, id: `${product.id}-member-amount`, options: amountChoices.map(amount => ({ value: String(amount), label: formatUSD(amount, 0) })) }}
           value={amountChoices.includes(currentAmount) ? String(currentAmount) : ""}
           onChange={value => onAmountChange(Number(value))}

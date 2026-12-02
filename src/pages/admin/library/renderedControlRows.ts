@@ -1,14 +1,16 @@
 import { componentInteractions, quoteInteractions, type ComponentInteraction } from "../../../analytics/componentInteractions";
 import { analyticsProperties, analyticsTagId, type AnalyticsTag } from "../../../domain/analytics";
-import { resolvePrototypeLibrary } from "../../../domain/prototypeLibrary";
+import type { PrototypeLibrary } from "../../../domain/prototypeLibrary";
 import { getSiteDetailsPageLabel } from "../../../config/resolvers/resolveClientPages";
-import { getFlowGateDefinition, coverageUnlocksPage, libraryFlowContext } from "../../../config/flowGates";
+import { applicablePrototypePages } from "../../../domain/buildReviewPages";
 import type { LibraryCatalog } from "../../../services/libraryCatalogService";
 import type { FieldSurfaceRow } from "./fieldSurfaceRows";
 import type { PageId } from "../../../types";
 import { resolveRatePresentation } from "../../../domain/ratePresentation";
 import { getCoverageCategories } from "../../../config/coverageCategories";
 import { requirementText } from "../../../domain/requirementContent";
+import { applicantSupportPhone } from "../../../domain/configuration";
+import { resolveSiteSupportContact } from "../../../data/siteSupport";
 
 const areas: Record<string, string> = {
   "src/components/layout/AppMenu.tsx": "Application menu",
@@ -26,15 +28,13 @@ const areas: Record<string, string> = {
 /** Concrete source-reviewed controls, annotated with saved tracking specs.
  * Speculative action summaries are not elements. New real controls remain
  * proposed until their instrumentation is supplied and verified. */
-export function renderedControlRows(catalog: LibraryCatalog, siteKey: string, fields: FieldSurfaceRow[]) {
+export function renderedControlRows(catalog: LibraryCatalog, libraries: PrototypeLibrary[], fields: FieldSurfaceRow[]) {
   const stored = new Map(catalog.analyticsTags.map(tag => [tag.id, tag]));
   const tags: AnalyticsTag[] = [];
   const metadata = new Map<string, ComponentInteraction>();
-  const sites = siteKey === "all" ? catalog.data.sites.map(site => site.key) : [siteKey];
-  for (const site of sites) {
-    const library = resolvePrototypeLibrary(catalog.data, site, catalog.revision);
-    const routing = libraryFlowContext(library);
-    const enabledPages = new Set(library.site.configuration.pages.filter(page => page.requirement !== "none" && (!getFlowGateDefinition(page.key as PageId, routing) || library.products.some(product => coverageUnlocksPage(page.key as PageId, product, routing)))).map(page => page.key));
+  for (const library of libraries) {
+    const site = library.site.siteKey;
+    const enabledPages = new Set<string>(applicablePrototypePages(library).map(page => page.key));
     const quoteEnabled = library.products.some(product => resolveRatePresentation(library.site, product.id).quoteToolEnabled);
     const referenceTables = library.products.flatMap(product => {
       const table = resolveRatePresentation(library.site, product.id).referenceTable;
@@ -84,14 +84,15 @@ export function renderedControlRows(catalog: LibraryCatalog, siteKey: string, fi
       const support = control.key.match(/^(menu|footer)-support-(website|email|phone)$/);
       if (support) {
         const channel = support[2] as "website" | "email" | "phone";
-        const label = channel === "phone" ? library.client.support.phoneDisplay ?? library.client.support.phone : library.client.support[channel];
+        const phone = support[1] === "menu" ? applicantSupportPhone(library.client.support) : library.client.support;
+        const label = channel === "phone" ? phone.phoneDisplay ?? phone.phone : library.client.support[channel];
         if (!label) continue;
         control.label = label;
         control.surface = support[1] === "menu" ? "Application menu · Contact Us" : "Footer · contact information";
       }
       if (control.key.startsWith("help-banner-")) {
         const client = library.client;
-        const { phone, phoneDisplay } = client.support.helpPhone ?? client.support;
+        const { phone, phoneDisplay } = applicantSupportPhone(client.support);
         if (!phone) continue;
         const channel = control.key.slice("help-banner-".length);
         const copy = library.content.shared.interfaceMessages;
@@ -101,9 +102,10 @@ export function renderedControlRows(catalog: LibraryCatalog, siteKey: string, fi
         if (channel === "support-link") { if (!client.features?.linkUrl) continue; control.label = client.features.linkLabel || requirementText('help-link', { acronym: client.branding.acronym }, copy); }
       }
       if (["schedule-support", "dismiss-schedule-support"].includes(control.key)
-        && (!(library.client.support.helpPhone ?? library.client.support).phone || !library.client.features?.scheduleUrl)) continue;
+        && (!applicantSupportPhone(library.client.support).phone || !library.client.features?.scheduleUrl)) continue;
       if (control.page === "receipt" && control.key.startsWith("support-")) {
-        const label = control.key === "support-phone" ? library.client.support.phoneDisplay || library.client.support.phone : library.client.support.email;
+        const contact = resolveSiteSupportContact(site, library);
+        const label = control.key === "support-phone" ? contact.phone : contact.email;
         if (!label) continue;
         control.label = label; control.surface = "Receipt · support panel";
       }
@@ -119,8 +121,7 @@ export function renderedControlRows(catalog: LibraryCatalog, siteKey: string, fi
       control.surface = control.page === "app-shell" ? area : `${getSiteDetailsPageLabel(control.page as PageId)} page${area ? ` · ${area}` : ""}`;
       if (!control.surface) continue;
       const id = analyticsTagId(control.page, control.kind, control.key);
-      const saved = stored.get(id);
-      const specification = saved?.sites.includes(site) ? saved : undefined;
+      const specification = stored.get(id);
       const tag: AnalyticsTag = {
         id, pageId: control.page, kind: control.kind, elementKey: control.key, label: control.label,
         events: specification?.events ?? control.events, trigger: specification?.trigger ?? control.events.join(" / "),

@@ -4,12 +4,42 @@ import { createLibraryDraft, editDraftField, editDraftBenefitPolicy, editDraftEl
 import { isBenefitPolicy, resolveNormalizedBenefit } from './benefitPolicy';
 import { createSiteBuild, prefillAssociationFromTpa } from './siteBuild';
 import { resolvePrototypeLibrary } from './prototypeLibrary';
+import { applicablePrototypePages } from './buildReviewPages';
+import { effectiveAnalyticsTags } from '../analytics/effectiveTags';
+import events from '../../requirements/global/admin/analytics-events.json';
 
 const repository = publishedCatalogRepository();
 async function source(siteKey = 'asce') {
   return createLibraryDraft(await repository.open(), siteKey);
 }
 describe('Site build identity and copied configuration', () => {
+  it('requires Health review only for routes opened by the saved draft portfolio', async () => {
+    const original = await source();
+    const site = original.data.sites.find(row => row.key === original.siteKey)!;
+    const association = original.data.associationEntities.find(row => row.id === site.hostingAssociationId)!;
+    const organization = original.data.organizations.find(row => row.id === association.organizationId)!;
+    const draft = createSiteBuild(original, {
+      siteKey: 'draft-health-review', siteName: 'Draft Health Review', template: 'multi',
+      organizationKey: organization.key, organizationName: organization.name, newOrganization: false,
+      hostingAssociationKey: association.key, associationName: association.name, newAssociation: false,
+    });
+    const projection = (saved: typeof draft) => resolvePrototypeLibrary(saved.data, saved.siteKey, saved.baseRevision);
+    const pages = (saved: typeof draft) => applicablePrototypePages(projection(saved)).map(page => page.key);
+    const tracked = (saved: typeof draft) => effectiveAnalyticsTags(events.analyticsTags as Parameters<typeof effectiveAnalyticsTags>[0], projection(saved));
+    const qdView = 'portal.v1/health-qd/page/page';
+    expect(pages(draft)).toContain('health-qd');
+    expect(tracked(draft).find(tag => tag.id === qdView)?.sites).toEqual([draft.siteKey]);
+    const saved = JSON.parse(JSON.stringify(draft)) as typeof draft;
+    const applicantSite = saved.data.sites.find(row => row.key === saved.siteKey)!;
+    for (const assignment of saved.data.siteProducts.filter(row => row.siteId === applicantSite.id)) {
+      assignment.enabled = ['li-add', 'di-ltd'].includes(assignment.productKey);
+    }
+    expect(pages(saved)).not.toContain('health-qd');
+    expect(tracked(saved).some(tag => tag.id === qdView)).toBe(false);
+    expect(pages(saved)).toContain('coverage');
+    expect(pages(draft)).toContain('health-qd');
+  });
+
   it('retains stored fixed Association context when copying within the same host', async () => {
     const original = await source();
     const site = original.data.sites.find(row => row.key === original.siteKey)!;

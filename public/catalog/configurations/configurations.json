@@ -11758,25 +11758,6 @@
       }
     },
     {
-      "id": "shared.li-group-term.association-amounts",
-      "key": "shared.li-group-term.association-amounts",
-      "displayId": 259463974989181,
-      "providedBy": null,
-      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
-      "position": 0,
-      "definition": {
-        "path": null,
-        "metadata": {
-          "reusable": true,
-          "assignmentRequired": true
-        },
-        "target": {
-          "kind": "product-association-amounts",
-          "productKey": "li-group-term"
-        }
-      }
-    },
-    {
       "id": "shared.li-10yr.association-amounts",
       "key": "shared.li-10yr.association-amounts",
       "displayId": 206146966091987,
@@ -86708,36 +86689,6 @@
             "minimumAgeYears": 18,
             "maximumAgeYears": 64,
             "ageBounds": "replace"
-          }
-        ]
-      },
-      "hostingAssociationKey": null
-    },
-    {
-      "id": "isitrust.li-group-term.atpe-amounts",
-      "key": "isitrust.li-group-term.atpe-amounts",
-      "displayId": 236904140737744,
-      "providedBy": null,
-      "sourceReference": "Main!H179/I179/J179; User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
-      "position": 0,
-      "scope": "site",
-      "siteKey": "isitrust",
-      "configurationKey": "shared.li-group-term.association-amounts",
-      "value": {
-        "version": 1,
-        "associationKey": "association-of-texas-professional-educators",
-        "amounts": [
-          {
-            "applicantKey": "member",
-            "amountPatternKey": "shared.range.50000-1500000-by-50000"
-          },
-          {
-            "applicantKey": "spouse",
-            "amountPatternKey": "shared.range.50000-500000-by-50000"
-          },
-          {
-            "applicantKey": "child",
-            "amountPatternKey": "shared.choices.5000-10000"
           }
         ]
       },

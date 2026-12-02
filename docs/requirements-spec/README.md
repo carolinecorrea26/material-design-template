@@ -142,7 +142,7 @@ collection and TPA values use the shared projection; snapshots cannot restore ol
 surface/collection containers. The [Eligibility checkpoint](page-review.md#eligibility-step-getting-started-required)
 records participation, validation, source ownership and the prototype execution boundary.
 
-All 30 page definitions now compile from fresh start. The remaining application,
+All 28 page definitions now compile from fresh start. The remaining application,
 health, payment/signature/receipt, resume and advisor-login pages were transferred
 as one batch, preserving their existing participation, layouts and behavior.
 `field-details.json` binds stable runtime field IDs to shared definitions;
@@ -473,7 +473,7 @@ execute runtime behavior.
 layout, field placement, definitions and content before consumer resolution; saved
 page records cannot supply missing reviewed structure. Site page include/hide
 settings and field overrides apply through that same projection. Library,
-prototype and Storybook consume the compiled definitions. All 30 page definitions
+prototype and Storybook consume the compiled definitions. All 28 page definitions
 now compile from fresh start; source transfer and reviewed behavior are distinct.
 Saved answer keys are the JSON field ID for self and `<person>-<field ID>` for others,
 using kebab-case. Use `requirementAnswerKey` and `parseRequirementAnswerKey` to convert
@@ -781,8 +781,8 @@ tests remain responsible for warning, expiry and refusing renewal by field activ
 
 `useStartApplication` owns the explicit new-entry reset used by Home and quote
 Apply. Initializing a new application is separate from resuming an expired one.
-The inactivity duration remains provisional. These are application integration
-checks, not a claim of automated browser coverage through final submission.
+The [November 17 session policy](../../requirements/global/configurations/application-session.json)
+now confirms the inactivity duration globally. This checkpoint covers entry integration.
 The Home → Membership → Eligibility → Coverage path was also verified in the live
 prototype browser. Full submission paths remain separate work from this entry fix.
 

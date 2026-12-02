@@ -12,26 +12,26 @@ export default meta;
 
 export const MemberId: StoryObj = {
   render: () => <MembershipStoryForm initialValues={{ membership: "yes" }}>
-    {({ control, errors, componentFields, values, client, setValue }) => <AdditionalMembershipInformation
-      fields={componentFields('AdditionalMembershipInformation')}
-      client={client} control={control} errors={errors} setValue={setValue} qualificationValue={values["waepa-attestation"]}
+    {({ control, errors, componentFields, values, client, setValue, followUp }) => <AdditionalMembershipInformation
+      {...followUp} fields={componentFields('AdditionalMembershipInformation')}
+      client={client} control={control} errors={errors} setValue={setValue} values={values}
     />}
   </MembershipStoryForm>,
 };
 
 export const ProfessionalEducation: StoryObj = {
   render: () => <MembershipStoryForm capability="professionalEducation" initialValues={{ membership: "yes" }}>
-    {({ control, errors, componentFields, values, client, setValue }) => <AdditionalMembershipInformation
-      fields={componentFields('AdditionalMembershipInformation')}
-      client={client} control={control} errors={errors} setValue={setValue} qualificationValue={values["waepa-attestation"]}
+    {({ control, errors, componentFields, values, client, setValue, followUp }) => <AdditionalMembershipInformation
+      {...followUp} fields={componentFields('AdditionalMembershipInformation')}
+      client={client} control={control} errors={errors} setValue={setValue} values={values}
     />}
   </MembershipStoryForm>,
 };
 export const NursingQualification: StoryObj = {
   render: () => <MembershipStoryForm capability="nursingMembership" initialValues={{ membership: "yes" }}>
-    {({ control, errors, componentFields, values, client, setValue }) => <AdditionalMembershipInformation
-      fields={componentFields('AdditionalMembershipInformation')}
-      client={client} control={control} errors={errors} setValue={setValue} qualificationValue={values["waepa-attestation"]}
+    {({ control, errors, componentFields, values, client, setValue, followUp }) => <AdditionalMembershipInformation
+      {...followUp} fields={componentFields('AdditionalMembershipInformation')}
+      client={client} control={control} errors={errors} setValue={setValue} values={values}
     />}
   </MembershipStoryForm>,
 };

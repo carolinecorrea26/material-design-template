@@ -41,7 +41,7 @@ effective Site, not universal template defaults or separate ASCE implementations
 | Area | Requirement / configuration | Source / current state |
 |---|---|---|
 | Products | Offer Term Life, 10-Year Level Term, 20-Year Level Term, High-Limit AD&D and Disability Income. Enable products per site, with their own plan codes, G-numbers, brochures and applicant participation. | Main!D165:G169; current ASCE product assignments. |
-| Categories and questions | Offer eligible Life, AD&D and Disability categories. Ask category-specific questions only for participating people; tobacco follow-ups require Yes. Member self-employment-under-one-year is one Yes/No question in Work & Income. | Fresh Coverage layout/question map; approved review. |
+| Categories and questions | Offer eligible Life, AD&D and Disability categories. Ask category-specific questions only for participating people. The spouse Disability question is weekly work hours. The member retains monthly income and the self-employment question. | Fresh Coverage question map and December 2, 2026 prototype review. |
 | Product reveal | Validate applicable questions before revealing products. AD&D may reveal without preliminary questions. Next validates the resulting elections. | Confirmed `coverage-page-stages`. |
 | Term Life | Adults ages 17–75; minimum $10,000 for either adult with or without TPA-verified existing coverage (CHG-106); $10,000 increments; maximum $1 million, reduced to $500,000 at ages 70–72 and $350,000 at 73–75. | Main!H167:I167, O167:P167; reviewed minimum/caps. |
 | 10-Year Level Term | Adults ages 18–69; $100,000–shared Life maximum; $10,000 increments. Ages 65–69 use FUW. | Main!H165:I165; approved age/UW overrides supersede summary ages. |
@@ -55,10 +55,10 @@ effective Site, not universal template defaults or separate ASCE implementations
 | Short self-employment | Less than one year: $1,050 cap, mandatory five-year benefit period and 90-day waiting period. | Disability!D11; approved single Yes/No question. |
 | Disability periods | Member five-year or Career Plan; waiting periods 30/90/180/365 days. Spouse two years and 30 days. Fixed/mandatory options use configured controls. | Disability!D11:D12. Multi-page!AE21 describes the Career option as to-age-65; keep wording as source documentation, not a new prototype decision. |
 | Disability residency | US states/DC except NC/VT/WA, Puerto Rico and Canada except Quebec; spouse also excludes NH. | Multi-page!AC21 and Main!N169; confirmed combined scope. |
-| Joint spouse Disability | Keep spouse selectable. On Next, alert when both elect positive benefits and member benefit is below $600. | User exception to Multi-page!AD21. |
-| Spouse Life guidance | On Term/10-Year/20-Year, show the configured spouse note. Enforce same-policy existing + requested spouse <= member totals only when member coverage is TPA-verified; otherwise note only. | User confirmation November 17, 2026, CHG-106 supersedes the prior note-only exception. |
+| Spouse Disability note | “Member must be insured for a minimum of $600 a month.” The note is informational. | User prototype review December 2, 2026. |
+| Spouse Life | Under each Term Life product, the spouse total can be at most the matching member total. Count active requested amounts and verified in-force coverage. | User prototype review December 2, 2026. |
 | CIR participation | Optional rider on Term Life for member/spouse, ages 17–64; no child CIR. No CIR-only application in this prototype. | Main!L167; Riders!B43:H43; user removal of CIR-only supersedes MCR. |
-| CIR amounts | Principal amount eligible for 50% acceleration: member $50,000–$1 million in $50,000 increments; spouse $25,000–$1 million in $25,000 increments. CIR cannot exceed applicable base Life. | Riders!C43:D43; current rider amount policies. Require at least $100,000 of this applicant’s verified existing matching Term Life plus requested Term Life (CHG-106); this also supplies the cap basis. |
+| CIR amounts | Principal amount eligible for 50% acceleration: member $50,000–$1 million in $50,000 increments; spouse $25,000–$1 million in $25,000 increments. CIR cannot exceed applicable base Life. | Riders!C43:D43; current rider amount policies. Require $100,000 base for the member and $50,000 for the spouse. Requested Term Life plus verified matching in-force Term Life supplies the base and the cap. |
 | CIR residency | Additional exclusions: CT, ID, LA, MA, MN, MT, NC, OH, SD, UT and WA. | Riders!F43; separate from base-product residency. |
 | Underwriting handoff | Preserve product/applicant age/amount processing bands and prior approved FUW exceptions. Coverage determines the handoff; underwriting, forms and medical integrations are later-page concerns. | Main, QD LI!J46:Q48; approved decision register and current underwriting policies. |
 | TPA access | Existing member + active coverage + successful verification enables portfolio access. Failure/skip continues as manual review without the portfolio. | Confirmed `coverage-tpa-portfolio-access`; fictional fixtures, no live TPA. |
@@ -139,6 +139,10 @@ Global/effective-site settings use `coverages.amountSelection`; product/applican
 overrides use the existing Coverage assignment model. ASCE inherits the established global defaults; no additional Site-specific defaults are required.
 
 The shared amount resolver runs after eligibility, age/income and in-force filtering.
+A Coverage or quote dropdown with one available positive amount displays that
+amount as text. On Coverage, a standalone rider keeps the selector available as
+an alternative. A saved zero selection remains editable until the applicant
+chooses the positive amount. The amount is applied through the existing election controls.
 A valid `amt` takes precedence for each eligible product/applicant. Invalid or
 ambiguous amounts cannot expand the choice list or lock an unavailable amount.
 Editable saved choices are preserved; defaults seed only unanswered controls.
@@ -223,7 +227,7 @@ The existing matcher stays in effect while this policy is open.
 ## Current effective-site review boundaries
 
 - Verified existing required base coverage satisfies covered-person prerequisites without a new primary election. Term Life requests use a $10,000 minimum for either adult with or without TPA verification (CHG-106, superseding CHG-047).
-- CIR-only remains removed. Spouse Life caps use verified matching member coverage as described in CHG-106; without it, guidance remains informational.
+- CIR-only remains removed. The spouse Life cap uses matching current and verified in-force member coverage. The minimum base for CIR is $100,000 for the member and $50,000 for the spouse.
 - Amount ordering/default/locking and `amt`/`dprods` are connected for the reviewed
   Coverage stage. No additional site default values are chosen by this rollout.
 - Real rates, TPA calls, email/XML transmission and insurer services are outside
@@ -283,7 +287,7 @@ participating spouse. Product controls are reviewed after these preliminary ques
 | Last Used (`tobacco-last-used`) | Date | Self, spouse | Life and that person's tobacco-use answer is Yes. |
 | Product(s) Used (`tobacco-products`) | Multiple selection | Self, spouse | Life and that person's tobacco-use answer is Yes. |
 | Hours worked per week (`hours-worked-per-week`) | Number | Self, spouse | Disability. |
-| Average Monthly Income (`average-monthly-income`) | Currency text input | Self, spouse | Disability. |
+| Average Monthly Income (`average-monthly-income`) | Currency text input | Self | ASCE Disability. |
 | Are you self-employed for less than 1 year? (`self-employed-under-one-year`) | Yes/No radio | Self | Disability; one question replaces the employment flag and years inputs on this page. |
 
 ## Approved policy decisions (CHG-025)
@@ -295,11 +299,11 @@ participating spouse. Product controls are reviewed after these preliminary ques
 | Member Disability income | Gross annual income at least $20,000, calculated from monthly income × 12. |
 | Disability residency | US states/DC excluding NC/VT/WA; Puerto Rico; Canada excluding Quebec. Spouse-only NH exclusion remains. Other products retain their existing policies. |
 | Short self-employment | A Yes answer uses the existing $1,050 maximum, mandatory 90-day waiting period and five-year benefit period. Old saved employment/years answers cannot satisfy the new question. |
-| Joint spouse Disability application | Keep spouse selectable when member benefit is below $600. On Next, the standard page error alert applies when both apply with positive benefits and the member benefit is below $600. The check is not an inline field stop. |
+| Spouse Disability application | Offer the fixed $500 monthly amount and display the configured note. The $600 figure is informational. |
 | New Term Life application | Adult minimum $10,000 with or without TPA-verified existing matching coverage (CHG-106); ages 70–72 maximum $500,000; ages 73–75 maximum $350,000. In-force coverage is not a new application. |
 | AD&D child age | At least 15 days old and no older than 24 completed years. |
 | Child Life dependency | Require member Life coverage; spouse coverage alone does not satisfy it. |
-| Spouse guidance | Additional spouse-section note: “Spouse coverage can’t exceed member coverage.” This note introduces no validation or amount filtering. Existing AD&D constraints remain. |
+| Spouse Life cap | A spouse’s total coverage under a Life product cannot exceed the matching member total. Existing AD&D constraints remain. |
 
 ## Sources and shared readers
 
@@ -322,9 +326,8 @@ existing low amounts as new applications; this change does not connect an in-for
 policy service or add a new application-mode flow.
 
 The attached MCR v78 workbook was checked before implementation. Confirmed user
-exceptions take precedence where its sheets disagree: spouse age stays 17–59;
-the $600 threshold runs on Next; child Life requires member coverage; spouse
-amount guidance follows the conditional verified-member rule in CHG-106. Earlier approved age, CIR-only and child-question
+exceptions take precedence where its sheets disagree. Spouse Disability age stays 17–59.
+Child Life requires member coverage. The December 2 review made the spouse Disability threshold informational and confirmed the matching spouse Life cap. Earlier approved age, CIR-only and child-question
 decisions remain in place. No email, TPA transmission or insurer integration is added.
 
 ## Fresh-start structure and content (CHG-026)
@@ -502,16 +505,20 @@ minimum evaluator. This is separate from the verified minimum behavior above.
 
 ## ASCE Coverage confirmation (CHG-106, November 17, 2026)
 
-The current ASCE minimum is $10,000 Term Life for either adult, regardless of TPA
+On November 17, the confirmed ASCE minimum was $10,000 Term Life for either adult, regardless of TPA
 verification. CIR retains $50,000 member / $25,000 spouse minima and requires at
 least $100,000 of that same applicant's verified existing plus selected Term Life.
 Term, 10-Year and 20-Year remain QD products. ASCE uses the inherited apply for
 additional instruction; this note does not change calculations.
 
-Each Life product now has the supplied spouse note and a conditional same-policy
+Each Life product received the supplied spouse note and a conditional same-policy
 cap. Only verified positive existing member coverage activates that cap; compare
 existing + selected amounts for each person, preserving available capacity and
 rejecting excess amounts. Without verification the note remains informational.
 The prior unconditional note-only exception and CHG-047 minimum distinction are
-superseded. Product descriptions, the bold level-Term notice and the High-Limit
-Accident Insurance name are recorded in the [current component checkpoint](../project-review/coverage-component-review.md#asce-coverage-values-and-product-notes-chg-106).
+superseded. Product descriptions, the informational level-Term notice and the High-Limit
+Accident Insurance name are recorded in the [component checkpoint](../project-review/coverage-component-review.md#asce-coverage-values-and-product-notes-chg-106).
+
+The December 2 prototype review expanded the spouse Life cap to current elections
+and verified in-force coverage. It set the CIR base minimum at $100,000 for the
+member and $50,000 for the spouse. The adult Term Life minimum remains $10,000.

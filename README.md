@@ -126,8 +126,8 @@ Its table counts, SQL dictionaries and relationship diagrams describe the archiv
 
 ## Requirements (fresh start)
 
-All 30 shared page definitions compile from fresh-start sources under
-[`requirements/`](requirements/). ASCE, ABE, AMA, AMA-GI, AVMA, CSEA, NSO,
+All 28 shared page definitions compile from fresh-start sources under
+[`requirements/`](requirements/). ASCE, ABE, AMA, AMA-GI, AVMA Life Trust, AVMA Life Trust Graduate, CSEA, NSO,
 ISI Trust, WAEPA and WAEPA GI are enrolled.
 Business-rule reviews have their own acceptance checkpoints.
 The model, naming and layering rules are in the
@@ -214,11 +214,13 @@ Storybook uses CSF descriptions and the repository review tables. A generated Do
 
 ## Storybook deployment
 
-The Storybook Netlify project builds from `redesignv6` using
-[`netlify/storybook/netlify.toml`](netlify/storybook/netlify.toml). The
-coordinated publish command verifies the deployed Storybook catalog against
-the Portal and database. Local development defaults to
-`http://localhost:6006`.
+The Storybook Netlify project uses [its own configuration](netlify/storybook/netlify.toml).
+Keep its production branch on `redesignv6` for the coordinated database release.
+Enable `redesignv7` as a branch deploy on the same Storybook project. The static
+Portal's branch configuration links to that matching Storybook branch.
+After both v7 builds publish, run `npm run release:verify:static` from the matching
+checkout to compare their public catalogs with the checked-in bundle. Local
+development defaults to `http://localhost:6006`.
 
 ## Generated files and retained evidence
 

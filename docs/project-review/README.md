@@ -13,6 +13,7 @@ The package covers **147 SQL tables**, **141 generic collections**, **100 Librar
 
 ## Package
 
+- [Full project audit and update tracker](full-project-audit.md) covers current JSON ownership, consumer parity, and staged follow-up.
 - [Component reuse audit](component-reuse-audit.md): current global/ASCE review; R1–R7 closed, canonical owners and parts reconciled with source/build verification (November 13, 2026)
 
 - [Advisor component review](advisor-component-review.md): Start/Continue login, sent and edit-request confirmations, shared send dialog and service boundaries

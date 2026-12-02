@@ -23,8 +23,8 @@ export default function CookieDialog({ onClose, inline = false }: CookieDialogPr
         ...(inline ? { width: "100%", boxSizing: "border-box" } : {
           position: "fixed",
           bottom: 16,
-          left: { xs: 16, sm: "auto" },
-          right: 16,
+          left: 16,
+          right: { xs: 16, sm: "auto" },
           zIndex: 1200,
           width: { xs: "auto", sm: "100%" },
         }),

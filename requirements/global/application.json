@@ -2,6 +2,16 @@
   "records": {
     "configurationValues": [
       {
+        "id": "global.features.virtualAssistantEnabled",
+        "key": "global.features.virtualAssistantEnabled",
+        "scope": "global",
+        "siteKey": null,
+        "hostingAssociationKey": null,
+        "configurationKey": "features.virtualAssistantEnabled",
+        "value": false,
+        "position": 0
+      },
+      {
         "id": "global.features.inactivityHelpMinutes",
         "key": "global.features.inactivityHelpMinutes",
         "scope": "global",
@@ -383,6 +393,21 @@
         "sourceReference": "prototype:configurationDefinitions/theme.preset"
       },
       {
+        "id": "features.virtualAssistantEnabled",
+        "key": "features.virtualAssistantEnabled",
+        "definition": {
+          "path": ["features", "virtualAssistantEnabled"],
+          "metadata": {
+            "label": "Show the virtual assistant",
+            "group": "Support",
+            "description": "Enables the virtual assistant launcher and its inactivity behavior. Off by default for all Sites.",
+            "scope": "Global template"
+          },
+          "target": null
+        },
+        "position": 0
+      },
+      {
         "id": "features.inactivityHelpMinutes",
         "key": "features.inactivityHelpMinutes",
         "definition": {
@@ -390,7 +415,7 @@
           "metadata": {
             "label": "Inactivity help delay (minutes)",
             "group": "Support",
-            "description": "Whole minutes of inactivity before automatically opening the help chat on portal pages. A Site can set zero to keep the launcher manual.",
+            "description": "Whole minutes before automatically opening the virtual assistant when enabled. A Site can set zero to keep the launcher manual.",
             "scope": "Global template"
           },
           "target": null

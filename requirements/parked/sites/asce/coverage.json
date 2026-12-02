@@ -98,15 +98,6 @@
       "source": "User confirmed single Yes/No question; MCR v78 Disability!D11 benefit exception"
     },
     {
-      "configuration": "coverage-member-benefit-submit-minimum",
-      "product": "di-ltd",
-      "applicants": [
-        "spouse"
-      ],
-      "value": 600,
-      "source": "User exception to MCR v78 New UX Multi-page Requirements!AD21: keep spouse selectable; page alert on Next only when both apply and member benefit is below threshold"
-    },
-    {
       "configuration": "coverage-new-application-minimum-amount",
       "product": "li-term",
       "applicants": [

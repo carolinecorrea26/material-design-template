@@ -20,7 +20,7 @@ export default function CategoryHeader({
       {Icon && (
         <Icon
           sx={{
-            color: "primary.dark",
+            color: "primary.main",
             borderRadius: "9999px",
             padding: "2px",
             width: "2rem",

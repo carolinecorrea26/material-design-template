@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
-import { catalogPartPath, activeCatalog } from './catalog-parts.mjs';
+import { analyticsRequirementsPath, catalogPartPath, activeCatalog } from './catalog-parts.mjs';
 
 // Documentation exports only: these files are not runtime catalog tables.
 const output = 'docs/handoff';
@@ -57,7 +57,7 @@ const tables = Object.entries({ ...catalog.data, analyticsTags: catalog.analytic
   const row = checker.getIndexTypeOfType(array, ts.IndexKind.Number);
   if (!row) throw new Error(`Missing schema row: ${table}`);
   return {
-    table, file: `public/catalog/${catalogPartPath(table)}`, rowCount: rows.length,
+    table, file: table === 'analyticsTags' ? analyticsRequirementsPath : `public/catalog/${catalogPartPath(table)}`, rowCount: rows.length,
     rowType: typeText(row),
     properties: row.getProperties().map(property => describeProperty(property, property.name === 'definition')),
   };

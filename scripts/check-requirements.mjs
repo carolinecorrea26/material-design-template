@@ -10,11 +10,13 @@ import fs from 'node:fs';
 import { resolveAnswerKey, resolveMappedFields, validateFieldMappingConstraints } from '../src/domain/requirementFieldDefinitions.mjs';
 import { parseCoverageAssignments } from '../src/domain/requirementCoverageValidation.mjs';
 import { parseCoveragePolicies } from '../src/domain/requirementCoveragePolicies.mjs';
-import { validateProductCatalog } from '../src/domain/requirementProductCatalog.mjs';
+import { validatePlannedProductRequirements, validateProductCatalog, validateProductConfigurationValues } from '../src/domain/requirementProductCatalog.mjs';
 import { validateApplicationCatalog } from '../src/domain/requirementApplicationCatalog.mjs';
 import { pricingFormulas } from '../src/domain/pricingFormulas.mjs';
 import { isRequirementImage, requirementPageSections, validateRequirementOutcomeCondition, validateRequirementPageAssignments } from '../src/domain/requirementPagePresentation.mjs';
 import path from 'node:path';
+import { membershipFollowUpReferences } from '../src/domain/membershipFollowUpPresentation.ts';
+import { analyticsProperties, analyticsTagId } from '../src/domain/analytics.ts';
 
 const root = 'requirements';
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -30,9 +32,16 @@ const pagesOf = field => field.pages ?? [];
 const siteDirs = fs.existsSync(`${root}/parked/sites`) ? fs.readdirSync(`${root}/parked/sites`) : [];
 // Fresh-start product definitions/defaults and Site assignments are authored
 // here; the public catalog parts are no longer their source.
-for (const [file, scope] of [[`${root}/global/products.json`, 'global'], ...siteDirs.map(site => [`${root}/parked/sites/${site}/products.json`, 'site'])]) {
+const globalProductFile = `${root}/global/products.json`;
+const productDefinitions = new Map((read(globalProductFile).catalog?.configurationDefinitions ?? []).map(row => [row.key, row.definition]));
+for (const [file, scope] of [[globalProductFile, 'global'], ...siteDirs.map(site => [`${root}/parked/sites/${site}/products.json`, 'site'])]) {
   if (!fs.existsSync(file)) continue;
-  try { validateProductCatalog(read(file).catalog, scope); } catch (error) { fail(file, error.message); }
+  try {
+    const document = read(file);
+    const catalog = validateProductCatalog(document.catalog, scope);
+    validateProductConfigurationValues(catalog.configurationValues, productDefinitions);
+    if (scope === 'site') validatePlannedProductRequirements(document.plannedRequirements);
+  } catch (error) { fail(file, error.message); }
 }
 
 // Pages: the list of ids
@@ -442,6 +451,45 @@ try {
 const usedContent = new Set();
 const contentReferences = read(`${root}/global/content-references.json`);
 const useContent = (where, key) => { if (key === undefined) return; if (!content.has(key)) fail(where, `content ${key} does not exist`); usedContent.add(key); usedContent.add(canonicalContentKey(key, contentReferences)); };
+const analyticsFile = `${root}/global/admin/analytics-events.json`;
+const { analyticsTags } = read(analyticsFile);
+const analyticsIds = new Set();
+for (const tag of analyticsTags) {
+  if (tag.id !== analyticsTagId(tag.pageId, tag.kind, tag.elementKey) || analyticsIds.has(tag.id)
+    || !Array.isArray(tag.events) || !tag.events.length || new Set(tag.events).size !== tag.events.length
+    || tag.events.some(event => !['view', 'activate', 'change', 'submit', 'validation-failed', 'open', 'close'].includes(event))
+    || !['local-hook', 'proposed'].includes(tag.status)
+    || JSON.stringify(tag.permittedProperties) !== JSON.stringify(analyticsProperties)) {
+    fail(analyticsFile, `invalid event specification ${tag.id}`);
+  }
+  analyticsIds.add(tag.id);
+}
+const editorFile = `${root}/global/admin/template-editor.json`;
+const { properties: editorProperties } = read(editorFile);
+const editorBindings = read(`${root}/global/content-bindings.json`);
+const editorIds = new Set();
+for (const property of editorProperties) {
+  if (!kebab.test(property.id) || editorIds.has(property.id) || !property.label || !property.usage
+    || !property.pages?.length || property.pages.some(page => !pageIds.has(page))
+    || property.siteOverride !== Boolean(property.sitePage) || property.sitePage && !property.pages.includes(property.sitePage)) {
+    fail(editorFile, `invalid edit target ${property.id}`);
+  }
+  editorIds.add(property.id);
+  if (property.productAmount) {
+    const { product, group } = property.productAmount;
+    const amount = read(globalProductFile).products.find(record => record.id === product)?.amounts?.[group];
+    if (property.source !== globalProductFile || typeof amount?.maximum !== 'number' || property.siteOverride) fail(editorFile, `invalid editable amount ${property.id}`);
+  } else if (!property.key || !property.projection
+    || canonicalContentKey(property.projection, contentReferences) !== property.key && ![editorBindings[property.key]].flat().includes(property.projection)
+    || !property.source?.startsWith(`${root}/global/content/`) || !fs.existsSync(property.source)
+    || typeof read(property.source)[property.key] !== 'string') {
+    fail(editorFile, `invalid editable content ${property.id}`);
+  }
+  if (property.siteOverride && pageIds.has(property.sitePage)) {
+    const page = read(`${root}/parked/${property.sitePage}.json`);
+    if (!Object.hasOwn(page.contentSlots ?? {}, property.key)) fail(editorFile, `no declared Site override slot for ${property.id}`);
+  }
+}
 const contentInventoryFile = `${root}/global/content-inventory.json`;
 const { placements, exclusions } = read(contentInventoryFile);
 for (const group of [...placements, ...exclusions]) {
@@ -536,6 +584,13 @@ for (const file of list(`${root}/parked`).filter(f => !['pages.json', 'fields.js
   if (path.basename(file, '.json') !== parked.page) fail(file, 'file name does not match the page id');
 
   for (const key of Object.values(parked.content ?? {}).flat()) useContent(file, key);
+  if (parked.definition?.membershipFollowUp) {
+    try {
+      const references = membershipFollowUpReferences(parked.definition.membershipFollowUp);
+      for (const key of references.fields) if (!fields.has(key)) fail(file, `Membership follow-up references unknown field ${key}`);
+      for (const key of references.content) useContent(file, key);
+    } catch (error) { fail(file, error.message); }
+  }
   for (const [key, slot] of Object.entries(parked.contentSlots ?? {})) {
     useContent(file, key);
     if (!slot.name || !parked.content?.wording?.includes(key)) fail(file, `invalid configurable content slot: ${key}`);

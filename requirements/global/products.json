@@ -226,6 +226,23 @@
   "catalog": {
     "configurationDefinitions": [
       {
+        "id": "shared.li-group-term.association-amounts",
+        "key": "shared.li-group-term.association-amounts",
+        "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+        "position": 0,
+        "definition": {
+          "path": null,
+          "metadata": {
+            "reusable": true,
+            "assignmentRequired": true
+          },
+          "target": {
+            "kind": "product-association-amounts",
+            "productKey": "li-group-term"
+          }
+        }
+      },
+      {
         "id": "products.presentation.di-ltd.name",
         "key": "products.presentation.di-ltd.name",
         "position": 310,
@@ -1089,44 +1106,6 @@
         "displayId": 142295563469631,
         "providedBy": null,
         "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.maxBenefitPeriodOptionsByApplicant.spouse"
-      },
-      {
-        "id": "coverages.overrides.di-ltd.applicantNotes.member",
-        "key": "coverages.overrides.di-ltd.applicantNotes.member",
-        "definition": {
-          "path": [
-            "coverages",
-            "overrides",
-            "di-ltd",
-            "applicantNotes",
-            "member"
-          ],
-          "metadata": null,
-          "target": null
-        },
-        "position": 0,
-        "displayId": 129155559770946,
-        "providedBy": null,
-        "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.applicantNotes.member"
-      },
-      {
-        "id": "coverages.overrides.di-ltd.applicantNotes.spouse",
-        "key": "coverages.overrides.di-ltd.applicantNotes.spouse",
-        "definition": {
-          "path": [
-            "coverages",
-            "overrides",
-            "di-ltd",
-            "applicantNotes",
-            "spouse"
-          ],
-          "metadata": null,
-          "target": null
-        },
-        "position": 0,
-        "displayId": 94292736630823,
-        "providedBy": null,
-        "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.applicantNotes.spouse"
       },
       {
         "id": "coveragePolicy.categoryMaxAggregate",
@@ -7106,7 +7085,7 @@
         "providedBy": null,
         "sourceReference": "src/content/docs/urlParameters.ts",
         "parameter": "form",
-        "behavior": "advisor: Directs to advisor login page.\npageName: Directs to the specified page.",
+        "behavior": "From the landing URL, advisor opens Advisor Login. A valid effective page ID or display name opens that page. A valid named destination takes precedence over apply. The route preserves Site and application entry context.",
         "status": "Migrated"
       },
       {
@@ -7116,7 +7095,7 @@
         "providedBy": null,
         "sourceReference": "src/content/docs/urlParameters.ts",
         "parameter": "apply",
-        "behavior": "Directs to the first page of the application and skips the Landing Page.",
+        "behavior": "apply=form on the landing URL opens the first enabled application page. Preserves current draft answers and normal session checks, Site context and other application entry parameters.",
         "status": "Migrated"
       },
       {
@@ -7251,8 +7230,8 @@
         "providedBy": null,
         "sourceReference": "src/content/docs/urlParameters.ts",
         "parameter": "campaign",
-        "behavior": "Same behavior as current template: sends the campaign code to analytics and XML and prints the campaign code on the PDF.",
-        "status": "Migrated"
+        "behavior": "Carry the campaign code to production analytics, XML and the application PDF when those integrations are implemented. The prototype does not consume this parameter.",
+        "status": "Planned"
       },
       {
         "id": "ctg",
@@ -7281,18 +7260,18 @@
         "providedBy": null,
         "sourceReference": "src/content/docs/urlParameters.ts",
         "parameter": "URLClickedFrom",
-        "behavior": "Same behavior as current template: identifies/tracks users returning to the site through Auto Save automatic emails.",
-        "status": "Migrated"
+        "behavior": "Identify return visits from production autosave email links when return attribution is implemented. The prototype does not consume this parameter.",
+        "status": "Planned"
       },
       {
         "id": "app",
         "key": "app",
         "displayId": 192702022703951,
         "providedBy": null,
-        "sourceReference": "src/content/docs/urlParameters.ts",
+        "sourceReference": "Legacy URL inventory; user confirmation December 2, 2026",
         "parameter": "app",
-        "behavior": "TBD",
-        "status": "Migrated"
+        "behavior": "The legacy parameter has no confirmed behavior for the new template and remains inactive.",
+        "status": "Unresolved"
       },
       {
         "id": "variant",

@@ -168,7 +168,7 @@
         "PageHeader",
         "PageNav",
         "PageShell",
-        "LoadingSpinner",
+        "PageTransitionSkeleton",
         "ProgressSavedSnackbar",
         "ProgressStep"
       ],
@@ -1304,7 +1304,7 @@
     },
     {
       "name": "LoadingSpinner",
-      "description": "Shows the insurer logo at its original size with gentle vertical motion during page, form and workspace loading. Supports optional status text, timed messages and a spinner for inline progress.",
+      "description": "Shows the insurer logo during application startup and a spinner during other loading states. Supports status text and timed messages.",
       "displayName": "Loading indicator",
       "registration": {
         "source": "src/components/feedback/LoadingSpinner.tsx",
@@ -1315,6 +1315,18 @@
           { "key": "page", "label": "Page loading", "storyId": "feedback-loadingspinner--page" },
           { "key": "coverage", "label": "Coverage", "storyId": "feedback-loadingspinner--coverage" }
         ]
+      },
+      "contains": []
+    },
+    {
+      "name": "PageTransitionSkeleton",
+      "description": "Shows accessible placeholders while an application page submission is pending.",
+      "displayName": "Page transition",
+      "registration": {
+        "source": "src/components/feedback/PageTransitionSkeleton.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Loading and processing",
+        "storyId": "feedback-pagetransitionskeleton--default"
       },
       "contains": []
     },
@@ -1528,7 +1540,7 @@
     },
     {
       "name": "AppDrawer",
-      "description": "Shows a bottom sheet on smaller screens and a side drawer on larger screens. Its header provides a Back action for linked views and Close for the whole drawer.",
+      "description": "Shows a bottom sheet on smaller screens and a side drawer on larger screens. The application menu uses the full-height right-side presentation on smaller screens. A shared header provides Back and Close actions.",
       "displayName": "Drawer",
       "registration": {
         "source": "src/components/layout/AppDrawer.tsx",

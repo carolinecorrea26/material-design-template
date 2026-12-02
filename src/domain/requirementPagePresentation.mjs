@@ -1,4 +1,25 @@
 import { validateRequirementComponentParts } from './requirementComponents.mjs';
+import { appShellVariants } from './pages.ts';
+
+function validateMembershipFollowUp(presentation, page) {
+  const text = value => typeof value === 'string' && !!value.trim();
+  const fields = value => Array.isArray(value) && value.length > 0 && value.every(text) && new Set(value).size === value.length;
+  const record = value => value && typeof value === 'object' && !Array.isArray(value);
+  const validRow = row => record(row) && (row.remaining === true ? row.fields === undefined : fields(row.fields))
+    && (row.columns === undefined || text(row.columns)) && (row.whenVisible === undefined || text(row.whenVisible))
+    && (row.requireAll === undefined || row.requireAll === true)
+    && (row.clearOnChange === undefined || row.fields?.length === 1 && fields(row.clearOnChange))
+    && (row.notice === undefined || record(row.notice) && text(row.notice.field) && record(row.notice.content)
+      && Object.entries(row.notice.content).length > 0 && Object.entries(row.notice.content).every(([answer, key]) => text(answer) && text(key)));
+  if (page !== 'membership' || !record(presentation) || !text(presentation.title) || !Array.isArray(presentation.layouts)
+    || presentation.layouts.some(layout => !record(layout) || !fields(layout.whenAssigned)
+      || (layout.title !== undefined && !text(layout.title)) || (layout.note !== undefined && !text(layout.note))
+      || !Array.isArray(layout.rows) || !layout.rows.length || !layout.rows.every(validRow)
+      || (layout.clearOnMembershipChange !== undefined && (!record(layout.clearOnMembershipChange)
+        || Object.entries(layout.clearOnMembershipChange).some(([field, value]) => !text(field) || value !== '' && value !== false))))) {
+    throw new Error(`Invalid Membership follow-up presentation: ${page}`);
+  }
+}
 
 /** Semantic section composition shared by the compiler and standalone previews.
  * React owns styling; requirements own order, component membership and participation. */
@@ -52,6 +73,9 @@ export function validateRequirementPageAssignments(pages, defaults, assignments 
   const byId = new Map(pages.map(page => [page.page, page]));
   const positions = new Set();
   for (const page of pages) {
+    if (page.definition.shellVariant !== undefined && !appShellVariants.includes(page.definition.shellVariant))
+      throw new Error(`Invalid page shell variant: ${page.page}`);
+    if (page.page === 'membership' || page.definition.membershipFollowUp !== undefined) validateMembershipFollowUp(page.definition.membershipFollowUp, page.page);
     const settings = defaults.pages[page.page];
     const options = settings?.siteRequirementOptions;
     if (!settings || !['none', 'optional', 'required'].includes(settings.requirement) || !Number.isSafeInteger(page.position) || page.position < 0 || positions.has(page.position) ||
@@ -65,6 +89,10 @@ export function validateRequirementPageAssignments(pages, defaults, assignments 
       throw new Error(`Unknown or invalid Site page assignment: ${site}/${id}`);
     if (assignment.position !== undefined && assignment.position !== page.position)
       throw new Error(`Page order is global: ${site}/${id}`);
+    if (assignment.shellVariant !== undefined)
+      throw new Error(`Page shell variant is global: ${site}/${id}`);
+    if (assignment.membershipFollowUp !== undefined)
+      throw new Error(`Membership follow-up presentation is global: ${site}/${id}`);
     const settings = defaults.pages[id];
     if (assignment.requirement !== undefined && !(settings.siteRequirementOptions ?? [settings.requirement]).includes(assignment.requirement))
       throw new Error(`Page participation is not configurable with this value: ${site}/${id}`);

@@ -1,3 +1,4 @@
+import library from '../../requirements/global/admin/library.json';
 import { Alert } from "@mui/material";
 import ProjectDetailPage, { type RequirementsTab } from "../components/docs/ProjectDetailPage";
 import { portalProjectSummaries } from "../content/docs/portalProject";
@@ -8,17 +9,12 @@ const requirementsTabs: RequirementsTab[] = [
   {
     id: "resources",
     label: "Resources",
-    content: (
-      <Alert severity="info">
-        No authoritative resources for the Portal Requirements Project exist in this repository
-        yet. This structure is ready for future content.
-      </Alert>
-    ),
+    content: <Alert severity="info">{library.labels.projectResourcesEmpty}</Alert>,
   },
 ];
 
 const timelineContent = (
-  <Alert severity="info">No milestones are tracked for this project yet.</Alert>
+  <Alert severity="info">{library.labels.projectMilestonesEmpty}</Alert>
 );
 
 export default function PortalRequirementsProject() {
