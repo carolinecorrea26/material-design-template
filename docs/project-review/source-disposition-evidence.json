@@ -5,6 +5,16 @@
     "sha256": "70071168a401dc3b7182f3769f6631cdae5178878495315f58ee920e2b9651ce",
     "historicalCrosswalk": "docs/project-review/step1-requirement-crosswalk.json",
     "currentReconciliation": "docs/project-review/workbook-reconciliation.json",
+    "sharedReconciliation": {
+      "clauses": 11,
+      "dispositions": {
+        "matched": 4,
+        "prototype-override": 1,
+        "planned": 0,
+        "unresolved": 0,
+        "reference": 6
+      }
+    },
     "historicalReviewInputs": [
       "docs/project-review/abe-final-review.json",
       "docs/project-review/step1-review-queue.json"
@@ -18,95 +28,141 @@
     "sheets": {
       "Main": {
         "extractCells": 16683,
-        "directlyCitedCells": 2160
+        "populatedCells": 14072,
+        "directlyCitedCells": 2160,
+        "currentReconciliationCells": 601
       },
       "QD LI": {
         "extractCells": 2072,
-        "directlyCitedCells": 36
+        "populatedCells": 2070,
+        "directlyCitedCells": 36,
+        "currentReconciliationCells": 0
       },
       "QD DI": {
         "extractCells": 411,
-        "directlyCitedCells": 20
+        "populatedCells": 411,
+        "directlyCitedCells": 20,
+        "currentReconciliationCells": 0
       },
       "Disability": {
         "extractCells": 476,
-        "directlyCitedCells": 26
+        "populatedCells": 469,
+        "directlyCitedCells": 26,
+        "currentReconciliationCells": 10
       },
       "Overhead Expense": {
         "extractCells": 38,
-        "directlyCitedCells": 3
+        "populatedCells": 38,
+        "directlyCitedCells": 3,
+        "currentReconciliationCells": 0
       },
       "Riders": {
         "extractCells": 1006,
-        "directlyCitedCells": 0
+        "populatedCells": 1006,
+        "directlyCitedCells": 0,
+        "currentReconciliationCells": 36
       },
       "New UX Multi-page Requirements": {
         "extractCells": 18803,
-        "directlyCitedCells": 0
+        "populatedCells": 2441,
+        "directlyCitedCells": 0,
+        "currentReconciliationCells": 2
       },
       "New UX Single-Page Requirements": {
         "extractCells": 1000,
-        "directlyCitedCells": 0
+        "populatedCells": 994,
+        "directlyCitedCells": 0,
+        "currentReconciliationCells": 0
       },
       "Attestation Online and PDF": {
         "extractCells": 655,
-        "directlyCitedCells": 31
+        "populatedCells": 428,
+        "directlyCitedCells": 31,
+        "currentReconciliationCells": 0
       },
       "SUP DI Health questions": {
         "extractCells": 290,
-        "directlyCitedCells": 8
+        "populatedCells": 290,
+        "directlyCitedCells": 8,
+        "currentReconciliationCells": 6
       },
       "Financial questions": {
         "extractCells": 10,
-        "directlyCitedCells": 10
+        "populatedCells": 10,
+        "directlyCitedCells": 10,
+        "currentReconciliationCells": 0
       },
       "Health Questions": {
         "extractCells": 143,
-        "directlyCitedCells": 29
+        "populatedCells": 135,
+        "directlyCitedCells": 29,
+        "currentReconciliationCells": 0
       },
       "WAEPA CIR questions": {
         "extractCells": 17,
-        "directlyCitedCells": 17
+        "populatedCells": 17,
+        "directlyCitedCells": 17,
+        "currentReconciliationCells": 0
       },
       "Read & Sign": {
         "extractCells": 296,
-        "directlyCitedCells": 290
+        "populatedCells": 291,
+        "directlyCitedCells": 290,
+        "currentReconciliationCells": 0
       },
       "Smoker Question": {
         "extractCells": 40,
-        "directlyCitedCells": 36
+        "populatedCells": 40,
+        "directlyCitedCells": 36,
+        "currentReconciliationCells": 0
       },
       "Associations": {
         "extractCells": 987,
-        "directlyCitedCells": 5
+        "populatedCells": 977,
+        "directlyCitedCells": 5,
+        "currentReconciliationCells": 5
       },
       "Beneficiary Note": {
         "extractCells": 39,
-        "directlyCitedCells": 35
+        "populatedCells": 39,
+        "directlyCitedCells": 35,
+        "currentReconciliationCells": 39
       },
       "URLs": {
         "extractCells": 2105,
-        "directlyCitedCells": 0
+        "populatedCells": 2076,
+        "directlyCitedCells": 0,
+        "currentReconciliationCells": 10
       },
       "Order of Products Across Site": {
         "extractCells": 43,
-        "directlyCitedCells": 42
+        "populatedCells": 43,
+        "directlyCitedCells": 42,
+        "currentReconciliationCells": 43
       },
       "Standard Decision Wording ": {
         "extractCells": 36,
-        "directlyCitedCells": 36
+        "populatedCells": 36,
+        "directlyCitedCells": 36,
+        "currentReconciliationCells": 0
       },
       "Underwriting": {
         "extractCells": 29,
-        "directlyCitedCells": 25
+        "populatedCells": 29,
+        "directlyCitedCells": 25,
+        "currentReconciliationCells": 0
       },
       "ElectrConsent": {
         "extractCells": 67,
-        "directlyCitedCells": 38
+        "populatedCells": 38,
+        "directlyCitedCells": 38,
+        "currentReconciliationCells": 0
       },
       "Legal Disclosures": {
         "extractCells": 47,
-        "directlyCitedCells": 43
+        "populatedCells": 47,
+        "directlyCitedCells": 43,
+        "currentReconciliationCells": 0
       }
     },
     "sites": [
@@ -721,19 +777,8 @@
               "reviewed-current-template-functionality": 42,
               "deferred": 2
             },
-            "recordsWithRetainedOwnerKeys": 0,
-            "recordsToReconcile": [
-              "atomic.adopted.abe.li-term.member.beneficiary-note",
-              "atomic.adopted.abe.li-term.spouse.beneficiary-note",
-              "atomic.adopted.abe.li-10yr.member.beneficiary-note",
-              "atomic.adopted.abe.li-10yr.spouse.beneficiary-note",
-              "atomic.adopted.abe.li-20yr.member.beneficiary-note",
-              "atomic.adopted.abe.li-20yr.spouse.beneficiary-note",
-              "atomic.adopted.abe.li-50plus.member.beneficiary-note",
-              "atomic.adopted.abe.li-50plus.spouse.beneficiary-note",
-              "atomic.adopted.abe.li-add.member.beneficiary-note",
-              "atomic.adopted.abe.li-add.spouse.beneficiary-note"
-            ]
+            "recordsWithRetainedOwnerKeys": 10,
+            "recordsToReconcile": []
           },
           "Coverage": {
             "rows": 236,
@@ -743,7 +788,7 @@
               "accepted-provisional": 26,
               "adopted-user-decision": 3
             },
-            "recordsWithRetainedOwnerKeys": 30,
+            "recordsWithRetainedOwnerKeys": 31,
             "recordsToReconcile": [
               "requirement.mcr.main.H39.1",
               "requirement.mcr.main.H39.2",
@@ -940,7 +985,6 @@
               "template.rule-coverage-product-policy-owners.3",
               "template.rule-coverage-product-policy-owners.4",
               "template.rule-coverage-product-policy-owners.5",
-              "decision.business-decision.rules-review.beneficiary-notes.abe",
               "decision.business-decision.rules-review.abe-landing-notice",
               "decision.business-decision.rules-review.abe-approved-review",
               "decision.business-decision.rules-review.abe-source-health-forms"
@@ -1876,7 +1920,7 @@
               "accepted-decision": 14,
               "accepted-provisional": 23
             },
-            "recordsWithRetainedOwnerKeys": 35,
+            "recordsWithRetainedOwnerKeys": 36,
             "recordsToReconcile": [
               "atomic.adopted.ama.source-product-order",
               "requirement.mcr.main.H117.1",
@@ -2079,7 +2123,6 @@
               "template.rule-coverage-product-policy-owners.3",
               "template.rule-coverage-product-policy-owners.4",
               "template.rule-coverage-product-policy-owners.5",
-              "decision.business-decision.rules-review.beneficiary-notes.ama",
               "decision.business-decision.rules-review.qd-disability-authorization"
             ]
           },
@@ -2310,21 +2353,8 @@
               "reviewed-current-template-functionality": 42,
               "deferred": 2
             },
-            "recordsWithRetainedOwnerKeys": 1,
-            "recordsToReconcile": [
-              "atomic.adopted.ama.li-term.member.beneficiary-note",
-              "atomic.adopted.ama.li-term.spouse.beneficiary-note",
-              "atomic.adopted.ama.li-10yr.member.beneficiary-note",
-              "atomic.adopted.ama.li-10yr.spouse.beneficiary-note",
-              "atomic.adopted.ama.li-15yr.member.beneficiary-note",
-              "atomic.adopted.ama.li-15yr.spouse.beneficiary-note",
-              "atomic.adopted.ama.li-20yr.member.beneficiary-note",
-              "atomic.adopted.ama.li-20yr.spouse.beneficiary-note",
-              "atomic.adopted.ama.li-preferred.member.beneficiary-note",
-              "atomic.adopted.ama.li-preferred.spouse.beneficiary-note",
-              "atomic.adopted.ama.li-premier-accident.member.beneficiary-note",
-              "atomic.adopted.ama.li-premier-accident.spouse.beneficiary-note"
-            ]
+            "recordsWithRetainedOwnerKeys": 13,
+            "recordsToReconcile": []
           },
           "Health": {
             "rows": 57,
@@ -4937,7 +4967,7 @@
               "accepted-decision": 11,
               "accepted-provisional": 10
             },
-            "recordsWithRetainedOwnerKeys": 13,
+            "recordsWithRetainedOwnerKeys": 14,
             "recordsToReconcile": [
               "atomic.csea.di-ltd.spouse-amounts",
               "atomic.csea.di-ltd.child-benefit-checkbox",
@@ -4996,7 +5026,6 @@
               "template.rule-coverage-product-policy-owners.4",
               "template.rule-coverage-product-policy-owners.5",
               "decision.provisional-decision.csea.identity",
-              "decision.business-decision.rules-review.beneficiary-notes.csea",
               "decision.business-decision.rules-review.qd-disability-authorization",
               "decision.business-decision.rules-review.csea-optional-dependent-benefits"
             ]
@@ -5211,10 +5240,8 @@
               "reviewed-current-template-functionality": 35,
               "deferred": 3
             },
-            "recordsWithRetainedOwnerKeys": 0,
-            "recordsToReconcile": [
-              "atomic.adopted.csea.li-add.member.beneficiary-note"
-            ]
+            "recordsWithRetainedOwnerKeys": 1,
+            "recordsToReconcile": []
           },
           "Profile": {
             "rows": 16,
@@ -6125,7 +6152,7 @@
               "accepted-decision": 19,
               "accepted-provisional": 25
             },
-            "recordsWithRetainedOwnerKeys": 72,
+            "recordsWithRetainedOwnerKeys": 73,
             "recordsToReconcile": [
               "atomic.adopted.atpe.li-add.member.minimum",
               "atomic.adopted.atpe.li-add.member.maximum",
@@ -6371,7 +6398,6 @@
               "template.rule-coverage-product-policy-owners.3",
               "template.rule-coverage-product-policy-owners.4",
               "template.rule-coverage-product-policy-owners.5",
-              "decision.business-decision.rules-review.beneficiary-notes.isitrust",
               "decision.business-decision.rules-review.qd-disability-authorization"
             ]
           },
@@ -7249,19 +7275,8 @@
               "reviewed-current-template-functionality": 48,
               "deferred": 2
             },
-            "recordsWithRetainedOwnerKeys": 9,
-            "recordsToReconcile": [
-              "atomic.adopted.isitrust.li-10yr.member.beneficiary-note",
-              "atomic.adopted.isitrust.li-10yr.spouse.beneficiary-note",
-              "atomic.adopted.isitrust.li-20yr.member.beneficiary-note",
-              "atomic.adopted.isitrust.li-20yr.spouse.beneficiary-note",
-              "atomic.adopted.isitrust.li-50plus.member.beneficiary-note",
-              "atomic.adopted.isitrust.li-50plus.spouse.beneficiary-note",
-              "atomic.adopted.isitrust.li-add.member.beneficiary-note",
-              "atomic.adopted.isitrust.li-add.spouse.beneficiary-note",
-              "atomic.adopted.isitrust.li-group-term.member.beneficiary-note",
-              "atomic.adopted.isitrust.li-group-term.spouse.beneficiary-note"
-            ]
+            "recordsWithRetainedOwnerKeys": 19,
+            "recordsToReconcile": []
           },
           "Profile": {
             "rows": 22,
@@ -8089,19 +8104,8 @@
               "reviewed-current-template-functionality": 37,
               "deferred": 2
             },
-            "recordsWithRetainedOwnerKeys": 0,
-            "recordsToReconcile": [
-              "atomic.adopted.nso.li-term.member.beneficiary-note",
-              "atomic.adopted.nso.li-term.spouse.beneficiary-note",
-              "atomic.adopted.nso.li-10yr.member.beneficiary-note",
-              "atomic.adopted.nso.li-10yr.spouse.beneficiary-note",
-              "atomic.adopted.nso.li-20yr.member.beneficiary-note",
-              "atomic.adopted.nso.li-20yr.spouse.beneficiary-note",
-              "atomic.adopted.nso.li-50plus.member.beneficiary-note",
-              "atomic.adopted.nso.li-50plus.spouse.beneficiary-note",
-              "atomic.adopted.nso.li-add.member.beneficiary-note",
-              "atomic.adopted.nso.li-add.spouse.beneficiary-note"
-            ]
+            "recordsWithRetainedOwnerKeys": 10,
+            "recordsToReconcile": []
           },
           "Profile": {
             "rows": 16,
@@ -8120,7 +8124,7 @@
               "accepted-decision": 12,
               "adopted-user-decision": 3
             },
-            "recordsWithRetainedOwnerKeys": 19,
+            "recordsWithRetainedOwnerKeys": 20,
             "recordsToReconcile": [
               "requirement.mcr.main.H318.1",
               "requirement.mcr.main.H318.2",
@@ -8214,7 +8218,6 @@
               "template.rule-coverage-product-policy-owners.3",
               "template.rule-coverage-product-policy-owners.4",
               "template.rule-coverage-product-policy-owners.5",
-              "decision.business-decision.rules-review.beneficiary-notes.nso",
               "decision.business-decision.rules-review.waepa-nso-source-life",
               "decision.business-decision.rules-review.combined-source-supplemental-di",
               "decision.business-decision.rules-review.qd-disability-authorization"
@@ -8591,7 +8594,7 @@
               "accepted-provisional": 7,
               "adopted-user-decision": 3
             },
-            "recordsWithRetainedOwnerKeys": 13,
+            "recordsWithRetainedOwnerKeys": 14,
             "recordsToReconcile": [
               "requirement.mcr.main.H379.1",
               "requirement.mcr.main.H379.2",
@@ -8679,7 +8682,6 @@
               "template.rule-coverage-product-policy-owners.4",
               "template.rule-coverage-product-policy-owners.5",
               "decision.business-decision.rules-review.waepa-contact-products",
-              "decision.business-decision.rules-review.beneficiary-notes.waepa",
               "decision.business-decision.rules-review.waepa-referral",
               "decision.business-decision.rules-review.waepa-nso-source-life",
               "decision.business-decision.rules-review.combined-source-supplemental-di",
@@ -9194,11 +9196,8 @@
               "reviewed-current-template-functionality": 34,
               "deferred": 2
             },
-            "recordsWithRetainedOwnerKeys": 0,
-            "recordsToReconcile": [
-              "atomic.adopted.waepa.li-group-term.member.beneficiary-note",
-              "atomic.adopted.waepa.li-group-term.spouse.beneficiary-note"
-            ]
+            "recordsWithRetainedOwnerKeys": 2,
+            "recordsToReconcile": []
           },
           "Navigation and validation": {
             "rows": 91,
@@ -9310,7 +9309,60 @@
           }
         },
         "currentProductSource": "requirements/parked/sites/waepa/products.json",
-        "plannedRequirements": []
+        "plannedRequirements": [
+          {
+            "id": "waepa-dependent-child-schedule",
+            "source": "Main!I379:J379; Main!Q379:T379"
+          },
+          {
+            "id": "waepa-production-form-and-output",
+            "source": "Main!D379; Main!R379; Main!AA379; Main!AA381"
+          }
+        ],
+        "reconciliation": {
+          "identifiers": [
+            {
+              "row": 379,
+              "product": "li-group-term",
+              "source": [
+                "Main!D379",
+                "Main!E379",
+                "Main!G379"
+              ],
+              "compiledAssignment": "waepa.li-group-term",
+              "storedPrimary": {
+                "gNumber": "G-30280-0",
+                "planCode": "101"
+              }
+            },
+            {
+              "row": 380,
+              "product": "di-short-term",
+              "source": [
+                "Main!D380",
+                "Main!E380",
+                "Main!F380",
+                "Main!G380"
+              ],
+              "compiledAssignment": "waepa.di-short-term",
+              "storedPrimary": {
+                "gNumber": "G-30281-0",
+                "planCode": "401"
+              },
+              "groupPolicySitus": "VA"
+            }
+          ],
+          "clauses": 13,
+          "dispositions": {
+            "matched": 7,
+            "prototype-override": 4,
+            "planned": 2,
+            "unresolved": 0,
+            "reference": 0
+          },
+          "referencedMainCells": 57,
+          "remainingMainCells": []
+        }
       },
       {
         "site": "waepa-gi",
@@ -9669,10 +9721,8 @@
               "reviewed-current-template-functionality": 32,
               "deferred": 2
             },
-            "recordsWithRetainedOwnerKeys": 0,
-            "recordsToReconcile": [
-              "atomic.adopted.waepa-gi.li-group-term.member.beneficiary-note"
-            ]
+            "recordsWithRetainedOwnerKeys": 1,
+            "recordsToReconcile": []
           },
           "Coverage": {
             "rows": 65,
@@ -9682,7 +9732,7 @@
               "accepted-decision": 9,
               "adopted-user-decision": 3
             },
-            "recordsWithRetainedOwnerKeys": 7,
+            "recordsWithRetainedOwnerKeys": 8,
             "recordsToReconcile": [
               "requirement.mcr.main.H386.1",
               "requirement.mcr.main.I386.1",
@@ -9733,7 +9783,6 @@
               "template.rule-coverage-product-policy-owners.3",
               "template.rule-coverage-product-policy-owners.4",
               "template.rule-coverage-product-policy-owners.5",
-              "decision.business-decision.rules-review.beneficiary-notes.waepa-gi",
               "decision.business-decision.rules-review.waepa-referral"
             ]
           },
@@ -9855,7 +9904,40 @@
           }
         },
         "currentProductSource": "requirements/parked/sites/waepa-gi/products.json",
-        "plannedRequirements": []
+        "plannedRequirements": [
+          {
+            "id": "waepa-gi-production-form-and-review",
+            "source": "Main!D386; Main!AA386"
+          }
+        ],
+        "reconciliation": {
+          "identifiers": [
+            {
+              "row": 386,
+              "product": "li-group-term",
+              "source": [
+                "Main!D386",
+                "Main!E386",
+                "Main!G386"
+              ],
+              "compiledAssignment": "waepa-gi.li-group-term",
+              "storedPrimary": {
+                "gNumber": "G-30280-0",
+                "planCode": "101"
+              }
+            }
+          ],
+          "clauses": 8,
+          "dispositions": {
+            "matched": 7,
+            "prototype-override": 0,
+            "planned": 1,
+            "unresolved": 0,
+            "reference": 0
+          },
+          "referencedMainCells": 30,
+          "remainingMainCells": []
+        }
       }
     ]
   },

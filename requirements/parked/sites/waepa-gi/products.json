@@ -4,6 +4,15 @@
       "description": "Coverage designed to provide protection for both you and your family."
     }
   },
+  "plannedRequirements": [
+    {
+      "id": "waepa-gi-production-form-and-review",
+      "name": "WAEPA GI form and New York Review disclosure assignment",
+      "status": "planned",
+      "source": "Main!D386; Main!AA386",
+      "statement": "Confirm the GMA-GI L/H1 production form and the New York fraud disclosure assignment for AD&D included with the Life benefit. Select the approved disclosure through the shared Review policy and verify the production document mapping."
+    }
+  ],
   "catalog": {
     "configurationValues": [
       {
@@ -224,7 +233,7 @@
       {
         "id": "{{site}}.li-group-term.journey-policy",
         "key": "{{site}}.li-group-term.journey-policy",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
+        "sourceReference": "Main!U386; Main!AC386; Main!AE386:AH386; docs/archive/step3-active-site-adoption.md#waepagi-portfolio-and-payment-decision",
         "position": 0,
         "scope": "site",
         "siteKey": "{{site}}",
@@ -285,11 +294,7 @@
               ],
               "healthPage": null,
               "financialFields": [],
-              "tobaccoFields": [
-                "smoker",
-                "tobacco-last-used",
-                "tobacco-products"
-              ],
+              "tobaccoFields": [],
               "attestationKey": "waepa-gi.li-group-term.member.new.attestation",
               "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
             },
@@ -300,11 +305,7 @@
               ],
               "healthPage": null,
               "financialFields": [],
-              "tobaccoFields": [
-                "smoker",
-                "tobacco-last-used",
-                "tobacco-products"
-              ],
+              "tobaccoFields": [],
               "attestationKey": "waepa-gi.li-group-term.member.increase.attestation",
               "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
             }
@@ -363,9 +364,8 @@
           ],
           "provisional": true,
           "revisit": [
-            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
             "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
-            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "Confirm the production attestation and form mapping. The current prototype uses the workbook GI pathway without Health or tobacco questions.",
             "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
             "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
           ]

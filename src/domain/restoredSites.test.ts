@@ -9,6 +9,8 @@ import { getClientPageFields } from '../config/clientFields/getClientPageFields'
 import { getActiveClientCoverages } from '../config/client/getActiveClientCoverages';
 import { getCoverageAmountChoices } from '../utils/coverageAmounts';
 import { evaluateEligibility } from './coverageRequirements';
+import { resolveNormalizedBenefit } from './benefitPolicy';
+import { resolveNormalizedAmountCap } from './amountCapPolicy';
 import { prototypeCoverageDecision } from './prototypeCoverageDecision';
 import { prototypeApplicantOperand } from './prototypeApplicantOperands';
 import { resolveCoverageQuestionSections } from '../config/resolvers/resolveCoverageQuestionSections';
@@ -18,11 +20,14 @@ import { getRiderOnlyOptions } from './coverageRiderOnly';
 import { financialQuestionnaireForApplication } from './financialQuestionnaire';
 import { buildSelectedCoverageEntries } from '../utils/coverageDecisions';
 import { beneficiaryQuestionsEnabled, collectsBeneficiaries } from './beneficiaryParticipation';
+import { beneficiaryDesignationNote } from './beneficiaryNotes';
 import { resolveNormalizedResidency } from './residencyPolicy';
 import { resolveCoverageJourneyPolicy } from './coverageJourneyPolicy';
 import { resolveJourneyUnderwriting } from './coverageJourneyUnderwriting';
 import { resolveQuestionParticipation } from './coverageJourney';
 import { coverageProductRows } from '../pages/admin/library/coverageProductRows';
+import { orderCoveragePresentation } from './coveragePresentation';
+import { isSelectionPolicy, reconcileCoverageSelection } from './coverageSelectionPolicy';
 
 const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
 let projected: LibraryCatalog | undefined;
@@ -161,7 +166,16 @@ it('inherits AMA child participation consistently in Eligibility and the assigne
   }
 });
 
-it('uses WAEPA rider base thresholds and disables standalone CIR across Library and prototype', () => {
+it('applies the AMA workbook product order across its active categories', () => {
+  const ama = resolvePrototypeLibrary(publishedLibrary().data, 'ama', 'ama-product-order');
+  const ordered = orderCoveragePresentation(ama.products, ama.client.coverages);
+  expect(ordered.products.map(product => product.id)).toEqual([
+    'li-20yr', 'li-15yr', 'li-10yr', 'li-term', 'li-preferred', 'li-premier-accident',
+    'di-step-rated', 'di-level-rated', 'oo-office-overhead', 'sh-hospital-income',
+  ]);
+}, 60000);
+
+it('uses WAEPA rider thresholds, member-only ABI and base-only CIR across Library and prototype', () => {
   for (const data of [catalog.data, publishedLibrary().data]) {
     const library = resolvePrototypeLibrary(data, 'waepa', 'waepa-rider-policy');
     installPrototypeLibrary(library);
@@ -173,15 +187,56 @@ it('uses WAEPA rider base thresholds and disables standalone CIR across Library 
         for (const purpose of [undefined, 'quote'] as const) {
           const facts = purpose === 'quote' ? { coverageAmounts: values.coverageAmounts } : values;
           expect(applicationRiderOptions(product, product.riders!.find(rider => rider.id === 'cir')!, applicant, facts, { purpose }).available).toBe(cir);
-          expect(applicationRiderOptions(product, product.riders!.find(rider => rider.id === 'abi')!, applicant, facts, { purpose }).available).toBe(abi);
+          expect(applicationRiderOptions(product, product.riders!.find(rider => rider.id === 'abi')!, applicant, facts, { purpose }).available).toBe(abi && applicant === 'member');
         }
       }
     }
     const values = { coverageAmounts: { 'li-group-term:member': 50000 }, coverageRiders: { 'li-group-term:cir:member': true, 'li-group-term:abi:member': true } };
     expect(reconcileApplicationRiders([product], values, { purpose: 'quote' }).coverageRiders).toEqual({ 'li-group-term:cir:member': true });
     expect(reconcileApplicationRiders([product], { ...values, coverageAmounts: { 'li-group-term:member': 25000 } }, { purpose: 'quote' }).coverageRiders).toEqual({});
+    const stale = { dependents: ['spouse'], 'birth-date': '1990-01-01', 'spouse-birth-date': '1990-01-01', 'state-province': 'VA', coverageAmounts: { 'li-group-term:member': 100000, 'li-group-term:spouse': 100000 }, coverageRiders: { 'li-group-term:abi:member': true, 'li-group-term:abi:spouse': true } };
+    expect(reconcileApplicationRiders([product], stale).coverageRiders).toEqual({ 'li-group-term:abi:member': true });
+    const policy = library.site.configuration.products.find(row => row.productKey === product.id)?.selectionPolicies[0].value;
+    if (!isSelectionPolicy(policy)) throw new Error('Missing WAEPA Life selection policy');
+    for (const [ageYears, baseAmount, available] of [[49, 1750000, true], [50, 1750000, false], [49, 1775000, false]] as const) {
+      const result = reconcileCoverageSelection(policy, { mode: 'new', applicantKey: 'member', ageYears, baseAmount, jurisdiction: 'US-VA' }, { riders: ['rider.waepa.r16a'], riderAmounts: {} });
+      expect(result.election.riders.includes('rider.waepa.r16a')).toBe(available);
+    }
   }
+  const abi = coverageProductRows(publishedLibrary().data, 'waepa').find(row => row.id === 'li-group-term')?.riderDetails.find(rider => rider.id === 'abi');
+  expect(abi).toMatchObject({ applicants: ['Member'], codes: 'R16a' });
 });
+
+it('uses the WAEPA Main Disability age limit, amount schedule and verified identifiers', () => {
+  const waepa = resolvePrototypeLibrary(publishedLibrary().data, 'waepa', 'waepa-main-products');
+  const life = waepa.products.find(product => product.id === 'li-group-term')!;
+  const disability = waepa.products.find(product => product.id === 'di-short-term')!;
+  expect(life).toMatchObject({ gNumber: { primary: 'G-30280-0' }, planCode: { primary: '101' }, applicants: ['member', 'spouse', 'child'] });
+  for (const [age, member, spouse] of [[60, 1200000, 500000], [64, 1200000, 500000], [65, 550000, 275000], [69, 550000, 275000]]) {
+    expect(resolveNormalizedAmountCap(waepa.site, life.id, 'member', age).maximum).toBe(member);
+    expect(resolveNormalizedAmountCap(waepa.site, life.id, 'spouse', age).maximum).toBe(spouse);
+  }
+  expect(disability).toMatchObject({ gNumber: { primary: 'G-30281-0' }, planCode: { primary: '401' }, groupPolicySitus: 'VA', applicants: ['member'] });
+  expect(getCoverageAmountChoices(disability)).toEqual(Array.from({ length: 65 }, (_, i) => (i + 1) * 100));
+  const benefit = resolveNormalizedBenefit(waepa.site, disability.id, 'member', { ageYears: 64, monthlyIncome: 5000 });
+  expect(benefit).toMatchObject({ status: 'resolved', allowed: true, maximum: 3000 });
+  expect(benefit.waitingPeriods?.map(period => period.key)).toEqual(['14-days', '30-days']);
+  expect(waepa.content.pages.eligibility?.sectionNotes?.childSection).toBe('Children can be covered through age 25.');
+  for (const ageYears of [18, 64]) expect(evaluateEligibility(disability.requirements, 'member', { ageYears, workHoursPerWeek: 30 })).toBe('eligible');
+  for (const ageYears of [17, 65, 69]) expect(evaluateEligibility(disability.requirements, 'member', { ageYears, workHoursPerWeek: 30 })).toBe('ineligible');
+  expect(evaluateEligibility(disability.requirements, 'member', { ageYears: 40, workHoursPerWeek: 29 })).toBe('ineligible');
+  for (const [product, blocked] of [[life, ['DE', 'MT', 'NC', 'NY', 'OH', 'OR', 'LA']], [disability, ['LA', 'NV', 'OR', 'NH', 'VT', 'PR', 'GU']]] as const) {
+    const residency = (jurisdiction: string, activeMilitary: boolean) => resolveNormalizedResidency(waepa.site, product.id, 'member', { jurisdiction, activeMilitary });
+    expect(residency('US-VA', false).allowed).toBe(true);
+    expect(residency('US-VA', true).allowed).toBe(false);
+    for (const code of blocked) expect(residency(`US-${code}`, false).allowed).toBe(false);
+    const billing = resolveCoverageJourneyPolicy(waepa.site, product.id)!;
+    expect(billing.payment).toMatchObject({ collection: 'required', defaultFrequency: 'monthly', frequencyLocked: true, methods: [
+      { method: 'bank-account', frequencies: ['monthly'] }, { method: 'credit-card', frequencies: ['monthly'] },
+    ] });
+    expect(billing.billing.feePerCollection).toMatchObject({ 'bank-account': 0, 'credit-card': 0 });
+  }
+}, 60000);
 
 it('assigns optional WAEPA beneficiaries and the exclusive $5,000 member DI financial threshold', () => {
   for (const data of [catalog.data, publishedLibrary().data]) {
@@ -239,6 +294,14 @@ it.each(Object.keys(freshStartSource().fields.sites))('projects %s from authored
   expect(reconstructed.client).toEqual(prototype.client);
   expect(reconstructed.content).toEqual(prototype.content);
   expect(reconstructed.fieldSurfaces).toEqual(prototype.fieldSurfaces);
+  const membership = prototype.site.configuration.pages.find(page => page.key === 'membership')!;
+  expect(membership.fields.find(field => field.key === 'email')).toMatchObject({ included: true, definition: { required: true } });
+  expect(membership.fields.some(field => field.key === 'spouse-email' && field.included)).toBe(false);
+  const contact = prototype.site.configuration.pages.find(page => page.key === 'contact')!;
+  expect(contact.fields.some(field => field.key === 'email' && field.included)).toBe(false);
+  if (prototype.products.some(product => product.applicants.includes('spouse'))) {
+    expect(contact.fields.find(field => field.key === 'spouse-email')).toMatchObject({ included: true });
+  }
   expect(prototype.pages.some(page => ['health-li', 'health-di', 'health-ci'].includes(page.id))).toBe(false);
   if (products) expect(prototype.site.configuration.pages.find(page => page.key === 'payment')?.requirement).toBe(site === 'ama-gi' ? 'none' : 'required');
   if (products) expect(prototype.client.tpaIntegration?.mode).toBe(site === 'ama' || site === 'ama-gi' ? 'coverage-verification' : 'membership-auto-approval');
@@ -256,6 +319,55 @@ it('keeps GI assignments independent from standard WAEPA and the global template
   expect(gi.products[0].coverageAmounts).toEqual([{ scope: { applicantType: 'member' }, selections: [{ type: 'amountList', values: [100000] }] }]);
 });
 
+it('projects the common and Site-specific Beneficiary statements from current page assignments', () => {
+  const source = freshStartSource();
+  for (const [site, product, applicant, slot] of [
+    ['abe', 'li-10yr', 'spouse', 'beneficiary.note.new-insurance'],
+    ['waepa-gi', 'li-group-term', 'member', 'beneficiary.note.replaces-prior'],
+  ] as const) {
+    const library = resolvePrototypeLibrary(publishedLibrary().data, site, 'beneficiary-note-workbook');
+    expect(beneficiaryDesignationNote(library.site, product, applicant)).toBe(source.content[slot]);
+    expect(beneficiaryDesignationNote(library.site, product, 'child')).toBeNull();
+  }
+  for (const [site, product, wording] of [
+    ['ama-gi', 'li-term', 'under this insurance plan and I hereby revoke'],
+    ['csea', 'li-add', 'with respect to this AD&D insurance coverage'],
+  ] as const) {
+    const library = resolvePrototypeLibrary(publishedLibrary().data, site, 'beneficiary-note-workbook');
+    expect(beneficiaryDesignationNote(library.site, product, 'member')).toContain(wording);
+  }
+}, 60000);
+
+it('applies the WAEPA GI workbook underwriting, residency, questions and payment', () => {
+  const gi = resolvePrototypeLibrary(publishedLibrary().data, 'waepa-gi', 'waepa-gi-main');
+  const product = gi.products[0];
+  const journey = resolveCoverageJourneyPolicy(gi.site, product.id)!;
+  const membership = gi.site.configuration.pages.find(page => page.key === 'membership')!;
+  const profile = gi.site.configuration.pages.find(page => page.key === 'profile')!;
+  expect(membership.fields.some(field => field.key === 'member-id' && field.included)).toBe(false);
+  expect(profile.fields.find(field => field.key === 'social-security-number')).toMatchObject({ included: true, definition: { required: true } });
+  const residency = (jurisdiction: string, activeMilitary?: boolean) => resolveNormalizedResidency(gi.site, product.id, 'member', { jurisdiction, activeMilitary });
+  expect(residency('US-VA', false)).toMatchObject({ allowed: true, status: 'resolved' });
+  expect(residency('US-VA', true)).toMatchObject({ allowed: false, status: 'resolved' });
+  expect(residency('US-VA')).toMatchObject({ allowed: false, status: 'needs-information' });
+  for (const code of ['US-LA', 'US-VI', 'CA-QC']) expect(residency(code, false).allowed).toBe(false);
+  for (const age of [18, 39]) expect(resolveJourneyUnderwriting(gi.site, product.id, 'member', age, 100000)).toMatchObject({ pathway: 'GI', healthPage: null });
+  for (const age of [17, 40]) expect(resolveJourneyUnderwriting(gi.site, product.id, 'member', age, 100000).status).toBe('unresolved');
+  for (const mode of ['new', 'increase'] as const) {
+    const attestation = journey.questions.find(question => question.modes.includes(mode))!.attestationKey;
+    const questions = resolveQuestionParticipation(gi.site, product.id, 'member', mode, { smoker: 'yes' }, [attestation], [], 'GI');
+    expect(questions).toMatchObject({ status: 'resolved', healthPage: null, activeFields: [] });
+    expect(questions.cleanedAnswers).toEqual({});
+  }
+  expect(collectsBeneficiaries(gi.site, product.id, product.categoryId, 'member')).toBe(true);
+  expect(gi.site.configuration.pages.find(page => page.key === 'beneficiary')?.requirement).toBe('required');
+  expect(journey.payment).toMatchObject({ collection: 'required', defaultFrequency: 'monthly', frequencyLocked: true, methods: [
+    { method: 'bank-account', frequencies: ['monthly'] },
+    { method: 'credit-card', frequencies: ['monthly'] },
+  ] });
+  expect(journey.billing.feePerCollection).toMatchObject({ 'bank-account': 0, 'credit-card': 0 });
+}, 60000);
+
 it('preserves conditional physician and federal-membership follow-ups through the shared fields', () => {
   window.history.replaceState(null, '', '/membership?site=ama');
   installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'ama', 'restored-membership'));
@@ -269,6 +381,8 @@ it('preserves conditional physician and federal-membership follow-ups through th
   expect(former.some(field => field.id === 'waepa-employer' || field.id === 'waepa-retired-employer')).toBe(false);
   const employee = getClientPageFields('membership', { membership: 'new', 'waepa-attestation': 'federal-active' });
   expect(employee.some(field => field.id === 'waepa-employer')).toBe(true);
+  const associate = getClientPageFields('membership', { membership: 'new', 'waepa-attestation': 'child-associate' });
+  expect(associate.map(field => field.id)).toEqual(expect.arrayContaining(['waepa-member-first-name', 'waepa-member-last-name']));
   const current = getClientPageFields('membership', { membership: 'current', 'waepa-attestation': 'federal-active' });
   expect(current.some(field => field.id === 'waepa-employer' || field.id === 'waepa-declaration')).toBe(false);
   expect(current.some(field => field.id === 'active-military')).toBe(true);

@@ -21,6 +21,35 @@ const reconciliationFile = 'docs/project-review/workbook-reconciliation.json';
 const reconciliation = read(reconciliationFile);
 if (reconciliation.schemaVersion !== 1 || reconciliation.workbookSha256 !== mcr.sha256) throw new Error('The current reconciliation must use schema 1 and cite the captured MCR revision.');
 const statuses = ['matched', 'prototype-override', 'planned', 'unresolved', 'reference'];
+const siteKeys = new Set(data.sites.map(site => site.key));
+const currentReferences = new Set();
+const populated = ({ value, comment, hyperlink }) => Boolean(comment || hyperlink || value !== null && String(value).trim());
+
+function verifyClauses(clauses, site, referenced) {
+  const context = site ?? 'shared workbook tabs';
+  const ids = new Set();
+  const dispositions = Object.fromEntries(statuses.map(status => [status, 0]));
+  for (const { id, source, status, summary, owners = [], checks = [] } of clauses) {
+    if (!id || ids.has(id) || !statuses.includes(status) || !summary?.trim() || !source?.length) throw new Error(`Invalid workbook clause: ${context}/${id}`);
+    if ((status === 'matched' || status === 'prototype-override') && (!owners.length || !checks.length)) throw new Error(`Missing owner or test evidence: ${context}/${id}`);
+    ids.add(id);
+    dispositions[status]++;
+    for (const ref of source) {
+      const cell = workbookCells.get(ref);
+      if (!cell || !populated(cell)) throw new Error(`Missing workbook source: ${context}/${id}/${ref}`);
+      referenced.add(ref);
+    }
+    for (const { scope = 'site', site: ownerSite = site, file, path, keys = [] } of owners) {
+      const ownerRoot = scope === 'global' ? 'requirements/global' : scope === 'site' && siteKeys.has(ownerSite) ? `requirements/parked/sites/${ownerSite}` : null;
+      if (!ownerRoot) throw new Error(`Invalid owner scope: ${context}/${id}/${scope}`);
+      const value = path.reduce((parent, segment) => parent?.[segment], read(`${ownerRoot}/${file}`));
+      if (value === undefined || keys.some(key => !Array.isArray(value) || !value.some(item => (item.key ?? item.id) === key))) throw new Error(`Missing authored owner: ${context}/${id}/${file}#${path.join('/')}`);
+    }
+    for (const check of checks) if (!existsSync(check)) throw new Error(`Missing reconciliation test: ${check}`);
+  }
+  return dispositions;
+}
+
 const batches = new Map();
 for (const { site, mainRows, clauses } of reconciliation.batches) {
   const identity = data.sites.find(row => row.key === site);
@@ -65,33 +94,18 @@ for (const { site, mainRows, clauses } of reconciliation.batches) {
   }
   if (activeProducts.length !== identifiers.filter(row => row.product).length) throw new Error(`Unreconciled current offering identities: ${site}`);
 
-  const ids = new Set();
-  const dispositions = Object.fromEntries(statuses.map(status => [status, 0]));
-  for (const clause of clauses) {
-    const { id, source, status, summary, owners = [], checks = [] } = clause;
-    if (!id || ids.has(id) || !statuses.includes(status) || !summary?.trim() || !source?.length) throw new Error(`Invalid workbook clause: ${site}/${id}`);
-    if ((status === 'matched' || status === 'prototype-override') && (!owners.length || !checks.length)) throw new Error(`Missing owner or test evidence: ${site}/${id}`);
-    ids.add(id);
-    dispositions[status]++;
-    for (const ref of source) {
-      if (!workbookCells.has(ref)) throw new Error(`Missing workbook source: ${site}/${id}/${ref}`);
-      referenced.add(ref);
-    }
-    for (const { scope = 'site', file, path, keys = [] } of owners) {
-      if (scope !== 'site' && scope !== 'global') throw new Error(`Invalid owner scope: ${site}/${id}/${scope}`);
-      const ownerRoot = scope === 'global' ? 'requirements/global' : siteRoot;
-      const value = path.reduce((parent, segment) => parent?.[segment], read(`${ownerRoot}/${file}`));
-      if (value === undefined || keys.some(key => !Array.isArray(value) || !value.some(item => (item.key ?? item.id) === key))) throw new Error(`Missing authored owner: ${site}/${id}/${file}#${path.join('/')}`);
-    }
-    for (const check of checks) if (!existsSync(check)) throw new Error(`Missing reconciliation test: ${check}`);
-  }
-  const mainCells = mcr.cells.filter(({ sheet, cell, value, comment, hyperlink }) => {
+  const dispositions = verifyClauses(clauses, site, referenced);
+  for (const ref of referenced) currentReferences.add(ref);
+  const mainCells = mcr.cells.filter(record => {
+    const { sheet, cell } = record;
     const parts = /^([A-Z]+)(\d+)$/.exec(cell);
     const column = parts?.[1];
-    return sheet === 'Main' && rows.has(Number(parts?.[2])) && /^(?:[A-Z]|A[A-H])$/.test(column ?? '') && (comment || hyperlink || value !== null && String(value).trim());
+    return sheet === 'Main' && rows.has(Number(parts?.[2])) && /^(?:[A-Z]|A[A-H])$/.test(column ?? '') && populated(record);
   }).map(cell => `Main!${cell.cell}`);
   batches.set(site, { identifiers, clauses: clauses.length, dispositions, referencedMainCells: mainCells.filter(ref => referenced.has(ref)).length, remainingMainCells: mainCells.filter(ref => !referenced.has(ref)) });
 }
+const sharedClauses = reconciliation.sharedClauses ?? [];
+const sharedDispositions = verifyClauses(sharedClauses, undefined, currentReferences);
 const siteEvidence = data.sites.map(({ key }) => {
   const original = crosswalk.scope.businessSiteKeys.find(site => canonicalSiteKey(site) === key) ?? null;
   const byArea = {};
@@ -140,9 +154,13 @@ for (const row of data.configurationValues.filter(row => kinds.has(row.configura
 const directReferences = new Set(crosswalk.requirements.flatMap(row => row.sourceReferences).filter(ref => workbookCells.has(ref)));
 const bySheet = Object.fromEntries(mcr.sheets.map(({ name, cells }) => [name, {
   extractCells: cells,
+  populatedCells: 0,
   directlyCitedCells: 0,
+  currentReconciliationCells: 0,
 }]));
 for (const reference of directReferences) bySheet[reference.slice(0, reference.lastIndexOf('!'))].directlyCitedCells++;
+for (const record of mcr.cells) if (populated(record)) bySheet[record.sheet].populatedCells++;
+for (const reference of currentReferences) bySheet[workbookCells.get(reference).sheet].currentReconciliationCells++;
 const drawingEvidence = read('docs/project-review/step1-workbook-drawings.json');
 if (drawingEvidence.workbookSha256 !== mcr.sha256) throw new Error('Drawing evidence differs from the captured MCR revision.');
 
@@ -153,6 +171,7 @@ const report = {
     sha256: mcr.sha256,
     historicalCrosswalk: 'docs/project-review/step1-requirement-crosswalk.json',
     currentReconciliation: reconciliationFile,
+    sharedReconciliation: { clauses: sharedClauses.length, dispositions: sharedDispositions },
     historicalReviewInputs: authored.map(file => `docs/project-review/${file}`),
     drawingAndObjectEvidence: { path: 'docs/project-review/step1-workbook-drawings.json', drawings: drawingEvidence.drawings.length, embeddedObjects: drawingEvidence.embeddedObjects.length },
     sourceMediaFiles: mcr.assets.length,

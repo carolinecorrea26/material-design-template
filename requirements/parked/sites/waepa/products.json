@@ -5,10 +5,27 @@
       "name": "Group Term Life Insurance"
     },
     "di-short-term": {
+      "groupPolicySitus": "VA",
       "description": "This coverage can help safeguard against the potentially devastating consequences an illness or injury could have on your life.",
       "name": "Group Short-Term Disability Income Insurance"
     }
   },
+  "plannedRequirements": [
+    {
+      "id": "waepa-dependent-child-schedule",
+      "name": "WAEPA Group Term Life child attachment schedule",
+      "status": "planned",
+      "source": "Main!I379:J379; Main!Q379:T379",
+      "statement": "Confirm the workbook’s referenced attachment for spouse-linked child amounts, the single child schedule when no spouse election is made, and the corresponding member amount test. Reconcile the provisional age-based amounts against the approved chart."
+    },
+    {
+      "id": "waepa-production-form-and-output",
+      "name": "WAEPA production form, disclosures and output assignments",
+      "status": "planned",
+      "source": "Main!D379; Main!R379; Main!AA379; Main!AA381",
+      "statement": "Confirm the New York disclosure for bundled AD&D, the application form and CIR-dependent filing codes, and the XML-only placement of the workbook’s Membership statements and referral answers. Preserve the designated shared pages and approved prototype pathways while production mappings are reviewed."
+    }
+  ],
   "catalog": {
     "configurationValues": [
       {
@@ -164,7 +181,7 @@
           "exclusiveProducts": [],
           "provisional": true,
           "revisit": [
-            "MainO380 allows entry through64 while DisabilityD58 describes benefits through69. Apply the Main entry-age limit; revisit existing-policy increase mode."
+            "Main!O380 controls application eligibility through age 64. Disability!D58 supplies the benefit schedule, which describes benefits through age 69. Confirm the production treatment of existing policies and increases."
           ],
           "amountSource": "product-amount-rules"
         },
@@ -398,7 +415,7 @@
       {
         "id": "{{site}}.li-group-term.selection-policy",
         "key": "{{site}}.li-group-term.selection-policy",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
+        "sourceReference": "Main!L379; Riders!C20:D20; user confirmed member-only ABI December 2, 2026; docs/archive/step3-journey-adoption.md",
         "position": 0,
         "scope": "site",
         "siteKey": "{{site}}",
@@ -452,8 +469,7 @@
             {
               "key": "rider.waepa.r16a",
               "applicants": [
-                "member",
-                "spouse"
+                "member"
               ],
               "included": false,
               "minimumBase": 100000,
@@ -491,7 +507,7 @@
           "revisit": [
             "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
             "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
-            "WAEPA child attachment is missing: use $1,000 for 0\u2013182 days, $10,000 thereafter through 25, capped at 50% of member coverage provisionally. Replace with age/spouse schedule when provided.",
+            "WAEPA child attachment is missing: use $1,000 for 0–182 days, $10,000 thereafter through 25, capped at 50% of member coverage provisionally. Replace with age/spouse schedule when provided.",
             "WAEPA CIR filing restriction note says no offering until VA approval. Treat listed current jurisdiction exclusions as provisional; filing currency and approval need review.",
             "Rider-only is restricted to existing member/spouse coverage; no separate Site added. Payment skip and verification must be reconciled with existing-policy service.",
             "Child schedules use each child's calendar age and 50% of the higher explicit member/spouse life amount provisionally. Spouse-only attachment supersedes the prior member-only candidate dependency for scheduled child amounts; revisit the authoritative attachment schedule.",
@@ -794,8 +810,7 @@
                 }
               },
               "riderCodes": {
-                "rider.waepa.r34": "R34",
-                "rider.waepa.r16a": "R16a"
+                "rider.waepa.r34": "R34"
               }
             },
             {
@@ -822,8 +837,7 @@
                 }
               },
               "riderCodes": {
-                "rider.waepa.r34": "R34",
-                "rider.waepa.r16a": "R16a"
+                "rider.waepa.r34": "R34"
               }
             },
             {
@@ -850,8 +864,7 @@
                 }
               },
               "riderCodes": {
-                "rider.waepa.r34": "R34",
-                "rider.waepa.r16a": "R16a"
+                "rider.waepa.r34": "R34"
               }
             },
             {
@@ -878,8 +891,7 @@
                 }
               },
               "riderCodes": {
-                "rider.waepa.r34": "R34",
-                "rider.waepa.r16a": "R16a"
+                "rider.waepa.r34": "R34"
               }
             },
             {
@@ -906,8 +918,7 @@
                 }
               },
               "riderCodes": {
-                "rider.waepa.r34": "R34",
-                "rider.waepa.r16a": "R16a"
+                "rider.waepa.r34": "R34"
               }
             }
           ],
@@ -1494,7 +1505,7 @@
       {
         "id": "{{site}}.di-short-term.member.reviewed-qd",
         "key": "{{site}}.di-short-term.member.reviewed-qd",
-        "sourceReference": "User decision October 20, 2026; QD DI!J15/O15; Main!U380/Z380/AA380: WAEPA STD QD ages 17\u201349, FUW ages 50\u201369; existing DI questions provisional for longer flow",
+        "sourceReference": "User decision October 20, 2026; QD DI!J15/O15; Main!U380/Z380/AA380: WAEPA STD QD ages 17–49, FUW ages 50–69; existing DI questions provisional for longer flow",
         "siteKey": "{{site}}",
         "productKey": "di-short-term",
         "applicantTypeKey": "member",
@@ -1512,7 +1523,7 @@
       {
         "id": "{{site}}.di-short-term.member.reviewed-fuw",
         "key": "{{site}}.di-short-term.member.reviewed-fuw",
-        "sourceReference": "User decision October 20, 2026; QD DI!J15/O15; Main!U380/Z380/AA380: WAEPA STD QD ages 17\u201349, FUW ages 50\u201369; existing DI questions provisional for longer flow",
+        "sourceReference": "User decision October 20, 2026; QD DI!J15/O15; Main!U380/Z380/AA380: WAEPA STD QD ages 17–49, FUW ages 50–69; existing DI questions provisional for longer flow",
         "siteKey": "{{site}}",
         "productKey": "di-short-term",
         "applicantTypeKey": "member",
@@ -1530,7 +1541,7 @@
       {
         "id": "{{site}}.li-group-term.member.reviewed-source-1",
         "key": "{{site}}.li-group-term.member.reviewed-source-1",
-        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50\u201359 up to $500,000; FUW otherwise within approved eligibility",
+        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
         "siteKey": "{{site}}",
         "productKey": "li-group-term",
         "applicantTypeKey": "member",
@@ -1548,7 +1559,7 @@
       {
         "id": "{{site}}.li-group-term.member.reviewed-source-2",
         "key": "{{site}}.li-group-term.member.reviewed-source-2",
-        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50\u201359 up to $500,000; FUW otherwise within approved eligibility",
+        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
         "siteKey": "{{site}}",
         "productKey": "li-group-term",
         "applicantTypeKey": "member",
@@ -1566,7 +1577,7 @@
       {
         "id": "{{site}}.li-group-term.member.reviewed-source-3",
         "key": "{{site}}.li-group-term.member.reviewed-source-3",
-        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50\u201359 up to $500,000; FUW otherwise within approved eligibility",
+        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
         "siteKey": "{{site}}",
         "productKey": "li-group-term",
         "applicantTypeKey": "member",
@@ -1584,7 +1595,7 @@
       {
         "id": "{{site}}.li-group-term.member.reviewed-source-4",
         "key": "{{site}}.li-group-term.member.reviewed-source-4",
-        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50\u201359 up to $500,000; FUW otherwise within approved eligibility",
+        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
         "siteKey": "{{site}}",
         "productKey": "li-group-term",
         "applicantTypeKey": "member",
@@ -1602,7 +1613,7 @@
       {
         "id": "{{site}}.li-group-term.member.reviewed-source-5",
         "key": "{{site}}.li-group-term.member.reviewed-source-5",
-        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50\u201359 up to $500,000; FUW otherwise within approved eligibility",
+        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
         "siteKey": "{{site}}",
         "productKey": "li-group-term",
         "applicantTypeKey": "member",
@@ -1620,7 +1631,7 @@
       {
         "id": "{{site}}.li-group-term.spouse.reviewed-source-1",
         "key": "{{site}}.li-group-term.spouse.reviewed-source-1",
-        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50\u201359 up to $500,000; FUW otherwise within approved eligibility",
+        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
         "siteKey": "{{site}}",
         "productKey": "li-group-term",
         "applicantTypeKey": "spouse",
@@ -1638,7 +1649,7 @@
       {
         "id": "{{site}}.li-group-term.spouse.reviewed-source-2",
         "key": "{{site}}.li-group-term.spouse.reviewed-source-2",
-        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50\u201359 up to $500,000; FUW otherwise within approved eligibility",
+        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
         "siteKey": "{{site}}",
         "productKey": "li-group-term",
         "applicantTypeKey": "spouse",
@@ -1656,7 +1667,7 @@
       {
         "id": "{{site}}.li-group-term.spouse.reviewed-source-3",
         "key": "{{site}}.li-group-term.spouse.reviewed-source-3",
-        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50\u201359 up to $500,000; FUW otherwise within approved eligibility",
+        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
         "siteKey": "{{site}}",
         "productKey": "li-group-term",
         "applicantTypeKey": "spouse",
@@ -1674,7 +1685,7 @@
       {
         "id": "{{site}}.li-group-term.spouse.reviewed-source-4",
         "key": "{{site}}.li-group-term.spouse.reviewed-source-4",
-        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50\u201359 up to $500,000; FUW otherwise within approved eligibility",
+        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
         "siteKey": "{{site}}",
         "productKey": "li-group-term",
         "applicantTypeKey": "spouse",
@@ -1692,7 +1703,7 @@
       {
         "id": "{{site}}.li-group-term.spouse.reviewed-source-5",
         "key": "{{site}}.li-group-term.spouse.reviewed-source-5",
-        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50\u201359 up to $500,000; FUW otherwise within approved eligibility",
+        "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
         "siteKey": "{{site}}",
         "productKey": "li-group-term",
         "applicantTypeKey": "spouse",

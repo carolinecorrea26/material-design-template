@@ -1,4 +1,19 @@
 {
   "page": "beneficiary",
-  "requirement": "required"
+  "requirement": "required",
+  "productNotes": {
+    "li-add": {
+      "content": "beneficiary.note.replaces-prior",
+      "applicants": [
+        "member"
+      ],
+      "sourceReferences": [
+        "Beneficiary Note!C6",
+        "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+      ]
+    }
+  },
+  "content": {
+    "beneficiary.note.replaces-prior": "I make the following beneficiary designation with respect to this AD&D insurance coverage and, if I am already covered under the plan, I hereby revoke any prior beneficiary designation."
+  }
 }

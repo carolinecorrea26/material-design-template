@@ -17,7 +17,7 @@
         "components"
       ],
       "reference": "golden/effective-sites/abe.json",
-      "sha256": "ac9a7b02110bc138f23619944ea06e59b715dc6111a3484e851efd00c61bbb41",
+      "sha256": "19c905aa77978e1db6660e7fce20f5b8cf9025e1993bdfd929b5cad145aa3a11",
       "site": "abe",
       "status": "changed"
     },
@@ -38,14 +38,14 @@
         "components"
       ],
       "reference": "golden/effective-sites/ama.json",
-      "sha256": "41f665eb30f58ed86da71c6bb46ae141262c76d7270892a76ce80dbf787d2d03",
+      "sha256": "358f9feb0c7e10e5a7718e04d2027dfe3b8df61133296de149c2ced47ba22412",
       "site": "ama",
       "status": "changed"
     },
     {
       "changedSections": [],
       "reference": null,
-      "sha256": "94b0400ceb42d50c5016c9dc6e8715e95832ccc3e78108e9ca89a5a3bd42fb63",
+      "sha256": "b9be43a2dc8ee5aa6b14ce410007a3d9ed1ce38c318ebf05ed9a8b69cf14d1ae",
       "site": "ama-gi",
       "status": "missing reference"
     },
@@ -73,7 +73,7 @@
     {
       "changedSections": [],
       "reference": null,
-      "sha256": "64e9e2a5eb689a563a4e76ddabc99517a36dcdb374dffeb01f3a7e2ae458cfc4",
+      "sha256": "25552ba3d5b7038a5d3ee3dea04cc395291240a83707f465b4f94e80e314aaa5",
       "site": "avmalifetrust",
       "status": "missing reference"
     },
@@ -101,7 +101,7 @@
         "components"
       ],
       "reference": "golden/effective-sites/csea.json",
-      "sha256": "a367a732ad8cff799e31f84d8b025cbc99d3ed6795d0cc1a42b6e6a5c4a92a3d",
+      "sha256": "70920e9ebef66832ef26ec53b2ca0afc065780caedc3f2a054d9f520e6523e3b",
       "site": "csea",
       "status": "changed"
     },
@@ -122,7 +122,7 @@
         "components"
       ],
       "reference": "golden/effective-sites/isitrust.json",
-      "sha256": "7cb53589877b666ee5b8196792065b23ae2a4fa8353d86aaf5b8f8dfa802f339",
+      "sha256": "558335b0ec562e4a13145643f90a04f271f75e0f03539ee3e73b4eae421db486",
       "site": "isitrust",
       "status": "changed"
     },
@@ -143,7 +143,7 @@
         "components"
       ],
       "reference": "golden/effective-sites/nso.json",
-      "sha256": "1392146fe49e8f5646280523dac2ca0d2c9af81773b8869ebaaf4b140d3a3acc",
+      "sha256": "b20336582ce9fca42f8fdc8368106aabcee5e12b8e493f2437a526ef05a85ea5",
       "site": "nso",
       "status": "changed"
     },
@@ -164,7 +164,7 @@
         "components"
       ],
       "reference": "golden/effective-sites/waepa.json",
-      "sha256": "5b501b8d587cff955a0fc25e986c8543177ebff0107082fd1a3159b87211d42d",
+      "sha256": "9a9f78a369a2eac3da07630504fa588ffcdb01a79a73be400582bb8c37d6699e",
       "site": "waepa",
       "status": "changed"
     },
@@ -185,7 +185,7 @@
         "components"
       ],
       "reference": "golden/effective-sites/waepa-gi.json",
-      "sha256": "c143b357126c0c22ee4bb822c89787fc470bb2e82b76eef6f623c4af9d0f09a0",
+      "sha256": "c8f3a79b8051424dab3be9dc8fc1b4498937bc5b2bf297c3dd6aae3524dde11f",
       "site": "waepa-gi",
       "status": "changed"
     }

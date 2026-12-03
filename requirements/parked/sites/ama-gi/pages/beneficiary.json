@@ -1,4 +1,18 @@
 {
   "page": "beneficiary",
-  "requirement": "optional"
+  "requirement": "optional",
+  "productNotes": {
+    "li-term": {
+      "content": "beneficiary.note.replaces-prior",
+      "applicants": [
+        "member"
+      ],
+      "sourceReferences": [
+        "Beneficiary Note!C11:D11"
+      ]
+    }
+  },
+  "content": {
+    "beneficiary.note.replaces-prior": "I make the following beneficiary designation with respect to all life insurance under this insurance plan and I hereby revoke any prior beneficiary designation."
+  }
 }

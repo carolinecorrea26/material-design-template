@@ -1,3 +1,6 @@
 {
-  "page": "eligibility"
+  "page": "eligibility",
+  "content": {
+    "eligibility.note.children": "Children can be covered through age 25."
+  }
 }

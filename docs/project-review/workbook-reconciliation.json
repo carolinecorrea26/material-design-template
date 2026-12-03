@@ -2580,6 +2580,1131 @@
           ]
         }
       ]
+    },
+    {
+      "site": "waepa-gi",
+      "mainRows": [
+        {
+          "row": 386,
+          "product": "li-group-term"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "waepa-gi-site-and-offer",
+          "status": "matched",
+          "source": [
+            "Main!A386",
+            "Main!B386",
+            "Main!C386",
+            "Main!D386",
+            "Main!H386",
+            "Main!I386",
+            "Main!J386",
+            "Main!P386",
+            "Main!Q386",
+            "Main!S386",
+            "Main!T386"
+          ],
+          "summary": "The enrolled Site uses the single-page, fixed $100,000 member-only Group Term Life offer. Spouse and child elections are inapplicable. The separate upgrade, new-hire, conference and child-conversion rows are not assigned to this Site.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProducts"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProductApplicants"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.mcr-fixed-member-offer"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-gi-aggregate-and-riders",
+          "status": "matched",
+          "source": [
+            "Main!K386",
+            "Main!L386"
+          ],
+          "summary": "The fixed offer has no separate Life aggregate rule and no optional rider.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.life-aggregate-participation",
+                "ownership.{{site}}.li-group-term.rider-set"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-gi-eligibility-and-residency",
+          "status": "matched",
+          "source": [
+            "Main!M386",
+            "Main!N386",
+            "Main!O386"
+          ],
+          "summary": "The member age band is 18–39. Current residency excludes Louisiana, the US Virgin Islands, Canada and active military. Revisit filing approvals before production.",
+          "owners": [
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.reviewed-residency"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-gi-underwriting-and-tobacco",
+          "status": "matched",
+          "source": [
+            "Main!U386",
+            "Main!V386",
+            "Main!W386",
+            "Main!AC386",
+            "Main!AD386"
+          ],
+          "summary": "The fixed amount uses Guaranteed Issue with no online Health or tobacco questions. Both new and increase modes use the same participation policy, and retained tobacco answers are excluded from the result.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.journey-policy"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "underwritingBands"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.gi-member"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-gi-identity-and-email",
+          "status": "matched",
+          "source": [
+            "Main!R386"
+          ],
+          "summary": "Membership collects required member email with the entry information and has no member ID requirement. Profile requires SSN. Contact uses only the spouse email field where a spouse participates. The December 2 clarification confirmed shared Membership placement for the applicant email.",
+          "owners": [
+            {
+              "scope": "global",
+              "file": "rules/membership.json",
+              "path": [
+                "rules"
+              ],
+              "keys": [
+                "membership-core-configuration-constraints"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "fields.json",
+              "path": [
+                "fields"
+              ],
+              "keys": [
+                "social-security-number"
+              ]
+            },
+            {
+              "file": "pages/membership.json",
+              "path": [
+                "include"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts",
+            "src/domain/freshStartCatalog.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-gi-beneficiary",
+          "status": "matched",
+          "source": [
+            "Main!AB386"
+          ],
+          "summary": "Beneficiary entry is required for the member Life election.",
+          "owners": [
+            {
+              "file": "pages/beneficiary.json",
+              "path": [
+                "requirement"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "configurations/beneficiary.json",
+              "path": [
+                "configurations"
+              ],
+              "keys": [
+                "beneficiary-categories"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-gi-billing",
+          "status": "matched",
+          "source": [
+            "Main!AE386",
+            "Main!AF386",
+            "Main!AG386",
+            "Main!AH386"
+          ],
+          "summary": "Payment is required. ACH and Credit Card both use monthly frequency with no fee. Credit Card participation uses the prior WAEPA GI approval.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.journey-policy"
+              ]
+            },
+            {
+              "file": "pages/payment.json",
+              "path": [
+                "requirement"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-gi-production-form-and-review",
+          "status": "planned",
+          "source": [
+            "Main!D386",
+            "Main!AA386"
+          ],
+          "summary": "Confirm the specified form and the New York fraud disclosure assignment for bundled AD&D before production.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "waepa-gi-production-form-and-review"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "waepa",
+      "mainRows": [
+        {
+          "row": 379,
+          "product": "li-group-term"
+        },
+        {
+          "row": 380,
+          "product": "di-short-term"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "waepa-standard-offering",
+          "status": "matched",
+          "source": [
+            "Main!A379",
+            "Main!B379",
+            "Main!C379",
+            "Main!D379",
+            "Main!B380",
+            "Main!C380",
+            "Main!D380"
+          ],
+          "summary": "Standard WAEPA offers Group Term Life and Short-Term Disability in two shared categories. The Short-Term Disability group policy situs is Virginia.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProducts"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "products",
+                "di-short-term",
+                "groupPolicySitus"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-life-amounts-and-adult-ages",
+          "status": "matched",
+          "source": [
+            "Main!H379",
+            "Main!I379",
+            "Main!O379",
+            "Main!P379",
+            "Main!K379"
+          ],
+          "summary": "Both adults are eligible from 18 through 69. The member schedule increments by $25,000 up to $2 million and the spouse schedule by $10,000 up to $800,000. At age 60 member and spouse maximums reduce to $1.2 million and $500,000, and at age 65 to $550,000 and $275,000. Dependent spouse benefits use the 50% of member rule. There is no separate Life aggregate limit. Child schedule and rider-only instructions have separate dispositions.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "benefitCaps"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.reviewed-dependent-policy",
+                "{{site}}.life-aggregate-participation"
+              ]
+            },
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts",
+            "src/pages/admin/library/libraryRequirements.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-life-dependent-child-eligibility",
+          "status": "matched",
+          "source": [
+            "Main!Q379",
+            "Main!T379"
+          ],
+          "summary": "The child coverage age limit is 25. The workbook requires no full-time student or unmarried attestation. The Site’s child eligibility note reflects its age limit.",
+          "owners": [
+            {
+              "file": "pages/eligibility.json",
+              "path": [
+                "content",
+                "eligibility.note.children"
+              ]
+            },
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts",
+            "src/domain/clientRuntimeAccuracy.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-dependent-child-schedule",
+          "status": "planned",
+          "source": [
+            "Main!I379",
+            "Main!J379",
+            "Main!Q379",
+            "Main!T379"
+          ],
+          "summary": "The referenced attachment supplies the exact spouse-linked child amount and standalone schedule. Current age bands are provisional pending reconciliation to that chart.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "waepa-dependent-child-schedule"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.selection-policy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "waepa-standard-residency",
+          "status": "matched",
+          "source": [
+            "Main!M379",
+            "Main!N379",
+            "Main!M380",
+            "Main!N380"
+          ],
+          "summary": "Standard Life and Short-Term Disability use separate Site allowlists and both exclude active military. Life excludes DE, MT, NC, NY, OH, OR and LA. Disability excludes LA, NV, OR, NH and VT as well as US territories. The separate CIR geography and approval are outside base benefit residency.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.reviewed-residency",
+                "{{site}}.di-short-term.reviewed-residency"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-disability-benefit-and-age",
+          "status": "matched",
+          "source": [
+            "Main!H380",
+            "Main!I380",
+            "Main!J380",
+            "Main!K380",
+            "Main!L380",
+            "Main!O380",
+            "Main!P380",
+            "Main!Q380",
+            "Main!R380",
+            "Main!S380",
+            "Main!T380",
+            "Disability!A58",
+            "Disability!B58",
+            "Disability!C58",
+            "Disability!D58",
+            "Disability!E58",
+            "Disability!F58",
+            "Disability!G58",
+            "Disability!H58"
+          ],
+          "summary": "Main eligibility is 18 through 64 with a 30-hour work week. The applicant can enter as the member or eligible associate member. The member-role benefit is $100–$6,500 monthly in $100 steps, limited to 60% of earnings, with 14- and 30-day waits. The Disability benefit sheet mentions age 69 in its schedule and the Main applicant limit governs entry. Dependent spouses and children have no election, and there is no rider or Life aggregate.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.di-short-term.reviewed-benefit-policy"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ],
+              "keys": [
+                "{{site}}.di-short-term.reviewed-numeric.member.amount"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProductApplicants"
+              ]
+            },
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-standard-identity-and-contact",
+          "status": "prototype-override",
+          "source": [
+            "Main!Q379",
+            "Main!R379",
+            "Main!S379",
+            "Main!R380",
+            "Main!S380"
+          ],
+          "summary": "Main!R379 places phone on Eligibility and excludes phones from Contact. The approved shared prototype collects member phone in Membership and uses spouse and applicable business phone fields in Contact. Short-Term Disability retains the product-specific business Contact section. The adult child of a civilian government employee applies through the associate-member route, which collects the associated employee name on Membership. Active SSN assignments follow applicant participation. Production field output has a separate plan.",
+          "owners": [
+            {
+              "file": "pages/membership.json",
+              "path": [
+                "include"
+              ]
+            },
+            {
+              "file": "pages/contact.json",
+              "path": [
+                "configurations"
+              ]
+            },
+            {
+              "file": "fields.json",
+              "path": [
+                "fields"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts",
+            "src/domain/freshStartCatalog.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-standard-underwriting",
+          "status": "prototype-override",
+          "source": [
+            "Main!U379",
+            "Main!V379",
+            "Main!W379",
+            "Main!U380",
+            "Main!V380",
+            "Main!W380",
+            "Main!Z380"
+          ],
+          "summary": "Adult Life uses the established TELE flow, and child Life has no medical questions. Short-Term Disability uses the previously approved age-based QD and FUW handoffs within effective applicant eligibility. Approved supplemental wording remains provisional.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.journey-policy",
+                "{{site}}.di-short-term.journey-policy"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "underwritingBands"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/healthRoutingAuthority.test.ts",
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-base-cir",
+          "status": "prototype-override",
+          "source": [
+            "Main!H379",
+            "Main!L379",
+            "Main!N379",
+            "Main!AB379",
+            "Main!B381",
+            "Main!D381",
+            "Main!L381",
+            "Main!M381",
+            "Main!N381",
+            "Main!O381",
+            "Main!P381",
+            "Main!Q381",
+            "Main!U381",
+            "Main!X381",
+            "Main!AA381",
+            "Riders!A40",
+            "Riders!B40",
+            "Riders!C40",
+            "Riders!D40",
+            "Riders!E40",
+            "Riders!F40",
+            "Riders!G40",
+            "Riders!H40"
+          ],
+          "summary": "CIR remains an optional member and spouse rider on at least $50,000 of Term Life, with its own age and residency limits. The previously approved prototype does not offer standalone CIR. The dedicated CIR source form and pending filing conditions remain references for production.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.selection-policy"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productRiders"
+              ],
+              "keys": [
+                "ownership.{{site}}.li-group-term.rider.{{site}}.r34"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-member-only-abi",
+          "status": "matched",
+          "source": [
+            "Main!L379",
+            "Riders!A20",
+            "Riders!B20",
+            "Riders!C20",
+            "Riders!D20",
+            "Riders!E20",
+            "Riders!F20",
+            "Riders!G20",
+            "Riders!H20"
+          ],
+          "summary": "The confirmed ABI election is for members ages 18–49 with base Life of $100,000–$1.75 million. The spouse and child roles have no ABI election or output code. The shared rider description specifies $25,000 annual increases for up to 10 years.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.selection-policy",
+                "{{site}}.li-group-term.journey-policy"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productRiders"
+              ],
+              "keys": [
+                "ownership.{{site}}.li-group-term.rider.{{site}}.r16a"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "riders"
+              ],
+              "keys": [
+                "rider.waepa.r16a"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-beneficiary-and-tobacco",
+          "status": "prototype-override",
+          "source": [
+            "Main!AB379",
+            "Main!AB380",
+            "Main!AC380",
+            "Main!AD379",
+            "Main!AD380"
+          ],
+          "summary": "The shared Beneficiary page is optional for adult Life and is unavailable for Disability. The Disability row requests no tobacco question. The criteria cells supply no additional rule.",
+          "owners": [
+            {
+              "file": "pages/beneficiary.json",
+              "path": [
+                "requirement"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.di-short-term.journey-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-standard-billing",
+          "status": "matched",
+          "source": [
+            "Main!AE379",
+            "Main!AG379",
+            "Main!AH379",
+            "Main!AE380",
+            "Main!AG380",
+            "Main!AH380"
+          ],
+          "summary": "The reviewed billing choices are monthly ACH and Credit Card for both products, with no added collection fees.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.journey-policy",
+                "{{site}}.di-short-term.journey-policy"
+              ]
+            },
+            {
+              "file": "pages/payment.json",
+              "path": [
+                "requirement"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "waepa-production-form-and-output",
+          "status": "planned",
+          "source": [
+            "Main!D379",
+            "Main!R379",
+            "Main!AA379",
+            "Main!AA381"
+          ],
+          "summary": "Confirm bundled AD&D disclosure, current form and CIR-dependent filing codes, and XML-only requirements for Membership statements and referral answers.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "waepa-production-form-and-output"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sharedClauses": [
+    {
+      "id": "beneficiary-note-sheet-headers",
+      "status": "reference",
+      "source": [
+        "Beneficiary Note!A1",
+        "Beneficiary Note!B1",
+        "Beneficiary Note!C1",
+        "Beneficiary Note!D1"
+      ],
+      "summary": "The sheet identifies the Site, product scope, online statement and distinct PDF statement.",
+      "owners": []
+    },
+    {
+      "id": "beneficiary-common-online-statements",
+      "status": "matched",
+      "source": [
+        "Beneficiary Note!A2",
+        "Beneficiary Note!B2",
+        "Beneficiary Note!C2",
+        "Beneficiary Note!A3",
+        "Beneficiary Note!B3",
+        "Beneficiary Note!C3"
+      ],
+      "summary": "The shared new-insurance statement applies to selected level-term products. The replaces-prior statement applies to selected Term, Group Term, 50+ and AD&D products. Effective Site page assignments retain the approved adult scope. The First-to-Die spousal default is a product-specific source detail for an offering outside the enrolled portfolio.",
+      "owners": [
+        {
+          "scope": "global",
+          "file": "content/beneficiary.json",
+          "path": [
+            "beneficiary.note.new-insurance"
+          ]
+        },
+        {
+          "scope": "global",
+          "file": "content/beneficiary.json",
+          "path": [
+            "beneficiary.note.replaces-prior"
+          ]
+        },
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "productNotes"
+          ],
+          "site": "abe"
+        },
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "productNotes"
+          ],
+          "site": "ama"
+        },
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "productNotes"
+          ],
+          "site": "asce"
+        },
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "productNotes"
+          ],
+          "site": "avmalifetrust"
+        },
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "productNotes"
+          ],
+          "site": "isitrust"
+        },
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "productNotes"
+          ],
+          "site": "nso"
+        },
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "productNotes"
+          ],
+          "site": "waepa"
+        },
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "productNotes"
+          ],
+          "site": "waepa-gi"
+        }
+      ],
+      "checks": [
+        "src/domain/restoredSites.test.ts",
+        "src/domain/freshStartCatalog.test.ts"
+      ]
+    },
+    {
+      "id": "beneficiary-csea-online-statement",
+      "status": "matched",
+      "source": [
+        "Beneficiary Note!A6",
+        "Beneficiary Note!B6",
+        "Beneficiary Note!C6"
+      ],
+      "summary": "CSEA uses the dedicated AD&D replaces-prior wording for the adult applicant already assigned to collect Beneficiaries.",
+      "owners": [
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "productNotes",
+            "li-add"
+          ],
+          "site": "csea"
+        },
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "content",
+            "beneficiary.note.replaces-prior"
+          ],
+          "site": "csea"
+        }
+      ],
+      "checks": [
+        "src/domain/restoredSites.test.ts"
+      ]
+    },
+    {
+      "id": "beneficiary-ama-gi-online-statement",
+      "status": "matched",
+      "source": [
+        "Beneficiary Note!A11",
+        "Beneficiary Note!C11"
+      ],
+      "summary": "AMA-GI uses the all-Life revocation statement for the individual member election.",
+      "owners": [
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "productNotes",
+            "li-term"
+          ],
+          "site": "ama-gi"
+        },
+        {
+          "scope": "site",
+          "file": "pages/beneficiary.json",
+          "path": [
+            "content",
+            "beneficiary.note.replaces-prior"
+          ],
+          "site": "ama-gi"
+        }
+      ],
+      "checks": [
+        "src/domain/restoredSites.test.ts"
+      ]
+    },
+    {
+      "id": "beneficiary-pdf-statements",
+      "status": "reference",
+      "source": [
+        "Beneficiary Note!D2",
+        "Beneficiary Note!D3",
+        "Beneficiary Note!D4",
+        "Beneficiary Note!D5",
+        "Beneficiary Note!D6",
+        "Beneficiary Note!D8",
+        "Beneficiary Note!D9",
+        "Beneficiary Note!D10",
+        "Beneficiary Note!D11"
+      ],
+      "summary": "The PDF column specifies separate document wording, including automatic dependent and spouse-beneficiary cases. These cells remain production document evidence. The online note restoration uses the online source column.",
+      "owners": []
+    },
+    {
+      "id": "beneficiary-nonenrolled-examples",
+      "status": "reference",
+      "source": [
+        "Beneficiary Note!A4",
+        "Beneficiary Note!C4",
+        "Beneficiary Note!A5",
+        "Beneficiary Note!B5",
+        "Beneficiary Note!C5",
+        "Beneficiary Note!A7",
+        "Beneficiary Note!C7",
+        "Beneficiary Note!A8",
+        "Beneficiary Note!B8",
+        "Beneficiary Note!C8",
+        "Beneficiary Note!A9",
+        "Beneficiary Note!C9",
+        "Beneficiary Note!A10",
+        "Beneficiary Note!C10",
+        "Beneficiary Note!E10"
+      ],
+      "summary": "CRBG, CAT, CAT GI Recent Grads, LifeHelp, ACEP and ASAE examples retain their own scopes. Automatic beneficiaries and consent wording in these rows are source evidence for those Sites and offerings.",
+      "owners": []
+    },
+    {
+      "id": "product-order-sheet-heading",
+      "status": "reference",
+      "source": [
+        "Order of Products Across Site!A1",
+        "Order of Products Across Site!A2"
+      ],
+      "summary": "The tab describes its generic list as a sampling of product names and includes separate Site and template ordering sections.",
+      "owners": []
+    },
+    {
+      "id": "product-order-global-sequence",
+      "status": "prototype-override",
+      "source": [
+        "Order of Products Across Site!A3",
+        "Order of Products Across Site!A4",
+        "Order of Products Across Site!A5",
+        "Order of Products Across Site!A6",
+        "Order of Products Across Site!A7",
+        "Order of Products Across Site!A9",
+        "Order of Products Across Site!A10",
+        "Order of Products Across Site!A12",
+        "Order of Products Across Site!A14",
+        "Order of Products Across Site!A15",
+        "Order of Products Across Site!A16",
+        "Order of Products Across Site!A18",
+        "Order of Products Across Site!A19",
+        "Order of Products Across Site!A21",
+        "Order of Products Across Site!A22",
+        "Order of Products Across Site!A23",
+        "Order of Products Across Site!A46",
+        "Order of Products Across Site!A47"
+      ],
+      "summary": "The authored template orders shared category and product identities. AD&D and Overhead use their own categories, Disability starts with LTD, and all consumers use the same registered product order. Labels and workbook aliases do not determine order. The Accident DI instruction remains source evidence for a future assigned offering.",
+      "owners": [
+        {
+          "scope": "global",
+          "file": "configurations/product-presentation.json",
+          "path": [
+            "configurations"
+          ],
+          "keys": [
+            "category-order",
+            "product-order"
+          ]
+        }
+      ],
+      "checks": [
+        "src/domain/coveragePresentation.test.ts",
+        "src/domain/freshStartCatalog.test.ts"
+      ]
+    },
+    {
+      "id": "product-order-other-offerings",
+      "status": "reference",
+      "source": [
+        "Order of Products Across Site!A8",
+        "Order of Products Across Site!A11",
+        "Order of Products Across Site!A13",
+        "Order of Products Across Site!A17",
+        "Order of Products Across Site!A20"
+      ],
+      "summary": "First-to-Die, Basic Protection Package, Accident-Only Disability, Retirement Disability, and educational expense names are product examples. BPP remains planned per the Graduate decision. Active offerings and category assignments come from the enrolled Site portfolio.",
+      "owners": []
+    },
+    {
+      "id": "product-order-ama",
+      "status": "matched",
+      "source": [
+        "Order of Products Across Site!A25",
+        "Order of Products Across Site!A26",
+        "Order of Products Across Site!A27",
+        "Order of Products Across Site!A28",
+        "Order of Products Across Site!A29",
+        "Order of Products Across Site!A30",
+        "Order of Products Across Site!A31",
+        "Order of Products Across Site!A32",
+        "Order of Products Across Site!A33",
+        "Order of Products Across Site!A34",
+        "Order of Products Across Site!A35",
+        "Order of Products Across Site!A36",
+        "Order of Products Across Site!A37"
+      ],
+      "summary": "AMA supplies its own sequence for the listed Life, AD&D, Disability, Overhead and Hospital Indemnity offerings, including both active premium styles for Disability Pro. URLs can feature an eligible product without changing its assigned availability.",
+      "owners": [
+        {
+          "scope": "site",
+          "file": "products.json",
+          "path": [
+            "catalog",
+            "configurationValues"
+          ],
+          "site": "ama",
+          "keys": [
+            "site:{{site}}.coverages.productOrder"
+          ]
+        }
+      ],
+      "checks": [
+        "src/domain/coveragePresentation.test.ts",
+        "src/domain/restoredSites.test.ts"
+      ]
+    },
+    {
+      "id": "product-order-amasi",
+      "status": "reference",
+      "source": [
+        "Order of Products Across Site!A39",
+        "Order of Products Across Site!A40",
+        "Order of Products Across Site!A41",
+        "Order of Products Across Site!A42",
+        "Order of Products Across Site!A43"
+      ],
+      "summary": "The separate AMASI sample begins with Disability Pro and then lists Pure Term. AMASI is an archive scope and does not set ordering for enrolled AMA or AMA-GI.",
+      "owners": []
     }
   ]
 }
