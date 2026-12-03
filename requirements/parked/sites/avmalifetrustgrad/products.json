@@ -129,6 +129,34 @@
       "statement": "Confirm the unmarried attestation and evidence for the age extension through 29 for honorably discharged applicants."
     },
     {
+      "id": "life-child-family-eligibility",
+      "name": "Graduate child Life family eligibility",
+      "status": "planned",
+      "source": "Main!T205:T207",
+      "statement": "Confirm how to collect the unmarried attestation and enforce the one-parent limit when both parents are AVMA LIFE Trust members. The confirmed same-plan member prerequisite and one-Life-plan limit are implemented separately."
+    },
+    {
+      "id": "spouse-member-disclosure",
+      "name": "Graduate spouse member coverage disclosure",
+      "status": "planned",
+      "source": "Main!S205:S208; Main!S212; Main!S215",
+      "statement": "Confirm how to determine that the spouse is a member and display the workbook disclosure. The person must choose exactly one coverage role, member or dependent. Standalone spouse eligibility follows each product's separately sourced policy."
+    },
+    {
+      "id": "graduate-identity-and-work-questions",
+      "name": "Graduate applicant identity and work questions",
+      "status": "planned",
+      "source": "Main!R205:R215; Main!S205:S209; Main!S212; Main!S215",
+      "statement": "Reconcile required SSN and optional Membership ID for each supplied applicant role. Where the Disability, Professional Overhead Expense, and BPP rows specify work hours, accept an optional answer from 0 through 99 without excluding a product based on blank or low hours. Confirm the product-specific amount and underwriting behavior that uses the hours answer before enabling those branches."
+    },
+    {
+      "id": "graduate-product-tobacco-questions",
+      "name": "Graduate product tobacco participation",
+      "status": "planned",
+      "source": "Main!AC205:AD215",
+      "statement": "Assign the Jet Issue Smoker 2 wording and participation at product and underwriting scope. The workbook flags collection for the Life products, Long-Term Disability, Student Loan Disability, and Critical Illness. Confirm Short-Term Disability, which has a No collection flag alongside the Smoker 2 criteria. Keep Health and rate behavior aligned with the approved form assignment."
+    },
+    {
       "id": "graduate-production-assignments",
       "name": "Graduate rate, legal and service assignments",
       "status": "planned",

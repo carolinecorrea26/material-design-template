@@ -139,6 +139,10 @@ describe('Library requirements ownership and relationships', () => {
     expect(plan).toMatchObject({ site: 'avmalifetrustgrad', status: 'Planned' });
     expect(libraryRequirementRows(catalog, 'avmalifetrustgrad')).toContainEqual(plan);
     expect(libraryRequirementRows(catalog, 'avmalifetrust')).not.toContainEqual(plan);
+    const studentIntegration = rows.find(row => row.key === 'student-record-integration');
+    expect(studentIntegration).toMatchObject({ site: 'ama-gi', status: 'Planned' });
+    expect(libraryRequirementRows(catalog, 'ama-gi')).toContainEqual(studentIntegration);
+    expect(libraryRequirementRows(catalog, 'ama')).not.toContainEqual(studentIntegration);
     const library = resolveCompiledPrototypeLibrary(projectLibraryCatalog(catalog).data, 'avmalifetrustgrad', catalog.revision);
     expect(library.products.some(product => product.name.includes('Basic Protection Package'))).toBe(false);
   }, 60000);

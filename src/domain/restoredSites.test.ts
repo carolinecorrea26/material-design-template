@@ -8,6 +8,7 @@ import { portalLibraryData } from './portalLibraryScope';
 import { getClientPageFields } from '../config/clientFields/getClientPageFields';
 import { getActiveClientCoverages } from '../config/client/getActiveClientCoverages';
 import { getCoverageAmountChoices } from '../utils/coverageAmounts';
+import { evaluateEligibility } from './coverageRequirements';
 import { prototypeCoverageDecision } from './prototypeCoverageDecision';
 import { prototypeApplicantOperand } from './prototypeApplicantOperands';
 import { resolveCoverageQuestionSections } from '../config/resolvers/resolveCoverageQuestionSections';
@@ -16,7 +17,8 @@ import { applicationRiderOptions, reconcileApplicationRiders } from './applicati
 import { getRiderOnlyOptions } from './coverageRiderOnly';
 import { financialQuestionnaireForApplication } from './financialQuestionnaire';
 import { buildSelectedCoverageEntries } from '../utils/coverageDecisions';
-import { beneficiaryQuestionsEnabled } from './beneficiaryParticipation';
+import { beneficiaryQuestionsEnabled, collectsBeneficiaries } from './beneficiaryParticipation';
+import { resolveNormalizedResidency } from './residencyPolicy';
 import { resolveCoverageJourneyPolicy } from './coverageJourneyPolicy';
 import { resolveJourneyUnderwriting } from './coverageJourneyUnderwriting';
 import { resolveQuestionParticipation } from './coverageJourney';
@@ -54,6 +56,37 @@ it('enrolls the Graduate Site as a distinct AVMA multipage Site using the shared
   expect(rows.every(row => !!row.brochureUrl && !/Basic Protection Package/.test(row.name))).toBe(true);
   expect(rows.find(row => row.id === 'di-ltd')?.gNumbers.inline).toContain('G-14884-00');
   expect(rows.find(row => row.id === 'li-group-term')?.aggregateDetails).toContain('$2,000,000');
+  expect(rows.find(row => row.id === 'li-group-term')?.aggregateDetails).toContain('$1,000,000');
+
+  for (const [key, spouseMinimum, maximumAge] of [['li-group-term', 50000, 69], ['li-10yr', 100000, 69], ['li-20yr', 100000, 59]] as const) {
+    const product = prototype.products.find(product => product.id === key)!;
+    const schedule = (min: number, max: number) => Array.from({ length: (max - min) / 10000 + 1 }, (_, index) => min + index * 10000);
+    expect(getCoverageAmountChoices(product, 'member')).toEqual(schedule(100000, 2000000));
+    expect(getCoverageAmountChoices(product, 'spouse')).toEqual(schedule(spouseMinimum, 1000000));
+    expect(getCoverageAmountChoices(product, 'child')).toEqual([5000, 10000]);
+    for (const adult of ['member', 'spouse'] as const) {
+      expect(evaluateEligibility(product.requirements, adult, { ageYears: maximumAge })).toBe('eligible');
+      expect(evaluateEligibility(product.requirements, adult, { ageYears: maximumAge + 1 })).toBe('ineligible');
+    }
+    expect(evaluateEligibility(product.requirements, 'child', { ageDays: 13, ageYears: 0 })).toBe('ineligible');
+    expect(evaluateEligibility(product.requirements, 'child', { ageDays: 14, ageYears: 0 })).toBe('eligible');
+    expect(evaluateEligibility(product.requirements, 'child', { ageDays: 8400, ageYears: 23 })).toBe('ineligible');
+  }
+  for (const [key, maximumAge] of [
+    ['li-add', 64], ['di-ltd', 69], ['di-ltd-plus', 49], ['di-short-term', 64],
+    ['sh-critical-illness', 64], ['oo-professional', 69], ['sh-hospital-income', 64],
+  ] as const) {
+    const product = prototype.products.find(product => product.id === key)!;
+    for (const adult of product.applicants.filter(applicant => applicant !== 'child')) {
+      expect(evaluateEligibility(product.requirements, adult, { ageYears: 16 })).toBe('ineligible');
+      expect(evaluateEligibility(product.requirements, adult, { ageYears: maximumAge })).toBe('eligible');
+      expect(evaluateEligibility(product.requirements, adult, { ageYears: maximumAge + 1 })).toBe('ineligible');
+    }
+  }
+  const hospital = prototype.products.find(product => product.id === 'sh-hospital-income')!;
+  expect(getCoverageAmountChoices(hospital, 'member')).toEqual([100, 150, 200, 250, 300, 350, 400]);
+  expect(getCoverageAmountChoices(hospital, 'spouse')).toEqual(getCoverageAmountChoices(hospital, 'member'));
+  expect(getCoverageAmountChoices(hospital, 'child')).toEqual([100, 150, 200]);
 
   installPrototypeLibrary(prototype);
   window.history.replaceState(null, '', `/membership?site=${siteKey}`);
@@ -68,6 +101,49 @@ it('enrolls the Graduate Site as a distinct AVMA multipage Site using the shared
   expect(resolveJourneyUnderwriting(prototype.site, 'li-group-term', 'member', 30, 100000)).toMatchObject({ pathway: 'GI', healthPage: null });
   expect(resolveQuestionParticipation(prototype.site, 'li-group-term', 'member', 'new', {}, [memberAttestation], [], 'GI')).toMatchObject({ status: 'resolved', activeFields: [], healthPage: null });
   expect(resolveJourneyUnderwriting(prototype.site, 'li-group-term', 'member', 30, 110000)).toMatchObject({ pathway: 'FUW', healthPage: 'health-tele' });
+}, 60000);
+
+it('matches the Graduate workbook applicant, residency, beneficiary and payment scopes', () => {
+  const graduate = resolvePrototypeLibrary(catalog.data, 'avmalifetrustgrad', 'graduate-workbook-policies');
+  const lifeProducts = ['li-10yr', 'li-20yr', 'li-group-term'];
+  const studentLoanAndOtherMemberProducts = ['di-ltd-plus', 'di-short-term', 'oo-professional'];
+  const criticalIllnessExclusions = ['CA', 'CT', 'IN', 'MD', 'MN', 'MT', 'NH', 'NY', 'OH', 'UT', 'VT', 'WA'];
+  expect([...new Set(graduate.products.map(product => product.categoryId))].sort()).toEqual(['AD', 'DI', 'LI', 'OO', 'SH']);
+  const productKeys = ['li-group-term', 'li-10yr', 'li-20yr'];
+  expect(graduate.site.configuration.lifeAggregates).toMatchObject([{ value: { groups: [{ productKeys }, { productKeys }] } }]);
+  for (const product of graduate.products) {
+    const adultBeneficiary = lifeProducts.includes(product.id) || product.id === 'li-add';
+    expect(product.applicants.includes('child'), product.id).toBe(lifeProducts.includes(product.id) || product.id === 'sh-hospital-income');
+    expect(product.applicants.includes('spouse'), product.id).toBe(!studentLoanAndOtherMemberProducts.includes(product.id));
+    for (const applicant of product.applicants) {
+      expect(collectsBeneficiaries(graduate.site, product.id, product.categoryId, applicant)).toBe(adultBeneficiary && applicant !== 'child');
+      for (const jurisdiction of ['US-IL', 'US-PR', 'US-DC']) {
+        expect(resolveNormalizedResidency(graduate.site, product.id, applicant, { jurisdiction }).allowed).toBe(true);
+      }
+      for (const jurisdiction of ['US-GU', 'US-VI', 'US-AA', 'US-AP', 'CA-QC']) {
+        expect(resolveNormalizedResidency(graduate.site, product.id, applicant, { jurisdiction }).allowed).toBe(false);
+      }
+      for (const state of criticalIllnessExclusions) {
+        expect(resolveNormalizedResidency(graduate.site, product.id, applicant, { jurisdiction: `US-${state}` }).allowed).toBe(product.id !== 'sh-critical-illness');
+      }
+    }
+    const payment = resolveCoverageJourneyPolicy(graduate.site, product.id)!.payment;
+    if (product.id === 'li-10yr' || product.id === 'li-20yr') {
+      expect(payment).toMatchObject({ collection: 'required', defaultMethod: 'bill-me', defaultFrequency: 'semiannual', synchronizeAcrossProducts: true });
+      expect(payment.methods).toEqual([
+        { method: 'bank-account', frequencies: ['monthly'] },
+        { method: 'bill-me', frequencies: ['monthly', 'quarterly', 'semiannual', 'annual'] },
+      ]);
+    } else {
+      expect(payment.collection).toBe('none');
+    }
+  }
+  expect(graduate.site.configuration.pages.find(page => page.key === 'payment')?.requirement).toBe('optional');
+
+  const criticalIllness = graduate.products.find(product => product.id === 'sh-critical-illness')!;
+  expect(getCoverageAmountChoices(criticalIllness, 'member')).toEqual(Array.from({ length: 19 }, (_, i) => 10000 + i * 5000));
+  expect(resolveJourneyUnderwriting(graduate.site, criticalIllness.id, 'member', 30, 10000)).toMatchObject({ pathway: 'GI', healthPage: null });
+  expect(resolveJourneyUnderwriting(graduate.site, criticalIllness.id, 'member', 30, 15000)).toMatchObject({ pathway: 'FUW' });
 }, 60000);
 
 it('inherits AMA child participation consistently in Eligibility and the assigned Coverage products', () => {

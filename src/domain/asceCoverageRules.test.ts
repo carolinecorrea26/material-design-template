@@ -73,6 +73,15 @@ describe("ASCE confirmed Coverage Next and residency rules", () => {
     }
   });
 
+  it("applies the four published AD&D state exclusions to every applicant", () => {
+    for (const applicant of ["member", "spouse", "child"]) {
+      for (const jurisdiction of ["US-FL", "US-NC", "US-VT", "US-WA"]) {
+        expect(resolveNormalizedResidency(library.site, "li-add", applicant, { jurisdiction })).toMatchObject({ status: "resolved", allowed: false });
+      }
+      expect(resolveNormalizedResidency(library.site, "li-add", applicant, { jurisdiction: "US-NY" }).allowed).toBe(true);
+    }
+  });
+
   it("shows the same source policies in the Storybook template", () => {
     const story = buildGlobalTemplate(catalog, "multipleTerms");
     expect(story.site.configuration.lifeAggregates).toEqual(library.site.configuration.lifeAggregates);

@@ -1,7 +1,7 @@
 {
   "scope": "Current global applicant UI source and shared bindings for the enrolled Sites. Admin, reference and demo UI are excluded. This inventory describes source placements rather than visual or policy coverage for each Site.",
   "method": "Source inventory and JSX shape comparison. Shapes ignore literal values and most local variable names; review candidates for equivalent behavior before consolidating. Historical and current dispositions appear in component-reuse-audit.md and full-project-audit.md.",
-  "catalogSha256": "758379589a74fe8711de7d13c611813c1a6fa932f4c0778f08cdae439d2a590d",
+  "catalogSha256": "53b0c15c0f55f861977887edea72af6546504a6f979e1f8ba8c0fae38dbe652c",
   "pageIds": [
     "advisor-login",
     "advisor-send-confirmation",

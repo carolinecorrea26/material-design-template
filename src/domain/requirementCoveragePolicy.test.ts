@@ -91,6 +91,8 @@ describe("reviewed Coverage JSON policies", () => {
     const below = { ...base, coverageAmounts: { "di-ltd:member": 450, "di-ltd:spouse": 500 } };
     expect(getCategoryQuestionFieldIds(["DI"], "spouse", undefined, library)).toEqual(["spouse-hours-worked-per-week"]);
     expect(resolveApplicationCoverage(product, "spouse", below, library.products)).toMatchObject({ selectable: true, amounts: [500] });
+    const spouseOnly = { ...base, productApplicants: { "di-ltd": ["spouse"] }, coverageAmounts: { "di-ltd:spouse": 500 } };
+    expect(resolveApplicationCoverage(product, "spouse", spouseOnly, library.products)).toMatchObject({ selectable: true, amounts: [500] });
     expect(product.applicantNotes?.spouse).toBe("Member must be insured for a minimum of $600 a month.");
     expect(requirementCoverageSubmitAlert(library.products, below)).toBeUndefined();
     expect(requirementCoverageSubmitAlert(library.products, { ...below, coverageAmounts: { "di-ltd:member": 600, "di-ltd:spouse": 500 } })).toBeUndefined();

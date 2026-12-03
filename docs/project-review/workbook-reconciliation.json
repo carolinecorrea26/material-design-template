@@ -1,0 +1,2585 @@
+{
+  "schemaVersion": 1,
+  "workbookSha256": "70071168a401dc3b7182f3769f6631cdae5178878495315f58ee920e2b9651ce",
+  "scope": "Clause review for the AMA-GI and AVMA Graduate Main product rows and the supporting cells cited below. These references record evidence and follow-up. The linked requirements JSON remains the source of product behavior.",
+  "batches": [
+    {
+      "site": "ama-gi",
+      "mainRows": [
+        {
+          "row": 129,
+          "product": "di-short-term"
+        },
+        {
+          "row": 130,
+          "product": "li-term"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "student-offering",
+          "source": [
+            "Main!B129",
+            "Main!C129",
+            "Main!D129",
+            "Main!I129",
+            "Main!J129",
+            "Main!B130",
+            "Main!C130",
+            "Main!D130",
+            "Main!J130"
+          ],
+          "status": "matched",
+          "summary": "Assign the two medical student products to AMA-GI. Disability applies to students. The Life offer also has a spouse entry path. The Site uses one applicant per application and omits child coverage.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProducts"
+              ],
+              "keys": [
+                "{{site}}.li-term",
+                "{{site}}.di-short-term"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.site-category-eligibility"
+              ]
+            },
+            {
+              "file": "pages/membership.json",
+              "path": [
+                "include"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "life-spouse-entry",
+          "source": [
+            "Main!I130",
+            "Main!P130"
+          ],
+          "status": "matched",
+          "summary": "A spouse can apply for the Life benefit without an election for the student. The current implementation represents the spouse as the applicant, collects the related student's identity, and uses the same 17–39 applicant amount and age schedule.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.site-category-eligibility",
+                "{{site}}.template.site-structure"
+              ]
+            },
+            {
+              "file": "pages/membership.json",
+              "path": [
+                "include"
+              ]
+            },
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "dependents-outside-the-offering",
+          "status": "matched",
+          "source": [
+            "Main!P129",
+            "Main!Q129",
+            "Main!Q130",
+            "Main!S129",
+            "Main!T129",
+            "Main!S130",
+            "Main!T130"
+          ],
+          "summary": "Student Disability has no spouse or child election, and Student Life has no child election. A spouse applying for Life uses the separately reviewed own-application path.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productApplicantEligibility"
+              ],
+              "keys": [
+                "{{site}}.di-short-term.spouse",
+                "{{site}}.di-short-term.child",
+                "{{site}}.li-term.child"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "life-amount-options",
+          "source": [
+            "Main!H130",
+            "Main!I130"
+          ],
+          "status": "matched",
+          "summary": "Term Life has exactly two benefit options, $50,000 and $100,000.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "amountOptions"
+              ],
+              "keys": [
+                "ama-gi.li-term.amounts.50000",
+                "ama-gi.li-term.amounts.100000"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "disability-amount-and-periods",
+          "source": [
+            "Main!H129"
+          ],
+          "status": "matched",
+          "summary": "Student Disability fixes the monthly benefit at $1,000, the waiting period at 30 days, and the benefit period at 12 months.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.product-benefit-policy.di-short-term"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "amountOptions"
+              ],
+              "keys": [
+                "ama-gi.di-short-term.amounts.1000"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "age-and-student-classification",
+          "source": [
+            "Main!H129",
+            "Main!H130",
+            "Main!O129",
+            "Main!O130",
+            "Main!P130"
+          ],
+          "status": "matched",
+          "summary": "The GI age band is 17 through 39. The membership branch captures applicant classification. Independent verification of full-time student status remains part of the student record integration.",
+          "owners": [
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.site-category-eligibility"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "student-record-integration"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "life-aggregate-and-riders",
+          "source": [
+            "Main!K129",
+            "Main!K130",
+            "Main!L129",
+            "Main!L130"
+          ],
+          "status": "matched",
+          "summary": "Both offerings use individual product limits and have no available riders in this Site.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.life-aggregate-participation",
+                "{{site}}.template.li-term.rider-set",
+                "{{site}}.template.product-rider-set.di-short-term"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "guaranteed-issue-routing",
+          "status": "matched",
+          "source": [
+            "Main!U129",
+            "Main!V129",
+            "Main!W129",
+            "Main!Z129",
+            "Main!U130",
+            "Main!V130",
+            "Main!W130",
+            "Main!Z130"
+          ],
+          "summary": "Both products use Guaranteed Issue with no medical questionnaire and no QuickDecision processing in the current prototype.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.li-term.journey-policy",
+                "{{site}}.template.product-journey-policy.di-short-term"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "residency-exclusions",
+          "source": [
+            "Main!M129",
+            "Main!N129",
+            "Main!N130"
+          ],
+          "status": "matched",
+          "summary": "The Site allowlists apply all 13 Life and 19 Disability state exclusions confirmed on December 2, 2026, along with the Site jurisdiction scope in Main!M129.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.li-term.journey-residency",
+                "{{site}}.template.product-residency-policy.di-short-term"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "gi-underwriting",
+          "source": [
+            "Main!U129",
+            "Main!U130"
+          ],
+          "status": "matched",
+          "summary": "Both products use the Guaranteed Issue pathway without application health questionnaires.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "underwritingBands"
+              ],
+              "keys": [
+                "{{site}}.li-term.gi-member",
+                "{{site}}.di-short-term.gi-member"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.li-term.journey-policy",
+                "{{site}}.template.product-journey-policy.di-short-term"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "tobacco-presentation",
+          "source": [
+            "Main!AC129",
+            "Main!AC130",
+            "Main!AD129",
+            "Main!AD130"
+          ],
+          "status": "prototype-override",
+          "summary": "The authored AMA-GI prototype hides the tobacco question on both products. The workbook asks for tobacco information and a 12-month lookback for Life. Production collection remains a source discrepancy.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.coverages.hideSmokerQuestion",
+                "{{site}}.coveragePolicy.questionOverrides"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "beneficiary-participation",
+          "source": [
+            "Main!AB129",
+            "Main!AB130"
+          ],
+          "status": "matched",
+          "summary": "The Site offers optional Life Beneficiary collection. Student Disability does not supply a Beneficiary election.",
+          "owners": [
+            {
+              "file": "pages/beneficiary.json",
+              "path": [
+                "requirement"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.li-term.journey-policy",
+                "{{site}}.template.product-journey-policy.di-short-term"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/amaGiSite.test.ts"
+          ]
+        },
+        {
+          "id": "student-record-integration",
+          "source": [
+            "Main!I130",
+            "Main!R129",
+            "Main!R130"
+          ],
+          "status": "planned",
+          "summary": "Live related-student verification and Medical Education Number delivery to XML need an approved service and output mapping. The prototype mock uses the applicant’s name and birth date. The spouse branch additionally collects the related student's identity.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "student-record-integration"
+              ]
+            },
+            {
+              "file": "eligibility.json",
+              "path": [
+                "tpa"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "billing-and-surcharge",
+          "source": [
+            "Main!R129",
+            "Main!R130",
+            "Main!AE129",
+            "Main!AE130",
+            "Main!AG129",
+            "Main!AG130",
+            "Main!AH129",
+            "Main!AH130"
+          ],
+          "status": "planned",
+          "summary": "Confirm the first-year payment method and annual payment details, including the annual nonmember surcharge. The reviewed prototype omits Payment.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "nonmember-surcharge-and-billing"
+              ]
+            },
+            {
+              "file": "pages/payment.json",
+              "path": [
+                "requirement"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "production-form-and-wording",
+          "source": [
+            "Main!AA129",
+            "Main!AA130",
+            "Main!R129",
+            "Main!R130"
+          ],
+          "status": "planned",
+          "summary": "The workbook specifies GMA-GI L/H1 and the Medical Education Number XML field. It excludes domestic-partner and civil-union wording from the online application and production PDF.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "gi-forms-and-output"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "site-identity-and-legacy-hosts",
+          "source": [
+            "Main!A129",
+            "URLs!A25",
+            "URLs!B25",
+            "URLs!C25",
+            "URLs!D25",
+            "URLs!E25"
+          ],
+          "status": "reference",
+          "summary": "The historical AMA-GI environments identify the Site and are retained as deployment evidence. The current prototype uses the shared Site-key entry contract.",
+          "owners": [
+            {
+              "file": "application.json",
+              "path": [
+                "records",
+                "sites"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "avmalifetrustgrad",
+      "mainRows": [
+        {
+          "row": 205,
+          "product": "li-group-term"
+        },
+        {
+          "row": 206,
+          "product": "li-10yr"
+        },
+        {
+          "row": 207,
+          "product": "li-20yr"
+        },
+        {
+          "row": 208,
+          "product": "li-add"
+        },
+        {
+          "row": 209,
+          "product": "di-ltd"
+        },
+        {
+          "row": 210,
+          "product": "di-ltd-plus"
+        },
+        {
+          "row": 211,
+          "product": "di-short-term"
+        },
+        {
+          "row": 212,
+          "product": "sh-critical-illness"
+        },
+        {
+          "row": 213,
+          "product": "oo-professional"
+        },
+        {
+          "row": 214,
+          "planned": "basic-protection-package"
+        },
+        {
+          "row": 215,
+          "product": "sh-hospital-income"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "graduate-portfolio",
+          "source": [
+            "Main!B205",
+            "Main!B206",
+            "Main!B207",
+            "Main!B208",
+            "Main!B209",
+            "Main!B210",
+            "Main!B211",
+            "Main!B212",
+            "Main!B213",
+            "Main!B214",
+            "Main!B215",
+            "Main!D205",
+            "Main!D206",
+            "Main!D207",
+            "Main!D208",
+            "Main!D209",
+            "Main!D210",
+            "Main!D211",
+            "Main!D212",
+            "Main!D213",
+            "Main!D215"
+          ],
+          "status": "matched",
+          "summary": "The ten enabled products map to their workbook product rows. BPP is represented by the Site's planned requirement.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProducts"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productIdentifiers"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "basic-protection-package"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/clientRuntimeAccuracy.test.ts",
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "life-amounts",
+          "source": [
+            "Main!H205",
+            "Main!I205",
+            "Main!J205",
+            "Main!H206",
+            "Main!I206",
+            "Main!J206",
+            "Main!H207",
+            "Main!I207",
+            "Main!J207"
+          ],
+          "status": "matched",
+          "summary": "The three Life schedules use $10,000 adult increments and $5,000 or $10,000 child options. The $50,000 spouse starting benefit is specific to Family Group Life. Level Term starts at $100,000 for both adults.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ],
+              "keys": [
+                "{{site}}.li-group-term.member.benefit",
+                "{{site}}.li-group-term.spouse.benefit",
+                "{{site}}.li-group-term.child.benefit",
+                "{{site}}.li-10yr.member.benefit",
+                "{{site}}.li-10yr.spouse.benefit",
+                "{{site}}.li-10yr.child.benefit",
+                "{{site}}.li-20yr.member.benefit",
+                "{{site}}.li-20yr.spouse.benefit",
+                "{{site}}.li-20yr.child.benefit"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "amountBands"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "amountOptions"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/clientRuntimeAccuracy.test.ts",
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "life-age-bands",
+          "source": [
+            "Main!O205",
+            "Main!P205",
+            "Main!Q205",
+            "Main!O206",
+            "Main!P206",
+            "Main!Q206",
+            "Main!O207",
+            "Main!P207",
+            "Main!Q207"
+          ],
+          "status": "matched",
+          "summary": "Family Group Life and 10-Year Level Term allow adult ages 17–69. 20-Year Level Term allows adult ages 17–59. The three Life products use child ages 14 days through 22 years.",
+          "owners": [
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/clientRuntimeAccuracy.test.ts",
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "life-aggregate",
+          "source": [
+            "Main!K205",
+            "Main!K206",
+            "Main!K207"
+          ],
+          "status": "matched",
+          "summary": "The Graduate Site applies the member $2 million and spouse $1 million Life portfolio bands to its three Life products.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.coveragePolicy.lifeAggregate",
+                "{{site}}.template.coveragePolicy.lifeAggregateParticipation"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/clientRuntimeAccuracy.test.ts",
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "life-child-prerequisite",
+          "source": [
+            "Main!J206",
+            "Main!J207",
+            "Main!T205",
+            "Main!T206",
+            "Main!T207"
+          ],
+          "status": "prototype-override",
+          "summary": "The user confirmed a same-plan member election for Child Life and retained the one-Life-plan limit. The Adult spouse-only election does not satisfy the Child Life prerequisite. Other family eligibility wording in those cells still requires review.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.product-dependent-policy.li-group-term",
+                "{{site}}.template.li-10yr.reviewed-dependent-policy",
+                "{{site}}.template.li-20yr.reviewed-dependent-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/clientRuntimeAccuracy.test.ts",
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "life-child-family-eligibility",
+          "source": [
+            "Main!T205",
+            "Main!T206",
+            "Main!T207"
+          ],
+          "status": "planned",
+          "summary": "Confirm how to collect the unmarried attestation and enforce the one-parent limit when both parents are members. The same-plan prerequisite and one-Life-plan limit have their own implemented disposition.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "life-child-family-eligibility"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "spouse-member-disclosure",
+          "source": [
+            "Main!S205",
+            "Main!S206",
+            "Main!S207",
+            "Main!S208",
+            "Main!S212",
+            "Main!S215"
+          ],
+          "status": "planned",
+          "summary": "Confirm how to determine spouse membership and present the workbook disclosure that an applicant must choose exactly one coverage role, member or dependent.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "spouse-member-disclosure"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "family-life-r44",
+          "source": [
+            "Main!L205",
+            "Riders!C50",
+            "Riders!D50",
+            "Riders!F50",
+            "Riders!G50",
+            "Riders!H50",
+            "Riders!M50",
+            "Riders!N50"
+          ],
+          "status": "planned",
+          "summary": "The Family Group Life rider needs applicant thresholds, rider-only eligibility for verified existing coverage, state scope and questionnaire confirmation.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "family-group-life-chronic-illness-rider"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "life-processing",
+          "source": [
+            "Main!U205",
+            "Main!V205",
+            "Main!W205",
+            "Main!X205",
+            "Main!AA205",
+            "Main!U206",
+            "Main!V206",
+            "Main!X206",
+            "Main!Z206",
+            "Main!AA206",
+            "Main!U207",
+            "Main!V207",
+            "Main!X207",
+            "Main!Z207",
+            "Main!AA207"
+          ],
+          "status": "planned",
+          "summary": "The workbook distinguishes guaranteed acceptance, underwritten paths and forms for mixed portfolios. Keep the captured prototype routing and review final form/signature assignments.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "level-term-processing",
+                "graduate-production-assignments"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.product-journey-policy.li-group-term",
+                "{{site}}.template.li-10yr.journey-policy",
+                "{{site}}.template.li-20yr.journey-policy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "large-scale-accident-amounts",
+          "source": [
+            "Main!H208",
+            "Main!I208"
+          ],
+          "status": "unresolved",
+          "summary": "The member AD&D amount shares a cell with BPP wording. The workbook does supply the $50,000–$100,000 spouse schedule in $10,000 steps. The member schedule remains subject to confirmation.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "large-scale-add-amounts"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ],
+              "keys": [
+                "{{site}}.li-add.member.benefit",
+                "{{site}}.li-add.spouse.benefit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ltd-spouse",
+          "source": [
+            "Main!I209",
+            "Main!S209"
+          ],
+          "status": "matched",
+          "summary": "The spouse LTD election requires member LTD on the same product and uses a $500 monthly benefit with a 30-day waiting period.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "coverageDependencies"
+              ],
+              "keys": [
+                "{{site}}.di-ltd.spouse.requires-member"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ],
+              "keys": [
+                "{{site}}.di-ltd.spouse.benefit"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "benefitPeriodOptions"
+              ],
+              "keys": [
+                "{{site}}.di-ltd.spouse.waiting.30"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/clientRuntimeAccuracy.test.ts",
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "ltd-rider-ceiling",
+          "source": [
+            "Main!H209",
+            "Main!L209",
+            "Riders!C7",
+            "Riders!G7",
+            "Riders!C38",
+            "Riders!G38",
+            "Riders!C39",
+            "Riders!G39"
+          ],
+          "status": "unresolved",
+          "summary": "The FPO guaranteed-issue ceiling remains unresolved between the workbook's $2,000 combined-benefit description and $1,500 rider maximum. Review the work-hours income branch and LTD rider eligibility together.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "long-term-disability-and-riders"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "student-loan-evidence",
+          "source": [
+            "Main!H210",
+            "Main!U210",
+            "Main!AA210"
+          ],
+          "status": "planned",
+          "summary": "Record the guaranteed-acceptance and underwritten paths. Confirm how loan details and required financial evidence affect the amount cap and forms.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "student-loan-disability"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "short-term-disability-formula",
+          "source": [
+            "Main!H211",
+            "Main!R211"
+          ],
+          "status": "planned",
+          "summary": "Confirm the above-guaranteed-acceptance monthly limit and age/income calculation at 20 or more work hours.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "short-term-disability"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "critical-illness-spouse",
+          "source": [
+            "Main!I212",
+            "Main!S212",
+            "Main!V212"
+          ],
+          "status": "planned",
+          "summary": "Confirm the spouse underwriting route above $5,000 and how the member cap and questionnaire participation apply.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "critical-illness-spouse"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "overhead-expense-formula",
+          "source": [
+            "Main!H213",
+            "Main!R213"
+          ],
+          "status": "planned",
+          "summary": "Confirm eligible expense percentage, underwritten calculation, and the permitted waiting and benefit-period pairings.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "professional-overhead-expense"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "basic-protection-package",
+          "source": [
+            "Main!C214",
+            "Main!D214",
+            "Main!E214",
+            "Main!F214",
+            "Main!G214",
+            "Main!H214",
+            "Main!O214",
+            "Main!R214",
+            "Main!U214",
+            "Main!AA214"
+          ],
+          "status": "planned",
+          "summary": "BPP remains planned. The workbook specifies the included benefits and the same-application member LTD amount, with no separate benefit option.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "basic-protection-package"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hospital-daily-benefits",
+          "source": [
+            "Main!H215",
+            "Main!I215",
+            "Main!J215"
+          ],
+          "status": "matched",
+          "summary": "Adults can elect $100–$400 per day and children can elect $100–$200 per day, both in $50 steps.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ],
+              "keys": [
+                "{{site}}.sh-hospital-income.member.benefit",
+                "{{site}}.sh-hospital-income.spouse.benefit",
+                "{{site}}.sh-hospital-income.child.benefit"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "amountBands"
+              ],
+              "keys": [
+                "{{site}}.sh-hospital-income.member.benefit.band",
+                "{{site}}.sh-hospital-income.spouse.benefit.band",
+                "{{site}}.sh-hospital-income.child.benefit.band"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/clientRuntimeAccuracy.test.ts",
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "hospital-child-prerequisite",
+          "source": [
+            "Main!T215"
+          ],
+          "status": "matched",
+          "summary": "Either a member or spouse Hospital Indemnity election can satisfy the child's prerequisite on that product.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.product-dependent-policy.sh-hospital-income"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/clientRuntimeAccuracy.test.ts",
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "hospital-child-extended-eligibility",
+          "source": [
+            "Main!Q215",
+            "Main!T215"
+          ],
+          "status": "planned",
+          "summary": "Current child age assignments cover ages 0 through 25. The unmarried criterion and evidence for the honorable-discharge extension through age 29 require approval.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "hospital-indemnity-child-evidence"
+              ]
+            },
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "support-and-legacy-hosts",
+          "source": [
+            "Main!A205",
+            "Associations!A354",
+            "Associations!B354",
+            "Associations!C354",
+            "Associations!D354",
+            "Associations!H354",
+            "URLs!A54",
+            "URLs!B54",
+            "URLs!C54",
+            "URLs!D54",
+            "URLs!E54"
+          ],
+          "status": "reference",
+          "summary": "The captured materials identify the AVMA LIFE Trust/Pearl relationship, historical contacts and environment labels. The current Site uses its authored identity and effective support profile.",
+          "owners": [
+            {
+              "file": "application.json",
+              "path": [
+                "site"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "graduate-other-adult-age-bands",
+          "source": [
+            "Main!O208",
+            "Main!P208",
+            "Main!O209",
+            "Main!P209",
+            "Main!O210",
+            "Main!O211",
+            "Main!O212",
+            "Main!P212",
+            "Main!O213",
+            "Main!O215",
+            "Main!P215"
+          ],
+          "status": "matched",
+          "summary": "The remaining Graduate products use minimum adult age 17. Upper age is 49 for Student Loan Disability, 69 for Long-Term Disability and Professional Overhead Expense, and 64 for Large Scale AD&D, Short-Term Disability, Critical Illness and Hospital Indemnity.",
+          "owners": [
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "graduate-categories",
+          "status": "matched",
+          "source": [
+            "Main!C205",
+            "Main!C206",
+            "Main!C207",
+            "Main!C208",
+            "Main!C209",
+            "Main!C210",
+            "Main!C211",
+            "Main!C212",
+            "Main!C213",
+            "Main!C215"
+          ],
+          "summary": "Life, AD&D, Disability and Overhead Expense resolve through the shared category identities. The workbook’s CI and HI lines are both assigned to Supplemental Health in the prototype.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProducts"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "graduate-residency",
+          "status": "matched",
+          "source": [
+            "Main!M205",
+            "Main!N205",
+            "Main!N206",
+            "Main!N207",
+            "Main!N208",
+            "Main!N209",
+            "Main!N210",
+            "Main!N211",
+            "Main!N212",
+            "Main!N213",
+            "Main!N215"
+          ],
+          "summary": "The workbook’s Site restrictions are reflected in the active jurisdiction scope of the 50 states, DC and Puerto Rico. Among the active Graduate offerings, the workbook lists additional state exclusions only for Critical Illness. Its 12 listed states are excluded for both adults.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.product-residency-policy.li-group-term",
+                "{{site}}.template.sh-critical-illness.journey-residency"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "graduate-product-beneficiary",
+          "status": "matched",
+          "source": [
+            "Main!AB205",
+            "Main!AB206",
+            "Main!AB207",
+            "Main!AB208",
+            "Main!AB209",
+            "Main!AB210",
+            "Main!AB211",
+            "Main!AB212",
+            "Main!AB213",
+            "Main!AB215"
+          ],
+          "summary": "The adult Life and AD&D elections can collect Beneficiary information through the shared optional page. Disability, Critical Illness, Overhead Expense, Hospital Indemnity and all child elections have no beneficiary records.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteFeatures"
+              ],
+              "keys": [
+                "{{site}}.feature-online-beneficiary"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "configurations/beneficiary.json",
+              "path": [
+                "configurations"
+              ],
+              "keys": [
+                "beneficiary-categories"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "graduate-payment-matrix",
+          "status": "matched",
+          "source": [
+            "Main!AE205",
+            "Main!AF205",
+            "Main!AF206",
+            "Main!AF207",
+            "Main!AF208",
+            "Main!AF209",
+            "Main!AF210",
+            "Main!AF211",
+            "Main!AF212",
+            "Main!AF213",
+            "Main!AF215",
+            "Main!AG205",
+            "Main!AG206",
+            "Main!AG207",
+            "Main!AG208",
+            "Main!AG209",
+            "Main!AG210",
+            "Main!AG211",
+            "Main!AG212",
+            "Main!AG213",
+            "Main!AG215",
+            "Main!AH205"
+          ],
+          "summary": "The workbook calls for shared method and frequency choices. The current 10-Year and 20-Year Level Term policies use semiannual direct bill as the default, with monthly ACH and the listed direct bill frequencies. The other active products skip collection. The prototype keeps the Payment page optional and uses the authored per-product policies.",
+          "owners": [
+            {
+              "file": "pages/payment.json",
+              "path": [
+                "configurations"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.li-10yr.journey-policy",
+                "{{site}}.template.li-20yr.journey-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "graduate-member-critical-illness",
+          "status": "matched",
+          "source": [
+            "Main!H212",
+            "Main!U212",
+            "Main!X212"
+          ],
+          "summary": "The member can elect $10,000–$100,000 in $5,000 steps. The workbook gives $10,000 as guaranteed acceptance, with underwriting from $15,000. This resolves the extra zero in the slider opening amount. Production note and final questionnaire text remain planned.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "amountBands"
+              ],
+              "keys": [
+                "{{site}}.sh-critical-illness.member.benefit.band"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "underwritingBands"
+              ],
+              "keys": [
+                "{{site}}.sh-critical-illness.member.gi",
+                "{{site}}.sh-critical-illness.member.fuw"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "graduate-production-assignments"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "graduate-applicant-identity-and-work",
+          "status": "planned",
+          "source": [
+            "Main!R205",
+            "Main!R206",
+            "Main!R207",
+            "Main!R208",
+            "Main!R209",
+            "Main!R210",
+            "Main!R211",
+            "Main!R212",
+            "Main!R213",
+            "Main!R215",
+            "Main!S205",
+            "Main!S206",
+            "Main!S207",
+            "Main!S208",
+            "Main!S209",
+            "Main!S212",
+            "Main!S215"
+          ],
+          "summary": "Reconcile SSN and Membership ID participation for the workbook roles. The identified Disability, Professional Overhead Expense, and planned BPP rows describe optional 0–99 work hours. Job hours govern certain amount and underwriting bands, while product participation is independent of the answer. The product plans retain the unresolved rules.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "graduate-identity-and-work-questions",
+                "long-term-disability-and-riders",
+                "short-term-disability",
+                "student-loan-disability"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "graduate-product-tobacco",
+          "status": "planned",
+          "source": [
+            "Main!AC205",
+            "Main!AC206",
+            "Main!AC207",
+            "Main!AC208",
+            "Main!AC209",
+            "Main!AC210",
+            "Main!AC212",
+            "Main!AC213",
+            "Main!AC215",
+            "Main!AD205",
+            "Main!AD206",
+            "Main!AD207",
+            "Main!AD208",
+            "Main!AD209",
+            "Main!AD210",
+            "Main!AD212",
+            "Main!AD213",
+            "Main!AD215"
+          ],
+          "summary": "Reconcile the Jet Issue Smoker 2 wording and Yes or No collection flags by product for the planned Health and rating assignments.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "graduate-product-tobacco-questions"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "graduate-short-term-disability-tobacco",
+          "status": "unresolved",
+          "source": [
+            "Main!AC211",
+            "Main!AD211"
+          ],
+          "summary": "Short-Term Disability has a No tobacco question flag alongside Jet Issue Smoker 2 criteria. The approved product-specific collection decision is pending.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "graduate-product-tobacco-questions"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "graduate-source-forms",
+          "status": "planned",
+          "source": [
+            "Main!AA208",
+            "Main!AA209",
+            "Main!AA211",
+            "Main!AA212",
+            "Main!AA213",
+            "Main!AA215"
+          ],
+          "summary": "The workbook assigns amended GI forms and, for the applicable underwritten path, additional forms and Tele-Supplemental forms. Confirm output assignments and questions independently of the prototype route labels.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "graduate-production-assignments"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "graduate-adult-underwriting-matrix",
+          "status": "planned",
+          "source": [
+            "Main!U208",
+            "Main!V208",
+            "Main!U209",
+            "Main!V209",
+            "Main!U211",
+            "Main!U213",
+            "Main!V213",
+            "Main!U215",
+            "Main!V215",
+            "Main!X209",
+            "Main!X210",
+            "Main!X211",
+            "Main!X213",
+            "Main!Z205",
+            "Main!Z208",
+            "Main!Z209",
+            "Main!Z210",
+            "Main!Z211",
+            "Main!Z212",
+            "Main!Z213",
+            "Main!Z215"
+          ],
+          "summary": "The workbook specifies no QuickDecision in these rows and distinguishes accepted, underwritten, and Tele-Supplemental cases. Preserve the verified prototype paths and review missing above-GI benefit, applicant question and production form assignments before activation.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "graduate-production-assignments"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "long-term-disability-and-riders",
+                "student-loan-disability",
+                "short-term-disability",
+                "professional-overhead-expense"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "graduate-dependents-not-offered",
+          "status": "matched",
+          "source": [
+            "Main!J208",
+            "Main!Q208",
+            "Main!T208",
+            "Main!W208",
+            "Main!J209",
+            "Main!Q209",
+            "Main!T209",
+            "Main!W209",
+            "Main!I210",
+            "Main!J210",
+            "Main!P210",
+            "Main!Q210",
+            "Main!S210",
+            "Main!T210",
+            "Main!V210",
+            "Main!W210",
+            "Main!I211",
+            "Main!J211",
+            "Main!P211",
+            "Main!Q211",
+            "Main!S211",
+            "Main!T211",
+            "Main!V211",
+            "Main!W211",
+            "Main!J212",
+            "Main!Q212",
+            "Main!T212",
+            "Main!W212",
+            "Main!I213",
+            "Main!J213",
+            "Main!P213",
+            "Main!Q213",
+            "Main!S213",
+            "Main!T213",
+            "Main!W213"
+          ],
+          "summary": "AD&D, LTD and Critical Illness omit child elections. Student Loan Disability, Short-Term Disability and Overhead Expense are member-only. The absence of an election also explains the corresponding blank or inapplicable age, restriction and medical underwriting cells.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProductApplicants"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productApplicantEligibility"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "graduate-no-child-medical-and-level-term-financial",
+          "status": "reference",
+          "source": [
+            "Main!W206",
+            "Main!Y206",
+            "Main!W207",
+            "Main!Y207",
+            "Main!W215"
+          ],
+          "summary": "The cited product cells specify no child medical underwriting and no separate financial questions for the two Level Term products. Retain the workbook limits while the production questionnaire assignments are reviewed.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "graduate-production-assignments"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "graduate-other-products-no-life-aggregate",
+          "status": "matched",
+          "source": [
+            "Main!K208",
+            "Main!K209",
+            "Main!K210",
+            "Main!K211",
+            "Main!K212",
+            "Main!K213",
+            "Main!K215"
+          ],
+          "summary": "The authored Life portfolio limits apply only to the three Life products. The workbook specifies no aggregate participation on the other active products.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.template.coveragePolicy.lifeAggregate"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "graduate-other-products-no-riders",
+          "status": "reference",
+          "source": [
+            "Main!L206",
+            "Main!L207",
+            "Main!L208",
+            "Main!L210",
+            "Main!L211",
+            "Main!L212",
+            "Main!L213",
+            "Main!L215"
+          ],
+          "summary": "These workbook cells list no rider. The outstanding Family Life and LTD rider decisions have separate records.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productRiders"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "graduate-bpp-planned-details",
+          "status": "planned",
+          "source": [
+            "Main!I214",
+            "Main!J214",
+            "Main!K214",
+            "Main!L214",
+            "Main!N214",
+            "Main!P214",
+            "Main!Q214",
+            "Main!S214",
+            "Main!T214",
+            "Main!V214",
+            "Main!W214",
+            "Main!Z214",
+            "Main!AB214",
+            "Main!AC214",
+            "Main!AD214",
+            "Main!AF214",
+            "Main!AG214"
+          ],
+          "summary": "Capture BPP as a member package with its own Beneficiary flag, no dependent election, no tobacco collection, and separate payment and form instructions. Keep these source values within the planned package scope.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "basic-protection-package"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "asce",
+      "mainRows": [
+        {
+          "row": 165,
+          "product": "li-10yr"
+        },
+        {
+          "row": 166,
+          "product": "li-20yr"
+        },
+        {
+          "row": 167,
+          "product": "li-term"
+        },
+        {
+          "row": 168,
+          "product": "li-add"
+        },
+        {
+          "row": 169,
+          "product": "di-ltd"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "asce-site-and-active-offerings",
+          "status": "matched",
+          "source": [
+            "Main!A165",
+            "Main!B165",
+            "Main!C165",
+            "Main!D165",
+            "Main!B166",
+            "Main!C166",
+            "Main!D166",
+            "Main!B167",
+            "Main!C167",
+            "Main!D167",
+            "Main!B168",
+            "Main!C168",
+            "Main!D168",
+            "Main!B169",
+            "Main!C169",
+            "Main!D169"
+          ],
+          "summary": "ASCE offers three Life products, High-Limit AD&D, and Disability Income under the shared LI, AD, and DI categories. Current product labels and assignments determine presentation.",
+          "owners": [
+            {
+              "file": "application.json",
+              "path": [
+                "records",
+                "sites"
+              ],
+              "keys": [
+                "asce"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProducts"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceSurfaceParity.test.ts"
+          ]
+        },
+        {
+          "id": "asce-term-group-situs-marker",
+          "status": "reference",
+          "source": [
+            "Main!F167"
+          ],
+          "summary": "The Term Life group situs cell contains Yes and supplies no jurisdiction code. A group policy jurisdiction can be assigned when a source identifies it.",
+          "owners": []
+        },
+        {
+          "id": "asce-level-term-amount-and-age",
+          "status": "prototype-override",
+          "source": [
+            "Main!H165",
+            "Main!I165",
+            "Main!O165",
+            "Main!P165",
+            "Main!H166",
+            "Main!I166",
+            "Main!O166",
+            "Main!P166"
+          ],
+          "summary": "Both Level Term products use $10,000 steps from $100,000 to the configured $2 million Life ceiling. Approved adult ages are 18–69 for 10-Year and 18–59 for 20-Year, with FUW from ages 65 and 55 respectively. The December 2 matching member cap applies to simultaneous and existing coverage.",
+          "owners": [
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            },
+            {
+              "file": "coverage-policies.json",
+              "path": [
+                "lifeMaximum"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "underwritingBands"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceSurfaceParity.test.ts",
+            "src/domain/asceCoverageRules.test.ts",
+            "src/domain/requirementCoveragePolicy.test.ts"
+          ]
+        },
+        {
+          "id": "asce-term-life-amount-and-age",
+          "status": "prototype-override",
+          "source": [
+            "Main!H167",
+            "Main!I167",
+            "Main!O167",
+            "Main!P167"
+          ],
+          "summary": "For adults 17–75, Term Life uses the confirmed $10,000 minimum and increments, a $1 million maximum through age 69, $500,000 at 70–72, and $350,000 at 73–75. The $2 million per-person ceiling and December 2 matching member cap also apply. CIR is available only as a rider on Term Life.",
+          "owners": [
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            },
+            {
+              "file": "coverage-policies.json",
+              "path": [
+                "lifeMaximum"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "amountBands"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productRiders"
+              ],
+              "keys": [
+                "ownership.{{site}}.li-term.rider.{{site}}.r37"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceSurfaceParity.test.ts",
+            "src/domain/requirementCoveragePolicy.test.ts"
+          ]
+        },
+        {
+          "id": "asce-child-life-fix-and-prerequisite",
+          "status": "prototype-override",
+          "source": [
+            "Main!J165",
+            "Main!J166",
+            "Main!J167",
+            "Main!Q165",
+            "Main!Q166",
+            "Main!Q167",
+            "Main!T165",
+            "Main!T166",
+            "Main!T167"
+          ],
+          "summary": "Child Life is $10,000 on one Life plan, ages 14 days through 22 or 24 for a full-time student. Member coverage in the Life category satisfies the confirmed prerequisite. The shared Eligibility note describes the unmarried criterion.",
+          "owners": [
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "maximumPlanRules"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "coverageDependencies"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "products"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "content/eligibility.json",
+              "path": [
+                "eligibility.note.children"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-term.reviewed-dependent-policy",
+                "{{site}}.li-10yr.reviewed-dependent-policy",
+                "{{site}}.li-20yr.reviewed-dependent-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceSurfaceParity.test.ts",
+            "src/domain/requirementCoveragePolicy.test.ts",
+            "src/domain/coverageDecisions.test.ts"
+          ]
+        },
+        {
+          "id": "asce-shared-life-maximum",
+          "status": "matched",
+          "source": [
+            "Main!K165",
+            "Main!K166",
+            "Main!K167",
+            "Main!K168",
+            "Main!K169"
+          ],
+          "summary": "Combined Life coverage is limited to $2 million per person across the three Life products. AD&D and Disability sit outside the Life calculation.",
+          "owners": [
+            {
+              "file": "coverage-policies.json",
+              "path": [
+                "lifeMaximum"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceCoverageRules.test.ts"
+          ]
+        },
+        {
+          "id": "asce-ad-and-d-amounts-and-eligibility",
+          "status": "matched",
+          "source": [
+            "Main!H168",
+            "Main!I168",
+            "Main!J168",
+            "Main!O168",
+            "Main!P168",
+            "Main!Q168",
+            "Main!S168",
+            "Main!T168"
+          ],
+          "summary": "AD&D adults are 17–69. Member choices are $50,000–$500,000 and spouse choices $50,000–$250,000 in $50,000 steps. Child coverage is $10,000 from 15 days through age 24. Dependent elections require member coverage, and the spouse benefit cannot exceed the member benefit. The shared Eligibility note describes the unmarried criterion. Applicant ID collection is reviewed separately.",
+          "owners": [
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProductApplicants"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "content/eligibility.json",
+              "path": [
+                "eligibility.note.children"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-add.reviewed-dependent-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceSurfaceParity.test.ts",
+            "src/domain/requirementCoveragePolicy.test.ts",
+            "src/domain/coverageDecisions.test.ts"
+          ]
+        },
+        {
+          "id": "asce-ad-and-d-residency",
+          "status": "matched",
+          "source": [
+            "Main!N168"
+          ],
+          "summary": "AD&D excludes Florida, North Carolina, Vermont, and Washington for all applicants.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-add.journey-residency"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceCoverageRules.test.ts"
+          ]
+        },
+        {
+          "id": "asce-disability-options",
+          "status": "prototype-override",
+          "source": [
+            "Main!H169",
+            "Main!I169",
+            "Main!J169",
+            "Main!O169",
+            "Main!P169",
+            "Main!Q169",
+            "Main!R169",
+            "Main!S169",
+            "Main!T169",
+            "Disability!D11",
+            "Disability!D12",
+            "New UX Multi-page Requirements!AD21"
+          ],
+          "summary": "Disability uses ages 17–69 for members and 17–59 for spouses and requires 30 work hours per week. The member amount uses 60% of monthly income up to the applicable age or self-employment cap and advances in $150 steps. The approved spouse package has a fixed $500 monthly benefit, a two-year period, a 30-day wait, and only the work-hours question. The approved prototype permits spouse-only Disability elections with an informational $600 member coverage note. Main!S169 describes a member election or in-force requirement. No child election is offered. Applicant ID collection is reviewed separately.",
+          "owners": [
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "benefitCaps"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "benefitPeriodOptions"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProductApplicants"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "products",
+                "di-ltd",
+                "applicantNotes"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.di-ltd.journey-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceSurfaceParity.test.ts",
+            "src/domain/requirementCoveragePolicy.test.ts"
+          ]
+        },
+        {
+          "id": "asce-disability-residency",
+          "status": "matched",
+          "source": [
+            "Main!N169",
+            "New UX Multi-page Requirements!AC21"
+          ],
+          "summary": "Disability residency includes US states and DC except NC, VT and WA, Puerto Rico, and Canada except Quebec. New Hampshire is also excluded for spouses.",
+          "owners": [
+            {
+              "file": "coverage-policies.json",
+              "path": [
+                "residency",
+                "di-ltd"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceCoverageRules.test.ts"
+          ]
+        },
+        {
+          "id": "asce-chronic-illness-rider",
+          "status": "prototype-override",
+          "source": [
+            "Main!L167",
+            "Riders!B43",
+            "Riders!C43",
+            "Riders!D43",
+            "Riders!E43",
+            "Riders!F43",
+            "Riders!G43",
+            "Riders!H43"
+          ],
+          "summary": "The approved CIR requires base Term Life and is offered to ages 17–64. Minimum base amounts are $100,000 for the member and $50,000 for the spouse. Acceleration choices and separate rider exclusions follow the rider schedule. Standalone CIR is disabled.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productRiders"
+              ],
+              "keys": [
+                "ownership.{{site}}.li-term.rider.{{site}}.r37"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "riderAmountRules"
+              ]
+            },
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceSurfaceParity.test.ts"
+          ]
+        },
+        {
+          "id": "asce-no-other-riders",
+          "status": "reference",
+          "source": [
+            "Main!L165",
+            "Main!L166",
+            "Main!L168",
+            "Main!L169"
+          ],
+          "summary": "The workbook lists no rider for the two Level Term products, AD&D, or Disability.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productRiders"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "asce-payment-options",
+          "status": "prototype-override",
+          "source": [
+            "Main!AE165"
+          ],
+          "summary": "The Site offers ACH and direct bill with method-specific frequencies. The reviewed Site Payment page is optional and choices are per product.",
+          "owners": [
+            {
+              "file": "pages/payment.json",
+              "path": [
+                "requirement"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-10yr.journey-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/freshStartCatalog.test.ts"
+          ]
+        },
+        {
+          "id": "asce-beneficiary-options",
+          "status": "prototype-override",
+          "source": [
+            "Main!AB165",
+            "Main!AB166",
+            "Main!AB167",
+            "Main!AB168",
+            "Main!AB169"
+          ],
+          "summary": "The optional Beneficiary page covers adult Life and AD&D elections. Disability and child selections have no Beneficiary collection. The legacy CIR-only exception is retained as evidence because standalone CIR is disabled.",
+          "owners": [
+            {
+              "file": "pages/beneficiary.json",
+              "path": [
+                "requirement"
+              ]
+            },
+            {
+              "file": "pages/beneficiary.json",
+              "path": [
+                "productNotes"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "configurations/beneficiary.json",
+              "path": [
+                "configurations"
+              ],
+              "keys": [
+                "beneficiary-categories"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/freshStartCatalog.test.ts"
+          ]
+        },
+        {
+          "id": "asce-life-geographic-scope",
+          "status": "unresolved",
+          "source": [
+            "Main!M165",
+            "Main!N165",
+            "Main!N166",
+            "Main!N167",
+            "New UX Multi-page Requirements!AC21"
+          ],
+          "summary": "The three Life products currently allow the 50 states and DC. The shared workbook exclusions name Quebec and several territories, and the Life rows list no additional state exclusions. The supporting worksheet explicitly allows Puerto Rico and Canada outside Quebec for Disability only. Confirm whether Life should retain its current scope or also include those jurisdictions.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-10yr.journey-residency",
+                "{{site}}.li-20yr.journey-residency",
+                "{{site}}.li-term.journey-residency"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "asce-member-id-and-social-security",
+          "status": "matched",
+          "source": [
+            "Main!R165",
+            "Main!R166",
+            "Main!R167",
+            "Main!R168",
+            "Main!R169",
+            "Main!S165",
+            "Main!S166",
+            "Main!S167",
+            "Main!S168",
+            "Main!S169"
+          ],
+          "summary": "The shared Membership page requires a member ID and Profile requires SSN for the active member. The shared spouse SSN rule is optional when all active spouse elections are Disability Income and required when another product is selected. The spouse’s own membership ID is a separate planned assignment.",
+          "owners": [
+            {
+              "file": "fields.json",
+              "path": [
+                "fields",
+                "member-id"
+              ]
+            },
+            {
+              "file": "fields.json",
+              "path": [
+                "fields",
+                "social-security-number"
+              ]
+            },
+            {
+              "file": "pages/membership.json",
+              "path": [
+                "include"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceSurfaceParity.test.ts",
+            "src/pages/Profile.test.tsx"
+          ]
+        },
+        {
+          "id": "asce-spouse-membership-identity",
+          "status": "planned",
+          "source": [
+            "Main!S165",
+            "Main!S166",
+            "Main!S167",
+            "Main!S168",
+            "Main!S169"
+          ],
+          "summary": "Review the independent spouse member role and the optional spouse membership ID. Existing Life spouse-amount caps and AD&D member qualification remain covered by the dependent policies.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "asce-spouse-membership-identity"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "asce-life-and-accident-health",
+          "status": "matched",
+          "source": [
+            "Main!U165",
+            "Main!V165",
+            "Main!W165",
+            "Main!U166",
+            "Main!V166",
+            "Main!W166",
+            "Main!U167",
+            "Main!V167",
+            "Main!W167",
+            "Main!U168",
+            "Main!V168",
+            "Main!W168"
+          ],
+          "summary": "Adult Life QD and FUW use the shared external QD handoff. Child Life and all AD&D applicants have no medical underwriting page.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-term.journey-policy",
+                "{{site}}.li-10yr.journey-policy",
+                "{{site}}.li-20yr.journey-policy",
+                "{{site}}.li-add.journey-policy"
+              ]
+            },
+            {
+              "file": "prototype-handoffs.json",
+              "path": [
+                "health-qd"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/freshStartCatalog.test.ts",
+            "src/domain/asceSurfaceParity.test.ts"
+          ]
+        },
+        {
+          "id": "asce-disability-health",
+          "status": "prototype-override",
+          "source": [
+            "Main!U169",
+            "Main!V169",
+            "Main!W169",
+            "SUP DI Health questions!A19",
+            "SUP DI Health questions!B19",
+            "SUP DI Health questions!C19",
+            "SUP DI Health questions!D19",
+            "SUP DI Health questions!E19",
+            "SUP DI Health questions!F19"
+          ],
+          "summary": "Adult Disability uses the reviewed underwriting classification and has no online Health page. The supplemental worksheet has no QD DI, TELE-Supp or SUP DI assignment. Disability has no child election.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.di-ltd.journey-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/freshStartCatalog.test.ts",
+            "src/domain/asceSurfaceParity.test.ts"
+          ]
+        },
+        {
+          "id": "asce-product-tobacco-collection",
+          "status": "matched",
+          "source": [
+            "Main!AC165",
+            "Main!AC166",
+            "Main!AC167",
+            "Main!AC168",
+            "Main!AC169"
+          ],
+          "summary": "The shared Life category collects tobacco answers for members and spouses. AD&D and Disability do not activate those questions.",
+          "owners": [
+            {
+              "scope": "global",
+              "file": "coverage-questions.json",
+              "path": [
+                "LI"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/asceSurfaceParity.test.ts"
+          ]
+        },
+        {
+          "id": "asce-level-term-production-form-and-tobacco",
+          "status": "planned",
+          "source": [
+            "Main!AA165",
+            "Main!AD165"
+          ],
+          "summary": "Record the cited 10-Year Level Term form and Jet Issue 24-month criteria for production. Prototype collection continues through the shared Life question contract.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "asce-level-term-production-form-and-tobacco"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "asce-other-criteria-and-billing-fees",
+          "status": "reference",
+          "source": [
+            "Main!AD166",
+            "Main!AD167",
+            "Main!AD168",
+            "Main!AD169",
+            "Main!AH165"
+          ],
+          "summary": "The workbook cells specify no further tobacco criteria for the four other products and no additional billing fee.",
+          "owners": [
+            {
+              "file": "pages/payment.json",
+              "path": [
+                "requirement"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -38,6 +38,22 @@
       }
     }
   },
+  "plannedRequirements": [
+    {
+      "id": "asce-spouse-membership-identity",
+      "name": "ASCE spouse member identity",
+      "status": "planned",
+      "source": "Main!S165:S169",
+      "statement": "Confirm how an ASCE member applying as a spouse may optionally supply their own membership ID. Preserve the existing membership and product-specific SSN assignments while the independent spouse member identity is reviewed."
+    },
+    {
+      "id": "asce-level-term-production-form-and-tobacco",
+      "name": "ASCE 10-Year Level Term production form and tobacco criteria",
+      "status": "planned",
+      "source": "Main!AA165; Main!AC165:AD165",
+      "statement": "Confirm the GMA-AC-IR application as amended by GMA-JI-L and the Jet Issue 24-month tobacco criteria for production form and underwriting assignments. The shared Life tobacco questions currently collect prototype answers."
+    }
+  ],
   "catalog": {
     "configurationValues": [
       {
@@ -265,7 +281,7 @@
         "value": [
           {
             "id": "base-eligibility-ages",
-            "description": "Summary eligibility ages 17\u201364 conflict with detailed underwriting bands beginning at 18 and including older ages. Base eligibility requires confirmation; bands do not establish eligibility.",
+            "description": "Summary eligibility ages 17–64 conflict with detailed underwriting bands beginning at 18 and including older ages. Base eligibility requires confirmation; bands do not establish eligibility.",
             "source": "ASCE_Portal_Site_Rules.xlsx, Open Issues!C3; Life Products!E2"
           }
         ],
@@ -412,7 +428,7 @@
         "value": [
           {
             "id": "base-eligibility-ages",
-            "description": "Summary eligibility ages 17\u201354 conflict with detailed underwriting bands beginning at 18 and including older ages. Base eligibility requires confirmation; bands do not establish eligibility.",
+            "description": "Summary eligibility ages 17–54 conflict with detailed underwriting bands beginning at 18 and including older ages. Base eligibility requires confirmation; bands do not establish eligibility.",
             "source": "ASCE_Portal_Site_Rules.xlsx, Open Issues!C3; Life Products!E3"
           }
         ],
@@ -1578,7 +1594,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -2004,7 +2020,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -2430,7 +2446,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -2834,7 +2850,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }

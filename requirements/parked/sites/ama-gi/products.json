@@ -3,14 +3,39 @@
     "li-term": {
       "name": "Medical Student Group Term Life Insurance",
       "description": "Guaranteed-issue term life coverage for eligible medical students and their spouses.",
-      "brochureUrl": "https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+      "brochureUrl": "https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
+      "groupPolicySitus": "IL"
     },
     "di-short-term": {
       "name": "Medical Student Group Disability Insurance",
       "description": "Guaranteed-issue coverage providing $1,000 a month for up to 12 months following a 30-day waiting period.",
-      "brochureUrl": "https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+      "brochureUrl": "https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+      "groupPolicySitus": "IL"
     }
   },
+  "plannedRequirements": [
+    {
+      "id": "student-record-integration",
+      "name": "AMA-GI student record verification",
+      "status": "planned",
+      "source": "Main!I130; Main!R129:R130",
+      "statement": "Confirm the AMA student record integration for name and birth date lookup, related-student verification when a spouse applies, and receipt of the Medical Education Number for production XML. The prototype collects the related student fields on the spouse branch. Its mock lookup uses the applicant's identity."
+    },
+    {
+      "id": "nonmember-surcharge-and-billing",
+      "name": "AMA-GI nonmember surcharge and annual billing",
+      "status": "planned",
+      "source": "Main!R129:R130; Main!AE129:AG130",
+      "statement": "Confirm the annual nonmember surcharge and production annual billing method. The workbook allows AMA members and nonmembers. The current prototype omits Payment under the Site's reviewed configuration."
+    },
+    {
+      "id": "gi-forms-and-output",
+      "name": "AMA-GI production form and output",
+      "status": "planned",
+      "source": "Main!AA129:AA130; Main!R129:R130",
+      "statement": "Confirm the GMA-GI L/H1 form assignment, the Medical Education Number XML field, and the exclusion of domestic-partner and civil-union wording from the online application and production PDF."
+    }
+  ],
   "catalog": {
     "configurationValues": [
       {
@@ -188,7 +213,6 @@
           "version": 1,
           "allowedJurisdictions": [
             "US-AL",
-            "US-AK",
             "US-AZ",
             "US-AR",
             "US-CA",
@@ -196,7 +220,6 @@
             "US-CT",
             "US-DE",
             "US-DC",
-            "US-FL",
             "US-GA",
             "US-HI",
             "US-ID",
@@ -205,35 +228,25 @@
             "US-IA",
             "US-KS",
             "US-KY",
-            "US-ME",
             "US-MD",
             "US-MA",
             "US-MI",
             "US-MN",
             "US-MS",
-            "US-MO",
-            "US-MT",
             "US-NE",
             "US-NV",
             "US-NH",
             "US-NJ",
             "US-NM",
             "US-NY",
-            "US-NC",
             "US-ND",
-            "US-OH",
             "US-OK",
-            "US-OR",
             "US-PA",
             "US-RI",
             "US-SC",
-            "US-SD",
             "US-TN",
-            "US-TX",
             "US-UT",
-            "US-VT",
             "US-VA",
-            "US-WA",
             "US-WV",
             "US-WI",
             "US-WY"
@@ -243,7 +256,7 @@
           "revisit": []
         },
         "position": 0,
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+        "sourceReference": "Main!M129 and Main!N130; user confirmed full workbook state exclusions December 2, 2026"
       },
       {
         "id": "{{site}}.template.li-term.provisional-rate-outcome",
@@ -435,15 +448,12 @@
           "version": 1,
           "allowedJurisdictions": [
             "US-AL",
-            "US-AK",
             "US-AZ",
             "US-AR",
             "US-CA",
             "US-CO",
             "US-CT",
-            "US-DE",
             "US-DC",
-            "US-FL",
             "US-GA",
             "US-HI",
             "US-ID",
@@ -452,44 +462,30 @@
             "US-IA",
             "US-KS",
             "US-KY",
-            "US-LA",
-            "US-ME",
-            "US-MD",
             "US-MA",
             "US-MI",
             "US-MN",
             "US-MS",
-            "US-MO",
-            "US-MT",
             "US-NE",
-            "US-NV",
             "US-NJ",
             "US-NM",
             "US-NY",
-            "US-NC",
             "US-ND",
-            "US-OH",
             "US-OK",
-            "US-OR",
             "US-PA",
             "US-RI",
             "US-SC",
-            "US-SD",
             "US-TN",
-            "US-TX",
-            "US-UT",
-            "US-VT",
             "US-VA",
             "US-WV",
-            "US-WI",
-            "US-WY"
+            "US-WI"
           ],
           "excludeActiveMilitary": false,
           "provisional": false,
           "revisit": []
         },
         "position": 0,
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+        "sourceReference": "Main!M129 and Main!N129; user confirmed full workbook state exclusions December 2, 2026"
       },
       {
         "id": "{{site}}.template.product-rate-outcome.di-short-term",
@@ -688,7 +684,7 @@
         "siteId": "{{siteId}}",
         "productKey": "li-term",
         "enabled": true,
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+        "sourceReference": "Main!C130:G130; User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
       },
       {
         "id": "{{site}}--di-short-term--product",
@@ -696,7 +692,7 @@
         "siteId": "{{siteId}}",
         "productKey": "di-short-term",
         "enabled": true,
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+        "sourceReference": "Main!C129:G129; User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
       }
     ],
     "siteProductApplicants": [
@@ -826,7 +822,7 @@
       {
         "id": "{{site}}.di-short-term.waiting",
         "key": "{{site}}.di-short-term.waiting",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+        "sourceReference": "Main!H129; User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
         "siteKey": "{{site}}",
         "productKey": "di-short-term",
         "applicantTypeKey": null,
@@ -839,7 +835,7 @@
       {
         "id": "{{site}}.di-short-term.benefit",
         "key": "{{site}}.di-short-term.benefit",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+        "sourceReference": "Main!H129; User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
         "siteKey": "{{site}}",
         "productKey": "di-short-term",
         "applicantTypeKey": null,
@@ -854,7 +850,7 @@
       {
         "id": "{{site}}.li-term.member.amount",
         "key": "{{site}}.li-term.member.amount",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
+        "sourceReference": "Main!H130; User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
         "siteKey": "{{site}}",
         "hostingAssociationKey": null,
         "productKey": "li-term",
@@ -867,7 +863,7 @@
       {
         "id": "{{site}}.di-short-term.member.amount",
         "key": "{{site}}.di-short-term.member.amount",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+        "sourceReference": "Main!H129; User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
         "siteKey": "{{site}}",
         "hostingAssociationKey": null,
         "productKey": "di-short-term",
@@ -891,7 +887,7 @@
         "siteKey": "{{site}}",
         "productKey": "li-term",
         "kind": "planCode",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+        "sourceReference": "Main!G130; User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
       },
       {
         "id": "{{site}}.li-term.gNumber",
@@ -905,7 +901,7 @@
         "siteKey": "{{site}}",
         "productKey": "li-term",
         "kind": "gNumber",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+        "sourceReference": "Main!E130; User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
       },
       {
         "id": "{{site}}.di-short-term.planCode",
@@ -919,7 +915,7 @@
         "siteKey": "{{site}}",
         "productKey": "di-short-term",
         "kind": "planCode",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+        "sourceReference": "Main!G129; User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
       },
       {
         "id": "{{site}}.di-short-term.gNumber",
@@ -933,7 +929,7 @@
         "siteKey": "{{site}}",
         "productKey": "di-short-term",
         "kind": "gNumber",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+        "sourceReference": "Main!E129; User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
       }
     ],
     "productRiders": [],
@@ -944,7 +940,7 @@
       {
         "id": "ama-gi.li-term.amounts",
         "key": "ama-gi.li-term.amounts",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
+        "sourceReference": "Main!H130; User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
         "patternKey": "coverage-amount-options",
         "amountType": "set",
         "minimum": null,
@@ -959,7 +955,7 @@
       {
         "id": "ama-gi.di-short-term.amounts",
         "key": "ama-gi.di-short-term.amounts",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+        "sourceReference": "Main!H129; User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
         "patternKey": "coverage-amount-options",
         "amountType": "set",
         "minimum": null,
@@ -977,7 +973,7 @@
       {
         "id": "ama-gi.li-term.amounts.50000",
         "key": "ama-gi.li-term.amounts.50000",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
+        "sourceReference": "Main!H130; User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
         "amountPatternKey": "ama-gi.li-term.amounts",
         "value": "50000",
         "label": "$50,000",
@@ -986,7 +982,7 @@
       {
         "id": "ama-gi.li-term.amounts.100000",
         "key": "ama-gi.li-term.amounts.100000",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
+        "sourceReference": "Main!H130; User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
         "amountPatternKey": "ama-gi.li-term.amounts",
         "value": "100000",
         "label": "$100,000",
@@ -995,7 +991,7 @@
       {
         "id": "ama-gi.di-short-term.amounts.1000",
         "key": "ama-gi.di-short-term.amounts.1000",
-        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+        "sourceReference": "Main!H129; User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
         "amountPatternKey": "ama-gi.di-short-term.amounts",
         "value": "1000",
         "label": "$1,000",

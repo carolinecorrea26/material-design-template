@@ -4,6 +4,7 @@
     "source": "Master Client Requirements_09_28_2026_v78 (1).xlsx",
     "sha256": "70071168a401dc3b7182f3769f6631cdae5178878495315f58ee920e2b9651ce",
     "historicalCrosswalk": "docs/project-review/step1-requirement-crosswalk.json",
+    "currentReconciliation": "docs/project-review/workbook-reconciliation.json",
     "historicalReviewInputs": [
       "docs/project-review/abe-final-review.json",
       "docs/project-review/step1-review-queue.json"
@@ -2526,7 +2527,66 @@
         "historicalCoverage": "no-distinct-site-scope",
         "areas": {},
         "currentProductSource": "requirements/parked/sites/ama-gi/products.json",
-        "plannedRequirements": []
+        "plannedRequirements": [
+          {
+            "id": "student-record-integration",
+            "source": "Main!I130; Main!R129:R130"
+          },
+          {
+            "id": "nonmember-surcharge-and-billing",
+            "source": "Main!R129:R130; Main!AE129:AG130"
+          },
+          {
+            "id": "gi-forms-and-output",
+            "source": "Main!AA129:AA130; Main!R129:R130"
+          }
+        ],
+        "reconciliation": {
+          "identifiers": [
+            {
+              "row": 129,
+              "product": "di-short-term",
+              "source": [
+                "Main!D129",
+                "Main!E129",
+                "Main!F129",
+                "Main!G129"
+              ],
+              "compiledAssignment": "ama-gi.di-short-term",
+              "storedPrimary": {
+                "gNumber": "G-30639-0",
+                "planCode": "601-a"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 130,
+              "product": "li-term",
+              "source": [
+                "Main!D130",
+                "Main!E130",
+                "Main!F130",
+                "Main!G130"
+              ],
+              "compiledAssignment": "ama-gi.li-term",
+              "storedPrimary": {
+                "gNumber": "G-30610-0",
+                "planCode": "101"
+              },
+              "groupPolicySitus": "IL"
+            }
+          ],
+          "clauses": 16,
+          "dispositions": {
+            "matched": 11,
+            "prototype-override": 1,
+            "planned": 3,
+            "unresolved": 0,
+            "reference": 1
+          },
+          "referencedMainCells": 60,
+          "remainingMainCells": []
+        }
       },
       {
         "site": "asce",
@@ -3210,7 +3270,100 @@
           }
         },
         "currentProductSource": "requirements/parked/sites/asce/products.json",
-        "plannedRequirements": []
+        "plannedRequirements": [
+          {
+            "id": "asce-spouse-membership-identity",
+            "source": "Main!S165:S169"
+          },
+          {
+            "id": "asce-level-term-production-form-and-tobacco",
+            "source": "Main!AA165; Main!AC165:AD165"
+          }
+        ],
+        "reconciliation": {
+          "identifiers": [
+            {
+              "row": 165,
+              "product": "li-10yr",
+              "source": [
+                "Main!D165",
+                "Main!E165",
+                "Main!G165"
+              ],
+              "compiledAssignment": "asce.li-10yr",
+              "storedPrimary": {
+                "gNumber": "G-29137-0",
+                "planCode": "102"
+              }
+            },
+            {
+              "row": 166,
+              "product": "li-20yr",
+              "source": [
+                "Main!D166",
+                "Main!E166",
+                "Main!G166"
+              ],
+              "compiledAssignment": "asce.li-20yr",
+              "storedPrimary": {
+                "gNumber": "G-29253-0",
+                "planCode": "121"
+              }
+            },
+            {
+              "row": 167,
+              "product": "li-term",
+              "source": [
+                "Main!D167",
+                "Main!E167",
+                "Main!G167"
+              ],
+              "compiledAssignment": "asce.li-term",
+              "storedPrimary": {
+                "gNumber": "G-10500-1",
+                "planCode": "101"
+              }
+            },
+            {
+              "row": 168,
+              "product": "li-add",
+              "source": [
+                "Main!D168",
+                "Main!E168",
+                "Main!G168"
+              ],
+              "compiledAssignment": "asce.li-add",
+              "storedPrimary": {
+                "gNumber": "G-18701-0",
+                "planCode": "999"
+              }
+            },
+            {
+              "row": 169,
+              "product": "di-ltd",
+              "source": [
+                "Main!D169",
+                "Main!E169",
+                "Main!G169"
+              ],
+              "compiledAssignment": "asce.di-ltd",
+              "storedPrimary": {
+                "gNumber": "G-12601-0",
+                "planCode": "601"
+              }
+            }
+          ],
+          "clauses": 22,
+          "dispositions": {
+            "matched": 8,
+            "prototype-override": 8,
+            "planned": 2,
+            "unresolved": 1,
+            "reference": 3
+          },
+          "referencedMainCells": 121,
+          "remainingMainCells": []
+        }
       },
       {
         "site": "avmalifetrust",
@@ -4470,10 +4623,215 @@
             "source": "Main!C215:AA215"
           },
           {
+            "id": "life-child-family-eligibility",
+            "source": "Main!T205:T207"
+          },
+          {
+            "id": "spouse-member-disclosure",
+            "source": "Main!S205:S208; Main!S212; Main!S215"
+          },
+          {
+            "id": "graduate-identity-and-work-questions",
+            "source": "Main!R205:R215; Main!S205:S209; Main!S212; Main!S215"
+          },
+          {
+            "id": "graduate-product-tobacco-questions",
+            "source": "Main!AC205:AD215"
+          },
+          {
             "id": "graduate-production-assignments",
             "source": "Main!C205:AA215; Graduate product plan"
           }
-        ]
+        ],
+        "reconciliation": {
+          "identifiers": [
+            {
+              "row": 205,
+              "product": "li-group-term",
+              "source": [
+                "Main!D205",
+                "Main!E205",
+                "Main!F205",
+                "Main!G205"
+              ],
+              "compiledAssignment": "avmalifetrustgrad.li-group-term",
+              "storedPrimary": {
+                "gNumber": "G-14884-0",
+                "planCode": "101"
+              },
+              "groupPolicySitus": "AL"
+            },
+            {
+              "row": 206,
+              "product": "li-10yr",
+              "source": [
+                "Main!D206",
+                "Main!E206",
+                "Main!F206",
+                "Main!G206"
+              ],
+              "compiledAssignment": "avmalifetrustgrad.li-10yr",
+              "storedPrimary": {
+                "gNumber": "G-14885-0",
+                "planCode": "102"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 207,
+              "product": "li-20yr",
+              "source": [
+                "Main!D207",
+                "Main!E207",
+                "Main!F207",
+                "Main!G207"
+              ],
+              "compiledAssignment": "avmalifetrustgrad.li-20yr",
+              "storedPrimary": {
+                "gNumber": "G-14886-0",
+                "planCode": "121"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 208,
+              "product": "li-add",
+              "source": [
+                "Main!D208",
+                "Main!E208",
+                "Main!F208",
+                "Main!G208"
+              ],
+              "compiledAssignment": "avmalifetrustgrad.li-add",
+              "storedPrimary": {
+                "gNumber": "G-14884-10",
+                "planCode": "999"
+              },
+              "groupPolicySitus": "AL",
+              "workbookPortalDummy": "G-14884-10"
+            },
+            {
+              "row": 209,
+              "product": "di-ltd",
+              "source": [
+                "Main!D209",
+                "Main!E209",
+                "Main!F209",
+                "Main!G209"
+              ],
+              "compiledAssignment": "avmalifetrustgrad.di-ltd",
+              "storedPrimary": {
+                "gNumber": "G-14884-00",
+                "planCode": "601-a"
+              },
+              "groupPolicySitus": "AL",
+              "workbookPortalDummy": "G-14884-00"
+            },
+            {
+              "row": 210,
+              "product": "di-ltd-plus",
+              "source": [
+                "Main!D210",
+                "Main!E210",
+                "Main!F210",
+                "Main!G210"
+              ],
+              "compiledAssignment": "avmalifetrustgrad.di-ltd-plus",
+              "storedPrimary": {
+                "gNumber": "G-14884-7",
+                "planCode": "601-b"
+              },
+              "groupPolicySitus": "AL"
+            },
+            {
+              "row": 211,
+              "product": "di-short-term",
+              "source": [
+                "Main!D211",
+                "Main!E211",
+                "Main!F211",
+                "Main!G211"
+              ],
+              "compiledAssignment": "avmalifetrustgrad.di-short-term",
+              "storedPrimary": {
+                "gNumber": "G-14884-000",
+                "planCode": "401"
+              },
+              "groupPolicySitus": "AL",
+              "workbookPortalDummy": "G-14884-000"
+            },
+            {
+              "row": 212,
+              "product": "sh-critical-illness",
+              "source": [
+                "Main!D212",
+                "Main!E212",
+                "Main!F212",
+                "Main!G212"
+              ],
+              "compiledAssignment": "avmalifetrustgrad.sh-critical-illness",
+              "storedPrimary": {
+                "gNumber": "G-14884-6",
+                "planCode": "305"
+              },
+              "groupPolicySitus": "AL"
+            },
+            {
+              "row": 213,
+              "product": "oo-professional",
+              "source": [
+                "Main!D213",
+                "Main!E213",
+                "Main!F213",
+                "Main!G213"
+              ],
+              "compiledAssignment": "avmalifetrustgrad.oo-professional",
+              "storedPrimary": {
+                "gNumber": "G-14884-0000",
+                "planCode": "603"
+              },
+              "groupPolicySitus": "AL",
+              "workbookPortalDummy": "G-14884-0000"
+            },
+            {
+              "row": 214,
+              "planned": "basic-protection-package",
+              "source": [
+                "Main!D214",
+                "Main!E214",
+                "Main!F214",
+                "Main!G214"
+              ]
+            },
+            {
+              "row": 215,
+              "product": "sh-hospital-income",
+              "source": [
+                "Main!D215",
+                "Main!E215",
+                "Main!F215",
+                "Main!G215"
+              ],
+              "compiledAssignment": "avmalifetrustgrad.sh-hospital-income",
+              "storedPrimary": {
+                "gNumber": "G-14884-9",
+                "planCode": "303"
+              },
+              "groupPolicySitus": "AL",
+              "workbookPortalDummy": "G-14884-9"
+            }
+          ],
+          "clauses": 37,
+          "dispositions": {
+            "matched": 15,
+            "prototype-override": 1,
+            "planned": 15,
+            "unresolved": 3,
+            "reference": 3
+          },
+          "referencedMainCells": 322,
+          "remainingMainCells": []
+        }
       },
       {
         "site": "csea",

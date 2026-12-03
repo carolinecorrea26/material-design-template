@@ -21,6 +21,7 @@ import { resolveCoverageJourneyPolicy } from "./coverageJourneyPolicy";
 import { resolveQuestionParticipation } from "./coverageJourney";
 import { applicationRiderOptions, reconcileApplicationRiders } from "./applicationRiders";
 import { getActiveFormFlow } from "../config/formFlow";
+import { getCategoryQuestionFieldIds } from "../config/coverageQuestionRequirements";
 import type { ApplicationFormValues } from "../app/ApplicationFormContext";
 
 const catalog = {
@@ -156,6 +157,15 @@ describe("ASCE current catalog, prototype, Library and Storybook parity", () => 
     }
     const assignments = libraryRequirementRows(catalog, "asce").filter(row => row.dataset === "siteProducts" && row.status === "Enabled assignment");
     expect(assignments.map(row => row.product).sort()).toEqual(library.products.map(product => product.id).sort());
+  });
+
+  it("collects tobacco answers for Life without adding them to AD&D or Disability", () => {
+    for (const [applicant, tobaccoField] of [["self", "smoker"], ["spouse", "spouse-smoker"]] as const) {
+      expect(getCategoryQuestionFieldIds(["LI"], applicant, undefined, library)).toContain(tobaccoField);
+      for (const category of ["AD", "DI"] as const) {
+        expect(getCategoryQuestionFieldIds([category], applicant, undefined, library)).not.toContain(tobaccoField);
+      }
+    }
   });
 
   it.each([

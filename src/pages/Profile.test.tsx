@@ -1,12 +1,12 @@
 import { getClientPageFields } from '../config/clientFields/getClientPageFields';
+import { readFileSync } from 'node:fs';
 import { validateProfile } from '../domain/profileValidation';
 import { buildDocumentSections } from '../components/content/applicationDocumentSections';
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, beforeAll, expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import Profile from "./Profile";
-import { createReviewedMigrationDatabase } from "../migration/fixtures";
 import { getPrototypeLibrary, installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prototypeLibrary";
 import type { DatabaseSchema } from "../persistence/types";
 
@@ -14,8 +14,8 @@ const form = vi.hoisted(() => ({ values: {} as Record<string, unknown>, setPageV
 vi.mock("../app/ApplicationFormContext", () => ({ useApplicationForm: () => form }));
 vi.mock("../app/ApplicationSessionContext", () => ({ useApplicationSession: () => ({ reviewSubmitted: false, markReviewSubmitted: vi.fn() }) }));
 vi.mock("../app/SinglePageFlowContext", () => ({ useSinglePageFlow: () => ({ pageId: "profile", navigationPending: false, setNavigationPending: vi.fn(), completeSection: vi.fn(), goToSection: vi.fn() }) }));
-let db: DatabaseSchema, root: Root | undefined, container: HTMLDivElement;
-beforeAll(() => { db = createReviewedMigrationDatabase(); }, 120000);
+const { data: db } = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as { data: DatabaseSchema };
+let root: Root | undefined, container: HTMLDivElement;
 afterEach(async () => { if (root) await act(async () => root!.unmount()); container?.remove(); root = undefined; installPrototypeLibrary(null); vi.unstubAllGlobals(); window.sessionStorage.clear(); });
 function prepare() {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);

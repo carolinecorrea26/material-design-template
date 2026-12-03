@@ -11,7 +11,7 @@ import { resolveFlowGate } from '../config/flowGates';
 import { categoryEligibility, readCategoryEligibilityPolicy } from './categoryEligibilityPolicy';
 import { getClientPageRequirement } from '../config/client/getClientPageRequirement';
 import { resolveCoverageJourneyPolicy } from './coverageJourneyPolicy';
-import { resolveNormalizedResidency } from './residencyPolicy';
+import { resolveNormalizedResidency, usJurisdictions } from './residencyPolicy';
 import { effectiveSiteSnapshotTables } from '../persistence/catalogTables';
 import { validateSnapshotData } from '../persistence/snapshot';
 import { resolveEffectiveSite, resolveEffectiveEligibility } from './effectiveSite';
@@ -58,6 +58,7 @@ it('projects GI amounts, no riders, no health pages and no payment consistently 
       expect(product.applicants).toEqual(['member']);
       expect(product.riders).toEqual([]);
       expect(product.underwritingType).toBe('GI');
+      expect(product.groupPolicySitus).toBe('IL');
       expect(getCoverageAmountChoices(product)).toEqual(product.id === 'li-term' ? [50000, 100000] : [1000]);
       expect(resolveApplicationCoverage(product, 'member', values, site.products)).toMatchObject({ selectable: true, messages: [] });
       const journey = resolveCoverageJourneyPolicy(site.site, product.id)!;
@@ -87,19 +88,35 @@ it('limits membership options and reveals only the existing student identity fie
   expect(categoryEligibility(policy, 'spouse', 'DI')).toBe('ineligible');
   expect(categoryEligibility(policy, 'spouse', 'LI')).toBe('eligible');
   expect(site.client.coverages.categories).toEqual(['LI', 'DI']);
+  const spouseApplication = { membership: 'spouse', 'birth-date': '2000-01-01', 'state-province': 'IL', coverageSelections: ['li-term'], productApplicants: { 'li-term': ['member'] }, coverageAmounts: { 'li-term:member': 50000 } };
+  expect(validateApplicationCoverages(site.products, spouseApplication)).toBeUndefined();
 });
 it('uses the confirmed age, residency, periods and hero copy', () => {
   const site = library();
   for (const product of site.products) for (const age of [16, 17, 39, 40]) expect(resolveEffectiveEligibility(site.site, product.id, 'member', { ageYears: age, membershipType: 'student' }).eligible).toBe(age >= 17 && age < 40);
-  expect(resolveNormalizedResidency(site.site, 'li-term', 'member', { jurisdiction: 'US-LA' }).allowed).toBe(false);
-  expect(resolveNormalizedResidency(site.site, 'li-term', 'member', { jurisdiction: 'US-NH' }).allowed).toBe(true);
-  for (const state of ['US-NH', 'US-WA']) expect(resolveNormalizedResidency(site.site, 'di-short-term', 'member', { jurisdiction: state }).allowed).toBe(false);
   const product = site.products.find(product => product.id === 'di-short-term')!;
   expect(product.waitingPeriodOptions?.map(option => option.value)).toEqual(['30-days']);
   expect(product.maxBenefitPeriodOptions?.map(option => option.value)).toEqual(['12-months']);
   expect(JSON.stringify(site.content.home)).toContain('AMA-Sponsored Medical Student Program');
   expect(JSON.stringify(site.content.home)).toContain('Open Enrollment: July 1–December 31');
 });
+it('applies the full workbook residency exclusions for both products in Library and the prototype', () => {
+  const excludedOutsideStates = 'AS GU MP PR VI AA AE AP';
+  const cases = [
+    ['li-term', 'AK FL LA ME MO MT NC OH OR SD TX VT WA'],
+    ['di-short-term', 'AK DE FL LA ME MD MO MT NV NH NC OH OR SD TX UT VT WA WY'],
+  ] as const;
+  for (const data of [catalog.data, projectLibraryCatalog(catalog).data]) {
+    const site = library(data);
+    for (const [product, exclusions] of cases) {
+      const blocked = `${exclusions} ${excludedOutsideStates}`.split(' ').map(state => `US-${state}`);
+      for (const jurisdiction of [...usJurisdictions, 'CA-QC']) {
+        expect(resolveNormalizedResidency(site.site, product, 'member', { jurisdiction }), `${product} in ${jurisdiction}`)
+          .toMatchObject({ status: 'resolved', allowed: jurisdiction !== 'CA-QC' && !blocked.includes(jurisdiction) });
+      }
+    }
+  }
+}, 60000);
 it('projects SSN-only Profile and isolates the new Site from main AMA', () => {
   library();
   const values = { membership: 'student', 'birth-date': '2000-01-01', 'state-province': 'IL', coverageSelections: ['li-term', 'di-short-term'], productApplicants: { 'li-term': ['member'], 'di-short-term': ['member'] }, coverageAmounts: { 'li-term:member': 50000, 'di-short-term:member': 1000 } };
