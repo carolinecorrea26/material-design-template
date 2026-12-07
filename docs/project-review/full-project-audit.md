@@ -418,6 +418,8 @@ The Library navigation test fixture now shares one projected revision across its
 
 The refreshed component inventory covers 28 routes and 111 canonical components. The Storybook audit verified all 544 non-Admin examples against the built index and found zero binding errors. All 11 effective Site baselines matched. `npm run build:release` verified exact catalog parity across the prototype, Storybook, and standalone Admin Center for `843c66b907be4f7f7a15a2fcf050bf75ee200b504cc633ff117394489e410199`. [Component reuse evidence](component-reuse-evidence.json) · [Storybook audit](storybook-component-audit.json)
 
+Netlify deployed `51c91e7` to both `redesignv7` branches on December 7, 2026. The public prototype and Storybook catalogs matched the committed catalog byte for byte in `release:verify:static`. [Release commit](https://github.com/carolinecorrea26/material-design-template/commit/51c91e7ca543a7f06034e7dae811ab4e7ccba3ac) · [Deployed prototype](https://redesignv7--material-design-template.netlify.app/) · [Deployed Storybook](https://redesignv7--material-design-template-storybook.netlify.app/)
+
 ## Effective Site baseline dispositions
 
 The current baseline records the effective catalog projection. Its page list shows enabled assignments in order. The journey checks exercise which pages applicants reach after their product and applicant rules run. The historical comparison retains the raw projection, including metadata. The eight existing comparison pairs retain the same assigned product IDs, and the shared Health route names explain most page changes. [Current baseline](../../golden/effective-site-baseline.json) · [Historical comparison](effective-site-delta-evidence.json) · [Journey checks](../../src/migration/coverageJourneyMatrix.test.ts)
