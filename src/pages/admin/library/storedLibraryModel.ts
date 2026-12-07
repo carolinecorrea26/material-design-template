@@ -5,7 +5,7 @@ import { resolveStoredFieldCollections } from "../../../domain/fieldCollections"
 import type { LibraryCatalog } from "../../../services/libraryCatalogService";
 import { resolveCompiledEffectiveSite } from "../../../domain/effectiveSite";
 import { isApplicantExperience } from "../../../domain/applicantExperience";
-import { buildPrototypeClient } from "../../../domain/prototypeConfigurationProjection";
+import { projectSiteConfiguration, type SiteRequirements } from "../../../domain/siteRequirements";
 import type { SnapshotTable } from "../../../persistence/snapshot";
 import { resolvePageCatalog } from "../../../domain/pageCatalog";
 
@@ -77,15 +77,15 @@ export function compiledStoredLibraryRows(catalog: LibraryCatalog, table: Snapsh
 export function childCollection(catalog: LibraryCatalog, siteKey: string) {
   return compiledChildCollection({ ...catalog, data: withFreshStartCatalog(catalog.data, siteKey === "all" ? undefined : siteKey, catalog.siteScope) }, siteKey);
 }
-export function compiledChildCollection(catalog: LibraryCatalog, siteKey: string) {
+export function compiledChildCollection(catalog: LibraryCatalog, siteKey: string, requirements?: Pick<SiteRequirements, "site" | "client" | "fieldCollections">) {
   const data = catalog.data;
   const section = data.pageSections.find(row => row.definition.collectionName === "children");
-  const resolved = siteKey === "all" ? null : resolveCompiledEffectiveSite(data, siteKey);
+  const resolved = siteKey === "all" ? null : requirements?.site ?? resolveCompiledEffectiveSite(data, siteKey);
   const setting = resolved?.configuration.configurations.find(row => data.configurationDefinitions.find(def => def.key === row.key)?.definition.path?.join(".") === "applicantExperience.childEligibility.mode");
-  const experience = resolved ? buildPrototypeClient(data, resolved).client.applicantExperience : undefined;
+  const experience = requirements ? requirements.client.applicantExperience : resolved ? projectSiteConfiguration(data, resolved).client.applicantExperience : undefined;
   const settings = isApplicantExperience(experience) ? experience.childEligibility : undefined;
   const mode = settings?.mode ?? "details";
-  const collection = resolved ? resolveStoredFieldCollections(data, resolved).children : null;
+  const collection = requirements ? requirements.fieldCollections.children : resolved ? resolveStoredFieldCollections(data, resolved).children : null;
   const fields = collection ? collection.mapping.fields.map(field => ({ key: field.id, definition: field })) : section ? data.pageSectionFields.filter(row => row.sectionKey === section.key).sort((a, b) => a.position - b.position).flatMap(placement => {
     const definition = data.fields.find(field => field.key === placement.fieldKey);
     if (!definition) return [];

@@ -20,7 +20,7 @@ export default function AnalyticsLibrary({ siteKey }: { siteKey: string }) {
   const tags = rows.flatMap(row => row.placements);
   const pageLabel = (page: string) => page === "app-shell" ? "Site navigation" : getSiteDetailsPageLabel(page as PageId);
   return <Stack spacing={2}>
-    <Typography variant="body2" color="text.secondary">Actual site elements, using saved field and page definitions plus source-reviewed buttons, links, help chips, and overlays. Where it appears identifies the page section, menu area, or drawer containing the element. Tracking specifications are shown separately in the details.</Typography>
+    <Typography variant="body2" color="text.secondary">Analytics requirements for pages, fields, and shared controls. Where it appears shows each placement in the selected Site scope.</Typography>
     <Stack direction="row" flexWrap="wrap" gap={1} aria-label="Tracking inventory summary">
       <LibraryTag label={`${tags.length} tracking contexts`} />
       <LibraryTag label={`${tags.filter(tag => tag.status === "proposed").length} tagging pending`} />

@@ -1,8 +1,7 @@
 import type { AnalyticsElementKind, AnalyticsEvent } from "../domain/analytics";
 import { menuTools, pageHelpChips } from "../content/interactionLabels";
 
-/** Source-reviewed controls; these specifications do not install vendor tags.
- * Repeated controls use one semantic definition, never applicant-derived IDs. */
+/** Control definitions used by the pre-catalog migration export. */
 export type ComponentInteraction = {
   page: string; kind: AnalyticsElementKind; key: string; label: string;
   events: AnalyticsEvent[]; sourceFile: string; condition: string;
@@ -28,7 +27,7 @@ export const componentInteractions: ComponentInteraction[] = [
   interaction("receipt", "button", "download-application", "Download application PDF", "src/pages/Receipt.tsx", "Receipt displayed"),
   interaction("receipt", "button", "download-payment", "Download payment PDF", "src/pages/Receipt.tsx", "Receipt displayed"),
   ...(["phone", "email"] as const).map(channel => interaction("receipt", "link", `support-${channel}`, `Receipt support ${channel}`, "src/pages/Receipt.tsx", "Receipt support panel displayed; contact configured")),
-  interaction("resume-code", "button", "resend-code", "Request another code", "src/pages/ResumeCode.tsx", "Resume verification details available; mock platform enabled"),
+  interaction("resume-code", "button", "resend-code", "Request another code", "src/pages/ResumeCode.tsx", "Resume code resend available"),
   interaction("eligibility", "modal", "member-verification", "Member verification", "src/components/verification/MemberVerification.tsx", "Member verification requested from eligibility", ["open", "close"]),
   interaction("eligibility", "button", "verification-next", "Next", "src/components/verification/MemberVerification.tsx", "Verification method or code step displayed"),
   ...([ ["eligibility", "child", "Child eligibility list displayed"], ["profile", "company", "Existing disability coverage company list displayed"] ] as const).flatMap(([page, list, condition]) => [

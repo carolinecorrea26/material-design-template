@@ -8,7 +8,7 @@ function markup(site:string) {
  return renderToStaticMarkup(<ClientIconContext value={getEffectiveSiteConfig(site).branding}><QuickDecisionIcon/>{coverageCategories.map(category=><category.icon key={category.id}/>)}</ClientIconContext>);
 }
 describe("client icon overrides",()=>{
- it.each(["waepa","waepa-gi"])("%s inherits QD, life and disability artwork",site=>{
+ it.each(["waepa","waepagi"])("%s inherits QD, life and disability artwork",site=>{
   const html=markup(site);
   for(const asset of ["quick-decision","life","disability"]) expect(html).toContain(`/client/waepa/icons/${asset}.svg`);
   expect(html).toContain('data-testid="BusinessRoundedIcon"');

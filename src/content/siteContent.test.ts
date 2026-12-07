@@ -11,7 +11,7 @@ describe("Site-keyed content", () => {
     expect(buildContent("waepa").home.hero.title).toBe(
       "Safeguard your family's future.",
     );
-    expect(buildContent("waepa-gi").home.hero.title).not.toBe(
+    expect(buildContent("waepagi").home.hero.title).not.toBe(
       "Safeguard your family's future.",
     );
   });

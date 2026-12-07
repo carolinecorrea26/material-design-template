@@ -28,6 +28,13 @@ export async function evaluateCoverageHousehold(site: EffectiveSite, people: Hou
     primaryAmounts[lookup.productKey][lookup.applicantKey] = verified.policy.amount;
   }
   const verifiedAmounts = structuredClone(primaryAmounts);
+  const eligibilityPlan = ({ productKey, applicantKey }: { productKey: string; applicantKey: string }) => ({
+    productKey, applicantKey,
+    categoryKey: site.configuration.products.find(product => product.productKey === productKey)?.catalog?.value.categoryKey ?? "",
+  });
+  const selectedPlans = selections.map(eligibilityPlan);
+  const verifiedExistingPlans = Object.entries(verifiedAmounts).flatMap(([productKey, applicants]) => Object.keys(applicants)
+    .map(applicantKey => eligibilityPlan({ productKey, applicantKey })));
   const portfolios: Awaited<ReturnType<typeof evaluateCoveragePortfolio>>[] = [];
   for (const role of ["member", "spouse", "child"] as const) for (const person of people.filter(person => person.applicantKey === role)) {
     const inputs = person.inputs.map(input => {
@@ -35,9 +42,9 @@ export async function evaluateCoverageHousehold(site: EffectiveSite, people: Hou
       const selectedApplicants = [...new Set(sameProduct.map(selected => selected.applicantKey))];
       const baseAmounts = primaryAmounts[input.productKey] ?? {};
       const memberAmount = baseAmounts.member;
-      return { ...input, memberAmount, spouseAmount: baseAmounts.spouse ?? 0, onlyChild: sameProduct.every(selected => selected.applicantKey === "child"), eligibility: { ...input.eligibility, selectedPlans: selections.map(selected => ({ productKey: selected.productKey, categoryKey: site.configuration.products.find(product => product.productKey === selected.productKey)?.catalog?.value.categoryKey ?? "", applicantKey: selected.applicantKey })) }, dependent: { ...input.dependent, verifiedMemberAmount: verifiedAmounts[input.productKey]?.member ?? 0, verifiedExistingAmount: verifiedAmounts[input.productKey]?.[role] ?? 0, baseAmounts, selectedApplicants, coveredApplicants: Object.keys(baseAmounts), selectedProductKeys: person.inputs.map(selected => selected.productKey) }, benefit: { ...input.benefit, memberCoverage: memberAmount !== undefined, memberRequestedBenefit: memberAmount, memberTotalMonthlyBenefit: memberAmount } };
+      return { ...input, memberAmount, spouseAmount: baseAmounts.spouse ?? 0, onlyChild: sameProduct.every(selected => selected.applicantKey === "child"), eligibility: { ...input.eligibility, selectedPlans }, dependent: { ...input.dependent, verifiedMemberAmount: verifiedAmounts[input.productKey]?.member ?? 0, verifiedExistingAmount: verifiedAmounts[input.productKey]?.[role] ?? 0, baseAmounts, selectedApplicants, coveredApplicants: Object.keys(baseAmounts), selectedProductKeys: person.inputs.map(selected => selected.productKey) }, benefit: { ...input.benefit, memberCoverage: memberAmount !== undefined, memberRequestedBenefit: memberAmount, memberTotalMonthlyBenefit: memberAmount } };
     });
-    const result = await evaluateCoveragePortfolio(site, inputs, services, person.existingLifeAmount);
+    const result = await evaluateCoveragePortfolio(site, inputs, { ...services, verifiedExistingPlans }, person.existingLifeAmount);
     portfolios.push(result);
     errors.push(...result.errors.map(error => `${person.personKey}: ${error}`));
     missingFacts.push(...result.missingFacts.map(fact => `${person.personKey}: ${fact}`));

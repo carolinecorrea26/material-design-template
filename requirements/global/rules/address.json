@@ -16,7 +16,7 @@
       "name": "Keep location lookup optional",
       "status": "confirmed",
       "statement": "Location lookup uses the currently available state/province options. A missing match must not clear a manual selection, block submission, or act as an eligibility failure. The selected state/province is validated against its effective options independently of ZIP/postal inference.",
-      "source": "src/components/forms/EligibilityFields.tsx; src/app/sections/ConfiguredEligibilityFields.tsx"
+      "source": "src/components/forms/EligibilityFields.tsx; src/app/workflows/quoteEligibilityPresentation.ts"
     }
   ]
 }

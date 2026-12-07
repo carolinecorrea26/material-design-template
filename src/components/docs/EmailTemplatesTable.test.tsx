@@ -8,32 +8,29 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { freshStartSource } from '../../domain/freshStartCatalog';
 import { resolveSiteSupportContact } from '../../data/siteSupport';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
-import EmailTemplatesTable from './EmailTemplatesTable';
+import CommunicationsLibrary from '../../pages/admin/library/CommunicationsLibrary';
 
 afterEach(() => { installPrototypeLibrary(null); vi.unstubAllGlobals(); });
 
-it('previews the current template even when a previously generated receipt is stored locally', async () => {
+it('displays authored email requirements without reading the mock outbox', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const stored = JSON.stringify([{ id: 'old-receipt', siteId: 'asce', type: 'receipt', subject: 'Old receipt subject', html: '<p>Superseded confirmation-only copy</p>' }]);
-  vi.stubGlobal('localStorage', { getItem: (key: string) => key === 'mockEmail:previews' ? stored : null, setItem: vi.fn(), removeItem: vi.fn() });
-  installPrototypeLibrary(resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'current-email-template'));
+  const getItem = vi.fn((key: string) => key === 'mockEmail:previews' ? stored : null);
+  vi.stubGlobal('localStorage', { getItem, setItem: vi.fn(), removeItem: vi.fn() });
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
   try {
-    await act(async () => root.render(<MemoryRouter><EmailTemplatesTable siteId="asce" /></MemoryRouter>));
+    await act(async () => root.render(<MemoryRouter><CommunicationsLibrary /></MemoryRouter>));
     expect([...host.querySelectorAll('th')].some(header => header.textContent === 'Recipient')).toBe(true);
     for (const [title, recipient] of [['Application deleted [advisor]', 'Advisor'], ['Application deleted [applicant]', 'Applicant']]) {
       const row = [...host.querySelectorAll('tbody tr')].find(row => row.textContent?.includes(title))!;
       expect(row.querySelectorAll('td')[1].textContent).toBe(recipient);
     }
-    const open = [...host.querySelectorAll('button')].find(button => button.textContent === 'Application submitted')!;
-    await act(async () => open.click());
-    const html = document.querySelector('iframe')!.getAttribute('srcdoc')!;
-    expect(html).toContain('Dear Caroline Correa,');
-    expect(html).toContain('Thank you for trusting American Society of Civil Engineers');
-    expect(html).toContain('receipt-coverage-decision');
-    expect(html).not.toContain('Superseded confirmation-only copy');
+    expect(host.textContent).toContain('Application submitted');
+    expect(host.textContent).toContain('Sent after all required signatures complete and the application is successfully submitted.');
+    expect(host.querySelector('iframe')).toBeNull();
+    expect(getItem).not.toHaveBeenCalledWith('mockEmail:previews');
   } finally {
     await act(async () => root.unmount());
     host.remove();

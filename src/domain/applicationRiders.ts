@@ -1,14 +1,14 @@
 import type { CoverageApplicantId, CoverageDefinition, RiderDefinition } from './coverage';
 import { verifiedPortfolioAmount } from './tpaPortfolioAmounts';
 import { selectedRiderOnly } from './coverageRiderOnly';
-import { getPrototypeLibrary } from './prototypeLibrary';
+import { getPrototypeLibrary, type PrototypeLibrary } from './prototypeLibrary';
 import { isSelectionPolicy, reconcileCoverageSelection } from './coverageSelectionPolicy';
 import { applicationApplicantFacts } from '../utils/applicantFacts';
 import { getCoverageAmountChoices } from '../utils/coverageAmounts';
 
-export function applicationRiderOptions(product: CoverageDefinition, rider: RiderDefinition, applicant: CoverageApplicantId, values: Record<string, unknown>, options?: { purpose?: "quote" }) {
+export function applicationRiderOptions(product: CoverageDefinition, rider: RiderDefinition, applicant: CoverageApplicantId, values: Record<string, unknown>, options?: { purpose?: "quote"; library?: PrototypeLibrary }) {
   const choices = rider.hasAmount ? getCoverageAmountChoices({ coverageAmounts: rider.coverageAmounts }, applicant).filter(amount => amount > 0) : [];
-  const library = getPrototypeLibrary();
+  const library = options?.library ?? getPrototypeLibrary();
   const configured = library?.site.configuration.products.find(row => row.productKey === product.id);
   const records = configured?.selectionPolicies ?? [];
   const key = configured?.riders.find(row => row.definition?.value.id === rider.id)?.key;
@@ -51,7 +51,7 @@ export function applicationRiderOptions(product: CoverageDefinition, rider: Ride
   };
 }
 
-export function reconcileApplicationRiders(products: CoverageDefinition[], values: Record<string, unknown>, options?: { purpose?: "quote" }) {
+export function reconcileApplicationRiders(products: CoverageDefinition[], values: Record<string, unknown>, options?: { purpose?: "quote"; library?: PrototypeLibrary }) {
   const selected = { ...(values.coverageRiders as Record<string, boolean> ?? {}) };
   const amounts = { ...(values.coverageRiderAmounts as Record<string, number> ?? {}) };
   const validKeys = new Set(products.flatMap(p => (p.riders ?? []).flatMap(r => p.applicants.map(a => `${p.id}:${r.id}:${a}`))));

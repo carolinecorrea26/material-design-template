@@ -1,25 +1,28 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { readFileSync } from 'node:fs';
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { getClientPageFields, resolveAssociationMembershipField } from "../config/clientFields/getClientPageFields";
 import { resolveMappedFields } from "../domain/requirementFields";
 import {
-  associationEntities,
   getAssociation,
   getMemberAssociationsForHost,
   getAssociationsForSite,
   getSite,
   getSiteAssociations,
-  getSitesForAssociation,
-  isitrustAssociationCount,
   resolveActiveAssociation,
   resolveAssociationSelection,
   resolveBranding,
-  siteAssociationEntities,
-  validateAssociationIntegrity,
   type Association,
   type Site,
 } from ".";
+import { isitrustAssociationCount } from "./associations";
+import { detachedSiteRepository } from "../repositories/staticSiteAdapter";
+import { installPrototypeLibrary, resolveCompiledPrototypeLibrary } from '../domain/prototypeLibrary';
+import { prototypeCatalogData, validateSharedCatalog } from '../persistence/sharedCatalog';
+const { associationEntities, getSitesForAssociation, siteAssociationEntities, validateAssociationIntegrity } = detachedSiteRepository;
 
 const membershipField = resolveMappedFields({ component: "membership" }, { includeAll: true }).find(field => field.id === "membership")!;
+
+afterEach(() => installPrototypeLibrary(null));
 
 const urlSite: Site = {
   id: "asce-url-proof",
@@ -57,7 +60,7 @@ describe("canonical Association model", () => {
   it("represents one Client → multiple Sites → the same Association", () => {
     expect(getSitesForAssociation("waepa").map((site) => site.id)).toEqual([
       "waepa",
-      "waepa-gi",
+      "waepagi",
     ]);
     expect(getMemberAssociationsForHost("waepa")).toHaveLength(1);
   });
@@ -104,7 +107,7 @@ describe("canonical Association model", () => {
       status: "resolved",
       association: { id: "waepa" },
     });
-    expect(resolveActiveAssociation("waepa-gi")).toMatchObject({
+    expect(resolveActiveAssociation("waepagi")).toMatchObject({
       status: "resolved",
       association: { id: "waepa" },
     });
@@ -214,6 +217,8 @@ describe("canonical Association model", () => {
   });
 
   it("keeps existing fixed single-Association client fields behaviorally intact", () => {
+    const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+    installPrototypeLibrary(resolveCompiledPrototypeLibrary(prototypeCatalogData(catalog), 'avmalifetrust', 'fixed-association-site'));
     window.history.replaceState(null, "", "/?site=avma");
     const membership = getClientPageFields("membership").find(
       (field) => field.id === "membership",

@@ -2,8 +2,11 @@ import waepaApplication from "../../requirements/parked/sites/waepa/application.
 import { describe, expect, it } from "vitest";
 import { clients } from "../config/clients";
 import { buildContent } from "../content";
-import { siteEntities, getEffectiveSiteConfig } from "../data";
+import { getEffectiveSiteConfig } from "../data";
+import { detachedSiteRepository } from "../repositories/staticSiteAdapter";
 import { lookupPrototypeTpa, resolveTpaOutcome } from "./tpaIntegration";
+
+const { siteEntities } = detachedSiteRepository;
 
 const facts = {
   "first-name": "Taylor",
@@ -54,7 +57,7 @@ describe("client TPA policies", () => {
         .existingMember,
     ).toBe(false);
   });
-  it.each(["waepa", "waepa-gi"] as const)(
+  it.each(["waepa", "waepagi"] as const)(
     "%s never verifies or enables portfolio; only new members auto-approve",
     (siteId) => {
       const client = getEffectiveSiteConfig(siteId);

@@ -5231,11 +5231,11 @@
         "displayId": 27757682337665,
         "providedBy": null,
         "sourceReference": "canonical:seedFlags/site.product-rates-in-prase",
-        "name": "Site product rates are in PRASE",
+        "name": "Rates maintained in PRASE",
         "level": "site",
         "valueType": "boolean",
         "persistence": "configuration",
-        "description": "Site product rates are in PRASE",
+        "description": "Specifies whether the Site’s product rates are maintained in PRASE.",
         "allowedValues": null,
         "derivation": null
       },

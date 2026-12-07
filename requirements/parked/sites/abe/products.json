@@ -1,5 +1,39 @@
 {
-  "products": {},
+  "products": {
+    "li-term": {
+      "groupPolicySitus": "IL"
+    },
+    "li-10yr": {
+      "groupPolicySitus": "IL"
+    },
+    "li-20yr": {
+      "groupPolicySitus": "IL"
+    },
+    "li-50plus": {
+      "groupPolicySitus": "IL"
+    },
+    "li-add": {
+      "groupPolicySitus": "IL"
+    },
+    "di-ltd-plus": {
+      "groupPolicySitus": "IL"
+    },
+    "di-ltd": {
+      "groupPolicySitus": "IL"
+    },
+    "di-mtd": {
+      "groupPolicySitus": "IL"
+    },
+    "sh-critical-illness": {
+      "groupPolicySitus": "IL"
+    },
+    "oo-professional": {
+      "groupPolicySitus": "IL"
+    },
+    "sh-hospital-money": {
+      "groupPolicySitus": "IL"
+    }
+  },
   "catalog": {
     "configurationValues": [
       {
@@ -110,7 +144,7 @@
           "revisit": [
             "ABE calculation rows use .6666 while Main describes 66 2/3%; keep calculation precision provisionally.",
             "D21 uses <=7500 for the individual cap and D22 uses <7500 for the aggregate; preserve each threshold separately.",
-            "D21/D23 are marked removed from the old portal, but active Main44\u201346 still reference D17; retain these working formulas for revisit."
+            "D21/D23 are marked removed from the old portal, but active Main44–46 still reference D17; retain these working formulas for revisit."
           ],
           "aggregate": {
             "productKeys": [
@@ -237,7 +271,7 @@
           "revisit": [
             "ABE calculation rows use .6666 while Main describes 66 2/3%; keep calculation precision provisionally.",
             "D21 uses <=7500 for the individual cap and D22 uses <7500 for the aggregate; preserve each threshold separately.",
-            "D21/D23 are marked removed from the old portal, but active Main44\u201346 still reference D17; retain these working formulas for revisit."
+            "D21/D23 are marked removed from the old portal, but active Main44–46 still reference D17; retain these working formulas for revisit."
           ],
           "aggregate": {
             "productKeys": [
@@ -362,7 +396,7 @@
           "revisit": [
             "ABE calculation rows use .6666 while Main describes 66 2/3%; keep calculation precision provisionally.",
             "D21 uses <=7500 for the individual cap and D22 uses <7500 for the aggregate; preserve each threshold separately.",
-            "D21/D23 are marked removed from the old portal, but active Main44\u201346 still reference D17; retain these working formulas for revisit."
+            "D21/D23 are marked removed from the old portal, but active Main44–46 still reference D17; retain these working formulas for revisit."
           ],
           "aggregate": {
             "productKeys": [
@@ -1373,7 +1407,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -1816,7 +1850,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -2253,7 +2287,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -2591,7 +2625,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -2987,7 +3021,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -3344,7 +3378,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -3702,7 +3736,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -4060,7 +4094,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -4322,7 +4356,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -4645,7 +4679,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -5057,7 +5091,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -5179,7 +5213,7 @@
               "Main!AP40",
               "Main!AR40"
             ],
-            "sourceText": "Initial Level Period - 3 Risk Classes\nNEW Effective 6/1/24:\nSAME 3 Risk Classes FULL Underwriting ages 65-69 for $500K and below\n- Preferred\n- Select (NonSmoker)\n- Standard (Smoker)\nNEW effective 6/1/24:\n4 Risk classes for amounts of $501K and above ages 17-69\nSuper Preferred (non-smoker)\nPreferred\nSelect\nStandard (Smoker)\nUltimate Post Level Period - 2 Risk Classes:\n- NonSmoker\n- Standard (Smoker)\nYes to Smoking Question: Standard Rate\nNo to Smoking Question, >= 100K: Preferred Rate for ages 65 and older and Super Preferred for amounts 500 and grater 10YTL Expected portal mapping for Fully UW\nPreferred for Non smoker\nStandard for Smoker\uffa0\nInitial Level Period\nRates Vary By:\n- Issue Age\n- Risk Class\n- Face Band\n- Sex\nUltimate Post Level Period\nRates Vary By:\n- Attained Age\n- Risk Class\n- Sex",
+            "sourceText": "Initial Level Period - 3 Risk Classes\nNEW Effective 6/1/24:\nSAME 3 Risk Classes FULL Underwriting ages 65-69 for $500K and below\n- Preferred\n- Select (NonSmoker)\n- Standard (Smoker)\nNEW effective 6/1/24:\n4 Risk classes for amounts of $501K and above ages 17-69\nSuper Preferred (non-smoker)\nPreferred\nSelect\nStandard (Smoker)\nUltimate Post Level Period - 2 Risk Classes:\n- NonSmoker\n- Standard (Smoker)\nYes to Smoking Question: Standard Rate\nNo to Smoking Question, >= 100K: Preferred Rate for ages 65 and older and Super Preferred for amounts 500 and grater 10YTL Expected portal mapping for Fully UW\nPreferred for Non smoker\nStandard for Smokerﾠ\nInitial Level Period\nRates Vary By:\n- Issue Age\n- Risk Class\n- Face Band\n- Sex\nUltimate Post Level Period\nRates Vary By:\n- Attained Age\n- Risk Class\n- Sex",
             "classes": [
               "Super Preferred",
               "Preferred",
@@ -5247,7 +5281,7 @@
               "Main!AP41",
               "Main!AR41"
             ],
-            "sourceText": "Initial Level Period - 3 Risk Classes:\nNEW Effective 6/1/24:\n3 Risk Classes FULL Underwriting ages 55-59:\n- Preferred (the best NonSmoker)\n- Select (NonSmoker)\n- Standard (Smoker)\nNEW effective 6/1/24:\n4 Risk classes for amounts of $501K and above ages 17-59\nSuper Preferred\nPreferred\nSelect\nStandard\nUltimate Post Level Period - 2 Risk Classes:\n- NonSmoker\n- Standard (Smoker)\nYes to Smoking Question: Standard Rate\nNo to Smoking Question, >= 100K: Preferred Rate for ages 65 and older and Super Preferred for amounts 500 and grater 20YTL Expected Portal mapping for Fully UW\nPreferred for Non smoker\nStandard for Smoker\uffa0\nInitial Level Period\nRates Vary By:\n- Issue Age\n- Risk Class\n- Face Band\n- Sex\nUltimate Post Level Period\nRates Vary By:\n- Attained Age\n- Risk Class\n- Sex",
+            "sourceText": "Initial Level Period - 3 Risk Classes:\nNEW Effective 6/1/24:\n3 Risk Classes FULL Underwriting ages 55-59:\n- Preferred (the best NonSmoker)\n- Select (NonSmoker)\n- Standard (Smoker)\nNEW effective 6/1/24:\n4 Risk classes for amounts of $501K and above ages 17-59\nSuper Preferred\nPreferred\nSelect\nStandard\nUltimate Post Level Period - 2 Risk Classes:\n- NonSmoker\n- Standard (Smoker)\nYes to Smoking Question: Standard Rate\nNo to Smoking Question, >= 100K: Preferred Rate for ages 65 and older and Super Preferred for amounts 500 and grater 20YTL Expected Portal mapping for Fully UW\nPreferred for Non smoker\nStandard for Smokerﾠ\nInitial Level Period\nRates Vary By:\n- Issue Age\n- Risk Class\n- Face Band\n- Sex\nUltimate Post Level Period\nRates Vary By:\n- Attained Age\n- Risk Class\n- Sex",
             "classes": [
               "Super Preferred",
               "Preferred",
@@ -5977,7 +6011,7 @@
       {
         "id": "{{site}}.oo-professional.firm-member-eligibility",
         "key": "{{site}}.oo-professional.firm-member-eligibility",
-        "sourceReference": "Main!R48; user decision October 21, 2026: collect firm-member count on Coverage for ABE Professional Overhead and require 1\u20135",
+        "sourceReference": "Main!R48; user decision October 21, 2026: collect firm-member count on Coverage for ABE Professional Overhead and require 1–5",
         "position": 0,
         "scope": "site",
         "siteKey": "{{site}}",
@@ -7529,6 +7563,90 @@
         "kind": "planCode",
         "definition": {
           "primary": "303"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.reviewed-identifier.gNumber",
+        "key": "{{site}}.di-ltd-plus.reviewed-identifier.gNumber",
+        "sourceReference": "Main!E44",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-ltd-plus",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-29900-0"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.reviewed-identifier.planCode",
+        "key": "{{site}}.di-ltd-plus.reviewed-identifier.planCode",
+        "sourceReference": "Main!G44",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-ltd-plus",
+        "kind": "planCode",
+        "definition": {
+          "primary": "601-b"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd.reviewed-identifier.gNumber",
+        "key": "{{site}}.di-ltd.reviewed-identifier.gNumber",
+        "sourceReference": "Main!E45",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-ltd",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-29901-0"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd.reviewed-identifier.planCode",
+        "key": "{{site}}.di-ltd.reviewed-identifier.planCode",
+        "sourceReference": "Main!G45",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-ltd",
+        "kind": "planCode",
+        "definition": {
+          "primary": "601-a"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-mtd.reviewed-identifier.gNumber",
+        "key": "{{site}}.di-mtd.reviewed-identifier.gNumber",
+        "sourceReference": "Main!E46",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-mtd",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-29902-0"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-mtd.reviewed-identifier.planCode",
+        "key": "{{site}}.di-mtd.reviewed-identifier.planCode",
+        "sourceReference": "Main!G46",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-mtd",
+        "kind": "planCode",
+        "definition": {
+          "primary": "401"
         },
         "position": 0
       }

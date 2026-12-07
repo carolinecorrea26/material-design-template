@@ -1,6 +1,6 @@
 import { freshStartLibraryData } from '../domain/freshStartLibraryData';
 import { freshStartSource, withFreshStartCatalog } from '../domain/freshStartCatalog';
-import { compileApplicationSiteIdentities } from '../domain/requirementApplicationCatalog.mjs';
+import { compileEnrolledSiteIdentities } from '../domain/requirementApplicationCatalog.mjs';
 import { canonicalSiteKey, normalizeSiteReferences } from '../domain/siteIdentity.mjs';
 import { portalLibraryData } from "../domain/portalLibraryScope";
 import { readSharedCatalog, type CatalogScope } from '../persistence/sharedCatalog';
@@ -9,6 +9,8 @@ import type { DatabaseSchema } from "../persistence/types";
 import type { AnalyticsTag } from "../domain/analytics";
 import { mockRequest } from "../mock/client";
 import { portalDatabaseEnabled } from './portalClient';
+import { resolveCompiledEffectiveSite } from '../domain/effectiveSite';
+import { projectSiteRequirements } from '../domain/siteRequirements';
 
 export type LibraryCatalog = CatalogScope & { revision: string; data: Pick<DatabaseSchema, SnapshotTable>; analyticsTags: AnalyticsTag[] };
 const catalogTables = [...new Set(normalizedSnapshotTables)];
@@ -43,14 +45,14 @@ export async function readLibraryCatalog(siteKey: string): Promise<LibraryCatalo
 /** Identity controls only need enrolled Sites and their hosting Associations. */
 export function readLibraryIdentities() {
   return pendingIdentities ??= (async () => {
-    const { data, siteScope } = !portalDatabaseEnabled && import.meta.env.VITE_MOCK_PLATFORM_ENABLED
+    const useMock = !portalDatabaseEnabled && import.meta.env.VITE_MOCK_PLATFORM_ENABLED;
+    const { data, siteScope } = useMock
       ? await mockRequest<CatalogScope & { data: Pick<DatabaseSchema, typeof identityTables[number]> }>('/library/catalog', { siteKey: 'all', tables: identityTables, includeAnalytics: false })
       : await readSharedCatalog();
     const identity = { sites: data.sites, associationEntities: data.associationEntities };
     validateSnapshotData(identity, identityTables);
-    const source = freshStartSource();
-    const enrolled = compileApplicationSiteIdentities(identity, source, undefined, siteScope?.map(canonicalSiteKey) ?? identity.sites.map(site => site.key));
-    return { ...enrolled, sites: enrolled.sites.filter(site => Object.hasOwn(source.fields.sites, site.key)) };
+    const scope = siteScope ?? (useMock ? identity.sites.map(site => site.key) : undefined);
+    return compileEnrolledSiteIdentities(identity, freshStartSource(), scope?.map(canonicalSiteKey));
   })().finally(() => { pendingIdentities = undefined; });
 }
 
@@ -71,4 +73,10 @@ export function compileLibraryCatalog(catalog: LibraryCatalog, siteKey: string):
 
 export function isProjectedLibraryCatalog(catalog: LibraryCatalog): boolean {
   return projectedCatalogs.has(catalog);
+}
+
+/** Read the Sites in the compiled Library scope for requirement inspection. */
+export function projectLibrarySites({ data }: LibraryCatalog, siteKey: string) {
+  return data.sites.filter(site => site.status === 'active' && !site.deletedAt && (siteKey === 'all' || site.key === siteKey))
+    .map(site => projectSiteRequirements(data, resolveCompiledEffectiveSite(data, site.key)));
 }

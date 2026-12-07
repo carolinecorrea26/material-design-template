@@ -1,5 +1,39 @@
 {
-  "products": {},
+  "products": {
+    "li-group-term": {
+      "groupPolicySitus": "IL"
+    },
+    "li-10yr": {
+      "groupPolicySitus": "IL"
+    },
+    "li-20yr": {
+      "groupPolicySitus": "IL"
+    },
+    "li-50plus": {
+      "groupPolicySitus": "IL"
+    },
+    "li-add": {
+      "groupPolicySitus": "IL"
+    },
+    "di-ltd": {
+      "groupPolicySitus": "IL"
+    },
+    "di-ltd-plus": {
+      "groupPolicySitus": "IL"
+    },
+    "di-short-term": {
+      "groupPolicySitus": "IL"
+    },
+    "sh-critical-illness": {
+      "groupPolicySitus": "IL"
+    },
+    "oo-professional": {
+      "groupPolicySitus": "IL"
+    },
+    "sh-hospital-income": {
+      "groupPolicySitus": "IL"
+    }
+  },
   "catalog": {
     "configurationValues": [
       {
@@ -428,22 +462,6 @@
         "position": 0
       },
       {
-        "id": "{{site}}.li-term.provisional-rate-outcome",
-        "key": "{{site}}.li-term.provisional-rate-outcome",
-        "sourceReference": "docs/step3-provisional-decisions.md",
-        "scope": "site",
-        "hostingAssociationKey": null,
-        "siteKey": "{{site}}",
-        "configurationKey": "template.li-term.provisional-rate-outcome",
-        "value": {
-          "status": "unavailable",
-          "reason": "Authoritative base premiums are not supplied",
-          "provisional": true,
-          "revisit": true
-        },
-        "position": 0
-      },
-      {
         "id": "{{site}}.li-10yr.provisional-rate-outcome",
         "key": "{{site}}.li-10yr.provisional-rate-outcome",
         "sourceReference": "docs/step3-provisional-decisions.md",
@@ -634,266 +652,6 @@
           "coverageQuoteEnabled": true
         },
         "position": 0
-      },
-      {
-        "id": "{{site}}.li-term.selection-policy",
-        "key": "{{site}}.li-term.selection-policy",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
-        "position": 0,
-        "scope": "site",
-        "siteKey": "{{site}}",
-        "hostingAssociationKey": null,
-        "configurationKey": "template.li-term.selection-policy",
-        "value": {
-          "version": 1,
-          "modes": [
-            "new",
-            "increase"
-          ],
-          "amountMeaning": "resulting-total",
-          "existingPolicyRequired": true,
-          "riderOnlyApplicants": [],
-          "riders": [],
-          "childSchedule": null,
-          "skipPaymentForExisting": false,
-          "skipPaymentForChildOnly": false,
-          "healthForRiderOnly": false,
-          "provisional": true,
-          "revisit": [
-            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
-            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
-            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
-            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
-          ]
-        }
-      },
-      {
-        "id": "{{site}}.li-term.journey-policy",
-        "key": "{{site}}.li-term.journey-policy",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
-        "position": 0,
-        "scope": "site",
-        "siteKey": "{{site}}",
-        "hostingAssociationKey": null,
-        "configurationKey": "template.li-term.journey-policy",
-        "value": {
-          "underwritingByApplicant": {
-            "member": "NA"
-          },
-          "version": 1,
-          "applicants": [
-            "member"
-          ],
-          "associationChoices": [],
-          "defaultUnderwritingPathway": "FUW",
-          "membershipRequired": true,
-          "ageBasis": "age-last-birthday-on-application-date",
-          "payment": {
-            "collection": "required",
-            "defaultMethod": "bill-me",
-            "defaultFrequency": "semiannual",
-            "frequencyLocked": false,
-            "synchronizeAcrossProducts": true,
-            "methods": [
-              {
-                "method": "bank-account",
-                "frequencies": [
-                  "monthly",
-                  "quarterly",
-                  "semiannual"
-                ]
-              },
-              {
-                "method": "bill-me",
-                "frequencies": [
-                  "monthly",
-                  "quarterly",
-                  "semiannual"
-                ]
-              }
-            ]
-          },
-          "billing": {
-            "annualFactors": {
-              "annual": 1,
-              "semiannual": 0.5,
-              "quarterly": 0.25,
-              "monthly": 0.08333333333333333
-            },
-            "feePerCollection": {
-              "bank-account": 0,
-              "credit-card": 0,
-              "bill-me": 0
-            },
-            "annualCredit": 0,
-            "currency": "USD"
-          },
-          "dependentElections": [],
-          "questions": [
-            {
-              "applicantKey": "member",
-              "modes": [
-                "new"
-              ],
-              "healthPage": "health-tele",
-              "financialFields": [],
-              "tobaccoFields": [
-                "smoker",
-                "tobacco-last-used",
-                "tobacco-products"
-              ],
-              "attestationKey": "{{site}}.li-term.member.new.attestation",
-              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
-            },
-            {
-              "applicantKey": "member",
-              "modes": [
-                "increase"
-              ],
-              "healthPage": "health-tele",
-              "financialFields": [],
-              "tobaccoFields": [
-                "smoker",
-                "tobacco-last-used",
-                "tobacco-products"
-              ],
-              "attestationKey": "{{site}}.li-term.member.increase.attestation",
-              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
-            }
-          ],
-          "mappings": [
-            {
-              "when": {
-                "applicantKey": "member",
-                "mode": "new"
-              },
-              "identifiers": {
-                "gNumber": {
-                  "display": "G-14884-8",
-                  "rating": "G-14884-0",
-                  "issue": "G-14884-0",
-                  "xml": "G-14884-0",
-                  "pdf": "G-14884-0",
-                  "portalDummy": "G-14884-8"
-                },
-                "planCode": {
-                  "display": "100",
-                  "rating": "100",
-                  "issue": "100",
-                  "xml": "100",
-                  "pdf": "100",
-                  "portalDummy": null
-                }
-              },
-              "riderCodes": {}
-            },
-            {
-              "when": {
-                "applicantKey": "member",
-                "mode": "increase"
-              },
-              "identifiers": {
-                "gNumber": {
-                  "display": "G-14884-8",
-                  "rating": "G-14884-0",
-                  "issue": "G-14884-0",
-                  "xml": "G-14884-0",
-                  "pdf": "G-14884-0",
-                  "portalDummy": "G-14884-8"
-                },
-                "planCode": {
-                  "display": "100",
-                  "rating": "100",
-                  "issue": "100",
-                  "xml": "100",
-                  "pdf": "100",
-                  "portalDummy": null
-                }
-              },
-              "riderCodes": {}
-            }
-          ],
-          "provisional": true,
-          "revisit": [
-            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
-            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
-            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
-            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
-            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
-          ]
-        }
-      },
-      {
-        "id": "{{site}}.li-term.journey-residency",
-        "key": "{{site}}.li-term.journey-residency",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
-        "position": 0,
-        "scope": "site",
-        "siteKey": "{{site}}",
-        "hostingAssociationKey": null,
-        "configurationKey": "template.li-term.journey-residency",
-        "value": {
-          "version": 1,
-          "allowedJurisdictions": [
-            "US-AL",
-            "US-AK",
-            "US-AZ",
-            "US-AR",
-            "US-CA",
-            "US-CO",
-            "US-CT",
-            "US-DE",
-            "US-DC",
-            "US-FL",
-            "US-GA",
-            "US-HI",
-            "US-ID",
-            "US-IL",
-            "US-IN",
-            "US-IA",
-            "US-KS",
-            "US-KY",
-            "US-LA",
-            "US-ME",
-            "US-MD",
-            "US-MA",
-            "US-MI",
-            "US-MN",
-            "US-MS",
-            "US-MO",
-            "US-MT",
-            "US-NE",
-            "US-NV",
-            "US-NH",
-            "US-NJ",
-            "US-NM",
-            "US-NY",
-            "US-NC",
-            "US-ND",
-            "US-OH",
-            "US-OK",
-            "US-OR",
-            "US-PA",
-            "US-RI",
-            "US-SC",
-            "US-SD",
-            "US-TN",
-            "US-TX",
-            "US-UT",
-            "US-VT",
-            "US-VA",
-            "US-WA",
-            "US-WV",
-            "US-WI",
-            "US-WY"
-          ],
-          "excludeActiveMilitary": false,
-          "provisional": true,
-          "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
-            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
-          ]
-        }
       },
       {
         "id": "{{site}}.li-10yr.selection-policy",
@@ -1304,7 +1062,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -1718,7 +1476,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -2054,7 +1812,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -2380,7 +2138,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -2939,7 +2697,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -3253,7 +3011,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -3626,7 +3384,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -3940,7 +3698,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -4256,7 +4014,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -4583,7 +4341,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -4999,7 +4757,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ]
         }
@@ -5019,66 +4777,6 @@
           "provisional": false,
           "reason": "Captured aggregate rules are required",
           "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\""
-        }
-      },
-      {
-        "id": "{{site}}.li-term.rate-modifier-policy",
-        "key": "{{site}}.li-term.rate-modifier-policy",
-        "sourceReference": "docs/archive/step3-review-and-rating.md",
-        "position": 0,
-        "scope": "site",
-        "siteKey": "{{site}}",
-        "hostingAssociationKey": null,
-        "configurationKey": "template.li-term.rate-modifier-policy",
-        "value": {
-          "version": 1,
-          "rules": [],
-          "provisional": true,
-          "revisit": [
-            "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
-          ]
-        }
-      },
-      {
-        "id": "{{site}}.li-term.rate-input-policy",
-        "key": "{{site}}.li-term.rate-input-policy",
-        "sourceReference": "docs/archive/step3-review-and-rating.md",
-        "position": 0,
-        "scope": "site",
-        "siteKey": "{{site}}",
-        "hostingAssociationKey": null,
-        "configurationKey": "template.li-term.rate-input-policy",
-        "value": {
-          "version": 1,
-          "rateClass": {
-            "sourceReferences": [
-              "Main!AO197",
-              "Main!AP197",
-              "Main!AR197"
-            ],
-            "sourceText": "NA\nNA\nNA",
-            "classes": [
-              "Prototype default"
-            ],
-            "selection": "single",
-            "provisional": true,
-            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
-          },
-          "dimensions": {
-            "amount": "required",
-            "applicant": "required",
-            "age": "provisional",
-            "jurisdiction": "provisional",
-            "gender": "provisional",
-            "tobacco": "ignored",
-            "rateClass": "required"
-          },
-          "sourceReferences": [
-            "Main!AO197",
-            "Main!AP197",
-            "Main!AR197"
-          ],
-          "authority": "provisional"
         }
       },
       {
@@ -5888,20 +5586,6 @@
         }
       },
       {
-        "id": "ownership.{{site}}.li-term.rider-set",
-        "key": "ownership.{{site}}.li-term.rider-set",
-        "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
-        "scope": "site",
-        "siteKey": "{{site}}",
-        "hostingAssociationKey": null,
-        "position": 0,
-        "configurationKey": "template.li-term.rider-set",
-        "value": {
-          "version": 2,
-          "source": "productRiders"
-        }
-      },
-      {
         "id": "ownership.{{site}}.oo-professional.rider-set",
         "key": "ownership.{{site}}.oo-professional.rider-set",
         "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
@@ -5991,9 +5675,9 @@
         "id": "{{site}}--li-term--product",
         "siteId": "{{siteId}}",
         "productKey": "li-term",
-        "enabled": true,
+        "enabled": false,
         "key": "{{site}}.li-term",
-        "sourceReference": "prototype:siteProducts/avma.li-term"
+        "sourceReference": "Main!D197:H197; user decision December 4, 2026 to keep standard AVMA Basic Protection Package planned"
       },
       {
         "id": "{{site}}--li-10yr--product",
@@ -6085,15 +5769,6 @@
       }
     ],
     "siteProductApplicants": [
-      {
-        "id": "{{site}}.li-term.member",
-        "key": "{{site}}.li-term.member",
-        "siteKey": "{{site}}",
-        "productKey": "li-term",
-        "applicantKey": "member",
-        "position": 0,
-        "sourceReference": "prototype:siteProductApplicants/avma.li-term.member"
-      },
       {
         "id": "{{site}}.li-group-term.member",
         "key": "{{site}}.li-group-term.member",
@@ -6303,16 +5978,6 @@
       }
     ],
     "productApplicantEligibility": [
-      {
-        "id": "{{site}}.li-term.member",
-        "key": "{{site}}.li-term.member",
-        "sourceReference": "prototype:avma.li-term",
-        "productKey": "li-term",
-        "applicantTypeKey": "member",
-        "siteKey": "{{site}}",
-        "eligible": true,
-        "conditionKey": null
-      },
       {
         "id": "{{site}}.li-group-term.member",
         "key": "{{site}}.li-group-term.member",
@@ -6795,19 +6460,6 @@
     ],
     "productAmountRules": [
       {
-        "id": "{{site}}.li-term.amount.2",
-        "key": "{{site}}.li-term.amount.2",
-        "sourceReference": "prototype:avma.li-term.amount.2",
-        "productKey": "li-term",
-        "applicantTypeKey": "member",
-        "applicantClass": null,
-        "amountPatternKey": "{{site}}.li-term.amount.2",
-        "conditionKey": null,
-        "hostingAssociationKey": null,
-        "siteKey": "{{site}}",
-        "position": 2
-      },
-      {
         "id": "{{site}}.li-group-term.amount.0",
         "key": "{{site}}.li-group-term.amount.0",
         "sourceReference": "prototype:avma.li-group-term.amount.0",
@@ -7247,6 +6899,174 @@
           "primary": "305"
         },
         "position": 0
+      },
+      {
+        "id": "{{site}}.li-add.reviewed-identifier.gNumber",
+        "key": "{{site}}.li-add.reviewed-identifier.gNumber",
+        "sourceReference": "Main!E191",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "li-add",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-10"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-add.reviewed-identifier.planCode",
+        "key": "{{site}}.li-add.reviewed-identifier.planCode",
+        "sourceReference": "Main!G191",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "li-add",
+        "kind": "planCode",
+        "definition": {
+          "primary": "999"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd.reviewed-identifier.gNumber",
+        "key": "{{site}}.di-ltd.reviewed-identifier.gNumber",
+        "sourceReference": "Main!E192",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-ltd",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-11"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd.reviewed-identifier.planCode",
+        "key": "{{site}}.di-ltd.reviewed-identifier.planCode",
+        "sourceReference": "Main!G192",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-ltd",
+        "kind": "planCode",
+        "definition": {
+          "primary": "601-a"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.reviewed-identifier.gNumber",
+        "key": "{{site}}.di-ltd-plus.reviewed-identifier.gNumber",
+        "sourceReference": "Main!E193",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-ltd-plus",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-14"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd-plus.reviewed-identifier.planCode",
+        "key": "{{site}}.di-ltd-plus.reviewed-identifier.planCode",
+        "sourceReference": "Main!G193",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-ltd-plus",
+        "kind": "planCode",
+        "definition": {
+          "primary": "601-b"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-short-term.reviewed-identifier.gNumber",
+        "key": "{{site}}.di-short-term.reviewed-identifier.gNumber",
+        "sourceReference": "Main!E194",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-short-term",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-12"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-short-term.reviewed-identifier.planCode",
+        "key": "{{site}}.di-short-term.reviewed-identifier.planCode",
+        "sourceReference": "Main!G194",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-short-term",
+        "kind": "planCode",
+        "definition": {
+          "primary": "401"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.oo-professional.reviewed-identifier.gNumber",
+        "key": "{{site}}.oo-professional.reviewed-identifier.gNumber",
+        "sourceReference": "Main!E196",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "oo-professional",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-13"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.oo-professional.reviewed-identifier.planCode",
+        "key": "{{site}}.oo-professional.reviewed-identifier.planCode",
+        "sourceReference": "Main!G196",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "oo-professional",
+        "kind": "planCode",
+        "definition": {
+          "primary": "603"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.reviewed-identifier.gNumber",
+        "key": "{{site}}.sh-hospital-income.reviewed-identifier.gNumber",
+        "sourceReference": "Main!E198",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "sh-hospital-income",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-14884-9"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.sh-hospital-income.reviewed-identifier.planCode",
+        "key": "{{site}}.sh-hospital-income.reviewed-identifier.planCode",
+        "sourceReference": "Main!G198",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "sh-hospital-income",
+        "kind": "planCode",
+        "definition": {
+          "primary": "303"
+        },
+        "position": 0
       }
     ],
     "productRiders": [
@@ -7324,21 +7144,6 @@
         "id": "{{site}}.di-ltd.benefit-amount.member.pattern",
         "key": "{{site}}.di-ltd.benefit-amount.member.pattern",
         "sourceReference": "Main!H192; Main!I192; Main!J192; Disability!A29; Disability!D29; Disability!F29; Disability!G29",
-        "patternKey": "coverage-amount-options",
-        "amountType": "range",
-        "minimum": null,
-        "maximum": null,
-        "increment": null,
-        "formula": null,
-        "baseProductKey": null,
-        "baseApplicantKey": null,
-        "baseApplicantClass": null,
-        "multiplier": null
-      },
-      {
-        "id": "{{site}}.li-term.amount.1",
-        "key": "{{site}}.li-term.amount.1",
-        "sourceReference": "prototype:{{site}}.li-term.amount.1",
         "patternKey": "coverage-amount-options",
         "amountType": "range",
         "minimum": null,
@@ -7429,21 +7234,6 @@
         "id": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.pattern",
         "key": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.pattern",
         "sourceReference": "Main!I198",
-        "patternKey": "coverage-amount-options",
-        "amountType": "range",
-        "minimum": null,
-        "maximum": null,
-        "increment": null,
-        "formula": null,
-        "baseProductKey": null,
-        "baseApplicantKey": null,
-        "baseApplicantClass": null,
-        "multiplier": null
-      },
-      {
-        "id": "{{site}}.li-term.amount.0",
-        "key": "{{site}}.li-term.amount.0",
-        "sourceReference": "prototype:{{site}}.li-term.amount.0",
         "patternKey": "coverage-amount-options",
         "amountType": "range",
         "minimum": null,
@@ -7564,21 +7354,6 @@
         "id": "{{site}}.di-short-term.benefit-amount.member.pattern",
         "key": "{{site}}.di-short-term.benefit-amount.member.pattern",
         "sourceReference": "Main!H194; Main!I194; Main!J194; Disability!A32; Disability!D32; Disability!F32",
-        "patternKey": "coverage-amount-options",
-        "amountType": "range",
-        "minimum": null,
-        "maximum": null,
-        "increment": null,
-        "formula": null,
-        "baseProductKey": null,
-        "baseApplicantKey": null,
-        "baseApplicantClass": null,
-        "multiplier": null
-      },
-      {
-        "id": "{{site}}.li-term.amount.2",
-        "key": "{{site}}.li-term.amount.2",
-        "sourceReference": "prototype:{{site}}.li-term.amount.2",
         "patternKey": "coverage-amount-options",
         "amountType": "range",
         "minimum": null,
@@ -7735,17 +7510,6 @@
         "position": 0
       },
       {
-        "id": "{{site}}.li-term.amount.1.0",
-        "key": "{{site}}.li-term.amount.1.0",
-        "sourceReference": "prototype:{{site}}.li-term.amount.1",
-        "amountPatternKey": "{{site}}.li-term.amount.1",
-        "minimum": 5000,
-        "maximum": 50000,
-        "increment": 5000,
-        "conditionKey": null,
-        "position": 0
-      },
-      {
         "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.band",
         "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.band",
         "sourceReference": "Main!I191",
@@ -7808,17 +7572,6 @@
         "minimum": 100,
         "maximum": 400,
         "increment": 50,
-        "conditionKey": null,
-        "position": 0
-      },
-      {
-        "id": "{{site}}.li-term.amount.0.0",
-        "key": "{{site}}.li-term.amount.0.0",
-        "sourceReference": "prototype:{{site}}.li-term.amount.0",
-        "amountPatternKey": "{{site}}.li-term.amount.0",
-        "minimum": 10000,
-        "maximum": 250000,
-        "increment": 10000,
         "conditionKey": null,
         "position": 0
       },
@@ -7907,17 +7660,6 @@
         "minimum": 200,
         "maximum": 5000,
         "increment": 100,
-        "conditionKey": null,
-        "position": 0
-      },
-      {
-        "id": "{{site}}.li-term.amount.2.0",
-        "key": "{{site}}.li-term.amount.2.0",
-        "sourceReference": "prototype:{{site}}.li-term.amount.2",
-        "amountPatternKey": "{{site}}.li-term.amount.2",
-        "minimum": 25000,
-        "maximum": 250000,
-        "increment": 10000,
         "conditionKey": null,
         "position": 0
       },
@@ -8188,5 +7930,14 @@
         "sourceReference": "prototype:sitePolicies/avma"
       }
     ]
-  }
+  },
+  "plannedRequirements": [
+    {
+      "id": "avma-standard-basic-protection-package",
+      "name": "Standard AVMA Basic Protection Package",
+      "status": "planned",
+      "source": "Main!D197:T197; Main!AB197:AG197; Main!AM197:AT197; Read & Sign!B69:C69; user decision December 4, 2026",
+      "statement": "Offer the member package under Disability Income. It combines decreasing Term Life, AD&D and Rabies Prophylaxis with no separate benefit election. The member must be age 17–69, work at least 20 hours per week and apply for or already hold at least $1,000 of Disability Income coverage. Member ID is optional and SSN is required. Collect Beneficiary information and the Jet Issue tobacco question. Default to semiannual Direct Bill, allow Direct Bill or bank account and monthly, quarterly or semiannual frequencies, and apply the chosen payment terms across products. The package includes AD&D for purposes of the New York fraud notice. The workbook records Illinois situs, plan 100, group G-14884-0 and portal dummy G-14884-8. Its single rate across ages is a production rating reference. Confirm the shared package enrollment assignment before activation."
+    }
+  ]
 }

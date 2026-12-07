@@ -21,7 +21,7 @@ it('keeps the global palette separate from saved client colors and shows every S
     expect(container.textContent).toContain('Global palette');
     const table = container.querySelector('table')!;
     expect(table.querySelectorAll('tbody tr')).toHaveLength(catalog.data.sites.length);
-    for (const siteKey of ['waepa', 'waepa-gi']) {
+    for (const siteKey of ['waepa', 'waepagi']) {
       const row = table.querySelector(`[data-site="${siteKey}"]`)!;
       expect(row.textContent).toContain('#002c85');
       expect(row.textContent).toContain('#f1b435');

@@ -118,7 +118,8 @@ import { createSeedDatabase } from "../persistence/seed";
 import { applyStep1BusinessDecisions } from "./step1BusinessDecisions";
 import { deriveAssociationContexts } from '../persistence/associationStructure';
 import type { DatabaseSchema, Scope } from "../persistence/types";
-import { hostingAssociations, siteEntities, tpaEntities } from "../data/registry";
+import { detachedSiteRepository } from "../repositories/staticSiteAdapter";
+import { canonicalSiteKey } from "../domain/siteIdentity.mjs";
 import { associationEntities, siteAssociationEntities } from "../data/associations";
 import { pages } from "../config/pages";
 import { pageSections } from "../config/pageSections/pageSections";
@@ -142,15 +143,34 @@ import { flowGateDefinitions } from "../config/flowGates";
 import { identity, leaves, jsonValue, globalScope, clientScope, siteScope, scopeKey, pathKey, merge } from "./values";
 import type { ClientConfigurationDefaults } from "../domain/organizations";
 
+const { hostingAssociations, tpaEntities } = detachedSiteRepository;
+
 const html = (node: ReactNode) => renderToStaticMarkup(createElement(MemoryRouter, {}, node));
 const row = <T,>(key: string, definition: T, position = 0) => ({ ...identity(key), definition, position });
 export const migrationSiteKeys = activeMigrationSiteKeys;
+const archivedSiteKeys = new Map(migrationSiteKeys.map(key => [canonicalSiteKey(key), key] as const));
+const archivedSiteKey = (key: string) => archivedSiteKeys.get(key) ?? key;
+const archivedSiteScope = (key: string) => siteScope(archivedSiteKey(key));
+const siteEntities = detachedSiteRepository.siteEntities.map(site => ({ ...site, id: archivedSiteKey(site.id) }));
+
+function archivedSiteAssignment<T extends { id: string; siteId: string | null }>(row: T): T {
+  if (row.siteId === null) return row;
+  const siteId = archivedSiteKey(row.siteId);
+  const prefix = `${row.siteId}--`;
+  return { ...row, siteId, id: row.id.startsWith(prefix) ? `${siteId}--${row.id.slice(prefix.length)}` : row.id };
+}
 
 export function createMigrationDatabase(): DatabaseSchema {
   const db = createSeedDatabase();
+  // Replay with the Site identities from the archived scope. The local seed
+  // and enrolled Sites retain their current keys.
+  db.sites = db.sites.map(site => ({ ...site, id: archivedSiteKey(site.id), key: archivedSiteKey(site.key) }));
+  db.siteConfigurations = db.siteConfigurations.map(archivedSiteAssignment);
+  db.applications = db.applications.map(archivedSiteAssignment);
+  db.changeItems = db.changeItems.map(archivedSiteAssignment);
   db.organizationProfiles = tpaEntities.map(({ id, ...definition }, position) => ({ ...row(id, definition, position), organizationKey: id }));
   db.associations = associationEntities.map(({ id, hostingAssociationId, ...definition }, position) => ({ ...row(id, definition, position), hostingAssociationKey: hostingAssociationId }));
-  db.siteAssociations = siteAssociationEntities.map(({ id, siteId, associationId, enabled }, position) => ({ ...identity(id), siteKey: siteId, associationKey: associationId, enabled, position }));
+  db.siteAssociations = siteAssociationEntities.map(archivedSiteAssignment).map(({ id, siteId, associationId, enabled }, position) => ({ ...identity(id), siteKey: siteId, associationKey: associationId, enabled, position }));
   db.sitePolicies = siteEntities.map(({ id, associationSelection, associationBranding }) => ({ ...row(id, { associationSelection, associationBranding }), siteKey: id }));
   db.components = componentCatalog.map(({ id, ...definition }, position) => ({ ...row(id, { ...definition, storybookPath: `?path=/story/${definition.storyId}` }, position), providedBy: null, sourceReference: definition.source }));
   db.pages = pages.map((page, position) => row(page.id, { ...page, healthGate: HEALTH_PAGE_IDS.includes(page.id) }, position));
@@ -159,7 +179,7 @@ export function createMigrationDatabase(): DatabaseSchema {
   db.pageFields = Object.entries(pageFieldOrder).flatMap(([pageKey, fields]) => fields.map((fieldKey, position) => ({ ...identity(`${pageKey}.${fieldKey}`), pageKey, fieldKey, position })));
   db.validationRules = db.fields.map(({ key, definition }) => ({ ...row(`${key}.validation`, { required: definition.required, format: definition.format, inputType: definition.inputType }), fieldKey: key }));
   db.siteFieldConfigurations = siteFieldOverrides.flatMap((override, position) => {
-    const scopes = override.scope === "global" ? [globalScope] : override.scope === "client" ? (override.clientIds ?? []).map(clientScope) : (override.siteIds ?? []).map(siteScope);
+    const scopes = override.scope === "global" ? [globalScope] : override.scope === "client" ? (override.clientIds ?? []).map(clientScope) : (override.siteIds ?? []).map(archivedSiteScope);
     return scopes.map((scope) => ({ ...identity(`${scopeKey(scope)}.${override.pageId}.${override.fieldId}.override`), ...scope, pageKey: override.pageId, fieldKey: override.fieldId, position, include: override.include ?? null, hidden: override.hidden ?? null, values: override.values ?? {} }));
   });
   db.coverageCategories = coverageCategories.map(({ id, label, ...rest }, position) => row(id, { label, ...("shortLabel" in rest ? { shortLabel: rest.shortLabel } : {}), iconKey: id }, position));
@@ -178,7 +198,7 @@ export function createMigrationDatabase(): DatabaseSchema {
   db.rules = siteRules.map(({ scope, siteIds, clientIds, conditionIds, ...definition }, position) => {
     (conditionIds ?? []).forEach((conditionKey, index) => db.ruleConditions.push({ ...identity(`${definition.id}.${conditionKey}`), ruleKey: definition.id, conditionKey, position: index }));
     db.ruleActions.push({ ...row(`${definition.id}.behavior`, { kind: "documented-behavior" as const, description: definition.behavior, source: definition.ref }), ruleKey: definition.id });
-    const scopes = scope === "site" ? (siteIds ?? []).map(siteScope) : scope === "client" ? (clientIds ?? []).map(clientScope) : [globalScope];
+    const scopes = scope === "site" ? (siteIds ?? []).map(archivedSiteScope) : scope === "client" ? (clientIds ?? []).map(clientScope) : [globalScope];
     scopes.forEach((assignment) => db.ruleAssignments.push({ ...identity(`${definition.id}.${scopeKey(assignment)}`), ...assignment, ruleKey: definition.id, position }));
     return row(definition.id, definition, position);
   });
@@ -248,7 +268,7 @@ export function createMigrationDatabase(): DatabaseSchema {
   policyValue(["coveragePolicy", "questionRequirements"], coverageQuestionRequirements, globalScope);
   for (const category of coverageCategories) policyValue(["coveragePolicy", "aggregateNotes", category.id], categoryMaxAggregateNotes[category.id] ?? null, globalScope);
   for (const [siteKey, overrides] of Object.entries(siteMaxAggregateNoteOverrides)) {
-    for (const [category, note] of Object.entries(overrides ?? {})) policyValue(["coveragePolicy", "aggregateNotes", category], note, siteScope(siteKey));
+    for (const [category, note] of Object.entries(overrides ?? {})) policyValue(["coveragePolicy", "aggregateNotes", category], note, archivedSiteScope(siteKey));
   }
   function addContent(content: unknown, scope: Scope) {
     leaves(content).forEach(({ path, value }, position) => {
@@ -258,7 +278,7 @@ export function createMigrationDatabase(): DatabaseSchema {
     });
   }
   addContent(Object.fromEntries(Object.entries(defaults).map(([key, value]) => [key.replace(/Defaults$/, ""), value])), globalScope);
-  Object.entries(siteContentOverrides).forEach(([site, content]) => addContent(content, siteScope(site)));
+  for (const [site, content] of Object.entries(siteContentOverrides)) addContent(content, archivedSiteScope(site));
   const emailTypes = ["autosave", "receipt", "resume-magic-link", "pending-reminder", "purge-reminder", "advisor-sent-for-signature", "advisor-sent-to-applicant", "advisor-pending-reminder", "advisor-edit-request", "advisor-application-complete"];
   db.emailTemplates = emailTypes.map((key, position) => row(key, { rendererKey: key, source: "src/utils/mockEmail.ts" }, position));
   for (const key of ["footer.termsOfUseContent", "footer.privacyNoticeContent"]) {
@@ -437,5 +457,9 @@ export function createReviewedMigrationDatabase(): DatabaseSchema {
   applyAbeCirQuestionnaireAdoption(db);
   // Later adoption passes add catalog records after the initial review pass.
   db.rules.forEach(rule => { rule.definition.organization = organizeRule(rule.definition); });
-  return deriveAssociationContexts(jsonValue(db) as unknown as DatabaseSchema);
+  const reviewed = deriveAssociationContexts(jsonValue(db) as unknown as DatabaseSchema);
+  for (const association of reviewed.associationEntities) {
+    if (association.displayId === undefined) Object.assign(association, libraryMetadata('associationEntities', association.key, `prototype:associationEntities/${association.key}`));
+  }
+  return reviewed;
 }

@@ -45,7 +45,7 @@ export function resolveEffectiveBranding({
 
 export function resolveBranding(
   clientBranding: ClientBranding,
-  site: Site,
+  site: Pick<Site, "brandingOverride" | "associationBranding">,
   association?: Association,
 ): ClientBranding {
   const siteBranding = { ...clientBranding, ...site.brandingOverride };
@@ -92,7 +92,7 @@ export function resolveSiteCoverage(siteId: SiteId) {
 }
 
 export function resolveSiteFields(siteId: SiteId) {
-  return resolveClientFields(resolveSite(siteId).effective);
+  return resolveClientFields(resolveSite(siteId).effective, siteId);
 }
 
 export function resolveSiteConfigurations(siteId: SiteId) {

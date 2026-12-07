@@ -1,5 +1,21 @@
 {
   "products": {},
+  "plannedRequirements": [
+    {
+      "id": "csea-standard-product-identifiers",
+      "name": "Standard CSEA product identifiers and source program",
+      "status": "planned",
+      "source": "Main!B246:G247; Main!AB246; Beneficiary Note!A6:C6",
+      "statement": "Record authoritative Standard CSEA Disability and standalone AD&D G-numbers and plan codes when supplied. The current Disability mapping borrows the row labeled CSEA GI, and standalone AD&D has prototype-only identifiers."
+    },
+    {
+      "id": "csea-program-benefits-and-forms",
+      "name": "CSEA program-specific benefit and form assignments",
+      "status": "planned",
+      "source": "Main!L246; Main!R246:AA247; Disability!A45:H45",
+      "statement": "Confirm which Disability program the source schedule, no-medical flags and application form describe. Reconcile the included accident benefit, occupation classes and form/output rules against that program before making production assignments."
+    }
+  ],
   "catalog": {
     "configurationValues": [
       {
@@ -122,7 +138,7 @@
         "value": {
           "version": 1,
           "kind": "html-table",
-          "title": "CSEA Group Accidental Death and Dismemberment \u2014 Office / Clerical rates",
+          "title": "CSEA Group Accidental Death and Dismemberment — Office / Clerical rates",
           "columns": [
             "Principal sum",
             "Bi-weekly rate"
@@ -272,19 +288,19 @@
         "value": {
           "version": 1,
           "kind": "html-table",
-          "title": "CSEA Disability Income \u2014 Office / Clerical rates",
+          "title": "CSEA Disability Income — Office / Clerical rates",
           "columns": [
             "Annual salary",
             "Monthly benefit",
             "Age <30",
-            "Age 30\u201339",
-            "Age 40\u201349",
-            "Age 50\u201359",
-            "Age 60\u201364**"
+            "Age 30–39",
+            "Age 40–49",
+            "Age 50–59",
+            "Age 60–64**"
           ],
           "rows": [
             [
-              "$22,000\u2013$25,999",
+              "$22,000–$25,999",
               "$1,000",
               "$15.49",
               "$19.34",
@@ -293,7 +309,7 @@
               "$39.41"
             ],
             [
-              "$26,000\u2013$27,499",
+              "$26,000–$27,499",
               "$1,200",
               "$18.53",
               "$23.15",
@@ -302,7 +318,7 @@
               "$47.21"
             ],
             [
-              "$27,500\u2013$29,999",
+              "$27,500–$29,999",
               "$1,300",
               "$20.06",
               "$25.06",
@@ -311,7 +327,7 @@
               "$51.11"
             ],
             [
-              "$30,000\u2013$32,499",
+              "$30,000–$32,499",
               "$1,400",
               "$21.58",
               "$26.96",
@@ -320,7 +336,7 @@
               "$55.01"
             ],
             [
-              "$35,000\u2013$37,499",
+              "$35,000–$37,499",
               "$1,600",
               "$24.63",
               "$30.78",
@@ -329,7 +345,7 @@
               "$62.81"
             ],
             [
-              "$35,000\u2013$37,499",
+              "$35,000–$37,499",
               "$1,700",
               "$26.15",
               "$32.68",
@@ -338,7 +354,7 @@
               "$66.71"
             ],
             [
-              "$37,500\u2013$39,999",
+              "$37,500–$39,999",
               "$1,800",
               "$27.68",
               "$34.59",
@@ -347,7 +363,7 @@
               "$70.61"
             ],
             [
-              "$40,000\u2013$42,499",
+              "$40,000–$42,499",
               "$1,900",
               "$29.20",
               "$36.50",
@@ -356,7 +372,7 @@
               "$74.51"
             ],
             [
-              "$42,500\u2013$44,999",
+              "$42,500–$44,999",
               "$2,000",
               "$30.73",
               "$38.41",
@@ -369,7 +385,7 @@
             "Rates current as of April 2025. All rates include $5,000 Basic AD&D Coverage.",
             "Office or clerical work: 0-day Accident / 7-day Sickness waiting period; benefits payable up to 12 months. Pregnancy has a 7-day waiting period.",
             "Rates are based on attained age on the first day of an insurance period and increase at a new age bracket. Notify Pearl Insurance of a job classification change immediately, within 90 days.",
-            "The supplied table repeats the $35,000\u2013$37,499 salary band for $1,600 and $1,700 benefits; retained as supplied pending clarification. The source does not explain the ** marker or the collection frequency of the DI rate columns. No premium is calculated from this reference table.",
+            "The supplied table repeats the $35,000–$37,499 salary band for $1,600 and $1,700 benefits; retained as supplied pending clarification. The source does not explain the ** marker or the collection frequency of the DI rate columns. No premium is calculated from this reference table.",
             "Rates and benefits may change for an entire class. Refer to the policy brochure for eligibility, benefits, exclusions, limitations and termination provisions. Underwritten by New York Life, Policy Form GMR."
           ],
           "sources": [
@@ -540,10 +556,9 @@
           ],
           "provisional": true,
           "revisit": [
-            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
             "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
             "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
-            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "The current product skips online collection. Reconcile Disability payroll output after the Standard program identifiers are confirmed.",
             "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
           ]
         }
@@ -905,10 +920,9 @@
           ],
           "provisional": true,
           "revisit": [
-            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
             "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
             "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
-            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "The current product skips online collection. Reconcile Disability payroll output after the Standard program identifiers are confirmed.",
             "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
           ]
         }
@@ -1716,9 +1730,9 @@
         "key": "{{site}}.feature-online-payment",
         "siteKey": "{{site}}",
         "featureKey": "feature-online-payment",
-        "enabled": true,
+        "enabled": false,
         "position": 14,
-        "sourceReference": "prototype:siteFeatures/csea.feature-online-payment"
+        "sourceReference": "Main!AE246; matching no-collection assignments for the active CSEA product journeys"
       },
       {
         "id": "{{site}}.feature-online-beneficiary",

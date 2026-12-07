@@ -360,7 +360,7 @@ export const urlParametersAdditional: UrlParameterAdditionalEntry[] = [
       "isitrust",
       "nso",
       "waepa",
-      "waepa-gi",
+      "waepagi",
     ],
     newBehavior: [
       "Selects the active Site. The Site resolves its owning Client and effective configuration; a valid value is stored for subsequent navigation during the session.",
@@ -389,7 +389,7 @@ export const urlParametersAdditional: UrlParameterAdditionalEntry[] = [
       "Backward-compatible alias that maps a legacy client configuration ID to its Site ID. A valid value remains supported for existing prototype links.",
     ],
     notes:
-      "Deprecated as the primary identity in favor of site. The waepa value maps to waepa and waepagi maps to waepa-gi. If neither site nor client is valid, the stored Site is used, then demo.",
+      "Deprecated as the primary identity in favor of site. The waepa value maps to waepa and waepagi maps to waepagi. If neither site nor client is valid, the stored Site is used, then demo.",
     sourceRefs: [
       "src/data/activeSite.ts",
       "src/data/registry.ts",

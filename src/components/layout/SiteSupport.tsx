@@ -6,7 +6,7 @@ import PhoneRounded from '@mui/icons-material/PhoneRounded';
 import EmailRounded from '@mui/icons-material/EmailRounded';
 import LanguageRounded from '@mui/icons-material/LanguageRounded';
 import { useTheme } from '@mui/material/styles';
-import { buildContent } from '../../content';
+import { buildContent, type SiteContent } from '../../content';
 import { resolveSiteId } from '../../data/activeSite';
 import { resolveSiteSupportContact, resolveApplicationSupportReference, supportPhoneHref, supportWebsiteHref, type SiteSupportContact } from '../../data/siteSupport';
 import { supportReference } from '../../domain/recoveryIncident';
@@ -15,9 +15,10 @@ import { emailAlertPresentation, emailAlertTitleStyle } from '../../utils/emailA
 import type { SiteId } from '../../domain/sites';
 
 /** Shared support content and MUI presentation for pages and email previews. */
-export default function SiteSupport({ siteId = resolveSiteId(), contact = resolveSiteSupportContact(siteId), reference, applicationId, confirmationId, presentation = 'page' }: ApplicationSupportIds & {
+export default function SiteSupport({ siteId = resolveSiteId(), contact = resolveSiteSupportContact(siteId), copy = buildContent(siteId).shared.support, reference, applicationId, confirmationId, presentation = 'page' }: ApplicationSupportIds & {
   siteId?: SiteId;
   contact?: SiteSupportContact;
+  copy?: SiteContent['shared']['support'];
   reference?: string;
   presentation?: 'page' | 'email';
 }) {
@@ -25,7 +26,6 @@ export default function SiteSupport({ siteId = resolveSiteId(), contact = resolv
   const theme = useTheme();
   const { palette } = theme;
   const emailPresentation = presentation === 'email' ? emailAlertPresentation(theme, 'info') : undefined;
-  const copy = buildContent(siteId).shared.support;
   const applicationReference = resolveApplicationSupportReference(siteId, { applicationId, confirmationId });
   const safeReference = applicationReference?.id ?? supportReference(reference);
   const emailSubject = safeReference ? `?subject=${encodeURIComponent(copy.emailSubject.replace('{{reference}}', safeReference))}` : '';

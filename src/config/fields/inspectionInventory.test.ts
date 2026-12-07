@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { getGlobalFieldInventory, getSiteFieldInventory, getFieldPlacements, selectFieldInventory } from "./inspectionInventory";
-import { siteEntities, getEffectiveSiteConfig } from "../../data/registry";
+import { getEffectiveSiteConfig } from "../../data/registry";
+import { detachedSiteRepository } from "../../repositories/staticSiteAdapter";
 import { getClientCoverages } from "../client/getActiveClientCoverages";
 import { getClientPageRequirement } from "../client/getClientPageRequirement";
 import { coverageUnlocksPage } from "../flowGates";
@@ -10,6 +11,8 @@ import { createAnswerFields as siAnswers } from "./healthSiFields";
 import { createAnswerFields as diAnswers, QUESTIONS } from "./healthDiFields";
 import { pageFieldOrder } from "./pageFieldOrder";
 import { writeFileSync } from "node:fs";
+
+const { siteEntities } = detachedSiteRepository;
 
 describe("implemented field inventory", () => {
   const global = getGlobalFieldInventory();

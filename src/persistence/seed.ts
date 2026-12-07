@@ -3,10 +3,11 @@ import { emptyLibrary } from "./emptyLibrary";
 import { deriveAssociationContexts } from './associationStructure';
 import { associationEntities as associationDefinitions, siteAssociationEntities as associationLinks } from '../data/associations';
 import { portalChanges, portalReleases, applicationRecords, siteBuilderDrafts } from "../admin/domain";
-import { hostingAssociations, getClientAliasForSite, siteCoverageEntities, siteEntities, tpaEntities } from "../data";
+import { detachedSiteRepository } from "../repositories/staticSiteAdapter";
 import type { AnalyticsMeasurement, ApplicationStatus, DatabaseSchema, Json } from "./types";
 
 const createdAt = "2026-09-01T12:00:00.000Z";
+const { hostingAssociations, getClientAliasForSite, siteCoverageEntities, siteEntities, tpaEntities } = detachedSiteRepository;
 const updatedAt = (date?: string) => `${date ?? "2026-09-01"}T12:00:00.000Z`;
 
 export function createSeedDatabase(): DatabaseSchema {

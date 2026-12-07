@@ -19,7 +19,7 @@ async function moduleFor(entry) {
   return import(`data:text/javascript;base64,${Buffer.from(chunk.code).toString('base64')}`);
 }
 const { resolveEffectiveSite } = await moduleFor('src/domain/effectiveSite.ts');
-const { buildPrototypeAmounts, buildPrototypeRiders } = await moduleFor('src/domain/prototypeProductProjection.ts');
+const { projectCoverageAmounts, projectCoverageRiders } = await moduleFor('src/domain/coverageProductProjection.ts');
 const { activeSiteMigrationScope } = await moduleFor('src/migration/activeSiteScope.ts');
 const businessSiteKeys = new Set(activeSiteMigrationScope.sites.filter(site => site.mcrRequired).map(site => site.key));
 const activeRows = db.sites.filter(site => site.status === 'active' && !site.deletedAt);
@@ -67,8 +67,8 @@ for (const siteRow of activeRows.filter(site => businessSiteKeys.has(site.key)))
     }),
   });
   for (const product of site.configuration.products) {
-    const normalized = buildPrototypeAmounts({ ...product, benefitPolicies: [] });
-    const effective = buildPrototypeAmounts(product);
+    const normalized = projectCoverageAmounts({ ...product, benefitPolicies: [] });
+    const effective = projectCoverageAmounts(product);
     const legacy = site.configuration.configurations.find(row => row.key === `coverages.coverageAmounts.${product.productKey}`) ?? null;
     if (legacy && !Array.isArray(legacy.value)) throw new Error(`Unparsed compatibility amount copy: ${siteRow.key}/${product.productKey}`);
     const markers = site.configuration.configurations.filter(row => {
@@ -84,7 +84,7 @@ for (const siteRow of activeRows.filter(site => businessSiteKeys.has(site.key)))
         normalizedSources: product.amounts,
         normalizedVsEffective: compareAmounts(normalized, effective),
         legacyVsEffective: legacy ? compareAmounts(legacy.value, effective) : null },
-      riders: { ownership: product.riderOwnership, effective: buildPrototypeRiders(product),
+      riders: { ownership: product.riderOwnership, effective: projectCoverageRiders(product),
         selectionPolicies: product.selectionPolicies.map(policy => ({ ...policy, storedValues: db.configurationValues.filter(value => policy.provenance.some(source => source.table === 'configurationValues' && source.key === value.key)) })),
         markerCopies: markers.filter(marker => Array.isArray(marker.value)),
         relationalMarkers: markers.filter(marker => marker.value?.version === 2 && marker.value?.source === 'productRiders'),

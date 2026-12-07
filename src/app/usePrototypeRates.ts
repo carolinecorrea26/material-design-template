@@ -2,7 +2,7 @@ import { rateDisplayFromQuote, scaleRateDisplay, type RateDisplayState } from '.
 import { resolveRatePresentation } from '../domain/ratePresentation';
 import { currentMembershipLookup } from "../domain/membershipLookup";
 import { useEffect, useState } from 'react';
-import { getPrototypeLibrary } from '../domain/prototypeLibrary';
+import { getPrototypeLibrary, type PrototypeLibrary } from '../domain/prototypeLibrary';
 import { monthsPerPayment, selectedRiderCharges, syntheticRatingService } from '../domain/pricing';
 import { quoteCandidateWithMock } from '../domain/mockRating';
 import { resolveCoverageJourneyPolicy } from '../domain/coverageJourneyPolicy';
@@ -18,8 +18,7 @@ function riderCharges(library: NonNullable<ReturnType<typeof getPrototypeLibrary
   return product ? selectedRiderCharges(product, applicant, amount, values.coverageRiders as Record<string, boolean> | undefined, values.coverageRiderAmounts as Record<string, number> | undefined).map(({ amount, premiumFactor }) => ({ amount, premiumFactor })) : [];
 }
 
-export function prototypeRateRequest(productKey: string, applicant: CoverageApplicantId, amount: number, values: Record<string, unknown>, frequency: PaymentFrequency | 'selected') {
-  const library = getPrototypeLibrary();
+export function prototypeRateRequest(productKey: string, applicant: CoverageApplicantId, amount: number, values: Record<string, unknown>, frequency: PaymentFrequency | 'selected', library = getPrototypeLibrary()) {
   if (!library) return null;
   const policy = resolveCoverageJourneyPolicy(library.site, productKey);
   const prefix = applicant === 'member' ? '' : `${applicant}-`;
@@ -49,20 +48,20 @@ export function prototypeRateRequest(productKey: string, applicant: CoverageAppl
   return { productKey, riders: riderCharges(library, productKey, applicant, amount, values), facts: { amount, applicant, age: applicationApplicantFacts(applicantValues, applicant).ageYears, jurisdiction, gender: applicantValues[`${prefix}gender`], tobacco: values[`${prefix}smoker`], tobaccoLastUsed: values[`${prefix}tobacco-last-used`], membership, waitingPeriod: scoped('coverageWaitingPeriods'), benefitPeriod: scoped('coverageMaxBenefitPeriods'), association, riders: Object.entries(values.coverageRiders as Record<string, boolean> ?? {}).filter(([key, selected]) => selected && key.startsWith(`${productKey}:`) && key.endsWith(`:${applicant}`)).map(([key]) => key.split(':')[1]) }, payment, displayFrequency };
 }
 /** Key every response to all rate inputs. A stale response can never price a new election. */
-export function usePrototypeRates(requests: Array<{ productKey: string; applicant: CoverageApplicantId; amount: number }>, values: Record<string, unknown>, frequency: PaymentFrequency | 'selected', purpose: 'coverage' | 'quote-tool') {
-  const library = getPrototypeLibrary();
+export function usePrototypeRates(requests: Array<{ productKey: string; applicant: CoverageApplicantId; amount: number }>, values: Record<string, unknown>, frequency: PaymentFrequency | 'selected', purpose: 'coverage' | 'quote-tool', previewLibrary?: PrototypeLibrary) {
+  const library = previewLibrary ?? getPrototypeLibrary();
   const [refresh, setRefresh] = useState(0);
   useEffect(() => { if (!library) return; const timer = window.setInterval(() => setRefresh(value => value + 1), 5 * 60 * 1000); return () => window.clearInterval(timer); }, [library]);
   const rows = requests.flatMap(r => {
-    const request = prototypeRateRequest(r.productKey, r.applicant, r.amount, values, frequency);
+    const request = prototypeRateRequest(r.productKey, r.applicant, r.amount, values, frequency, library);
     return request ? [{ key: `${r.productKey}:${r.applicant}`, request }] : [];
   });
   const serialized = JSON.stringify(rows);
-  const [result, setResult] = useState<{ generation: number; inputs: string; displays: Record<string, { display: RateDisplayState; frequency: PaymentFrequency }> } | null>(null);
+  const [result, setResult] = useState<{ library: PrototypeLibrary; generation: number; inputs: string; displays: Record<string, { display: RateDisplayState; frequency: PaymentFrequency }> } | null>(null);
   useEffect(() => {
     if (!library) return;
     let current = true;
-    const ratingService = portalDatabaseEnabled || library.revision.startsWith('draft:builder:') ? syntheticRatingService(library.products) : candidateMockRatingService;
+    const ratingService = previewLibrary || portalDatabaseEnabled || library.revision.startsWith('draft:builder:') ? syntheticRatingService(library.products) : candidateMockRatingService;
     const rows = JSON.parse(serialized) as Array<{ key: string; request: NonNullable<ReturnType<typeof prototypeRateRequest>> }>;
     void Promise.all(rows.map(async row => {
       const presentation = resolveRatePresentation(library.site, row.request.productKey, typeof row.request.facts.association === 'string' ? row.request.facts.association : undefined);
@@ -77,12 +76,12 @@ export function usePrototypeRates(requests: Array<{ productKey: string; applican
         } catch { display = { status: 'unavailable', reason: 'technical' }; }
       }
       return [row.key, { display, frequency: row.request.displayFrequency }] as const;
-    })).then(displays => { if (current) setResult({ generation: refresh, inputs: serialized, displays: Object.fromEntries(displays) }); });
+    })).then(displays => { if (current) setResult({ library, generation: refresh, inputs: serialized, displays: Object.fromEntries(displays) }); });
     return () => { current = false; };
-  }, [serialized, library, purpose, refresh]);
+  }, [serialized, library, purpose, refresh, previewLibrary]);
   const display = (key: string): RateDisplayState => {
-    if (result?.inputs === serialized && result.generation === refresh) return result.displays[key]?.display ?? { status: 'needs-information' };
-    const previous = result?.displays[key];
+    if (result?.library === library && result?.inputs === serialized && result.generation === refresh) return result.displays[key]?.display ?? { status: 'needs-information' };
+    const previous = result?.library === library ? result?.displays[key] : undefined;
     const requestedFrequency = rows.find(row => row.key === key)?.request.displayFrequency;
     return { status: 'loading', ...(previous?.display.status === 'available' && previous.frequency === requestedFrequency ? { previousAmount: previous.display.amount } : {}) };
   };

@@ -15,7 +15,7 @@ export type ActiveAssociationResolution = {
 
 /** Pure selection logic. Browser/form adapters provide the context values. */
 export function resolveAssociationSelection(
-  site: Site,
+  site: Pick<Site, "associationSelection" | "hostingAssociationId">,
   enabledAssociations: Association[],
   context: AssociationSelectionContext = {},
 ): ActiveAssociationResolution {

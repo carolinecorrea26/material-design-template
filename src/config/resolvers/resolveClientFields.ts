@@ -9,7 +9,7 @@ import {
   type FieldRow,
 } from "../../content/docs/fieldRows";
 import { getResolvedFieldResolutionsForSite } from "../fields/resolvedFieldRegistry";
-import { getSiteIdForClientAlias } from "../../data";
+import { detachedSiteRepository } from "../../repositories/staticSiteAdapter";
 import { getPageTitle } from "../pages";
 import type { ResolutionStatus } from "./types";
 import { getSiteDetailsPageOrder } from "./resolveClientPages";
@@ -36,14 +36,12 @@ export type ResolvedFieldPage = {
 export function resolveClientFieldsForPage(
   pageId: PageId,
   client: ClientConfig,
+  siteId = detachedSiteRepository.getSiteIdForClientAlias(client.id) ?? 'demo',
 ): ResolvedField[] {
   const baseRows = getPageFieldRows(pageId).filter(
     (r) => !isClientSpecificField(r.fieldId),
   );
-  const resolutions = getResolvedFieldResolutionsForSite(
-    pageId,
-    getSiteIdForClientAlias(client.id),
-  );
+  const resolutions = getResolvedFieldResolutionsForSite(pageId, siteId);
 
   if (resolutions.length === 0) {
     return baseRows
@@ -76,11 +74,11 @@ export function resolveClientFieldsForPage(
 }
 
 /** Resolves fields for every page in the form flow that has user-interactive fields. */
-export function resolveClientFields(client: ClientConfig): ResolvedFieldPage[] {
+export function resolveClientFields(client: ClientConfig, siteId = detachedSiteRepository.getSiteIdForClientAlias(client.id) ?? 'demo'): ResolvedFieldPage[] {
   const result: ResolvedFieldPage[] = [];
   for (const pageId of getSiteDetailsPageOrder()) {
     if (pagesWithNoFields.has(pageId)) continue;
-    const fields = resolveClientFieldsForPage(pageId, client);
+    const fields = resolveClientFieldsForPage(pageId, client, siteId);
     if (fields.length > 0) {
       result.push({ pageId, pageTitle: getPageTitle(pageId), fields });
     }

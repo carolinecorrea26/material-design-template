@@ -3,19 +3,11 @@ import { clients as legacyClients } from "../config/clients";
 import { resolveClientCoverage } from "../config/resolvers";
 import { buildContent } from "../content";
 import {
-  hostingAssociations,
-  siteEntities,
   getHostingAssociationForSite,
   getSite,
-  getClientAliasForSite,
-  getSiteIdForClientAlias,
   getSitesForHostingAssociation,
-  getHostingAssociationsForTpa,
-  getSitesForTpa,
   getTpa,
   getTpaForAssociation,
-  tpaEntities,
-  validateTpaIntegrity,
   resolveSite,
   resolveSiteCoverage,
   resolveEffectiveBranding,
@@ -27,6 +19,8 @@ import {
   resolveSiteEmailConfiguration,
   resolveSiteId,
 } from ".";
+import { detachedSiteRepository } from "../repositories/staticSiteAdapter";
+const { hostingAssociations, siteEntities, getClientAliasForSite, getSiteIdForClientAlias, getHostingAssociationsForTpa, getSitesForTpa, tpaEntities, validateTpaIntegrity } = detachedSiteRepository;
 
 describe("normalized Client → Site model", () => {
   beforeEach(() => {
@@ -36,13 +30,13 @@ describe("normalized Client → Site model", () => {
 
   it("allows one client to own multiple sites with mixed template modes", () => {
     const sites = getSitesForHostingAssociation("waepa");
-    expect(sites.map((site) => site.id)).toEqual(["waepa", "waepa-gi"]);
+    expect(sites.map((site) => site.id)).toEqual(["waepa", "waepagi"]);
     expect(sites.map((site) => site.templateType)).toEqual(["multi", "single"]);
   });
 
   it("resolves Site → Client", () => {
-    expect(getHostingAssociationForSite("waepa-gi")?.id).toBe("waepa");
-    expect(getSite("waepa-gi")?.hostingAssociationId).toBe("waepa");
+    expect(getHostingAssociationForSite("waepagi")?.id).toBe("waepa");
+    expect(getSite("waepagi")?.hostingAssociationId).toBe("waepa");
   });
 
   it("configures CSEA as a single-page Site", () => {
@@ -52,7 +46,7 @@ describe("normalized Client → Site model", () => {
 
   it("inherits client defaults and lets site overrides win", () => {
     const standard = resolveSite("waepa");
-    const gi = resolveSite("waepa-gi");
+    const gi = resolveSite("waepagi");
 
     expect(standard.effective.support).toEqual(gi.effective.support);
     expect(standard.effective.branding.name).toBe(gi.effective.branding.name);
@@ -96,18 +90,18 @@ describe("normalized Client → Site model", () => {
 
   it("keeps both WAEPA runtime experiences equivalent through the site resolver", () => {
     expect(resolveSite("waepa").effective).toEqual(legacyClients.waepa);
-    expect(resolveSite("waepa-gi").effective).toEqual(legacyClients.waepagi);
+    expect(resolveSite("waepagi").effective).toEqual(legacyClients.waepagi);
     expect(resolveSiteCoverage("waepa")).toEqual(
       resolveClientCoverage(legacyClients.waepa),
     );
-    expect(resolveSiteCoverage("waepa-gi")).toEqual(
+    expect(resolveSiteCoverage("waepagi")).toEqual(
       resolveClientCoverage(legacyClients.waepagi),
     );
   });
 
   it("maps legacy ?client= URLs and explicit ?site= URLs to an active site", () => {
     window.history.replaceState(null, "", "/?client=waepagi");
-    expect(resolveSiteId()).toBe("waepa-gi");
+    expect(resolveSiteId()).toBe("waepagi");
 
     window.history.replaceState(null, "", "/?site=waepa&client=waepa");
     expect(resolveSiteId()).toBe("waepa");
@@ -130,7 +124,7 @@ describe("normalized TPA → Client → Site model", () => {
     expect(getHostingAssociationsForTpa(tpa.id).map((client) => client.id)).toEqual(["waepa"]);
     expect(getSitesForTpa(tpa.id).map((site) => site.id)).toEqual([
       "waepa",
-      "waepa-gi",
+      "waepagi",
     ]);
   });
 

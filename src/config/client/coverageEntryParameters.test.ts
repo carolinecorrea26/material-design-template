@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
+import { installPrototypeLibrary, resolvePrototypeLibrary, validatePrototypeEnvelope } from '../../domain/prototypeLibrary';
 import { activeCoverageCategoryRestriction, coverageCategoryParameter } from './coverageCategoryScope';
 import { activeCoverageApplicantRestriction } from './coverageApplicantScope';
 import { activeFeaturedProduct, activeFirstCoverageCategory, captureCoverageAmountParameters, capturedCoverageEntryScope, restoreCoverageEntryScope, withCapturedCoverageEntryScope } from './coverageProductScope';
@@ -9,8 +9,10 @@ import { getCoverageAmountControl, orderCoveragePresentation } from '../../domai
 import { coveragePreselection } from '../../domain/coveragePreselection';
 import { coverageEntryRedirect, normalizeInitialApplicationEntry, normalizeInitialCoverageEntry } from '../../app/coverageEntryNavigation';
 import { resolveCoverageJourneyPolicy, resolveSubmissionMapping } from '../../domain/coverageJourneyPolicy';
+import { effectiveSiteSnapshotTables } from '../../persistence/catalogTables';
+import type { SharedCatalog } from '../../persistence/sharedCatalog';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as SharedCatalog;
 const library = resolvePrototypeLibrary(catalog.data, 'asce', 'test:url-contract');
 const term = library.products.find(product => product.id === 'li-term')!;
 const di = library.products.find(product => product.id === 'di-ltd')!;
@@ -22,6 +24,46 @@ function enter(query: string) {
   captureCoverageAmountParameters('asce');
   return products;
 }
+
+it('uses the reviewed ASCE Life identifiers for URL matching and older saved catalogs', () => {
+  const plans = [
+    ['li-term', 'G-10500-1', '101'],
+    ['li-10yr', 'G-29137-0', '102'],
+    ['li-20yr', 'G-29253-0', '121'],
+  ] as const;
+  const lifeProducts = new Set<string>(plans.map(([product]) => product));
+  const identifiers = catalog.data.productIdentifiers.filter(row => row.siteKey === 'asce' && lifeProducts.has(row.productKey));
+  expect(identifiers.map(row => row.key).sort()).toEqual(plans.flatMap(([product]) => [
+    `asce.${product}.reviewed-identifier.gNumber`, `asce.${product}.reviewed-identifier.planCode`,
+  ]).sort());
+  const snapshot = Object.fromEntries(effectiveSiteSnapshotTables.map(table => [table, catalog.data[table]]));
+  const legacyIdentifiers = catalog.data.productIdentifiers.map(row => {
+    if (!identifiers.includes(row)) return row;
+    const key = `client:asce.${row.productKey}.${row.kind}`;
+    return { ...row, id: key, key, sourceReference: `prototype:productIdentifiers/${key}` };
+  });
+  const reopened = validatePrototypeEnvelope({
+    mode: 'mock',
+    revision: 'saved-asce-identifiers',
+    payload: { formatVersion: 1, siteKey: 'asce', baseRevision: `local:v1:sha256:${'0'.repeat(64)}`, editVersion: 0,
+      data: { ...snapshot, productIdentifiers: legacyIdentifiers } },
+  }, 'asce', ['asce']);
+  for (const [product, gNumber, planCode] of plans) {
+    expect(enter(`category=li&prods=${gNumber.toLowerCase()}`).map(row => row.id)).toEqual([product]);
+    const saved = withCapturedCoverageEntryScope('asce', {
+      coverageSelections: [product], coverageAmounts: { [`${product}:member`]: 100000 },
+    });
+    enter('category=di');
+    window.history.replaceState(null, '', '/coverage?site=asce');
+    restoreCoverageEntryScope('asce', (saved as Record<string, unknown>).coverageEntryScope);
+    expect(getEntryScopedCoverages(reopened)).toMatchObject([{ id: product, gNumber: { primary: gNumber }, planCode: { primary: planCode } }]);
+    expect(saved).toMatchObject({ coverageSelections: [product], coverageAmounts: { [`${product}:member`]: 100000 } });
+    const effective = reopened.site.configuration.products.find(row => row.productKey === product)!;
+    expect(effective.identifiers.filter(row => row.value.siteKey === 'asce').map(row => row.key).sort()).toEqual([
+      `asce.${product}.reviewed-identifier.gNumber`, `asce.${product}.reviewed-identifier.planCode`,
+    ]);
+  }
+});
 
 it('uses categories as the same category/product/applicant restriction without expanding Site assignments', () => {
   const products = enter(`categories=li,di&prods=${term.gNumber!.primary},${di.gNumber!.primary}&applicant=member`);

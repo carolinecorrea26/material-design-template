@@ -79,7 +79,7 @@ it('renders Membership controls from supplied fields without a qualifying member
 function HomeSections() {
   const content = useComponentContent();
   return <>
-    <HomeHero content={content} client={demoClient} effectiveBranding={demoClient.branding} variant="default" isSingleTemplate={false} onApply={() => {}} onOpenQuote={() => {}} />
+    <HomeHero content={content} effectiveBranding={demoClient.branding} variant="default" isSingleTemplate={false} onApply={() => {}} onOpenQuote={() => {}} />
     <HomeCoverageSection content={content} branding={fixture.client.branding} coverageOptions={{ coverages: [product], coverageConfig: demoClient.coverages }} />
     <AssociationIntroduction content={{ ...content, home: { ...content.home, clientSection: { tagline: 'Example introduction', paragraphs: ['Example paragraph'] } } }} effectiveBranding={demoClient.branding} />
     <UnderwriterCredentials content={content} /><HowApplyingWorksPanel variant="page" presentation="static" />
@@ -87,7 +87,7 @@ function HomeSections() {
 }
 it('renders Home sections with explicit content and products', () => {
   const html = render(<HomeSections />);
-  for (const text of ['Get an instant quote', 'Example Term Life', 'Example introduction', fixture.content.home.howApplyingWorks.title]) expect(html).toContain(text);
+  for (const text of [fixture.content.home.quoteSection.title, 'Example Term Life', 'Example introduction', fixture.content.home.howApplyingWorks.title]) expect(html).toContain(text);
 });
 it('renders Coverage questions, cards, prices and summaries from supplied state', () => {
   const html = render(<Form>{props => <>

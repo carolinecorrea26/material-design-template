@@ -1,7 +1,8 @@
 import products from '../../requirements/global/products.json';
 import { mockRequest } from '../mock/client';
 import { getPrototypeLibrary } from '../domain/prototypeLibrary';
-import { canonicalSiteKey, formerSiteKeys, normalizeSiteReferences } from '../domain/siteIdentity.mjs';
+import { canonicalSiteKey, normalizeSiteReferences } from '../domain/siteIdentity.mjs';
+import { readSiteSessionStorage as readSiteStorage, clearSiteSessionStorage as clearSiteStorage } from '../data/siteSessionStorage';
 import { isApplicationSessionExpired } from '../app/applicationTimeout';
 import { applicationStateChanged, type ApplicationWorkflowStage } from '../domain/applicationLifecycle.mjs';
 import { portalDatabaseEnabled, portalPageInspection, portalRequest } from './portalClient';
@@ -29,12 +30,6 @@ export type ApplicationSavePage = 'membership' | 'coverage' | 'review';
 export const resumeMfaParameter = products.catalog.urlParameters.find(row => row.parameter === 'mfaSessionId')!.parameter;
 const previewPrefix = () => typeof window !== 'undefined' && window.location.pathname.includes('/admin-center/tutorial-preview/') ? 'tutorial-preview:' : '';
 const handleKey = (siteKey: string) => `${previewPrefix()}${portalDatabaseEnabled ? 'portal-db:' : ''}applicantSave:${siteKey}`;
-const storageKeys = (keyFor: (site: string) => string, site: string) =>
-  [site, ...formerSiteKeys(site)].map(keyFor);
-const readSiteStorage = (keyFor: (site: string) => string, site: string) =>
-  storageKeys(keyFor, site).map(key => sessionStorage.getItem(key)).find(value => value !== null) ?? null;
-const clearSiteStorage = (keyFor: (site: string) => string, site: string) =>
-  storageKeys(keyFor, site).forEach(key => sessionStorage.removeItem(key));
 
 export function readSavedApplication(siteKey: string): SavedApplication | null {
   try {

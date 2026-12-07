@@ -6,6 +6,7 @@ import { withFreshStartCatalog } from './freshStartCatalog';
 import { isAmountCapPolicy } from './amountCapPolicy';
 import type { ClientSupportContact } from './configuration';
 import { isSiteLogo } from './siteLogo';
+import { isSiteKey } from './siteIdentity.mjs';
 import { isValidZipOrPostalCode } from '../utils/zipToStateProvince';
 import { effectiveSiteSnapshotTables } from '../persistence/catalogTables';
 
@@ -77,7 +78,7 @@ export function siteBuildIdentityIssue(identity: SiteBuildIdentity, step: 'tpa' 
 }
 /** Copy scoped rows and their references; shared Library definitions retain their identity. */
 export function createSiteBuild(source: LibraryDraft, identity: SiteBuildIdentity): LibraryDraft {
-  if (!/^[a-z][a-z0-9-]{2,79}$/.test(identity.siteKey) || !identity.organizationKey || !identity.hostingAssociationKey || !identity.siteName.trim() || !identity.associationName.trim() || !identity.organizationName.trim()) throw new Error('Enter site, TPA and association names and a unique lowercase site key.');
+  if (!isSiteKey(identity.siteKey) || !identity.organizationKey || !identity.hostingAssociationKey || !identity.siteName.trim() || !identity.associationName.trim() || !identity.organizationName.trim()) throw new Error('Enter site, TPA and association names and a unique lowercase site key.');
   if (identity.newOrganization && !identity.newAssociation) throw new Error('A new TPA requires its first Association.');
   const identityIssue = siteBuildIdentityIssue(identity, 'tpa') ?? siteBuildIdentityIssue(identity, 'association');
   if (identityIssue) throw new Error(identityIssue);
@@ -205,4 +206,4 @@ export function createSiteBuild(source: LibraryDraft, identity: SiteBuildIdentit
 }
 
 /** Opaque generated IDs are independent of user-facing names and acronyms. */
-export function newBuildKey(kind: 'site' | 'association' | 'tpa') { return `${kind}-${crypto.randomUUID()}`; }
+export function newBuildKey(kind: 'association' | 'tpa') { return `${kind}-${crypto.randomUUID()}`; }

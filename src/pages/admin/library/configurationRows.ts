@@ -2,7 +2,7 @@ import { freshStartSource } from "../../../domain/freshStartCatalog";
 import { compileLibraryCatalog, type LibraryCatalog } from '../../../services/libraryCatalogService';
 import { resolveCompiledEffectiveSite, type EffectiveSite } from '../../../domain/effectiveSite';
 import { configurationOwner, configurationPath, flagOwner, primaryConfigurationDefinitions, type LibraryOwner } from '../../../domain/libraryOwnership';
-import { defaultDetail, humanize, labelledDetail, readableValue } from './libraryRecordColumns';
+import { defaultDetail, humanize, isLibraryConfigurationValue, labelledDetail, readableValue } from './libraryRecordColumns';
 import { libraryApplicantLabel } from './libraryApplicants';
 import { isPageParticipationPath } from '../../../domain/pageParticipation';
 import { coverageConfigurationDefinitions, coveragePolicyConfigurationDefinitions } from '../../../domain/requirementCoveragePolicy';
@@ -65,7 +65,9 @@ export function configurationRows(catalog: LibraryCatalog, siteKey: string): Con
   const rows: ConfigurationInspectionRow[] = primaryConfigurationDefinitions(data.configurationDefinitions)
     .filter(row => {
       const path = configurationPath(row);
-      return (row.definition.path || row.definition.target || assigned.has(row.key)) && !dedicatedPaths.has(path) && !path.startsWith('coverages.categorySectionLabels.') &&
+      const values = site ? [effective.get(row.key)] : (assigned.get(row.key)?.map(record => record.value) ?? [undefined]);
+      return values.some(value => isLibraryConfigurationValue(row, value)) &&
+        (row.definition.path || row.definition.target || assigned.has(row.key)) && !dedicatedPaths.has(path) && !path.startsWith('coverages.categorySectionLabels.') &&
         (!configuredPaths.has(path) || assigned.has(row.key)) &&
         row.definition.target?.kind !== 'site-page-participation' && !isPageParticipationPath(path.split('.'));
     }).map(row => {
@@ -108,7 +110,8 @@ export function configurationRows(catalog: LibraryCatalog, siteKey: string): Con
   rows.unshift({ key: 'site.templateType', name: labels.applicationTemplate, description: 'Select the application layout.', group: 'Application layout',
     values: [site && site.templateType !== formTemplate.default ? site.templateType : '', defaultDetail(readableValue(formTemplate.default)), ...(!site ? sites.filter(current => current.templateType !== formTemplate.default).map(current => labelledDetail(current.name, current.templateType)) : [])].filter(Boolean).join('\n'),
     options: formTemplate.options!.join('\n'), scope: labels.globalTemplate, usedIn: 'Application layout and page previews', source: 'requirements/global/configurations/presentation.json#form-template; effective-Site Home configuration', owner: 'configurations', referenceKey: 'site.templateType' });
-  for (const flag of data.flagDefinitions.filter(row => flagOwner(row.persistence) === 'configurations')) {
+  // Rate presentation owns the effective PRASE setting.
+  for (const flag of data.flagDefinitions.filter(row => flagOwner(row.persistence) === 'configurations' && row.key !== 'site.product-rates-in-prase')) {
     const assignments = data.flagAssignments.filter(row => row.flagKey === flag.key && (!site || (!row.siteKey || row.siteKey === siteKey) && (!row.hostingAssociationKey || row.hostingAssociationKey === resolved?.hostingAssociationKey)));
     rows.push({ key: flag.key, name: flag.name, description: flag.description, group: 'Site switches', values: assignments.map(row => labelledDetail(scopeName(row.siteKey ?? row.hostingAssociationKey), readableValue(row.value))).join('\n\n') || labels.notConfigured, options: readableValue(flag.allowedValues ?? (flag.valueType === 'boolean' ? [true, false] : null)), scope: flag.level, usedIn: 'Applicant portal', source: flag.sourceReference ?? 'Source not recorded', owner: 'configurations', referenceKey: flag.key });
   }
@@ -124,7 +127,7 @@ export function configurationRows(catalog: LibraryCatalog, siteKey: string): Con
     rows.push({ key: `requirements:${current.key}:${assignment.configuration}:${assignment.product}:${assignment.applicants.join('-')}${band}`,
       name: definition.name, description: `${productName(assignment.product, effectiveSite)}${band}`,
       group: 'Coverage requirements', values: assignment.applicants.map(applicant => `${applicantLabel(applicant)}:\n${readableValue(assignment.value)}`).join('\n\n'), options: 'options' in definition ? readableValue(definition.options) : definition.type,
-      scope: current.key, usedIn: 'Coverage · Library · prototype · Storybook', source: `requirements/parked/sites/${current.key}/coverage.json\n${assignment.source}`,
+      scope: current.key, usedIn: 'Coverage', source: `requirements/parked/sites/${current.key}/coverage.json\n${assignment.source}`,
       owner: 'configurations', referenceKey: assignment.configuration });
   }
   }

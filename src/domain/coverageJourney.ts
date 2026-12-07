@@ -2,7 +2,7 @@ import { portfolioLifeHealthPage } from "./portfolioHealthParticipation";
 import { configuredHealthQuestionnaire, isHealthQuestionnairePolicy, validateConfiguredHealthQuestionnaire } from "./configuredHealthQuestionnaire";
 import { collectsBeneficiaries } from "./beneficiaryParticipation";
 import { applicantAge } from "../utils/applicantAge";
-import { resolveEffectiveEligibility, type EffectiveSite, type EligibilityFacts } from "./effectiveSite";
+import { resolveEffectiveEligibility, type EffectiveSite, type EligibilityFacts, type EligibilityPlan } from "./effectiveSite";
 import { reconcileCoverageSelection, isSelectionPolicy, type ApplicationMode, type SelectionElection } from "./coverageSelectionPolicy";
 import { resolveCoverageJourneyPolicy, resolveSubmissionMapping, reconcileDependentElections, resolveBilling, type MappingDimensions, type CoverageJourneyPolicy } from "./coverageJourneyPolicy";
 import { resolveNormalizedResidency } from "./residencyPolicy";
@@ -29,6 +29,11 @@ export type CoverageJourneyInput = Omit<MappingDimensions, 'membershipType'> & {
   birthDate?: string; applicationDate?: string;
   answers?: Record<string, unknown>; attestations?: string[];
   payment?: { method: PaymentMethod; frequency: PaymentFrequency };
+};
+export type CoverageJourneyServices = {
+  policies: PolicyVerificationService;
+  now?: () => number;
+  verifiedExistingPlans?: readonly EligibilityPlan[];
 };
 const finite = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v) && v >= 0;
 const empty = (v: unknown) => v === undefined || v === null || v === "" || Array.isArray(v) && !v.length;
@@ -140,7 +145,7 @@ export function resolveQuestionParticipation(site: EffectiveSite, productKey: st
 /** Candidate application acceptance, based solely on one captured Library Site.
  * Lookup is performed here; form-supplied verified booleans/amounts are ignored.
  * No insurer submission, funds, UI activation or publication side effects. */
-export async function evaluateCoverageJourney(site: EffectiveSite, input: CoverageJourneyInput, services: { policies: PolicyVerificationService; now?: () => number; portfolio?: CoverageJourneyInput[]; existingLifeAmount?: number }) {
+export async function evaluateCoverageJourney(site: EffectiveSite, input: CoverageJourneyInput, services: CoverageJourneyServices & { portfolio?: CoverageJourneyInput[]; existingLifeAmount?: number }) {
   const policy = resolveCoverageJourneyPolicy(site, input.productKey);
   const product = site.configuration.products.find(p => p.productKey === input.productKey);
   const errors: string[] = [], missingFacts: string[] = [];
@@ -169,7 +174,7 @@ export async function evaluateCoverageJourney(site: EffectiveSite, input: Covera
     else if (input.eligibility.ageYears !== undefined && input.eligibility.ageYears !== age.ageYears || input.eligibility.ageDays !== undefined && input.eligibility.ageDays !== age.ageDays) errors.push("Age facts do not match application dates");
   }
   const eligibilityFacts = { ...input.eligibility, ...(age ?? {}), associationKey: input.associationKey };
-  const eligibility = resolveEffectiveEligibility(site, input.productKey, input.applicantKey, eligibilityFacts);
+  const eligibility = resolveEffectiveEligibility(site, input.productKey, input.applicantKey, eligibilityFacts, services.verifiedExistingPlans);
   if (eligibility.status === "needs-information") missingFacts.push("eligibility");
   else if (eligibility.status !== "resolved" || !eligibility.eligible) errors.push(eligibility.reason ?? "Applicant is ineligible");
   const residency = resolveNormalizedResidency(site, input.productKey, input.applicantKey, { jurisdiction: input.jurisdiction, activeMilitary: input.eligibility.activeMilitary, associationKey: input.associationKey });

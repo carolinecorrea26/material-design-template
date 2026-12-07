@@ -29,13 +29,13 @@ afterEach(() => { vi.unstubAllGlobals(); vi.resetAllMocks(); });
 const user = { id: 'admin', email: 'admin@example.test', displayName: 'Portal Admin', roleKey: 'portal-admin' as const, siteKeys: [] };
 const data: TemplateEditorData = {
   revision: 'revision',
-  sites: [{ key: 'asce', name: 'ASCE' }, { key: 'ama-gi', name: 'AMA-GI' }],
+  sites: [{ key: 'asce', name: 'ASCE' }, { key: 'amagi', name: 'AMA-GI' }],
   values: {
     continue: { global: { effective: 'Continue', assigned: 'Continue' } },
     'contact-title': {
       global: { effective: 'Your preferred contact', assigned: 'Your preferred contact' },
       asce: { effective: 'Your preferred contact', assigned: null },
-      'ama-gi': { effective: 'Contact preferences', assigned: 'Contact preferences' },
+      'amagi': { effective: 'Contact preferences', assigned: 'Contact preferences' },
     },
     'term-life-adult-maximum': { global: { effective: '1000000', assigned: '1000000' }, asce: { effective: '1000000', assigned: null } },
     'beneficiary-dialog': { global: { effective: 'Add Beneficiary', assigned: 'Add Beneficiary' } },
@@ -123,7 +123,7 @@ it('opens the Site map, reveals Contact settings after the preview, and retains 
     expect(node.querySelector('h2')?.textContent).toBe('Contact page title');
     expect(node.querySelector('section[aria-label="Setting details"]')?.textContent).toContain('Overridden');
     expect(node.querySelector('section[aria-label="Setting details"]')?.textContent).toContain('Contact preferences');
-    expect(new URL(node.querySelector('iframe')!.src).searchParams.get('site')).toBe('ama-gi');
+    expect(new URL(node.querySelector('iframe')!.src).searchParams.get('site')).toBe('amagi');
     expect(new URL(node.querySelector('iframe')!.src).searchParams.get('template')).toBe('single');
   } finally {
     await act(async () => root.unmount());

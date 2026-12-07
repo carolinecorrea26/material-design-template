@@ -1,16 +1,16 @@
-import { afterEach, beforeAll, expect, it, vi } from "vitest";
-import { createReviewedMigrationDatabase } from "../migration/fixtures";
-import type { EffectiveSiteData } from "./effectiveSite";
+import { readFileSync } from "node:fs";
+import { detachedSiteRepository } from "../repositories/staticSiteAdapter";
+import { afterEach, expect, it, vi } from "vitest";
+import { prototypeCatalogData, validateSharedCatalog } from "../persistence/sharedCatalog";
 import { buildPrototypeAssociationContext } from "./prototypeAssociationProjection";
-import { installPrototypeLibrary } from "./prototypeLibrary";
-import { resolveSnapshotTestLibrary as resolvePrototypeLibrary } from "../migration/snapshotTestLibrary";
-import { getAssociation, getMemberAssociationsForHost, getAssociationsForSite, getHostingAssociation, getHostingAssociationForSite, getSite, getSiteAssociations, getSitesForHostingAssociation, getTpa, getTpaForAssociation, siteRepository } from "../repositories/sites";
+import type { ReviewPolicy } from "./reviewPolicy";
+import { installPrototypeLibrary, resolveCompiledPrototypeLibrary } from "./prototypeLibrary";
+import { getAssociation, getMemberAssociationsForHost, getAssociationsForSite, getHostingAssociation, getHostingAssociationForSite, getSite, getSiteAssociations, getSitesForHostingAssociation, getTpa, getTpaForAssociation } from "../repositories/sites";
 import { resolveActiveAssociation } from "../data/associationSelection";
 import { resolveEffectiveBranding } from "../data/resolvers";
 import { getClientPageFields } from "../config/clientFields/getClientPageFields";
 
-let data: EffectiveSiteData;
-beforeAll(() => { data = createReviewedMigrationDatabase(); }, 120000);
+const data = prototypeCatalogData(validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'))));
 afterEach(() => { installPrototypeLibrary(null); vi.restoreAllMocks(); window.history.replaceState(null, "", "/"); window.sessionStorage.clear(); });
 
 it("uses captured membership definitions and enablement without a static read", () => {
@@ -19,8 +19,12 @@ it("uses captured membership definitions and enablement without a static read", 
   const association = changed.associations.find(row => row.key === links[0].associationKey)!;
   association.definition.name = "Stored membership organization";
   links[1].enabled = false;
-  const staticRead = vi.spyOn(siteRepository, "getAssociationsForSite");
-  const installed = resolvePrototypeLibrary(changed, "isitrust", "captured");
+  const review = changed.configurationValues.find(row => row.siteKey === 'isitrust' && row.configurationKey === 'shared.review-policy')!.value as ReviewPolicy;
+  for (const block of review.blocks) if (block.when?.associationKeys) {
+    block.when.associationKeys = block.when.associationKeys.filter(key => key !== links[1].associationKey);
+  }
+  const staticRead = vi.spyOn(detachedSiteRepository, "getAssociationsForSite");
+  const installed = resolveCompiledPrototypeLibrary(changed, "isitrust", "captured");
   installPrototypeLibrary(installed);
   expect(getSite("isitrust")?.associationSelection?.mode).toBe("select");
   expect(getAssociationsForSite("isitrust")).toHaveLength(25);
@@ -35,8 +39,8 @@ it("uses captured membership definitions and enablement without a static read", 
   expect(resolveActiveAssociation("isitrust", { selectedAssociationId: association.key }).association?.name).toBe("Stored membership organization");
 });
 
-it.each(["waepa", "waepa-gi"])("preserves fixed Association selection for %s", siteKey => {
-  installPrototypeLibrary(resolvePrototypeLibrary(data, siteKey, "fixed"));
+it.each(["waepa", "waepagi"])("preserves fixed Association selection for %s", siteKey => {
+  installPrototypeLibrary(resolveCompiledPrototypeLibrary(data, siteKey, "fixed"));
   expect(resolveActiveAssociation(siteKey)).toMatchObject({ status: "resolved", association: { id: "waepa", hostingAssociationId: "waepa" } });
   if (siteKey === "waepa") expect(resolveActiveAssociation("waepa-standard").status).toBe("resolved");
 });
@@ -50,13 +54,13 @@ it("uses stored URL policy and Association branding, including missing-logo fall
   const association = changed.associations.find(row => row.key === link.associationKey)!;
   association.definition.logo = "/association/stored-logo.svg";
   association.definition.logoAlt = "Stored Association logo";
-  installPrototypeLibrary(resolvePrototypeLibrary(changed, "asce", "url"));
+  installPrototypeLibrary(resolveCompiledPrototypeLibrary(changed, "asce", "url"));
   expect(resolveActiveAssociation("asce").status).toBe("missing");
   expect(resolveActiveAssociation("asce", { urlAssociationId: "foreign" }).status).toBe("invalid");
   expect(resolveActiveAssociation("asce", { urlAssociationId: association.key }).status).toBe("resolved");
   expect(resolveEffectiveBranding({ siteId: "asce", associationId: association.key })).toMatchObject({ logo: "/association/stored-logo.svg", logoAlt: "Stored Association logo" });
   delete association.definition.logo;
-  const installed = resolvePrototypeLibrary(changed, "asce", "no-logo");
+  const installed = resolveCompiledPrototypeLibrary(changed, "asce", "no-logo");
   installPrototypeLibrary(installed);
   expect(resolveEffectiveBranding({ siteId: "asce", associationId: association.key }).logo).toBe(installed.client.branding.logo);
 });
@@ -76,7 +80,7 @@ it("rejects missing tables, broken references, duplicate links and foreign owner
 });
 
 it("keeps Association context attached to the installed Site and uses catalog mode when uninstalled", () => {
-  installPrototypeLibrary(resolvePrototypeLibrary(data, "asce", "isolation"));
+  installPrototypeLibrary(resolveCompiledPrototypeLibrary(data, "asce", "isolation"));
   expect(getAssociationsForSite("asce").every(row => row.hostingAssociationId === "asce")).toBe(true);
   expect(resolveActiveAssociation("asce", { selectedAssociationId: "waepa" }).association?.id).not.toBe("waepa");
   installPrototypeLibrary(null);
@@ -99,22 +103,22 @@ it("uses captured TPA and Association identity for template lookups even when ID
   profile.definition.support = { email: "captured@example.test" };
   const association = changed.associations.find(row => row.key === "waepa")!;
   association.definition.name = "Captured membership Association";
-  const tpaRead = vi.spyOn(siteRepository, "getTpaForAssociation");
-  const associationRead = vi.spyOn(siteRepository, "getAssociation");
-  installPrototypeLibrary(resolvePrototypeLibrary(changed, "waepa-gi", "captured-identity"));
-  expect(getHostingAssociationForSite("waepa-gi")).toMatchObject({ id: "waepa", name: client.name, tpaId: organization.id });
+  const tpaRead = vi.spyOn(detachedSiteRepository, "getTpaForAssociation");
+  const associationRead = vi.spyOn(detachedSiteRepository, "getAssociation");
+  installPrototypeLibrary(resolveCompiledPrototypeLibrary(changed, "waepagi", "captured-identity"));
+  expect(getHostingAssociationForSite("waepagi")).toMatchObject({ id: "waepa", name: client.name, tpaId: organization.id });
   expect(getHostingAssociation("waepa")?.name).toBe(client.name);
   expect(getTpaForAssociation("waepa")).toMatchObject({ id: organization.id, name: organization.name, support: { email: "captured@example.test" } });
   expect(getTpa(organization.id)?.name).toBe(organization.name);
-  expect(getSitesForHostingAssociation("waepa").map(row => row.id).sort()).toEqual(["waepa", "waepa-gi"]);
-  expect(getSiteAssociations("waepa-gi").map(row => row.associationId)).toEqual(["waepa"]);
+  expect(getSitesForHostingAssociation("waepa").map(row => row.id).sort()).toEqual(["waepa", "waepagi"]);
+  expect(getSiteAssociations("waepagi").map(row => row.associationId)).toEqual(["waepa"]);
   expect(getAssociation("waepa")?.name).toBe(association.definition.name);
   expect(getMemberAssociationsForHost("waepa").map(row => row.name)).toContain(association.definition.name);
   expect(getAssociation("unknown")).toBeUndefined();
   expect(tpaRead).not.toHaveBeenCalled();
   expect(associationRead).not.toHaveBeenCalled();
   client.name = "Later source mutation";
-  expect(getHostingAssociationForSite("waepa-gi")?.name).toBe("Captured hosting Association");
+  expect(getHostingAssociationForSite("waepagi")?.name).toBe("Captured hosting Association");
   getTpaForAssociation("waepa")!.support!.email = "mutated@example.test";
   expect(getTpaForAssociation("waepa")?.support?.email).toBe("captured@example.test");
 });
@@ -127,5 +131,5 @@ it.each(["organizations", "organizationProfiles", "missing-tpa", "duplicate-prof
     const profile = changed.organizationProfiles.find(row => row.organizationKey === changed.organizations.find(row => row.id === changed.associationEntities.find(row => row.key === "asce")!.organizationId)!.key)!;
     changed.organizationProfiles.push({ ...profile, id: "duplicate", key: "duplicate" });
   }
-  expect(() => resolvePrototypeLibrary(changed, "asce", "invalid-identity")).toThrow(/TPA/);
+  expect(() => resolveCompiledPrototypeLibrary(changed, "asce", "invalid-identity")).toThrow(/TPA/);
 });

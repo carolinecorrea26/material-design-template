@@ -13,7 +13,7 @@ import { cseaDiTable, cseaAddTable } from '../migration/cseaRateTables';
 import { csvRows, parseTextRateTable } from './rateTableImport';
 import { getClientPageFields } from '../config/clientFields/getClientPageFields';
 import { getSurfaceFields } from '../config/fields/storedSurfaces';
-import { quoteEligibilityPresentation } from '../app/sections/ConfiguredEligibilityFields';
+import { quoteEligibilityPresentation } from '../app/workflows/quoteEligibilityPresentation';
 import { filterEligibleStateOptions } from './applicantExperience';
 import type { FieldDefinition } from './fields';
 const data = createReviewedMigrationDatabase();

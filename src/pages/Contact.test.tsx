@@ -92,7 +92,7 @@ it('ASCE Contact lists each phone type once beside its owner in the Library', ()
 });
 
 it("shows Standard WAEPA business details only for STD, retaining GI hiding and other Sites' defaults", () => {
-  for (const siteKey of ["waepa", "waepa-gi"]) {
+  for (const siteKey of ["waepa", "waepagi"]) {
     window.history.replaceState(null, "", `/?site=${siteKey}`);
     const library = resolvePrototypeLibrary(JSON.parse(JSON.stringify(db)), siteKey, "test");
     installPrototypeLibrary(library);
@@ -150,7 +150,7 @@ it("preserves earlier captures and WAEPA GI through an idempotent scoped adoptio
   applyWaepaContactAdoption(earlier);
   expect(showContactBusinessSection(captured.client.applicantExperience, true, "home", ["di-short-term"])).toBe(false);
   expect(showContactBusinessSection(resolveSnapshotTestLibrary(earlier, "waepa", "after-STD-address").client.applicantExperience, true, "home", ["di-short-term"])).toBe(true);
-  expect(resolvePrototypeLibrary(earlier, "waepa-gi", "GI-isolation").site).toEqual(resolvePrototypeLibrary(db, "waepa-gi", "GI-baseline").site);
+  expect(resolvePrototypeLibrary(earlier, "waepagi", "GI-isolation").site).toEqual(resolvePrototypeLibrary(db, "waepagi", "GI-baseline").site);
   expect(resolvePrototypeLibrary(earlier, "waepa", "recovered-value").client).toEqual(resolvePrototypeLibrary(db, "waepa", "baseline-value").client);
   const once = structuredClone(earlier);
   applyWaepaContactAdoption(earlier);

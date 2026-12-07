@@ -35,7 +35,7 @@ describe('Library requirements ownership and relationships', () => {
     expect(global.find(row => row.key === 'recovery-operation-status-boundary')?.behavior).toContain('must not imply a confirmed external operation outcome');
     // Shared rules stay global and visible for differing effective-Site families;
     // applicant/product cases and message behavior already have their own tests.
-    for (const site of ['asce', 'waepa-gi']) {
+    for (const site of ['asce', 'waepagi']) {
       const rows = libraryRequirementRows(catalog, site);
       expect(rows.filter(row => ids.includes(row.key))).toEqual(global);
       const mfa = rows.find(row => row.key === 'resume-mfa-lifecycle');
@@ -71,7 +71,14 @@ describe('Library requirements ownership and relationships', () => {
     expect(configurationOwner(definition)).toBe('rules');
     const configurations = configurationRows(catalog, 'all');
     expect(configurations.find(row => row.key === definition.key)).toMatchObject({ owner: 'rules', values: 'See owning requirements' });
-    expect(libraryRequirementRows(catalog, 'all').some(row => row.key === definition.key && row.dataset === 'configurationValues')).toBe(true);
+    const rules = libraryRequirementRows(catalog, 'all');
+    expect(rules.some(row => row.key === definition.key && row.dataset === 'configurationValues')).toBe(true);
+    const mockSettings = /provisional-rate-outcome|rate-modifier-policy|rate-input-policy|provisional-billing-fee|product-rating-adjustments/;
+    expect(configurations.some(row => mockSettings.test(row.key))).toBe(false);
+    expect(rules.some(row => mockSettings.test(row.key))).toBe(false);
+    expect(rules.some(row => row.name === 'Product reference rate table')).toBe(true);
+    expect(configurations.some(row => row.key === 'site.product-rates-in-prase')).toBe(false);
+    expect(configurations.find(row => row.key === 'rates.reviewed-presentation')?.values).toContain('Rates in PRASE');
   }, 60000);
   it('derives collection settings from canonical Site page assignments despite stale saved values', () => {
     const rows = configurationRows(catalog, 'asce');
@@ -130,7 +137,7 @@ describe('Library requirements ownership and relationships', () => {
     expect(member.behavior).toContain('Minimum Age Years: 60\nMaximum Age Years: 64\nMaximum: 1200000');
     expect(spouse.behavior).toContain('Minimum Age Years: 60\nMaximum Age Years: 64\nMaximum: 500000');
     expect(standard.every(row => !row.behavior.includes('Aggregate Limit Key:'))).toBe(true);
-    expect(caps('waepa-gi').some(row => standard.some(cap => cap.key === row.key))).toBe(false);
+    expect(caps('waepagi').some(row => standard.some(cap => cap.key === row.key))).toBe(false);
   }, 60000);
   it('keeps planned requirements visible and their status explicit', () => {
     const rows = libraryRequirementRows(catalog, 'all');
@@ -140,8 +147,8 @@ describe('Library requirements ownership and relationships', () => {
     expect(libraryRequirementRows(catalog, 'avmalifetrustgrad')).toContainEqual(plan);
     expect(libraryRequirementRows(catalog, 'avmalifetrust')).not.toContainEqual(plan);
     const studentIntegration = rows.find(row => row.key === 'student-record-integration');
-    expect(studentIntegration).toMatchObject({ site: 'ama-gi', status: 'Planned' });
-    expect(libraryRequirementRows(catalog, 'ama-gi')).toContainEqual(studentIntegration);
+    expect(studentIntegration).toMatchObject({ site: 'amagi', status: 'Planned' });
+    expect(libraryRequirementRows(catalog, 'amagi')).toContainEqual(studentIntegration);
     expect(libraryRequirementRows(catalog, 'ama')).not.toContainEqual(studentIntegration);
     const library = resolveCompiledPrototypeLibrary(projectLibraryCatalog(catalog).data, 'avmalifetrustgrad', catalog.revision);
     expect(library.products.some(product => product.name.includes('Basic Protection Package'))).toBe(false);

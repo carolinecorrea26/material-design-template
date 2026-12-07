@@ -63,13 +63,13 @@ it("lists effective product terms for every enrolled Site and preserves web broc
       expect(`${product.gNumbers.inline}\n${product.planCodes.inline}`).not.toMatch(/new coverage|coverage increases|rider-only/i);
     }
   }
-  const gi = coverageProductRows(data, "ama-gi");
+  const gi = coverageProductRows(data, "amagi");
   expect(gi.every(row => row.brochureUrl?.startsWith("https://amainsure.com/"))).toBe(true);
   expect(gi.find(row => row.id === "li-term")?.aggregateDetails).toContain("Individual product limits only");
   const avma = coverageProductRows(data, "avmalifetrust");
-  const avmaTerm = avma.find(row => row.id === "li-term")!;
-  expect(avmaTerm.gNumbers.inline).toMatch(/G-14884-8[^\n]*portal placeholder/i);
-  expect(avmaTerm.gNumbers.inline).toMatch(/G-14884-0[^\n]*premium rating.*policy issuance/i);
+  const avmaAccidentalDeath = avma.find(row => row.id === "li-add")!;
+  expect(avmaAccidentalDeath.gNumbers.inline).toMatch(/G-14884-10[^\n]*portal placeholder/i);
+  expect(avmaAccidentalDeath.gNumbers.inline).toMatch(/G-14884-0[^\n]*premium rating.*policy issuance/i);
   expect(avma.find(row => row.id === "sh-hospital-income")?.subtype).toBe("HI");
   expect(avma.find(row => row.id === "sh-critical-illness")?.subtype).toBe("CI");
   const avmaGroupLife = avma.find(row => row.id === "li-group-term")!;

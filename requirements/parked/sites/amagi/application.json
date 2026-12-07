@@ -1,0 +1,338 @@
+{
+  "site": "amagi",
+  "records": {
+    "configurationValues": [
+      {
+        "id": "client:{{site}}.theme.type",
+        "key": "client:{{site}}.theme.type",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "theme.type",
+        "value": "preset",
+        "position": 0,
+        "sourceReference": "prototype:configurationValues/client:ama.theme.type"
+      },
+      {
+        "id": "client:{{site}}.theme.preset",
+        "key": "client:{{site}}.theme.preset",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "theme.preset",
+        "value": "default",
+        "position": 1,
+        "sourceReference": "prototype:configurationValues/client:ama.theme.preset"
+      },
+      {
+        "id": "client:{{site}}.licenseInfo",
+        "key": "client:{{site}}.licenseInfo",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "licenseInfo",
+        "value": [
+          "CA Insurance License: #0754707",
+          "AR Insurance License: #100105975"
+        ],
+        "position": 76,
+        "sourceReference": "prototype:configurationValues/client:ama.licenseInfo"
+      },
+      {
+        "id": "client:{{site}}.theme.buttonShape",
+        "key": "client:{{site}}.theme.buttonShape",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "theme.buttonShape",
+        "value": "pill",
+        "position": 77,
+        "sourceReference": "prototype:configurationValues/client:ama.theme.buttonShape"
+      },
+      {
+        "id": "{{site}}.review-policy",
+        "key": "{{site}}.review-policy",
+        "sourceReference": "Read & Sign!B3:B4, C80, C97; User decision October 20, 2026: physician opening only for Physician applicants",
+        "position": 0,
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "shared.review-policy",
+        "value": {
+          "version": 1,
+          "fraud": {
+            "defaultText": {
+              "$default": true
+            },
+            "byJurisdiction": {
+              "$default": true
+            },
+            "sourceReferences": [
+              "Read & Sign!B53:C76"
+            ]
+          },
+          "blocks": [
+            {
+              "key": "connecticut-underwritten-notice",
+              "title": "Connecticut notice",
+              "paragraphs": [
+                "REVIEW THE ANSWERS ON THIS APPLICATION CAREFULLY. IF ANY OF YOUR ANSWERS ARE INCORRECT OR UNTRUE, EVEN IF UNINTENTIONAL, THE COMPANY MAY HAVE THE RIGHT TO DENY BENEFITS OR RESCIND YOUR COVERAGE IF THE MISREPRESENTATION IS DEEMED TO BE MATERIAL."
+              ],
+              "fields": [],
+              "placement": "before-member-signature",
+              "when": {
+                "jurisdictions": [
+                  "CT"
+                ],
+                "healthQuestions": true
+              },
+              "sourceReferences": [
+                "Read & Sign!B118",
+                "Read & Sign!B119"
+              ]
+            }
+          ],
+          "consent": {
+            "underwrittenWhen": [],
+            "underwrittenText": "CONSENT:\nBy signing and dating this application, I request the group insurance applied for and attest that to the best of my knowledge and belief I and any dependents I’ve requested coverage for are eligible for such coverage, and the statements I have made are true and complete.  I have read the Fraud Notice (if any) above and the IMPORTANT NOTICE, including how my information is exchanged with MIB; and I consent to authorize the disclosure of information, to and from the providers noted in the IMPORTANT NOTICE, including making a brief report of my protected health information to MIB. \n\nCoverage will be effective on the later of the date my request is approved or the date AMA Insurance Agency receives this request provided eligibility requirements are met and required premium is paid when due.",
+            "otherText": "CONSENT:\nBy signing and dating this application, I request the group insurance applied for and attest that to the best of my knowledge and belief I and any dependents I’ve requested coverage for are eligible for such coverage and the statements I have made are true and complete. I have read the Fraud Notice (if any).   \n\nCoverage will be effective on the later of the date AMA Insurance Agency receives this request provided eligibility requirements are met and required premium is paid when due.",
+            "sourceReferences": [
+              "Read & Sign!B3:B4",
+              "Read & Sign!C80",
+              "Read & Sign!C97",
+              "User decision October 20, 2026"
+            ],
+            "underwrittenWhenHealthQuestions": true
+          },
+          "authorization": {
+            "when": "participating-health-questions",
+            "pageIds": [
+              "health-tele",
+              "health-si",
+              "health-di-supp",
+              "health-qd"
+            ],
+            "introductoryStatement": {
+              "$default": true
+            },
+            "wording": {
+              "$default": true
+            },
+            "sourceReferences": [
+              "Read & Sign!B3:B4",
+              "Read & Sign!B35:B36",
+              "Read & Sign!B40:B43",
+              "Read & Sign!C43",
+              "Read & Sign!B48:C48",
+              "User decisions October 20, 2026"
+            ]
+          },
+          "premiumContributionStatement": {
+            "$default": true
+          },
+          "underwritingFlag": {
+            "$default": true
+          }
+        }
+      },
+      {
+        "id": "{{site}}.membershipLookup",
+        "key": "{{site}}.membershipLookup",
+        "sourceReference": "User decisions October 20, 2026: add AMA mock lookup and ABE landing notice viewer; preserve ABE Review",
+        "position": 0,
+        "configurationKey": "applicantExperience.membershipLookup",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "value": {
+          "provider": "ama-mock",
+          "title": "AMA record lookup"
+        }
+      }
+    ],
+    "siteFlows": [],
+    "brandingProfiles": [
+      {
+        "id": "client:{{site}}",
+        "key": "client:{{site}}",
+        "definition": {
+          "name": "American Medical Association",
+          "acronym": "AMA",
+          "logo": "/client/ama/logo.png",
+          "logoAlt": "AMA Logo"
+        },
+        "position": 0,
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "sourceReference": "prototype:brandingProfiles/client:ama"
+      }
+    ],
+    "supportProfiles": [
+      {
+        "id": "client:{{site}}",
+        "key": "client:{{site}}",
+        "definition": {
+          "phone": "8004585736",
+          "phoneDisplay": "800-458-5736",
+          "phoneHours": "M-F 8:00am-5:00pm CT",
+          "email": "wecare@amainsure.com",
+          "website": "https://www.amainsure.com",
+          "address": {
+            "street": "330 North Wabash Avenue Suite 39300",
+            "city": "Chicago",
+            "state": "Illinois",
+            "zip": "60611-5885"
+          },
+          "helpPhone": {
+            "phone": "8886275902",
+            "phoneDisplay": "888-627-5902"
+          }
+        },
+        "position": 0,
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "sourceReference": "Associations!D15; New UX Multi-page Requirements!AX43; New UX Multi-page Requirements!BA43"
+      }
+    ],
+    "siteDocuments": [
+      {
+        "id": "{{site}}.footer.termsOfUseContent",
+        "key": "{{site}}.footer.termsOfUseContent",
+        "siteKey": "{{site}}",
+        "documentKey": "footer.termsOfUseContent",
+        "position": 0,
+        "sourceReference": "prototype:siteDocuments/ama.footer.termsOfUseContent"
+      },
+      {
+        "id": "{{site}}.footer.privacyNoticeContent",
+        "key": "{{site}}.footer.privacyNoticeContent",
+        "siteKey": "{{site}}",
+        "documentKey": "footer.privacyNoticeContent",
+        "position": 1,
+        "sourceReference": "prototype:siteDocuments/ama.footer.privacyNoticeContent"
+      }
+    ],
+    "siteEmailTemplates": [
+      {
+        "id": "{{site}}.autosave",
+        "key": "{{site}}.autosave",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "autosave",
+        "enabled": true,
+        "position": 0,
+        "sourceReference": "prototype:siteEmailTemplates/ama.autosave"
+      },
+      {
+        "id": "{{site}}.receipt",
+        "key": "{{site}}.receipt",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "receipt",
+        "enabled": true,
+        "position": 1,
+        "sourceReference": "prototype:siteEmailTemplates/ama.receipt"
+      },
+      {
+        "id": "{{site}}.resume-magic-link",
+        "key": "{{site}}.resume-magic-link",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "resume-magic-link",
+        "enabled": true,
+        "position": 2,
+        "sourceReference": "prototype:siteEmailTemplates/ama.resume-magic-link"
+      },
+      {
+        "id": "{{site}}.pending-reminder",
+        "key": "{{site}}.pending-reminder",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "pending-reminder",
+        "enabled": true,
+        "position": 3,
+        "sourceReference": "prototype:siteEmailTemplates/ama.pending-reminder"
+      },
+      {
+        "id": "{{site}}.purge-reminder",
+        "key": "{{site}}.purge-reminder",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "purge-reminder",
+        "enabled": true,
+        "position": 4,
+        "sourceReference": "prototype:siteEmailTemplates/ama.purge-reminder"
+      },
+      {
+        "id": "{{site}}.advisor-sent-for-signature",
+        "key": "{{site}}.advisor-sent-for-signature",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "advisor-sent-for-signature",
+        "enabled": true,
+        "position": 5,
+        "sourceReference": "prototype:siteEmailTemplates/ama.advisor-sent-for-signature"
+      },
+      {
+        "id": "{{site}}.advisor-sent-to-applicant",
+        "key": "{{site}}.advisor-sent-to-applicant",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "advisor-sent-to-applicant",
+        "enabled": true,
+        "position": 6,
+        "sourceReference": "prototype:siteEmailTemplates/ama.advisor-sent-to-applicant"
+      },
+      {
+        "id": "{{site}}.advisor-pending-reminder",
+        "key": "{{site}}.advisor-pending-reminder",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "advisor-pending-reminder",
+        "enabled": true,
+        "position": 7,
+        "sourceReference": "prototype:siteEmailTemplates/ama.advisor-pending-reminder"
+      },
+      {
+        "id": "{{site}}.advisor-edit-request",
+        "key": "{{site}}.advisor-edit-request",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "advisor-edit-request",
+        "enabled": true,
+        "position": 8,
+        "sourceReference": "prototype:siteEmailTemplates/ama.advisor-edit-request"
+      },
+      {
+        "id": "{{site}}.advisor-application-complete",
+        "key": "{{site}}.advisor-application-complete",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "advisor-application-complete",
+        "enabled": true,
+        "position": 9,
+        "sourceReference": "prototype:siteEmailTemplates/ama.advisor-application-complete"
+      }
+    ],
+    "sites": [
+      {
+        "id": "amagi",
+        "key": "amagi",
+        "hostingAssociationId": "ama",
+        "name": "amagi",
+        "displayName": "amagi",
+        "status": "active",
+        "environment": "demo",
+        "templateType": "single",
+        "legacyClientId": "amagi",
+        "createdAt": "2026-11-19T00:00:00.000Z",
+        "updatedAt": "2026-11-19T00:00:00.000Z",
+        "deletedAt": null,
+        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+      }
+    ],
+    "siteAssociations": [
+      {
+        "id": "{{site}}--american-medical-association",
+        "key": "{{site}}--american-medical-association",
+        "siteKey": "{{site}}",
+        "associationKey": "american-medical-association",
+        "enabled": true,
+        "position": 0,
+        "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+      }
+    ]
+  }
+}

@@ -15,6 +15,7 @@ import { freshStartSource } from './freshStartCatalog';
 import type { Json } from "../persistence/types";
 import { validateSnapshotData } from "../persistence/snapshot";
 import { libraryMetadata } from "./provenance";
+import { isSiteKey } from './siteIdentity.mjs';
 import globalPages from '../../requirements/parked/pages.json';
 
 /** Declared permissions, shared by the editor and its mutation boundary. */
@@ -32,7 +33,7 @@ export function editDraftPageRequirement(draft: LibraryDraft, key: string, requi
   });
 }
 
-export type LibraryDraft = { mockTransport?: { id: string; version: number; baseReleaseId: string | null }; formatVersion: 1; siteKey: string; baseRevision: string; editVersion: number; data: EffectiveSiteData };
+export type LibraryDraft = { mockTransport?: { id: string; version: number; baseReleaseId: string | null; requiresResave?: boolean }; formatVersion: 1; siteKey: string; baseRevision: string; editVersion: number; data: EffectiveSiteData };
 export function createLibraryDraft(revision: PortalRevision, siteKey: string): LibraryDraft {
   const data = Object.fromEntries([...new Set(effectiveSiteSnapshotTables)].map(table => {
     const first = revision.query(table, { limit: 1000 });
@@ -46,7 +47,7 @@ export function createLibraryDraft(revision: PortalRevision, siteKey: string): L
 export function hasLibraryDraftSnapshot(value: unknown): value is LibraryDraft {
   if (!value || typeof value !== "object") return false;
   const d = value as LibraryDraft;
-  if (d.formatVersion !== 1 || typeof d.siteKey !== "string" || !/^[a-z][a-z0-9-]{2,79}$/.test(d.siteKey) || !/^(local|postgres):v1:sha256:[a-f0-9]{64}$/.test(d.baseRevision) || !Number.isSafeInteger(d.editVersion) || d.editVersion < 0) return false;
+  if (d.formatVersion !== 1 || typeof d.siteKey !== "string" || !isSiteKey(d.siteKey) || !/^(local|postgres):v1:sha256:[a-f0-9]{64}$/.test(d.baseRevision) || !Number.isSafeInteger(d.editVersion) || d.editVersion < 0) return false;
   try { validateSnapshotData(d.data, [...new Set(effectiveSiteSnapshotTables)]); resolvePageCatalog(d.data, d.siteKey); return true; } catch { return false; }
 }
 export function isLibraryDraft(value: unknown): value is LibraryDraft {

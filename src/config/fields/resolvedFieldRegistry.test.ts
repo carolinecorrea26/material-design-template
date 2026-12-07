@@ -124,7 +124,7 @@ describe("resolved field registry architecture", () => {
         .some(({ id }) => id === "waepa-declaration"),
     ).toBe(true);
     expect(
-      getResolvedFieldsForSite("membership", "waepa-gi")
+      getResolvedFieldsForSite("membership", "waepagi")
         .some(({ id }) => id === "waepa-declaration"),
     ).toBe(false);
   });

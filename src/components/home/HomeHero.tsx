@@ -6,7 +6,6 @@ import EligibilityFields, { validateEligibility, type EligibilityPresentation } 
 import type { QuoteCalculatorInitialValues } from "../../app/workflows/QuoteCalculator";
 import type { SiteContent } from "../../content/types";
 import type { ClientConfig, HomePageVariant } from "../../config/clients/types";
-import type { AssociationId } from "../../data/model";
 import { requirementText } from "../../domain/requirementContent";
 import { resolveBrandingTemplate } from "../../content";
 import { homeQuoteSurfaceSx } from "./homeQuoteSurfaceSx";
@@ -96,21 +95,19 @@ type HomeHeroProps = {
   description?: string;
   eligibilityPresentation?: EligibilityPresentation;
   content: HomeContent;
-  client: ClientConfig;
   effectiveBranding: Branding;
   variant: HomePageVariant;
   isSingleTemplate: boolean;
   showImage?: boolean;
-  previewClient?: ClientConfig;
-  activeAssociationId?: AssociationId | null;
   animationSx?: { opacity: number; animation: string };
   onApply: (event: MouseEvent<HTMLElement>) => void;
+  onResume?: (event: MouseEvent<HTMLElement>) => void;
   onOpenQuote: (eligibility: QuoteCalculatorInitialValues) => void;
 };
 
 // The hero owns its existing pieces; they do not need separate component APIs.
 export default function HomeHero({ content, effectiveBranding, variant, isSingleTemplate,
-  previewClient, showImage = true, animationSx, onApply, onOpenQuote, eligibilityPresentation, paths = { membership: "/membership", resume: "/resume" }, description }: HomeHeroProps) {
+  showImage = true, animationSx, onApply, onResume, onOpenQuote, eligibilityPresentation, paths = { membership: "/membership", resume: "/resume" }, description }: HomeHeroProps) {
   const showQuoteTool = !isSingleTemplate && variant === "default";
   const showHeroImage = showImage && (variant === "hero-image" || variant === "welcome-back");
   return (
@@ -159,7 +156,7 @@ export default function HomeHero({ content, effectiveBranding, variant, isSingle
                     sx={{ fontSize: "1rem !important" }}
                   />
                 }
-                label={resolveBrandingTemplate(content.home.hero.tagline, previewClient?.branding ?? effectiveBranding)}
+                label={resolveBrandingTemplate(content.home.hero.tagline, effectiveBranding)}
                 variant="outlined"
                 sx={{
                   borderColor: "divider",
@@ -181,21 +178,7 @@ export default function HomeHero({ content, effectiveBranding, variant, isSingle
                 <Typography variant="body1" color="text.secondary" sx={{ maxWidth: "65ch", mx: "auto" }}>
                   <InlineContentLinks text={variant === "welcome-back"
                     ? requirementText("home.hero.welcome-description")
-                    : previewClient
-                      ? content.home.hero.description
-                          .replace(
-                            /\{\{clientName\}\}/g,
-                            previewClient.branding.name,
-                          )
-                          .replace(
-                            /\{\{clientAcronym\}\}/g,
-                            previewClient.branding.acronym,
-                          )
-                          .replace(
-                            /\{\{associationName\}\}/g,
-                            previewClient.branding.name,
-                          )
-                      : description ?? content.home.hero.description.replace(/\{\{(?:clientName|associationName)\}\}/g, effectiveBranding.name).replace(/\{\{clientAcronym\}\}/g, effectiveBranding.acronym ?? effectiveBranding.name)} />
+                    : description ?? resolveBrandingTemplate(content.home.hero.description, effectiveBranding)} />
                 </Typography>
               </Stack>
 
@@ -203,14 +186,14 @@ export default function HomeHero({ content, effectiveBranding, variant, isSingle
                 <Stack spacing={1.5} alignItems={showQuoteTool || showHeroImage ? "flex-start" : { xs: "flex-start", md: "center" }} sx={{ width: "100%" }}>
                   <Button component={RouterLink}
                     to={paths[variant === "welcome-back" ? "resume" : "membership"]}
-                    onClick={variant === "welcome-back" ? undefined : onApply}
+                    onClick={variant === "welcome-back" ? onResume : onApply}
                     variant="contained" size="large"
                     sx={{ width: { xs: "100%", sm: "auto" }, maxWidth: "100%", px: 3.5, py: "16px" }}>
                     {variant === "welcome-back" ? requirementText("home.hero.continue-label") : content.home.hero.ctaLabel}
                   </Button>
                   <Typography variant="body2">
                     {requirementText(variant === "welcome-back" ? "home.hero.start-prefix" : "home.hero.resume-prefix")}{" "}
-                    <Link component={RouterLink} to={paths[variant === "welcome-back" ? "membership" : "resume"]} onClick={variant === "welcome-back" ? onApply : undefined}>
+                    <Link component={RouterLink} to={paths[variant === "welcome-back" ? "membership" : "resume"]} onClick={variant === "welcome-back" ? onApply : onResume}>
                       {variant === "welcome-back" ? content.home.hero.ctaLabel : content.home.hero.secondaryCtaLabel}
                     </Link>
                   </Typography>

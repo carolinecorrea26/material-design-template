@@ -459,6 +459,8 @@ for (const tag of analyticsTags) {
     || !Array.isArray(tag.events) || !tag.events.length || new Set(tag.events).size !== tag.events.length
     || tag.events.some(event => !['view', 'activate', 'change', 'submit', 'validation-failed', 'open', 'close'].includes(event))
     || !['local-hook', 'proposed'].includes(tag.status)
+    || tag.surface !== undefined && (typeof tag.surface !== 'string' || !tag.surface.trim())
+    || tag.source === 'component-definition' && (typeof tag.sourceFile !== 'string' || !tag.sourceFile.startsWith('src/') || !fs.existsSync(tag.sourceFile))
     || JSON.stringify(tag.permittedProperties) !== JSON.stringify(analyticsProperties)) {
     fail(analyticsFile, `invalid event specification ${tag.id}`);
   }
@@ -516,6 +518,7 @@ for (const [id, meta] of Object.entries(pageMeta)) {
 // Component names a page's component tree may use.
 const componentDefinitions = Object.values(read(`${root}/global/components.json`)).flat();
 const componentNames = new Set(componentDefinitions.map(component => component.name));
+for (const tag of analyticsTags) if (tag.component !== undefined && !componentNames.has(tag.component)) fail(analyticsFile, `unknown component ${tag.component} for ${tag.id}`);
 try { compileRequirementComponents([], componentDefinitions); } catch (error) { fail('components', error.message); }
 for (const component of componentDefinitions) if (!component.displayName?.trim()) fail('components', `missing display name for ${component.name}`);
 // Form inventory references the same page/component names and content owners.

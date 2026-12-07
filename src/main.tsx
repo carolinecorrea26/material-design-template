@@ -3,6 +3,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import LoadingSpinner from './components/feedback/LoadingSpinner';
 import { startupMessages } from './app/homeStartupMessages';
 import { createAppTheme } from './app/theme';
+import { PublishedCatalogMismatchError, readSharedCatalog } from './persistence/sharedCatalog';
 
 const root = createRoot(document.getElementById('root')!);
 const standalone = Boolean(import.meta.env.VITE_STANDALONE_HTML);
@@ -16,7 +17,6 @@ function showStartupError(error: unknown, message = 'The shared catalog is unava
   root.render(message);
 }
 
-void import('./app/startPortal').then(
-  ({ startPortal, startupFailureMessage }) => startPortal(root).catch(error => showStartupError(error, startupFailureMessage(error))),
-  showStartupError,
-);
+void Promise.all([import('./app/startPortal'), readSharedCatalog()])
+  .then(([{ startPortal }, catalog]) => startPortal(root, catalog))
+  .catch((error: unknown) => showStartupError(error, error instanceof PublishedCatalogMismatchError ? error.message : undefined));

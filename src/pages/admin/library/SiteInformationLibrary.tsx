@@ -39,7 +39,6 @@ export default function SiteInformationLibrary({ siteKey }: { siteKey: string })
           <Typography variant="body2" fontWeight={700}>{hostingAssociation?.name ?? 'Association unavailable'}</Typography>
           <Typography variant="body2">Acronym: {hostingAssociation?.acronym ?? 'Not recorded'}</Typography>
           <Typography variant="body2">Site: {site.name}</Typography>
-          <Typography variant="caption" color="text.secondary">{site.key}</Typography>
         </Stack></TableCell>
         <TableCell><Stack spacing={1}>
           {profile?.branding?.logo && <Box component="img" src={profile.branding.logo} alt={profile.branding.logoAlt ?? `${tpa?.name ?? 'TPA'} logo`} sx={{ maxWidth: 160, maxHeight: 56, objectFit: 'contain', alignSelf: 'flex-start' }} />}

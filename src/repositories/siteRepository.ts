@@ -18,7 +18,7 @@ export interface SiteReadAdapter { read(): SiteSnapshot }
 /** Synchronous compatibility repository. No normalized rule becomes executable here. */
 export function createSiteRepository(adapter: SiteReadAdapter) {
   const { hostingAssociations, tpaEntities, siteEntities, associationEntities, siteAssociationEntities, siteCoverageEntities, aliases } = adapter.read();
-  const siteIdByClientAlias = new Map(aliases);
+  const siteIdByClientAlias = new Map<string, SiteId>(aliases);
   const clientAliasBySiteId = new Map(aliases.map(([alias, siteId]) => [siteId, alias]));
   function resolveEntityConfiguration(site: Site): ClientConfig {
     const client = hostingAssociations.find((entry) => entry.id === site.hostingAssociationId);
@@ -141,8 +141,8 @@ export function createSiteRepository(adapter: SiteReadAdapter) {
   }
 
   /** Read-only compatibility for inbound `?client=` URLs and old stored records. */
-  function getSiteIdForClientAlias(clientId: ClientId): SiteId {
-    return siteIdByClientAlias.get(clientId) ?? "demo";
+  function getSiteIdForClientAlias(clientId: string): SiteId | undefined {
+    return siteIdByClientAlias.get(clientId);
   }
 
   /** Public asset folders and old persisted records still use these aliases. */

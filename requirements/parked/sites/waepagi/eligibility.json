@@ -17,8 +17,6 @@
     ]
   },
   "configurations": {
-    "tpa-integration": "membership-auto-approval",
-    "eligible-states-only": false,
-    "eligible-states": []
+    "tpa-integration": "membership-auto-approval"
   }
 }

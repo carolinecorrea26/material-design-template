@@ -43,7 +43,7 @@ it("stores one global question, places it only on WAEPA, and reuses its answer i
   }
   expect(getClientPageFields("coverage", {}).some(field => field.id.endsWith(":activeMilitary"))).toBe(false);
   expect(db.siteFieldConfigurations.some(row => row.siteKey === "waepa" && row.pageKey === "coverage" && (row.fieldKey === "active-military" || row.fieldKey.endsWith(":activeMilitary")))).toBe(false);
-  for (const site of ["asce", "ama", "ama-gi"]) {
+  for (const site of ["asce", "ama", "amagi"]) {
     const other = resolvePrototypeLibrary(db, site, "test");
     expect(other.site.configuration.pages.find(page => page.key === "membership")?.fields.some(field => field.included && field.key === "active-military")).toBe(false);
     expect(membershipIneligibilityMessage(other.client.applicantExperience, { "active-military": "yes" })).toBeUndefined();
@@ -110,11 +110,11 @@ it("renders the approved sibling Associate Member choice and member-information 
   }
 });
 
-it.each(["waepa", "waepa-gi"])("renders TV, Radio and Newspaper only for new %s members", async site => {
+it.each(["waepa", "waepagi"])("renders TV, Radio and Newspaper only for new %s members", async site => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   window.history.replaceState(null, "", `/?site=${site}`);
   installPrototypeLibrary(resolvePrototypeLibrary(db, site, "referral-render"));
-  Object.assign(form.values, { "membership-referral-source": [], membership: site === "waepa" ? "new" : "yes", ...(site === "waepa-gi" ? { "membership-status": "new" } : {}) });
+  Object.assign(form.values, { "membership-referral-source": [], membership: site === "waepa" ? "new" : "yes", ...(site === "waepagi" ? { "membership-status": "new" } : {}) });
   container = document.createElement("div"); document.body.append(container); root = createRoot(container);
   await act(async () => root!.render(<MemoryRouter><Membership /></MemoryRouter>));
   expect(container.textContent).toContain("How did you hear about WAEPA?");
@@ -129,7 +129,7 @@ it.each(["waepa", "waepa-gi"])("renders TV, Radio and Newspaper only for new %s 
   await act(async () => options[0].click());
   await act(async () => options[1].click());
   expect(referral!.textContent).toContain("TV, Radio");
-  expect(!!container.querySelector('[role="radiogroup"][aria-labelledby="membership-status-label"]')).toBe(site === "waepa-gi");
+  expect(!!container.querySelector('[role="radiogroup"][aria-labelledby="membership-status-label"]')).toBe(site === "waepagi");
   Object.assign(form.values, site === "waepa" ? { membership: "current" } : { "membership-status": "current" });
   await act(async () => root!.render(<MemoryRouter><Membership key="current" /></MemoryRouter>));
   expect(container.textContent).not.toContain("How did you hear about WAEPA?");

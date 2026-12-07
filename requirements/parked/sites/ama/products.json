@@ -2,31 +2,46 @@
   "products": {
     "li-15yr": {
       "description": "Level term life coverage with a 15-year initial premium period.",
-      "name": "15-Year Level Term Life Insurance"
+      "name": "15-Year Level Term Life Insurance",
+      "groupPolicySitus": "IL"
     },
     "li-preferred": {
       "description": "Preferred term life insurance for qualifying applicants.",
-      "name": "Preferred Term Life Insurance"
+      "name": "Preferred Term Life Insurance",
+      "groupPolicySitus": "IL"
     },
     "li-premier-accident": {
       "description": "Accident insurance with separate self and spouse benefit options.",
-      "name": "Premier Accident Insurance"
+      "name": "Premier Accident Insurance",
+      "groupPolicySitus": "IL"
     },
     "di-step-rated": {
       "description": "Disability income protection with step-rated premiums.",
-      "name": "Disability Insurance with Step Rated Premiums"
+      "name": "Disability Insurance with Step Rated Premiums",
+      "groupPolicySitus": "IL"
     },
     "di-level-rated": {
       "description": "Disability income protection with level-rated premiums.",
-      "name": "Disability Insurance with Level Rated Premiums"
+      "name": "Disability Insurance with Level Rated Premiums",
+      "groupPolicySitus": "IL"
     },
     "oo-office-overhead": {
       "description": "Office overhead protection for covered business expenses during disability.",
-      "name": "Office Overhead Expense Insurance"
+      "name": "Office Overhead Expense Insurance",
+      "groupPolicySitus": "IL"
     },
     "sh-hospital-income": {
       "description": "Hospital income protection for covered confinement.",
       "name": "Hospital Income Insurance"
+    },
+    "li-10yr": {
+      "groupPolicySitus": "IL"
+    },
+    "li-20yr": {
+      "groupPolicySitus": "IL"
+    },
+    "li-term": {
+      "groupPolicySitus": "IL"
     }
   },
   "categories": {

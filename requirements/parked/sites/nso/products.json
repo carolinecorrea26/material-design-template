@@ -1,11 +1,60 @@
 {
-  "products": {},
+  "products": {
+    "li-term": {
+      "groupPolicySitus": "AL"
+    },
+    "li-50plus": {
+      "groupPolicySitus": "AL"
+    },
+    "li-add": {
+      "groupPolicySitus": "AL"
+    },
+    "di-ltd": {
+      "groupPolicySitus": "AL"
+    },
+    "li-10yr": {
+      "groupPolicySitus": "AL"
+    },
+    "li-20yr": {
+      "groupPolicySitus": "AL"
+    }
+  },
+  "plannedRequirements": [
+    {
+      "id": "nso-family-accident-schedule",
+      "name": "NSO AD&D family schedule",
+      "status": "planned",
+      "source": "Main!H320:J320",
+      "statement": "Confirm the approved family percentage schedule and issuance rules for the member-only and family choices. The current dependent percentage schedule is provisional."
+    },
+    {
+      "id": "nso-production-forms-and-tobacco",
+      "name": "NSO production forms and Jet Issue tobacco participation",
+      "status": "planned",
+      "source": "Main!AA318:AD323; QD LI!H96:P98; SUP DI Health questions!A38:F38",
+      "statement": "Confirm product-specific forms and tobacco questions, including the source Health History placement, the Traditional Term duration discrepancy, and Health/processing variants for current or restored elections. Use the existing shared Health pages and separate any production provider mapping."
+    },
+    {
+      "id": "nso-spouse-role-disclosure",
+      "name": "NSO spouse member coverage role",
+      "status": "planned",
+      "source": "Main!S318:S320; Main!S322:S323",
+      "statement": "Confirm the source disclosure for a spouse who is also a member and the membership evidence needed to present it. Existing eligibility and applicant roles remain individually evaluated."
+    },
+    {
+      "id": "nso-direct-bill-fee",
+      "name": "NSO Direct Bill fee",
+      "status": "planned",
+      "source": "Main!AH318:AI318",
+      "statement": "Confirm the proposed $5 Direct Bill fee in Main!AI318 and how often it is collected. The existing mock calculation uses zero pending the approved amount."
+    }
+  ],
   "catalog": {
     "configurationValues": [
       {
         "id": "{{site}}.di-ltd.reviewed-benefit-policy",
         "key": "{{site}}.di-ltd.reviewed-benefit-policy",
-        "sourceReference": "Main!H321; Main!I321; Main!J321; Disability!A35; Disability!D35; Disability!F35; Disability!G35",
+        "sourceReference": "Main!H321:J321; Main!O321; Disability!A35; Disability!D35; Disability!F35:G35; user confirmed maximum entry age 64 December 2, 2026",
         "scope": "site",
         "hostingAssociationKey": null,
         "siteKey": "{{site}}",
@@ -39,7 +88,7 @@
               "ageBands": [
                 {
                   "minimumAge": 17,
-                  "maximumAge": 59,
+                  "maximumAge": 64,
                   "maximum": 5000
                 }
               ],
@@ -51,10 +100,8 @@
             }
           ],
           "exclusiveProducts": [],
-          "provisional": true,
-          "revisit": [
-            "Maximum entry age 59 follows the user-authorized provisional O321 decision."
-          ],
+          "provisional": false,
+          "revisit": [],
           "amountSource": "product-amount-rules"
         },
         "position": 0
@@ -602,10 +649,9 @@
           ],
           "provisional": true,
           "revisit": [
-            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
             "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
             "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
-            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Mock premiums and billing remain provisional. Confirm the proposed $5 Direct Bill fee and its collection basis from Main!AI318 before changing the zero fee.",
             "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
           ],
           "healthPageForPortfolio": {
@@ -617,7 +663,7 @@
       {
         "id": "{{site}}.li-term.journey-residency",
         "key": "{{site}}.li-term.journey-residency",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
+        "sourceReference": "Main!M318; Main!N318",
         "position": 0,
         "scope": "site",
         "siteKey": "{{site}}",
@@ -647,8 +693,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
-            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+            "The current prototype uses US states and DC as its base jurisdiction scope before product exclusions. Review territory and foreign-address handling against approved product documents."
           ]
         }
       },
@@ -987,10 +1032,9 @@
           ],
           "provisional": true,
           "revisit": [
-            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
             "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
             "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
-            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Mock premiums and billing remain provisional. Confirm the proposed $5 Direct Bill fee and its collection basis from Main!AI318 before changing the zero fee.",
             "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
           ],
           "healthPageForPortfolio": {
@@ -1002,7 +1046,7 @@
       {
         "id": "{{site}}.li-10yr.journey-residency",
         "key": "{{site}}.li-10yr.journey-residency",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
+        "sourceReference": "Main!M318; Main!N322",
         "position": 0,
         "scope": "site",
         "siteKey": "{{site}}",
@@ -1032,8 +1076,8 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
-            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+            "The current prototype uses US states and DC as its base jurisdiction scope before product exclusions. Review territory and foreign-address handling against approved product documents.",
+            "Main!N322 lists VTVA. The current prototype interprets it as Vermont and Virginia."
           ]
         }
       },
@@ -1372,10 +1416,9 @@
           ],
           "provisional": true,
           "revisit": [
-            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
             "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
             "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
-            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Mock premiums and billing remain provisional. Confirm the proposed $5 Direct Bill fee and its collection basis from Main!AI318 before changing the zero fee.",
             "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
           ],
           "healthPageForPortfolio": {
@@ -1387,7 +1430,7 @@
       {
         "id": "{{site}}.li-20yr.journey-residency",
         "key": "{{site}}.li-20yr.journey-residency",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
+        "sourceReference": "Main!M318; Main!N323",
         "position": 0,
         "scope": "site",
         "siteKey": "{{site}}",
@@ -1417,8 +1460,8 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
-            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+            "The current prototype uses US states and DC as its base jurisdiction scope before product exclusions. Review territory and foreign-address handling against approved product documents.",
+            "Main!N323 lists VTVA. The current prototype interprets it as Vermont and Virginia."
           ]
         }
       },
@@ -1457,7 +1500,7 @@
       {
         "id": "{{site}}.li-50plus.journey-policy",
         "key": "{{site}}.li-50plus.journey-policy",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
+        "sourceReference": "Main!U319:V319; Main!AA319; user confirmed Senior Term Health questions December 2, 2026",
         "position": 0,
         "scope": "site",
         "siteKey": "{{site}}",
@@ -1471,7 +1514,7 @@
             "spouse"
           ],
           "associationChoices": [],
-          "defaultUnderwritingPathway": "GI",
+          "defaultUnderwritingPathway": "FUW",
           "membershipRequired": true,
           "ageBasis": "age-last-birthday-on-application-date",
           "payment": {
@@ -1522,7 +1565,7 @@
               "modes": [
                 "new"
               ],
-              "healthPage": null,
+              "healthPage": "health-tele",
               "financialFields": [],
               "tobaccoFields": [
                 "smoker",
@@ -1537,7 +1580,7 @@
               "modes": [
                 "increase"
               ],
-              "healthPage": null,
+              "healthPage": "health-tele",
               "financialFields": [],
               "tobaccoFields": [
                 "smoker",
@@ -1552,7 +1595,7 @@
               "modes": [
                 "new"
               ],
-              "healthPage": null,
+              "healthPage": "health-tele",
               "financialFields": [],
               "tobaccoFields": [
                 "spouse-smoker",
@@ -1567,7 +1610,7 @@
               "modes": [
                 "increase"
               ],
-              "healthPage": null,
+              "healthPage": "health-tele",
               "financialFields": [],
               "tobaccoFields": [
                 "spouse-smoker",
@@ -1682,18 +1725,20 @@
           ],
           "provisional": true,
           "revisit": [
-            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
             "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
             "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
-            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Mock premiums and billing remain provisional. Confirm the proposed $5 Direct Bill fee and its collection basis from Main!AI318 before changing the zero fee.",
             "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
-          ]
+          ],
+          "healthPageByUnderwriting": {
+            "FUW": "health-tele"
+          }
         }
       },
       {
         "id": "{{site}}.li-50plus.journey-residency",
         "key": "{{site}}.li-50plus.journey-residency",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
+        "sourceReference": "Main!M318; Main!N319",
         "position": 0,
         "scope": "site",
         "siteKey": "{{site}}",
@@ -1723,8 +1768,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
-            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+            "The current prototype uses US states and DC as its base jurisdiction scope before product exclusions. Review territory and foreign-address handling against approved product documents."
           ]
         }
       },
@@ -2049,10 +2093,9 @@
           ],
           "provisional": true,
           "revisit": [
-            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
             "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
             "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
-            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Mock premiums and billing remain provisional. Confirm the proposed $5 Direct Bill fee and its collection basis from Main!AI318 before changing the zero fee.",
             "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
           ]
         }
@@ -2060,7 +2103,7 @@
       {
         "id": "{{site}}.li-add.journey-residency",
         "key": "{{site}}.li-add.journey-residency",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
+        "sourceReference": "Main!M318; Main!N320",
         "position": 0,
         "scope": "site",
         "siteKey": "{{site}}",
@@ -2090,8 +2133,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
-            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+            "The current prototype uses US states and DC as its base jurisdiction scope before product exclusions. Review territory and foreign-address handling against approved product documents."
           ]
         }
       },
@@ -2546,10 +2588,9 @@
           ],
           "provisional": true,
           "revisit": [
-            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
             "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
             "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
-            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Mock premiums and billing remain provisional. Confirm the proposed $5 Direct Bill fee and its collection basis from Main!AI318 before changing the zero fee.",
             "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
           ],
           "healthPageForPortfolio": {
@@ -2561,7 +2602,7 @@
       {
         "id": "{{site}}.di-ltd.journey-residency",
         "key": "{{site}}.di-ltd.journey-residency",
-        "sourceReference": "docs/archive/step3-journey-adoption.md",
+        "sourceReference": "Main!M318; Main!N321",
         "position": 0,
         "scope": "site",
         "siteKey": "{{site}}",
@@ -2589,8 +2630,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
-            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+            "The current prototype uses US states and DC as its base jurisdiction scope before product exclusions. Review territory and foreign-address handling against approved product documents."
           ]
         }
       },
@@ -3629,7 +3669,30 @@
       }
     ],
     "underwritingBands": [],
-    "coverageDependencies": [],
+    "coverageDependencies": [
+      {
+        "id": "{{site}}.li-10yr.child-requires-life-member",
+        "key": "{{site}}.li-10yr.child-requires-life-member",
+        "sourceReference": "Main!T322; user confirmed coverage on another NSO Life plan qualifies December 2, 2026",
+        "productKey": "li-10yr",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "child",
+        "requiresApplicantKey": "member",
+        "categoryKey": "LI",
+        "sameProduct": false
+      },
+      {
+        "id": "{{site}}.li-20yr.child-requires-life-member",
+        "key": "{{site}}.li-20yr.child-requires-life-member",
+        "sourceReference": "Main!T323; user confirmed coverage on another NSO Life plan qualifies December 2, 2026",
+        "productKey": "li-20yr",
+        "siteKey": "{{site}}",
+        "applicantTypeKey": "child",
+        "requiresApplicantKey": "member",
+        "categoryKey": "LI",
+        "sameProduct": false
+      }
+    ],
     "maximumPlanRules": [],
     "aggregateLimits": [
       {
@@ -3991,6 +4054,62 @@
         "kind": "planCode",
         "definition": {
           "primary": "121"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-add.reviewed-identifier.gNumber",
+        "key": "{{site}}.li-add.reviewed-identifier.gNumber",
+        "sourceReference": "Main!E320",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "li-add",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-30331-0"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-add.reviewed-identifier.planCode",
+        "key": "{{site}}.li-add.reviewed-identifier.planCode",
+        "sourceReference": "Main!G320",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "li-add",
+        "kind": "planCode",
+        "definition": {
+          "primary": "999"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd.reviewed-identifier.gNumber",
+        "key": "{{site}}.di-ltd.reviewed-identifier.gNumber",
+        "sourceReference": "Main!E321",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-ltd",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-30336-0"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.di-ltd.reviewed-identifier.planCode",
+        "key": "{{site}}.di-ltd.reviewed-identifier.planCode",
+        "sourceReference": "Main!G321",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "di-ltd",
+        "kind": "planCode",
+        "definition": {
+          "primary": "601"
         },
         "position": 0
       }

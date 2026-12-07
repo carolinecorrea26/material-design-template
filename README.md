@@ -127,16 +127,19 @@ Its table counts, SQL dictionaries and relationship diagrams describe the archiv
 ## Requirements (fresh start)
 
 All 28 shared page definitions compile from fresh-start sources under
-[`requirements/`](requirements/). ASCE, ABE, AMA, AMA-GI, AVMA Life Trust, AVMA Life Trust Graduate, CSEA, NSO,
-ISI Trust, WAEPA and WAEPA GI are enrolled.
+[`requirements/`](requirements/). The enrolled Site acronyms are `asce`, `abe`, `ama`, `amagi`, `avmalifetrust`, `avmalifetrustgrad`, `csea`, `nso`, `isitrust`, `waepa` and `waepagi`.
 Business-rule reviews have their own acceptance checkpoints.
 The model, naming and layering rules are in the
 [requirements specification](docs/requirements-spec/README.md); explicitly requested
 changes are recorded in [`requirements/changelog.json`](requirements/changelog.json)
-and shown in Admin Center. `golden/` retains historical reference snapshots.
-Use `npm run golden:compare` to report matching, changed, missing and historical-only
-Sites. `npm run golden:check` requires every current Site to match its recorded
-baseline. Use the fresh-start suite to verify current Site behavior.
+and shown in Admin Center. `golden/effective-sites/` retains historical reference
+snapshots. `npm run golden:compare` reports changes against the current
+[effective Site baseline](golden/effective-site-baseline.json), including the
+projection sections that changed and Sites added or removed. `npm run golden:check`
+requires a match. After reviewing an intended change and running its relevant
+journey checks, `npm run golden:write` records the new baseline. Run
+`node scripts/golden-effective-sites.mjs --report` to refresh the separate
+[historical comparison](docs/project-review/effective-site-delta-evidence.json).
 
 ## Prototype verification
 
@@ -263,7 +266,7 @@ Optional conversion of older JSON snapshots is documented in [Stored field colle
 
 ## Portal Library requirements ownership
 
-Portal Library owns site requirements and design guidance; Storybook contains component examples. Rules & configuration groups Business rules, Products & riders, Configurations, URL parameters and Validations. Main Site keys use the client name (`asce`, `waepa`, etc.); distinct variants such as `waepa-gi` remain separate and old bookmarks are accepted.
+Portal Library documents Site requirements and design guidance. Storybook contains component examples. Rules & configuration groups Business rules, Products & riders, Configurations, URL parameters and Validations. Site acronyms are the catalog keys and `site` URL values. The Library groups Sites by their hosting Association. Former keys such as `waepa-gi` and `ama-gi` still resolve through bookmarks.
 
 Portal Library uses one Effective Site scope selector, initially All. All browses the full catalog and preserves default field placements independently of client overrides. Site scope shows enabled applicant pages/products, effective fields/rules and applicable shared standards. The Templates domain presents Multi-page and Single-page layout previews, plus a planned Fast Track entry; a selected Site shows its configured default template. Legacy scope query parameters remain readable, while new Library links preserve only the selected Site and domain filters. This inspection change does not activate the reviewed migration in the live applicant form.
 

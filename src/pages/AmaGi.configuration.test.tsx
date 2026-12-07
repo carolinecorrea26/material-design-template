@@ -18,8 +18,8 @@ async function render(page: 'membership' | 'profile') {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   vi.useFakeTimers();
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-  window.history.replaceState(null, '', `/${page}?site=ama-gi`);
-  installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'ama-gi', 'ama-gi-page'));
+  window.history.replaceState(null, '', `/${page}?site=amagi`);
+  installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'amagi', 'amagi-page'));
   host = document.createElement('div'); document.body.append(host); root = createRoot(host);
   await act(async () => root!.render(<MemoryRouter>{page === 'membership' ? <Membership /> : <Profile />}</MemoryRouter>));
 }

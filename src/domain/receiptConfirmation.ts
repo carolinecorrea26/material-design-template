@@ -1,3 +1,5 @@
+import { clearSiteSessionStorage, readSiteSessionStorage } from '../data/siteSessionStorage';
+
 const prefix = 'receiptConfirmationNumber';
 export const receiptConfirmationStorageKey = (siteKey: string) => `${prefix}:${siteKey}`;
 
@@ -8,7 +10,7 @@ export function receiptConfirmationNumber(siteKey: string, values: Record<string
   const application = applicationId ?? 'local-draft';
   const key = receiptConfirmationStorageKey(siteKey);
   try {
-    const stored = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+    const stored = JSON.parse(readSiteSessionStorage(receiptConfirmationStorageKey, siteKey) ?? 'null');
     if (stored?.application === application && typeof stored.number === 'string' && stored.number.trim()) return stored.number;
   } catch { /* Invalid local preview state is replaced, never used as a reference. */ }
   const number = `APP-${crypto.randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase()}`;
@@ -17,7 +19,7 @@ export function receiptConfirmationNumber(siteKey: string, values: Record<string
 }
 
 export function clearReceiptConfirmation(siteKey: string) {
-  sessionStorage.removeItem(receiptConfirmationStorageKey(siteKey));
+  clearSiteSessionStorage(receiptConfirmationStorageKey, siteKey);
   // Never read an old unscoped reference; clear it when starting a fresh application.
   sessionStorage.removeItem(prefix);
 }

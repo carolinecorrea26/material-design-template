@@ -1,13 +1,15 @@
 import { getPrototypeLibrary, getRelatedPrototypeLibrary } from '../domain/prototypeLibrary';
-import { componentInteractions, quoteInteractions } from "./componentInteractions";
+import { componentInteractions, quoteInteractions } from "./historicalComponentInteractions";
 import { pages } from "../config/pages";
 import { getSiteFieldInventory, getFieldPlacements } from "../config/fields/inspectionInventory";
 import { resolveSitePages } from "../data/resolvers";
 import { getFlowGateDefinition, coverageUnlocksPage, siteFlowContext } from "../config/flowGates";
 import { getClientCoverages } from "../config/client/getActiveClientCoverages";
 import { getEffectiveSiteConfig } from "../data/registry";
-import { siteEntities } from "../data/registry";
+import { detachedSiteRepository } from "../repositories/staticSiteAdapter";
 import { analyticsProperties, analyticsTagId, type AnalyticsElementKind, type AnalyticsEvent, type AnalyticsTag } from "../domain/analytics";
+
+const { siteEntities } = detachedSiteRepository;
 
 const elements: Array<[string, AnalyticsElementKind, string, string, AnalyticsEvent[]]> = [
   ["home", "tool", "quote", "Quote calculator", ["open", "close", "submit"]],
@@ -22,7 +24,8 @@ const elements: Array<[string, AnalyticsElementKind, string, string, AnalyticsEv
 ];
 const detachedInventories = new Map<string, AnalyticsTag[]>();
 const revisionInventories = new WeakMap<object, Map<string, AnalyticsTag[]>>();
-export function getAnalyticsInventory(siteKey = "all"): AnalyticsTag[] {
+/** Reproduce the pre-catalog inventory for the reviewed migration export. */
+export function getHistoricalAnalyticsInventory(siteKey = "all"): AnalyticsTag[] {
   const installed = getPrototypeLibrary();
   if (installed && !revisionInventories.has(installed)) revisionInventories.set(installed, new Map());
   const inventories = installed ? revisionInventories.get(installed)! : detachedInventories;

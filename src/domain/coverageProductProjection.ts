@@ -10,7 +10,7 @@ type EffectiveProduct = EffectiveSite["configuration"]["products"][number];
 /** New revisions use structured amounts. Captured version 1 policies retain
  * their historical complete-list precedence, including applicant/class scopes.
  */
-export function buildPrototypeAmounts(product: EffectiveProduct): CoverageAmountAssignment[] {
+export function projectCoverageAmounts(product: EffectiveProduct): CoverageAmountAssignment[] {
   const normalized = product.amounts.map(rule => {
     if (rule.status !== "resolved" || rule.amount?.status !== "resolved") throw new Error(`Unresolved amount: ${rule.key}`);
     const { pattern, bands, options } = rule.amount;
@@ -60,7 +60,7 @@ function resolvedAmountNumber(value: number | null, ruleKey: string): number {
  * enabled normalized riders are projected with the existing zero-factor fallback.
  * JSON rider properties still cross a compatibility assertion here.
  */
-export function buildPrototypeRiders(product: EffectiveProduct): CoverageDefinition["riders"] {
+export function projectCoverageRiders(product: EffectiveProduct): CoverageDefinition["riders"] {
   const override = product.presentation.find(value => value.key === "riders")?.value;
   if (product.riderOwnership !== "relational" && override !== null && override !== undefined) return override as CoverageDefinition["riders"];
   return product.riders.flatMap(rider => {
@@ -73,7 +73,7 @@ export function buildPrototypeRiders(product: EffectiveProduct): CoverageDefinit
  * values in the same order as the original applicant adapter. Catalog and JSON
  * shapes still require a compatibility assertion; this is not an input parser.
  */
-export function buildPrototypeProduct(data: EffectiveSiteData, site: EffectiveSite, client: ClientConfig, product: EffectiveProduct): CoverageDefinition {
+export function projectCoverageProduct(data: EffectiveSiteData, site: EffectiveSite, client: ClientConfig, product: EffectiveProduct): CoverageDefinition {
   const row = data.products.find(candidate => candidate.key === product.productKey);
   if (!row) throw new Error("Missing Library product");
   const journey = resolveCoverageJourneyPolicy(site, product.productKey);
@@ -90,11 +90,11 @@ export function buildPrototypeProduct(data: EffectiveSiteData, site: EffectiveSi
     )).map(applicant => applicant.applicantKey),
     underwritingType: journey.defaultUnderwritingPathway,
   } as CoverageDefinition;
-  coverage.coverageAmounts = buildPrototypeAmounts(product);
-  coverage.requirements = buildPrototypeRequirements(data, site.siteKey, product, client, coverage.requirements);
-  coverage.underwritingBands = buildPrototypeUnderwriting(product);
-  coverage.riders = buildPrototypeRiders(product);
-  applyPrototypePeriods(coverage, product);
+  coverage.coverageAmounts = projectCoverageAmounts(product);
+  coverage.requirements = projectCoverageRequirements(data, site.siteKey, product, client, coverage.requirements);
+  coverage.underwritingBands = projectCoverageUnderwriting(product);
+  coverage.riders = projectCoverageRiders(product);
+  assignCoveragePeriods(coverage, product);
   for (const kind of ["gNumber", "planCode"] as const) {
     const last = product.identifiers.filter(row => row.value.kind === kind).at(-1);
     if (last) Object.assign(coverage, { [kind]: last.value.definition });
@@ -104,10 +104,7 @@ export function buildPrototypeProduct(data: EffectiveSiteData, site: EffectiveSi
   return coverage;
 }
 
-/** Preserve the existing underwriting projection; generalized row parsing remains
- * separate from the supported-scope validators in coveragePolicyValidation.
- */
-function buildPrototypeUnderwriting(product: EffectiveProduct): CoverageDefinition["underwritingBands"] {
+function projectCoverageUnderwriting(product: EffectiveProduct): CoverageDefinition["underwritingBands"] {
   return product.underwritingRules.map(rule => ({
     scope: { applicantType: rule.value.applicantTypeKey as CoverageApplicantId },
     minimumAgeYears: rule.value.minimumAge!,
@@ -121,7 +118,7 @@ function buildPrototypeUnderwriting(product: EffectiveProduct): CoverageDefiniti
   }));
 }
 
-function buildPrototypeRequirements(data: EffectiveSiteData, siteKey: string, product: EffectiveProduct, client: ClientConfig, catalogRequirements: CoverageDefinition["requirements"]): CoverageDefinition["requirements"] {
+function projectCoverageRequirements(data: EffectiveSiteData, siteKey: string, product: EffectiveProduct, client: ClientConfig, catalogRequirements: CoverageDefinition["requirements"]): CoverageDefinition["requirements"] {
   const benefit = product.benefitPolicies[0]?.value;
   return {
     ...catalogRequirements,
@@ -155,7 +152,7 @@ function buildPrototypeRequirements(data: EffectiveSiteData, siteKey: string, pr
   };
 }
 
-function applyPrototypePeriods(coverage: CoverageDefinition, product: EffectiveProduct): void {
+function assignCoveragePeriods(coverage: CoverageDefinition, product: EffectiveProduct): void {
   for (const kind of ["waiting", "benefit"] as const) {
     const rows = product.benefitPeriods.filter(row => row.value.kind === kind);
     const options = (applicant: string | null) => rows

@@ -62,6 +62,7 @@ const preview: Preview = {
               "Resume", ["Whole page"], "Advisor", ["Whole page"], "Error pages", ["Whole page"],
             ],
           ],
+          "Reference",
         ],
       },
     },

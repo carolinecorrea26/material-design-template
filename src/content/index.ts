@@ -1,9 +1,8 @@
-import { getPrototypeLibrary } from "../domain/prototypeLibrary";
+import { getPrototypeLibrary, getRelatedPrototypeLibrary } from "../domain/prototypeLibrary";
 import { getActiveSite } from "../data/activeSite";
 import {
   getAssociationsForSite,
   getHostingAssociationForSite,
-  getSiteIdForClientAlias,
 } from "../data/registry";
 import type { AssociationId, SiteId } from "../data/model";
 import type { SiteContent } from "./types";
@@ -64,8 +63,13 @@ function deepMerge<T extends Record<string, unknown>>(
 }
 
 export function buildContent(siteId: SiteId): SiteContent {
-  const library = getPrototypeLibrary(siteId);
+  const library = getRelatedPrototypeLibrary(siteId);
   if (library) return library.content;
+  if (getPrototypeLibrary()) throw new Error(`Site is unavailable in the loaded catalog: ${siteId}`);
+  return buildDetachedContent(siteId);
+}
+
+function buildDetachedContent(siteId: SiteId): SiteContent {
   const overrides = siteContentOverrides[siteId];
 
   return {
@@ -165,10 +169,6 @@ export function resolveTemplate(
   return resolveBrandingTemplate(template, client, association?.name ?? client.name);
 }
 
-/** Temporary adapter for Storybook/design previews that still supply a legacy config ID. */
-export function buildContentForClientAlias(clientAlias: Parameters<typeof getSiteIdForClientAlias>[0]) {
-  return buildContent(getSiteIdForClientAlias(clientAlias));
-}
 
 export type { SiteContent } from "./types";
 export type { DeepPartial } from "./types-util";

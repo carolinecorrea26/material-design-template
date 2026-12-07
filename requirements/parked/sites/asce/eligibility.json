@@ -22,8 +22,6 @@
     ]
   },
   "configurations": {
-    "tpa-integration": "member-lookup",
-    "eligible-states-only": false,
-    "eligible-states": []
+    "tpa-integration": "member-lookup"
   }
 }

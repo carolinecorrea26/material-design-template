@@ -8,7 +8,7 @@ import type { SnapshotTable } from '../../../persistence/snapshot';
 import { resolveCompiledEffectiveSite } from '../../../domain/effectiveSite';
 import { configurationOwner, configurationPath, flagOwner, primaryConfigurationDefinitions } from '../../../domain/libraryOwnership';
 import { compiledStoredLibraryRows, type StoredRow } from './storedLibraryModel';
-import { humanize, readableValue, libraryEvidenceKeys } from './libraryRecordColumns';
+import { humanize, isLibraryConfigurationValue, readableValue, libraryEvidenceKeys } from './libraryRecordColumns';
 import { confirmedRequirementBehaviors } from '../../../domain/requirementBehaviors';
 import { siteUsesRequirementFields } from '../../../domain/requirementFields';
 import { coverageConfigurationDefinitions, coveragePolicyConfigurationDefinitions, coverageRequirementAssignments } from '../../../domain/requirementCoveragePolicy';
@@ -127,6 +127,7 @@ export function libraryRequirementRows(catalog: LibraryCatalog, siteKey: string,
     if (site && product && !products.has(product)) continue;
     const values = site ? effective.filter(row => row.key === definition.key).map(row => ({ key: row.key, value: row.value, provenance: row.provenance, scope: siteKey })) : data.configurationValues.filter(row => row.configurationKey === definition.key).map(row => ({ key: row.key, value: row.value, provenance: [row], scope: row.siteKey ?? row.hostingAssociationKey ?? 'Global' }));
     for (const value of values) {
+      if (!isLibraryConfigurationValue(definition, value.value)) continue;
       const assignedSite = data.sites.find(row => row.key === value.scope);
       const normalizedAvailability = configurationPath(definition) === 'coverages.enabled' && assignedSite && data.siteProducts.some(row => row.siteId === assignedSite.id);
       // Legacy amount values are compatibility references when a normalized assignment exists.

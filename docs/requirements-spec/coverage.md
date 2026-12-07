@@ -101,7 +101,7 @@ featured product changes neither availability nor order. It never overrides elig
 
 | Surface | Current shared reader / implementation |
 |---|---|
-| Home product/category content | `ConfiguredHomeCoverageSection` → `CoverageOptionsPanel`, using the shared resolver. |
+| Home product/category content | Home passes the effective offering to `HomeCoverageSection`, which renders the shared `CoverageOptionsPanel`. |
 | About Coverage page sections and drawers, including panels opened from the application menu | `ConfiguredCoverageOptionsPanel` → `CoverageOptionsPanel`; the panel applies both category and product order itself. |
 | Quote tools | `QuoteCalculator` and `getActiveClientCoverages` use the shared resolver. |
 | Coverage category selector and product lists | `useCoverageState` / `ProductCatalog`; the list applies both category and product order even when its caller supplies unsorted products. |

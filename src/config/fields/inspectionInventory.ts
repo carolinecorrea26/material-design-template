@@ -17,8 +17,10 @@ import { pageFieldOrder } from "./pageFieldOrder";
 import { getResolvedFieldResolutionsForSite } from "./resolvedFieldRegistry";
 import { pages } from "../pages";
 import { pageSections as defaultPageSections } from "../pageSections/pageSections";
-import type { PrototypeLibrary } from "../../domain/prototypeLibrary";
-import { siteEntities, getEffectiveSiteConfig } from "../../data/registry";
+import type { SiteRequirements } from "../../domain/siteRequirements";
+import { getPrototypeLibrary, getRelatedPrototypeLibrary } from "../../domain/prototypeLibrary";
+import { getEffectiveSiteConfig } from "../../repositories/sites";
+import { detachedSiteRepository } from "../../repositories/staticSiteAdapter";
 import { getClientCoverages } from "../client/getActiveClientCoverages";
 import { getClientPageRequirement } from "../client/getClientPageRequirement";
 import { coverageUnlocksPage, getFlowGateDefinition, libraryFlowContext, siteFlowContext } from "../flowGates";
@@ -55,7 +57,8 @@ export type InspectedField = {
 };
 const catalog = fieldCatalog as Record<string, FieldDefinition>;
 const cache = new Map<string, InspectedField[]>();
-export function getSiteFieldInventory(siteId: string, library?: PrototypeLibrary): InspectedField[] {
+export function getSiteFieldInventory(siteId: string, library: SiteRequirements | null = getRelatedPrototypeLibrary(siteId)): InspectedField[] {
+  if (!library && getPrototypeLibrary()) return [];
   const cached = !library ? cache.get(siteId) : undefined; if (cached) return cached;
   const client = library?.client ?? getEffectiveSiteConfig(siteId);
   const routing = library ? libraryFlowContext(library) : siteFlowContext(siteId);
@@ -168,9 +171,7 @@ export function getSiteFieldInventory(siteId: string, library?: PrototypeLibrary
   if (client.features?.memberVerificationMatchFacts || client.tpaIntegration?.mode === "coverage-verification") {
     if (client.tpaIntegration?.requireAddressBeforeVerification) {
       const addressIds = new Set(["street-address", "apt-suite", "city", "state", "zip-code"]);
-      const addressFields = library
-        ? resolveMappedFields({ component: "verification-address" }, { siteId, page: "eligibility" })
-        : Object.values(catalog);
+      const addressFields = surfaceFields("verificationAddress", Object.values(catalog));
       for (const field of addressFields.filter(field => addressIds.has(field.id))) add("eligibility", field, "Verification address", "TPA match triggers address collection before member verification", field.id, "site-configured");
     }
     for (const field of surfaceFields("verificationControls", [{id:"verification-method",label:"Verification Method",inputType:"radio",options:["text","voice","security-questions","skip"].map(value=>({value,label:value}))}])) add("eligibility", field, "Member verification", "Configured member match; verification dialog open", "Local dialog state", library ? "site-configured" : "component-defined");
@@ -192,7 +193,8 @@ export function getSiteFieldInventory(siteId: string, library?: PrototypeLibrary
   const addTool = (group: FieldGroup, placements: FieldPlacement[], field: FieldDefinition, condition: string, storage: string, definitionKey?: string) => {
     if (placements.length) result.push({field, definitionKey, pageId: null, group, placements, area: group.label, condition, storage, status: "component-defined", notes: [], sites: [siteId]});
   };
-  const quoteJsonFields = siteUsesRequirementFields(siteId) ? resolveMappedFields({ component: "quote-calculator" }, { siteId }) : [];
+  const quoteFields = library?.fieldSurfaces.quoteInputs.mapping.fields
+    ?? (siteUsesRequirementFields(siteId) ? resolveMappedFields({ component: "quote-calculator" }, { siteId }) : []);
   // Home's default card collects eligibility before opening the tool. Other
   // inputs belong to the calculator, including its inline Home placement.
   for (let index = result.length - 1; index >= 0; index--) {
@@ -200,7 +202,7 @@ export function getSiteFieldInventory(siteId: string, library?: PrototypeLibrary
     if (row.pageId === "home" && homeQuoteFieldIds.some(id => id === row.field.id)) {
       if (homeVariant !== "default" || !homeQuoteFieldIds.slice(0, 3).some(id => id === row.field.id)) result.splice(index, 1);
       else {
-        const jsonField = quoteJsonFields.find(field => field.id === row.field.id);
+        const jsonField = quoteFields.find(field => field.id === row.field.id);
         if (jsonField) Object.assign(row, { field: jsonField, status: "requirements-json" });
       }
     }
@@ -209,12 +211,10 @@ export function getSiteFieldInventory(siteId: string, library?: PrototypeLibrary
   for (const [index, id] of homeQuoteFieldIds.entries()) {
     if (index >= 3 && !quoteQuestions.has(id)) continue;
     const placements = index < 3 ? quotePlacements.filter(p => p.pageId !== "home" || homeVariant === "quoteFirst") : quotePlacements;
-    const surfaceField = surface("quoteInputs")?.mapping.fields.find(field => field.id === id);
-    const jsonField = quoteJsonFields.find(field => field.id === id);
-    const field = jsonField && (surfaceField || !library || id.startsWith("tobacco-")) ? jsonField : surfaceField;
+    const field = quoteFields.find(field => field.id === id);
     if (library && !field) continue;
     addTool(quoteGroup, placements, field ?? catalog[id], index < 3 ? "Eligibility collected in calculator" : "Relevant coverage category selected", "Local quote state; copied to application when applying");
-    if (field === jsonField && jsonField && placements.length) result[result.length - 1].status = "requirements-json";
+    if (field && placements.length) result[result.length - 1].status = "requirements-json";
   }
   for (const product of products.filter(p => p.applicants.includes("member"))) {
     const selectedField = surface("quoteInputs")?.mapping.fields.find(field => field.id === "quote-selection");
@@ -249,7 +249,7 @@ let globalInventory: InspectedField[] | undefined;
 export function getGlobalFieldInventory(): InspectedField[] {
   if (globalInventory) return globalInventory;
   const grouped = new Map<string,InspectedField>();
-  for (const site of siteEntities) for (const row of getSiteFieldInventory(site.id)) {
+  for (const site of detachedSiteRepository.siteEntities) for (const row of getSiteFieldInventory(site.id)) {
     const key = JSON.stringify([row.field,row.pageId,row.area,row.storage,row.condition,row.group,row.placements]);
     const existing=grouped.get(key);
     if (existing) existing.sites.push(site.id);

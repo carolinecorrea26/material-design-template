@@ -1,5 +1,36 @@
 {
-  "products": {},
+  "products": {
+    "li-group-term": {
+      "groupPolicySitus": "IL"
+    },
+    "di-ltd": {
+      "groupPolicySitus": "IL"
+    },
+    "oo-professional": {
+      "groupPolicySitus": "IL"
+    },
+    "di-short-term": {
+      "groupPolicySitus": "IL"
+    },
+    "li-add": {
+      "groupPolicySitus": "IL"
+    },
+    "li-10yr": {
+      "groupPolicySitus": "IL"
+    },
+    "li-20yr": {
+      "groupPolicySitus": "IL"
+    },
+    "sh-hospital-income": {
+      "groupPolicySitus": "IL"
+    },
+    "sh-critical-illness": {
+      "groupPolicySitus": "IL"
+    },
+    "li-50plus": {
+      "groupPolicySitus": "IL"
+    }
+  },
   "catalog": {
     "configurationValues": [
       {
@@ -13841,7 +13872,7 @@
           "excludeActiveMilitary": false,
           "provisional": true,
           "revisit": [
-            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA \u2192 VT/VA, MV \u2192 MT, TE \u2192 TN, YT \u2192 UT, Louisisana \u2192 Louisiana. Revisit those repairs.",
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
             "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
           ],
           "associationAllowedJurisdictions": {

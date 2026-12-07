@@ -1,7 +1,7 @@
 {
   "scope": "Current global applicant UI source and shared bindings for the enrolled Sites. Admin, reference and demo UI are excluded. This inventory describes source placements rather than visual or policy coverage for each Site.",
   "method": "Source inventory and JSX shape comparison. Shapes ignore literal values and most local variable names; review candidates for equivalent behavior before consolidating. Historical and current dispositions appear in component-reuse-audit.md and full-project-audit.md.",
-  "catalogSha256": "3b195fa57006d0fb58ce4a1e2bffe279991e5b4d21dc95126d9d88d01897b351",
+  "catalogSha256": "843c66b907be4f7f7a15a2fcf050bf75ee200b504cc633ff117394489e410199",
   "pageIds": [
     "advisor-login",
     "advisor-send-confirmation",
@@ -34,10 +34,10 @@
   ],
   "summary": {
     "pages": 28,
-    "canonicalComponents": 110,
-    "localUiModules": 165,
-    "multiplePlacementRecords": 75,
-    "multipleDirectConsumerFiles": 51,
+    "canonicalComponents": 111,
+    "localUiModules": 163,
+    "multiplePlacementRecords": 76,
+    "multipleDirectConsumerFiles": 52,
     "uncoveredCanonicalSources": 0
   },
   "declarationsWithoutCanonicalRecords": [],
@@ -258,7 +258,7 @@
       "source": "src/components/home/HomeHero.tsx",
       "placements": 1,
       "directConsumerFiles": [
-        "src/app/sections/ConfiguredHomeHero.tsx"
+        "src/pages/Home.tsx"
       ]
     },
     {
@@ -278,7 +278,7 @@
       "source": "src/components/home/HomeCoverageSection.tsx",
       "placements": 1,
       "directConsumerFiles": [
-        "src/app/sections/ConfiguredHomeCoverageSection.tsx"
+        "src/pages/Home.tsx"
       ]
     },
     {
@@ -381,6 +381,17 @@
       "placements": 1,
       "directConsumerFiles": [
         "src/pages/Coverage.tsx"
+      ]
+    },
+    {
+      "key": "component-coverage-rider-chips",
+      "name": "CoverageRiderChips",
+      "role": "shared-piece",
+      "source": "src/components/coverage/CoverageRiderChips.tsx",
+      "placements": 29,
+      "directConsumerFiles": [
+        "src/components/coverage/CoverageCart.tsx",
+        "src/components/coverage/CoveragePortfolioDrawer.tsx"
       ]
     },
     {
@@ -618,8 +629,9 @@
       "name": "ConfirmationDialog",
       "role": "shared-piece",
       "source": "src/components/layout/ConfirmationDialog.tsx",
-      "placements": 2,
+      "placements": 30,
       "directConsumerFiles": [
+        "src/components/coverage/CoverageCart.tsx",
         "src/pages/Coverage.tsx",
         "src/pages/Review.tsx"
       ]
@@ -774,7 +786,7 @@
       "source": "src/components/forms/EligibilityFields.tsx",
       "placements": 3,
       "directConsumerFiles": [
-        "src/app/sections/ConfiguredEligibilityFields.tsx",
+        "src/app/workflows/QuoteCalculator.tsx",
         "src/components/eligibility/EligibilitySections.tsx",
         "src/components/home/HomeHero.tsx"
       ]
@@ -1136,9 +1148,8 @@
       "name": "AppModal",
       "role": "shared-piece",
       "source": "src/components/layout/AppModal.tsx",
-      "placements": 127,
+      "placements": 125,
       "directConsumerFiles": [
-        "src/components/coverage/CoverageCart.tsx",
         "src/components/feedback/SessionExpiryAlert.tsx",
         "src/components/forms/DynamicList.tsx",
         "src/components/layout/AppFooter.tsx",
@@ -1442,14 +1453,6 @@
       ]
     },
     {
-      "file": "src/app/sections/ConfiguredEligibilityFields.tsx",
-      "sha256": "ea4aee4f97a9ce19454d59b084aa37f151f98f6235b7ec9258bed48b613e64f0",
-      "lines": 25,
-      "jsx": [
-        "EligibilityFields"
-      ]
-    },
-    {
       "file": "src/app/sections/ConfiguredEligibilitySections.tsx",
       "sha256": "d091ccd1a12836d2c804d26a82c7b402cbe479d12341f092ad8a5aafcd761340",
       "lines": 19,
@@ -1467,8 +1470,8 @@
     },
     {
       "file": "src/app/sections/ConfiguredEstimatorProductCard.tsx",
-      "sha256": "5d2240d050ca0cbba2035017b879ffdc15d89cd50dd65493ca17c7fd7c8a3c78",
-      "lines": 12,
+      "sha256": "1ffb8391cf0d29e9836aea9832802975a47163dcee18ced2f05a2725588fec68",
+      "lines": 14,
       "jsx": [
         "EstimatorProductCard"
       ]
@@ -1501,22 +1504,6 @@
       ]
     },
     {
-      "file": "src/app/sections/ConfiguredHomeCoverageSection.tsx",
-      "sha256": "0e6a5daa787618ab16dd7e44f17bd24fb01222319b2290b051042d65d4ce07f7",
-      "lines": 10,
-      "jsx": [
-        "HomeCoverageSection"
-      ]
-    },
-    {
-      "file": "src/app/sections/ConfiguredHomeHero.tsx",
-      "sha256": "908e1d6a7002836c461a1c66077c338ddb9576675b475e0868356ad01a17fa48",
-      "lines": 9,
-      "jsx": [
-        "HomeHero"
-      ]
-    },
-    {
       "file": "src/app/sections/ConfiguredProductCatalog.tsx",
       "sha256": "902267160771ef2ae735700773ccfa49c1e4301db50a04cce92f3051752c511c",
       "lines": 30,
@@ -1527,16 +1514,16 @@
     },
     {
       "file": "src/app/sections/ConfiguredTotalCostSummary.tsx",
-      "sha256": "3a9fac7bd0a7b67f0d26b9fc4319a9f9f8d30939b9b667503ef6e69c87172359",
-      "lines": 17,
+      "sha256": "a01a4c340465cca97768b10ea51d613edf59fb6d102caf93af760a3f9be01344",
+      "lines": 19,
       "jsx": [
         "TotalCostSummary"
       ]
     },
     {
       "file": "src/app/workflows/QuoteCalculator.tsx",
-      "sha256": "fb39009d42fc93a5548befa1ad5dda0045ccd84611484b162cc37746667a7fe0",
-      "lines": 831,
+      "sha256": "6543d740cdbb1d5ee9e66f4a1d0fda028cfe5f443fa0996bf9850c62b29c40f7",
+      "lines": 850,
       "jsx": [
         "Stack",
         "Alert",
@@ -1734,27 +1721,28 @@
     },
     {
       "file": "src/components/coverage/CoverageCart.tsx",
-      "sha256": "88ef1eef69532e764d9a922540f13a06a351278313ed5a58c192777679802e2f",
-      "lines": 566,
+      "sha256": "db67a4e82cd8f2ebdcda4024d51aa6e74eb1738c1d3472c6716498c5baf7824a",
+      "lines": 528,
       "jsx": [
+        "IconButton",
+        "DeleteOutlineRoundedIcon",
+        "ConfirmationDialog",
+        "strong",
         "Stack",
         "Box",
         "ShoppingCartRoundedIcon",
         "CheckCircleRoundedIcon",
         "Typography",
-        "IconButton",
         "CloseRoundedIcon",
         "EmptyState",
         "ProductCard",
-        "DeleteOutlineRoundedIcon",
-        "Chip",
+        "RemoveCoverageButton",
+        "CoverageRiderChips",
         "EstimatedRate",
         "sup",
         "InfoRoundedIcon",
         "TotalCostSummary",
-        "AppModal",
-        "DialogContentText",
-        "strong",
+        "RemoveCoverageDialog",
         "EditRoundedIcon",
         "RateFrequencyControl",
         "CoverageCartDrawer",
@@ -1801,15 +1789,15 @@
     },
     {
       "file": "src/components/coverage/CoveragePortfolioDrawer.tsx",
-      "sha256": "922b839601f190e8344eed76842d1942249452152b3982d85dcc8a9b2e6f4f97",
-      "lines": 113,
+      "sha256": "4ffaf7aa765169ac075ac7b91d4c878dc94b666f38356dd5d1a57e906cf48560",
+      "lines": 96,
       "jsx": [
         "AppDrawer",
         "Stack",
         "Typography",
         "Box",
         "Divider",
-        "Chip"
+        "CoverageRiderChips"
       ]
     },
     {
@@ -1827,6 +1815,15 @@
         "Box",
         "SectionDivider",
         "ApplicantSectionDivider"
+      ]
+    },
+    {
+      "file": "src/components/coverage/CoverageRiderChips.tsx",
+      "sha256": "e19df42e352e660e2a7b22a8f702f138ea49dd61707db5d07df5bb2fd8cf6da6",
+      "lines": 25,
+      "jsx": [
+        "Stack",
+        "Chip"
       ]
     },
     {
@@ -2449,8 +2446,8 @@
     },
     {
       "file": "src/components/home/HomeHero.tsx",
-      "sha256": "a90c93adafd4d5df939fd08bd2d14edec81d94bc704f1c84d1e6b93686700d58",
-      "lines": 247,
+      "sha256": "768f25f95a96fe39178ef066947d0383b3bc8881a0642689fe539539c83487ed",
+      "lines": 230,
       "jsx": [
         "Box",
         "Stack",
@@ -2697,8 +2694,8 @@
     },
     {
       "file": "src/components/layout/ConfirmationDialog.tsx",
-      "sha256": "dd0effb82adb54690957df85a68dd419c767eef9452ed37c3ef941355985d179",
-      "lines": 51,
+      "sha256": "2f76be992e894eebb49ef2a609f0600fa99cd1b0521a2fd1efbd42a60ac52762",
+      "lines": 56,
       "jsx": [
         "AppModal",
         "DialogContentText"
@@ -2876,7 +2873,7 @@
     },
     {
       "file": "src/components/layout/SiteSupport.tsx",
-      "sha256": "c79a7fe15be4b2e271c4623f3cb12c9ef8c3f2f055c836d8aa6070171a910fbe",
+      "sha256": "e70bbac129adbbf2c5c66db2ed466157b95bfa7200a8d3cc3885658cc29b9e75",
       "lines": 57,
       "jsx": [
         "Link",
@@ -3286,8 +3283,8 @@
     },
     {
       "file": "src/pages/Home.tsx",
-      "sha256": "90f719c9505f71fd347f280e48af03ce6b68230415336bdc4de2f53fad521063",
-      "lines": 333,
+      "sha256": "8d88bc89b8c7e7b19013d1341bd46750b998a08ec00fcdfc724ad91e84eb9966",
+      "lines": 354,
       "jsx": [
         "QuickDecisionMark",
         "Stack",
@@ -3465,20 +3462,6 @@
     ],
     [
       {
-        "file": "src/components/coverage/CoverageCart.tsx",
-        "line": 203,
-        "size": 56,
-        "tag": "IconButton"
-      },
-      {
-        "file": "src/components/coverage/CoverageCart.tsx",
-        "line": 425,
-        "size": 56,
-        "tag": "IconButton"
-      }
-    ],
-    [
-      {
         "file": "src/components/home/ApplicationPreview.tsx",
         "line": 130,
         "size": 49,
@@ -3503,20 +3486,6 @@
         "line": 44,
         "size": 48,
         "tag": "Typography"
-      }
-    ],
-    [
-      {
-        "file": "src/components/coverage/CoverageCart.tsx",
-        "line": 238,
-        "size": 45,
-        "tag": "Chip"
-      },
-      {
-        "file": "src/components/coverage/CoveragePortfolioDrawer.tsx",
-        "line": 95,
-        "size": 45,
-        "tag": "Chip"
       }
     ],
     [

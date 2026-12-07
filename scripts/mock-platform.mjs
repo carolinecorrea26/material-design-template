@@ -1,9 +1,9 @@
-import { normalizeSiteReferences } from '../src/domain/siteIdentity.mjs';
+import { canonicalSiteKey, isSiteKey, normalizeSiteReferences } from '../src/domain/siteIdentity.mjs';
 import { upgradeLegacyAssociationData } from '../src/persistence/legacyAssociationMigration.ts';
 import { pricingFormulas, syntheticQuotePrice } from '../src/domain/pricingFormulas.mjs';
 import { verifyRegistration, verifyAuthentication } from './webauthn.mjs';
 import { accountGroups, memberAccounts, publicAccount } from './account-groups.mjs';
-import { builderRelease } from './builder-release.mjs';
+import { builderRelease, draftTransport } from './builder-release.mjs';
 import { enrollmentQrDataUrl } from './authenticator-qr.mjs';
 import { extractRateUpload } from './import-rate-table.mjs';
 import { createServer } from 'node:http';
@@ -50,13 +50,15 @@ export function createMockPlatform({ database, prototypeTables = Object.keys(dat
   analyticsTags = normalizeSiteReferences(analyticsTags);
   operationsDatabase = upgradeLegacyAssociationData(normalizeSiteReferences(operationsDatabase));
   let state = { version: 1, admin: null, payments: {}, drafts: {}, releases: {}, heads: {}, audit: [], analytics: [] };
-  if (statePath) { try { state = normalizeSiteReferences(JSON.parse(readFileSync(statePath, 'utf8'))); if (state.version !== 1) throw new Error('Unsupported mock state'); } catch (e) { if (e.code !== 'ENOENT') throw e; } }
+  if (statePath) { try { state = normalizeSiteReferences(JSON.parse(readFileSync(statePath, 'utf8')), '', { preservePayloads: true }); if (state.version !== 1) throw new Error('Unsupported mock state'); } catch (e) { if (e.code !== 'ENOENT') throw e; } }
   // Keep stored revisions intact; translate the historical payload when it is opened.
   const upgradedPayloads = new WeakMap();
   const currentPayload = payload => {
     if (upgradedPayloads.has(payload)) return upgradedPayloads.get(payload);
-    const data = upgradeLegacyAssociationData(payload.data);
-    const result = data === payload.data ? payload : { ...payload, data };
+    const hasFormerKeys = canonicalSiteKey(payload.siteKey) !== payload.siteKey || payload.data.sites?.some(site => canonicalSiteKey(site.key) !== site.key);
+    const current = hasFormerKeys ? normalizeSiteReferences(payload) : payload;
+    const data = upgradeLegacyAssociationData(current.data);
+    const result = data === current.data ? current : { ...current, data };
     upgradedPayloads.set(payload, result);
     return result;
   };
@@ -469,7 +471,7 @@ export function createMockPlatform({ database, prototypeTables = Object.keys(dat
         // Saved drafts affect only their Site's prototype. Production heads stay gated.
         const draft = prototypeDraft(body.siteKey);
         const payload = prototypePayload(body.siteKey, body.environment);
-        return respond(200, { mode: 'mock', revision: prototypeRevision(body.siteKey, body.environment), payload, draft: draft && !body.environment ? { id: draft.id, version: draft.version, baseReleaseId: draft.baseReleaseId } : null });
+        return respond(200, { mode: 'mock', revision: prototypeRevision(body.siteKey, body.environment), payload, draft: draft && !body.environment ? draftTransport(draft, payload) : null });
       }
       if (path === '/library/read') { strictKeys(body, ['siteKey']); const id = state.heads[body.siteKey]; return respond(200, id ? state.releases[id] : null); }
       if (path === '/analytics/event') {
@@ -530,7 +532,7 @@ export function createMockPlatform({ database, prototypeTables = Object.keys(dat
         strictKeys(body, ['id','expectedVersion','payload']);
         const owner = Object.values(state.builderDrafts ?? {}).find(r => r.siteKey === body.payload?.siteKey || r.libraryDraftId === body.id);
         if (owner && owner.ownerId !== account().username) fail(403, 'Only the user who started this Site can edit it');
-        const payload = body.payload; if (payload?.formatVersion !== 1 || !/^[a-z][a-z0-9-]{2,79}$/.test(payload.siteKey) || !(siteKeys.includes(payload.siteKey) || payload.data?.sites?.some(s => s.key === payload.siteKey)) || !payload.data || !Array.isArray(payload.data.sites) || !Array.isArray(payload.data.configurationValues)) fail(400, 'Invalid draft');
+        const payload = body.payload; if (payload?.formatVersion !== 1 || !isSiteKey(payload.siteKey) || !(siteKeys.includes(payload.siteKey) || payload.data?.sites?.some(s => s.key === payload.siteKey)) || !payload.data || !Array.isArray(payload.data.sites) || !Array.isArray(payload.data.configurationValues)) fail(400, 'Invalid draft');
         if (validatePayload) { try { await validatePayload(payload); } catch (e) { fail(400, `Invalid executable Library: ${e.message}`); } }
         const old = body.id ? state.drafts[body.id] : null;
         if (!body.id && body.expectedVersion !== 0) fail(409, 'New draft version must be zero');

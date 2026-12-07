@@ -29,7 +29,7 @@ export function getSurfaceFields(name: string, library = getPrototypeLibrary()):
   const { mapping } = getFieldSurface(name, library);
   return mapping.fields.map(field => ({ ...field, id: mapping.fieldToKey[field.id] }));
 }
-export function getSurfaceField(name: string, id: string, library?: Pick<PrototypeLibrary, "fieldSurfaces">) {
+export function getSurfaceField(name: string, id: string, library?: Pick<PrototypeLibrary, "fieldSurfaces"> | null) {
   const surface = getFieldSurface(name, library);
   const field = surface.mapping.fields.find(field => field.id === id || surface.mapping.fieldToKey[field.id] === id);
   return field ? { ...field, id: surface.mapping.fieldToKey[field.id] } : undefined;

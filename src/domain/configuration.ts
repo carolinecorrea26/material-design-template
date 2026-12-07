@@ -343,6 +343,32 @@ export type ClientEmailSupport = {
   contactOverride?: ClientEmailContactOverride;
 };
 
+export type SiteSupportContact = {
+  name: string;
+  acronym: string;
+  phone: string;
+  email: string;
+  website: string;
+  hideInEmail: boolean;
+};
+
+export function projectSiteSupportContact(
+  configuration: Pick<ClientConfig, "support" | "emailSupport">,
+  client: { name: string; acronym: string },
+  administrator?: { name: string; acronym?: string },
+): SiteSupportContact {
+  const { support, emailSupport } = configuration;
+  const { phone, phoneDisplay } = applicantSupportPhone(support);
+  return {
+    name: emailSupport?.contactOverride?.name || administrator?.name || client.name,
+    acronym: emailSupport?.contactOverride?.acronym || administrator?.acronym || client.acronym,
+    phone: emailSupport?.supportOverride?.phone || phoneDisplay || phone || '',
+    email: emailSupport?.supportOverride?.email || support.email || '',
+    website: emailSupport?.supportOverride?.website || support.website || '',
+    hideInEmail: Boolean(emailSupport?.hideContactBox),
+  };
+}
+
 export type ClientConfig = {
   /** Derived executable gates from the captured fresh-start rule projection. */
   routingGates?: import("./routingRules").FlowGateDefinition[];

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { prototypeRateRequest, usePrototypeRates } from './usePrototypeRates';
 import { useCoverageState } from './useCoverageState';
 import { ApplicationFormContext, type ApplicationFormValues } from './ApplicationFormContext';
-import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
+import { getPrototypeLibrary, installPrototypeLibrary, resolvePrototypeLibrary, type PrototypeLibrary } from '../domain/prototypeLibrary';
 import { candidateMockRatingService } from '../mock/client';
 import EstimatedRate from '../components/coverage/EstimatedRate';
 import { coverageStoryBaseValues } from '../components/coverage/coverageStoryScenarios';
@@ -17,8 +17,8 @@ let root: Root, container: HTMLDivElement;
 const quote = vi.spyOn(candidateMockRatingService, 'quote');
 let rates: ReturnType<typeof usePrototypeRates>;
 let coverage: ReturnType<typeof useCoverageState>;
-function Consumer({ amount = 100000, values = coverageStoryBaseValues, productKey = 'li-term' }: { amount?: number; values?: ApplicationFormValues; productKey?: string }) {
-  const current = usePrototypeRates([{ productKey, applicant: 'member', amount }], values, 'monthly', 'coverage');
+function Consumer({ amount = 100000, values = coverageStoryBaseValues, productKey = 'li-term', previewLibrary }: { amount?: number; values?: ApplicationFormValues; productKey?: string; previewLibrary?: PrototypeLibrary }) {
+  const current = usePrototypeRates([{ productKey, applicant: 'member', amount }], values, 'monthly', previewLibrary ? 'quote-tool' : 'coverage', previewLibrary);
   useEffect(() => { rates = current; });
   return <EstimatedRate display={current.display(`${productKey}:member`)} suffix="/mo" />;
 }
@@ -51,6 +51,14 @@ it('shows loading rather than unavailable before the initial mock response', asy
   await act(async () => complete(response()));
   expect(rates.display('li-term:member').status).toBe('available');
   expect(container.textContent).toContain('$');
+});
+it('calculates Theme preview estimates locally from its selected Site revision', async () => {
+  const active = getPrototypeLibrary();
+  const preview = resolvePrototypeLibrary(data, 'waepa', 'theme-preview');
+  await act(async () => root.render(<Consumer productKey="li-group-term" previewLibrary={preview} />));
+  expect(rates.display('li-group-term:member').status).toBe('available');
+  expect(quote).not.toHaveBeenCalled();
+  expect(getPrototypeLibrary()).toBe(active);
 });
 it('uses unavailable for an actual mock service failure', async () => {
   quote.mockRejectedValue(new Error('offline'));

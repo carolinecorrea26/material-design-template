@@ -12,7 +12,7 @@ const journey = (siteKey: string, productKey: string) => { const s = site(siteKe
 
 describe("same-person persisted portfolio acceptance", () => {
   it('uses AMA-GI individual limits without imposing an aggregate cap or requiring an existing-Life total', async () => {
-    const s = site('ama-gi');
+    const s = site('amagi');
     const inputs = s.configuration.products.map(product => journey(s.siteKey, product.productKey));
     for (const existing of [undefined, 10000000]) expect(await evaluateCoveragePortfolio(s, inputs, { policies }, existing)).toMatchObject({ allowed: true });
     const life = inputs.find(input => s.configuration.products.find(product => product.productKey === input.productKey)!.catalog!.value.categoryKey === 'LI')!;

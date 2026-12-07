@@ -6,7 +6,8 @@ import { migrationSiteKeys } from "./fixtures";
 import { resolveDatabaseSite, evaluateDatabaseCondition, resolveDatabaseBranding, databaseCoverageUnlocksPage, resolveDatabaseAssociation, databaseQuestionFields } from "./resolve";
 import { jsonValue } from "./values";
 import { LocalStorageAdapter } from "../persistence/localAdapter";
-import { getEffectiveSiteConfig, getAssociationsForSite, getHostingAssociationForSite, siteEntities, getSite } from "../data/registry";
+import { getEffectiveSiteConfig, getAssociationsForSite, getHostingAssociationForSite, getSite } from "../data/registry";
+import { detachedSiteRepository } from "../repositories/staticSiteAdapter";
 import { resolveEffectiveBranding, resolveSiteSupport, resolveSitePages, resolveSiteCoverage, resolveSiteFlows } from "../data/resolvers";
 import { getResolvedFieldResolutionsForSite } from "../config/fields/resolvedFieldRegistry";
 import { pageSections } from "../config/pageSections/pageSections";
@@ -19,6 +20,8 @@ import { conditionDefinitions } from "../config/conditions/conditions";
 import { evaluateCondition } from "../config/conditions/evaluateConditions";
 import type { DatabaseSchema } from "../persistence/types";
 import { createLegacyCompatibilityFixture } from "./legacyCompatibilityFixture";
+
+const { siteEntities } = detachedSiteRepository;
 
 const db = createLegacyCompatibilityFixture();
 const clean = (value: unknown) => value === undefined ? null : jsonValue(value);

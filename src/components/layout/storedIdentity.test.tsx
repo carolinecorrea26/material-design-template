@@ -24,7 +24,7 @@ it.each([
   ["ama", "AMA Insurance Agency, Inc.", "8004585736", "800-458-5736"],
   ["csea", "Pearl Carroll & Associates, LLC", "8778472732", "(877) 847-2732"],
   ["waepa", "Worldwide Assurance for Employees of Public Agencies, Inc.", "8003683484", "800-368-3484"],
-  ["waepa-gi", "Worldwide Assurance for Employees of Public Agencies, Inc.", "8003683484", "800-368-3484"],
+  ["waepagi", "Worldwide Assurance for Employees of Public Agencies, Inc.", "8003683484", "800-368-3484"],
   ["isitrust", "ISI", "8552837651", "855-283-7651"],
 ])("%s template renders the stored program contact and resolves its actual administrator", (siteKey, name, phone, display) => {
   const library = install(siteKey);

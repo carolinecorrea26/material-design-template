@@ -6,13 +6,13 @@
     "historicalCrosswalk": "docs/project-review/step1-requirement-crosswalk.json",
     "currentReconciliation": "docs/project-review/workbook-reconciliation.json",
     "sharedReconciliation": {
-      "clauses": 11,
+      "clauses": 24,
       "dispositions": {
-        "matched": 4,
-        "prototype-override": 1,
+        "matched": 7,
+        "prototype-override": 4,
         "planned": 0,
         "unresolved": 0,
-        "reference": 6
+        "reference": 13
       }
     },
     "historicalReviewInputs": [
@@ -30,13 +30,13 @@
         "extractCells": 16683,
         "populatedCells": 14072,
         "directlyCitedCells": 2160,
-        "currentReconciliationCells": 601
+        "currentReconciliationCells": 1125
       },
       "QD LI": {
         "extractCells": 2072,
         "populatedCells": 2070,
         "directlyCitedCells": 36,
-        "currentReconciliationCells": 0
+        "currentReconciliationCells": 9
       },
       "QD DI": {
         "extractCells": 411,
@@ -48,7 +48,7 @@
         "extractCells": 476,
         "populatedCells": 469,
         "directlyCitedCells": 26,
-        "currentReconciliationCells": 10
+        "currentReconciliationCells": 22
       },
       "Overhead Expense": {
         "extractCells": 38,
@@ -84,13 +84,13 @@
         "extractCells": 290,
         "populatedCells": 290,
         "directlyCitedCells": 8,
-        "currentReconciliationCells": 6
+        "currentReconciliationCells": 15
       },
       "Financial questions": {
         "extractCells": 10,
         "populatedCells": 10,
         "directlyCitedCells": 10,
-        "currentReconciliationCells": 0
+        "currentReconciliationCells": 10
       },
       "Health Questions": {
         "extractCells": 143,
@@ -114,7 +114,7 @@
         "extractCells": 40,
         "populatedCells": 40,
         "directlyCitedCells": 36,
-        "currentReconciliationCells": 0
+        "currentReconciliationCells": 40
       },
       "Associations": {
         "extractCells": 987,
@@ -144,13 +144,13 @@
         "extractCells": 36,
         "populatedCells": 36,
         "directlyCitedCells": 36,
-        "currentReconciliationCells": 0
+        "currentReconciliationCells": 36
       },
       "Underwriting": {
         "extractCells": 29,
         "populatedCells": 29,
         "directlyCitedCells": 25,
-        "currentReconciliationCells": 0
+        "currentReconciliationCells": 29
       },
       "ElectrConsent": {
         "extractCells": 67,
@@ -1340,7 +1340,385 @@
           }
         },
         "currentProductSource": "requirements/parked/sites/abe/products.json",
-        "plannedRequirements": []
+        "plannedRequirements": [],
+        "reconciliation": {
+          "identifiers": [
+            {
+              "row": 39,
+              "product": "li-term",
+              "source": [
+                "Main!D39",
+                "Main!E39",
+                "Main!F39",
+                "Main!G39"
+              ],
+              "compiledAssignment": "abe.li-term",
+              "storedPrimary": {
+                "gNumber": "G-2766-3",
+                "planCode": "101"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 40,
+              "product": "li-10yr",
+              "source": [
+                "Main!D40",
+                "Main!E40",
+                "Main!F40",
+                "Main!G40"
+              ],
+              "compiledAssignment": "abe.li-10yr",
+              "storedPrimary": {
+                "gNumber": "G-29104-0",
+                "planCode": "102"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 41,
+              "product": "li-20yr",
+              "source": [
+                "Main!D41",
+                "Main!E41",
+                "Main!F41",
+                "Main!G41"
+              ],
+              "compiledAssignment": "abe.li-20yr",
+              "storedPrimary": {
+                "gNumber": "G-29168-0",
+                "planCode": "121"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 42,
+              "product": "li-50plus",
+              "source": [
+                "Main!D42",
+                "Main!E42",
+                "Main!F42",
+                "Main!G42"
+              ],
+              "compiledAssignment": "abe.li-50plus",
+              "storedPrimary": {
+                "gNumber": "G-2766-4",
+                "planCode": "153"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 43,
+              "product": "li-add",
+              "source": [
+                "Main!D43",
+                "Main!E43",
+                "Main!F43",
+                "Main!G43"
+              ],
+              "compiledAssignment": "abe.li-add",
+              "storedPrimary": {
+                "gNumber": "G-11461-0",
+                "planCode": "999"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 44,
+              "product": "di-ltd-plus",
+              "source": [
+                "Main!D44",
+                "Main!E44",
+                "Main!F44",
+                "Main!G44"
+              ],
+              "compiledAssignment": "abe.di-ltd-plus",
+              "storedPrimary": {
+                "gNumber": "G-29900-0",
+                "planCode": "601-b"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 45,
+              "product": "di-ltd",
+              "source": [
+                "Main!D45",
+                "Main!E45",
+                "Main!F45",
+                "Main!G45"
+              ],
+              "compiledAssignment": "abe.di-ltd",
+              "storedPrimary": {
+                "gNumber": "G-29901-0",
+                "planCode": "601-a"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 46,
+              "product": "di-mtd",
+              "source": [
+                "Main!D46",
+                "Main!E46",
+                "Main!F46",
+                "Main!G46"
+              ],
+              "compiledAssignment": "abe.di-mtd",
+              "storedPrimary": {
+                "gNumber": "G-29902-0",
+                "planCode": "401"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 47,
+              "product": "sh-critical-illness",
+              "source": [
+                "Main!D47",
+                "Main!E47",
+                "Main!F47",
+                "Main!G47"
+              ],
+              "compiledAssignment": "abe.sh-critical-illness",
+              "storedPrimary": {
+                "gNumber": "G-29904-0",
+                "planCode": "305"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 48,
+              "product": "oo-professional",
+              "source": [
+                "Main!D48",
+                "Main!E48",
+                "Main!F48",
+                "Main!G48"
+              ],
+              "compiledAssignment": "abe.oo-professional",
+              "storedPrimary": {
+                "gNumber": "G-5381-0",
+                "planCode": "603"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 49,
+              "product": "sh-hospital-money",
+              "source": [
+                "Main!D49",
+                "Main!E49",
+                "Main!F49",
+                "Main!G49"
+              ],
+              "compiledAssignment": "abe.sh-hospital-money",
+              "storedPrimary": {
+                "gNumber": "G-11459-0",
+                "planCode": "303"
+              },
+              "groupPolicySitus": "IL"
+            }
+          ],
+          "clauses": 7,
+          "dispositions": {
+            "matched": 3,
+            "prototype-override": 4,
+            "planned": 0,
+            "unresolved": 0,
+            "reference": 0
+          },
+          "referencedMainCells": 91,
+          "remainingMainCells": [
+            "Main!H39",
+            "Main!I39",
+            "Main!J39",
+            "Main!L39",
+            "Main!M39",
+            "Main!N39",
+            "Main!O39",
+            "Main!P39",
+            "Main!Q39",
+            "Main!S39",
+            "Main!T39",
+            "Main!U39",
+            "Main!V39",
+            "Main!W39",
+            "Main!Z39",
+            "Main!AA39",
+            "Main!AC39",
+            "Main!H40",
+            "Main!I40",
+            "Main!J40",
+            "Main!L40",
+            "Main!N40",
+            "Main!O40",
+            "Main!P40",
+            "Main!Q40",
+            "Main!R40",
+            "Main!S40",
+            "Main!T40",
+            "Main!U40",
+            "Main!V40",
+            "Main!W40",
+            "Main!Z40",
+            "Main!AA40",
+            "Main!AC40",
+            "Main!H41",
+            "Main!I41",
+            "Main!J41",
+            "Main!L41",
+            "Main!N41",
+            "Main!O41",
+            "Main!P41",
+            "Main!Q41",
+            "Main!R41",
+            "Main!S41",
+            "Main!T41",
+            "Main!U41",
+            "Main!V41",
+            "Main!W41",
+            "Main!Z41",
+            "Main!AA41",
+            "Main!AC41",
+            "Main!H42",
+            "Main!I42",
+            "Main!J42",
+            "Main!L42",
+            "Main!N42",
+            "Main!O42",
+            "Main!P42",
+            "Main!Q42",
+            "Main!R42",
+            "Main!S42",
+            "Main!T42",
+            "Main!U42",
+            "Main!V42",
+            "Main!W42",
+            "Main!AA42",
+            "Main!AC42",
+            "Main!H43",
+            "Main!I43",
+            "Main!J43",
+            "Main!L43",
+            "Main!N43",
+            "Main!O43",
+            "Main!P43",
+            "Main!Q43",
+            "Main!R43",
+            "Main!S43",
+            "Main!T43",
+            "Main!U43",
+            "Main!V43",
+            "Main!W43",
+            "Main!AA43",
+            "Main!AC43",
+            "Main!AD43",
+            "Main!H44",
+            "Main!I44",
+            "Main!J44",
+            "Main!K44",
+            "Main!L44",
+            "Main!N44",
+            "Main!O44",
+            "Main!P44",
+            "Main!Q44",
+            "Main!R44",
+            "Main!S44",
+            "Main!T44",
+            "Main!U44",
+            "Main!V44",
+            "Main!W44",
+            "Main!AA44",
+            "Main!AC44",
+            "Main!AD44",
+            "Main!H45",
+            "Main!I45",
+            "Main!J45",
+            "Main!K45",
+            "Main!L45",
+            "Main!N45",
+            "Main!O45",
+            "Main!P45",
+            "Main!Q45",
+            "Main!R45",
+            "Main!S45",
+            "Main!T45",
+            "Main!U45",
+            "Main!V45",
+            "Main!W45",
+            "Main!AA45",
+            "Main!AC45",
+            "Main!AD45",
+            "Main!H46",
+            "Main!I46",
+            "Main!J46",
+            "Main!K46",
+            "Main!L46",
+            "Main!N46",
+            "Main!O46",
+            "Main!P46",
+            "Main!Q46",
+            "Main!R46",
+            "Main!S46",
+            "Main!T46",
+            "Main!U46",
+            "Main!V46",
+            "Main!W46",
+            "Main!AA46",
+            "Main!AC46",
+            "Main!AD46",
+            "Main!H47",
+            "Main!I47",
+            "Main!J47",
+            "Main!L47",
+            "Main!N47",
+            "Main!O47",
+            "Main!P47",
+            "Main!Q47",
+            "Main!R47",
+            "Main!S47",
+            "Main!T47",
+            "Main!U47",
+            "Main!V47",
+            "Main!W47",
+            "Main!AA47",
+            "Main!AC47",
+            "Main!AD47",
+            "Main!H48",
+            "Main!I48",
+            "Main!J48",
+            "Main!L48",
+            "Main!N48",
+            "Main!O48",
+            "Main!P48",
+            "Main!Q48",
+            "Main!R48",
+            "Main!S48",
+            "Main!T48",
+            "Main!U48",
+            "Main!V48",
+            "Main!W48",
+            "Main!AA48",
+            "Main!AC48",
+            "Main!AD48",
+            "Main!H49",
+            "Main!I49",
+            "Main!J49",
+            "Main!L49",
+            "Main!N49",
+            "Main!O49",
+            "Main!P49",
+            "Main!Q49",
+            "Main!R49",
+            "Main!S49",
+            "Main!T49",
+            "Main!U49",
+            "Main!V49",
+            "Main!W49",
+            "Main!AA49"
+          ]
+        }
       },
       {
         "site": "ama",
@@ -2549,14 +2927,417 @@
           }
         },
         "currentProductSource": "requirements/parked/sites/ama/products.json",
-        "plannedRequirements": []
+        "plannedRequirements": [],
+        "reconciliation": {
+          "identifiers": [
+            {
+              "row": 117,
+              "product": "sh-hospital-income",
+              "source": [
+                "Main!D117",
+                "Main!E117",
+                "Main!G117"
+              ],
+              "compiledAssignment": "ama.sh-hospital-income",
+              "storedPrimary": {
+                "gNumber": "G-29346-1",
+                "planCode": "303"
+              }
+            },
+            {
+              "row": 118,
+              "product": "di-step-rated",
+              "source": [
+                "Main!D118",
+                "Main!E118",
+                "Main!F118",
+                "Main!G118"
+              ],
+              "compiledAssignment": "ama.di-step-rated",
+              "storedPrimary": {
+                "gNumber": "G-30639-0",
+                "planCode": "601"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 119,
+              "product": "di-level-rated",
+              "source": [
+                "Main!D119",
+                "Main!E119",
+                "Main!F119",
+                "Main!G119"
+              ],
+              "compiledAssignment": "ama.di-level-rated",
+              "storedPrimary": {
+                "gNumber": "G-30641-0",
+                "planCode": "601"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 120,
+              "product": "li-10yr",
+              "source": [
+                "Main!D120",
+                "Main!E120",
+                "Main!F120",
+                "Main!G120"
+              ],
+              "compiledAssignment": "ama.li-10yr",
+              "storedPrimary": {
+                "gNumber": "G-30612-0",
+                "planCode": "102"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 121,
+              "product": "li-15yr",
+              "source": [
+                "Main!D121",
+                "Main!E121",
+                "Main!F121",
+                "Main!G121"
+              ],
+              "compiledAssignment": "ama.li-15yr",
+              "storedPrimary": {
+                "gNumber": "G-30614-0",
+                "planCode": "103"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 122,
+              "product": "li-20yr",
+              "source": [
+                "Main!D122",
+                "Main!E122",
+                "Main!F122",
+                "Main!G122"
+              ],
+              "compiledAssignment": "ama.li-20yr",
+              "storedPrimary": {
+                "gNumber": "G-30615-0",
+                "planCode": "121"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 123,
+              "product": "li-term",
+              "source": [
+                "Main!D123",
+                "Main!E123",
+                "Main!F123",
+                "Main!G123"
+              ],
+              "compiledAssignment": "ama.li-term",
+              "storedPrimary": {
+                "gNumber": "G-30616-0",
+                "planCode": "101-a"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 124,
+              "product": "li-preferred",
+              "source": [
+                "Main!D124",
+                "Main!E124",
+                "Main!F124",
+                "Main!G124"
+              ],
+              "compiledAssignment": "ama.li-preferred",
+              "storedPrimary": {
+                "gNumber": "G-30610-0",
+                "planCode": "101-b"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 125,
+              "product": "oo-office-overhead",
+              "source": [
+                "Main!D125",
+                "Main!E125",
+                "Main!F125",
+                "Main!G125"
+              ],
+              "compiledAssignment": "ama.oo-office-overhead",
+              "storedPrimary": {
+                "gNumber": "G-30682-0",
+                "planCode": "603"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 126,
+              "product": "li-premier-accident",
+              "source": [
+                "Main!D126",
+                "Main!E126",
+                "Main!F126",
+                "Main!G126"
+              ],
+              "compiledAssignment": "ama.li-premier-accident",
+              "storedPrimary": {
+                "gNumber": "G-30691-0",
+                "planCode": "999"
+              },
+              "groupPolicySitus": "IL"
+            }
+          ],
+          "clauses": 1,
+          "dispositions": {
+            "matched": 1,
+            "prototype-override": 0,
+            "planned": 0,
+            "unresolved": 0,
+            "reference": 0
+          },
+          "referencedMainCells": 60,
+          "remainingMainCells": [
+            "Main!H117",
+            "Main!I117",
+            "Main!J117",
+            "Main!K117",
+            "Main!L117",
+            "Main!M117",
+            "Main!N117",
+            "Main!O117",
+            "Main!P117",
+            "Main!Q117",
+            "Main!R117",
+            "Main!S117",
+            "Main!T117",
+            "Main!U117",
+            "Main!V117",
+            "Main!W117",
+            "Main!AA117",
+            "Main!AB117",
+            "Main!AC117",
+            "Main!AD117",
+            "Main!AE117",
+            "Main!AG117",
+            "Main!AH117",
+            "Main!H118",
+            "Main!I118",
+            "Main!J118",
+            "Main!K118",
+            "Main!L118",
+            "Main!N118",
+            "Main!O118",
+            "Main!P118",
+            "Main!Q118",
+            "Main!R118",
+            "Main!S118",
+            "Main!T118",
+            "Main!U118",
+            "Main!V118",
+            "Main!W118",
+            "Main!Z118",
+            "Main!AA118",
+            "Main!AB118",
+            "Main!AC118",
+            "Main!AD118",
+            "Main!AE118",
+            "Main!AG118",
+            "Main!AH118",
+            "Main!H119",
+            "Main!I119",
+            "Main!J119",
+            "Main!K119",
+            "Main!L119",
+            "Main!N119",
+            "Main!O119",
+            "Main!P119",
+            "Main!Q119",
+            "Main!R119",
+            "Main!S119",
+            "Main!T119",
+            "Main!U119",
+            "Main!V119",
+            "Main!W119",
+            "Main!Z119",
+            "Main!AA119",
+            "Main!AB119",
+            "Main!AC119",
+            "Main!AD119",
+            "Main!AE119",
+            "Main!AG119",
+            "Main!AH119",
+            "Main!H120",
+            "Main!I120",
+            "Main!J120",
+            "Main!K120",
+            "Main!L120",
+            "Main!N120",
+            "Main!O120",
+            "Main!P120",
+            "Main!Q120",
+            "Main!R120",
+            "Main!S120",
+            "Main!T120",
+            "Main!U120",
+            "Main!V120",
+            "Main!W120",
+            "Main!Z120",
+            "Main!AA120",
+            "Main!AB120",
+            "Main!AC120",
+            "Main!AD120",
+            "Main!AE120",
+            "Main!AG120",
+            "Main!AH120",
+            "Main!H121",
+            "Main!I121",
+            "Main!J121",
+            "Main!K121",
+            "Main!L121",
+            "Main!N121",
+            "Main!O121",
+            "Main!P121",
+            "Main!Q121",
+            "Main!R121",
+            "Main!S121",
+            "Main!T121",
+            "Main!U121",
+            "Main!V121",
+            "Main!W121",
+            "Main!Z121",
+            "Main!AA121",
+            "Main!AB121",
+            "Main!AC121",
+            "Main!AD121",
+            "Main!AE121",
+            "Main!AG121",
+            "Main!AH121",
+            "Main!H122",
+            "Main!I122",
+            "Main!J122",
+            "Main!K122",
+            "Main!L122",
+            "Main!N122",
+            "Main!O122",
+            "Main!P122",
+            "Main!Q122",
+            "Main!R122",
+            "Main!S122",
+            "Main!T122",
+            "Main!U122",
+            "Main!V122",
+            "Main!W122",
+            "Main!Z122",
+            "Main!AA122",
+            "Main!AB122",
+            "Main!AC122",
+            "Main!AD122",
+            "Main!AE122",
+            "Main!AG122",
+            "Main!AH122",
+            "Main!H123",
+            "Main!I123",
+            "Main!J123",
+            "Main!K123",
+            "Main!L123",
+            "Main!N123",
+            "Main!O123",
+            "Main!P123",
+            "Main!Q123",
+            "Main!R123",
+            "Main!S123",
+            "Main!T123",
+            "Main!U123",
+            "Main!V123",
+            "Main!W123",
+            "Main!Z123",
+            "Main!AA123",
+            "Main!AB123",
+            "Main!AC123",
+            "Main!AD123",
+            "Main!AE123",
+            "Main!AG123",
+            "Main!AH123",
+            "Main!H124",
+            "Main!I124",
+            "Main!J124",
+            "Main!K124",
+            "Main!L124",
+            "Main!N124",
+            "Main!O124",
+            "Main!P124",
+            "Main!Q124",
+            "Main!R124",
+            "Main!S124",
+            "Main!T124",
+            "Main!U124",
+            "Main!V124",
+            "Main!W124",
+            "Main!Z124",
+            "Main!AA124",
+            "Main!AB124",
+            "Main!AC124",
+            "Main!AD124",
+            "Main!AE124",
+            "Main!AG124",
+            "Main!AH124",
+            "Main!H125",
+            "Main!I125",
+            "Main!J125",
+            "Main!K125",
+            "Main!L125",
+            "Main!N125",
+            "Main!O125",
+            "Main!P125",
+            "Main!Q125",
+            "Main!R125",
+            "Main!S125",
+            "Main!T125",
+            "Main!U125",
+            "Main!V125",
+            "Main!W125",
+            "Main!Z125",
+            "Main!AA125",
+            "Main!AB125",
+            "Main!AC125",
+            "Main!AD125",
+            "Main!AE125",
+            "Main!AG125",
+            "Main!AH125",
+            "Main!H126",
+            "Main!I126",
+            "Main!J126",
+            "Main!K126",
+            "Main!L126",
+            "Main!N126",
+            "Main!O126",
+            "Main!P126",
+            "Main!Q126",
+            "Main!R126",
+            "Main!S126",
+            "Main!T126",
+            "Main!U126",
+            "Main!V126",
+            "Main!W126",
+            "Main!Z126",
+            "Main!AA126",
+            "Main!AB126",
+            "Main!AC126",
+            "Main!AD126",
+            "Main!AE126",
+            "Main!AG126",
+            "Main!AH126"
+          ]
+        }
       },
       {
-        "site": "ama-gi",
+        "site": "amagi",
         "historicalScope": null,
         "historicalCoverage": "no-distinct-site-scope",
         "areas": {},
-        "currentProductSource": "requirements/parked/sites/ama-gi/products.json",
+        "currentProductSource": "requirements/parked/sites/amagi/products.json",
         "plannedRequirements": [
           {
             "id": "student-record-integration",
@@ -2582,7 +3363,7 @@
                 "Main!F129",
                 "Main!G129"
               ],
-              "compiledAssignment": "ama-gi.di-short-term",
+              "compiledAssignment": "amagi.di-short-term",
               "storedPrimary": {
                 "gNumber": "G-30639-0",
                 "planCode": "601-a"
@@ -2598,7 +3379,7 @@
                 "Main!F130",
                 "Main!G130"
               ],
-              "compiledAssignment": "ama-gi.li-term",
+              "compiledAssignment": "amagi.li-term",
               "storedPrimary": {
                 "gNumber": "G-30610-0",
                 "planCode": "101"
@@ -4603,7 +5384,453 @@
           }
         },
         "currentProductSource": "requirements/parked/sites/avmalifetrust/products.json",
-        "plannedRequirements": []
+        "plannedRequirements": [
+          {
+            "id": "avma-standard-basic-protection-package",
+            "source": "Main!D197:T197; Main!AB197:AG197; Main!AM197:AT197; Read & Sign!B69:C69; user decision December 4, 2026"
+          }
+        ],
+        "reconciliation": {
+          "identifiers": [
+            {
+              "row": 187,
+              "product": "li-group-term",
+              "source": [
+                "Main!D187",
+                "Main!E187",
+                "Main!F187",
+                "Main!G187"
+              ],
+              "compiledAssignment": "avmalifetrust.li-group-term",
+              "storedPrimary": {
+                "gNumber": "G-14884-0",
+                "planCode": "101"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 188,
+              "product": "li-10yr",
+              "source": [
+                "Main!D188",
+                "Main!E188",
+                "Main!F188",
+                "Main!G188"
+              ],
+              "compiledAssignment": "avmalifetrust.li-10yr",
+              "storedPrimary": {
+                "gNumber": "G-14885-0",
+                "planCode": "102"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 189,
+              "product": "li-20yr",
+              "source": [
+                "Main!D189",
+                "Main!E189",
+                "Main!F189",
+                "Main!G189"
+              ],
+              "compiledAssignment": "avmalifetrust.li-20yr",
+              "storedPrimary": {
+                "gNumber": "G-14886-0",
+                "planCode": "121"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 190,
+              "product": "li-50plus",
+              "source": [
+                "Main!D190",
+                "Main!E190",
+                "Main!F190",
+                "Main!G190"
+              ],
+              "compiledAssignment": "avmalifetrust.li-50plus",
+              "storedPrimary": {
+                "gNumber": "G-14884-5",
+                "planCode": "153"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 191,
+              "product": "li-add",
+              "source": [
+                "Main!D191",
+                "Main!E191",
+                "Main!F191",
+                "Main!G191"
+              ],
+              "compiledAssignment": "avmalifetrust.li-add",
+              "storedPrimary": {
+                "gNumber": "G-14884-10",
+                "planCode": "999"
+              },
+              "groupPolicySitus": "IL",
+              "workbookPortalDummy": "G-14884-10"
+            },
+            {
+              "row": 192,
+              "product": "di-ltd",
+              "source": [
+                "Main!D192",
+                "Main!E192",
+                "Main!F192",
+                "Main!G192"
+              ],
+              "compiledAssignment": "avmalifetrust.di-ltd",
+              "storedPrimary": {
+                "gNumber": "G-14884-11",
+                "planCode": "601-a"
+              },
+              "groupPolicySitus": "IL",
+              "workbookPortalDummy": "G-14884-11"
+            },
+            {
+              "row": 193,
+              "product": "di-ltd-plus",
+              "source": [
+                "Main!D193",
+                "Main!E193",
+                "Main!F193",
+                "Main!G193"
+              ],
+              "compiledAssignment": "avmalifetrust.di-ltd-plus",
+              "storedPrimary": {
+                "gNumber": "G-14884-14",
+                "planCode": "601-b"
+              },
+              "groupPolicySitus": "IL",
+              "workbookPortalDummy": "G-14884-14"
+            },
+            {
+              "row": 194,
+              "product": "di-short-term",
+              "source": [
+                "Main!D194",
+                "Main!E194",
+                "Main!F194",
+                "Main!G194"
+              ],
+              "compiledAssignment": "avmalifetrust.di-short-term",
+              "storedPrimary": {
+                "gNumber": "G-14884-12",
+                "planCode": "401"
+              },
+              "groupPolicySitus": "IL",
+              "workbookPortalDummy": "G-14884-12"
+            },
+            {
+              "row": 195,
+              "product": "sh-critical-illness",
+              "source": [
+                "Main!D195",
+                "Main!E195",
+                "Main!F195",
+                "Main!G195"
+              ],
+              "compiledAssignment": "avmalifetrust.sh-critical-illness",
+              "storedPrimary": {
+                "gNumber": "G-14884-6",
+                "planCode": "305"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 196,
+              "product": "oo-professional",
+              "source": [
+                "Main!D196",
+                "Main!E196",
+                "Main!F196",
+                "Main!G196"
+              ],
+              "compiledAssignment": "avmalifetrust.oo-professional",
+              "storedPrimary": {
+                "gNumber": "G-14884-13",
+                "planCode": "603"
+              },
+              "groupPolicySitus": "IL",
+              "workbookPortalDummy": "G-14884-13"
+            },
+            {
+              "row": 197,
+              "planned": "avma-standard-basic-protection-package",
+              "source": [
+                "Main!D197",
+                "Main!E197",
+                "Main!F197",
+                "Main!G197"
+              ]
+            },
+            {
+              "row": 198,
+              "product": "sh-hospital-income",
+              "source": [
+                "Main!D198",
+                "Main!E198",
+                "Main!F198",
+                "Main!G198"
+              ],
+              "compiledAssignment": "avmalifetrust.sh-hospital-income",
+              "storedPrimary": {
+                "gNumber": "G-14884-9",
+                "planCode": "303"
+              },
+              "groupPolicySitus": "IL",
+              "workbookPortalDummy": "G-14884-9"
+            }
+          ],
+          "clauses": 2,
+          "dispositions": {
+            "matched": 1,
+            "prototype-override": 0,
+            "planned": 1,
+            "unresolved": 0,
+            "reference": 0
+          },
+          "referencedMainCells": 94,
+          "remainingMainCells": [
+            "Main!H187",
+            "Main!I187",
+            "Main!J187",
+            "Main!K187",
+            "Main!L187",
+            "Main!M187",
+            "Main!N187",
+            "Main!O187",
+            "Main!P187",
+            "Main!Q187",
+            "Main!R187",
+            "Main!S187",
+            "Main!T187",
+            "Main!U187",
+            "Main!V187",
+            "Main!W187",
+            "Main!Z187",
+            "Main!AA187",
+            "Main!AB187",
+            "Main!AC187",
+            "Main!AD187",
+            "Main!AE187",
+            "Main!AF187",
+            "Main!AG187",
+            "Main!AH187",
+            "Main!H188",
+            "Main!I188",
+            "Main!J188",
+            "Main!K188",
+            "Main!L188",
+            "Main!N188",
+            "Main!O188",
+            "Main!P188",
+            "Main!Q188",
+            "Main!R188",
+            "Main!S188",
+            "Main!T188",
+            "Main!U188",
+            "Main!V188",
+            "Main!W188",
+            "Main!AB188",
+            "Main!AC188",
+            "Main!AD188",
+            "Main!AE188",
+            "Main!AF188",
+            "Main!AG188",
+            "Main!H189",
+            "Main!I189",
+            "Main!J189",
+            "Main!K189",
+            "Main!L189",
+            "Main!N189",
+            "Main!O189",
+            "Main!P189",
+            "Main!Q189",
+            "Main!R189",
+            "Main!S189",
+            "Main!T189",
+            "Main!U189",
+            "Main!V189",
+            "Main!W189",
+            "Main!AB189",
+            "Main!AC189",
+            "Main!AD189",
+            "Main!AE189",
+            "Main!AF189",
+            "Main!AG189",
+            "Main!H190",
+            "Main!I190",
+            "Main!J190",
+            "Main!K190",
+            "Main!L190",
+            "Main!N190",
+            "Main!O190",
+            "Main!P190",
+            "Main!Q190",
+            "Main!R190",
+            "Main!S190",
+            "Main!T190",
+            "Main!U190",
+            "Main!V190",
+            "Main!W190",
+            "Main!AB190",
+            "Main!AC190",
+            "Main!AD190",
+            "Main!AE190",
+            "Main!AF190",
+            "Main!AG190",
+            "Main!H191",
+            "Main!I191",
+            "Main!J191",
+            "Main!K191",
+            "Main!L191",
+            "Main!N191",
+            "Main!O191",
+            "Main!P191",
+            "Main!R191",
+            "Main!S191",
+            "Main!T191",
+            "Main!U191",
+            "Main!V191",
+            "Main!W191",
+            "Main!AB191",
+            "Main!AC191",
+            "Main!AD191",
+            "Main!AE191",
+            "Main!AF191",
+            "Main!AG191",
+            "Main!H192",
+            "Main!I192",
+            "Main!J192",
+            "Main!K192",
+            "Main!L192",
+            "Main!N192",
+            "Main!O192",
+            "Main!P192",
+            "Main!Q192",
+            "Main!R192",
+            "Main!S192",
+            "Main!T192",
+            "Main!U192",
+            "Main!V192",
+            "Main!W192",
+            "Main!AB192",
+            "Main!AC192",
+            "Main!AD192",
+            "Main!AE192",
+            "Main!AF192",
+            "Main!AG192",
+            "Main!H193",
+            "Main!I193",
+            "Main!J193",
+            "Main!K193",
+            "Main!L193",
+            "Main!N193",
+            "Main!O193",
+            "Main!P193",
+            "Main!Q193",
+            "Main!R193",
+            "Main!S193",
+            "Main!T193",
+            "Main!U193",
+            "Main!V193",
+            "Main!W193",
+            "Main!AB193",
+            "Main!AC193",
+            "Main!AD193",
+            "Main!AE193",
+            "Main!AF193",
+            "Main!AG193",
+            "Main!H194",
+            "Main!I194",
+            "Main!J194",
+            "Main!K194",
+            "Main!L194",
+            "Main!N194",
+            "Main!O194",
+            "Main!P194",
+            "Main!Q194",
+            "Main!R194",
+            "Main!S194",
+            "Main!T194",
+            "Main!U194",
+            "Main!V194",
+            "Main!W194",
+            "Main!AB194",
+            "Main!AC194",
+            "Main!AD194",
+            "Main!AE194",
+            "Main!AF194",
+            "Main!AG194",
+            "Main!H195",
+            "Main!I195",
+            "Main!J195",
+            "Main!K195",
+            "Main!L195",
+            "Main!N195",
+            "Main!O195",
+            "Main!P195",
+            "Main!Q195",
+            "Main!R195",
+            "Main!S195",
+            "Main!T195",
+            "Main!U195",
+            "Main!V195",
+            "Main!W195",
+            "Main!AB195",
+            "Main!AC195",
+            "Main!AD195",
+            "Main!AE195",
+            "Main!AF195",
+            "Main!AG195",
+            "Main!H196",
+            "Main!I196",
+            "Main!J196",
+            "Main!K196",
+            "Main!L196",
+            "Main!N196",
+            "Main!O196",
+            "Main!P196",
+            "Main!Q196",
+            "Main!R196",
+            "Main!S196",
+            "Main!T196",
+            "Main!U196",
+            "Main!V196",
+            "Main!W196",
+            "Main!AB196",
+            "Main!AC196",
+            "Main!AD196",
+            "Main!AE196",
+            "Main!AF196",
+            "Main!AG196",
+            "Main!H198",
+            "Main!I198",
+            "Main!J198",
+            "Main!K198",
+            "Main!L198",
+            "Main!N198",
+            "Main!O198",
+            "Main!P198",
+            "Main!Q198",
+            "Main!R198",
+            "Main!S198",
+            "Main!T198",
+            "Main!U198",
+            "Main!V198",
+            "Main!W198",
+            "Main!AB198",
+            "Main!AC198",
+            "Main!AD198",
+            "Main!AE198",
+            "Main!AF198",
+            "Main!AG198"
+          ]
+        }
       },
       {
         "site": "avmalifetrustgrad",
@@ -5411,7 +6638,51 @@
           }
         },
         "currentProductSource": "requirements/parked/sites/csea/products.json",
-        "plannedRequirements": []
+        "plannedRequirements": [
+          {
+            "id": "csea-standard-product-identifiers",
+            "source": "Main!B246:G247; Main!AB246; Beneficiary Note!A6:C6"
+          },
+          {
+            "id": "csea-program-benefits-and-forms",
+            "source": "Main!L246; Main!R246:AA247; Disability!A45:H45"
+          }
+        ],
+        "reconciliation": {
+          "identifiers": [
+            {
+              "row": 246,
+              "product": "di-ltd",
+              "source": [
+                "Main!D246",
+                "Main!E246",
+                "Main!G246"
+              ],
+              "compiledAssignment": "csea.di-ltd",
+              "storedPrimary": {
+                "gNumber": "G-11628-0",
+                "planCode": "601"
+              },
+              "authority": "provisional"
+            }
+          ],
+          "unmappedProducts": [
+            {
+              "product": "li-add",
+              "clause": "csea-standalone-accident-identity"
+            }
+          ],
+          "clauses": 9,
+          "dispositions": {
+            "matched": 2,
+            "prototype-override": 3,
+            "planned": 1,
+            "unresolved": 2,
+            "reference": 1
+          },
+          "referencedMainCells": 26,
+          "remainingMainCells": []
+        }
       },
       {
         "site": "isitrust",
@@ -7405,7 +8676,432 @@
           }
         },
         "currentProductSource": "requirements/parked/sites/isitrust/products.json",
-        "plannedRequirements": []
+        "plannedRequirements": [],
+        "reconciliation": {
+          "identifiers": [
+            {
+              "row": 278,
+              "product": "li-group-term",
+              "source": [
+                "Main!D278",
+                "Main!E278",
+                "Main!F278",
+                "Main!G278"
+              ],
+              "compiledAssignment": "isitrust.li-group-term",
+              "storedPrimary": {
+                "gNumber": "G-31136-0",
+                "planCode": "101"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 279,
+              "product": "di-ltd",
+              "source": [
+                "Main!D279",
+                "Main!E279",
+                "Main!F279",
+                "Main!G279"
+              ],
+              "compiledAssignment": "isitrust.di-ltd",
+              "storedPrimary": {
+                "gNumber": "G-31135-0",
+                "planCode": "601"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 280,
+              "product": "oo-professional",
+              "source": [
+                "Main!D280",
+                "Main!E280",
+                "Main!F280",
+                "Main!G280"
+              ],
+              "compiledAssignment": "isitrust.oo-professional",
+              "storedPrimary": {
+                "gNumber": "G-31133-0",
+                "planCode": "403"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 281,
+              "product": "di-short-term",
+              "source": [
+                "Main!D281",
+                "Main!E281",
+                "Main!F281",
+                "Main!G281"
+              ],
+              "compiledAssignment": "isitrust.di-short-term",
+              "storedPrimary": {
+                "gNumber": "G-31134-0",
+                "planCode": "401"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 282,
+              "product": "li-add",
+              "source": [
+                "Main!D282",
+                "Main!E282",
+                "Main!F282",
+                "Main!G282"
+              ],
+              "compiledAssignment": "isitrust.li-add",
+              "storedPrimary": {
+                "gNumber": "G-31132-0",
+                "planCode": "201"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 283,
+              "product": "li-10yr",
+              "source": [
+                "Main!D283",
+                "Main!E283",
+                "Main!F283",
+                "Main!G283"
+              ],
+              "compiledAssignment": "isitrust.li-10yr",
+              "storedPrimary": {
+                "gNumber": "G-31140-0",
+                "planCode": "102"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 284,
+              "product": "li-20yr",
+              "source": [
+                "Main!D284",
+                "Main!E284",
+                "Main!F284",
+                "Main!G284"
+              ],
+              "compiledAssignment": "isitrust.li-20yr",
+              "storedPrimary": {
+                "gNumber": "G-31141-0",
+                "planCode": "121"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 285,
+              "product": "sh-hospital-income",
+              "source": [
+                "Main!D285",
+                "Main!E285",
+                "Main!F285",
+                "Main!G285"
+              ],
+              "compiledAssignment": "isitrust.sh-hospital-income",
+              "storedPrimary": {
+                "gNumber": "G-31131-0",
+                "planCode": "303"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 286,
+              "product": "sh-critical-illness",
+              "source": [
+                "Main!D286",
+                "Main!E286",
+                "Main!F286",
+                "Main!G286"
+              ],
+              "compiledAssignment": "isitrust.sh-critical-illness",
+              "storedPrimary": {
+                "gNumber": "G-31130-0",
+                "planCode": "305"
+              },
+              "groupPolicySitus": "IL"
+            },
+            {
+              "row": 287,
+              "product": "li-50plus",
+              "source": [
+                "Main!D287",
+                "Main!E287",
+                "Main!F287",
+                "Main!G287"
+              ],
+              "compiledAssignment": "isitrust.li-50plus",
+              "storedPrimary": {
+                "gNumber": "G-31143-0",
+                "planCode": "101"
+              },
+              "groupPolicySitus": "IL"
+            }
+          ],
+          "clauses": 1,
+          "dispositions": {
+            "matched": 1,
+            "prototype-override": 0,
+            "planned": 0,
+            "unresolved": 0,
+            "reference": 0
+          },
+          "referencedMainCells": 61,
+          "remainingMainCells": [
+            "Main!H278",
+            "Main!I278",
+            "Main!J278",
+            "Main!K278",
+            "Main!L278",
+            "Main!M278",
+            "Main!N278",
+            "Main!O278",
+            "Main!P278",
+            "Main!Q278",
+            "Main!R278",
+            "Main!S278",
+            "Main!T278",
+            "Main!U278",
+            "Main!V278",
+            "Main!W278",
+            "Main!Z278",
+            "Main!AA278",
+            "Main!AB278",
+            "Main!AC278",
+            "Main!AD278",
+            "Main!AE278",
+            "Main!AF278",
+            "Main!AG278",
+            "Main!AH278",
+            "Main!H279",
+            "Main!I279",
+            "Main!J279",
+            "Main!K279",
+            "Main!L279",
+            "Main!M279",
+            "Main!N279",
+            "Main!O279",
+            "Main!P279",
+            "Main!Q279",
+            "Main!R279",
+            "Main!S279",
+            "Main!T279",
+            "Main!U279",
+            "Main!V279",
+            "Main!W279",
+            "Main!Z279",
+            "Main!AA279",
+            "Main!AB279",
+            "Main!AC279",
+            "Main!AD279",
+            "Main!AE279",
+            "Main!AF279",
+            "Main!AG279",
+            "Main!AH279",
+            "Main!H280",
+            "Main!I280",
+            "Main!J280",
+            "Main!K280",
+            "Main!L280",
+            "Main!M280",
+            "Main!N280",
+            "Main!O280",
+            "Main!P280",
+            "Main!Q280",
+            "Main!R280",
+            "Main!S280",
+            "Main!T280",
+            "Main!U280",
+            "Main!V280",
+            "Main!W280",
+            "Main!Z280",
+            "Main!AA280",
+            "Main!AB280",
+            "Main!AC280",
+            "Main!AD280",
+            "Main!AE280",
+            "Main!AF280",
+            "Main!AG280",
+            "Main!AH280",
+            "Main!H281",
+            "Main!I281",
+            "Main!J281",
+            "Main!K281",
+            "Main!L281",
+            "Main!M281",
+            "Main!N281",
+            "Main!O281",
+            "Main!P281",
+            "Main!Q281",
+            "Main!R281",
+            "Main!S281",
+            "Main!T281",
+            "Main!U281",
+            "Main!V281",
+            "Main!W281",
+            "Main!Z281",
+            "Main!AA281",
+            "Main!AB281",
+            "Main!AC281",
+            "Main!AD281",
+            "Main!AE281",
+            "Main!AF281",
+            "Main!AG281",
+            "Main!AH281",
+            "Main!H282",
+            "Main!I282",
+            "Main!J282",
+            "Main!K282",
+            "Main!L282",
+            "Main!M282",
+            "Main!N282",
+            "Main!O282",
+            "Main!P282",
+            "Main!Q282",
+            "Main!R282",
+            "Main!S282",
+            "Main!T282",
+            "Main!U282",
+            "Main!V282",
+            "Main!W282",
+            "Main!Z282",
+            "Main!AA282",
+            "Main!AB282",
+            "Main!AC282",
+            "Main!AD282",
+            "Main!AE282",
+            "Main!AF282",
+            "Main!AG282",
+            "Main!AH282",
+            "Main!H283",
+            "Main!I283",
+            "Main!J283",
+            "Main!K283",
+            "Main!L283",
+            "Main!M283",
+            "Main!N283",
+            "Main!O283",
+            "Main!P283",
+            "Main!Q283",
+            "Main!R283",
+            "Main!S283",
+            "Main!T283",
+            "Main!U283",
+            "Main!V283",
+            "Main!W283",
+            "Main!Z283",
+            "Main!AA283",
+            "Main!AB283",
+            "Main!AC283",
+            "Main!AD283",
+            "Main!AE283",
+            "Main!AF283",
+            "Main!AG283",
+            "Main!AH283",
+            "Main!H284",
+            "Main!I284",
+            "Main!J284",
+            "Main!K284",
+            "Main!L284",
+            "Main!M284",
+            "Main!N284",
+            "Main!O284",
+            "Main!P284",
+            "Main!Q284",
+            "Main!R284",
+            "Main!S284",
+            "Main!T284",
+            "Main!U284",
+            "Main!V284",
+            "Main!W284",
+            "Main!Z284",
+            "Main!AA284",
+            "Main!AB284",
+            "Main!AC284",
+            "Main!AD284",
+            "Main!AE284",
+            "Main!AF284",
+            "Main!AG284",
+            "Main!AH284",
+            "Main!H285",
+            "Main!I285",
+            "Main!J285",
+            "Main!K285",
+            "Main!L285",
+            "Main!M285",
+            "Main!N285",
+            "Main!O285",
+            "Main!P285",
+            "Main!Q285",
+            "Main!R285",
+            "Main!S285",
+            "Main!T285",
+            "Main!U285",
+            "Main!V285",
+            "Main!W285",
+            "Main!Z285",
+            "Main!AA285",
+            "Main!AB285",
+            "Main!AC285",
+            "Main!AD285",
+            "Main!AE285",
+            "Main!AF285",
+            "Main!AG285",
+            "Main!AH285",
+            "Main!H286",
+            "Main!I286",
+            "Main!J286",
+            "Main!K286",
+            "Main!L286",
+            "Main!M286",
+            "Main!N286",
+            "Main!O286",
+            "Main!P286",
+            "Main!Q286",
+            "Main!R286",
+            "Main!S286",
+            "Main!T286",
+            "Main!U286",
+            "Main!V286",
+            "Main!W286",
+            "Main!Z286",
+            "Main!AA286",
+            "Main!AB286",
+            "Main!AC286",
+            "Main!AD286",
+            "Main!AE286",
+            "Main!AF286",
+            "Main!AG286",
+            "Main!AH286",
+            "Main!H287",
+            "Main!I287",
+            "Main!J287",
+            "Main!K287",
+            "Main!L287",
+            "Main!M287",
+            "Main!N287",
+            "Main!O287",
+            "Main!P287",
+            "Main!Q287",
+            "Main!R287",
+            "Main!S287",
+            "Main!T287",
+            "Main!U287",
+            "Main!V287",
+            "Main!W287",
+            "Main!Z287",
+            "Main!AA287",
+            "Main!AB287",
+            "Main!AC287",
+            "Main!AD287",
+            "Main!AE287",
+            "Main!AF287",
+            "Main!AG287",
+            "Main!AH287"
+          ]
+        }
       },
       {
         "site": "nso",
@@ -8341,7 +10037,134 @@
           }
         },
         "currentProductSource": "requirements/parked/sites/nso/products.json",
-        "plannedRequirements": []
+        "plannedRequirements": [
+          {
+            "id": "nso-family-accident-schedule",
+            "source": "Main!H320:J320"
+          },
+          {
+            "id": "nso-production-forms-and-tobacco",
+            "source": "Main!AA318:AD323; QD LI!H96:P98; SUP DI Health questions!A38:F38"
+          },
+          {
+            "id": "nso-spouse-role-disclosure",
+            "source": "Main!S318:S320; Main!S322:S323"
+          },
+          {
+            "id": "nso-direct-bill-fee",
+            "source": "Main!AH318:AI318"
+          }
+        ],
+        "reconciliation": {
+          "identifiers": [
+            {
+              "row": 318,
+              "product": "li-term",
+              "source": [
+                "Main!D318",
+                "Main!E318",
+                "Main!F318",
+                "Main!G318"
+              ],
+              "compiledAssignment": "nso.li-term",
+              "storedPrimary": {
+                "gNumber": "G-30330-0",
+                "planCode": "101"
+              },
+              "groupPolicySitus": "AL"
+            },
+            {
+              "row": 319,
+              "product": "li-50plus",
+              "source": [
+                "Main!D319",
+                "Main!E319",
+                "Main!F319",
+                "Main!G319"
+              ],
+              "compiledAssignment": "nso.li-50plus",
+              "storedPrimary": {
+                "gNumber": "G-30334-0",
+                "planCode": "153"
+              },
+              "groupPolicySitus": "AL"
+            },
+            {
+              "row": 320,
+              "product": "li-add",
+              "source": [
+                "Main!D320",
+                "Main!E320",
+                "Main!F320",
+                "Main!G320"
+              ],
+              "compiledAssignment": "nso.li-add",
+              "storedPrimary": {
+                "gNumber": "G-30331-0",
+                "planCode": "999"
+              },
+              "groupPolicySitus": "AL"
+            },
+            {
+              "row": 321,
+              "product": "di-ltd",
+              "source": [
+                "Main!D321",
+                "Main!E321",
+                "Main!F321",
+                "Main!G321"
+              ],
+              "compiledAssignment": "nso.di-ltd",
+              "storedPrimary": {
+                "gNumber": "G-30336-0",
+                "planCode": "601"
+              },
+              "groupPolicySitus": "AL"
+            },
+            {
+              "row": 322,
+              "product": "li-10yr",
+              "source": [
+                "Main!D322",
+                "Main!E322",
+                "Main!F322",
+                "Main!G322"
+              ],
+              "compiledAssignment": "nso.li-10yr",
+              "storedPrimary": {
+                "gNumber": "G-30332-0",
+                "planCode": "102"
+              },
+              "groupPolicySitus": "AL"
+            },
+            {
+              "row": 323,
+              "product": "li-20yr",
+              "source": [
+                "Main!D323",
+                "Main!E323",
+                "Main!F323",
+                "Main!G323"
+              ],
+              "compiledAssignment": "nso.li-20yr",
+              "storedPrimary": {
+                "gNumber": "G-30333-0",
+                "planCode": "121"
+              },
+              "groupPolicySitus": "AL"
+            }
+          ],
+          "clauses": 17,
+          "dispositions": {
+            "matched": 8,
+            "prototype-override": 2,
+            "planned": 5,
+            "unresolved": 0,
+            "reference": 2
+          },
+          "referencedMainCells": 158,
+          "remainingMainCells": []
+        }
       },
       {
         "site": "waepa",
@@ -9365,7 +11188,7 @@
         }
       },
       {
-        "site": "waepa-gi",
+        "site": "waepagi",
         "historicalScope": "waepa-gi",
         "historicalCoverage": "retained-scope-requires-current-reconciliation",
         "areas": {
@@ -9376,8 +11199,9 @@
               "review-pending": 35,
               "accepted-provisional": 1
             },
-            "recordsWithRetainedOwnerKeys": 2,
+            "recordsWithRetainedOwnerKeys": 0,
             "recordsToReconcile": [
+              "coverage-review.waepa-gi.military-answer",
               "requirement.mcr.main.M386.1",
               "requirement.mcr.main.M386.2",
               "requirement.mcr.main.M386.3",
@@ -9412,7 +11236,8 @@
               "template.rule-eligibility-membership-conditional-dependent-options.2",
               "template.rule-eligibility-membership-conditional-dependent-options.3",
               "template.rule-eligibility-spouse-selection-displays-spouse-information.1",
-              "template.rule-eligibility-spouse-selection-displays-spouse-information.2"
+              "template.rule-eligibility-spouse-selection-displays-spouse-information.2",
+              "decision.provisional-decision.waepa-gi.li-group-term.reviewed-residency"
             ]
           },
           "Membership": {
@@ -9424,8 +11249,13 @@
               "adopted-user-decision": 3,
               "review-pending": 20
             },
-            "recordsWithRetainedOwnerKeys": 5,
+            "recordsWithRetainedOwnerKeys": 0,
             "recordsToReconcile": [
+              "coverage-review.waepa-gi.active-uninsured-employee",
+              "coverage-review.waepa-gi.employer-details",
+              "coverage-review.waepa-gi.required-acknowledgement",
+              "atomic.attestation.waepa-gi.military-yes-block",
+              "atomic.attestation.waepa-gi.military-no-proceed",
               "atomic.adopted.waepa-gi.membership-referral.placement",
               "atomic.adopted.waepa-gi.membership-referral.choices",
               "atomic.adopted.waepa-gi.membership-referral.visibility",
@@ -9469,8 +11299,18 @@
               "review-pending": 193,
               "deferred-by-user": 103
             },
-            "recordsWithRetainedOwnerKeys": 10,
+            "recordsWithRetainedOwnerKeys": 0,
             "recordsToReconcile": [
+              "atomic.adopted.premium-statement.waepa-gi",
+              "atomic.adopted.gi-payroll.waepa-gi",
+              "atomic.adopted.waepa-gi.medical-authorization",
+              "atomic.adopted.waepa-gi.medical-introduction",
+              "atomic.adopted.waepa-gi.standard-authorization",
+              "atomic.adopted.waepa-gi.minnesota-authorization",
+              "atomic.adopted.waepa-gi.virginia-qd-authorization",
+              "atomic.adopted.waepa-gi.consent-health-participation",
+              "atomic.adopted.waepa-gi.consent-wording",
+              "atomic.adopted.waepa-gi.review-notice.connecticut-underwritten-notice",
               "requirement.mcr.main.AA386.1",
               "requirement.mcr.read-sign.B3.1",
               "requirement.mcr.read-sign.B3.2",
@@ -9673,8 +11513,9 @@
               "review-pending": 17,
               "accepted-provisional": 1
             },
-            "recordsWithRetainedOwnerKeys": 2,
+            "recordsWithRetainedOwnerKeys": 0,
             "recordsToReconcile": [
+              "atomic.adopted.payment-review.waepa-gi.li-group-term",
               "requirement.mcr.main.AC386.1",
               "requirement.mcr.main.AD386.1",
               "requirement.mcr.main.AE386.1",
@@ -9691,7 +11532,8 @@
               "template.rule-payment-bank-account-detail-display.1",
               "template.rule-rates-billing-modifier-owners.1",
               "template.rule-rates-billing-modifier-owners.2",
-              "template.rule-rates-billing-modifier-owners.3"
+              "template.rule-rates-billing-modifier-owners.3",
+              "decision.provisional-decision.waepa-gi.li-group-term.rate-input-policy"
             ]
           },
           "Health": {
@@ -9721,8 +11563,10 @@
               "reviewed-current-template-functionality": 32,
               "deferred": 2
             },
-            "recordsWithRetainedOwnerKeys": 1,
-            "recordsToReconcile": []
+            "recordsWithRetainedOwnerKeys": 0,
+            "recordsToReconcile": [
+              "atomic.adopted.waepa-gi.li-group-term.member.beneficiary-note"
+            ]
           },
           "Coverage": {
             "rows": 65,
@@ -9732,7 +11576,7 @@
               "accepted-decision": 9,
               "adopted-user-decision": 3
             },
-            "recordsWithRetainedOwnerKeys": 8,
+            "recordsWithRetainedOwnerKeys": 3,
             "recordsToReconcile": [
               "requirement.mcr.main.H386.1",
               "requirement.mcr.main.I386.1",
@@ -9783,6 +11627,11 @@
               "template.rule-coverage-product-policy-owners.3",
               "template.rule-coverage-product-policy-owners.4",
               "template.rule-coverage-product-policy-owners.5",
+              "decision.provisional-decision.waepa-gi.base-premiums",
+              "decision.provisional-decision.waepa-gi.li-group-term.selection-policy",
+              "decision.provisional-decision.waepa-gi.li-group-term.journey-policy",
+              "decision.provisional-decision.waepa-gi.life-aggregate-participation",
+              "decision.business-decision.rules-review.beneficiary-notes.waepa-gi",
               "decision.business-decision.rules-review.waepa-referral"
             ]
           },
@@ -9903,10 +11752,10 @@
             "recordsToReconcile": []
           }
         },
-        "currentProductSource": "requirements/parked/sites/waepa-gi/products.json",
+        "currentProductSource": "requirements/parked/sites/waepagi/products.json",
         "plannedRequirements": [
           {
-            "id": "waepa-gi-production-form-and-review",
+            "id": "waepagi-production-form-and-review",
             "source": "Main!D386; Main!AA386"
           }
         ],
@@ -9920,7 +11769,7 @@
                 "Main!E386",
                 "Main!G386"
               ],
-              "compiledAssignment": "waepa-gi.li-group-term",
+              "compiledAssignment": "waepagi.li-group-term",
               "storedPrimary": {
                 "gNumber": "G-30280-0",
                 "planCode": "101"

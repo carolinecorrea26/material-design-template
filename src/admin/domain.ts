@@ -48,7 +48,7 @@ export const portalReleases: PortalRelease[] = [
 export const applicationRecords = [
   { id: "APP-78214", siteId: "waepa", clientId: "waepa", product: "Group Term Life", submitted: "2026-09-22", status: "Pending TPA Review" as ApplicationStatus, actionOwner: "TPA Admin" as ApplicationActionOwner, updated: "2026-09-23" },
   { id: "APP-78198", siteId: "asce", clientId: "asce", product: "Term Life", submitted: "2026-09-21", status: "Underwriting" as ApplicationStatus, actionOwner: "NYL" as ApplicationActionOwner, updated: "2026-09-23" },
-  { id: "APP-78155", siteId: "waepa-gi", clientId: "waepa", product: "Guaranteed Issue Life", submitted: "—", status: "In Progress" as ApplicationStatus, actionOwner: "Applicant" as ApplicationActionOwner, updated: "2026-09-20" },
+  { id: "APP-78155", siteId: "waepagi", clientId: "waepa", product: "Guaranteed Issue Life", submitted: "—", status: "In Progress" as ApplicationStatus, actionOwner: "Applicant" as ApplicationActionOwner, updated: "2026-09-20" },
   { id: "APP-78092", siteId: "ama", clientId: "ama", product: "Disability Income", submitted: "2026-09-18", status: "Waiting for Advisor" as ApplicationStatus, actionOwner: "Advisor" as ApplicationActionOwner, updated: "2026-09-19" },
 ];
 

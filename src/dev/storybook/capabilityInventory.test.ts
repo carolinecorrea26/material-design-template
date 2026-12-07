@@ -1,7 +1,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { buildGlobalTemplate, globalTemplateKey, templateCapabilities, templateSourceLibraries, type TemplateCapability } from './globalTemplate';
 import type { SharedCatalog } from '../../persistence/sharedCatalog';
+import * as prototypeLibrary from '../../domain/prototypeLibrary';
 const catalog = JSON.parse(readFileSync('public/catalog/portal.json','utf8')) as SharedCatalog;
 const pages = ['home', 'membership', 'eligibility', 'coverage', 'beneficiary', 'contact'];
 // Reference shared structural examples; differences in Site values do not
@@ -22,6 +23,24 @@ const fieldKeys = (library: ReturnType<typeof buildGlobalTemplate>, page: string
  ...(library.site.configuration.pages.find(row => row.key === page)?.fields.filter(field => field.included).map(field => field.key) ?? []),
  ...Object.values(library.fieldCollections).filter(collection => collection.pageKey === page).flatMap(collection => collection.mapping.fields.map(field => field.id)),
 ])].sort();
+it('projects only the Sites needed to select a capability and reuses their projections for the same capture', () => {
+ const capture = { ...catalog };
+ const project = vi.spyOn(prototypeLibrary, 'resolveCompiledPrototypeLibrary');
+ try {
+  const example = buildGlobalTemplate(capture, 'optionalBeneficiaries');
+  const initialProjects = project.mock.calls.length;
+  expect(initialProjects).toBeGreaterThan(0);
+  expect(initialProjects).toBeLessThan(capture.data.sites.length);
+  const label = example.fields[0].label;
+  example.fields[0].label = 'Changed by example';
+  expect(buildGlobalTemplate(capture, 'optionalBeneficiaries').fields[0].label).toBe(label);
+  expect(project).toHaveBeenCalledTimes(initialProjects);
+  expect(templateSourceLibraries(capture)).toHaveLength(capture.data.sites.length);
+  expect(project).toHaveBeenCalledTimes(capture.data.sites.length);
+ } finally {
+  project.mockRestore();
+ }
+});
 it('accounts for every earlier-page field and collection addition across all configured sources', () => {
  const sources = templateSourceLibraries(catalog);
  const fixtures = Object.keys(templateCapabilities).map(capability => buildGlobalTemplate(catalog, capability as TemplateCapability));

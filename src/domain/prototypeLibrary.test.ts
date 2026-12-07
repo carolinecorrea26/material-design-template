@@ -25,6 +25,7 @@ describe('persisted Library prototype cutover', () => {
     }
     for (const page of library.site.configuration.pages) expect(getResolvedFieldsForSite(page.key as 'eligibility', siteKey)).toEqual(page.fields.filter(f => f.included).map(f => f.definition));
     expect(resolveReviewExperience(library.client, siteKey, library.products, { state: 'NY', coverageSelections: [library.products[0].id], productApplicants: { [library.products[0].id]: ['member'] }, coverageAmounts: { [`${library.products[0].id}:member`]: 100000 } }).fraudNotice).toBeTruthy();
+    if (siteKey === 'waepa-gi') expect(library.site.resolution.implementedScopes).toContainEqual({ productKey: 'li-group-term', applicantKey: 'member', decisions: ['eligibility', 'underwriting'] });
     if (siteKey === 'csea') {
       expect(resolveRatePresentation(library.site, library.products[0].id).coverageQuoteEnabled).toBe(false);
       expect(full.sites.find(site => site.key === siteKey)?.templateType).toBe('single');

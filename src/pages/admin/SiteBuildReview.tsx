@@ -1,4 +1,4 @@
-import { applicablePrototypePages } from '../../domain/buildReviewPages';
+import { applicableSitePages } from '../../domain/buildReviewPages';
 import { useEffect, useState } from 'react';
 import { Alert, Button, Checkbox, FormControlLabel, MenuItem, Paper, Stack, TextField, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
@@ -14,7 +14,7 @@ export default function SiteBuildReview({ draft, dirty }: { draft: LibraryDraft;
   const { data: status, error: statusError, refresh } = useServiceData(() => prototypeReleaseService.status(draft.siteKey), [draft.siteKey, draft.mockTransport?.version]);
   const { data: releases } = useServiceData(() => releaseService.getUpcomingReleases());
   const prototype = resolvePrototypeLibrary(draft.data, draft.siteKey, draft.baseRevision);
-  const pages = applicablePrototypePages(prototype);
+  const pages = applicableSitePages(prototype);
   const [visual, setVisual] = useState<VisualCheck[]>([]), [services, setServices] = useState<ServiceCheck[]>([]);
   useEffect(() => { const review = status?.review; if (review && review.version === draft.mockTransport?.version) { setVisual(review.visualChecks ?? []); setServices(review.serviceChecks ?? []); } }, [status?.review?.id, draft.mockTransport?.version]); // eslint-disable-line react-hooks/exhaustive-deps
   const [releaseId, setReleaseId] = useState(''), [error, setError] = useState(''), [busy, setBusy] = useState(false);
@@ -31,7 +31,8 @@ export default function SiteBuildReview({ draft, dirty }: { draft: LibraryDraft;
     setServices(rows => [...rows.filter(r => r.productKey !== productKey), { productKey, approvedPaymentId: approved.paymentId, declinedPaymentId: declined.paymentId }]);
   };
   const release = releases?.find(r => r.id === releaseId) ?? releases?.[0];
-  const accepted = !dirty && status?.review?.blockers.length === 0 && status.review.version === draft.mockTransport?.version;
+  const review = !dirty && status?.review?.version === draft.mockTransport?.version ? status?.review : undefined;
+  const accepted = review?.blockers.length === 0;
   return <Paper variant="outlined" sx={{ p: 2 }}><Stack spacing={2}>
     <Typography variant="h6">Site review → scheduled launch</Typography>
     <Typography>Review the complete applicant journey, then stage the accepted snapshot in prototype UAT and schedule production in the next release.</Typography>
@@ -43,7 +44,7 @@ export default function SiteBuildReview({ draft, dirty }: { draft: LibraryDraft;
     <Typography variant="subtitle1">Test scenarios</Typography>
     {prototype.products.map(product => { const rate = resolveRatePresentation(prototype.site, product.id); const check = services.find(r => r.productKey === product.id); return <Stack key={product.id} direction="row" gap={1} alignItems="center"><Typography>{product.name}</Typography>{rate.praseConfigured ? <Button disabled={dirty || busy || !draft.mockTransport} onClick={() => void run(() => test(product.id))}>Test quote / approved / declined</Button> : <FormControlLabel label="Reference-only preview verified" control={<Checkbox checked={!!check?.referenceOnly} onChange={(_, referenceOnly) => setServices(rows => [...rows.filter(r => r.productKey !== product.id), { productKey: product.id, referenceOnly }])} />} />}{check?.approvedPaymentId && <Typography color="success.main">Approved and declined verified</Typography>}</Stack>; })}
     <Button variant="contained" disabled={dirty || busy || !draft.mockTransport} onClick={() => void run(() => prototypeReleaseService.review(draft, visual, services))}>Run readiness review</Button>
-    {status?.review && <><Typography variant="caption">Reviewed revision: {status.review.revision} · {status.review.analyticsCount} matching analytics events</Typography>{status.review.blockers.length ? status.review.blockers.map(b => <Alert key={b} severity="warning">{b}</Alert>) : <Alert severity="success">Saved revision accepted within provisional prototype scope.</Alert>}</>}
+    {review && <><Typography variant="caption">Reviewed revision: {review.revision} · {review.analyticsCount} matching analytics events</Typography>{review.blockers.length ? review.blockers.map(b => <Alert key={b} severity="warning">{b}</Alert>) : <Alert severity="success">Saved revision accepted within provisional prototype scope.</Alert>}</>}
     <Stack direction={{ xs: 'column', sm: 'row' }} gap={1}><Button disabled={!accepted || busy} onClick={() => void run(() => prototypeReleaseService.stage(draft, status?.heads.uat ?? null))}>Stage accepted revision in UAT</Button>{status?.heads.uat && <Button component="a" href={buildPreviewUrl(draft, 'uat')} target="_blank" rel="noopener">Preview UAT</Button>}{status?.heads.production && <Button component="a" href={buildPreviewUrl(draft, 'production')} target="_blank" rel="noopener">Preview production</Button>}</Stack>
     <TextField select label="Scheduled release" disabled={!releases?.length} value={release?.id ?? ''} onChange={e => setReleaseId(e.target.value)}>{!releases?.length && <MenuItem value="">No upcoming release</MenuItem>}{releases?.map(r => <MenuItem key={r.id} value={r.id}>{r.name} · {r.releaseDate}</MenuItem>)}</TextField>
     {!release && <Button component={RouterLink} to="/admin-center/releases">Create the next release</Button>}

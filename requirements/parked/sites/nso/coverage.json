@@ -206,7 +206,7 @@
         "member"
       ],
       "value": 17,
-      "source": "docs/step3-provisional-decisions.md; work eligibility: Main!R321"
+      "source": "Main!O321"
     },
     {
       "configuration": "coverage-maximum-age-years",
@@ -214,8 +214,8 @@
       "applicants": [
         "member"
       ],
-      "value": 59,
-      "source": "docs/step3-provisional-decisions.md; work eligibility: Main!R321"
+      "value": 64,
+      "source": "Main!O321; user confirmed maximum entry age 64 December 2, 2026"
     },
     {
       "configuration": "coverage-minimum-work-hours",
@@ -224,7 +224,7 @@
         "member"
       ],
       "value": 20,
-      "source": "docs/step3-provisional-decisions.md; work eligibility: Main!R321"
+      "source": "Main!R321"
     },
     {
       "configuration": "coverage-minimum-age-years",

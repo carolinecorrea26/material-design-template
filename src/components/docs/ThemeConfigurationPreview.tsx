@@ -3,18 +3,21 @@ import { Box, Card, CardContent, Checkbox, FormControlLabel, Radio, RadioGroup, 
 import { ColorField } from "./ColorField";
 import { ThemeProvider } from "@mui/material/styles";
 import { createAppTheme } from "../../app/theme";
-import { demoClient } from "../../config/clients/demo";
-import { themeColorLabels, type HomePageVariant, type ClientThemeConfig, type ThemeColorId, type ClientConfig } from "../../config/clients/types";
+import { themeColorLabels, type HomePageVariant, type ClientThemeConfig, type ThemeColorId } from "../../config/clients/types";
 import { ClientIconContext } from "../content/ClientIconContext";
+import { ComponentContentContext } from "../content/ComponentContentContext";
+import { FieldDefinitionsContext } from "../forms/FieldDefinitionsContext";
 import Home from "../../pages/Home";
 import { getApplyingWorksPresentation } from '../../config/homepagePresentation';
+import type { PrototypeLibrary } from '../../domain/prototypeLibrary';
 
 const PRESET_IDS: ThemeColorId[] = ["default", "teal", "purple", "dark-blue"];
 const HEX_COLOR_PATTERN = /^#[\da-f]{3}([\da-f]{3})?$/i;
 type ThemeSelection = ThemeColorId | "custom";
 const presetOptions = PRESET_IDS.map((id) => ({ id, label: themeColorLabels[id], color: createAppTheme({ type: "preset", preset: id }).palette.primary.main }));
 
-export default function ThemeConfigurationPreview({ client = demoClient }: { client?: ClientConfig }) {
+export default function ThemeConfigurationPreview({ library }: { library: PrototypeLibrary }) {
+  const { client } = library;
   const [themeSelection, setThemeSelection] = useState<ThemeSelection>(client.theme?.type === "custom" ? "custom" : client.theme?.preset ?? "default");
   const [template, setTemplate] = useState<"single" | "multi">(client.features?.defaultTemplate ?? "multi");
   const [singlePageArtwork, setSinglePageArtwork] = useState<"none" | "clouds-cat-umbrella">(client.features?.singlePageArtwork ?? "none");
@@ -34,14 +37,19 @@ export default function ThemeConfigurationPreview({ client = demoClient }: { cli
 
   return <Stack spacing={2.5}>
     <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 900 }}>
-      Choose a theme color and optionally override the filled primary button color. Inspect it against the
-      selected application. This preview is temporary and does not change Client configuration.
+      Choose a theme color and optionally override the filled primary button color. Changes apply to this preview only.
     </Typography>
     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: "minmax(0, 1fr) 340px" }, gap: 3, alignItems: "start" }}>
       <Card variant="outlined" sx={{ minWidth: 0, overflow: "hidden" }}>
         <ThemeProvider theme={previewTheme}>
           <Box sx={{ height: { xs: 620, md: 760 }, overflow: "auto", bgcolor: "background.default", color: "text.primary" }}>
-            <ClientIconContext value={client.branding}><Home key={homePageVariant} previewTemplate={template} previewClient={{ ...client, features: { ...client.features, homePageVariant, applyingStepsPresentation, singlePageArtwork } }} /></ClientIconContext>
+            <ComponentContentContext value={library.content}>
+              <FieldDefinitionsContext value={library.fields}>
+                <ClientIconContext value={client.branding}>
+                  <Home key={`${template}:${homePageVariant}`} preview={{ library, template, features: { homePageVariant, applyingStepsPresentation, singlePageArtwork } }} />
+                </ClientIconContext>
+              </FieldDefinitionsContext>
+            </ComponentContentContext>
           </Box>
         </ThemeProvider>
       </Card>

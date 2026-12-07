@@ -51,17 +51,17 @@ export const libraryTabs = [
 const domainDescriptions: Record<string, string> = {
   overview: "Site, Association and TPA information, with an interactive Site preview.",
   pages: "Browse pages by flow, requirement and available fields, grouped by page, modal and drawer. Select a Site to see its configured requirements, including pages set to none. Page sequence is defined by the navigation rules for each flow.",
-  forms: "Inventory of application pages, calculators, dialogs and embedded forms, with internal or external hosting, providers and prototype implementation.",
+  forms: "Application pages, calculators, dialogs and embedded forms, with their hosting and providers.",
   fields: "Browse field IDs, input labels, types, Storybook components, keyboards, options, defaults and helper text. Page and section usage is listed below the field catalog.",
   components: "The complete shared component reference used by Storybook, with examples and application placements.",
   validation: "Page errors, field errors, and application recovery and processing states.",
   analytics: "Review the pages, fields, controls, overlays, and tools that need analytics tags, including event triggers, Site applicability, and tagging gaps.",
   changes: "Agreed requirement changes from the fresh-start migration: change ID, description and reason.",
-  accessibility: "Accessibility tracking setup, prototype concerns and WCAG 2.2 AA review.",
+  accessibility: "Accessibility requirements and WCAG 2.2 AA review.",
   coverage: "Browse coverage and rider details for the selected scope.",
   patterns: "Review reusable integration, calculation, and coverage patterns.",
   flags: "Review configured and derived flags, scopes, and decision values.",
-  rules: "Review application behavior, coverage policies, and calculations.",
+  rules: "Application behavior and coverage policies.",
   flows: "Explore application journeys as branching diagrams or detailed steps.",
   features: "Browse documented portal capabilities and impacted areas. Site-specific settings are listed in Configurations.",
   configurations: "Applicant, coverage, theme and portal settings for the selected scope.",
@@ -80,8 +80,9 @@ function LibraryComponents() {
 function StoredSitePreview({ siteKey }: { siteKey: string }) {
   const catalog = useLibraryCatalog();
   if (siteKey === "all") return <Typography>Select a Site to open its interactive preview.</Typography>;
+  const site = catalog.data.sites.find(row => row.key === siteKey);
   const home = resolvePageCatalog(catalog.data, siteKey).find(page => page.enabled && page.definition.type === "home");
-  return home ? <SitePreview siteId={siteKey} clientName={siteKey} homePath={home.definition.path} /> : <Typography>No Home page is enabled for this Site.</Typography>;
+  return home && site ? <SitePreview siteId={siteKey} clientName={site.name} homePath={home.definition.path} /> : <Typography>No Home page is enabled for this Site.</Typography>;
 }
 
 function LibraryOverview({ siteKey, legacyPreview }: { siteKey: string; legacyPreview: boolean }) {
@@ -145,7 +146,7 @@ export default function PortalLibrary() {
           <Button component={RouterLink} to="/admin-center/library/pages?scope=global">Browse template pages</Button>
           <Button component={RouterLink} to="/admin-center/sites">View Site portfolio</Button>
         </Stack> : domain.id === "accessibility" ? <AccessibilityLibrary siteKey={selection} /> : domain.id === "changes" ? <RequirementChangesLibrary /> : <LibraryCatalogProvider siteKey={selection}>
-          {domain.id === "forms" ? <FormsLibrary /> : domain.id === "components" ? <LibraryComponents /> : domain.id === "pages" ? <StoredPagesLibrary siteKey={selection} /> : domain.id === "fields" ? <StoredFieldsLibrary siteKey={selection} /> : domain.id === "overview" ? <LibraryOverview siteKey={selection} legacyPreview={domainId === "site-preview"} /> : domain.id === "coverage" ? <CoverageLibrary siteKey={selection} /> : domain.id === "rules" ? <RulesLibrary siteKey={selection} /> : domain.id === "configurations" ? <ConfigurationsLibrary domain={domainId} siteKey={selection} /> : domain.id === "flows" ? <StoredFlowsLibrary siteKey={selection} /> : domain.id === "analytics" ? <AnalyticsLibrary siteKey={selection} /> : domain.id === "content" ? <ContentLibrary siteKey={selection} /> : domain.id === "emails" ? <CommunicationsLibrary siteKey={selection} /> : domain.id === "validation" ? <ValidationLibrary siteKey={selection} /> : <StoredLibraryDomain domain={domain.id} siteKey={selection} />}
+          {domain.id === "forms" ? <FormsLibrary /> : domain.id === "components" ? <LibraryComponents /> : domain.id === "pages" ? <StoredPagesLibrary siteKey={selection} /> : domain.id === "fields" ? <StoredFieldsLibrary siteKey={selection} /> : domain.id === "overview" ? <LibraryOverview siteKey={selection} legacyPreview={domainId === "site-preview"} /> : domain.id === "coverage" ? <CoverageLibrary siteKey={selection} /> : domain.id === "rules" ? <RulesLibrary siteKey={selection} /> : domain.id === "configurations" ? <ConfigurationsLibrary domain={domainId} siteKey={selection} /> : domain.id === "flows" ? <StoredFlowsLibrary siteKey={selection} /> : domain.id === "analytics" ? <AnalyticsLibrary siteKey={selection} /> : domain.id === "content" ? <ContentLibrary siteKey={selection} /> : domain.id === "emails" ? <CommunicationsLibrary /> : domain.id === "validation" ? <ValidationLibrary siteKey={selection} /> : <StoredLibraryDomain domain={domain.id} siteKey={selection} />}
         </LibraryCatalogProvider>}
         </Suspense>
       </Stack>

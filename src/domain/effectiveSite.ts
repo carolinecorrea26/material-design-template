@@ -11,6 +11,7 @@ import type { DatabaseSchema } from "../persistence/types";
 import type { LibraryMetadata } from "./provenance";
 import { asceBusinessDecisions, inspectAsceBusinessDecisions } from "./asceBusinessDecisions";
 import { withFreshStartCatalog } from "./freshStartCatalog";
+import { canonicalSiteKey } from "./siteIdentity.mjs";
 import { compileRequirementCatalog, type RequirementCatalogSource } from './requirementCatalog.mjs';
 
 import { resolveStoredFieldSurfaces, type ResolvedFieldSurface } from './fieldSurfaces';
@@ -60,17 +61,22 @@ export function resolveEffectiveSite(data: EffectiveSiteData, siteKey: string, o
 export function resolveCompiledEffectiveSite(data: EffectiveSiteData, siteKey: string): EffectiveSite {
   return resolveSiteProjection(data, siteKey, false);
 }
+
+export function findActiveHostingAssociation(associations: EffectiveSiteData['associationEntities'], id: string) {
+  const matches = associations.filter(row => row.id === id);
+  return matches.length === 1 && matches[0].status === 'active' ? matches[0] : undefined;
+}
 function historicalUnderwritingScope(siteKey: string, productKey: string, applicantKey: string, bands: EffectiveSiteData['underwritingBands']) {
   return siteKey === 'asce' && ['li-10yr', 'li-20yr'].includes(productKey) && ['member', 'spouse'].includes(applicantKey)
-    || siteKey === 'waepa-gi' && productKey === 'li-group-term' && applicantKey === 'member' && bands.some(band => band.pathway === 'GI' && band.sourceReference === 'Main!O386/U386');
+    || canonicalSiteKey(siteKey) === 'waepagi' && productKey === 'li-group-term' && applicantKey === 'member' && bands.some(band => band.pathway === 'GI' && band.sourceReference === 'Main!O386/U386');
 }
 
 function resolveSiteProjection(data: EffectiveSiteData, siteKey: string, snapshot: boolean): EffectiveSite {
   const sites = data.sites.filter(s => s.key === siteKey);
   if (sites.length !== 1 || sites[0].deletedAt || sites[0].status !== "active") throw new Error(`Unavailable Site: ${siteKey}`);
   const site = sites[0];
-  const hostingAssociations = data.associationEntities.filter(c => c.id === site.hostingAssociationId);
-  if (hostingAssociations.length !== 1 || hostingAssociations[0].status !== "active") throw new Error(`Unavailable hosting Association: ${site.hostingAssociationId}`);
+  const hostingAssociation = findActiveHostingAssociation(data.associationEntities, site.hostingAssociationId);
+  if (!hostingAssociation) throw new Error(`Unavailable hosting Association: ${site.hostingAssociationId}`);
   if (siteKey === "asce" && snapshot) {
     const invalid = inspectAsceBusinessDecisions(data).filter(d => !d.approved);
     if (invalid.length) throw new Error(`Unapproved ASCE rules: ${invalid.map(d => d.key).join(", ")}`);
@@ -124,7 +130,7 @@ function resolveSiteProjection(data: EffectiveSiteData, siteKey: string, snapsho
       return result;
     }) };
   });
-  const configuration = resolveEffectiveConfiguration(data, siteKey, hostingAssociations[0].key, site.id, products.map(p => p.productKey));
+  const configuration = resolveEffectiveConfiguration(data, siteKey, hostingAssociation.key, site.id, products.map(p => p.productKey));
   readCategoryEligibilityPolicy(configuration.categoryEligibilityPolicies);
   const assignedProducts = new Set(data.siteProducts.filter(link => link.siteId === site.id).map(link => link.productKey));
   const assignedApplicant = (productKey: string, applicantKey: string) => data.siteProductApplicants.some(link => link.siteKey === siteKey && link.productKey === productKey && link.applicantKey === applicantKey);
@@ -153,7 +159,7 @@ function resolveSiteProjection(data: EffectiveSiteData, siteKey: string, snapsho
     return [{ productKey: p.productKey, applicantKey: a.applicantKey, decisions }];
   }));
   const provisionalDecisions = data.semanticRequirements.filter(decision => decision.domain === "provisional-source-decision" && decision.subjectTable === "sites" && decision.subjectKey === siteKey).sort((a, b) => compare(a.key, b.key)).map(decision => ({ key: decision.key, value: decision.value, provenance: [provenance("semanticRequirements", decision)] }));
-  return structuredClone({ ...(!snapshot ? { fieldSurfaces: resolveStoredFieldSurfaces(data, { siteKey, hostingAssociationKey: hostingAssociations[0].key, configuration }) } : {}), assignedAssociationKeys: data.siteAssociations.filter(link => link.siteKey === siteKey).map(link => link.associationKey), enabledAssociationKeys: data.siteAssociations.filter(link => link.siteKey === siteKey && link.enabled).map(link => link.associationKey), provisionalDecisions, siteKey, hostingAssociationKey: hostingAssociations[0].key, name: { value: site.name, provenance: [provenance("sites", site)] }, runtimeActivation: "pending-phase-6", resolution: { completeness: "partial", implementedScopes }, configuration, products });
+  return structuredClone({ ...(!snapshot ? { fieldSurfaces: resolveStoredFieldSurfaces(data, { siteKey, hostingAssociationKey: hostingAssociation.key, configuration }) } : {}), assignedAssociationKeys: data.siteAssociations.filter(link => link.siteKey === siteKey).map(link => link.associationKey), enabledAssociationKeys: data.siteAssociations.filter(link => link.siteKey === siteKey && link.enabled).map(link => link.associationKey), provisionalDecisions, siteKey, hostingAssociationKey: hostingAssociation.key, name: { value: site.name, provenance: [provenance("sites", site)] }, runtimeActivation: "pending-phase-6", resolution: { completeness: "partial", implementedScopes }, configuration, products });
 }
 
 /** Historical extraction and ownership audits compare their captured snapshot.
@@ -163,11 +169,12 @@ export function resolveSnapshotSite(data: EffectiveSiteData, siteKey: string): E
 }
 
 export type EffectiveDecision = { status: "resolved" | "needs-information" | "unresolved" | "ineligible"; eligible?: boolean; pathway?: string; reason?: string; provenance: RuleProvenance[] };
+export type EligibilityPlan = { productKey: string; categoryKey: string; applicantKey: string };
 export type EligibilityFacts = { ageYears?: number; ageDays?: number; fullTimeStudent?: boolean; workHoursPerWeek?: number; activeMilitary?: boolean; activelyAtWork?: boolean; associationMember?: boolean; membershipType?: string;
   associationKey?: string;
   honorablyDischargedServiceMember?: boolean;
   firmMemberCount?: number; averageMonthlyIncome?: number;
-  selectedPlans?: { productKey: string; categoryKey: string; applicantKey: string }[];
+  selectedPlans?: EligibilityPlan[];
 };
 /** Shared structural eligibility gate for capability metadata and execution. */
 function eligibilityExecution(configuration: EffectiveConfiguration, productKey: string, applicant?: EffectiveApplicant) {
@@ -187,7 +194,7 @@ function eligibilityExecution(configuration: EffectiveConfiguration, productKey:
   return { reason, provenance, rules, dependencies, maximumPlans, facts };
 }
 /** Evaluates only explicit persisted applicant constraints; missing constraints never imply approval. */
-export function resolveEffectiveEligibility(site: EffectiveSite, productKey: string, applicantKey: string, ageOrFacts?: number | EligibilityFacts): EffectiveDecision {
+export function resolveEffectiveEligibility(site: EffectiveSite, productKey: string, applicantKey: string, ageOrFacts?: number | EligibilityFacts, verifiedExistingPlans: readonly EligibilityPlan[] = []): EffectiveDecision {
   const applicant = site.products.find(p => p.productKey === productKey)?.applicants.find(a => a.applicantKey === applicantKey);
   const execution = eligibilityExecution(site.configuration, productKey, applicant);
   if (execution.reason) return { status: "unresolved", reason: execution.reason, provenance: execution.provenance };
@@ -229,8 +236,11 @@ export function resolveEffectiveEligibility(site: EffectiveSite, productKey: str
   const evidence = provenance;
   eligible = eligible && rules[0].value.eligible;
   if (eligible && (dependencies.length || maximumPlans.length)) {
-    if (!Array.isArray(facts.selectedPlans)) return { status: "needs-information", reason: "Selected plans required", provenance: evidence };
-    eligible = dependencies.every(({ value: r }) => facts.selectedPlans!.some(p => p.applicantKey === r.requiresApplicantKey && p.categoryKey === r.categoryKey && (!r.sameProduct || p.productKey === productKey))) && maximumPlans.every(({ value: r }) => facts.selectedPlans!.filter(p => p.applicantKey === applicantKey && p.categoryKey === r.categoryKey).length <= r.count);
+    const { selectedPlans } = facts;
+    if (!Array.isArray(selectedPlans)) return { status: "needs-information", reason: "Selected plans required", provenance: evidence };
+    const coveredPlans = [...selectedPlans, ...verifiedExistingPlans];
+    eligible = dependencies.every(({ value: r }) => coveredPlans.some(p => p.applicantKey === r.requiresApplicantKey && p.categoryKey === r.categoryKey && (!r.sameProduct || p.productKey === productKey)))
+      && maximumPlans.every(({ value: r }) => selectedPlans.filter(p => p.applicantKey === applicantKey && p.categoryKey === r.categoryKey).length <= r.count);
   }
   return { status: "resolved", eligible, provenance: evidence };
 }

@@ -11,7 +11,7 @@ import { resolveDependentCoverage } from './dependentPolicy';
 import { applicationApplicantFacts, numericFact } from '../utils/applicantFacts';
 import { resolveNormalizedAmountCap } from './amountCapPolicy';
 import { resolveAssociationAmounts } from "./associationAmountPolicy";
-import { buildPrototypeAmounts } from "./prototypeProductProjection";
+import { projectCoverageAmounts } from "./coverageProductProjection";
 import { getCoverageAmountChoices } from "../utils/coverageAmounts";
 import { requirementCoverageFacts } from "./requirementCoveragePolicy";
 import { coverageInForceAmount, coverageInForceLife, verifiedCoverageElections, verifiedPortfolioAmount } from "./tpaPortfolioAmounts";
@@ -59,7 +59,7 @@ export function prototypeCoverageDecision(productKey: string, applicant: Coverag
     return result([]);
   }
   if (assignedAmounts.overridden) {
-    choices = getCoverageAmountChoices({ ...definition, coverageAmounts: buildPrototypeAmounts({ ...product, amounts: assignedAmounts.rules }) }, applicant);
+    choices = getCoverageAmountChoices({ ...definition, coverageAmounts: projectCoverageAmounts({ ...product, amounts: assignedAmounts.rules }) }, applicant);
   }
   const residency = resolveNormalizedResidency(library.site, productKey, applicant, { jurisdiction: jurisdictionFromStateProvince(jurisdiction), associationKey: typeof association === 'string' ? association : undefined, activeMilitary: (values['active-military'] ?? values[`prototype-fact:${productKey}:member:activeMilitary`]) === 'yes' ? true : (values['active-military'] ?? values[`prototype-fact:${productKey}:member:activeMilitary`]) === 'no' ? false : undefined });
   if (!residency.allowed) {

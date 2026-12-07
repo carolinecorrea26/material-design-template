@@ -4,7 +4,7 @@ import { getPagePath } from '../config/pages';
 import controlPresentation from '../../requirements/global/presentation-tokens.json';
 const actionPresentation = controlPresentation.controls;
 import insurer from '../../requirements/global/content/insurer.json';
-import { buildContent } from '../content';
+import { buildContent, type SiteContent } from '../content';
 import { requirementText } from '../domain/requirementContent';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -22,7 +22,9 @@ import SiteSupport from '../components/layout/SiteSupport';
 import ReceiptCoverageDecision from '../components/receipt/ReceiptCoverageDecision';
 import { getClientCoverages } from '../config/client/getActiveClientCoverages';
 import { getEffectiveSiteConfig } from '../repositories/sites';
-import { getPrototypeLibrary, type PrototypeLibrary } from '../domain/prototypeLibrary';
+import { detachedSiteRepository } from '../repositories/staticSiteAdapter';
+import { getPrototypeLibrary, getPrototypeSiteForLegacyClient, getRelatedPrototypeLibrary, type PrototypeLibrary } from '../domain/prototypeLibrary';
+import { canonicalSiteKey } from '../domain/siteIdentity.mjs';
 import { receiptDecisionPresentation } from '../domain/receiptPresentation';
 import { orderCoveragePresentation } from '../domain/coveragePresentation';
 import { getOrderedDecisionEntries } from './coverageDecisions';
@@ -37,13 +39,11 @@ import theme from "../app/theme";
 import {
   getActiveSite,
   getHostingAssociationForSite,
-  getSiteIdForClientAlias,
   resolveActiveAssociationFromApplication,
+  resolveBranding,
   resolveEffectiveBranding,
-  resolveSiteSupport,
   type SiteId,
 } from "../data";
-import type { ClientId } from "../types";
 export type MockEmailType =
   | "autosave"
   | "receipt"
@@ -70,6 +70,7 @@ export type MockEmailPreview = {
   createdAt: string;
   html: string;
 };
+type StoredMockEmailPreview = Omit<MockEmailPreview, "siteId"> & { siteId?: SiteId };
 
 const MOCK_EMAIL_PREVIEWS_KEY = "mockEmail:previews";
 const MOCK_EMAIL_PREVIEWS_CHANGED_EVENT = "mockEmail:previewsChanged";
@@ -145,22 +146,22 @@ function getClientEmailPayload(
   siteId: SiteId = getActiveSite().id,
   values: ApplicationFormValues = {},
   example?: EmailExampleKind,
-  library?: PrototypeLibrary,
+  library = getRelatedPrototypeLibrary(siteId),
 ) {
   const client = library?.clientIdentity ?? getHostingAssociationForSite(siteId)!;
-  const association = resolveActiveAssociationFromApplication(
-    siteId,
-    values,
-  ).association;
-  const branding = library?.client.branding ?? resolveEffectiveBranding({
-    siteId,
-    associationId: association?.id,
-  });
-  const support = library?.client.support ?? resolveSiteSupport(siteId);
+  const association = resolveActiveAssociationFromApplication(siteId, values, library).association;
+  const configuration = library?.client ?? getEffectiveSiteConfig(siteId);
+  const branding = library
+    ? resolveBranding(configuration.branding, { associationBranding: library.associationContext.branding }, association)
+    : resolveEffectiveBranding({ siteId, associationId: association?.id });
+  const support = configuration.support;
   const startUrl = getNormalizedWebsiteUrl(siteId, support.website);
   const contact = resolveSiteSupportContact(siteId, library);
 
   return {
+    content: library?.content ?? buildContent(siteId),
+    configuration,
+    library,
     clientId: client.id,
     siteId,
     applicationValues: values,
@@ -195,22 +196,22 @@ function getApplicationEmailPayload(values: ApplicationFormValues, siteId?: Site
 }
 
 function getInsuranceAdministratorFromName(
-  _payload: ReturnType<typeof getClientEmailPayload>,
+  payload: ReturnType<typeof getClientEmailPayload>,
 ) {
-  return buildContent(_payload.siteId).shared.emailSenderName;
+  return payload.content.shared.emailSenderName;
 }
 
 function getAdvisorNotificationsFromName(
-  _payload: ReturnType<typeof getClientEmailPayload>,
+  payload: ReturnType<typeof getClientEmailPayload>,
 ) {
-  return buildContent(_payload.siteId).shared.emailSenderName;
+  return payload.content.shared.emailSenderName;
 }
 
 function hasRecipientEmail(values: ApplicationFormValues) {
   return Boolean(getStringValue(values, "email"));
 }
 
-function getStoredMockEmails(): MockEmailPreview[] {
+function getStoredMockEmails(): StoredMockEmailPreview[] {
   try {
     const rawValue = window.localStorage.getItem(MOCK_EMAIL_PREVIEWS_KEY);
     if (!rawValue) return [];
@@ -219,17 +220,8 @@ function getStoredMockEmails(): MockEmailPreview[] {
     if (!Array.isArray(parsedValue)) return [];
     return parsedValue.flatMap((value) => {
       if (!value || typeof value !== "object") return [];
-      const preview = value as Partial<MockEmailPreview>;
-      if (typeof preview.siteId === "string") {
-        return [preview as MockEmailPreview];
-      }
-      if (typeof preview.clientId !== "string") return [];
-      return [
-        {
-          ...preview,
-          siteId: getSiteIdForClientAlias(preview.clientId as ClientId),
-        } as MockEmailPreview,
-      ];
+      const preview = value as Partial<StoredMockEmailPreview>;
+      return typeof preview.siteId === 'string' || typeof preview.clientId === 'string' ? [preview as StoredMockEmailPreview] : [];
     });
   } catch {
     return [];
@@ -289,12 +281,12 @@ function getBaseEmailHtml(options: { title: string; bodyHtml: string }) {
 
 function getApplicantSalutationHtml(payload: ReturnType<typeof getClientEmailPayload>) {
   const applicant = getDisplayName(getStringValue(payload.applicationValues, 'first-name'), getStringValue(payload.applicationValues, 'last-name'));
-  const copy = buildContent(payload.siteId).shared;
+  const copy = payload.content.shared;
   return `<p style="${emailBodyCss} margin:0 0 24px;">${escapeHtml(requirementText('salutation', { applicant }, { salutation: copy.emailSalutation }))}</p>`;
 }
 
 function advisorEmailText(payload: ReturnType<typeof getClientEmailPayload>, key: string) {
-  const value = buildContent(payload.siteId).shared.emailAdvisor[key.replaceAll('.', '-')];
+  const value = payload.content.shared.emailAdvisor[key.replaceAll('.', '-')];
   return requirementText('value', { clientAcronym: payload.clientAcronym }, { value });
 }
 
@@ -310,7 +302,7 @@ function emailMessageVariables(payload: ReturnType<typeof getClientEmailPayload>
 }
 
 function emailMessageTemplate(payload: ReturnType<typeof getClientEmailPayload>, key: string) {
-  const value = buildContent(payload.siteId).shared.emailMessages[key.replaceAll('.', '-')];
+  const value = payload.content.shared.emailMessages[key.replaceAll('.', '-')];
   if (typeof value !== 'string') throw new Error(`Missing email message: ${key}`);
   return value;
 }
@@ -356,6 +348,7 @@ function getSupportHtml(payload: ReturnType<typeof getClientEmailPayload>, refer
   return renderToStaticMarkup(createElement(ThemeProvider, { theme }, createElement(SiteSupport, {
     siteId: payload.siteId,
     presentation: 'email',
+    copy: payload.content.shared.support,
     contact: { name: payload.tpaName, acronym: payload.tpaAcronym, phone: payload.tpaPhone, email: payload.tpaEmail, website: payload.tpaWebsite, hideInEmail: payload.hideSupportContact },
     ...(reference?.kind === 'application' ? { applicationId: reference.id } : { confirmationId: reference?.id }),
   })));
@@ -374,8 +367,7 @@ function getNoticeHtml(title: string, body: string) {
   ));
 }
 
-function getNylFooterHtml(siteId: SiteId) {
-  const footer = buildContent(siteId).footer;
+function getNylFooterHtml(footer: SiteContent['footer']) {
   const logo = insurer['insurer.logo'];
   return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="font-family:${emailTypography.fontFamily}; margin:28px 0 0; border-top:1px solid #d1d5db; padding-top:18px;">
     <tr>
@@ -392,11 +384,11 @@ function getNylFooterHtml(siteId: SiteId) {
   </table>`;
 }
 
-function getNoReplyHtml(siteId: SiteId) {
-  return `<footer data-email-footer>${getNylFooterHtml(siteId)}
+function getNoReplyHtml(content: SiteContent) {
+  return `<footer data-email-footer>${getNylFooterHtml(content.footer)}
   <div style="font-family:${emailTypography.fontFamily}; margin:18px 0 24px; padding-top:14px;">
     <p style="font-family:${emailTypography.fontFamily}; margin:0; color:#6b7280; font-size:${emailTypography.footer.noReplyFontSize}px; line-height:1.45;">
-      ${escapeHtml(buildContent(siteId).shared.emailMessages['footer-no-reply'])}
+      ${escapeHtml(content.shared.emailMessages['footer-no-reply'])}
     </p>
   </div></footer>`;
 }
@@ -425,7 +417,7 @@ function buildSavedApplicationEmailHtml(payload: ReturnType<typeof getApplicatio
       <p style="${emailBodyCss} margin:0;">${emailMessageHtml(payload, 'common.closing')}</p>
       ${payload.hideSupportContact ? '' : getSupportHtml(payload)}
       ${getRetentionNoticeHtml(payload)}
-      ${getNoReplyHtml(payload.siteId)}
+      ${getNoReplyHtml(payload.content)}
     `,
   });
 }
@@ -437,13 +429,10 @@ function buildApplicationSentToApplicantEmailHtml(payload: ReturnType<typeof get
   return buildSavedApplicationEmailHtml(payload, 'invitation');
 }
 
-function receiptEmailContent(siteId: SiteId) { return buildContent(siteId).receipt.email; }
-
-function buildReceiptEmailHtml(payload: ReturnType<typeof getApplicationEmailPayload>, confirmationNumber: string, library: PrototypeLibrary | null = getPrototypeLibrary(payload.siteId)) {
-  const content = library?.content ?? buildContent(payload.siteId);
+function buildReceiptEmailHtml(payload: ReturnType<typeof getApplicationEmailPayload>, confirmationNumber: string) {
+  const { content, configuration, library } = payload;
   const copy = content.receipt.email;
   const text = (key: keyof typeof copy) => escapeHtml(requirementText(key, { associationName: payload.associationName, tpaAcronym: payload.tpaAcronym }, { ...copy }));
-  const configuration = library?.client ?? getEffectiveSiteConfig(payload.siteId);
   const products = orderCoveragePresentation(library?.products ?? getClientCoverages(configuration), configuration.coverages).products;
   const entries = getOrderedDecisionEntries(payload.applicationValues, products, library);
   const summary = renderToStaticMarkup(createElement(ThemeProvider, { theme },
@@ -466,13 +455,12 @@ function buildReceiptEmailHtml(payload: ReturnType<typeof getApplicationEmailPay
       <p style="margin:24px 0 16px;">${text('closing')}</p>
       <p style="${emailBodyCss} margin:0 0 24px;">${text('signature')}</p>
       ${payload.hideSupportContact ? "" : getSupportHtml(payload, applicationSupportReference({ confirmationId: confirmationNumber }) ?? payload.supportReference)}
-      ${getNoReplyHtml(payload.siteId)}
+      ${getNoReplyHtml(payload.content)}
     `,
   });
 }
 
-function buildResumeMagicLinkEmailHtml(siteId?: SiteId, values: ApplicationFormValues = {}, recipient: 'Applicant' | 'Advisor' = 'Applicant') {
-  const payload = getClientEmailPayload(siteId, values);
+function buildResumeMagicLinkEmailHtml(payload: ReturnType<typeof getClientEmailPayload>, recipient: 'Applicant' | 'Advisor' = 'Applicant') {
   return getBaseEmailHtml({
     title: emailMessageText(payload, 'resume.subject'),
     bodyHtml: `
@@ -482,25 +470,22 @@ function buildResumeMagicLinkEmailHtml(siteId?: SiteId, values: ApplicationFormV
       <p style="${emailBodyCss} margin:0 0 20px;">${emailMessageHtml(payload, 'resume.expiry', ['linkMinutes'])}</p>
       <p style="${emailBodyCss} margin:0 0 8px; font-weight:700;">${emailMessageHtml(payload, 'resume.not-requested-title')}</p>
       <p style="${emailBodyCss} margin:0 0 20px;">${emailMessageHtml(payload, 'resume.not-requested-description')}</p>
-      ${getNoReplyHtml(payload.siteId)}
+      ${getNoReplyHtml(payload.content)}
     `,
   });
 }
-function buildPendingReminderEmailHtml(siteId?: SiteId) {
-  const payload = getApplicationEmailPayload(receiptEmailExample.application, siteId);
-  payload.expiresAt = emailExampleTimeline('pending', getResumePolicy().retentionDays).expiresAt;
-  return buildSavedApplicationEmailHtml(payload, 'pending');
+function buildPendingReminderEmailHtml(payload: ReturnType<typeof getApplicationEmailPayload>) {
+  const expiresAt = emailExampleTimeline('pending', getResumePolicy().retentionDays).expiresAt;
+  return buildSavedApplicationEmailHtml({ ...payload, expiresAt }, 'pending');
 }
 
-function buildPurgeReminderEmailHtml(siteId?: SiteId, advisorPrepared = false) {
-  const payload = getClientEmailPayload(siteId, { ...receiptEmailExample.application, ...(advisorPrepared ? { 'advisor-email': advisorExample.email } : {}) });
-  const copy = buildContent(payload.siteId).shared.emailPurge;
+function buildPurgeReminderEmailHtml(payload: ReturnType<typeof getClientEmailPayload>, advisorPrepared = false) {
+  const copy = payload.content.shared.emailPurge;
   const rawText = (key: string) => requirementText(key, { associationName: payload.associationName, retentionDays: String(getResumePolicy().retentionDays) }, copy);
   const text = (key: string) => escapeHtml(rawText(key));
-  const advisorEmail = getStringValue(payload.applicationValues, 'advisor-email');
   const nextSteps = advisorPrepared ? `
     <p style="${emailBodyCss} margin:0 0 20px;">${text('advisor-next-step')}</p>
-    ${advisorEmail ? `<p style="${emailBodyCss} margin:0 0 20px;"><a href="mailto:${escapeHtml(advisorEmail)}" style="color:${theme.palette.primary.main}; font-weight:${actionPresentation.fontWeight}; text-decoration:${actionPresentation.linkDecoration};">${text('advisor-contact-label')}</a></p>` : ''}
+    <p style="${emailBodyCss} margin:0 0 20px;"><a href="mailto:${escapeHtml(advisorExample.email)}" style="color:${theme.palette.primary.main}; font-weight:${actionPresentation.fontWeight}; text-decoration:${actionPresentation.linkDecoration};">${text('advisor-contact-label')}</a></p>
   ` : `
     <p style="${emailBodyCss} margin:0 0 20px;">${text('start-new')}</p>
     ${getButtonHtml(rawText('apply-label'), payload.startUrl)}
@@ -515,7 +500,7 @@ function buildPurgeReminderEmailHtml(siteId?: SiteId, advisorPrepared = false) {
     bodyHtml: `${getApplicantSalutationHtml(payload)}
       <p style="${emailBodyCss} margin:0 0 20px;">${text('intro')}</p>
       ${nextSteps}
-      ${getNoReplyHtml(payload.siteId)}`,
+      ${getNoReplyHtml(payload.content)}`,
   });
 }
 
@@ -554,12 +539,12 @@ function buildAdvisorEmailHtml(options: {
       <section aria-label="${escapeHtml(options.title)}">${lines}</section>
       <p style="${emailBodyCss} margin:24px 0 12px;">${escapeHtml(text('portal-intro'))}</p>
       <p style="${emailBodyCss} margin:0 0 24px;"><a href="${escapeHtml(loginUrl.toString())}" style="color:${theme.palette.primary.main}; font-weight:${actionPresentation.fontWeight}; text-decoration:${actionPresentation.linkDecoration};">${escapeHtml(text('portal-link'))}</a></p>
-      ${getNoReplyHtml(options.payload.siteId)}
+      ${getNoReplyHtml(options.payload.content)}
     `,
   });
 }
 
-function getAlwaysVisibleMockEmails(siteId: SiteId = getActiveSite().id, library?: PrototypeLibrary): MockEmailPreview[] {
+function getAlwaysVisibleMockEmails(siteId: SiteId = getActiveSite().id, library?: PrototypeLibrary, resumeRecipient: 'Applicant' | 'Advisor' = 'Applicant'): MockEmailPreview[] {
   const payload = getClientEmailPayload(siteId, receiptEmailExample.application, 'autosave', library);
   const now = new Date().toISOString();
 
@@ -595,7 +580,7 @@ function getAlwaysVisibleMockEmails(siteId: SiteId = getActiveSite().id, library
       toEmail: MOCK_APPLICANT_EMAIL,
       subject: emailMessageText(payload, 'pending.subject'),
       createdAt: now,
-      html: buildPendingReminderEmailHtml(siteId),
+      html: buildPendingReminderEmailHtml(sampleApplicantPayload),
     },
     {
       id: "sample-purge-reminder",
@@ -605,9 +590,9 @@ function getAlwaysVisibleMockEmails(siteId: SiteId = getActiveSite().id, library
       fromName: getInsuranceAdministratorFromName(payload),
       fromEmail: MOCK_FROM_EMAIL,
       toEmail: MOCK_APPLICANT_EMAIL,
-      subject: buildContent(payload.siteId).shared.emailPurge.subject,
+      subject: payload.content.shared.emailPurge.subject,
       createdAt: now,
-      html: buildPurgeReminderEmailHtml(siteId),
+      html: buildPurgeReminderEmailHtml(payload),
     },
     {
       id: "sample-receipt",
@@ -617,13 +602,9 @@ function getAlwaysVisibleMockEmails(siteId: SiteId = getActiveSite().id, library
       fromName: getInsuranceAdministratorFromName(payload),
       fromEmail: MOCK_FROM_EMAIL,
       toEmail: MOCK_APPLICANT_EMAIL,
-      subject: receiptEmailContent(payload.siteId).subject,
+      subject: payload.content.receipt.email.subject,
       createdAt: now,
-      html: buildReceiptEmailHtml(
-        sampleApplicantPayload,
-        emailExampleMetadata.receiptConfirmationNumber,
-        library,
-      ),
+      html: buildReceiptEmailHtml(sampleApplicantPayload, emailExampleMetadata.receiptConfirmationNumber),
     },
     {
       id: "sample-resume-magic-link",
@@ -632,10 +613,10 @@ function getAlwaysVisibleMockEmails(siteId: SiteId = getActiveSite().id, library
       siteId: payload.siteId,
       fromName: getInsuranceAdministratorFromName(payload),
       fromEmail: MOCK_FROM_EMAIL,
-      toEmail: MOCK_APPLICANT_EMAIL,
+      toEmail: resumeRecipient === 'Advisor' ? MOCK_ADVISOR_EMAIL : MOCK_APPLICANT_EMAIL,
       subject: emailMessageText(payload, 'resume.subject'),
       createdAt: now,
-      html: buildResumeMagicLinkEmailHtml(siteId, receiptEmailExample.application),
+      html: buildResumeMagicLinkEmailHtml(payload, resumeRecipient),
     },
     {
       id: "advisor-sent-for-signature",
@@ -724,24 +705,28 @@ function getAlwaysVisibleMockEmails(siteId: SiteId = getActiveSite().id, library
     {
       id: 'advisor-applicant-purge-reminder', type: 'advisor-applicant-purge-reminder', clientId: payload.clientId, siteId: payload.siteId,
       fromName: getInsuranceAdministratorFromName(payload), fromEmail: MOCK_FROM_EMAIL, toEmail: MOCK_APPLICANT_EMAIL,
-      subject: buildContent(payload.siteId).shared.emailPurge.subject, createdAt: now,
-      html: buildPurgeReminderEmailHtml(siteId, true),
+      subject: payload.content.shared.emailPurge.subject, createdAt: now,
+      html: buildPurgeReminderEmailHtml(payload, true),
     },
   ];
 }
 
 /** Canonical synthetic messages for read-only demonstrations; never reads sent mail. */
 export function getMockEmailSamples(siteId: SiteId, options?: { resumeRecipient?: 'Applicant' | 'Advisor'; library?: PrototypeLibrary }) {
-  return getAlwaysVisibleMockEmails(siteId, options?.library).map(message => message.type === 'resume-magic-link' && options?.resumeRecipient === 'Advisor'
-    ? { ...message, toEmail: MOCK_ADVISOR_EMAIL, html: buildResumeMagicLinkEmailHtml(siteId, receiptEmailExample.application, 'Advisor') }
-    : message);
+  return getAlwaysVisibleMockEmails(siteId, options?.library, options?.resumeRecipient);
 }
 
 export function readMockEmailPreviews(siteId: SiteId = getActiveSite().id) {
-  const storedPreviews = getStoredMockEmails().filter(
-    (storedPreview) => storedPreview.siteId === siteId,
-  );
-  const alwaysVisiblePreviews = getAlwaysVisibleMockEmails(siteId);
+  const key = canonicalSiteKey(siteId);
+  const library = getPrototypeLibrary();
+  // Resolve old records for this read. Saving a message retains out-of-scope records verbatim.
+  const storedPreviews = getStoredMockEmails().flatMap(preview => {
+    const savedSite = typeof preview.siteId === 'string' ? canonicalSiteKey(preview.siteId)
+      : library ? getPrototypeSiteForLegacyClient(preview.clientId, library)
+        : detachedSiteRepository.getSiteIdForClientAlias(preview.clientId);
+    return savedSite === key ? [{ ...preview, siteId: key }] : [];
+  });
+  const alwaysVisiblePreviews = getAlwaysVisibleMockEmails(key);
 
   return [
     ...storedPreviews,
@@ -813,7 +798,7 @@ export async function sendReceiptMockEmail(
     fromName: getInsuranceAdministratorFromName(payload),
     fromEmail: MOCK_FROM_EMAIL,
     toEmail: payload.toEmail,
-    subject: receiptEmailContent(payload.siteId).subject,
+    subject: payload.content.receipt.email.subject,
     createdAt: new Date().toISOString(),
     html: buildReceiptEmailHtml(payload, confirmationNumber),
   });
@@ -841,6 +826,6 @@ export async function sendResumeMagicLinkMockEmail(emailAddress: string) {
     toEmail: trimmedEmailAddress,
     subject: emailMessageText(payload, 'resume.subject'),
     createdAt: new Date().toISOString(),
-    html: buildResumeMagicLinkEmailHtml(),
+    html: buildResumeMagicLinkEmailHtml(payload),
   });
 }

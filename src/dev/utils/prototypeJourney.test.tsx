@@ -7,10 +7,12 @@ import { ApplicationFormContext, type ApplicationFormValues } from '../../app/Ap
 import { ApplicationSessionContext } from '../../app/ApplicationSessionContext';
 import { applicationPageComponents } from '../../app/pageComponents';
 import SinglePageApplication from '../../app/SinglePageApplication';
-import { installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolvePrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
+import { installPrototypeLibrary, resolveCompiledPrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
 import { freshStartSource } from '../../domain/freshStartCatalog';
 import { compileRequirementCatalog } from '../../domain/requirementCatalog.mjs';
 import { getActiveFormFlow } from '../../config/formFlow';
+import * as sitePrototype from '../../config/sitePrototype';
+import type { SharedCatalog } from '../../persistence/sharedCatalog';
 import DevTools from '../DevTools';
 import { router } from '../../app/router';
 import { buildPrototypeScenario, scenarioProducts } from './prototypeScenarios';
@@ -19,7 +21,7 @@ vi.mock('../../app/router', () => ({ router: { navigate: vi.fn() } }));
 vi.mock('../../utils/mockEmail', () => ({ sendAutosaveMockEmail: vi.fn(async () => {}) }));
 vi.mock('../../analytics/runtime', () => ({ attachPageAnalytics: () => () => {}, emitPageAnalytics() {} }));
 vi.mock('../../services/applicantSaveService', async original => ({ ...await original<object>(), advanceApplicationWorkflow: vi.fn(async () => {}) }));
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as SharedCatalog;
 let renderedLibraries: PrototypeLibrary[] | undefined;
 function journeyLibraries() {
   if (renderedLibraries) return renderedLibraries;
@@ -77,10 +79,16 @@ it.each(['multi', 'single'] as const)('reaches Receipt through actual rendered f
   }
 }, 240_000);
 
-it('exposes scenario jumps only with dev enabled and replaces stale application state', async () => {
+it('exposes scoped Site choices and scenario jumps with dev enabled and replaces stale application state', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const library = resolvePrototypeLibrary(catalog.data, 'asce', 'dev-tools'); installPrototypeLibrary(library);
+  const siteScope = ['abe', 'asce', 'amagi', 'avmalifetrustgrad', 'nso'];
+  const data = compileRequirementCatalog(catalog.data, freshStartSource(), 'asce', siteScope);
+  data.sites = data.sites.map(site => site.key === 'nso' ? { ...site, status: 'inactive' } : site);
+  data.associationEntities = data.associationEntities.map(association => association.key === 'abe' ? { ...association, status: 'inactive' } : association);
+  data.sites.push({ ...data.sites.find(site => site.key === 'asce')!, id: 'demo', key: 'demo', legacyClientId: 'demo' });
+  const library = resolveCompiledPrototypeLibrary(data, 'asce', 'dev-tools'); installPrototypeLibrary(library);
   window.history.replaceState(null, '', '/coverage?site=asce&dev');
+  const prepareSwitch = vi.spyOn(sitePrototype, 'preparePrototypeSiteSwitch').mockReturnValue(window.location.href);
   const setPageValues = vi.fn(), resetValues = vi.fn(), resetApplicationSession = vi.fn();
   const host = document.createElement('div'), root = createRoot(host); document.body.append(host);
   const render = () => <ApplicationFormContext value={{ values: { coverageSelections: ['retired-product'] }, setPageValues, resetValues, saveApplication: async () => null }}><ApplicationSessionContext value={{ reviewSubmitted: false, markReviewSubmitted() {}, advisorApplicantFlow: false, setAdvisorApplicantFlow() {}, resetApplicationSession }}><DevTools /></ApplicationSessionContext></ApplicationFormContext>;
@@ -89,6 +97,15 @@ it('exposes scenario jumps only with dev enabled and replaces stale application 
     await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="Open Dev Tools"]')!.click());
     expect(document.body.textContent).toContain('Scenario');
     expect(document.body.textContent).toContain('Product');
+    const siteTrigger = document.querySelector<HTMLElement>('[aria-haspopup="menu"]')!;
+    vi.spyOn(siteTrigger, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 10, 80, 20));
+    await act(async () => siteTrigger.click());
+    const choices = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].map(item => item.textContent);
+    expect(choices.some(label => label?.includes('amagi'))).toBe(true);
+    expect(choices.some(label => label?.includes('avmalifetrustgrad'))).toBe(true);
+    expect(choices.some(label => /\b(abe|demo|nso|waepa)\b/i.test(label ?? ''))).toBe(false);
+    await act(async () => [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(item => item.textContent?.includes('amagi'))!.click());
+    expect(prepareSwitch).toHaveBeenCalledWith('amagi');
     await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Submit Full Application')!.click());
     expect(resetValues).toHaveBeenCalledOnce();
     expect(resetApplicationSession).toHaveBeenCalledOnce();

@@ -10,7 +10,7 @@
         "email",
         "phone"
       ],
-      "statement": "After Membership is successfully validated, submitted and saved, the application's applicant name, email and phone are available for abandoned-lead processing. Applications still incomplete when the nightly batch is prepared are included in batch files for their site's TPA. Merely viewing, editing or failing Membership validation does not qualify an application. These rules describe actual system behavior.",
+      "statement": "For production lead processing, an incomplete application qualifies for the nightly TPA batch once Membership has been successfully validated, submitted and saved. Include the applicant's name, email and phone. Merely viewing Membership, editing it or failing validation does not qualify an application.",
       "source": "docs/requirements-spec/page-review.md; Membership review decision"
     },
     {
@@ -20,7 +20,7 @@
       "fields": [
         "email"
       ],
-      "statement": "The initial autosave email is triggered for the applicant as soon as Membership is successfully validated, submitted and saved, confirming the start of saved application progress. It is not triggered by viewing the page, entering an email address, failed validation or a failed save. These rules describe actual system behavior.",
+      "statement": "Successful Membership validation, submission and saving establish saved application progress and trigger the production autosave email. Page views, email entry, failed validation and failed saves do not trigger it.",
       "source": "docs/requirements-spec/page-review.md; Membership review decision"
     },
     {

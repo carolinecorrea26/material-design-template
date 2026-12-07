@@ -856,7 +856,7 @@
         "productKey": "li-term",
         "applicantTypeKey": "member",
         "applicantClass": null,
-        "amountPatternKey": "ama-gi.li-term.amounts",
+        "amountPatternKey": "amagi.li-term.amounts",
         "conditionKey": null,
         "position": 0
       },
@@ -869,7 +869,7 @@
         "productKey": "di-short-term",
         "applicantTypeKey": "member",
         "applicantClass": null,
-        "amountPatternKey": "ama-gi.di-short-term.amounts",
+        "amountPatternKey": "amagi.di-short-term.amounts",
         "conditionKey": null,
         "position": 0
       }
@@ -938,8 +938,8 @@
     "benefitCaps": [],
     "coverageAmountPatterns": [
       {
-        "id": "ama-gi.li-term.amounts",
-        "key": "ama-gi.li-term.amounts",
+        "id": "amagi.li-term.amounts",
+        "key": "amagi.li-term.amounts",
         "sourceReference": "Main!H130; User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
         "patternKey": "coverage-amount-options",
         "amountType": "set",
@@ -953,8 +953,8 @@
         "multiplier": null
       },
       {
-        "id": "ama-gi.di-short-term.amounts",
-        "key": "ama-gi.di-short-term.amounts",
+        "id": "amagi.di-short-term.amounts",
+        "key": "amagi.di-short-term.amounts",
         "sourceReference": "Main!H129; User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
         "patternKey": "coverage-amount-options",
         "amountType": "set",
@@ -971,28 +971,28 @@
     "amountBands": [],
     "amountOptions": [
       {
-        "id": "ama-gi.li-term.amounts.50000",
-        "key": "ama-gi.li-term.amounts.50000",
+        "id": "amagi.li-term.amounts.50000",
+        "key": "amagi.li-term.amounts.50000",
         "sourceReference": "Main!H130; User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
-        "amountPatternKey": "ama-gi.li-term.amounts",
+        "amountPatternKey": "amagi.li-term.amounts",
         "value": "50000",
         "label": "$50,000",
         "position": 0
       },
       {
-        "id": "ama-gi.li-term.amounts.100000",
-        "key": "ama-gi.li-term.amounts.100000",
+        "id": "amagi.li-term.amounts.100000",
+        "key": "amagi.li-term.amounts.100000",
         "sourceReference": "Main!H130; User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
-        "amountPatternKey": "ama-gi.li-term.amounts",
+        "amountPatternKey": "amagi.li-term.amounts",
         "value": "100000",
         "label": "$100,000",
         "position": 1
       },
       {
-        "id": "ama-gi.di-short-term.amounts.1000",
-        "key": "ama-gi.di-short-term.amounts.1000",
+        "id": "amagi.di-short-term.amounts.1000",
+        "key": "amagi.di-short-term.amounts.1000",
         "sourceReference": "Main!H129; User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
-        "amountPatternKey": "ama-gi.di-short-term.amounts",
+        "amountPatternKey": "amagi.di-short-term.amounts",
         "value": "1000",
         "label": "$1,000",
         "position": 0

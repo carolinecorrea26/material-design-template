@@ -1,7 +1,6 @@
 {
   "page": "home",
   "configurations": {
-    "form-template": "multi",
     "home-variant": "hero-image"
   },
   "content": {

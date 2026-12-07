@@ -553,7 +553,8 @@
         "storyId": "coverage-commerce-coveragecart--empty-drawer"
       },
       "contains": [
-        "AppModal",
+        "ConfirmationDialog",
+        "CoverageRiderChips",
         "EmptyState",
         "EstimatedRate",
         "ProductCard",
@@ -572,8 +573,21 @@
         "storyId": "coverage-commerce-coverageportfoliodrawer--member-only"
       },
       "contains": [
-        "AppDrawer"
+        "AppDrawer",
+        "CoverageRiderChips"
       ]
+    },
+    {
+      "name": "CoverageRiderChips",
+      "description": "Displays rider names with their benefit amounts when supplied.",
+      "displayName": "Coverage rider chips",
+      "registration": {
+        "source": "src/components/coverage/CoverageRiderChips.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "coverage-commerce-coverageriderchips--with-and-without-amounts"
+      },
+      "contains": []
     },
     {
       "name": "CoverageSelectionFeedback",
@@ -910,6 +924,7 @@
         "Button",
         "CategoryHeader",
         "CoverageCategorySelector",
+        "EligibilityFields",
         "EmptyState",
         "FieldGrid",
         "FieldRenderer",

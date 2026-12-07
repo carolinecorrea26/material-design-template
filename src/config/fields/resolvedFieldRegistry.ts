@@ -1,12 +1,9 @@
-import { getPrototypeLibrary } from "../../domain/prototypeLibrary";
+import { getPrototypeLibrary, getRelatedPrototypeLibrary } from "../../domain/prototypeLibrary";
 import { coverageFactFieldIds, eligibilityFactFieldIds } from "./coverageFactFields";
 import { getClientCoverages } from "../client/getActiveClientCoverages";
 import { homeQuotePlacements } from "./homeQuoteFields";
 import type { ClientConfig } from "../clients/types";
-import {
-  getEffectiveSiteConfig,
-  siteEntities,
-} from "../../data/registry";
+import { detachedSiteRepository } from "../../repositories/staticSiteAdapter";
 import type { Site, SiteId } from "../../data/model";
 import { fieldCatalog } from ".";
 import { pageFieldOrder } from "./pageFieldOrder";
@@ -39,8 +36,8 @@ export type FieldRegistrySources = {
 };
 
 const defaultSources: FieldRegistrySources = {
-  sites: siteEntities,
-  clientForSite: (site) => getEffectiveSiteConfig(site.id),
+  sites: detachedSiteRepository.siteEntities,
+  clientForSite: (site) => detachedSiteRepository.getEffectiveSiteConfig(site.id),
   fieldOverrides: siteFieldOverrides,
 };
 
@@ -118,8 +115,14 @@ export function getResolvedFieldResolutionsForSite(
   siteId: SiteId,
   sources: FieldRegistrySources = defaultSources,
 ): ResolvedFieldResolution[] {
-  const library = sources === defaultSources ? getPrototypeLibrary(siteId) : null;
-  if (library) return (library.site.configuration.pages.find(p => p.key === pageId)?.fields ?? []).map(f => ({ siteId, pageId, fieldId: f.key as FieldId, field: f.definition, included: f.included, status: f.included ? "overridden" : "disabled", notes: [library.revision] }));
+  if (sources === defaultSources && getPrototypeLibrary()) {
+    const library = getRelatedPrototypeLibrary(siteId);
+    if (!library) return [];
+    return (library.site.configuration.pages.find(page => page.key === pageId)?.fields ?? []).map(field => ({
+      siteId: library.site.siteKey, pageId, fieldId: field.key as FieldId, field: field.definition, included: field.included,
+      status: field.included ? "overridden" : "disabled", notes: [library.revision],
+    }));
+  }
   const site = sources.sites.find((candidate) => candidate.id === siteId);
   if (!site) return [];
   const client = sources.clientForSite(site);

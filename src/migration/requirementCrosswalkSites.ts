@@ -11,7 +11,7 @@ import evidence from "../../docs/project-review/step1-abe-review-evidence.json";
 import finalAssessment from "../../docs/project-review/abe-final-review.json";
 
 type Report = ReturnType<typeof buildRequirementCrosswalk>;
-export const abeReviewFiles = ["src/migration/sources/mcr-v78.json", "src/migration/abeEligibilityAdoption.ts", "src/migration/abeEligibilityAdoption.test.ts", "src/migration/abeCoverageReview.test.ts", "src/migration/abeSiteReview.test.ts", "src/migration/requirementCrosswalkSites.ts", "src/domain/effectiveSite.ts", "src/domain/eligibilityFacts.ts", "src/domain/coverageRequirements.ts", "src/domain/coverageRuntime.ts", "src/domain/prototypeProductProjection.ts", "src/utils/applicantFacts.ts", "src/domain/fieldCollections.ts", "src/pages/Eligibility.tsx", "src/domain/normalizedCoverageAmounts.ts", "src/domain/dependentPolicy.ts", "src/domain/benefitPolicy.ts"];
+export const abeReviewFiles = ["src/migration/sources/mcr-v78.json", "src/migration/abeEligibilityAdoption.ts", "src/migration/abeEligibilityAdoption.test.ts", "src/migration/abeCoverageReview.test.ts", "src/migration/abeSiteReview.test.ts", "src/migration/requirementCrosswalkSites.ts", "src/domain/effectiveSite.ts", "src/domain/eligibilityFacts.ts", "src/domain/coverageRequirements.ts", "src/domain/coverageRuntime.ts", "src/domain/coverageProductProjection.ts", "src/utils/applicantFacts.ts", "src/domain/fieldCollections.ts", "src/pages/Eligibility.tsx", "src/domain/normalizedCoverageAmounts.ts", "src/domain/dependentPolicy.ts", "src/domain/benefitPolicy.ts"];
 const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 export function abeSiteReviewSnapshot(db: DatabaseSchema) {
   const site = resolveEffectiveSite(db, "abe");

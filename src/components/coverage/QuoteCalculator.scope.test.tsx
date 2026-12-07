@@ -6,14 +6,14 @@ import { afterEach, expect, it, vi } from 'vitest';
 import QuoteCalculator from '../../app/workflows/QuoteCalculator';
 import { ApplicationFormProvider } from '../../app/ApplicationFormContext';
 import { ApplicationSessionProvider } from '../../app/ApplicationSessionContext';
-import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
+import { getPrototypeLibrary, installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
 import { resolveApplicationCoverage, validateApplicationCoverages } from '../../domain/coverageRuntime';
 import { applicationRiderOptions } from '../../domain/applicationRiders';
 
 const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
 afterEach(() => { installPrototypeLibrary(null); vi.useRealTimers(); vi.unstubAllGlobals(); sessionStorage.clear(); });
 
-it.each(['waepa', 'waepa-gi', 'ama'])('keeps %s quote selections available without application-only eligibility facts', site => {
+it.each(['waepa', 'waepagi', 'ama'])('keeps %s quote selections available without application-only eligibility facts', site => {
   const library = resolvePrototypeLibrary(catalog.data, site, 'quote-scope');
   installPrototypeLibrary(library);
   for (const product of library.products) {
@@ -35,18 +35,20 @@ it.each(['waepa', 'waepa-gi', 'ama'])('keeps %s quote selections available witho
   if (site === 'waepa') expect(resolveApplicationCoverage(library.products[0], 'member', { 'birth-date': '1990-01-15', 'state-province': 'NY' }, library.products).messages.join(' ')).toContain('military');
 });
 
-it('reveals WAEPA estimates and hands off to Membership using only the quote fields', async () => {
+it.each([false, true])('reveals WAEPA estimates and handles the Membership action with Theme preview=%s', async preview => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   vi.useFakeTimers();
   vi.stubGlobal('requestAnimationFrame', () => 0);
-  window.history.replaceState(null, '', '/?site=waepa');
-  installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'waepa', 'quote-ui'));
+  window.history.replaceState(null, '', preview ? '/?site=asce&prods=G-99999-0' : '/?site=waepa');
+  const selected = resolvePrototypeLibrary(catalog.data, 'waepa', 'quote-ui');
+  const active = preview ? resolvePrototypeLibrary(catalog.data, 'asce', 'open-application') : selected;
+  installPrototypeLibrary(active);
   const host = document.createElement('div'); document.body.append(host);
   const root = createRoot(host);
   const button = (name: string) => [...document.querySelectorAll('button')].find(node => node.textContent?.trim() === name)!;
   try {
     await act(async () => root.render(<ApplicationFormProvider><ApplicationSessionProvider><MemoryRouter initialEntries={['/quote']}><Routes>
-      <Route path="/quote" element={<QuoteCalculator open onClose={() => {}} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY' }} />} />
+      <Route path="/quote" element={<QuoteCalculator open onClose={() => {}} previewLibrary={preview ? selected : undefined} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY' }} />} />
       <Route path="/membership" element={<h1>Membership handoff</h1>} />
     </Routes></MemoryRouter></ApplicationSessionProvider></ApplicationFormProvider>));
     const category = document.querySelector<HTMLInputElement>('input[name="coverage-categories"][value="LI"]');
@@ -81,7 +83,10 @@ it('reveals WAEPA estimates and hands off to Membership using only the quote fie
     await act(async () => select.click());
     expect(document.querySelector('input[name="li-group-term-cir-member-selected"]')).toBeNull();
     await act(async () => select.click());
-    await act(async () => button('Apply for coverage').click());
-    expect(host.textContent).toContain('Membership handoff');
+    const apply = button('Apply for coverage');
+    expect(apply.disabled).toBe(preview);
+    await act(async () => apply.click());
+    expect(host.textContent?.includes('Membership handoff')).toBe(!preview);
+    expect(getPrototypeLibrary()).toBe(active);
   } finally { await act(async () => root.unmount()); host.remove(); }
 }, 30000);

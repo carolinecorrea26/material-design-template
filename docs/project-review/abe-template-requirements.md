@@ -342,9 +342,6 @@ One row per saved field ID used by ABE. Labels, input types, formats and options
 | `child-birth-date` | Date of Birth | date | — | — |
 | `child-gender` | Gender | radio | — | Male; Female |
 | `verification-method` | Choose how to provide verification | radio | — | Send text code (text); Send voice code (voice); Answer security questions (security-questions); Skip member verification and apply (skip) |
-| `sq-1` | In what city were you living in 2005? | radio | — | Albany; Rochester; Syracuse; Buffalo; None of the answers apply to me |
-| `sq-2` | What kind of car did you own in 2007? | radio | — | Honda Civic; Toyota Camry; Ford Focus; Chevrolet Malibu; None of the answers apply to me |
-| `sq-3` | Which of the following have you been associated with? | radio | — | Oak Street; Maple Avenue; Cedar Lane; Elm Drive; None of the answers apply to me |
 | `street-address` | Street Address | text | — | — |
 | `apt-suite` | Apt/Suite | text | — | — |
 | `city` | City | text | — | — |
@@ -581,7 +578,6 @@ A field can be referenced on several pages or in repeated records. Product, appl
 | `eligibility` | Eligibility page · Spouse | `spouse-membership`; `spouse-first-name`; `spouse-last-name`; `spouse-birth-date` |
 | `eligibility` | Eligibility page · Child | `child-first-name`; `child-last-name`; `child-birth-date`; `child-gender` |
 | `eligibility` | Eligibility page · Verification Controls | `verification-method` |
-| `eligibility` | Eligibility page · Verification Questions | `sq-1`; `sq-2`; `sq-3` |
 | `eligibility` | Eligibility page · Verification Address | `street-address`; `apt-suite`; `city`; `state`; `zip-code` |
 | `coverage` | Coverage page · Member · Personal Details | `gender`; `smoker`; `tobacco-last-used`; `tobacco-products` |
 | `coverage` | Coverage page · Member · Work & Income | `hours-worked-per-week`; `average-monthly-income`; `self-employed-under-one-year`; `actively-at-work` |
@@ -736,6 +732,7 @@ This first-pass Components inventory comes from the same saved catalog as Portal
 | `component-coverage-category-selector` | CoverageCategorySelector | The available coverage categories and their current selections. | Components / Coverage and pricing | `coverage-commerce-coveragecategoryselector--default` |
 | `component-coverage-cart` | CoverageCart | Selected coverages and combined estimated cost, displayed inline or in a drawer. | Components / Feedback and overlays / Dialogs and drawers / Application dialogs | `coverage-commerce-coveragecart--empty-drawer` |
 | `component-coverage-portfolio-drawer` | CoveragePortfolioDrawer | Existing coverage made available after TPA verification. | Components / Feedback and overlays / Dialogs and drawers / Application dialogs | `coverage-commerce-coverageportfoliodrawer--member-only` |
+| `component-coverage-rider-chips` | CoverageRiderChips | Displays rider names with their benefit amounts when supplied. | Components / Coverage and pricing | `coverage-commerce-coverageriderchips--with-and-without-amounts` |
 | `component-coverage-selection-feedback` | CoverageSelectionFeedback | Cart drawer for the first addition and compact feedback for later additions. | Components / Coverage and pricing / Product selection | `coverage-commerce-productcatalog--first-product-from-empty-cart` |
 | `component-beneficiary-product-records` | BeneficiaryProductRecords | Beneficiary records per product, with add, edit and remove. | Components / Pages / Beneficiary / Sections | `pages-beneficiary-product-records--empty` |
 | `component-contact-sections` | ContactSections | Lays out the contact sections below. | Components / Pages / Contact / Sections | `pages-contact-sections-together--default` |

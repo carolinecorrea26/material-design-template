@@ -55,8 +55,8 @@ it("renders the Connecticut warning immediately before member signature and WAEP
 });
 
 it("uses the Site certification placement and retains two shared legal sections", async () => {
-  window.history.replaceState(null, "", "/review?site=waepa-gi");
-  installPrototypeLibrary(resolvePrototypeLibrary(db, "waepa-gi", "GI-certification"));
+  window.history.replaceState(null, "", "/review?site=waepagi");
+  installPrototypeLibrary(resolvePrototypeLibrary(db, "waepagi", "GI-certification"));
   values = { membership: "yes", state: "PA", "birth-date": "1996-01-01", coverageSelections: ["li-group-term"], productApplicants: { "li-group-term": ["member"] }, coverageAmounts: { "li-group-term:member": 100000 } };
   await act(async () => root.render(<MemoryRouter><Review /></MemoryRouter>));
   const certification = container.querySelector('[data-review-block="guaranteed-issue-certification"]')!;

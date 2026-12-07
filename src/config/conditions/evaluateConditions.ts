@@ -7,8 +7,7 @@ import type { FieldDefinition } from "../../domain/fields";
 
 const conditionsById = new Map(conditionDefinitions.map((definition) => [definition.id, definition]));
 
-export function getConditionDefinition(conditionId: ConditionId) {
-  const library = getPrototypeLibrary();
+export function getConditionDefinition(conditionId: ConditionId, library = getPrototypeLibrary()) {
   return library ? library.site.configuration.conditions.find(c => c.value.definition.id === conditionId)?.value.definition : conditionsById.get(conditionId);
 }
 
@@ -26,13 +25,14 @@ export function evaluateConditionDefinition(
   conditionId: ConditionId,
   values: ApplicationFormValues,
   fields: FieldDefinition[] = [],
+  library = getPrototypeLibrary(),
 ): boolean {
-  const definition = getConditionDefinition(conditionId);
+  const definition = getConditionDefinition(conditionId, library);
   // Cross-page predicates (for example Membership outcomes on Eligibility)
   // use the same effective field metadata as their owning page. Local supplied
   // definitions retain precedence for synthetic and placement-specific checks.
   const ids = new Set(fields.map(field => field.id));
-  const inherited = getPrototypeLibrary()?.site.configuration.pages.flatMap(page => page.fields.filter(field => field.included && !ids.has(field.definition.id)).map(field => field.definition)) ?? [];
+  const inherited = library?.site.configuration.pages.flatMap(page => page.fields.filter(field => field.included && !ids.has(field.definition.id)).map(field => field.definition)) ?? [];
   return definition ? evaluateCondition(definition, values, [...fields, ...inherited]) : false;
 }
 

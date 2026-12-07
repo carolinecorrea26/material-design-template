@@ -1,4 +1,4 @@
-import { compileApplicationSiteIdentities } from './requirementApplicationCatalog.mjs';
+import { compileEnrolledSiteIdentities } from './requirementApplicationCatalog.mjs';
 import { freshStartSource } from './freshStartCatalog';
 import { compileRequirementCatalog, type RequirementCatalogSource } from './requirementCatalog.mjs';
 import type { DatabaseSchema } from '../persistence/types';
@@ -8,8 +8,8 @@ type CatalogData = Pick<DatabaseSchema, SnapshotTable>;
 
 /** Reconstruct the active Library from authored template records. */
 export function freshStartLibraryData(data: CatalogData, source: RequirementCatalogSource = freshStartSource(), siteScope: readonly string[] = Object.keys(source.fields.sites)): CatalogData {
-  data = compileApplicationSiteIdentities({ ...data, sites: data.sites.filter(site => siteScope.includes(site.key)) }, source, undefined, siteScope);
-  const sites = data.sites.filter(site => Object.hasOwn(source.fields.sites, site.key));
+  data = compileEnrolledSiteIdentities(data, source, siteScope);
+  const { sites } = data;
   const siteKeys = new Set(sites.map(site => site.key));
   const siteIds = new Set(sites.map(site => site.id));
   const hostingAssociationIds = new Set(sites.map(site => site.hostingAssociationId));

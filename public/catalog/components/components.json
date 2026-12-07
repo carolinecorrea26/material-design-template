@@ -4481,8 +4481,8 @@
         "parts": [],
         "usages": [
           {
-            "source": "src/app/sections/ConfiguredHomeHero.tsx",
-            "label": "Home → Configured Home Hero",
+            "source": "src/pages/Home.tsx",
+            "label": "Home → Home",
             "pageKey": "home"
           }
         ],
@@ -4569,8 +4569,8 @@
         "parts": [],
         "usages": [
           {
-            "source": "src/app/sections/ConfiguredHomeCoverageSection.tsx",
-            "label": "Home → Configured Home Coverage Section",
+            "source": "src/pages/Home.tsx",
+            "label": "Home → Home",
             "pageKey": "home"
           }
         ],
@@ -5029,7 +5029,8 @@
         "source": "src/components/coverage/CoverageCart.tsx",
         "role": "shared-piece",
         "contains": [
-          "component-app-modal",
+          "component-confirmation-dialog",
+          "component-coverage-rider-chips",
           "component-empty-state",
           "component-estimated-rate",
           "component-product-card",
@@ -5222,7 +5223,8 @@
         "source": "src/components/coverage/CoveragePortfolioDrawer.tsx",
         "role": "shared-piece",
         "contains": [
-          "component-app-drawer"
+          "component-app-drawer",
+          "component-coverage-rider-chips"
         ],
         "parts": [],
         "usages": [
@@ -5250,9 +5252,190 @@
       }
     },
     {
+      "id": "component-coverage-rider-chips",
+      "key": "component-coverage-rider-chips",
+      "position": 31,
+      "displayId": 31062747231074,
+      "providedBy": null,
+      "sourceReference": "src/components/coverage/CoverageRiderChips.tsx",
+      "definition": {
+        "name": "CoverageRiderChips",
+        "section": "Components / Coverage and pricing",
+        "description": "Displays rider names with their benefit amounts when supplied.",
+        "displayName": "Coverage rider chips",
+        "storyId": "coverage-commerce-coverageriderchips--with-and-without-amounts",
+        "source": "src/components/coverage/CoverageRiderChips.tsx",
+        "role": "shared-piece",
+        "contains": [],
+        "parts": [],
+        "usages": [
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Advisor Login → Coverage Cart",
+            "pageKey": "advisor-login"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Advisor Send Confirmation → Coverage Cart",
+            "pageKey": "advisor-send-confirmation"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Application Edit Confirmation → Coverage Cart",
+            "pageKey": "application-edit-confirmation"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Beneficiary → Coverage Cart",
+            "pageKey": "beneficiary"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Contact → Coverage Cart",
+            "pageKey": "contact"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Coverage → Coverage Cart",
+            "pageKey": "coverage"
+          },
+          {
+            "source": "src/components/coverage/CoveragePortfolioDrawer.tsx",
+            "label": "Coverage → Coverage Portfolio Drawer",
+            "pageKey": "coverage"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "DocuSign → Coverage Cart",
+            "pageKey": "docusign"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Eligibility → Coverage Cart",
+            "pageKey": "eligibility"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Error 400 → Coverage Cart",
+            "pageKey": "error-400"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Error 404 → Coverage Cart",
+            "pageKey": "error-404"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Error 500 → Coverage Cart",
+            "pageKey": "error-500"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Health CIR → Coverage Cart",
+            "pageKey": "health-cir"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Health DI SUPP → Coverage Cart",
+            "pageKey": "health-di-supp"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Health QD → Coverage Cart",
+            "pageKey": "health-qd"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Health SI → Coverage Cart",
+            "pageKey": "health-si"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Health TELE → Coverage Cart",
+            "pageKey": "health-tele"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Home → Coverage Cart",
+            "pageKey": "home"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Maintenance → Coverage Cart",
+            "pageKey": "maintenance"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Membership → Coverage Cart",
+            "pageKey": "membership"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Payment → Coverage Cart",
+            "pageKey": "payment"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Profile → Coverage Cart",
+            "pageKey": "profile"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Receipt → Coverage Cart",
+            "pageKey": "receipt"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Resume → Coverage Cart",
+            "pageKey": "resume"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Resume Code → Coverage Cart",
+            "pageKey": "resume-code"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Resume Method → Coverage Cart",
+            "pageKey": "resume-method"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Review → Coverage Cart",
+            "pageKey": "review"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Session Expired → Coverage Cart",
+            "pageKey": "session-expired"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Technical Error → Coverage Cart",
+            "pageKey": "technical-error"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Rider chips",
+            "storyId": "coverage-commerce-coverageriderchips--with-and-without-amounts",
+            "section": "Components / Coverage and pricing"
+          },
+          {
+            "label": "Coverage",
+            "storyId": "pages-coverage-whole-page--interactive",
+            "section": "Components / Pages / Coverage / Whole page",
+            "pageKey": "coverage",
+            "position": 0
+          }
+        ],
+        "storybookPath": "?path=/story/coverage-commerce-coverageriderchips--with-and-without-amounts"
+      }
+    },
+    {
       "id": "component-coverage-selection-feedback",
       "key": "component-coverage-selection-feedback",
-      "position": 31,
+      "position": 32,
       "displayId": 203761731212006,
       "providedBy": null,
       "sourceReference": "src/components/coverage/CoverageSelectionFeedback.tsx",
@@ -5296,7 +5479,7 @@
     {
       "id": "component-beneficiary-product-records",
       "key": "component-beneficiary-product-records",
-      "position": 32,
+      "position": 33,
       "displayId": 118387915539541,
       "providedBy": null,
       "sourceReference": "src/components/beneficiary/BeneficiaryProductRecords.tsx",
@@ -5348,7 +5531,7 @@
     {
       "id": "component-contact-sections",
       "key": "component-contact-sections",
-      "position": 33,
+      "position": 34,
       "displayId": 89742950052204,
       "providedBy": null,
       "sourceReference": "src/components/contact/ContactSections.tsx",
@@ -5397,7 +5580,7 @@
     {
       "id": "component-residential-address",
       "key": "component-residential-address",
-      "position": 34,
+      "position": 35,
       "displayId": 87112032570466,
       "providedBy": null,
       "sourceReference": "src/components/contact/ResidentialAddress.tsx",
@@ -5444,7 +5627,7 @@
     {
       "id": "component-business-information",
       "key": "component-business-information",
-      "position": 35,
+      "position": 36,
       "displayId": 276600099834942,
       "providedBy": null,
       "sourceReference": "src/components/contact/BusinessInformation.tsx",
@@ -5491,7 +5674,7 @@
     {
       "id": "component-profile-sections",
       "key": "component-profile-sections",
-      "position": 36,
+      "position": 37,
       "displayId": 223430450111559,
       "providedBy": null,
       "sourceReference": "src/components/profile/ProfileSections.tsx",
@@ -5561,7 +5744,7 @@
     {
       "id": "component-review-sections",
       "key": "component-review-sections",
-      "position": 37,
+      "position": 38,
       "displayId": 42654962021426,
       "providedBy": null,
       "sourceReference": "src/components/review/ReviewSections.tsx",
@@ -5621,7 +5804,7 @@
     {
       "id": "component-payment-sections",
       "key": "component-payment-sections",
-      "position": 38,
+      "position": 39,
       "displayId": 260431108054558,
       "providedBy": null,
       "sourceReference": "src/components/payment/PaymentSections.tsx",
@@ -5687,7 +5870,7 @@
     {
       "id": "component-health-question-list",
       "key": "component-health-question-list",
-      "position": 39,
+      "position": 40,
       "displayId": 111923246049387,
       "providedBy": null,
       "sourceReference": "src/components/forms/HealthQuestionList.tsx",
@@ -5774,7 +5957,7 @@
     {
       "id": "component-receipt-confirmation",
       "key": "component-receipt-confirmation",
-      "position": 40,
+      "position": 41,
       "displayId": 93243461693901,
       "providedBy": null,
       "sourceReference": "src/components/receipt/ReceiptConfirmation.tsx",
@@ -5818,7 +6001,7 @@
     {
       "id": "component-receipt-decisions",
       "key": "component-receipt-decisions",
-      "position": 41,
+      "position": 42,
       "displayId": 128011417935951,
       "providedBy": null,
       "sourceReference": "src/components/receipt/ReceiptDecisions.tsx",
@@ -5861,7 +6044,7 @@
     {
       "id": "component-expiring-code-alert",
       "key": "component-expiring-code-alert",
-      "position": 42,
+      "position": 43,
       "displayId": 15654955473512,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ExpiringCodeAlert.tsx",
@@ -5930,7 +6113,7 @@
     {
       "id": "component-resend-countdown-row",
       "key": "component-resend-countdown-row",
-      "position": 43,
+      "position": 44,
       "displayId": 203428937437735,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ResendCountdownRow.tsx",
@@ -5999,7 +6182,7 @@
     {
       "id": "component-details-table",
       "key": "component-details-table",
-      "position": 44,
+      "position": 45,
       "displayId": 146793657386438,
       "providedBy": null,
       "sourceReference": "src/components/layout/DetailsTable.tsx",
@@ -6059,7 +6242,7 @@
     {
       "id": "component-application-error-state",
       "key": "component-application-error-state",
-      "position": 45,
+      "position": 46,
       "displayId": 172061374794204,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ApplicationErrorState.tsx",
@@ -6172,7 +6355,7 @@
     {
       "id": "component-how-applying-works-panel",
       "key": "component-how-applying-works-panel",
-      "position": 46,
+      "position": 47,
       "displayId": 252495561985330,
       "providedBy": null,
       "sourceReference": "src/components/home/HowApplyingWorksPanel.tsx",
@@ -6369,7 +6552,7 @@
     {
       "id": "component-quote-calculator",
       "key": "component-quote-calculator",
-      "position": 47,
+      "position": 48,
       "displayId": 57361007709056,
       "providedBy": null,
       "sourceReference": "src/app/workflows/QuoteCalculator.tsx",
@@ -6386,6 +6569,7 @@
           "component-button",
           "component-category-header",
           "component-coverage-category-selector",
+          "component-eligibility-fields",
           "component-empty-state",
           "component-field-grid",
           "component-field-renderer",
@@ -6421,7 +6605,7 @@
     {
       "id": "component-coverage-needs-calculator",
       "key": "component-coverage-needs-calculator",
-      "position": 48,
+      "position": 49,
       "displayId": 114157489094024,
       "providedBy": null,
       "sourceReference": "src/components/coverage/CoverageNeedsCalculator.tsx",
@@ -6593,7 +6777,7 @@
     {
       "id": "component-resume-session-warning",
       "key": "component-resume-session-warning",
-      "position": 49,
+      "position": 50,
       "displayId": 58782320978824,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ResumeSessionWarning.tsx",
@@ -6662,7 +6846,7 @@
     {
       "id": "component-button",
       "key": "component-button",
-      "position": 50,
+      "position": 51,
       "displayId": 124557679012979,
       "providedBy": null,
       "sourceReference": "@mui/material/Button",
@@ -7670,7 +7854,7 @@
     {
       "id": "component-confirmation-dialog",
       "key": "component-confirmation-dialog",
-      "position": 51,
+      "position": 52,
       "displayId": 271184001877173,
       "providedBy": null,
       "sourceReference": "src/components/layout/ConfirmationDialog.tsx",
@@ -7688,14 +7872,154 @@
         "parts": [],
         "usages": [
           {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Advisor Login → Coverage Cart",
+            "pageKey": "advisor-login"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Advisor Send Confirmation → Coverage Cart",
+            "pageKey": "advisor-send-confirmation"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Application Edit Confirmation → Coverage Cart",
+            "pageKey": "application-edit-confirmation"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Beneficiary → Coverage Cart",
+            "pageKey": "beneficiary"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Contact → Coverage Cart",
+            "pageKey": "contact"
+          },
+          {
             "source": "src/pages/Coverage.tsx",
             "label": "Coverage → Coverage",
             "pageKey": "coverage"
           },
           {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Coverage → Coverage Cart",
+            "pageKey": "coverage"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "DocuSign → Coverage Cart",
+            "pageKey": "docusign"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Eligibility → Coverage Cart",
+            "pageKey": "eligibility"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Error 400 → Coverage Cart",
+            "pageKey": "error-400"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Error 404 → Coverage Cart",
+            "pageKey": "error-404"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Error 500 → Coverage Cart",
+            "pageKey": "error-500"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Health CIR → Coverage Cart",
+            "pageKey": "health-cir"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Health DI SUPP → Coverage Cart",
+            "pageKey": "health-di-supp"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Health QD → Coverage Cart",
+            "pageKey": "health-qd"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Health SI → Coverage Cart",
+            "pageKey": "health-si"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Health TELE → Coverage Cart",
+            "pageKey": "health-tele"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Home → Coverage Cart",
+            "pageKey": "home"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Maintenance → Coverage Cart",
+            "pageKey": "maintenance"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Membership → Coverage Cart",
+            "pageKey": "membership"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Payment → Coverage Cart",
+            "pageKey": "payment"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Profile → Coverage Cart",
+            "pageKey": "profile"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Receipt → Coverage Cart",
+            "pageKey": "receipt"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Resume → Coverage Cart",
+            "pageKey": "resume"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Resume Code → Coverage Cart",
+            "pageKey": "resume-code"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Resume Method → Coverage Cart",
+            "pageKey": "resume-method"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Review → Coverage Cart",
+            "pageKey": "review"
+          },
+          {
             "source": "src/pages/Review.tsx",
             "label": "Review → Review",
             "pageKey": "review"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Session Expired → Coverage Cart",
+            "pageKey": "session-expired"
+          },
+          {
+            "source": "src/components/coverage/CoverageCart.tsx",
+            "label": "Technical Error → Coverage Cart",
+            "pageKey": "technical-error"
           }
         ],
         "examples": [
@@ -7730,7 +8054,7 @@
     {
       "id": "component-page-alert",
       "key": "component-page-alert",
-      "position": 52,
+      "position": 53,
       "displayId": 16211747752075,
       "providedBy": null,
       "sourceReference": "src/components/feedback/PageAlert.tsx",
@@ -8220,7 +8544,7 @@
     {
       "id": "component-dynamic-list",
       "key": "component-dynamic-list",
-      "position": 53,
+      "position": 54,
       "displayId": 13922430657823,
       "providedBy": null,
       "sourceReference": "src/components/forms/DynamicList.tsx",
@@ -8332,7 +8656,7 @@
     {
       "id": "component-member-verification",
       "key": "component-member-verification",
-      "position": 54,
+      "position": 55,
       "displayId": 260535721282791,
       "providedBy": null,
       "sourceReference": "src/components/verification/MemberVerification.tsx",
@@ -8377,7 +8701,7 @@
     {
       "id": "component-verification-address",
       "key": "component-verification-address",
-      "position": 55,
+      "position": 56,
       "displayId": 184082160995785,
       "providedBy": null,
       "sourceReference": "src/components/verification/VerificationAddress.tsx",
@@ -8421,7 +8745,7 @@
     {
       "id": "component-estimated-rate",
       "key": "component-estimated-rate",
-      "position": 56,
+      "position": 57,
       "displayId": 150789068216044,
       "providedBy": null,
       "sourceReference": "src/components/coverage/EstimatedRate.tsx",
@@ -8804,7 +9128,7 @@
     {
       "id": "component-application-document-preview",
       "key": "component-application-document-preview",
-      "position": 57,
+      "position": 58,
       "displayId": 136694273028346,
       "providedBy": null,
       "sourceReference": "src/components/content/ApplicationDocumentPreview.tsx",
@@ -8852,7 +9176,7 @@
     {
       "id": "component-page-help-chips",
       "key": "component-page-help-chips",
-      "position": 58,
+      "position": 59,
       "displayId": 113037664069606,
       "providedBy": null,
       "sourceReference": "src/components/content/PageHelpChips.tsx",
@@ -9129,7 +9453,7 @@
     {
       "id": "component-legal-doc-list",
       "key": "component-legal-doc-list",
-      "position": 59,
+      "position": 60,
       "displayId": 58349778316742,
       "providedBy": null,
       "sourceReference": "src/components/content/LegalDocList.tsx",
@@ -9310,7 +9634,7 @@
     {
       "id": "component-quick-decision-explainer",
       "key": "component-quick-decision-explainer",
-      "position": 60,
+      "position": 61,
       "displayId": 61972106932686,
       "providedBy": null,
       "sourceReference": "src/components/content/QuickDecisionExplainer.tsx",
@@ -9927,7 +10251,7 @@
     {
       "id": "component-quick-decision-indicator",
       "key": "component-quick-decision-indicator",
-      "position": 61,
+      "position": 62,
       "displayId": 41256990060603,
       "providedBy": null,
       "sourceReference": "src/components/coverage/QuickDecisionIndicator.tsx",
@@ -10276,7 +10600,7 @@
     {
       "id": "component-quick-decision-info-box",
       "key": "component-quick-decision-info-box",
-      "position": 62,
+      "position": 63,
       "displayId": 231442232961222,
       "providedBy": null,
       "sourceReference": "src/components/content/QuickDecisionInfoBox.tsx",
@@ -10466,7 +10790,7 @@
     {
       "id": "component-coverage-options-panel",
       "key": "component-coverage-options-panel",
-      "position": 63,
+      "position": 64,
       "displayId": 106191856493145,
       "providedBy": null,
       "sourceReference": "src/components/coverage/CoverageOptionsPanel.tsx",
@@ -10650,7 +10974,7 @@
     {
       "id": "component-eligibility-fields",
       "key": "component-eligibility-fields",
-      "position": 64,
+      "position": 65,
       "displayId": 151807140526462,
       "providedBy": null,
       "sourceReference": "src/components/forms/EligibilityFields.tsx",
@@ -10675,13 +10999,13 @@
             "pageKey": "eligibility"
           },
           {
-            "source": "src/app/sections/ConfiguredEligibilityFields.tsx",
-            "label": "Home → Configured Eligibility Fields",
+            "source": "src/components/home/HomeHero.tsx",
+            "label": "Home → Home Hero",
             "pageKey": "home"
           },
           {
-            "source": "src/components/home/HomeHero.tsx",
-            "label": "Home → Home Hero",
+            "source": "src/app/workflows/QuoteCalculator.tsx",
+            "label": "Home → Quote Calculator",
             "pageKey": "home"
           }
         ],
@@ -10712,7 +11036,7 @@
     {
       "id": "component-estimator-product-card",
       "key": "component-estimator-product-card",
-      "position": 65,
+      "position": 66,
       "displayId": 167564302120458,
       "providedBy": null,
       "sourceReference": "src/components/coverage/EstimatorProductCard.tsx",
@@ -10759,7 +11083,7 @@
     {
       "id": "component-featured-badge",
       "key": "component-featured-badge",
-      "position": 66,
+      "position": 67,
       "displayId": 201783219409711,
       "providedBy": null,
       "sourceReference": "src/components/coverage/FeaturedBadge.tsx",
@@ -10812,7 +11136,7 @@
     {
       "id": "component-physician-information",
       "key": "component-physician-information",
-      "position": 67,
+      "position": 68,
       "displayId": 251238327780122,
       "providedBy": null,
       "sourceReference": "src/components/forms/PhysicianInformation.tsx",
@@ -10858,7 +11182,7 @@
     {
       "id": "component-product-cost-breakdown",
       "key": "component-product-cost-breakdown",
-      "position": 68,
+      "position": 69,
       "displayId": 117486964430082,
       "providedBy": null,
       "sourceReference": "src/components/coverage/ProductCostBreakdown.tsx",
@@ -10901,7 +11225,7 @@
     {
       "id": "component-rate-frequency-control",
       "key": "component-rate-frequency-control",
-      "position": 69,
+      "position": 70,
       "displayId": 215048720385846,
       "providedBy": null,
       "sourceReference": "src/components/coverage/RateFrequencyControl.tsx",
@@ -11091,7 +11415,7 @@
     {
       "id": "component-rate-frequency-toggle",
       "key": "component-rate-frequency-toggle",
-      "position": 70,
+      "position": 71,
       "displayId": 225119595501325,
       "providedBy": null,
       "sourceReference": "src/components/coverage/RateFrequencyToggle.tsx",
@@ -11274,7 +11598,7 @@
     {
       "id": "component-total-cost-summary",
       "key": "component-total-cost-summary",
-      "position": 71,
+      "position": 72,
       "displayId": 172303131825910,
       "providedBy": null,
       "sourceReference": "src/components/coverage/TotalCostSummary.tsx",
@@ -11486,7 +11810,7 @@
     {
       "id": "component-app-snackbar",
       "key": "component-app-snackbar",
-      "position": 72,
+      "position": 73,
       "displayId": 230774131533662,
       "providedBy": null,
       "sourceReference": "src/components/feedback/AppSnackbar.tsx",
@@ -11895,7 +12219,7 @@
     {
       "id": "component-empty-state",
       "key": "component-empty-state",
-      "position": 73,
+      "position": 74,
       "displayId": 267276340433936,
       "providedBy": null,
       "sourceReference": "src/components/feedback/EmptyState.tsx",
@@ -12083,7 +12407,7 @@
     {
       "id": "component-loading-spinner",
       "key": "component-loading-spinner",
-      "position": 74,
+      "position": 75,
       "displayId": 142394894334661,
       "providedBy": null,
       "sourceReference": "src/components/feedback/LoadingSpinner.tsx",
@@ -12136,7 +12460,7 @@
     {
       "id": "component-page-transition-skeleton",
       "key": "component-page-transition-skeleton",
-      "position": 75,
+      "position": 76,
       "displayId": 234608256183496,
       "providedBy": null,
       "sourceReference": "src/components/feedback/PageTransitionSkeleton.tsx",
@@ -12369,7 +12693,7 @@
     {
       "id": "component-progress-saved-snackbar",
       "key": "component-progress-saved-snackbar",
-      "position": 76,
+      "position": 77,
       "displayId": 265009249736998,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ProgressSavedSnackbar.tsx",
@@ -12604,7 +12928,7 @@
     {
       "id": "component-conditional-group",
       "key": "component-conditional-group",
-      "position": 77,
+      "position": 78,
       "displayId": 72762340614535,
       "providedBy": null,
       "sourceReference": "src/components/forms/ConditionalGroup.tsx",
@@ -12662,7 +12986,7 @@
     {
       "id": "component-dynamic-list-item",
       "key": "component-dynamic-list-item",
-      "position": 78,
+      "position": 79,
       "displayId": 257327809594965,
       "providedBy": null,
       "sourceReference": "src/components/forms/DynamicListItem.tsx",
@@ -12777,7 +13101,7 @@
     {
       "id": "component-field-renderer",
       "key": "component-field-renderer",
-      "position": 79,
+      "position": 80,
       "displayId": 81534912325279,
       "providedBy": null,
       "sourceReference": "src/components/forms/FieldRenderer.tsx",
@@ -13326,7 +13650,7 @@
     {
       "id": "component-radio-selection-group",
       "key": "component-radio-selection-group",
-      "position": 80,
+      "position": 81,
       "displayId": 174155028818487,
       "providedBy": null,
       "sourceReference": "src/components/forms/RadioSelectionGroup.tsx",
@@ -13637,7 +13961,7 @@
     {
       "id": "component-selection-group",
       "key": "component-selection-group",
-      "position": 81,
+      "position": 82,
       "displayId": 22346990775817,
       "providedBy": null,
       "sourceReference": "src/components/forms/SelectionGroup.tsx",
@@ -14086,7 +14410,7 @@
     {
       "id": "component-application-preview",
       "key": "component-application-preview",
-      "position": 82,
+      "position": 83,
       "displayId": 22636187977518,
       "providedBy": null,
       "sourceReference": "src/components/home/ApplicationPreview.tsx",
@@ -14264,7 +14588,7 @@
     {
       "id": "component-applicant-section-divider",
       "key": "component-applicant-section-divider",
-      "position": 83,
+      "position": 84,
       "displayId": 36688433949233,
       "providedBy": null,
       "sourceReference": "src/components/layout/ApplicantSectionDivider.tsx",
@@ -14440,7 +14764,7 @@
     {
       "id": "component-category-card",
       "key": "component-category-card",
-      "position": 84,
+      "position": 85,
       "displayId": 14174639299828,
       "providedBy": null,
       "sourceReference": "src/components/layout/CategoryCard.tsx",
@@ -14507,7 +14831,7 @@
     {
       "id": "component-category-header",
       "key": "component-category-header",
-      "position": 85,
+      "position": 86,
       "displayId": 54109515873287,
       "providedBy": null,
       "sourceReference": "src/components/layout/CategoryHeader.tsx",
@@ -14589,7 +14913,7 @@
     {
       "id": "component-field-grid",
       "key": "component-field-grid",
-      "position": 86,
+      "position": 87,
       "displayId": 147632514038504,
       "providedBy": null,
       "sourceReference": "src/components/layout/FieldGrid.tsx",
@@ -15030,7 +15354,7 @@
     {
       "id": "component-mobile-preview-frame",
       "key": "component-mobile-preview-frame",
-      "position": 87,
+      "position": 88,
       "displayId": 276554757923264,
       "providedBy": null,
       "sourceReference": "src/components/layout/MobilePreviewFrame.tsx",
@@ -15206,7 +15530,7 @@
     {
       "id": "component-product-card",
       "key": "component-product-card",
-      "position": 88,
+      "position": 89,
       "displayId": 165946055643319,
       "providedBy": null,
       "sourceReference": "src/components/layout/ProductCard.tsx",
@@ -15456,7 +15780,7 @@
     {
       "id": "component-section-divider",
       "key": "component-section-divider",
-      "position": 89,
+      "position": 90,
       "displayId": 274818826791042,
       "providedBy": null,
       "sourceReference": "src/components/layout/SectionDivider.tsx",
@@ -15654,7 +15978,7 @@
     {
       "id": "component-app-drawer",
       "key": "component-app-drawer",
-      "position": 90,
+      "position": 91,
       "displayId": 69774179816092,
       "providedBy": null,
       "sourceReference": "src/components/layout/AppDrawer.tsx",
@@ -16182,7 +16506,7 @@
     {
       "id": "component-app-modal",
       "key": "component-app-modal",
-      "position": 91,
+      "position": 92,
       "displayId": 140152494254474,
       "providedBy": null,
       "sourceReference": "src/components/layout/AppModal.tsx",
@@ -16229,8 +16553,8 @@
             "pageKey": "advisor-login"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Advisor Login → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Advisor Login → Confirmation Dialog",
             "pageKey": "advisor-login"
           },
           {
@@ -16249,8 +16573,8 @@
             "pageKey": "advisor-send-confirmation"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Advisor Send Confirmation → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Advisor Send Confirmation → Confirmation Dialog",
             "pageKey": "advisor-send-confirmation"
           },
           {
@@ -16269,8 +16593,8 @@
             "pageKey": "application-edit-confirmation"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Application Edit Confirmation → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Application Edit Confirmation → Confirmation Dialog",
             "pageKey": "application-edit-confirmation"
           },
           {
@@ -16294,8 +16618,8 @@
             "pageKey": "beneficiary"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Beneficiary → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Beneficiary → Confirmation Dialog",
             "pageKey": "beneficiary"
           },
           {
@@ -16314,8 +16638,8 @@
             "pageKey": "contact"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Contact → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Contact → Confirmation Dialog",
             "pageKey": "contact"
           },
           {
@@ -16339,11 +16663,6 @@
             "pageKey": "coverage"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Coverage → Coverage Cart",
-            "pageKey": "coverage"
-          },
-          {
             "source": "src/components/feedback/SessionExpiryAlert.tsx",
             "label": "Coverage → Session Expiry Alert",
             "pageKey": "coverage"
@@ -16359,8 +16678,8 @@
             "pageKey": "docusign"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "DocuSign → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "DocuSign → Confirmation Dialog",
             "pageKey": "docusign"
           },
           {
@@ -16379,8 +16698,8 @@
             "pageKey": "eligibility"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Eligibility → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Eligibility → Confirmation Dialog",
             "pageKey": "eligibility"
           },
           {
@@ -16414,8 +16733,8 @@
             "pageKey": "error-400"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Error 400 → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Error 400 → Confirmation Dialog",
             "pageKey": "error-400"
           },
           {
@@ -16434,8 +16753,8 @@
             "pageKey": "error-404"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Error 404 → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Error 404 → Confirmation Dialog",
             "pageKey": "error-404"
           },
           {
@@ -16454,8 +16773,8 @@
             "pageKey": "error-500"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Error 500 → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Error 500 → Confirmation Dialog",
             "pageKey": "error-500"
           },
           {
@@ -16474,8 +16793,8 @@
             "pageKey": "health-cir"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Health CIR → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Health CIR → Confirmation Dialog",
             "pageKey": "health-cir"
           },
           {
@@ -16499,8 +16818,8 @@
             "pageKey": "health-di-supp"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Health DI SUPP → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Health DI SUPP → Confirmation Dialog",
             "pageKey": "health-di-supp"
           },
           {
@@ -16524,8 +16843,8 @@
             "pageKey": "health-qd"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Health QD → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Health QD → Confirmation Dialog",
             "pageKey": "health-qd"
           },
           {
@@ -16544,8 +16863,8 @@
             "pageKey": "health-si"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Health SI → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Health SI → Confirmation Dialog",
             "pageKey": "health-si"
           },
           {
@@ -16569,8 +16888,8 @@
             "pageKey": "health-tele"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Health TELE → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Health TELE → Confirmation Dialog",
             "pageKey": "health-tele"
           },
           {
@@ -16594,8 +16913,8 @@
             "pageKey": "home"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Home → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Home → Confirmation Dialog",
             "pageKey": "home"
           },
           {
@@ -16619,8 +16938,8 @@
             "pageKey": "maintenance"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Maintenance → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Maintenance → Confirmation Dialog",
             "pageKey": "maintenance"
           },
           {
@@ -16639,8 +16958,8 @@
             "pageKey": "membership"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Membership → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Membership → Confirmation Dialog",
             "pageKey": "membership"
           },
           {
@@ -16659,8 +16978,8 @@
             "pageKey": "payment"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Payment → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Payment → Confirmation Dialog",
             "pageKey": "payment"
           },
           {
@@ -16679,8 +16998,8 @@
             "pageKey": "profile"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Profile → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Profile → Confirmation Dialog",
             "pageKey": "profile"
           },
           {
@@ -16709,8 +17028,8 @@
             "pageKey": "receipt"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Receipt → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Receipt → Confirmation Dialog",
             "pageKey": "receipt"
           },
           {
@@ -16729,8 +17048,8 @@
             "pageKey": "resume"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Resume → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Resume → Confirmation Dialog",
             "pageKey": "resume"
           },
           {
@@ -16749,8 +17068,8 @@
             "pageKey": "resume-code"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Resume Code → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Resume Code → Confirmation Dialog",
             "pageKey": "resume-code"
           },
           {
@@ -16769,8 +17088,8 @@
             "pageKey": "resume-method"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Resume Method → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Resume Method → Confirmation Dialog",
             "pageKey": "resume-method"
           },
           {
@@ -16791,11 +17110,6 @@
           {
             "source": "src/components/layout/ConfirmationDialog.tsx",
             "label": "Review → Confirmation Dialog",
-            "pageKey": "review"
-          },
-          {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Review → Coverage Cart",
             "pageKey": "review"
           },
           {
@@ -16824,8 +17138,8 @@
             "pageKey": "session-expired"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Session Expired → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Session Expired → Confirmation Dialog",
             "pageKey": "session-expired"
           },
           {
@@ -16844,8 +17158,8 @@
             "pageKey": "technical-error"
           },
           {
-            "source": "src/components/coverage/CoverageCart.tsx",
-            "label": "Technical Error → Coverage Cart",
+            "source": "src/components/layout/ConfirmationDialog.tsx",
+            "label": "Technical Error → Confirmation Dialog",
             "pageKey": "technical-error"
           },
           {
@@ -16937,7 +17251,7 @@
     {
       "id": "component-cookie-dialog",
       "key": "component-cookie-dialog",
-      "position": 92,
+      "position": 93,
       "displayId": 16560898014136,
       "providedBy": null,
       "sourceReference": "src/components/layout/CookieDialog.tsx",
@@ -17108,7 +17422,7 @@
     {
       "id": "component-send-application-dialog",
       "key": "component-send-application-dialog",
-      "position": 93,
+      "position": 94,
       "displayId": 7086285589645,
       "providedBy": null,
       "sourceReference": "src/components/layout/SendApplicationDialog.tsx",
@@ -17170,7 +17484,7 @@
     {
       "id": "component-controlled-field-renderer",
       "key": "component-controlled-field-renderer",
-      "position": 94,
+      "position": 95,
       "displayId": 65872322319952,
       "providedBy": null,
       "sourceReference": "src/components/forms/ControlledFieldRenderer.tsx",
@@ -17289,7 +17603,7 @@
     {
       "id": "component-application-recovery-actions",
       "key": "component-application-recovery-actions",
-      "position": 95,
+      "position": 96,
       "displayId": 254206907265611,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ApplicationRecoveryActions.tsx",
@@ -17405,7 +17719,7 @@
     {
       "id": "component-session-expiry-alert",
       "key": "component-session-expiry-alert",
-      "position": 96,
+      "position": 97,
       "displayId": 133404832193640,
       "providedBy": null,
       "sourceReference": "src/components/feedback/SessionExpiryAlert.tsx",
@@ -17576,7 +17890,7 @@
     {
       "id": "component-site-support",
       "key": "component-site-support",
-      "position": 97,
+      "position": 98,
       "displayId": 232359696677970,
       "providedBy": null,
       "sourceReference": "src/components/layout/SiteSupport.tsx",
@@ -17703,7 +18017,7 @@
     {
       "id": "component-reference-rate-table-link",
       "key": "component-reference-rate-table-link",
-      "position": 98,
+      "position": 99,
       "displayId": 263465544157711,
       "providedBy": null,
       "sourceReference": "src/components/coverage/ReferenceRateTableLink.tsx",
@@ -17915,7 +18229,7 @@
     {
       "id": "component-address-fields",
       "key": "component-address-fields",
-      "position": 99,
+      "position": 100,
       "displayId": 43577109598393,
       "providedBy": null,
       "sourceReference": "src/components/forms/AddressFields.tsx",
@@ -17988,7 +18302,7 @@
     {
       "id": "component-application-review-drawer-content",
       "key": "component-application-review-drawer-content",
-      "position": 100,
+      "position": 101,
       "displayId": 45570726306608,
       "providedBy": null,
       "sourceReference": "src/components/content/ApplicationReviewDrawerContent.tsx",
@@ -18168,7 +18482,7 @@
     {
       "id": "component-phone-field",
       "key": "component-phone-field",
-      "position": 101,
+      "position": 102,
       "displayId": 128975612629696,
       "providedBy": null,
       "sourceReference": "src/components/forms/PhoneField.tsx",
@@ -18477,7 +18791,7 @@
     {
       "id": "component-profile-personal-information",
       "key": "component-profile-personal-information",
-      "position": 102,
+      "position": 103,
       "displayId": 189269981480948,
       "providedBy": null,
       "sourceReference": "src/components/profile/ProfilePersonalInformation.tsx",
@@ -18522,7 +18836,7 @@
     {
       "id": "component-legal-review-section",
       "key": "component-legal-review-section",
-      "position": 103,
+      "position": 104,
       "displayId": 50451237895049,
       "providedBy": null,
       "sourceReference": "src/components/content/LegalReviewSection.tsx",
@@ -18578,7 +18892,7 @@
     {
       "id": "component-review-statement",
       "key": "component-review-statement",
-      "position": 104,
+      "position": 105,
       "displayId": 232510330536339,
       "providedBy": null,
       "sourceReference": "src/components/forms/ReviewStatement.tsx",
@@ -18619,7 +18933,7 @@
     {
       "id": "component-health-question",
       "key": "component-health-question",
-      "position": 105,
+      "position": 106,
       "displayId": 105538893014620,
       "providedBy": null,
       "sourceReference": "src/components/forms/HealthQuestion.tsx",
@@ -18739,7 +19053,7 @@
     {
       "id": "component-shared-payment-controls",
       "key": "component-shared-payment-controls",
-      "position": 106,
+      "position": 107,
       "displayId": 231632626208790,
       "providedBy": null,
       "sourceReference": "src/components/forms/SharedPaymentControls.tsx",
@@ -18790,7 +19104,7 @@
     {
       "id": "component-receipt-coverage-decision",
       "key": "component-receipt-coverage-decision",
-      "position": 107,
+      "position": 108,
       "displayId": 51252550946339,
       "providedBy": null,
       "sourceReference": "src/components/receipt/ReceiptCoverageDecision.tsx",
@@ -18841,7 +19155,7 @@
     {
       "id": "component-link",
       "key": "component-link",
-      "position": 108,
+      "position": 109,
       "displayId": 82583574790895,
       "providedBy": null,
       "sourceReference": "@mui/material/Link",
@@ -20194,7 +20508,7 @@
     {
       "id": "component-information-alert",
       "key": "component-information-alert",
-      "position": 109,
+      "position": 110,
       "displayId": 190676956567188,
       "providedBy": null,
       "sourceReference": "src/components/feedback/InformationAlert.tsx",

@@ -1,12 +1,10 @@
 import { resolveMappedFields } from '../../domain/requirementFields';
 import { requirementText } from '../../domain/requirementContent';
-// Preview notes are documentation only; the canvas contains application UI.
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Stack } from "@mui/material";
+import { Button, Stack, type AlertColor } from "@mui/material";
 import PageAlert from "./PageAlert";
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Button } from '@mui/material';
 import FieldRenderer from '../forms/FieldRenderer';
 import { applicationRecovery } from '../../content/applicationRecovery';
 
@@ -23,34 +21,29 @@ const meta = {
 
 export default meta;
 
-export const Error: StoryObj = {
-  render: () => <PageAlert severity="error" message={applicationRecovery.validation.message} />,
+const messages = {
+  error: applicationRecovery.validation.message,
+  warning: requirementText("application.ui.you-re-entering-the-final-stages-of-your-application"),
+  info: requirementText("coverage.increase.additional-note"),
+  success: requirementText("recovery.resume-loaded"),
 };
 
-export const Warning: StoryObj = {
-  render: () => <PageAlert severity="warning" message={requirementText("application.ui.you-re-entering-the-final-stages-of-your-application")} />,
+export const Error: StoryObj<{ severity: AlertColor }> = {
+  name: "Severity",
+  args: { severity: "error" },
+  argTypes: { severity: { control: "select", options: Object.keys(messages) } },
+  parameters: { controls: { include: ["severity"] } },
+  render: ({ severity }) => <PageAlert severity={severity} message={messages[severity]} />,
 };
 
-export const Info: StoryObj = {
-  render: () => <PageAlert severity="info" message={requirementText("coverage.increase.additional-note")} />,
-};
-
-export const Success: StoryObj = {
-  render: () => <PageAlert severity="success" message={requirementText("recovery.resume-loaded")} />,
-};
+function DismissibleExample() {
+  const [open, setOpen] = useState(true);
+  return open ? <PageAlert severity="info" message={messages.info} onDismiss={() => setOpen(false)} /> : null;
+}
 
 export const Dismissible: StoryObj = {
-  render: () => <PageAlert severity="info" message="You can dismiss this message." onDismiss={() => {}} />,
-};
-
-export const NoMessage: StoryObj = {
-  name: "No message (renders nothing)",
-  render: () => (
-    <Stack spacing={1}>
-      <PageAlert />
-
-    </Stack>
-  ),
+  parameters: { controls: { disable: true } },
+  render: () => <DismissibleExample />,
 };
 
 function ValidationOnNextDemo() {
@@ -62,4 +55,10 @@ function ValidationOnNextDemo() {
     <Button type="submit" variant="contained">Next</Button>
   </Stack>;
 }
-export const FieldValidationOnNext: StoryObj = { render: () => <ValidationOnNextDemo />, parameters: { docs: { description: { story: 'Local example: specific feedback stays on the field, and Next adds one page summary. No request is made.' } } } };
+export const FieldValidationOnNext: StoryObj = {
+  render: () => <ValidationOnNextDemo />,
+  parameters: {
+    controls: { disable: true },
+    docs: { description: { story: 'Next shows one page summary alongside the field error.' } },
+  },
+};

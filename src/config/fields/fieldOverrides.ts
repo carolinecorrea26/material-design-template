@@ -236,7 +236,7 @@ export const siteFieldOverrides: ScopedFieldOverride[] = [
 
   includeMembershipField("waepa", "active-military"),
 
-  hideMembershipTitle("waepa-gi"),
+  hideMembershipTitle("waepagi"),
 ];
 
 const scopeRank: Record<ScopedFieldOverride["scope"], number> = {

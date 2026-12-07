@@ -1,7 +1,6 @@
 import type { EffectiveSite } from "./effectiveSite";
-import { evaluateCoverageJourney, type CoverageJourneyInput } from "./coverageJourney";
+import { evaluateCoverageJourney, type CoverageJourneyInput, type CoverageJourneyServices } from "./coverageJourney";
 import { resolveCoverageJourneyPolicy } from "./coverageJourneyPolicy";
-import type { PolicyVerificationService } from "./policyVerification";
 import { validateNormalizedLifeAggregate } from "./normalizedCoverageAmounts";
 import { isBenefitPolicy } from "./benefitPolicy";
 
@@ -13,7 +12,7 @@ import { isBenefitPolicy } from "./benefitPolicy";
 export async function evaluateCoveragePortfolio(
   site: EffectiveSite,
   inputs: CoverageJourneyInput[],
-  services: { policies: PolicyVerificationService; now?: () => number },
+  services: CoverageJourneyServices,
   existingLifeAmount?: number,
 ) {
   const errors: string[] = [], missingFacts: string[] = [];

@@ -10,13 +10,11 @@ import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import InfoRoundedIcon from "@mui/icons-material/InfoRounded";
 import {
   Box,
-  Chip,
-  DialogContentText,
   IconButton,
   Stack,
   Typography,
 } from "@mui/material";
-import AppModal from "../layout/AppModal";
+import ConfirmationDialog from "../layout/ConfirmationDialog";
 import { coverageCategories, getCoverageCategories } from "../../config/coverageCategories";
 import { getResolvedApplicantLabels } from "../../config/formSectionTitle";
 import type {
@@ -25,6 +23,7 @@ import type {
 } from "../../config/coverages/types";
 import type { EstimatedRateFrequency } from "../../config/clients/types";
 import ProductCard from "../layout/ProductCard";
+import CoverageRiderChips from "./CoverageRiderChips";
 import RateFrequencyControl from "./RateFrequencyControl";
 import TotalCostSummary, {
   type TotalCostSummaryItem,
@@ -112,6 +111,47 @@ type InlineProps = {
 
 export type CoverageCartProps = DrawerProps | InlineProps;
 
+function RemoveCoverageButton({ name, onClick }: { name: string; onClick: () => void }) {
+  return (
+    <IconButton
+      size="small"
+      aria-label={requirementText("list.remove-label", { label: name })}
+      onClick={onClick}
+      sx={{ color: "text.secondary", "&:hover": { color: "error.main" } }}
+    >
+      <DeleteOutlineRoundedIcon sx={{ fontSize: "1.1rem" }} />
+    </IconButton>
+  );
+}
+
+function RemoveCoverageDialog({ open, name, variant, onClose, onConfirm }: {
+  open: boolean;
+  name?: string | null;
+  variant: CoverageCartVariant;
+  onClose: () => void;
+  onConfirm: () => void;
+}) {
+  return (
+    <ConfirmationDialog
+      open={open}
+      onClose={onClose}
+      title={requirementText("coverage.coverage-cart.remove-coverage")}
+      message={(
+        <>
+          {requirementText("coverage.coverage-cart.are-you-sure-you-want-to-remove")}{" "}
+          <strong>{name}</strong>{" "}
+          {requirementText("coverage.coverage-cart.from-your-selections")}
+        </>
+      )}
+      confirmLabel={requirementText("coverage.coverage-cart.remove")}
+      cancelLabel={requirementText("coverage.dialog.dependent.cancel")}
+      confirmColor="error"
+      onConfirm={onConfirm}
+      {...(variant === "drawer" ? { maxWidth: 400, minHeight: "50vh" } : {})}
+    />
+  );
+}
+
 // ─── Drawer variant ──────────────────────────────────────────────────────────
 
 function CoverageCartDrawer({
@@ -120,7 +160,6 @@ function CoverageCartDrawer({
 }: Omit<DrawerProps, "variant">) {
   const isEmpty = entries.length === 0;
   const [confirmRemoveId, setConfirmRemoveId] = useState<string | null>(null);
-  const handleRemoveCoverage = (id: string) => { onRemoveCoverage(id); setConfirmRemoveId(null); };
   const groupedByCategory = useMemo(() => {
     const groups: {
       category: (typeof coverageCategories)[number];
@@ -200,17 +239,7 @@ function CoverageCartDrawer({
                       quickDecision={applicants.length > 0 && applicants.every(applicant => applicant.quickDecision)}
                       sx={{ p: 1.5, gap: 1 }}
                       headerAction={
-                            <IconButton
-                              size="small"
-                              aria-label={requirementText("list.remove-label", { label: coverage.name })}
-                              onClick={() => setConfirmRemoveId(coverage.id)}
-                              sx={{
-                                color: "text.secondary",
-                                "&:hover": { color: "error.main" },
-                              }}
-                            >
-                              <DeleteOutlineRoundedIcon sx={{ fontSize: "1.1rem" }} />
-                            </IconButton>
+                        <RemoveCoverageButton name={coverage.name} onClick={() => setConfirmRemoveId(coverage.id)} />
                       }
                     >
                       <Stack spacing={1}>
@@ -232,22 +261,7 @@ function CoverageCartDrawer({
                                         <Typography variant="body2" color="primary" fontWeight={700} sx={{ fontVariantNumeric: 'tabular-nums' }}>{formatUSD(amount, 0)}</Typography>
                                       </Stack>
                                       {standalone && <Typography variant="caption" color="text.secondary">{requirementText("coverage.coverage-cart.applying-for")}{standalone.name}{requirementText("coverage.coverage-cart.only")}</Typography>}
-                                      {selectedRiders.length > 0 && (
-                                        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
-                                          {selectedRiders.map((rider) => (
-                                            <Chip
-                                              key={rider.name}
-                                              label={
-                                                rider.amount != null
-                                                  ? `${rider.name}: ${formatUSD(rider.amount, 0)}`
-                                                  : rider.name
-                                              }
-                                              size="small"
-                                              variant="outlined"
-                                            />
-                                          ))}
-                                        </Box>
-                                      )}
+                                      <CoverageRiderChips riders={selectedRiders} />
                                       {!ratesSuppressed && display.status !== 'hidden' && (display.status === 'reference-table'
                                         ? <EstimatedRate display={display} />
                                         : <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={1} useFlexGap flexWrap="wrap">
@@ -315,28 +329,16 @@ function CoverageCartDrawer({
         )}
       </Stack>
 
-      <AppModal
+      <RemoveCoverageDialog
         open={confirmRemoveId != null}
+        name={confirmCoverageName}
+        variant="drawer"
         onClose={() => setConfirmRemoveId(null)}
-        maxWidth={400}
-        title={requirementText("coverage.coverage-cart.remove-coverage")}
-        role="alertdialog"
-        actions={[
-          {
-            label: requirementText("coverage.coverage-cart.remove"),
-            onClick: () => handleRemoveCoverage(confirmRemoveId!),
-            variant: "contained",
-            color: "error",
-          },
-          {
-            label: requirementText("coverage.dialog.dependent.cancel"),
-            onClick: () => setConfirmRemoveId(null),
-            variant: "text",
-          },
-        ]}
-      >
-        <DialogContentText>{requirementText("coverage.coverage-cart.are-you-sure-you-want-to-remove")}<strong>{confirmCoverageName}</strong>{" "}{requirementText("coverage.coverage-cart.from-your-selections")}</DialogContentText>
-      </AppModal>
+        onConfirm={() => {
+          if (confirmRemoveId != null) onRemoveCoverage(confirmRemoveId);
+          setConfirmRemoveId(null);
+        }}
+      />
     </>
   );
 }
@@ -422,17 +424,7 @@ function CoverageCartInline({
                       </IconButton>
                     )}
                     {onDeleteCoverage && (
-                      <IconButton
-                        size="small"
-                        aria-label={requirementText("list.remove-label", { label: item.name })}
-                        onClick={() => setDeleteTargetId(item.id)}
-                        sx={{
-                          color: "text.secondary",
-                          "&:hover": { color: "error.main" },
-                        }}
-                      >
-                        <DeleteOutlineRoundedIcon sx={{ fontSize: "1.1rem" }} />
-                      </IconButton>
+                      <RemoveCoverageButton name={item.name} onClick={() => setDeleteTargetId(item.id)} />
                     )}
                   </Stack>
                 </Stack>
@@ -463,61 +455,31 @@ function CoverageCartInline({
       )}
 
       {onEditCoverage && (
-        <AppModal
+        <ConfirmationDialog
           open={editDialogOpen}
           onClose={() => setEditDialogOpen(false)}
-          maxWidth={480}
-          minHeight="auto"
           title={requirementText("coverage.coverage-cart.edit-coverage")}
-          role="alertdialog"
-          actions={[
-            {
-              label: requirementText("coverage.coverage-cart.yes"),
-              onClick: () => {
-                setEditDialogOpen(false);
-                onEditCoverage();
-              },
-              variant: "contained",
-            },
-            {
-              label: requirementText("coverage.dialog.dependent.cancel"),
-              onClick: () => setEditDialogOpen(false),
-              variant: "text",
-            },
-          ]}
-        >
-          <DialogContentText>{requirementText("coverage.coverage-cart.to-edit-your-coverage-you-will-be-sent")}</DialogContentText>
-        </AppModal>
+          message={requirementText("coverage.coverage-cart.to-edit-your-coverage-you-will-be-sent")}
+          confirmLabel={requirementText("coverage.coverage-cart.yes")}
+          cancelLabel={requirementText("coverage.dialog.dependent.cancel")}
+          onConfirm={() => {
+            setEditDialogOpen(false);
+            onEditCoverage();
+          }}
+        />
       )}
 
       {onDeleteCoverage && (
-        <AppModal
+        <RemoveCoverageDialog
           open={deleteTargetId !== null}
+          name={deleteTargetName}
+          variant="inline"
           onClose={() => setDeleteTargetId(null)}
-          maxWidth={480}
-          minHeight="auto"
-          title={requirementText("coverage.coverage-cart.remove-coverage")}
-          role="alertdialog"
-          actions={[
-            {
-              label: requirementText("coverage.coverage-cart.remove"),
-              onClick: () => {
-                if (deleteTargetId) onDeleteCoverage(deleteTargetId);
-                setDeleteTargetId(null);
-              },
-              variant: "contained",
-              color: "error",
-            },
-            {
-              label: requirementText("coverage.dialog.dependent.cancel"),
-              onClick: () => setDeleteTargetId(null),
-              variant: "text",
-            },
-          ]}
-        >
-          <DialogContentText>{requirementText("coverage.coverage-cart.are-you-sure-you-want-to-remove")}{" "}
-            <strong>{deleteTargetName}</strong>{requirementText("coverage.coverage-cart.from-your-selections")}</DialogContentText>
-        </AppModal>
+          onConfirm={() => {
+            if (deleteTargetId) onDeleteCoverage(deleteTargetId);
+            setDeleteTargetId(null);
+          }}
+        />
       )}
     </Stack>
   );

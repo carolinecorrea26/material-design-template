@@ -1,15 +1,14 @@
 import { coverages } from "../../config/coverages";
 import { resolveSiteCoverage } from "../../data";
 import {
-  getClientAliasForSite,
   getHostingAssociationForSite,
   resolveEffectiveBranding,
   resolveSiteFeatures,
   resolveSiteLicenseInfo,
-  siteEntities,
   type SiteId,
 } from "../../data";
 import { avmaClient } from "../../config/clients/avma";
+import { detachedSiteRepository } from "../../repositories/staticSiteAdapter";
 import type { ProductContentBlock } from "../../config/clients/types";
 import { getSiteDetailsPageOrder } from "../../config/resolvers";
 import { buildContent } from "../index";
@@ -611,7 +610,7 @@ function managedEntry(path: string, sourceOrder: number): CmsEntry {
 
 const managedPaths = new Set<string>();
 collectStringPaths(globalContent, "", managedPaths);
-siteEntities.forEach((site) => collectStringPaths(contentFor(site.id), "", managedPaths));
+detachedSiteRepository.siteEntities.forEach((site) => collectStringPaths(contentFor(site.id), "", managedPaths));
 
 const managedEntries = Array.from(managedPaths)
   .filter(isManagedPublicPath)
@@ -712,7 +711,7 @@ const externalEntries: CmsEntry[] = [
     "Document",
     "—",
     (siteId) => {
-      const clientAlias = getClientAliasForSite(siteId);
+      const clientAlias = detachedSiteRepository.getClientAliasForSite(siteId);
       if (clientAlias === "avma") {
         return "https://avmainsuranceservices.com/Downloads/AVMA/Applications/AVMA-SC-APP-LOAN-FORM.pdf";
       }
@@ -728,7 +727,7 @@ const externalEntries: CmsEntry[] = [
     "Document",
     "—",
     (siteId) =>
-      getClientAliasForSite(siteId) === "csea"
+      detachedSiteRepository.getClientAliasForSite(siteId) === "csea"
         ? "/client/csea/di-clerical.pdf"
         : "—",
     "coverage-commerce-coverageoptionspanel--page-variant",

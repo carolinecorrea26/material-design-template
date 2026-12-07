@@ -1,3 +1,5 @@
 {
-  "avma": "avmalifetrust"
+  "avma": { "key": "avmalifetrust", "sharedAssociationKey": true },
+  "ama-gi": { "key": "amagi" },
+  "waepa-gi": { "key": "waepagi" }
 }

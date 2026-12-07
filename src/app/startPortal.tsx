@@ -1,23 +1,23 @@
 import { installAnalyticsSpecifications } from '../analytics/effectiveTags';
 import { freshStartSource, withFreshStartCatalog } from '../domain/freshStartCatalog';
-import { compileApplicationSiteIdentities } from '../domain/requirementApplicationCatalog.mjs';
+import { compileEnrolledSiteIdentities } from '../domain/requirementApplicationCatalog.mjs';
 import { canonicalSiteKey } from '../domain/siteIdentity.mjs';
 import React from "react";
 import type { Root } from "react-dom/client";
 import { resolveSiteId } from "../data/activeSite";
 import { getPrototypeLibrary, installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolvePrototypeLibrary, validatePrototypeEnvelope } from "../domain/prototypeLibrary";
-import { prototypeCatalogData, PublishedCatalogMismatchError, readSharedCatalog } from '../persistence/sharedCatalog';
+import { prototypeCatalogData, PublishedCatalogMismatchError, type SharedCatalog } from '../persistence/sharedCatalog';
 import { mockRequest } from "../mock/client";
 import { portalDatabaseEnabled, portalPageInspection, portalRequest } from '../services/portalClient';
 import { applyTemplateEdits } from '../domain/templateEdits.mjs';
 import type { TemplateDraft } from '../services/templateEditor';
 import { openPortalDraft, resolvePortalDraft } from '../services/portalDrafts';
 
-export async function startPortal(root: Root) {
-  const catalog = await readSharedCatalog();
+export async function startPortal(root: Root, catalog: SharedCatalog & { revision: string }) {
   const data = prototypeCatalogData(catalog);
-  const identities = compileApplicationSiteIdentities(data, freshStartSource(), undefined, catalog.siteScope);
-  const sourceSite = resolveSiteId(identities.sites.filter(site => site.status === 'active' && !site.deletedAt).map(site => site.key));
+  const siteScope = catalog.siteScope?.map(canonicalSiteKey);
+  const identities = compileEnrolledSiteIdentities(data, freshStartSource(), siteScope);
+  const sourceSite = resolveSiteId(identities.sites.filter(site => site.status === 'active' && !site.deletedAt));
   const params = new URLSearchParams(window.location.search);
   const draftId = portalDatabaseEnabled ? params.get('portalDraft') : null;
   const templateDraftId = portalDatabaseEnabled ? params.get('templateDraft') : null;
@@ -50,7 +50,7 @@ export async function startPortal(root: Root) {
         action: 'preview', id: templateDraftId, site: sourceSite, expectedVersion: Number(params.get('draftVersion')),
       });
       if (draft.previewRevision !== catalog.revision) throw new PublishedCatalogMismatchError();
-      installPrototypeLibrary(resolvePrototypeLibrary(data, sourceSite, `draft:${draft.id}:${draft.version}`, applyTemplateEdits(freshStartSource(), draft.changes)));
+      installPrototypeLibrary(resolvePrototypeLibrary(identities, sourceSite, `draft:${draft.id}:${draft.version}`, applyTemplateEdits(freshStartSource(), draft.changes), siteScope));
     } catch (error) {
       root.render(`Draft preview unavailable. ${error instanceof Error ? error.message : ''}`);
       return;
@@ -71,9 +71,9 @@ export async function startPortal(root: Root) {
     if (params.has('site')) sessionStorage.removeItem('previewBuildSite');
     if (params.has('buildSite')) sessionStorage.setItem('previewBuildSite', params.get('buildSite')!);
     const siteKey = isAdmin ? sourceSite : canonicalSiteKey(params.get('buildSite') ?? sessionStorage.getItem('previewBuildSite') ?? sourceSite);
-    installPrototypeLibrary(validatePrototypeEnvelope(await mockRequest('/prototype/library', { siteKey }), siteKey));
+    installPrototypeLibrary(validatePrototypeEnvelope(await mockRequest('/prototype/library', { siteKey }), siteKey, siteScope));
   } else {
-    const compiled = withFreshStartCatalog(identities, sourceSite, catalog.siteScope);
+    const compiled = withFreshStartCatalog(identities, sourceSite, siteScope);
     installPrototypeLibrary(resolveCompiledPrototypeLibrary(compiled, sourceSite, catalog.revision));
   }
   const installed = getPrototypeLibrary();
@@ -102,8 +102,4 @@ export async function startPortal(root: Root) {
     </p>}
     <App />
   </React.StrictMode>);
-}
-
-export function startupFailureMessage(error: unknown) {
-  return error instanceof PublishedCatalogMismatchError ? error.message : undefined;
 }

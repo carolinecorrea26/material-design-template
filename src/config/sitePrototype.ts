@@ -8,6 +8,23 @@ export function getSitePrototypeUrl(siteId: SiteId, storedHomePath?: string): st
   return getSitePagePrototypeUrl(siteId, "home", storedHomePath);
 }
 
+/** Exit the current Site's preview before choosing another Site or the default. */
+export function preparePrototypeSiteSwitch(siteId?: SiteId): string {
+  const url = new URL(window.location.href);
+  for (const key of ['site', 'client', 'template', 'environment', 'buildSite', 'browserDraft', 'portalDraft', 'templateDraft', 'draftVersion', 'editorPreview', 'autofill']) {
+    url.searchParams.delete(key);
+  }
+  for (const key of ['activeSiteId', 'activeClientId', 'activeFormTemplate', 'previewBuildSite', 'siteBuilderBrowserPreview', 'prototypeReleaseEnvironment']) {
+    window.sessionStorage.removeItem(key);
+  }
+  if (siteId) {
+    const key = canonicalSiteKey(siteId);
+    url.searchParams.set('site', key);
+    window.sessionStorage.setItem('activeSiteId', key);
+  }
+  return url.href;
+}
+
 /** Full navigation boots the selected Site before the existing autofill initializer runs. */
 export function getSitePagePrototypeUrl(siteId: SiteId, pageId: PageId, storedPath?: string): string {
   const standalone = import.meta.env.VITE_STANDALONE_HTML;

@@ -1,7 +1,7 @@
 import { createSeedDatabase } from "../persistence/seed";
 import { effectiveSiteSnapshotTables } from "../repositories/portalDataRepository";
 import { normalizedSnapshotTables } from "../persistence/snapshot";
-import { getAnalyticsInventory } from "../analytics/inventory";
+import { getHistoricalAnalyticsInventory } from "./historicalAnalyticsInventory";
 import { expect, it } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -10,7 +10,7 @@ import { validateMigrationDatabase } from "./integrity";
 
 it("exports the reviewed JSON candidate separately from the compatibility fixture", () => {
   const db = createReviewedMigrationDatabase();
-  db.analyticsTags = getAnalyticsInventory();
+  db.analyticsTags = getHistoricalAnalyticsInventory();
   expect(validateMigrationDatabase(db)).toEqual([]);
   expect(db.coverageAmountPatterns.some(row => row.key.includes("reviewed-numeric"))).toBe(true);
   expect(db.configurationValues.some(row => row.key.includes("military-exclusion"))).toBe(true);

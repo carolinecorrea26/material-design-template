@@ -1,0 +1,1474 @@
+{
+  "formatVersion": 1,
+  "sites": {
+    "abe": {
+      "applicationPages": [
+        {
+          "key": "home",
+          "requirement": "required"
+        },
+        {
+          "key": "membership",
+          "requirement": "required"
+        },
+        {
+          "key": "eligibility",
+          "requirement": "required"
+        },
+        {
+          "key": "coverage",
+          "requirement": "required"
+        },
+        {
+          "key": "beneficiary",
+          "requirement": "optional"
+        },
+        {
+          "key": "contact",
+          "requirement": "required"
+        },
+        {
+          "key": "profile",
+          "requirement": "required"
+        },
+        {
+          "key": "review",
+          "requirement": "required"
+        },
+        {
+          "key": "health-si",
+          "requirement": "required"
+        },
+        {
+          "key": "health-tele",
+          "requirement": "required"
+        },
+        {
+          "key": "health-qd",
+          "requirement": "required"
+        },
+        {
+          "key": "health-di-supp",
+          "requirement": "required"
+        },
+        {
+          "key": "health-cir",
+          "requirement": "required"
+        },
+        {
+          "key": "payment",
+          "requirement": "optional"
+        },
+        {
+          "key": "docusign",
+          "requirement": "required"
+        },
+        {
+          "key": "receipt",
+          "requirement": "required"
+        }
+      ],
+      "association": "abe",
+      "fingerprints": {
+        "application": "2f32ef739a64fcce48a8f6ce7e4552a45558919fc69ef9455de36d32bf828933",
+        "configuration": "62684a77e77d00b201c7178018769f5df5bbe36284a1c4ac70206197c5b4f053",
+        "content": "405e96406ff0990eb518fe81c6046d88bb62bd8d9d9abd9685b152503b8651ef",
+        "coverage": "0f78297e51e769cee1c005e90087e6d448c0e789793bffbf5432c6992155e127",
+        "identity": "8be5f8adc17d9110464e784c8ab2c28208d48e7380d342bc7c1c70cb7d0efbe6"
+      },
+      "products": [
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "di-ltd",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "di-ltd-plus",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "di-mtd",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-10yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-20yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "li-50plus",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-add",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-term",
+          "riders": [
+            "cir"
+          ]
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "oo-professional",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "sh-critical-illness",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "sh-hospital-money",
+          "riders": []
+        }
+      ],
+      "template": "multi"
+    },
+    "ama": {
+      "applicationPages": [
+        {
+          "key": "home",
+          "requirement": "required"
+        },
+        {
+          "key": "membership",
+          "requirement": "required"
+        },
+        {
+          "key": "eligibility",
+          "requirement": "required"
+        },
+        {
+          "key": "coverage",
+          "requirement": "required"
+        },
+        {
+          "key": "beneficiary",
+          "requirement": "required"
+        },
+        {
+          "key": "contact",
+          "requirement": "required"
+        },
+        {
+          "key": "profile",
+          "requirement": "required"
+        },
+        {
+          "key": "review",
+          "requirement": "required"
+        },
+        {
+          "key": "health-si",
+          "requirement": "required"
+        },
+        {
+          "key": "health-tele",
+          "requirement": "required"
+        },
+        {
+          "key": "health-qd",
+          "requirement": "required"
+        },
+        {
+          "key": "health-di-supp",
+          "requirement": "required"
+        },
+        {
+          "key": "health-cir",
+          "requirement": "required"
+        },
+        {
+          "key": "payment",
+          "requirement": "required"
+        },
+        {
+          "key": "docusign",
+          "requirement": "required"
+        },
+        {
+          "key": "receipt",
+          "requirement": "required"
+        }
+      ],
+      "association": "ama",
+      "fingerprints": {
+        "application": "890eb33019939e76d3cd6760ea8d65e0c367443784b296c79c8c79f4b51e0b53",
+        "configuration": "810886fa8d7fd5e365b95d0e6c793ce9967922d3358d7e1921f075a68bba5623",
+        "content": "2297196d2f04a873e1778806db2802edcacd16363a8787fad4fa1c49325821a8",
+        "coverage": "06dab608667a040b252fb6a29c2b1f90623d6c1244f9bb631fae353803cae6a1",
+        "identity": "64cc18cafb7286e6d61054f90f0272097f1dcf1e7ec20fea04b239383570afcf"
+      },
+      "products": [
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-level-rated",
+          "riders": [
+            "true-own-specialty",
+            "cola",
+            "catastrophic"
+          ]
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-step-rated",
+          "riders": [
+            "true-own-specialty",
+            "cola",
+            "catastrophic"
+          ]
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-10yr",
+          "riders": [
+            "add",
+            "wop"
+          ]
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-15yr",
+          "riders": [
+            "add",
+            "wop"
+          ]
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-20yr",
+          "riders": [
+            "add",
+            "wop"
+          ]
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-preferred",
+          "riders": [
+            "add",
+            "wop"
+          ]
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-premier-accident",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "li-term",
+          "riders": [
+            "wop"
+          ]
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "oo-office-overhead",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "sh-hospital-income",
+          "riders": []
+        }
+      ],
+      "template": "multi"
+    },
+    "amagi": {
+      "applicationPages": [
+        {
+          "key": "home",
+          "requirement": "required"
+        },
+        {
+          "key": "membership",
+          "requirement": "required"
+        },
+        {
+          "key": "eligibility",
+          "requirement": "required"
+        },
+        {
+          "key": "coverage",
+          "requirement": "required"
+        },
+        {
+          "key": "beneficiary",
+          "requirement": "optional"
+        },
+        {
+          "key": "contact",
+          "requirement": "required"
+        },
+        {
+          "key": "profile",
+          "requirement": "required"
+        },
+        {
+          "key": "review",
+          "requirement": "required"
+        },
+        {
+          "key": "health-si",
+          "requirement": "required"
+        },
+        {
+          "key": "health-tele",
+          "requirement": "required"
+        },
+        {
+          "key": "health-qd",
+          "requirement": "required"
+        },
+        {
+          "key": "health-di-supp",
+          "requirement": "required"
+        },
+        {
+          "key": "health-cir",
+          "requirement": "required"
+        },
+        {
+          "key": "docusign",
+          "requirement": "required"
+        },
+        {
+          "key": "receipt",
+          "requirement": "required"
+        }
+      ],
+      "association": "ama",
+      "fingerprints": {
+        "application": "d3794407bd5025f04736b9b92c248746f4527c3aba428878b2b92929c547c57a",
+        "configuration": "f3302b6b982f2d3a245f0416de6b81517625227ab283c484b2b5cf69ccabb43d",
+        "content": "5436f4b5b36273965ac35c2d05e51635e6d4056c54c30822739047284ac92d4f",
+        "coverage": "56e40173e9e85e56044d2dcea60fc58b8fb667089cda5fbdc4af60b79bdfccde",
+        "identity": "963c5242d79ce07eebcbfdd493b880bbd94827ead561cf2b41b82797c8304075"
+      },
+      "products": [
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-short-term",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "li-term",
+          "riders": []
+        }
+      ],
+      "template": "single"
+    },
+    "asce": {
+      "applicationPages": [
+        {
+          "key": "home",
+          "requirement": "required"
+        },
+        {
+          "key": "membership",
+          "requirement": "required"
+        },
+        {
+          "key": "eligibility",
+          "requirement": "required"
+        },
+        {
+          "key": "coverage",
+          "requirement": "required"
+        },
+        {
+          "key": "beneficiary",
+          "requirement": "optional"
+        },
+        {
+          "key": "contact",
+          "requirement": "required"
+        },
+        {
+          "key": "profile",
+          "requirement": "required"
+        },
+        {
+          "key": "review",
+          "requirement": "required"
+        },
+        {
+          "key": "health-si",
+          "requirement": "required"
+        },
+        {
+          "key": "health-tele",
+          "requirement": "required"
+        },
+        {
+          "key": "health-qd",
+          "requirement": "required"
+        },
+        {
+          "key": "health-di-supp",
+          "requirement": "required"
+        },
+        {
+          "key": "health-cir",
+          "requirement": "required"
+        },
+        {
+          "key": "payment",
+          "requirement": "optional"
+        },
+        {
+          "key": "docusign",
+          "requirement": "required"
+        },
+        {
+          "key": "receipt",
+          "requirement": "required"
+        }
+      ],
+      "association": "asce",
+      "fingerprints": {
+        "application": "3356ffda5627894f7aaebaf30cc14a139b54087d424567687208779bbf338313",
+        "configuration": "a920391895adb6eb2d4ea8bea714a27429b30a862d001dbae624e62d51ab7713",
+        "content": "a7fe42598ae6e3e48449c323e03555ce2dacfc8529444acd508147a9edb06b0c",
+        "coverage": "b53b4f34de50dd98fbad46e364ec959eec2e9f567607d989cf8a8f6c49bcdc34",
+        "identity": "3b641be9e7e333bb110e2c475ab14705e5f259fde5ae371e99b8079ec0ec448c"
+      },
+      "products": [
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "di-ltd",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-10yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-20yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-add",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-term",
+          "riders": [
+            "cir"
+          ]
+        }
+      ],
+      "template": "multi"
+    },
+    "avmalifetrust": {
+      "applicationPages": [
+        {
+          "key": "home",
+          "requirement": "required"
+        },
+        {
+          "key": "membership",
+          "requirement": "required"
+        },
+        {
+          "key": "eligibility",
+          "requirement": "required"
+        },
+        {
+          "key": "coverage",
+          "requirement": "required"
+        },
+        {
+          "key": "beneficiary",
+          "requirement": "required"
+        },
+        {
+          "key": "contact",
+          "requirement": "required"
+        },
+        {
+          "key": "profile",
+          "requirement": "required"
+        },
+        {
+          "key": "review",
+          "requirement": "required"
+        },
+        {
+          "key": "health-si",
+          "requirement": "required"
+        },
+        {
+          "key": "health-tele",
+          "requirement": "required"
+        },
+        {
+          "key": "health-qd",
+          "requirement": "required"
+        },
+        {
+          "key": "health-di-supp",
+          "requirement": "required"
+        },
+        {
+          "key": "health-cir",
+          "requirement": "required"
+        },
+        {
+          "key": "payment",
+          "requirement": "required"
+        },
+        {
+          "key": "docusign",
+          "requirement": "required"
+        },
+        {
+          "key": "receipt",
+          "requirement": "required"
+        }
+      ],
+      "association": "avma",
+      "fingerprints": {
+        "application": "eb548f32fb9245493993aa1bfdf5f485e6c3d096aa54615e5bdbb3229a986acf",
+        "configuration": "3651478a8462e09c0ebafac9403d7775b8ba104a9b7a3b4dfb6d7b5f7a86dc43",
+        "content": "26fe364a393874748b3979fe957ffa7b226952aeb66794471bd5bce231262f86",
+        "coverage": "5c96759fd58e6a86e5dd9a61718d4ed1b4bfc9ca9640db00229a3107c52a7d13",
+        "identity": "173020f8a1f687f66f1b9582ae0820468ca214862a8357bc430c541cca30f232"
+      },
+      "products": [
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "di-ltd",
+          "riders": [
+            "fpo"
+          ]
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-ltd-plus",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-short-term",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-10yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-20yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "li-50plus",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "li-add",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-group-term",
+          "riders": [
+            "cir"
+          ]
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "oo-professional",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "sh-critical-illness",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "sh-hospital-income",
+          "riders": []
+        }
+      ],
+      "template": "multi"
+    },
+    "avmalifetrustgrad": {
+      "applicationPages": [
+        {
+          "key": "home",
+          "requirement": "required"
+        },
+        {
+          "key": "membership",
+          "requirement": "required"
+        },
+        {
+          "key": "eligibility",
+          "requirement": "required"
+        },
+        {
+          "key": "coverage",
+          "requirement": "required"
+        },
+        {
+          "key": "beneficiary",
+          "requirement": "optional"
+        },
+        {
+          "key": "contact",
+          "requirement": "required"
+        },
+        {
+          "key": "profile",
+          "requirement": "required"
+        },
+        {
+          "key": "review",
+          "requirement": "required"
+        },
+        {
+          "key": "health-si",
+          "requirement": "required"
+        },
+        {
+          "key": "health-tele",
+          "requirement": "required"
+        },
+        {
+          "key": "health-qd",
+          "requirement": "required"
+        },
+        {
+          "key": "health-di-supp",
+          "requirement": "required"
+        },
+        {
+          "key": "health-cir",
+          "requirement": "required"
+        },
+        {
+          "key": "payment",
+          "requirement": "optional"
+        },
+        {
+          "key": "docusign",
+          "requirement": "required"
+        },
+        {
+          "key": "receipt",
+          "requirement": "required"
+        }
+      ],
+      "association": "avma",
+      "fingerprints": {
+        "application": "8c482d3d3961549425c3da29bbaaaf450000448788d255b4a272497b2e8c65a9",
+        "configuration": "47f89e50f12d19f54413f88ea610b2d804716fe0fe3047b21d54dd1fc0b42e4d",
+        "content": "c9ae1f579f7fa86fb9cd009b541199f8885da6423ff5241981fdf5738650fc6c",
+        "coverage": "920aed7d16436bec68929b5e7857c26aa22a614ce45a6bafb12bd647e493dcd6",
+        "identity": "f572bccdf309217960b1aeaa189df19939e30836a68e141fcf09acccaeb22b13"
+      },
+      "products": [
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "di-ltd",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-ltd-plus",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-short-term",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-10yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-20yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "li-add",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-group-term",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "oo-professional",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "sh-critical-illness",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "sh-hospital-income",
+          "riders": []
+        }
+      ],
+      "template": "multi"
+    },
+    "csea": {
+      "applicationPages": [
+        {
+          "key": "home",
+          "requirement": "required"
+        },
+        {
+          "key": "membership",
+          "requirement": "required"
+        },
+        {
+          "key": "eligibility",
+          "requirement": "required"
+        },
+        {
+          "key": "coverage",
+          "requirement": "required"
+        },
+        {
+          "key": "beneficiary",
+          "requirement": "required"
+        },
+        {
+          "key": "contact",
+          "requirement": "required"
+        },
+        {
+          "key": "profile",
+          "requirement": "required"
+        },
+        {
+          "key": "review",
+          "requirement": "required"
+        },
+        {
+          "key": "health-si",
+          "requirement": "required"
+        },
+        {
+          "key": "health-tele",
+          "requirement": "required"
+        },
+        {
+          "key": "health-qd",
+          "requirement": "required"
+        },
+        {
+          "key": "health-di-supp",
+          "requirement": "required"
+        },
+        {
+          "key": "health-cir",
+          "requirement": "required"
+        },
+        {
+          "key": "docusign",
+          "requirement": "required"
+        },
+        {
+          "key": "receipt",
+          "requirement": "required"
+        }
+      ],
+      "association": "csea",
+      "fingerprints": {
+        "application": "7c81fe4ccfa16caa5a1dee80ef5d25459fdd0fa920f7603be6bad3a5ff150a61",
+        "configuration": "9132eac0f1af177ca7ab30e75621d80d9090df78649b07a88cd5a796f4796ed1",
+        "content": "1a8f27bcdbb6c1fe8b3597c486fe4d252895e423c7a367f046bd27d67a9a62a6",
+        "coverage": "fbec532761e08e159afea80c9c1119715b9b1bcd4fd95aacb0e79f9e6b665247",
+        "identity": "d89563a2beb3d95a4953681fea756de1c1764b68070a3f46776c1d615cd6db1b"
+      },
+      "products": [
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-ltd",
+          "riders": [
+            "csea.spouse-accident",
+            "csea.child-outpatient"
+          ]
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "li-add",
+          "riders": []
+        }
+      ],
+      "template": "single"
+    },
+    "isitrust": {
+      "applicationPages": [
+        {
+          "key": "home",
+          "requirement": "required"
+        },
+        {
+          "key": "membership",
+          "requirement": "required"
+        },
+        {
+          "key": "eligibility",
+          "requirement": "required"
+        },
+        {
+          "key": "coverage",
+          "requirement": "required"
+        },
+        {
+          "key": "beneficiary",
+          "requirement": "required"
+        },
+        {
+          "key": "contact",
+          "requirement": "required"
+        },
+        {
+          "key": "profile",
+          "requirement": "required"
+        },
+        {
+          "key": "review",
+          "requirement": "required"
+        },
+        {
+          "key": "health-si",
+          "requirement": "required"
+        },
+        {
+          "key": "health-tele",
+          "requirement": "required"
+        },
+        {
+          "key": "health-qd",
+          "requirement": "required"
+        },
+        {
+          "key": "health-di-supp",
+          "requirement": "required"
+        },
+        {
+          "key": "health-cir",
+          "requirement": "required"
+        },
+        {
+          "key": "payment",
+          "requirement": "required"
+        },
+        {
+          "key": "docusign",
+          "requirement": "required"
+        },
+        {
+          "key": "receipt",
+          "requirement": "required"
+        }
+      ],
+      "association": "isitrust",
+      "fingerprints": {
+        "application": "3978c13a5c5352587bfae2c0347bbb19d66897c86632af7b3c2526d07e37bbc9",
+        "configuration": "af2fc29e22c891da7bb1b3ddf02caca4e394c50febe2e69cb7ec55b379838d70",
+        "content": "ddc62cc3a3baba735a26ed70fdde9dfaf3eead3ab2a041fe3b8c79fd38de228b",
+        "coverage": "638e7bedb1fa59e9ee2a983b7f20a1814f1e11b67ec9ed388528a8d97ea5766b",
+        "identity": "51aa2b399c7f076794e21f5d8aa90e15d3928eb1f0389daa5a123bcb9b3f5af3"
+      },
+      "products": [
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-ltd",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-short-term",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-10yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-20yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "li-50plus",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-add",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-group-term",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "oo-professional",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "sh-critical-illness",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "sh-hospital-income",
+          "riders": []
+        }
+      ],
+      "template": "multi"
+    },
+    "nso": {
+      "applicationPages": [
+        {
+          "key": "home",
+          "requirement": "required"
+        },
+        {
+          "key": "membership",
+          "requirement": "required"
+        },
+        {
+          "key": "eligibility",
+          "requirement": "required"
+        },
+        {
+          "key": "coverage",
+          "requirement": "required"
+        },
+        {
+          "key": "beneficiary",
+          "requirement": "required"
+        },
+        {
+          "key": "contact",
+          "requirement": "required"
+        },
+        {
+          "key": "profile",
+          "requirement": "required"
+        },
+        {
+          "key": "review",
+          "requirement": "required"
+        },
+        {
+          "key": "health-si",
+          "requirement": "required"
+        },
+        {
+          "key": "health-tele",
+          "requirement": "required"
+        },
+        {
+          "key": "health-qd",
+          "requirement": "required"
+        },
+        {
+          "key": "health-di-supp",
+          "requirement": "required"
+        },
+        {
+          "key": "health-cir",
+          "requirement": "required"
+        },
+        {
+          "key": "payment",
+          "requirement": "required"
+        },
+        {
+          "key": "docusign",
+          "requirement": "required"
+        },
+        {
+          "key": "receipt",
+          "requirement": "required"
+        }
+      ],
+      "association": "nso",
+      "fingerprints": {
+        "application": "0068d6c814c98bacb42c6263e4c8fc7860d5ec387af23f46be534b8c80a3e144",
+        "configuration": "76aa2c090a5dbcdd28df090a7651d019cc23e83f8d5c66c68f967cfdd2d1d611",
+        "content": "378dba6085fe9f55ecba0454c7edaf7fbf5d8c11c8ff93501be6a639e4ee940d",
+        "coverage": "f353de76960f9d26d49e294c7e56a58b312f67c916cd46fe156e844480db6e66",
+        "identity": "65764a56c67f33611bdcd784cb87c771cf20b7c28e2afe89e589ab4451de1fb0"
+      },
+      "products": [
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-ltd",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-10yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-20yr",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "li-50plus",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-add",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "id": "li-term",
+          "riders": []
+        }
+      ],
+      "template": "multi"
+    },
+    "waepa": {
+      "applicationPages": [
+        {
+          "key": "home",
+          "requirement": "required"
+        },
+        {
+          "key": "membership",
+          "requirement": "required"
+        },
+        {
+          "key": "eligibility",
+          "requirement": "required"
+        },
+        {
+          "key": "coverage",
+          "requirement": "required"
+        },
+        {
+          "key": "beneficiary",
+          "requirement": "optional"
+        },
+        {
+          "key": "contact",
+          "requirement": "required"
+        },
+        {
+          "key": "profile",
+          "requirement": "required"
+        },
+        {
+          "key": "review",
+          "requirement": "required"
+        },
+        {
+          "key": "health-si",
+          "requirement": "required"
+        },
+        {
+          "key": "health-tele",
+          "requirement": "required"
+        },
+        {
+          "key": "health-qd",
+          "requirement": "required"
+        },
+        {
+          "key": "health-di-supp",
+          "requirement": "required"
+        },
+        {
+          "key": "health-cir",
+          "requirement": "required"
+        },
+        {
+          "key": "payment",
+          "requirement": "required"
+        },
+        {
+          "key": "docusign",
+          "requirement": "required"
+        },
+        {
+          "key": "receipt",
+          "requirement": "required"
+        }
+      ],
+      "association": "waepa",
+      "fingerprints": {
+        "application": "e017df36fcbae3ffc80a9b744b083a5f80bbf0e62c5478962a4cc58d37e945b2",
+        "configuration": "75a211ca4c3a94be1385a72db7f372b0039303419ea6e9f22ecb7839f902d140",
+        "content": "da844caa3e108619a247d2ecbe67a31317f1eb3f6e96c9d899b953921198fa67",
+        "coverage": "b10f2ee6a6895af29cd9e7d7b81d7fffe2d852fce444924e2c53122b69c7b189",
+        "identity": "f1be6998f6d8bd301a58223fd0e98f01a7bca89234471c9fe51975a80a402efe"
+      },
+      "products": [
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "di-short-term",
+          "riders": []
+        },
+        {
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "id": "li-group-term",
+          "riders": [
+            "cir",
+            "abi"
+          ]
+        }
+      ],
+      "template": "multi"
+    },
+    "waepagi": {
+      "applicationPages": [
+        {
+          "key": "home",
+          "requirement": "required"
+        },
+        {
+          "key": "membership",
+          "requirement": "required"
+        },
+        {
+          "key": "eligibility",
+          "requirement": "required"
+        },
+        {
+          "key": "coverage",
+          "requirement": "required"
+        },
+        {
+          "key": "beneficiary",
+          "requirement": "required"
+        },
+        {
+          "key": "contact",
+          "requirement": "required"
+        },
+        {
+          "key": "profile",
+          "requirement": "required"
+        },
+        {
+          "key": "review",
+          "requirement": "required"
+        },
+        {
+          "key": "health-si",
+          "requirement": "required"
+        },
+        {
+          "key": "health-tele",
+          "requirement": "required"
+        },
+        {
+          "key": "health-qd",
+          "requirement": "required"
+        },
+        {
+          "key": "health-di-supp",
+          "requirement": "required"
+        },
+        {
+          "key": "health-cir",
+          "requirement": "required"
+        },
+        {
+          "key": "payment",
+          "requirement": "required"
+        },
+        {
+          "key": "docusign",
+          "requirement": "required"
+        },
+        {
+          "key": "receipt",
+          "requirement": "required"
+        }
+      ],
+      "association": "waepa",
+      "fingerprints": {
+        "application": "e54727fc2f22edb8f292ee85fc7325d3c69f915f9892cafd20216d528f814979",
+        "configuration": "a524adb15d5d274b78f5be52cc7ac046c603ffc16527588b9af7c11562616a82",
+        "content": "00c8c7c9bfb46c6da5b9f46629074beea879231ea1be0b914fe6658e8080a547",
+        "coverage": "9bcbb1720c0b4199fd5b4b89d01a9f8fec64599cce80c253bb40538578c86842",
+        "identity": "4d2dc50adf91d6f96e42909dfcf86ba50e30aaf4d4ea96cfb347d8b9fd5cbb5e"
+      },
+      "products": [
+        {
+          "applicants": [
+            "member"
+          ],
+          "id": "li-group-term",
+          "riders": []
+        }
+      ],
+      "template": "single"
+    }
+  }
+}

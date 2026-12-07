@@ -20,6 +20,7 @@ import { generateFormDataUpToPage } from "../dev/utils/generateFormData";
 import type { PageId } from "../types";
 import type { AssociationId } from "../data/model";
 import { resolveSiteId } from "../data/activeSite";
+import { clearSiteSessionStorage, readSiteSessionStorage } from '../data/siteSessionStorage';
 import { resolveActiveAssociationFromApplication } from "../data/activeAssociation";
 import { createApplicantSaveClient, forgetAdvisorRecoveryLookup, forgetResumeSession, forgetSavedApplication, readSavedApplication, rememberSavedApplication, type ApplicationSavePage, type RecoveredApplication, type SavedApplication } from '../services/applicantSaveService';
 import { Alert } from '@mui/material';
@@ -85,21 +86,22 @@ export function normalizeChildValues<T extends Record<string, unknown>>(values: 
 }
 
 function loadStoredValues(): ApplicationFormValues {
-  const storageKey = applicationStorageKey(resolveSiteId());
+  const siteKey = resolveSiteId();
+  const storageKey = applicationStorageKey(siteKey);
   // Historical unscoped values cannot safely be assigned to a household or Site.
-  const storedValues = window.sessionStorage.getItem(storageKey);
+  const storedValues = readSiteSessionStorage(applicationStorageKey, siteKey);
   let parsedValues: ApplicationFormValues = {};
 
   if (storedValues) {
     try {
       parsedValues = JSON.parse(storedValues) as ApplicationFormValues;
     } catch {
-      window.sessionStorage.removeItem(storageKey);
+      clearSiteSessionStorage(applicationStorageKey, siteKey);
       parsedValues = {};
     }
   }
 
-  const entryParams = new URLSearchParams(window.location.search), siteKey = resolveSiteId();
+  const entryParams = new URLSearchParams(window.location.search);
   if (coverageCategoryParameter(entryParams) !== null || entryParams.has("prods")) {
     activeFeaturedProduct(siteKey); activeFirstCoverageCategory(siteKey); activeCoverageCategoryRestriction(siteKey); activeCoverageProductRestriction(siteKey);
   } else {
@@ -181,7 +183,7 @@ export function ApplicationFormProvider({
     setActiveAssociationId(
       resolveActiveAssociationFromApplication(resolveSiteId()).association?.id ?? null,
     );
-    window.sessionStorage.removeItem(applicationStorageKey(siteKey));
+    clearSiteSessionStorage(applicationStorageKey, siteKey);
     forgetSavedApplication(siteKey);
     forgetResumeSession(siteKey);
     forgetAdvisorRecoveryLookup(siteKey);

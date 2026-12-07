@@ -36,6 +36,7 @@ export default function LibraryDraftEditor({ draft, browserDraft = false, onSave
   const [importNote, setImportNote] = useState("");
   const [tableUrl, setTableUrl] = useState("");
   const { draft: current, prototype } = working;
+  const requiresResave = !!current.mockTransport?.requiresResave;
   const site = prototype.site;
   const page = site.configuration.pages.find(p => p.key === pageKey);
   const fields = page?.fields.filter(f => f.included) ?? [];
@@ -72,6 +73,7 @@ export default function LibraryDraftEditor({ draft, browserDraft = false, onSave
   return <Stack spacing={2}>
     <Typography variant="h6">{site.name.value} · Library prototype configuration</Typography>
     <Alert severity="info">{browserDraft ? 'Save your edits, then open View coverage or View site to review the saved draft.' : 'Save your edits to update this Site’s working draft. Open View coverage or View site to review the saved revision.'}</Alert>
+    {requiresResave && <Alert severity="info">Save this draft with its current Site identity before running a new review.</Alert>}
     {saved && <Alert severity="success">Draft saved. Reload the matching prototype to apply this revision.</Alert>}
     {error && <Alert severity="error">{error}</Alert>}
     <Tabs value={mode} onChange={(_, value) => { setMode(value); onViewChange?.(value); }} aria-label="Site build workflow"><Tab value="configure" label="Build / Library editing" /><Tab value="review" label={browserDraft ? "Site review" : "Site review / Launch"} /></Tabs>
@@ -79,7 +81,7 @@ export default function LibraryDraftEditor({ draft, browserDraft = false, onSave
       {mode === 'configure' && area === 'pages' && <TextField select label="Page" value={pageKey} onChange={e => setPageKey(e.target.value)} sx={{ minWidth: 220 }}>
         {site.configuration.pages.filter(p => current.data.pages.find(row => row.key === p.key)?.definition.type !== 'internal').map(p => <MenuItem key={p.key} value={p.key}>{current.data.pages.find(row => row.key === p.key)?.definition.displayName ?? p.key}</MenuItem>)}
       </TextField>}
-      <Button disabled={saving || !dirty} variant="contained" onClick={() => void save()}>{saving ? 'Saving draft…' : 'Save draft'}</Button>
+      <Button disabled={saving || (!dirty && !requiresResave)} variant="contained" onClick={() => void save()}>{saving ? 'Saving draft…' : 'Save draft'}</Button>
     </Stack>
     {mode === 'configure' && <Stack spacing={2} inert={saving || undefined}>
       <Tabs value={area} onChange={(_, value) => setArea(value)} aria-label="Site configuration" variant="scrollable">
@@ -139,6 +141,6 @@ export default function LibraryDraftEditor({ draft, browserDraft = false, onSave
       </>}
     </Stack>}
     {mode === 'review' && browserDraft && <Typography>Open View coverage or View site in the Sites in progress table to review the saved draft.</Typography>}
-    {mode === 'review' && !browserDraft && import.meta.env.VITE_MOCK_PLATFORM_ENABLED && <SiteBuildReview key={`${current.siteKey}-${current.editVersion}`} draft={current} dirty={dirty} />}
+    {mode === 'review' && !browserDraft && import.meta.env.VITE_MOCK_PLATFORM_ENABLED && <SiteBuildReview key={`${current.siteKey}-${current.mockTransport?.version}-${current.editVersion}`} draft={current} dirty={dirty || requiresResave} />}
   </Stack>;
 }

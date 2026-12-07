@@ -1,6 +1,7 @@
 import libraryLabels from '../../../requirements/global/admin/library.json';
-import { resolveCompiledPrototypeLibrary } from '../../domain/prototypeLibrary';
-import { resolveSiteSupportContact } from '../../data/siteSupport';
+import { resolveCompiledEffectiveSite } from '../../domain/effectiveSite';
+import { projectSiteConfiguration, resolveSiteAdministrator } from '../../domain/siteRequirements';
+import { projectSiteSupportContact } from '../../domain/configuration';
 import { compileLibraryCatalog, type LibraryCatalog } from '../../services/libraryCatalogService';
 import { humanize, readableValue } from '../../pages/admin/library/libraryRecordColumns';
 import BrowseTable, { type BrowseColumn } from './BrowseTable';
@@ -14,8 +15,9 @@ const display = (value: unknown): string => {
 
 function EmailConfigurationTable({ catalog, siteId }: { catalog: LibraryCatalog; siteId?: string }) {
   const { data } = compileLibraryCatalog(catalog, siteId ?? 'all');
-  const library = siteId ? resolveCompiledPrototypeLibrary(data, siteId, catalog.revision) : null;
-  const contact = library ? resolveSiteSupportContact(library.site.siteKey, library) : null;
+  const configuration = siteId ? projectSiteConfiguration(data, resolveCompiledEffectiveSite(data, siteId)) : null;
+  const contact = configuration && projectSiteSupportContact(configuration.client, configuration.clientIdentity,
+    resolveSiteAdministrator(data, configuration.clientIdentity.organizationId).tpa);
   const effectiveValues = contact && {
     hideContactBox: contact.hideInEmail,
     supportOverride: { phone: contact.phone, email: contact.email, website: contact.website },

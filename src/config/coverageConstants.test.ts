@@ -9,7 +9,7 @@ describe("Site-keyed coverage constants", () => {
     expect(getMaxAggregateNotes("LI", "waepa")?.member).toBe(
       "The maximum available for a member is $2,000,000.",
     );
-    expect(getMaxAggregateNotes("LI", "waepa-gi")?.member).not.toBe(
+    expect(getMaxAggregateNotes("LI", "waepagi")?.member).not.toBe(
       "The maximum available for a member is $2,000,000.",
     );
   });

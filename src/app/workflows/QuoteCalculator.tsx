@@ -7,7 +7,7 @@ import { activeFirstCoverageCategory, activeFeaturedProduct } from "../../config
 import { coverageLinkUnavailableMessage } from "../../content/interactionLabels";
 import { fieldValidationChecks } from "../../utils/fieldValidation";
 import { getSurfaceFields, getSurfaceField } from "../../config/fields/storedSurfaces";
-import { getPrototypeLibrary } from "../../domain/prototypeLibrary";
+import { getPrototypeLibrary, type PrototypeLibrary } from "../../domain/prototypeLibrary";
 import { usePrototypeRates } from "../usePrototypeRates";
 import { getQuoteRequirements } from "../../config/fields/homeQuoteFields";
 import { useForm, useWatch } from "react-hook-form";
@@ -39,7 +39,8 @@ import RateFrequencyControl from "../../components/coverage/RateFrequencyControl
 import EligibilityFields, {
   type EligibilityValues,
   validateEligibility,
-} from "../sections/ConfiguredEligibilityFields";
+} from "../../components/forms/EligibilityFields";
+import { quoteEligibilityPresentation } from "./quoteEligibilityPresentation";
 import EstimatorProductCard from "../sections/ConfiguredEstimatorProductCard";
 import EmptyState from "../../components/feedback/EmptyState";
 import TotalCostSummary, {
@@ -63,7 +64,7 @@ import type { EstimatedRateFrequency } from "../../config/clients/types";
 import { getPagePath } from "../../config/pages";
 import { sectionLabels } from "../../config/pageSections";
 import FieldGrid from '../../components/layout/FieldGrid';
-import { useApplicationForm } from "../ApplicationFormContext";
+import { useApplicationForm, type ApplicationFormValues } from "../ApplicationFormContext";
 import { useStartApplication } from "../useStartApplication";
 import {
   executeQuoteApplyTransition,
@@ -77,6 +78,7 @@ import { quoteFollowUps } from "./quoteFollowUps";
 
 type EstimateGender = "male" | "female" | "";
 type EstimateYesNo = "yes" | "no" | "";
+const emptyPreviewAnswers: ApplicationFormValues = {};
 
 const INLINE_STEP_COPY = [
   {
@@ -105,6 +107,7 @@ type QuoteCalculatorProps = {
   open: boolean;
   onClose: () => void;
   title?: string;
+  previewLibrary?: PrototypeLibrary;
   /** Keep the existing drawer by default; homepage variants can render the
    * same calculator state and business logic directly in the page. */
   displayMode?: "drawer" | "inline";
@@ -129,18 +132,27 @@ export default function QuoteCalculator({
   collectEligibility = false,
   initialEligibility,
   displayMode = "drawer",
+  previewLibrary,
 }: QuoteCalculatorProps) {
   const navigate = useNavigate();
-  const { values, setPageValues } = useApplicationForm();
+  const application = useApplicationForm();
+  const values = previewLibrary ? emptyPreviewAnswers : application.values;
   const startApplication = useStartApplication();
-  const activeClient = useMemo(() => getActiveClient(), []);
-  const coverages = useMemo(() => getActiveClientCoverages(), []);
+  const library = previewLibrary ?? getPrototypeLibrary();
+  const quoteOptions = { purpose: 'quote' as const, library: previewLibrary };
+  const activeClient = useMemo(() => previewLibrary?.client ?? getActiveClient(), [previewLibrary]);
+  const coverages = useMemo(() => previewLibrary?.products ?? getActiveClientCoverages(), [previewLibrary]);
+  const ordered = useMemo(() => {
+    if (previewLibrary) return orderCoveragePresentation(coverages, activeClient.coverages);
+    const siteKey = resolveSiteId();
+    return orderCoveragePresentation(coverages, activeClient.coverages, activeFeaturedProduct(siteKey), activeFirstCoverageCategory(siteKey));
+  }, [coverages, activeClient, previewLibrary]);
   const availableCategories = useMemo(
     () =>
-      orderCoveragePresentation(coverages, activeClient.coverages, activeFeaturedProduct(resolveSiteId()), activeFirstCoverageCategory(resolveSiteId())).categories.map(id => getCoverageCategories(activeClient.coverages.categoryNames).find(category => category.id === id)!).filter((category) =>
+      ordered.categories.map(id => getCoverageCategories(activeClient.coverages.categoryNames).find(category => category.id === id)!).filter((category) =>
         coverages.some((coverage) => coverage.categoryId === category.id),
       ),
-    [coverages, activeClient],
+    [ordered, coverages, activeClient],
   );
   const singleAvailableCategory =
     availableCategories.length === 1 ? availableCategories[0] : null;
@@ -151,6 +163,7 @@ export default function QuoteCalculator({
     rateDisplayConfig?.defaultFrequency ?? "monthly";
   const [rateFrequency, setRateFrequency] =
     useState<EstimatedRateFrequency>(defaultRateFrequency);
+  const eligibilityPresentation = quoteEligibilityPresentation(library);
 
   // ── Eligibility fields (only shown when collectEligibility=true) ──────────
   const [eligibilityValues, setEligibilityValues] = useState<EligibilityValues>(
@@ -170,8 +183,10 @@ export default function QuoteCalculator({
     CoverageCategoryId[]
   >(() => (singleAvailableCategory ? [singleAvailableCategory.id] : []));
 
-  const requirements = getQuoteRequirements(activeClient, selectedCategories);
-  const allQuoteFields = getPrototypeLibrary() ? getSurfaceFields('quoteInputs') : withRequirementFields(getSurfaceFields('quoteInputs'), { component: "quote-calculator" }, resolveSiteId(), quoteFollowUps);
+  const requirements = getQuoteRequirements(activeClient, selectedCategories, library);
+  const allQuoteFields = library ? getSurfaceFields('quoteInputs', library) : withRequirementFields(getSurfaceFields('quoteInputs'), { component: "quote-calculator" }, resolveSiteId(), quoteFollowUps);
+  const categoryField = getSurfaceField('quoteInputs', 'quote-categories', library);
+  const frequencyField = getSurfaceField('quoteInputs', 'quote-rate-frequency', library);
   const quoteInputForm = useForm<Record<string, string | boolean | string[]>>({ defaultValues: Object.fromEntries(
     allQuoteFields.map(field => {
       const value = values[field.id];
@@ -179,7 +194,7 @@ export default function QuoteCalculator({
     }),
   ) });
   const inputValues = useWatch({ control: quoteInputForm.control });
-  const showTobaccoFollowUps = evaluateConditionDefinition("condition-member-smoker", { ...values, smoker: inputValues.smoker ?? "" });
+  const showTobaccoFollowUps = evaluateConditionDefinition("condition-member-smoker", { ...values, smoker: inputValues.smoker ?? "" }, [], library);
   const neededRoles = new Set([
     ...(requirements.needsGender ? ['gender'] : []), ...(requirements.needsSmoker ? ['smoker'] : []),
     ...(showTobaccoFollowUps && requirements.needsTobaccoLastUsed ? ['tobacco-last-used'] : []),
@@ -226,9 +241,8 @@ export default function QuoteCalculator({
 
   const categoryProducts = useMemo(
     () =>
-      orderCoveragePresentation(coverages, activeClient.coverages, activeFeaturedProduct(resolveSiteId()), activeFirstCoverageCategory(resolveSiteId())).products
-        .filter((c) => selectedCategories.includes(c.categoryId)),
-    [coverages, selectedCategories, activeClient],
+      ordered.products.filter((c) => selectedCategories.includes(c.categoryId)),
+    [ordered, selectedCategories],
   );
 
   const activeInputValues = Object.fromEntries(quoteInputFields.map(field => [field.id, inputValues[field.id]]));
@@ -240,10 +254,10 @@ export default function QuoteCalculator({
   const quoteRiderElections = reconcileApplicationRiders(
     categoryProducts.map(product => ({ ...product, riders: quoteRiders(product) })),
     { ...quoteFacts, dependents: [], coverageRiders: riderChoices, coverageRiderAmounts: riderAmountChoices },
-    { purpose: "quote" },
+    quoteOptions,
   );
   const quoteValues = { ...quoteFacts, ...quoteRiderElections, coverageSelections: categoryProducts.filter(product => (productApplicants[product.id] ?? []).length > 0).map(product => product.id) };
-  const quoteBehavior = (product: CoverageDefinition, applicant: CoverageApplicantId = "member") => resolveApplicationCoverage(product, applicant, quoteValues, coverages, { purpose: "quote" });
+  const quoteBehavior = (product: CoverageDefinition, applicant: CoverageApplicantId = "member") => resolveApplicationCoverage(product, applicant, quoteValues, coverages, quoteOptions);
 
   const workThresholds = categoryProducts.map(product => product.requirements?.eligibility?.find(rule => rule.applicantType === "member")?.minimumWorkHoursPerWeek);
   const minimumWorkHours = Math.min(...workThresholds.map(hours => hours ?? Infinity));
@@ -336,7 +350,7 @@ export default function QuoteCalculator({
     if (inlineStep === 0) {
       setEligibilityAttempted(true);
       const { eligibilityError: newEligibilityError, isValid } =
-        validateEligibility(eligibilityValues);
+        validateEligibility(eligibilityValues, eligibilityPresentation);
       setEligibilityError(newEligibilityError);
       if (!isValid) return;
       setInlineStep(1);
@@ -415,7 +429,7 @@ export default function QuoteCalculator({
     }
   }
 
-  const prototypeRates = usePrototypeRates((showProducts ? categoryProducts : []).flatMap(p => (quoteBehavior(p).eligibility === "ineligible" ? [] : ["member" as CoverageApplicantId]).map(applicant => ({ productKey: p.id, applicant, amount: amountsByKey[`${p.id}:${applicant}`] ?? 0 }))), { ...quoteValues, gender, smoker, ...quoteRiderElections }, rateFrequency, 'quote-tool');
+  const prototypeRates = usePrototypeRates((showProducts ? categoryProducts : []).flatMap(p => (quoteBehavior(p).eligibility === "ineligible" ? [] : ["member" as CoverageApplicantId]).map(applicant => ({ productKey: p.id, applicant, amount: amountsByKey[`${p.id}:${applicant}`] ?? 0 }))), { ...quoteValues, gender, smoker, ...quoteRiderElections }, rateFrequency, 'quote-tool', previewLibrary);
 
   function getApplicantPremium(
     product: CoverageDefinition,
@@ -466,6 +480,7 @@ export default function QuoteCalculator({
   }, [selectedProducts, productApplicants, amountsByKey, riderChoices, riderAmountChoices, rateFrequency, calculatingRates, prototypeRates]);
 
   async function handleApply() {
+    if (previewLibrary) return;
     setFieldsAttempted(true);
     setApplyError("");
     if (!isFieldsValid) {
@@ -481,7 +496,7 @@ export default function QuoteCalculator({
     if (collectEligibility) {
       setEligibilityAttempted(true);
       const { eligibilityError: newEligibilityError, isValid } =
-        validateEligibility(eligibilityValues);
+        validateEligibility(eligibilityValues, eligibilityPresentation);
       setEligibilityError(newEligibilityError);
       if (!isValid) return;
     }
@@ -522,7 +537,7 @@ export default function QuoteCalculator({
       }),
     );
     startApplication();
-    setPageValues(applicationValues);
+    application.setPageValues(applicationValues);
 
     onClose();
     navigate(getPagePath("membership"));
@@ -561,6 +576,7 @@ export default function QuoteCalculator({
         {collectEligibility &&
           (displayMode === "drawer" || inlineStep === 0) && (
             <EligibilityFields
+              {...eligibilityPresentation}
               values={eligibilityValues}
               onChange={(next) =>
                 setEligibilityValues((prev) => ({ ...prev, ...next }))
@@ -574,9 +590,9 @@ export default function QuoteCalculator({
         {/* ── Category selection ── */}
         {(displayMode === "drawer" || inlineStep === 1) && (
           <>
-            {!singleAvailableCategory && getSurfaceField("quoteInputs", "quote-categories") && (
+            {!singleAvailableCategory && categoryField && (
               <CoverageCategorySelector
-                legend={getSurfaceField("quoteInputs", "quote-categories")!.label}
+                legend={categoryField.label}
                 categories={availableCategories}
                 selectedIds={selectedCategories}
                 onToggle={handleCategoryToggle}
@@ -647,7 +663,7 @@ export default function QuoteCalculator({
                         <CategoryHeader
                           label={getCoverageCategorySectionLabel(
                             cat.id,
-                            getActiveClient().coverages.categorySectionLabels,
+                            activeClient.coverages.categorySectionLabels,
                           )}
                           icon={CatIcon}
                         />
@@ -670,6 +686,7 @@ export default function QuoteCalculator({
 
                           return (
                             <EstimatorProductCard
+                              previewLibrary={previewLibrary}
                               key={product.id}
                               product={{ ...product, underwritingType: behavior.underwriting.underwritingType }}
                               unavailableReason={behavior.messages[0]}
@@ -689,7 +706,7 @@ export default function QuoteCalculator({
                               riders={quoteRiders(product).map(rider => {
                                 const riderKey = `${product.id}:${rider.id}:member`;
                                 const checked = !!quoteRiderElections.coverageRiders[riderKey];
-                                const options = applicationRiderOptions(product, rider, "member", quoteValues, { purpose: "quote" });
+                                const options = applicationRiderOptions(product, rider, "member", quoteValues, quoteOptions);
                                 return { id: rider.id, name: rider.name, description: riderDescription(rider, "member"), checked, disabled: !!rider.included || currentAmount <= 0 || !options.available,
                                   amount: rider.hasAmount && rider.coverageAmounts ? { label: rider.amountLabel ?? requirementText("home.quote.rider-benefit-amount"), value: quoteRiderElections.coverageRiderAmounts[riderKey] ?? rider.defaultAmount ?? 0, choices: [...(rider.included || options.configured ? [] : [0]), ...options.choices] } : undefined };
                               })}
@@ -723,6 +740,7 @@ export default function QuoteCalculator({
             <Stack spacing={1.5}>
               {selectedProducts.length > 0 && (
                 <TotalCostSummary
+                  previewLibrary={previewLibrary}
                   items={costSummaryItems}
                   total={displayedGrandTotal}
                   totalSuffix={rateSuffix}
@@ -733,9 +751,9 @@ export default function QuoteCalculator({
                 />
               )}
 
-              {showRateFrequencyToggle && getSurfaceField("quoteInputs", "quote-rate-frequency") && (
+              {showRateFrequencyToggle && frequencyField && (
                 <RateFrequencyControl
-                  field={getSurfaceField("quoteInputs", "quote-rate-frequency")}
+                  field={frequencyField}
                   value={rateFrequency}
                   onChange={setRateFrequency}
                   ariaLabel="Toggle between monthly and annual"
@@ -749,6 +767,7 @@ export default function QuoteCalculator({
                 fullWidth
                 endIcon={<ArrowForwardRoundedIcon />}
                 onClick={handleApply}
+                disabled={Boolean(previewLibrary)}
                 sx={{ mt: 1, display: displayMode === "inline" ? "none" : undefined }}
               >
                 {requirementText("home.quote.apply-for-coverage")}</Button>
@@ -773,7 +792,7 @@ export default function QuoteCalculator({
                 inlineStep === 2 ? <ArrowForwardRoundedIcon /> : undefined
               }
               onClick={inlineStep === 2 ? handleApply : handleInlineContinue}
-              disabled={inlineStep === 2 && allProductsIneligible}
+              disabled={inlineStep === 2 && (allProductsIneligible || Boolean(previewLibrary))}
             >
               {inlineStep === 2 ? requirementText("home.quote.apply-for-coverage") : "Continue"}
             </Button>

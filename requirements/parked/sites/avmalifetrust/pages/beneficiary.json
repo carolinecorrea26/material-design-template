@@ -2,16 +2,6 @@
   "page": "beneficiary",
   "requirement": "required",
   "productNotes": {
-    "li-term": {
-      "content": "beneficiary.note.replaces-prior",
-      "applicants": [
-        "member"
-      ],
-      "sourceReferences": [
-        "Beneficiary Note!C3",
-        "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
-      ]
-    },
     "li-10yr": {
       "content": "beneficiary.note.new-insurance",
       "applicants": [

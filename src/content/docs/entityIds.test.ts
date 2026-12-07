@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { configurationsData } from "./configurations";
 import { siteRules } from "./siteRules";
-import { associationEntities, hostingAssociations, siteAssociationEntities, siteEntities, tpaEntities } from "../../data";
+import { detachedSiteRepository } from "../../repositories/staticSiteAdapter";
+const { associationEntities, hostingAssociations, siteAssociationEntities, siteEntities, tpaEntities } = detachedSiteRepository;
 
 describe("documentation entity IDs", () => {
   it("assigns unique, deterministic configuration IDs", () => {

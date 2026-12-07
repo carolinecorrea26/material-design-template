@@ -120,7 +120,7 @@ export const waepaSites: Site[] = [
     },
   },
   {
-    id: "waepa-gi",
+    id: "waepagi",
     hostingAssociationId: waepaClientEntity.id,
     name: "Guaranteed Issue Application",
     templateType: "single",
@@ -151,14 +151,14 @@ function merge<T>(base: T, override: Partial<T> | undefined): T {
   return result as T;
 }
 
-export function buildWaepaLegacyConfig(siteId: "waepa" | "waepa-gi"): ClientConfig {
+export function buildWaepaLegacyConfig(siteId: "waepa" | "waepagi"): ClientConfig {
   const site = waepaSites.find((entry) => entry.id === siteId)!;
   const configuration = merge(
     waepaClientEntity.configurationDefaults,
     site.configurationOverrides,
   );
   return {
-    id: siteId === "waepa-gi" ? "waepagi" : "waepa",
+    id: siteId === "waepagi" ? "waepagi" : "waepa",
     branding: merge(waepaClientEntity.branding, site.brandingOverride),
     support: merge(waepaClientEntity.support, site.supportOverride),
     ...configuration,

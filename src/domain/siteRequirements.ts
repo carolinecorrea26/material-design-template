@@ -1,12 +1,17 @@
 import { resolveHomePresentation } from "../config/homepagePresentation";
 import { isCoverageProductOrder } from "./coveragePresentation";
 import { isApplicantExperience } from "./applicantExperience";
-import { buildPrototypeAmounts, buildPrototypeRiders } from "./prototypeProductProjection";
+import { projectCoverageAmounts, projectCoverageProduct, projectCoverageRiders } from "./coverageProductProjection";
 import type { ClientConfig } from "./configuration";
 import type { EffectiveSite, EffectiveSiteData } from "./effectiveSite";
 import type { SiteContent } from "../content/types";
+import { resolvePageCatalog } from "./pageCatalog";
+import { resolveStoredFieldCollections } from "./fieldCollections";
+import { resolveSharedFieldDefinition } from "./fieldDefinitionOwnership";
+import { validatePhoneFieldBindings } from "./phoneFields";
+import type { Tpa } from "./organizations";
 
-type PrototypeClientProjection = {
+type SiteConfigurationProjection = {
   client: ClientConfig;
   settings: Record<string, unknown>;
   clientIdentity: EffectiveSiteData["associationEntities"][number];
@@ -24,7 +29,7 @@ function put(root: Record<string, unknown>, path: string[], value: unknown) {
 /** Legacy path assembly is confined here. These assertions describe compatibility
  * shapes; they do not validate the complete ClientConfig or SiteContent contracts.
  */
-export function buildPrototypeClient(data: EffectiveSiteData, site: EffectiveSite): PrototypeClientProjection {
+export function projectSiteConfiguration(data: EffectiveSiteData, site: EffectiveSite): SiteConfigurationProjection {
   const siteKey = site.siteKey;
   const root: Record<string, unknown> = { id: site.hostingAssociationKey, branding: {}, support: {}, pages: {}, fields: {}, coverages: {}, features: {}, flows: {} };
   for (const row of site.configuration.configurations) {
@@ -51,9 +56,9 @@ export function buildPrototypeClient(data: EffectiveSiteData, site: EffectiveSit
       optional: modes.filter(page => page.requirement === "optional").map(page => page.id) };
   }
   client.coverages.enabled = site.products.map(p => p.productKey);
-  client.coverages.coverageAmounts = Object.fromEntries(site.configuration.products.map(product => [product.productKey, buildPrototypeAmounts(product)]));
+  client.coverages.coverageAmounts = Object.fromEntries(site.configuration.products.map(product => [product.productKey, projectCoverageAmounts(product)]));
   for (const product of site.configuration.products.filter(product => product.riderOwnership === "relational")) {
-    client.coverages.overrides = { ...client.coverages.overrides, [product.productKey]: { ...client.coverages.overrides?.[product.productKey], riders: buildPrototypeRiders(product) } };
+    client.coverages.overrides = { ...client.coverages.overrides, [product.productKey]: { ...client.coverages.overrides?.[product.productKey], riders: projectCoverageRiders(product) } };
   }
   client.reviewPolicy = site.configuration.reviewPolicies[0]?.value as ClientConfig['reviewPolicy'];
   const rates = site.configuration.ratePresentationPolicies[0]?.value as { praseConfigured: boolean; quoteToolEnabled: boolean };
@@ -70,7 +75,7 @@ export function buildPrototypeClient(data: EffectiveSiteData, site: EffectiveSit
   return { client, settings: root, clientIdentity: structuredClone(clientIdentity) };
 }
 
-export function buildPrototypeContent(data: EffectiveSiteData, site: EffectiveSite): SiteContent {
+export function projectSiteContent(data: EffectiveSiteData, site: EffectiveSite): SiteContent {
   const content: Record<string, unknown> = {};
   for (const value of site.configuration.content) {
     const path = data.contentEntries.find(entry => entry.key === value.key)?.definition.path;
@@ -78,3 +83,37 @@ export function buildPrototypeContent(data: EffectiveSiteData, site: EffectiveSi
   }
   return content as unknown as SiteContent;
 }
+
+export function resolveSiteAdministrator(data: Pick<EffectiveSiteData, "organizations" | "organizationProfiles">, organizationId: string) {
+  if (!Array.isArray(data.organizations) || !Array.isArray(data.organizationProfiles)) throw new Error("TPA snapshot unavailable. Create a new draft/release with stored TPA tables.");
+  const organizations = data.organizations.filter(row => row.id === organizationId);
+  if (organizations.length !== 1 || !organizations[0].key || !organizations[0].name) throw new Error(`Missing or ambiguous TPA: ${organizationId}`);
+  const organization = organizations[0];
+  const profiles = data.organizationProfiles.filter(row => row.organizationKey === organization.key);
+  if (profiles.length !== 1) throw new Error(`Missing or ambiguous TPA profile: ${organization.key}`);
+  const tpa: Tpa = { ...structuredClone(profiles[0].definition), id: organization.id, name: organization.name };
+  return { tpa, tpaKey: organization.key };
+}
+
+/** Resolve authored Site requirements without opening an application or installing a Site. */
+export function projectSiteRequirements(data: EffectiveSiteData, site: EffectiveSite) {
+  const { client, settings, clientIdentity } = projectSiteConfiguration(data, site);
+  const products = site.configuration.products.map(product => projectCoverageProduct(data, site, client, product));
+  const pages = resolvePageCatalog(data, site.siteKey);
+  const fieldCollections = resolveStoredFieldCollections(data, site);
+  const fieldSurfaces = site.fieldSurfaces;
+  if (!fieldSurfaces) throw new Error("Missing effective field surfaces");
+  const fields = data.fields.map(field => resolveSharedFieldDefinition(field, data.validationRules, site.configuration.fieldDefinitionOwnership).definition);
+  if (new Set(fields.map(field => field.id)).size !== fields.length) throw new Error("Duplicate field binding ID");
+  validatePhoneFieldBindings(fields);
+  for (const page of site.configuration.pages) {
+    const included = page.fields.filter(field => field.included);
+    if (new Set(included.map(field => field.definition.id)).size !== included.length) throw new Error(`Duplicate field binding ID on page: ${page.key}`);
+    const scoped = new Map(fields.map(field => [field.id, field]));
+    for (const field of included) scoped.set(field.definition.id, field.definition);
+    validatePhoneFieldBindings([...scoped.values()]);
+  }
+  return { site, pages, fields, fieldCollections, fieldSurfaces, client, settings, clientIdentity, products, content: projectSiteContent(data, site) };
+}
+
+export type SiteRequirements = ReturnType<typeof projectSiteRequirements>;

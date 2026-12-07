@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { connectPortalDatabase, digest } from './portal-db.mjs';
 import { processTemplateRelease } from './template-editor-release.mjs';
 import { checkPortalCatalog, preparePortalDatabase } from './seed-portal-db.mjs';
+import { standaloneCatalogBytes } from './standalone-catalog.mjs';
 
 const branch = 'redesignv6';
 const hostedReleaseLock = 8615916;
@@ -89,6 +90,10 @@ async function checkArtifacts() {
   const standalone = await readFile('dist/standalone/admin-center.html', 'utf8');
   if (!standalone.includes(`<meta name="portal-catalog-sha256" content="${hash}">`)) {
     throw new Error('The standalone Admin Center catalog is stale. Run npm run build:release.');
+  }
+  const embedded = standalone.match(/<script id="standalone-catalog" type="application\/gzip">([^<]+)<\/script>/)?.[1];
+  if (!embedded || !gunzipSync(Buffer.from(embedded, 'base64')).equals(await standaloneCatalogBytes(catalogText))) {
+    throw new Error('The standalone Admin Center embedded catalog differs from the release catalog. Run npm run build:release.');
   }
   console.log(`Prototype, Storybook and standalone Admin Center match catalog ${hash}.`);
 }

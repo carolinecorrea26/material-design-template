@@ -12,7 +12,7 @@ import * as di from '../../components/health/HealthDiSuppPage.stories';
 import * as cir from '../../components/health/HealthCirPage.stories';
 
 const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 const cases = [
   ['SI', si, 5], ['TELE', li, 15], ['DI SUPP', di, 7],
   ['Chronic Illness Rider', cir, 12],
@@ -68,6 +68,24 @@ it.each([
     if (count) expect(rendered).toBe(count); else expect(rendered).toBeGreaterThan(15);
     if (label === 'California CI') { expect(container.textContent).toContain('Substance Abuse?'); expect(container.textContent).not.toContain('Alcoholism or drug habit?'); }
     expect(container.textContent).not.toContain('Unable to load health questions');
+  } finally { await act(async () => root.unmount()); container.remove(); }
+  expect(getPrototypeLibrary()).toBe(previous);
+});
+
+it('keeps the actual QD image handoff stable beyond the old loader timeout without fabricated answers', async () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true); vi.useFakeTimers();
+  const previous = getPrototypeLibrary();
+  const container = document.createElement('div'), root = createRoot(container); document.body.append(container);
+  const render = qd.Processing.render as unknown as (args: object, context: object) => ReactNode;
+  try {
+    await act(async () => root.render(<MemoryRouter><ApplicationSessionContext.Provider value={{ reviewSubmitted: false, advisorApplicantFlow: false, markReviewSubmitted: () => {}, setAdvisorApplicantFlow: () => {}, resetApplicationSession: () => {} }}>{render({}, { id: 'qd-loader', loaded: { catalog } })}</ApplicationSessionContext.Provider></MemoryRouter>));
+    await act(async () => vi.advanceTimersByTime(120000));
+    expect(document.querySelector('img')?.getAttribute('src')).toBe('/prototype/qd-page-1.png');
+    expect(document.querySelector('.MuiCircularProgress-root')).toBeNull();
+    expect(document.querySelector('button[aria-busy]')).not.toBeNull();
+    expect(container.querySelectorAll('input, textarea, select')).toHaveLength(0);
+    expect([...container.querySelectorAll('button')].some(button => button.textContent === 'Next')).toBe(false);
+    expect(container.textContent).not.toContain('taking longer than expected');
   } finally { await act(async () => root.unmount()); container.remove(); }
   expect(getPrototypeLibrary()).toBe(previous);
 });

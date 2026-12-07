@@ -3,7 +3,8 @@ import { getFormTemplate } from './template/resolveTemplate';
 import { ruleAppliesToTemplate } from '../domain/ruleTemplates.mjs';
 import { collectsBeneficiaries } from "../domain/beneficiaryParticipation";
 import { configuredHealthQuestionnaire } from "../domain/configuredHealthQuestionnaire";
-import { getPrototypeLibrary, getRelatedPrototypeLibrary, type PrototypeLibrary } from "../domain/prototypeLibrary";
+import { getPrototypeLibrary, getRelatedPrototypeLibrary } from "../domain/prototypeLibrary";
+import type { SiteRequirements } from "../domain/siteRequirements";
 import { possibleProductHealthPages } from '../domain/coverageJourneyUnderwriting';
 import { getEffectiveSiteConfig } from '../repositories/sites';
 import type { EffectiveSite } from '../domain/effectiveSite';
@@ -25,7 +26,7 @@ import type {
 import type { FlowGate, FlowGateDefinition } from "../domain/routingRules";
 export type { FlowGate, FlowGateDefinition } from "../domain/routingRules";
 export type FlowInspectionContext = { site?: EffectiveSite; template: FormTemplate; definitions: FlowGateDefinition[] };
-export function libraryFlowContext(library: PrototypeLibrary): FlowInspectionContext {
+export function libraryFlowContext(library: Pick<SiteRequirements, "site" | "client">): FlowInspectionContext {
   return { site: library.site, template: library.client.features?.defaultTemplate ?? 'multi', definitions: library.site.configuration.routing?.definitions ?? [] };
 }
 export function siteFlowContext(siteKey: string): FlowInspectionContext {
@@ -68,7 +69,7 @@ export function getFlowGateDefinition(
   pageId: PageId,
   context?: FlowInspectionContext,
 ): FlowGateDefinition | undefined {
-  const library = getPrototypeLibrary();
+  const library = context ? null : getPrototypeLibrary();
   const definitions = context?.definitions ?? (library ? library.site.configuration.routing?.definitions ?? [] : flowGateDefinitions);
   return definitions.find((definition) => definition.pageId === pageId && (!definition.templates || ruleAppliesToTemplate(definition, context?.template ?? getFormTemplate())));
 }
@@ -160,7 +161,7 @@ export function coverageUnlocksPage(
   coverage: CoverageDefinition,
   context?: FlowInspectionContext,
 ): boolean {
-  const library = getPrototypeLibrary();
+  const library = context ? null : getPrototypeLibrary();
   const effective = context ?? (library ? { ...libraryFlowContext(library), template: getFormTemplate() } : undefined);
   if (effective?.site) {
     if (!effective.site.configuration.pages.some(page => page.key === pageId && page.requirement !== 'none')) return false;

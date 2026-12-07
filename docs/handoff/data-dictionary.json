@@ -145,7 +145,7 @@
     {
       "table": "amountBands",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 511,
+      "rowCount": 508,
       "rowType": "AmountBands",
       "properties": [
         {
@@ -381,7 +381,7 @@
     {
       "table": "analyticsTags",
       "file": "requirements/global/admin/analytics-events.json",
-      "rowCount": 943,
+      "rowCount": 891,
       "rowType": "AnalyticsTag",
       "properties": [
         {
@@ -655,24 +655,29 @@
           }
         },
         {
-          "name": "adobe",
-          "required": true,
+          "name": "surface",
+          "required": false,
           "nullable": false,
-          "type": "{ mapping: string | null; status: \"not-configured\"; }",
+          "type": "string | undefined",
           "description": "See the property declaration and owning domain contract.",
           "declaration": {
             "file": "src/domain/analytics.ts",
             "line": 11
-          },
-          "typeDeclarations": [
-            {
-              "file": "src/domain/analytics.ts",
-              "line": 11
-            }
-          ]
+          }
         },
         {
-          "name": "contentsquare",
+          "name": "component",
+          "required": false,
+          "nullable": false,
+          "type": "string | undefined",
+          "description": "See the property declaration and owning domain contract.",
+          "declaration": {
+            "file": "src/domain/analytics.ts",
+            "line": 11
+          }
+        },
+        {
+          "name": "adobe",
           "required": true,
           "nullable": false,
           "type": "{ mapping: string | null; status: \"not-configured\"; }",
@@ -685,6 +690,23 @@
             {
               "file": "src/domain/analytics.ts",
               "line": 12
+            }
+          ]
+        },
+        {
+          "name": "contentsquare",
+          "required": true,
+          "nullable": false,
+          "type": "{ mapping: string | null; status: \"not-configured\"; }",
+          "description": "See the property declaration and owning domain contract.",
+          "declaration": {
+            "file": "src/domain/analytics.ts",
+            "line": 13
+          },
+          "typeDeclarations": [
+            {
+              "file": "src/domain/analytics.ts",
+              "line": 13
             }
           ]
         }
@@ -1646,7 +1668,7 @@
     {
       "table": "components",
       "file": "public/catalog/components/components.json",
-      "rowCount": 110,
+      "rowCount": 111,
       "rowType": "ComponentRow",
       "properties": [
         {
@@ -2210,7 +2232,7 @@
     {
       "table": "configurationDefinitions",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 577,
+      "rowCount": 586,
       "rowType": "ConfigurationDefinitionRow",
       "properties": [
         {
@@ -2380,7 +2402,7 @@
     {
       "table": "configurationValues",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 1309,
+      "rowCount": 1350,
       "rowType": "ConfigurationValueRow",
       "properties": [
         {
@@ -2802,7 +2824,7 @@
     {
       "table": "coverageAmountPatterns",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 1117,
+      "rowCount": 1114,
       "rowType": "CoverageAmountPatterns",
       "properties": [
         {
@@ -3101,7 +3123,7 @@
     {
       "table": "coverageDependencies",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 4,
+      "rowCount": 6,
       "rowType": "CoverageDependencies",
       "properties": [
         {
@@ -3548,7 +3570,7 @@
     {
       "table": "eligibilityConstraints",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 734,
+      "rowCount": 706,
       "rowType": "EligibilityConstraints",
       "properties": [
         {
@@ -8532,7 +8554,7 @@
     {
       "table": "productAmountRules",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 697,
+      "rowCount": 696,
       "rowType": "ProductAmountRules",
       "properties": [
         {
@@ -8683,7 +8705,7 @@
     {
       "table": "productApplicantEligibility",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 1083,
+      "rowCount": 1082,
       "rowType": "ProductApplicantEligibility",
       "properties": [
         {
@@ -8993,7 +9015,7 @@
     {
       "table": "productIdentifiers",
       "file": "public/catalog/configurations/products.json",
-      "rowCount": 882,
+      "rowCount": 898,
       "rowType": "ProductIdentifierRow",
       "properties": [
         {
@@ -12888,7 +12910,7 @@
     {
       "table": "siteDocuments",
       "file": "public/catalog/content/content.json",
-      "rowCount": 65,
+      "rowCount": 64,
       "rowType": "SiteDocumentRow",
       "properties": [
         {
@@ -13903,7 +13925,7 @@
     {
       "table": "siteProductApplicants",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 299,
+      "rowCount": 298,
       "rowType": "SiteProductApplicantRow",
       "properties": [
         {

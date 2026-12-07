@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import InactivityHelpChat from './InactivityHelpChat';
 import PreviewRuntime from '../../dev/preview/PreviewRuntime';
-import { templateSourceLibraries } from '../../dev/storybook/globalTemplate';
+import { findTemplateSourceLibrary } from '../../dev/storybook/globalTemplate';
 import { readSharedCatalog, type SharedCatalog } from '../../persistence/sharedCatalog';
 import { pageHelpItems } from '../../content/helpContent';
 
@@ -25,7 +25,7 @@ function ContextualAssistant({ client, contextual }: { client: import('../../con
 }
 
 function HelpExample({ catalog, channel }: { catalog: SharedCatalog; channel: 'chat' | 'schedule' }) {
-  const library = templateSourceLibraries(catalog).find(({ client: { features } }) => (
+  const library = findTemplateSourceLibrary(catalog, ({ client: { features } }) => (
     channel === 'chat' ? features?.chat && features.chatUrl : features?.scheduleUrl
   ));
   if (!library) return null;

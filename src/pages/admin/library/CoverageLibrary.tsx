@@ -19,9 +19,16 @@ function CoveragesTable({ rows }: { rows: CoverageRow[] }) {
       value: row => distinctLines([[row.categoryKey, row.subtype].filter(Boolean).join(" · "), row.category]) },
     { id: "gNumber", label: "G-number", width: 290, value: row => row.gNumbers.inline },
     { id: "planCode", label: "Plan code", width: 250, value: row => row.planCodes.inline },
-    { id: "brochure", label: "Brochure", width: 145, value: row => row.brochureUrl ?? "—",
-      render: row => row.brochureUrl && /^(?:https?:\/\/|\/(?![\/\\]))/i.test(row.brochureUrl)
-        ? <Link href={row.brochureUrl} target="_blank" rel="noopener noreferrer" aria-label={`View brochure for ${row.name}`}>View brochure</Link> : "—" },
+    { id: "brochure", label: "Documents", width: 175,
+      value: row => distinctLines([row.brochureUrl ?? "", ...row.referenceDocuments.map(document => document.label)]) || "—",
+      render: row => {
+        const brochure = row.brochureUrl && /^(?:https?:\/\/|\/(?![\/\\]))/i.test(row.brochureUrl) ? row.brochureUrl : null;
+        if (!brochure && !row.referenceDocuments.length) return "—";
+        return <Stack spacing={0.5}>
+          {brochure && <Link href={brochure} target="_blank" rel="noopener noreferrer" aria-label={`View brochure for ${row.name}`}>View brochure</Link>}
+          {row.referenceDocuments.map(({ label, url }) => <Link key={url} href={url} target="_blank" rel="noopener noreferrer">{label}</Link>)}
+        </Stack>;
+      } },
     { id: "applicant", label: "Applicant eligibility", width: 305, filter: true, filterLabel: "Applicant", filterValues: row => row.applicants,
       value: row => row.eligibility || "—" },
     { id: "amounts", label: "Coverage amount", width: 330,
@@ -36,7 +43,6 @@ function CoveragesTable({ rows }: { rows: CoverageRow[] }) {
     { id: "paymentMethods", label: "Payment methods", width: 185, value: row => row.paymentMethods || "—" },
     { id: "paymentFrequencies", label: "Payment frequencies", width: 240, value: row => row.paymentFrequencies || "—" },
     { id: "billing", label: "Billing", width: 245, value: row => row.billing || "—" },
-    { id: "rates", label: "Rate information", width: 308, value: row => row.rateDetails || "—" },
     { id: "notes", label: "Product description and notes", width: 385, value: row => row.notes || "—" },
   ]} />;
 }

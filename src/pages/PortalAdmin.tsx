@@ -9,11 +9,6 @@ import {
   Stack,
   Tab,
   Tabs,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
   Typography,
 } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
@@ -32,13 +27,6 @@ import {
   type ProjectStatus,
   type ProjectSummary,
 } from "../content/docs/portalProject";
-import {
-  getMemberAssociationsForHost,
-  getHostingAssociationsForTpa,
-  getSitesForHostingAssociation,
-  tpaEntities,
-} from "../data";
-import ResponsiveTableContainer from "../components/docs/ResponsiveTableContainer";
 
 type PortalTab = "information" | "projects";
 
@@ -226,54 +214,9 @@ export default function PortalAdmin() {
               ))}
             </Box>
 
-            <Box component="section">
-              <Typography variant="h5" component="h2" sx={{ mb: 0.5 }}>
-                TPA → Association → Site hierarchy
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                Canonical administration identities. Provisional compatibility TPAs are clearly
-                marked until authoritative TPA records are supplied.
-              </Typography>
-              <ResponsiveTableContainer>
-                <Table size="small">
-                  <TableHead>
-                    <TableRow>
-                      <TableCell>TPA ID</TableCell>
-                      <TableCell>TPA Name</TableCell>
-                      <TableCell>Acronym</TableCell>
-                      <TableCell>Hosting Associations</TableCell>
-                      <TableCell>Contact</TableCell>
-                      <TableCell>Hosting Associations / Sites / Member Associations</TableCell>
-                      <TableCell>Status</TableCell>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    {tpaEntities.map((tpa) => {
-                      const clients = getHostingAssociationsForTpa(tpa.id);
-                      return (
-                        <TableRow key={tpa.id}>
-                          <TableCell sx={{ fontFamily: "monospace" }}>{tpa.id}</TableCell>
-                          <TableCell>{tpa.name}</TableCell>
-                          <TableCell>{tpa.acronym ?? "—"}</TableCell>
-                          <TableCell>{clients.length}</TableCell>
-                          <TableCell>
-                            {[tpa.support?.contactName, tpa.support?.email, tpa.support?.phoneDisplay]
-                              .filter(Boolean)
-                              .join(" · ") || "—"}
-                          </TableCell>
-                          <TableCell>
-                            {clients.map((client) =>
-                              `${client.acronym}: ${getSitesForHostingAssociation(client.id).length} site(s), ${getMemberAssociationsForHost(client.id).length} association(s)`,
-                            ).join("; ")}
-                          </TableCell>
-                          <TableCell>{tpa.provisional ? "Provisional" : "Confirmed"}</TableCell>
-                        </TableRow>
-                      );
-                    })}
-                  </TableBody>
-                </Table>
-              </ResponsiveTableContainer>
-            </Box>
+            <Button component={RouterLink} to="/admin-center/sites" endIcon={<ArrowForwardRoundedIcon />} sx={{ alignSelf: "flex-start" }}>
+              View Site portfolio
+            </Button>
           </Stack>
         )}
 

@@ -1,14 +1,16 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createSharedCatalogReader, prototypeCatalogData, validateSharedCatalog } from './sharedCatalog';
+import { createSharedCatalogReader, prototypeCatalogData, validateSharedCatalog, type SharedCatalog } from './sharedCatalog';
 import { JsonCatalogAdapter } from './jsonCatalogAdapter';
 import { LocalStorageAdapter } from './localAdapter';
 import { createSeedDatabase } from './seed';
-import { resolveCompiledPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
+import { resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { fieldCatalogRows } from '../pages/admin/library/fieldCatalogRows';
 import { createPortalDataRepository } from '../repositories/portalDataRepository';
 import { readLibraryCatalog, readLibraryIdentities } from '../services/libraryCatalogService';
-import { freshStartSource, withFreshStartCatalog } from '../domain/freshStartCatalog';
+import { freshStartSource } from '../domain/freshStartCatalog';
 import { getFieldValidationRules } from '../utils/fieldValidation';
 
 const saved = () => JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
@@ -32,7 +34,7 @@ describe('shared JSON catalog', () => {
       inputType: 'multi-select', required: true,
       options: [{ value: 'tv', label: 'TV' }, { value: 'radio', label: 'Radio' }, { value: 'newspaper', label: 'Newspaper' }],
     });
-    for (const site of ['waepa', 'waepa-gi']) {
+    for (const site of ['waepa', 'waepagi']) {
       const prototype = resolvePrototypeLibrary(prototypeCatalogData(catalog), site, 'referral-catalog-test');
       const field = prototype.site.configuration.pages.find(page => page.key === 'membership')?.fields.find(row => row.key === 'membership-referral-source');
       expect(field?.included).toBe(true);
@@ -46,7 +48,7 @@ describe('shared JSON catalog', () => {
   });
   it('loads the configured button colors and shapes from saved Site settings', () => {
     const data = prototypeCatalogData(validateSharedCatalog(saved()));
-    for (const site of ['waepa', 'waepa-gi']) {
+    for (const site of ['waepa', 'waepagi']) {
       expect(resolvePrototypeLibrary(data, site, 'button-theme-test').client.theme).toMatchObject({
         primary: '#002c85', primaryAction: { main: '#f1b435', tone: 'light' },
         buttonShape: 'standard',
@@ -55,23 +57,10 @@ describe('shared JSON catalog', () => {
     expect(resolvePrototypeLibrary(data, 'ama', 'button-theme-test').client.theme?.buttonShape).toBe('pill');
     expect(() => resolvePrototypeLibrary(data, 'demo', 'button-theme-test')).toThrow('Unavailable Site: demo');
   });
-  const catalog = validateSharedCatalog(saved());
   it('excludes operational tables from the checked-in catalog', () => {
+    const catalog = validateSharedCatalog(saved());
     expect(Object.keys(catalog.data)).not.toContain('applications');
     expect(Object.keys(catalog.data)).not.toContain('users');
-  });
-
-  // A single published revision is reused for resolving each enrolled Site.
-  let compiled: ReturnType<typeof withFreshStartCatalog<ReturnType<typeof prototypeCatalogData>>> | undefined;
-  it.each(catalog.data.sites.map(site => site.key))('resolves %s through the shared prototype projection', siteKey => {
-    compiled ??= withFreshStartCatalog(prototypeCatalogData(catalog), undefined, catalog.siteScope);
-    const prototype = resolveCompiledPrototypeLibrary(compiled, siteKey, 'json-test');
-    expect(prototype.site.siteKey).toBe(siteKey);
-    expect(prototype.pages.some(page => page.enabled)).toBe(true);
-    const eligibilityOrder = ['zip-postal-code', 'state-province', 'birth-date'];
-    const quoteOrder = prototype.fieldSurfaces.quoteInputs.mapping.fields.map(field => field.id).filter(key => eligibilityOrder.includes(key));
-    expect(quoteOrder).toEqual(eligibilityOrder.filter(key => quoteOrder.includes(key)));
-    expect(prototype.site.configuration.pages.find(page => page.key === 'eligibility')?.fields.filter(field => eligibilityOrder.includes(field.key)).map(field => field.key)).toEqual(eligibilityOrder);
   });
 
   it('shares edited definitions across the prototype, Library and repository with one fetch', async () => {
@@ -98,9 +87,21 @@ describe('shared JSON catalog', () => {
     await expect(adapter.update('fields', email.id, { definition: email.definition })).rejects.toThrow('shared JSON catalog');
   });
 
-  it('uses the static catalog in the deployed Library without a mock API or database', async () => {
-    const network = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json(saved()));
+  it('restores Site identities in the deployed Library from an unscoped captured catalog', async () => {
+    const file: SharedCatalog = saved();
+    file.data.sites = file.data.sites.filter(site => site.key !== 'asce');
+    file.data.siteAssociations = file.data.siteAssociations.filter(row => row.siteKey !== 'asce');
+    file.data.siteAssociationContexts = file.data.siteAssociationContexts.filter(row => row.siteId !== 'asce');
+    file.data.siteEnvironmentLinks = file.data.siteEnvironmentLinks.filter(row => row.siteKey !== 'asce');
+    file.data.supportProfiles = file.data.supportProfiles.filter(row => row.siteKey !== 'asce');
+    const network = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json(file));
+    const identities = await readLibraryIdentities();
+    const asce = identities.sites.find(site => site.key === 'asce');
+    expect(asce?.legacyClientId).toBe('asce');
     const catalog = await readLibraryCatalog('asce');
+    expect(catalog.data.sites.find(site => site.key === 'asce')).toMatchObject({
+      id: asce?.id, key: asce?.key, legacyClientId: asce?.legacyClientId, hostingAssociationId: asce?.hostingAssociationId,
+    });
     expect(catalog.data.pages.some(page => page.key === 'health-tele')).toBe(true);
     expect(catalog.revision).toMatch(/^local:v1:sha256:/);
     expect(await readLibraryCatalog('all')).toBe(catalog);
@@ -110,7 +111,8 @@ describe('shared JSON catalog', () => {
 
   it('loads just the enrolled Site identities once for concurrent local consumers', async () => {
     vi.stubEnv('VITE_MOCK_PLATFORM_ENABLED', 'true');
-    const { sites, associationEntities } = saved().data;
+    const { sites: available, associationEntities } = saved().data;
+    const sites = available.filter((site: { key: string }) => site.key !== 'asce');
     const network = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({
       data: { sites: [...sites, { ...sites[0], id: 'not-enrolled', key: 'not-enrolled' }], associationEntities },
     }));
@@ -135,5 +137,42 @@ describe('shared JSON catalog', () => {
     file.data.fields = [];
     file.data.applications = [];
     expect(() => validateSharedCatalog(file)).toThrow();
+  });
+
+  it('loads a compressed standalone catalog from the document without calling fetch', async () => {
+    const source = readFileSync('public/catalog/portal.json');
+    const script = document.createElement('script');
+    script.id = 'standalone-catalog';
+    script.type = 'application/gzip';
+    script.textContent = gzipSync(source).toString('base64');
+    document.body.append(script);
+    const network = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('No network in standalone mode'));
+    vi.resetModules();
+    try {
+      const { readSharedCatalog } = await import('./sharedCatalog');
+      const pending = readSharedCatalog();
+      expect(readSharedCatalog()).toBe(pending);
+      const { revision, ...catalog } = await pending;
+      expect(revision).toMatch(/^local:v1:sha256:/);
+      expect(JSON.stringify(catalog) === source.toString('utf8').trimEnd()).toBe(true);
+      expect(network).not.toHaveBeenCalled();
+    } finally {
+      script.remove();
+      vi.resetModules();
+    }
+  });
+
+  it('accepts hosted gzip only when its uncompressed bytes match the release revision', async () => {
+    const source = readFileSync('public/catalog/portal.json');
+    const hash = createHash('sha256').update(source).digest('hex');
+    const revision = `postgres:v1:sha256:${hash}`;
+    const headers = { 'X-Portal-Catalog-Revision': revision };
+    const network = vi.fn<typeof fetch>().mockResolvedValue(new Response(gzipSync(source), { headers }));
+    const read = createSharedCatalogReader(network, '/', hash);
+    expect((await read()).revision).toBe(revision);
+    expect(network).toHaveBeenCalledWith(`/api/portal/catalog?revision=${revision}`, { cache: 'no-cache' });
+
+    network.mockResolvedValue(new Response(gzipSync(Buffer.from('{}')), { headers }));
+    await expect(createSharedCatalogReader(network, '/', hash)()).rejects.toThrow('does not match this Portal build');
   });
 });

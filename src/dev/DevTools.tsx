@@ -16,12 +16,7 @@ import {
   Alert,
 } from "@mui/material";
 import { CheckRounded, SettingsRounded, SwapHorizRounded } from "@mui/icons-material";
-import {
-  getActiveSite,
-  getHostingAssociationForSite,
-  siteEntities,
-  type SiteId,
-} from "../data";
+import { preparePrototypeSiteSwitch } from '../config/sitePrototype';
 import {
   type ApplicationFormValues,
   useApplicationForm,
@@ -32,32 +27,12 @@ import type { PageId } from "../types";
 import { getClientPageFields } from "../config/clientFields/getClientPageFields";
 import { getResolvedFormFlow } from "../config/formFlow";
 import { buildPrototypeScenario, prototypeScenarios, scenarioProducts, type PrototypeScenarioId } from './utils/prototypeScenarios';
-import { getPrototypeLibrary } from '../domain/prototypeLibrary';
+import { getPrototypeLibrary, getPrototypeSiteOptions } from '../domain/prototypeLibrary';
 import { useApplicationSession } from '../app/ApplicationSessionContext';
 import { shouldSkipPage } from '../config/formFlow';
 import { router } from "../app/router";
 
 const SITE_QUERY_PARAM = "site";
-
-function switchSite(siteId: SiteId) {
-  const url = new URL(window.location.href);
-  url.searchParams.set(SITE_QUERY_PARAM, siteId);
-  url.searchParams.delete("client");
-  window.sessionStorage.setItem("activeSiteId", siteId);
-  window.sessionStorage.removeItem("activeClientId");
-  window.location.replace(url.toString());
-}
-
-function clearSiteOverride() {
-  const url = new URL(window.location.href);
-  url.searchParams.delete(SITE_QUERY_PARAM);
-  url.searchParams.delete("client");
-  window.sessionStorage.removeItem("activeSiteId");
-  window.sessionStorage.removeItem("activeClientId");
-  window.location.replace(url.toString());
-}
-
-
 
 export default function DevTools() {
   const isDevMode = getIsDevMode();
@@ -67,14 +42,16 @@ export default function DevTools() {
   const [productKey, setProductKey] = React.useState('');
   const [scenarioError, setScenarioError] = React.useState('');
   const library = getPrototypeLibrary();
-  const products = library ? scenarioProducts(library, scenario) : [];
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [jumpPageAnchorEl, setJumpPageAnchorEl] =
     React.useState<null | HTMLElement>(null);
 
-  const currentSite = getActiveSite();
-  const currentClient = getHostingAssociationForSite(currentSite.id)!;
+  if (!isDevMode || !library) return null;
+
+  const products = scenarioProducts(library, scenario);
+  const currentSiteKey = library.site.siteKey;
+  const currentSiteName = library.site.name.value;
   const isFormPage = getConfiguredPages().some(page => page.path === window.location.pathname && page.type === 'form');
   const hasUrlOverride = new URLSearchParams(window.location.search).has(
     SITE_QUERY_PARAM,
@@ -121,7 +98,6 @@ export default function DevTools() {
   };
 
   const handleJumpToPage = (pageId: PageId) => {
-    if (!library) return;
     try {
       let nextValues = buildPrototypeScenario(library, scenario, productKey);
       const flow = getResolvedFormFlow();
@@ -137,8 +113,6 @@ export default function DevTools() {
     } catch (error) { setScenarioError(error instanceof Error ? error.message : String(error)); }
   };
   const handleSubmitFullApplication = () => handleJumpToPage('receipt');
-
-  if (!isDevMode) return null;
 
   return (
     <>
@@ -194,11 +168,12 @@ export default function DevTools() {
               </Typography>
 
               <Chip
-                label={`${currentClient.acronym} — ${currentSite.name}`}
+                label={currentSiteName}
                 size="small"
                 color={hasUrlOverride ? "primary" : "default"}
                 variant={hasUrlOverride ? "filled" : "outlined"}
                 icon={<SwapHorizRounded />}
+                aria-haspopup="menu"
                 onClick={(event) => setAnchorEl(event.currentTarget)}
                 sx={{ cursor: "pointer" }}
               />
@@ -218,18 +193,16 @@ export default function DevTools() {
 
                 <Divider />
 
-                {siteEntities.map((site) => {
-                  const client = getHostingAssociationForSite(site.id)!;
-                  return (
+                {getPrototypeSiteOptions(library).map(site => (
                   <MenuItem
-                    key={site.id}
+                    key={site.key}
                     onClick={() => {
                       setAnchorEl(null);
-                      if (site.id !== currentSite.id) {
-                        switchSite(site.id);
+                      if (site.key !== currentSiteKey) {
+                        window.location.replace(preparePrototypeSiteSwitch(site.key));
                       }
                     }}
-                    selected={currentSite.id === site.id}
+                    selected={currentSiteKey === site.key}
                   >
                     <Box
                       sx={{
@@ -241,26 +214,25 @@ export default function DevTools() {
                     >
                       <Box sx={{ flex: 1 }}>
                         <Typography variant="body2">
-                          {client.name} — {site.name}
+                          {site.name}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
-                          {site.id}
+                          {site.associationName}
                         </Typography>
                       </Box>
-                      {currentSite.id === site.id ? (
+                      {currentSiteKey === site.key ? (
                         <CheckRounded fontSize="small" color="primary" />
                       ) : null}
                     </Box>
                   </MenuItem>
-                  );
-                })}
+                ))}
 
                 {hasUrlOverride && <Divider />}
                 {hasUrlOverride && (
                   <MenuItem
                     onClick={() => {
                       setAnchorEl(null);
-                      clearSiteOverride();
+                      window.location.replace(preparePrototypeSiteSwitch());
                     }}
                   >
                     <Typography variant="body2" color="error">
@@ -283,7 +255,7 @@ export default function DevTools() {
 
               <Stack spacing={1}>
                 <TextField select label="Scenario" value={scenario} onChange={event => { setScenario(event.target.value as PrototypeScenarioId); setProductKey(''); setScenarioError(''); }}>
-                  {prototypeScenarios.filter(row => !library || scenarioProducts(library, row.id).length > 0).map(row => <MenuItem key={row.id} value={row.id}>{row.label}</MenuItem>)}
+                  {prototypeScenarios.filter(row => scenarioProducts(library, row.id).length > 0).map(row => <MenuItem key={row.id} value={row.id}>{row.label}</MenuItem>)}
                 </TextField>
                 <TextField select label="Product" value={products.some(product => product.id === productKey) ? productKey : products[0]?.id ?? ''} onChange={event => setProductKey(event.target.value)} disabled={!products.length}>
                   {products.map(product => <MenuItem key={product.id} value={product.id}>{product.name}</MenuItem>)}

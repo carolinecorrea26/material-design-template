@@ -300,33 +300,6 @@
     },
     {
       "configuration": "coverage-minimum-age-years",
-      "product": "li-term",
-      "applicants": [
-        "member"
-      ],
-      "value": 17,
-      "source": "Main!O197; work eligibility: Main!R197"
-    },
-    {
-      "configuration": "coverage-maximum-age-years",
-      "product": "li-term",
-      "applicants": [
-        "member"
-      ],
-      "value": 69,
-      "source": "Main!O197; work eligibility: Main!R197"
-    },
-    {
-      "configuration": "coverage-minimum-work-hours",
-      "product": "li-term",
-      "applicants": [
-        "member"
-      ],
-      "value": 20,
-      "source": "Main!O197; work eligibility: Main!R197"
-    },
-    {
-      "configuration": "coverage-minimum-age-years",
       "product": "sh-hospital-income",
       "applicants": [
         "member"

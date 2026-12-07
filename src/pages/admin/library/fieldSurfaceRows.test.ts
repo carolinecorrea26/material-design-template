@@ -1,7 +1,7 @@
 import { withFreshStartCatalog } from "../../../domain/freshStartCatalog";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import type { LibraryCatalog } from "../../../services/libraryCatalogService";
+import { projectLibraryCatalog, type LibraryCatalog } from "../../../services/libraryCatalogService";
 import { fieldSurfaceLabel } from "./fieldSurfaceLabel";
 import { fieldSurfaceRows } from "./fieldSurfaceRows";
 import { storedApplicationPageRows } from "./storedLibraryModel";
@@ -39,7 +39,7 @@ describe("field component placements", () => {
     expect(physician.find(row => row.field.id === "ama-physician-email")?.field.required).toBe(true);
   });
   it("uses the effective Membership follow-up heading for AMA-GI", () => {
-    const rows = fieldSurfaceRows(catalog, "ama-gi");
+    const rows = fieldSurfaceRows(catalog, "amagi");
     expect(rows.find(row => row.field.id === "ama-physician-first-name" && row.pages.includes("membership"))?.surface)
       .toBe("Membership page · Member · Medical Student Information");
   });
@@ -72,6 +72,15 @@ describe("field component placements", () => {
       const validation = requirementsFieldValidationRows(asce).filter(row => row.field === field.id);
       expect(validation.some(row => row.required && row.when.includes("Quote calculator"))).toBe(true);
     }
+  });
+  it("uses the supplied compiled quote fields for the Home card and drawer", () => {
+    const compiled = projectLibraryCatalog(catalog, ["asce"]);
+    const homeFields = compiled.data.siteFieldConfigurations.filter(row => row.siteKey === "asce" && row.pageKey === "home");
+    homeFields.find(field => field.fieldKey === "zip-postal-code")!.values.label = "Scoped ZIP code";
+    homeFields.find(field => field.fieldKey === "gender")!.values.label = "Scoped gender";
+    const rows = fieldSurfaceRows(compiled, "asce");
+    expect(rows.find(row => row.surface === "Home eligibility card" && row.field.id === "zip-postal-code")?.field.label).toBe("Scoped ZIP code");
+    expect(rows.find(row => row.surface === "Quote calculator drawer" && row.field.id === "gender")?.field.label).toBe("Scoped gender");
   });
   it("uses the inspected site's category policy and retains Home hides", () => {
     const library = resolvePrototypeLibrary(structuredClone(catalog.data), "asce", "test");

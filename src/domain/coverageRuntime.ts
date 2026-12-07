@@ -90,9 +90,9 @@ export function noEligibleProductsMessage(products: CoverageDefinition[], values
   return requirementText('eligibility.no-eligible-products', { contact });
 }
 
-export function resolveApplicationCoverage(product: CoverageDefinition, applicant: CoverageApplicantId, values: Record<string, unknown>, products: CoverageDefinition[] = [product], options?: { deferUnansweredMembership?: boolean; purpose?: "quote" }) {
+export function resolveApplicationCoverage(product: CoverageDefinition, applicant: CoverageApplicantId, values: Record<string, unknown>, products: CoverageDefinition[] = [product], options?: { deferUnansweredMembership?: boolean; purpose?: "quote"; library?: PrototypeLibrary }) {
   const facts = requirementCoverageFacts(product, applicationApplicantFacts(values, applicant));
-  const library = getPrototypeLibrary();
+  const library = options?.library ?? getPrototypeLibrary();
   const quote = options?.purpose === "quote";
   const eligibility = quote ? 'eligible' : applicationProductEligibility(product, applicant, values, options?.deferUnansweredMembership);
   const calculatedLimit = resolveBenefitLimit(product.requirements, applicant, facts);

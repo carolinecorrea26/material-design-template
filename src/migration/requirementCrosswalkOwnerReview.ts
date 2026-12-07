@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import type { DatabaseSchema } from "../persistence/types";
 import { resolveAuditSnapshotSite as resolveEffectiveSite } from "./snapshotSiteResolution";
 import { buildPrototypeAssociationContext } from "../domain/prototypeAssociationProjection";
-import { buildPrototypeContent } from "../domain/prototypeConfigurationProjection";
+import { projectSiteContent } from "../domain/siteRequirements";
 import type { CrosswalkRow } from "./requirementCrosswalk";
 import evidence from "../../docs/project-review/step1-owner-review-evidence.json";
 
@@ -36,7 +36,7 @@ export function namedOwnerReviewSnapshot(db: DatabaseSchema, kind: "association"
   const content = site.configuration.content.filter(row => row.key.startsWith("pages.eligibility."));
   const entries = db.contentEntries.filter(row => content.some(value => value.key === row.key));
   const owners = unique([...page.provenance, ...page.fields.flatMap(field => field.provenance), ...page.sections.flatMap(section => [...section.definition.provenance, ...section.fields.flatMap(field => field.provenance)]), ...content.flatMap(value => value.provenance), ...entries.map(row => ref("contentEntries", row.key))]);
-  return { owners, value: { page, content, entries, resolvedContent: buildPrototypeContent(db, site).pages.eligibility } };
+  return { owners, value: { page, content, entries, resolvedContent: projectSiteContent(db, site).pages.eligibility } };
 }
 export function namedOwnerReviewHash(db: DatabaseSchema, kind: "association" | "ama-notice") {
   return hash(namedOwnerReviewSnapshot(db, kind));
@@ -50,7 +50,7 @@ export function reviewNamedOwnerRequirements(db: DatabaseSchema, rows: Crosswalk
     for (const row of rows.filter(row => ids.includes(row.id))) {
       row.executionOwners = snapshot.owners; row.ownerCandidates = []; row.ownerResolution = "recorded-review";
       row.scope.unresolved = []; row.atomization = "reviewed";
-      row.implementationReferences = kind === "association" ? ["src/pages/Membership.tsx", "src/config/clientFields/getClientPageFields.ts", "src/domain/prototypeAssociationProjection.ts", "src/data/associationSelection.ts"] : ["src/pages/Eligibility.tsx", "src/config/pages.ts", "src/content/index.ts", "src/domain/prototypeConfigurationProjection.ts"];
+      row.implementationReferences = kind === "association" ? ["src/pages/Membership.tsx", "src/config/clientFields/getClientPageFields.ts", "src/domain/prototypeAssociationProjection.ts", "src/data/associationSelection.ts"] : ["src/pages/Eligibility.tsx", "src/config/pages.ts", "src/content/index.ts", "src/domain/siteRequirements.ts"];
       row.verificationReferences = ["src/migration/namedOwnerReview.test.tsx", "src/migration/requirementCrosswalk.test.ts"];
       row.verificationStatus = matches ? "recorded-evidence" : "not-verified";
       row.disposition = matches ? "reviewed-current-template-functionality" : "review-pending";

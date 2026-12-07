@@ -1,10 +1,18 @@
 import { randomUUID } from 'node:crypto';
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
+export const draftTransport = (draft, payload) => ({
+  id: draft.id, version: draft.version, baseReleaseId: draft.baseReleaseId,
+  ...(draft.payload !== payload && { requiresResave: true }),
+});
 /** Prototype release records deliberately have no access to the production activation pointer. */
 export async function builderRelease({ path, body, state, commit, clock, drafts, currentPayload, quotes, validatePayload, actor }) {
   state.prototypeReleases ??= {}; state.prototypeHeads ??= {}; state.buildReviews ??= {}; state.launchQueue ??= {};
   state.builderDrafts ??= {};
-  const hydrate = row => { const library = drafts[row.libraryDraftId]; return { ...row, canEdit: row.ownerId === actor, draftDataJson: library ? { ...currentPayload(library.payload), mockTransport: { id: library.id, version: library.version, baseReleaseId: library.baseReleaseId } } : null }; };
+  const hydrate = row => {
+    const library = drafts[row.libraryDraftId];
+    const payload = library ? currentPayload(library.payload) : null;
+    return { ...row, canEdit: row.ownerId === actor, draftDataJson: payload ? { ...payload, mockTransport: draftTransport(library, payload) } : null };
+  };
   if (path === '/builder/catalog') {
     const payloads = Object.values(drafts).map(d => currentPayload(d.payload).data);
     const clients = payloads.flatMap(d => d.associationEntities.filter(c => (c.id.startsWith('build-association-') || c.id.startsWith('build-client-'))));
@@ -36,7 +44,7 @@ export async function builderRelease({ path, body, state, commit, clock, drafts,
   if (!['/builder/status', '/builder/queue'].includes(path) && owner && owner.ownerId !== actor) fail(403, 'Only the user who started this Site can edit it');
   const draft = drafts[body.id];
   const current = () => {
-    if (!draft || draft.version !== body.expectedVersion || draft.payloadHash !== body.payloadHash) fail(409, 'Save the draft and reload its current revision before review or launch.');
+    if (!draft || draft.version !== body.expectedVersion || draft.payloadHash !== body.payloadHash || currentPayload(draft.payload) !== draft.payload) fail(409, 'Save the draft and reload its current revision before review or launch.');
     return draft;
   };
   const strict = keys => { if (Object.keys(body).some(k => !keys.includes(k))) fail(400, 'Unexpected builder properties'); };

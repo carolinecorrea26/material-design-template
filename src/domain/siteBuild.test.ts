@@ -4,7 +4,7 @@ import { createLibraryDraft, editDraftField, editDraftBenefitPolicy, editDraftEl
 import { isBenefitPolicy, resolveNormalizedBenefit } from './benefitPolicy';
 import { createSiteBuild, prefillAssociationFromTpa } from './siteBuild';
 import { resolvePrototypeLibrary } from './prototypeLibrary';
-import { applicablePrototypePages } from './buildReviewPages';
+import { applicableSitePages } from './buildReviewPages';
 import { effectiveAnalyticsTags } from '../analytics/effectiveTags';
 import events from '../../requirements/global/admin/analytics-events.json';
 
@@ -24,7 +24,7 @@ describe('Site build identity and copied configuration', () => {
       hostingAssociationKey: association.key, associationName: association.name, newAssociation: false,
     });
     const projection = (saved: typeof draft) => resolvePrototypeLibrary(saved.data, saved.siteKey, saved.baseRevision);
-    const pages = (saved: typeof draft) => applicablePrototypePages(projection(saved)).map(page => page.key);
+    const pages = (saved: typeof draft) => applicableSitePages(projection(saved)).map(page => page.key);
     const tracked = (saved: typeof draft) => effectiveAnalyticsTags(events.analyticsTags as Parameters<typeof effectiveAnalyticsTags>[0], projection(saved));
     const qdView = 'portal.v1/health-qd/page/page';
     expect(pages(draft)).toContain('health-qd');

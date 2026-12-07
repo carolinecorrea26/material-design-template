@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "vitest";
 import { analyticsTagId, createAnalyticsPayload } from "../domain/analytics";
-import { getAnalyticsInventory } from "./inventory";
+import { getHistoricalAnalyticsInventory as getAnalyticsInventory } from "../migration/historicalAnalyticsInventory";
 import { attachPageAnalytics, setAnalyticsSink } from "./runtime";
 
 afterEach(() => { setAnalyticsSink(null); document.body.innerHTML = ""; });

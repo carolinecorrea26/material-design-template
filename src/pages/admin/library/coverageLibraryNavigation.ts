@@ -15,7 +15,7 @@ export function legacyCoverageLibraryHref(domain: string | undefined, search: UR
     || (legacyPolicies && (/rider/i.test(search.get("q") ?? "") || search.get("section") === "riders"));
   let destination: [domain: string, view: string | null] | undefined;
 
-  if (domain === "formulas") destination = ["rules", "calculations"];
+  if (domain === "formulas" || domain === "rules" && view === "calculations") destination = ["rules", null];
   else if (domain === "coverage-review" || (coverageDomain || configurationCoverage) && coverageView === "review") destination = ["rules", "review"];
   else if ((coverageDomain || configurationCoverage) && coverageView === "settings") destination = ["configurations", "coverage"];
   else if (oldCoverage || legacyPolicies) destination = ["coverage", riders ? "riders" : null];

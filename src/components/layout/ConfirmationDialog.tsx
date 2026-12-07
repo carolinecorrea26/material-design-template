@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { DialogContentText } from "@mui/material";
 import AppModal from "./AppModal";
 
@@ -5,10 +6,12 @@ type ConfirmationDialogProps = {
   open: boolean;
   onClose: () => void;
   title: string;
-  message: string;
+  message: ReactNode;
   confirmLabel?: string;
   cancelLabel?: string;
   confirmColor?: "primary" | "error";
+  maxWidth?: number;
+  minHeight?: string;
   onConfirm: () => void;
 };
 
@@ -20,14 +23,16 @@ export default function ConfirmationDialog({
   confirmLabel = "Yes",
   cancelLabel = "Cancel",
   confirmColor = "primary",
+  maxWidth = 480,
+  minHeight = "auto",
   onConfirm,
 }: ConfirmationDialogProps) {
   return (
     <AppModal
       open={open}
       onClose={onClose}
-      maxWidth={480}
-      minHeight="auto"
+      maxWidth={maxWidth}
+      minHeight={minHeight}
       title={title}
       role="alertdialog"
       actions={[

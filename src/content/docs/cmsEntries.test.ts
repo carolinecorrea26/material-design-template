@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { homeDefaults } from "../defaults";
 import { cmsEntries } from "./cmsEntries";
-import { siteEntities } from "../../data";
+import { detachedSiteRepository } from "../../repositories/staticSiteAdapter";
+const { siteEntities } = detachedSiteRepository;
 
 describe("cmsEntries", () => {
   it("represents each legal document as a single CMS item", () => {

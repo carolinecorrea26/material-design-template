@@ -39,15 +39,46 @@ export const templateCapabilities = {
   membershipStatus: (library: PrototypeLibrary) => hasField(library, 'membership-status'),
 } satisfies Record<string, (library: PrototypeLibrary) => boolean>;
 export type TemplateCapability = keyof typeof templateCapabilities;
-const cache = new WeakMap<SharedCatalog, PrototypeLibrary[]>();
-export function templateSourceLibraries(catalog: SharedCatalog) {
-  let libraries = cache.get(catalog);
-  if (!libraries) {
-    const data = withFreshStartCatalog(prototypeCatalogData(catalog), undefined, catalog.siteScope);
-    libraries = data.sites.map(site => resolveCompiledPrototypeLibrary(data, site.key, 'storybook:global-template'));
-    cache.set(catalog, libraries);
+const cache = new WeakMap<SharedCatalog, ReturnType<typeof compileTemplateSources>>();
+
+function compileTemplateSources(catalog: SharedCatalog) {
+  const data = withFreshStartCatalog(prototypeCatalogData(catalog), undefined, catalog.siteScope);
+  const libraries = new Map<string, PrototypeLibrary>();
+  const names = data.sites.flatMap(site => {
+    const client = data.associationEntities.find(association => association.id === site.hostingAssociationId)!;
+    return [client.name, ...data.associations.filter(association => association.hostingAssociationKey === client.key).map(association => association.definition.name)];
+  });
+  return {
+    siteKeys: data.sites.map(site => site.key),
+    names,
+    libraryFor(siteKey: string) {
+      const library = libraries.get(siteKey) ?? resolveCompiledPrototypeLibrary(data, siteKey, 'storybook:global-template');
+      libraries.set(siteKey, library);
+      return library;
+    },
+  };
+}
+
+function templateSources(catalog: SharedCatalog) {
+  let sources = cache.get(catalog);
+  if (!sources) {
+    sources = compileTemplateSources(catalog);
+    cache.set(catalog, sources);
   }
-  return libraries;
+  return sources;
+}
+
+export function templateSourceLibraries(catalog: SharedCatalog) {
+  const { siteKeys, libraryFor } = templateSources(catalog);
+  return siteKeys.map(libraryFor);
+}
+
+export function findTemplateSourceLibrary(catalog: SharedCatalog, matches: (library: PrototypeLibrary) => unknown) {
+  const { siteKeys, libraryFor } = templateSources(catalog);
+  for (const siteKey of siteKeys) {
+    const library = libraryFor(siteKey);
+    if (matches(library)) return library;
+  }
 }
 
 /** Presentation-only substitutions on a detached fixture. Stable field/product
@@ -63,11 +94,18 @@ function genericPresentation<T>(value: T, names: string[]): T {
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, (['id', 'key', 'fieldId', 'fieldKey', 'productKey', 'conditionId', 'visibilityConditionId'].includes(key) || key === 'value' && (typeof item !== 'object' || Array.isArray(item))) ? structuredClone(item) : genericPresentation(item, names)])) as T;
   return value;
 }
-export function buildGlobalTemplate(catalog: SharedCatalog, capability: TemplateCapability = 'standard', membership?: MembershipExampleConfiguration, eligibility?: EligibilityExampleConfiguration, coverage?: CoverageExampleConfiguration, beneficiary?: BeneficiaryExampleConfiguration, contact?: ContactExampleConfiguration, profile?: ProfileExampleConfiguration, review?: ReviewExampleConfiguration, health?: HealthExampleConfiguration, payment?: PaymentExampleConfiguration, home?: HomeExampleConfiguration): PrototypeLibrary {
-  const sources = templateSourceLibraries(catalog);
+export function buildGlobalTemplate(catalog: SharedCatalog, capability: TemplateCapability | 'theme' = 'standard', membership?: MembershipExampleConfiguration, eligibility?: EligibilityExampleConfiguration, coverage?: CoverageExampleConfiguration, beneficiary?: BeneficiaryExampleConfiguration, contact?: ContactExampleConfiguration, profile?: ProfileExampleConfiguration, review?: ReviewExampleConfiguration, health?: HealthExampleConfiguration, payment?: PaymentExampleConfiguration, home?: HomeExampleConfiguration): PrototypeLibrary {
+  const questionnaire = health?.questionnaire ? questionnaireExamples[health.questionnaire] as HealthQuestionnairePolicy : undefined;
+  const rider = questionnaire?.whenRider;
+  const findSource = (matches: (library: PrototypeLibrary) => boolean) => findTemplateSourceLibrary(catalog, library =>
+    matches(library) && (!health || library.products.some(product =>
+      product.id === health.product && (!rider || product.riders?.some(option => option.id === rider.riderId)),
+    )),
+  );
   // Optional examples inherit the common multi-product template when their
   // additional fields are unassigned. Enrollment must not change that base.
-  let source = sources.find(templateCapabilities[capability]) ?? sources.find(templateCapabilities.multipleTerms);
+  const preferredCapability = capability === 'theme' ? 'standard' : capability;
+  let source = findSource(templateCapabilities[preferredCapability]) ?? findSource(templateCapabilities.multipleTerms) ?? (health || capability === 'theme' ? findSource(() => true) : undefined);
   if (!source) throw new Error(`Missing global template capability: ${capability}`);
   if (membership || eligibility || coverage || beneficiary || contact || profile || review || health || payment || home) {
     // Compile an isolated effective assignment through the real source pipeline;
@@ -201,15 +239,18 @@ export function buildGlobalTemplate(catalog: SharedCatalog, capability: Template
         const target = (row.definition as { target?: { kind: string; productKey?: string } }).target;
         return target?.kind === 'product-journey-policy' && target.productKey === health.product;
       });
-      const assignment = requirements.siteProducts[key].catalog!.configurationValues.find(row => row.configurationKey === journey?.key);
+      const productCatalog = requirements.siteProducts[key].catalog!;
+      const assignment = productCatalog.configurationValues.find(row => row.configurationKey === journey?.key);
       if (!assignment || !assignment.value || typeof assignment.value !== 'object') throw new Error('Missing synthetic Health journey assignment');
       const policy = assignment.value as { healthPageByUnderwriting?: Record<string, string | null> };
       if (health.page !== 'health-cir') policy.healthPageByUnderwriting = { ...policy.healthPageByUnderwriting, QD: health.page, FUW: health.page, SI: health.page };
       const authoring = requirements.siteApplication[key].records;
-      const currentDefinitions = new Set(requirements.application.records.configurationDefinitions.filter(row => (row.definition as { target?: { kind: string } }).target?.kind === 'site-health-questionnaires').map(row => row.key));
-      authoring.configurationValues = authoring.configurationValues.filter(row => !currentDefinitions.has(row.configurationKey));
-      if (health.questionnaire) {
-        const value = structuredClone(questionnaireExamples[health.questionnaire]) as HealthQuestionnairePolicy;
+      const questionnaireKeys = new Set([...requirements.application.records.configurationDefinitions, ...definitions]
+        .filter(row => (row.definition as { target?: { kind: string } }).target?.kind === 'site-health-questionnaires').map(row => row.key));
+      authoring.configurationValues = authoring.configurationValues.filter(row => !questionnaireKeys.has(row.configurationKey));
+      productCatalog.configurationValues = productCatalog.configurationValues.filter(row => !questionnaireKeys.has(row.configurationKey));
+      if (questionnaire) {
+        const value = structuredClone(questionnaire);
         if (value.pageId !== health.page) throw new Error('Mismatched synthetic Health questionnaire');
         const id = `storybook.${health.page}.questionnaire`;
         requirements.application.records.configurationDefinitions.push({ id, key: id, position: 0, definition: { target: { kind: 'site-health-questionnaires' } } });
@@ -220,8 +261,7 @@ export function buildGlobalTemplate(catalog: SharedCatalog, capability: Template
     if (membership?.configuration === 'association') data.sitePolicies.find(policy => policy.siteKey === key)!.definition.associationSelection = { mode: 'select' };
     source = resolvePrototypeLibrary(data, key, 'storybook:synthetic-configuration', requirements);
   }
-  const names = sources.flatMap(library => [library.clientIdentity.name, ...library.associationContext.allAssociations.map(association => association.name)]);
-  const library = genericPresentation(structuredClone(source), names);
+  const library = genericPresentation(source, templateSources(catalog).names);
   library.site.siteKey = globalTemplateKey;
   library.site.hostingAssociationKey = 'demo';
   library.site.name.value = presentation.siteName;

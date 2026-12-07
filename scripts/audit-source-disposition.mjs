@@ -51,7 +51,7 @@ function verifyClauses(clauses, site, referenced) {
 }
 
 const batches = new Map();
-for (const { site, mainRows, clauses } of reconciliation.batches) {
+for (const { site, mainRows, clauses, unmappedProducts = [] } of reconciliation.batches) {
   const identity = data.sites.find(row => row.key === site);
   if (!identity || batches.has(site)) throw new Error(`Invalid reconciliation Site: ${site}`);
   const siteRoot = `requirements/parked/sites/${site}`;
@@ -60,16 +60,18 @@ for (const { site, mainRows, clauses } of reconciliation.batches) {
   const identifiers = [];
   const rows = new Set();
   const referenced = new Set();
-  for (const { row, product, planned } of mainRows) {
-    if (rows.has(row) || Boolean(product) === Boolean(planned)) throw new Error(`Invalid Main mapping: ${site}/${row}`);
+  for (const { row, product, planned, authority } of mainRows) {
+    if (rows.has(row) || Boolean(product) === Boolean(planned) || authority !== undefined && (authority !== 'provisional' || !product)) throw new Error(`Invalid Main mapping: ${site}/${row}`);
     rows.add(row);
     const source = ['D', 'E', 'F', 'G'].map(column => `Main!${column}${row}`);
     const [label, gNumber, situs, planCode] = source.map(key => workbookCells.get(key)?.value);
-    const gNumbers = String(gNumber).match(/\bG-\d{5}-\d+\b/g) ?? [];
-    if (!label || !gNumbers.length || planCode === undefined) throw new Error(`Missing Main identifiers: ${site}/${row}`);
-    const portalDummy = gNumbers.length > 1 ? /dummy number for Portal\s+(G-\d{5}-\d+)\b/i.exec(String(gNumber))?.[1] : undefined;
+    const gNumberText = String(gNumber);
+    const gNumbers = [...gNumberText.matchAll(/\bG-\d{4,5}-\d+\b/g)];
+    const primaryPlan = /^(\d+(?:-[a-z0-9]+)?)(?:\s+\([^()]+\))?$/i.exec(String(planCode).trim())?.[1];
+    if (!label || !gNumbers.length || !primaryPlan) throw new Error(`Missing Main identifiers: ${site}/${row}`);
+    const portalDummy = gNumbers.length === 2 && /\bdummy\s+number\s+for\s+Portal\b/i.test(gNumberText.slice(gNumbers[0].index + gNumbers[0][0].length, gNumbers[1].index)) ? gNumbers[1][0] : undefined;
     if (gNumbers.length > 1 && !portalDummy) throw new Error(`Ambiguous Main G number: ${site}/${row}`);
-    const roleValues = { gNumber: portalDummy ?? gNumbers[0], planCode: String(planCode) };
+    const roleValues = { gNumber: portalDummy ?? gNumbers[0][0], planCode: primaryPlan };
     if (product) {
       const assignment = activeProducts.find(item => item.productKey === product);
       if (!assignment || identifiers.some(item => item.product === product)) throw new Error(`Missing or repeated current offering: ${site}/${product}`);
@@ -86,13 +88,18 @@ for (const { site, mainRows, clauses } of reconciliation.batches) {
       }
       const identifierSource = hasSitus ? source : source.filter(ref => ref !== `Main!F${row}`);
       for (const ref of identifierSource.slice(1)) referenced.add(ref);
-      identifiers.push({ row, product, source: identifierSource, compiledAssignment: assignment.key, storedPrimary: roleValues, ...(hasSitus && { groupPolicySitus: situs }), ...(portalDummy && { workbookPortalDummy: portalDummy }) });
+      identifiers.push({ row, product, source: identifierSource, compiledAssignment: assignment.key, storedPrimary: roleValues, ...(authority && { authority }), ...(hasSitus && { groupPolicySitus: situs }), ...(portalDummy && { workbookPortalDummy: portalDummy }) });
     } else {
       if (!products.plannedRequirements?.some(record => record.id === planned && record.status === 'planned')) throw new Error(`Planned product requirement is missing: ${site}/${planned}`);
       identifiers.push({ row, planned, source });
     }
   }
-  if (activeProducts.length !== identifiers.filter(row => row.product).length) throw new Error(`Unreconciled current offering identities: ${site}`);
+  const productsWithDisposition = new Set(identifiers.filter(row => row.product).map(row => row.product));
+  for (const { product, clause } of unmappedProducts) {
+    if (productsWithDisposition.has(product) || !activeProducts.some(row => row.productKey === product) || !clauses.some(row => row.id === clause && row.status === 'unresolved')) throw new Error(`Invalid unmapped offering: ${site}/${product}`);
+    productsWithDisposition.add(product);
+  }
+  if (activeProducts.length !== productsWithDisposition.size) throw new Error(`Unreconciled current offering identities: ${site}`);
 
   const dispositions = verifyClauses(clauses, site, referenced);
   for (const ref of referenced) currentReferences.add(ref);
@@ -102,7 +109,7 @@ for (const { site, mainRows, clauses } of reconciliation.batches) {
     const column = parts?.[1];
     return sheet === 'Main' && rows.has(Number(parts?.[2])) && /^(?:[A-Z]|A[A-H])$/.test(column ?? '') && populated(record);
   }).map(cell => `Main!${cell.cell}`);
-  batches.set(site, { identifiers, clauses: clauses.length, dispositions, referencedMainCells: mainCells.filter(ref => referenced.has(ref)).length, remainingMainCells: mainCells.filter(ref => !referenced.has(ref)) });
+  batches.set(site, { identifiers, ...(unmappedProducts.length && { unmappedProducts }), clauses: clauses.length, dispositions, referencedMainCells: mainCells.filter(ref => referenced.has(ref)).length, remainingMainCells: mainCells.filter(ref => !referenced.has(ref)) });
 }
 const sharedClauses = reconciliation.sharedClauses ?? [];
 const sharedDispositions = verifyClauses(sharedClauses, undefined, currentReferences);

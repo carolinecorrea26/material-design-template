@@ -1,11 +1,12 @@
-import { applicablePrototypePages } from '../domain/buildReviewPages';
+import { applicableSitePages } from '../domain/buildReviewPages';
 import { getFieldPlacements, getSiteFieldInventory } from '../config/fields/inspectionInventory';
 import { analyticsTagId, type AnalyticsTag } from '../domain/analytics';
 import { getPrototypeLibrary, type PrototypeLibrary } from '../domain/prototypeLibrary';
+import type { SiteRequirements } from '../domain/siteRequirements';
 
 /** Event definitions come from the catalog. Applicability comes from effective placements. */
-export function effectiveAnalyticsTags(tags: readonly AnalyticsTag[], library: PrototypeLibrary): AnalyticsTag[] {
-  const pages = new Set<string>(applicablePrototypePages(library).map(page => page.key));
+export function effectiveAnalyticsTags(tags: readonly AnalyticsTag[], library: SiteRequirements): AnalyticsTag[] {
+  const pages = new Set<string>(applicableSitePages(library).map(page => page.key));
   const fieldTags = new Set(getSiteFieldInventory(library.site.siteKey, library).flatMap(row =>
     getFieldPlacements(row).flatMap(({ pageId }) => [
       analyticsTagId(pageId, 'field', row.field.id),

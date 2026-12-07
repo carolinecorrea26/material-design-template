@@ -1,6 +1,6 @@
 import { getResolvedFieldResolutionsForSite } from "../fields/resolvedFieldRegistry";
 import { siteFieldOverrides } from "../fields/fieldOverrides";
-import { getSiteIdForClientAlias, siteEntities } from "../../data/registry";
+import { detachedSiteRepository } from "../../repositories/staticSiteAdapter";
 import type { ClientConfig } from "../clients/types";
 import {
   configurationsData,
@@ -77,8 +77,8 @@ const CONFIG_ACCESSORS: Partial<Record<string, (client: ClientConfig) => unknown
   "ClientConfig.coverageQuestions": (c) => c.coverageQuestions,
   "ClientConfig.coverages.hideSmokerQuestion": (c) => c.coverages.hideSmokerQuestion,
   "ClientConfig.fields[pageId].extra / hidden / required / overrides": (c) => c.fields,
-  "ClientConfig.fields.membership.extra": (c) => getResolvedFieldResolutionsForSite("membership", getSiteIdForClientAlias(c.id), {
-    sites: siteEntities, clientForSite: () => c, fieldOverrides: siteFieldOverrides,
+  "ClientConfig.fields.membership.extra": (c) => getResolvedFieldResolutionsForSite("membership", detachedSiteRepository.getSiteIdForClientAlias(c.id) ?? 'demo', {
+    sites: detachedSiteRepository.siteEntities, clientForSite: () => c, fieldOverrides: siteFieldOverrides,
   }).filter(field => field.included && field.status === "client-specific").map(field => field.fieldId),
 };
 

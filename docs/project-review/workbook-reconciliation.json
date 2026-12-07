@@ -4,7 +4,7 @@
   "scope": "Clause review for the AMA-GI and AVMA Graduate Main product rows and the supporting cells cited below. These references record evidence and follow-up. The linked requirements JSON remains the source of product behavior.",
   "batches": [
     {
-      "site": "ama-gi",
+      "site": "amagi",
       "mainRows": [
         {
           "row": 129,
@@ -148,8 +148,8 @@
                 "amountOptions"
               ],
               "keys": [
-                "ama-gi.li-term.amounts.50000",
-                "ama-gi.li-term.amounts.100000"
+                "amagi.li-term.amounts.50000",
+                "amagi.li-term.amounts.100000"
               ]
             }
           ],
@@ -182,7 +182,7 @@
                 "amountOptions"
               ],
               "keys": [
-                "ama-gi.di-short-term.amounts.1000"
+                "amagi.di-short-term.amounts.1000"
               ]
             }
           ],
@@ -2582,7 +2582,7 @@
       ]
     },
     {
-      "site": "waepa-gi",
+      "site": "waepagi",
       "mainRows": [
         {
           "row": 386,
@@ -2846,7 +2846,7 @@
                 "plannedRequirements"
               ],
               "keys": [
-                "waepa-gi-production-form-and-review"
+                "waepagi-production-form-and-review"
               ]
             }
           ]
@@ -3373,6 +3373,1676 @@
           ]
         }
       ]
+    },
+    {
+      "site": "nso",
+      "mainRows": [
+        {
+          "row": 318,
+          "product": "li-term"
+        },
+        {
+          "row": 319,
+          "product": "li-50plus"
+        },
+        {
+          "row": 320,
+          "product": "li-add"
+        },
+        {
+          "row": 321,
+          "product": "di-ltd"
+        },
+        {
+          "row": 322,
+          "product": "li-10yr"
+        },
+        {
+          "row": 323,
+          "product": "li-20yr"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "nso-site-and-offerings",
+          "status": "matched",
+          "source": [
+            "Main!A318",
+            "Main!B318",
+            "Main!C318",
+            "Main!D318",
+            "Main!B319",
+            "Main!C319",
+            "Main!D319",
+            "Main!B320",
+            "Main!C320",
+            "Main!D320",
+            "Main!B321",
+            "Main!C321",
+            "Main!D321",
+            "Main!B322",
+            "Main!C322",
+            "Main!D322",
+            "Main!B323",
+            "Main!C323",
+            "Main!D323"
+          ],
+          "summary": "NSO has six enrolled offers across Life, AD&D and Disability. The G-numbers, plan codes and Alabama group policy situs identify the active products.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProducts"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "products"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "nso-life-amount-age-and-aggregate",
+          "status": "matched",
+          "source": [
+            "Main!H318",
+            "Main!I318",
+            "Main!J318",
+            "Main!K318",
+            "Main!O318",
+            "Main!P318",
+            "Main!Q318",
+            "Main!H319",
+            "Main!I319",
+            "Main!J319",
+            "Main!K319",
+            "Main!O319",
+            "Main!P319",
+            "Main!Q319",
+            "Main!H322",
+            "Main!I322",
+            "Main!J322",
+            "Main!K322",
+            "Main!O322",
+            "Main!P322",
+            "Main!Q322",
+            "Main!H323",
+            "Main!I323",
+            "Main!J323",
+            "Main!K323",
+            "Main!O323",
+            "Main!P323",
+            "Main!Q323"
+          ],
+          "summary": "Adults have the reviewed Life schedules and ages. Traditional Term uses $25,000–$500,000 in $25,000 steps at ages 17–64. Senior Term uses $10,000–$100,000 in $10,000 steps at ages 50–74. The 10- and 20-year plans use $50,000–$200,000 in $50,000 steps, with maximum adult ages 59 and 54. Each Level Term child amount is $5,000, ages 15 days through 18 or 25 for full-time students. The four plans share the $800,000 per-person maximum.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ]
+            },
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.reviewed-life-aggregate"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "nso-level-term-member-prerequisite",
+          "status": "matched",
+          "source": [
+            "Main!T322",
+            "Main!T323"
+          ],
+          "summary": "Child Level Term requires member Life coverage. The applicant can use the same plan or another NSO Life plan, including qualifying verified existing coverage. The shared Eligibility note addresses the unmarried criterion.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "coverageDependencies"
+              ],
+              "keys": [
+                "{{site}}.li-10yr.child-requires-life-member",
+                "{{site}}.li-20yr.child-requires-life-member"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "content/eligibility.json",
+              "path": [
+                "eligibility.note.children"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "nso-accident-base-and-dependent-schedule",
+          "status": "planned",
+          "source": [
+            "Main!H320",
+            "Main!I320",
+            "Main!J320",
+            "Main!O320",
+            "Main!P320",
+            "Main!Q320",
+            "Main!T320"
+          ],
+          "summary": "The member options are $100,000, $150,000, $200,000 and $250,000. Adults are 17–69 and children are eligible through 18 or 25 as full-time students. The current family percentages are provisional pending the official schedule.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "nso-family-accident-schedule"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ]
+            },
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-add.reviewed-dependent-policy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nso-disability-benefit-and-entry",
+          "status": "matched",
+          "source": [
+            "Main!H321",
+            "Main!I321",
+            "Main!J321",
+            "Main!O321",
+            "Main!P321",
+            "Main!Q321",
+            "Main!R321",
+            "Main!S321",
+            "Main!T321",
+            "Disability!A35",
+            "Disability!D35",
+            "Disability!F35",
+            "Disability!G35"
+          ],
+          "summary": "Disability is member-only, with a 20-hour work minimum and ages 17–64 as confirmed December 2. The $500–$5,000 schedule uses $100 steps and a 60% earnings cap. The waiting periods are 30, 60 and 90 days and the benefit terms are two or five years. Work and benefit ages have the same maximum.",
+          "owners": [
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productAmountRules"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.di-ltd.reviewed-benefit-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "nso-no-additional-riders-or-life-aggregate",
+          "status": "reference",
+          "source": [
+            "Main!L318",
+            "Main!L319",
+            "Main!L320",
+            "Main!L321",
+            "Main!L322",
+            "Main!L323",
+            "Main!K320",
+            "Main!K321"
+          ],
+          "summary": "The Main rows assign no optional riders and exclude AD&D and Disability from the Life maximum.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productRiders"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.reviewed-life-aggregate"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nso-residency",
+          "status": "prototype-override",
+          "source": [
+            "Main!M318",
+            "Main!N318",
+            "Main!N319",
+            "Main!N320",
+            "Main!N321",
+            "Main!N322",
+            "Main!N323"
+          ],
+          "summary": "The current Site assignments retain separate Life/AD&D and LTD allowlists from the Main exclusions. The prototype uses the reviewed state/DC scope and retains the source spelling repairs and geography review notes.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-term.journey-residency",
+                "{{site}}.li-50plus.journey-residency",
+                "{{site}}.li-add.journey-residency",
+                "{{site}}.di-ltd.journey-residency",
+                "{{site}}.li-10yr.journey-residency",
+                "{{site}}.li-20yr.journey-residency"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "nso-child-and-spouse-inapplicable-cells",
+          "status": "reference",
+          "source": [
+            "Main!T318",
+            "Main!T319"
+          ],
+          "summary": "Traditional and Senior Term have adult roles only and do not offer child coverage.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProductApplicants"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nso-adult-identity-and-physician-placement",
+          "status": "prototype-override",
+          "source": [
+            "Main!R318",
+            "Main!R319",
+            "Main!R320",
+            "Main!R321",
+            "Main!R322",
+            "Main!R323",
+            "Main!S318",
+            "Main!S319",
+            "Main!S320",
+            "Main!S322",
+            "Main!S323"
+          ],
+          "summary": "The approved shared Profile handles SSN and applicable driving-license questions. NSO disables the physician section for both adults through its Site setting. The workbook uses Contact for the QD driving-license prompt. The spouse member-role disclosure is a separate plan.",
+          "owners": [
+            {
+              "file": "pages/profile.json",
+              "path": [
+                "configurations",
+                "physician-information"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "fields.json",
+              "path": [
+                "fields"
+              ],
+              "keys": [
+                "social-security-number"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts",
+            "src/pages/Profile.configuration.test.tsx"
+          ]
+        },
+        {
+          "id": "nso-spouse-role-disclosure",
+          "status": "planned",
+          "source": [
+            "Main!S318",
+            "Main!S319",
+            "Main!S320",
+            "Main!S322",
+            "Main!S323"
+          ],
+          "summary": "Confirm the role-election disclosure and evidence for a spouse who is also a member. The source separates spouse participation from a requirement to elect member base Life.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "nso-spouse-role-disclosure"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nso-senior-term-required-health",
+          "status": "matched",
+          "source": [
+            "Main!U319",
+            "Main!V319",
+            "Main!W319",
+            "Main!AA319"
+          ],
+          "summary": "Senior Term uses Full Underwriting and the existing TELE Health route for both adult applicants. The user confirmed required Health on December 2. The Main form reference supplies the TELE handoff for the prototype.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-50plus.journey-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "nso-accident-no-medical",
+          "status": "matched",
+          "source": [
+            "Main!U320",
+            "Main!V320",
+            "Main!W320",
+            "Main!AA320",
+            "Main!AC320"
+          ],
+          "summary": "AD&D has no medical underwriting or tobacco collection. The source form is retained in production evidence.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-add.journey-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "nso-current-health-routing-and-source-comparison",
+          "status": "planned",
+          "source": [
+            "Main!U318",
+            "Main!V318",
+            "Main!W318",
+            "Main!U321",
+            "Main!V321",
+            "Main!W321",
+            "Main!U322",
+            "Main!V322",
+            "Main!W322",
+            "Main!Z322",
+            "Main!U323",
+            "Main!V323",
+            "Main!W323",
+            "Main!Z323",
+            "Main!AA318",
+            "Main!AA321",
+            "Main!AA322",
+            "Main!AA323",
+            "QD LI!J96",
+            "QD LI!K96",
+            "QD LI!J97",
+            "QD LI!K97",
+            "QD LI!J98",
+            "QD LI!K98",
+            "SUP DI Health questions!A38",
+            "SUP DI Health questions!B38",
+            "SUP DI Health questions!C38",
+            "SUP DI Health questions!D38",
+            "SUP DI Health questions!E38",
+            "SUP DI Health questions!F38"
+          ],
+          "summary": "Reconcile the exact provider/form variants with the effective prototype paths. The Main Level Term QD flags and the QD LI processing worksheets use different scopes. Keep the approved questionnaire routing and confirm production assignments separately.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "nso-production-forms-and-tobacco"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nso-jet-issue-tobacco",
+          "status": "planned",
+          "source": [
+            "Main!AC318",
+            "Main!AD318",
+            "Main!AC319",
+            "Main!AC321",
+            "Main!AC322",
+            "Main!AC323",
+            "QD LI!H96",
+            "QD LI!H97",
+            "QD LI!H98"
+          ],
+          "summary": "Reconcile product-specific Health History placement and the Traditional Term 12-month Main versus 24-month QD LI duration. Main lists 24 months for the Level Term plans, and the Disability row says No.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "nso-production-forms-and-tobacco"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nso-beneficiary-roles",
+          "status": "matched",
+          "source": [
+            "Main!AB318",
+            "Main!AB319",
+            "Main!AB320",
+            "Main!AB321",
+            "Main!AB322",
+            "Main!AB323"
+          ],
+          "summary": "Adult Life and AD&D elections collect Beneficiary information through the shared page. Disability and child roles are outside collection.",
+          "owners": [
+            {
+              "file": "pages/beneficiary.json",
+              "path": [
+                "productNotes"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "configurations/beneficiary.json",
+              "path": [
+                "configurations"
+              ],
+              "keys": [
+                "beneficiary-categories"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "nso-required-synchronized-payment",
+          "status": "matched",
+          "source": [
+            "Main!AE318",
+            "Main!AF318",
+            "Main!AG318",
+            "Main!AG319",
+            "Main!AG320",
+            "Main!AG321",
+            "Main!AG322",
+            "Main!AG323"
+          ],
+          "summary": "Payment is required and synchronized. EFT offers monthly, quarterly, semiannual and annual frequencies. Direct Bill offers quarterly, semiannual or annual.",
+          "owners": [
+            {
+              "file": "pages/payment.json",
+              "path": [
+                "requirement"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-term.journey-policy",
+                "{{site}}.li-50plus.journey-policy",
+                "{{site}}.li-add.journey-policy",
+                "{{site}}.di-ltd.journey-policy",
+                "{{site}}.li-10yr.journey-policy",
+                "{{site}}.li-20yr.journey-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "nso-direct-bill-fee",
+          "status": "planned",
+          "source": [
+            "Main!AH318",
+            "Main!AI318"
+          ],
+          "summary": "The workbook proposes $5 for Direct Bill and asks for confirmation. The existing zero fee is a provisional mock value. Confirm the fee and collection basis before adoption.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "nso-direct-bill-fee"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "csea",
+      "mainRows": [
+        {
+          "row": 246,
+          "product": "di-ltd",
+          "authority": "provisional"
+        }
+      ],
+      "unmappedProducts": [
+        {
+          "product": "li-add",
+          "clause": "csea-standalone-accident-identity"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "csea-disability-identity",
+          "status": "unresolved",
+          "source": [
+            "Main!A246",
+            "Main!B246",
+            "Main!C246",
+            "Main!D246",
+            "Main!E246",
+            "Main!G246"
+          ],
+          "summary": "The approved provisional Standard Disability row has the CSEA GI label and carries G-11628-0 and plan 601. The user will supply confirmed Standard product identifiers.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "csea-standard-product-identifiers"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productIdentifiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "csea-standalone-accident-identity",
+          "status": "unresolved",
+          "source": [
+            "Main!AB246",
+            "Beneficiary Note!A6",
+            "Beneficiary Note!B6",
+            "Beneficiary Note!C6"
+          ],
+          "summary": "Standalone AD&D is an active member product using mock identifiers. Main references AD&D for Beneficiary participation without a standalone primary identifier. The user will supply the Standard product codes.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "csea-standard-product-identifiers"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productIdentifiers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "csea-alternate-gi-source-row",
+          "status": "reference",
+          "source": [
+            "Main!B246",
+            "Main!B247",
+            "Main!C247",
+            "Main!D247",
+            "Main!E247",
+            "Main!G247",
+            "Main!I247",
+            "Main!J247",
+            "Main!K247",
+            "Main!L247",
+            "Main!M247",
+            "Main!N247",
+            "Main!O247",
+            "Main!P247",
+            "Main!Q247",
+            "Main!R247",
+            "Main!S247",
+            "Main!T247",
+            "Main!U247",
+            "Main!V247",
+            "Main!W247",
+            "Main!X247",
+            "Main!Z247",
+            "Main!AA247",
+            "Main!AB247",
+            "Main!AC247",
+            "Main!AD247",
+            "Main!AE247",
+            "Main!AF247",
+            "Main!AG247",
+            "Main!AH247"
+          ],
+          "summary": "Main row 247 retains a separately labeled NYL-21218 variant without the earlier row’s attached dependent benefits. Its cells are alternate-program evidence pending confirmed Standard identifiers.",
+          "owners": []
+        },
+        {
+          "id": "csea-provisional-geographic-scope",
+          "status": "prototype-override",
+          "source": [
+            "Main!M246",
+            "Main!N246"
+          ],
+          "summary": "The current prototype follows the explicit five-state allowlist in M246. N246 lists the same NY, NJ, VT, PA and CT codes under exclusions. Authoritative Standard program scope remains part of the identity review.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.di-ltd.reviewed-residency",
+                "{{site}}.li-add.residency"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "csea-adult-age-work-and-occupation",
+          "status": "prototype-override",
+          "source": [
+            "Main!O246",
+            "Main!P246",
+            "Main!Q246",
+            "Main!R246"
+          ],
+          "summary": "The active Disability product is member-only and uses the adopted ages 17–65, duties gate, and clerical/non-clerical selection. Production class benefits are pending program confirmation.",
+          "owners": [
+            {
+              "file": "coverage.json",
+              "path": [
+                "assignments"
+              ]
+            },
+            {
+              "file": "pages/membership.json",
+              "path": [
+                "include"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts",
+            "src/domain/freshStartCatalog.test.ts"
+          ]
+        },
+        {
+          "id": "csea-attached-dependent-benefits",
+          "status": "prototype-override",
+          "source": [
+            "Main!I246",
+            "Main!J246",
+            "Main!S246",
+            "Main!T246"
+          ],
+          "summary": "Disability offers optional spouse accident amounts of $500/$1,000 and a child outpatient benefit. These are attached benefits, with no separate spouse/child elections. The approved prototype records the under-19 notice without adding individual child records or an attestation checkbox.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productRiders"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.di-ltd.selection-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts",
+            "src/domain/clientRuntimeAccuracy.test.ts"
+          ]
+        },
+        {
+          "id": "csea-beneficiary-and-no-aggregate",
+          "status": "matched",
+          "source": [
+            "Main!AB246",
+            "Main!K246"
+          ],
+          "summary": "The standalone AD&D member can enter Beneficiary information. Disability has no Beneficiary collection and does not participate in a Life aggregate.",
+          "owners": [
+            {
+              "file": "pages/beneficiary.json",
+              "path": [
+                "requirement"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.life-aggregate-participation"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "csea-payment-and-billing",
+          "status": "matched",
+          "source": [
+            "Main!AE246",
+            "Main!AH246"
+          ],
+          "summary": "Main row 246 specifies payroll deduction for Disability. Both active CSEA journeys omit online collection. The Site assigns Payment to none and disables Online Payment, reflecting the current behavior in Library and the prototype.",
+          "owners": [
+            {
+              "file": "pages/payment.json",
+              "path": [
+                "requirement"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.di-ltd.journey-policy",
+                "{{site}}.li-add.journey-policy"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteFeatures"
+              ],
+              "keys": [
+                "{{site}}.feature-online-payment"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "csea-form-benefit-and-underwriting",
+          "status": "planned",
+          "source": [
+            "Main!L246",
+            "Main!U246",
+            "Main!V246",
+            "Main!W246",
+            "Main!AA246",
+            "Main!AD246",
+            "Disability!A45",
+            "Disability!B45",
+            "Disability!C45",
+            "Disability!D45",
+            "Disability!E45",
+            "Disability!F45",
+            "Disability!G45",
+            "Disability!H45"
+          ],
+          "summary": "Confirm the active program before adopting the source included rider, no-medical flags, GMA-AC-IR assignment, and the Disability-tab schedule. Retain the current provisional occupation benefits and Health handoff during identity review.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "csea-program-benefits-and-forms"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.di-ltd.reviewed-benefit-policy",
+                "{{site}}.di-ltd.journey-policy"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "abe",
+      "mainRows": [
+        {
+          "row": 39,
+          "product": "li-term"
+        },
+        {
+          "row": 40,
+          "product": "li-10yr"
+        },
+        {
+          "row": 41,
+          "product": "li-20yr"
+        },
+        {
+          "row": 42,
+          "product": "li-50plus"
+        },
+        {
+          "row": 43,
+          "product": "li-add"
+        },
+        {
+          "row": 44,
+          "product": "di-ltd-plus"
+        },
+        {
+          "row": 45,
+          "product": "di-ltd"
+        },
+        {
+          "row": 46,
+          "product": "di-mtd"
+        },
+        {
+          "row": 47,
+          "product": "sh-critical-illness"
+        },
+        {
+          "row": 48,
+          "product": "oo-professional"
+        },
+        {
+          "row": 49,
+          "product": "sh-hospital-money"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "abe-current-offering-identifiers",
+          "status": "matched",
+          "source": [
+            "Main!B39",
+            "Main!C39",
+            "Main!D39",
+            "Main!B40",
+            "Main!C40",
+            "Main!D40",
+            "Main!B41",
+            "Main!C41",
+            "Main!D41",
+            "Main!B42",
+            "Main!C42",
+            "Main!D42",
+            "Main!B43",
+            "Main!C43",
+            "Main!D43",
+            "Main!B44",
+            "Main!C44",
+            "Main!D44",
+            "Main!B45",
+            "Main!C45",
+            "Main!D45",
+            "Main!B46",
+            "Main!C46",
+            "Main!D46",
+            "Main!B47",
+            "Main!C47",
+            "Main!D47",
+            "Main!B48",
+            "Main!C48",
+            "Main!D48",
+            "Main!B49",
+            "Main!C49",
+            "Main!D49",
+            "Main!A39"
+          ],
+          "summary": "All eleven active offerings have Site primary codes and Illinois policy situs. Critical Illness and Hospital Money use the shared Supplemental Health category.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProducts"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productIdentifiers"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "products"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "abe-life-portfolio-limit",
+          "status": "matched",
+          "source": [
+            "Main!K39",
+            "Main!K40",
+            "Main!K41",
+            "Main!K42",
+            "Main!K43",
+            "Main!K47",
+            "Main!K48",
+            "Main!K49"
+          ],
+          "summary": "The four Life products share a per-person $2 million maximum. AD&D, CI, Professional Overhead and Hospital Money are outside that limit.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.reviewed-life-aggregate"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "abe-adult-beneficiary",
+          "status": "matched",
+          "source": [
+            "Main!AB39",
+            "Main!AB40",
+            "Main!AB41",
+            "Main!AB42",
+            "Main!AB43",
+            "Main!AB44",
+            "Main!AB45",
+            "Main!AB46",
+            "Main!AB47",
+            "Main!AB48",
+            "Main!AB49"
+          ],
+          "summary": "The shared optional Beneficiary page applies to active adult Life and AD&D elections. Child coverage and the other product categories do not collect Beneficiaries.",
+          "owners": [
+            {
+              "file": "pages/beneficiary.json",
+              "path": [
+                "requirement"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "configurations/beneficiary.json",
+              "path": [
+                "configurations"
+              ],
+              "keys": [
+                "beneficiary-categories"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "abe-payment-options",
+          "status": "prototype-override",
+          "source": [
+            "Main!AE39",
+            "Main!AH39"
+          ],
+          "summary": "Current ABE Payment is optional. It uses monthly ACH, and quarterly, semiannual and annual direct bill across the enrolled products. The captured workbook describes options and does not assign a billing fee for this row.",
+          "owners": [
+            {
+              "file": "pages/payment.json",
+              "path": [
+                "requirement"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.li-term.journey-policy",
+                "{{site}}.li-10yr.journey-policy",
+                "{{site}}.li-20yr.journey-policy",
+                "{{site}}.li-50plus.journey-policy",
+                "{{site}}.li-add.journey-policy",
+                "{{site}}.di-ltd-plus.journey-policy",
+                "{{site}}.di-ltd.journey-policy",
+                "{{site}}.di-mtd.journey-policy",
+                "{{site}}.sh-critical-illness.journey-policy",
+                "{{site}}.oo-professional.journey-policy",
+                "{{site}}.sh-hospital-money.journey-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "abe-email-placement",
+          "status": "prototype-override",
+          "source": [
+            "Main!R39"
+          ],
+          "summary": "The retained source asks for email at Eligibility and Contact. The shared approved prototype collects the required applicant email at Membership and includes spouse email at Contact where applicable. The R39 PDF and dividend clauses remain in the retained review.",
+          "owners": [
+            {
+              "scope": "global",
+              "file": "rules/membership.json",
+              "path": [
+                "rules"
+              ],
+              "keys": [
+                "membership-core-configuration-constraints"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts",
+            "src/domain/freshStartCatalog.test.ts"
+          ]
+        },
+        {
+          "id": "abe-financial-questionnaire",
+          "status": "prototype-override",
+          "source": [
+            "SUP DI Health questions!O50",
+            "SUP DI Health questions!U50",
+            "SUP DI Health questions!V50"
+          ],
+          "summary": "The approved shared Profile section applies to a member whose selected ABE Disability benefits total at least $7,000/month, excluding Overhead. It does not depend on a QD Life election or completion of Health and does not add a spouse questionnaire.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.profile-financial-questionnaire"
+              ]
+            },
+            {
+              "scope": "global",
+              "file": "rules/application.json",
+              "path": [
+                "rules"
+              ],
+              "keys": [
+                "profile-financial-questionnaire-applicability"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "abe-hospital-money-tobacco",
+          "status": "prototype-override",
+          "source": [
+            "Main!AC49",
+            "Main!AD49",
+            "Main!AO49",
+            "Main!AP49",
+            "Main!AR49"
+          ],
+          "summary": "The retained ABE approval keeps the configurable shared Supplemental Health tobacco question because Critical Illness uses it. The workbook says Hospital Money has no smoker question and its production pricing has no tobacco input. Fictional estimates remain within the mock rating scope.",
+          "owners": [
+            {
+              "file": "application.json",
+              "path": [
+                "records",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.coverage-category-questions"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "configurationValues"
+              ],
+              "keys": [
+                "{{site}}.sh-hospital-money.journey-policy"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts",
+            "src/migration/abeApprovedDecisions.test.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "site": "ama",
+      "mainRows": [
+        {
+          "row": 117,
+          "product": "sh-hospital-income"
+        },
+        {
+          "row": 118,
+          "product": "di-step-rated"
+        },
+        {
+          "row": 119,
+          "product": "di-level-rated"
+        },
+        {
+          "row": 120,
+          "product": "li-10yr"
+        },
+        {
+          "row": 121,
+          "product": "li-15yr"
+        },
+        {
+          "row": 122,
+          "product": "li-20yr"
+        },
+        {
+          "row": 123,
+          "product": "li-term"
+        },
+        {
+          "row": 124,
+          "product": "li-preferred"
+        },
+        {
+          "row": 125,
+          "product": "oo-office-overhead"
+        },
+        {
+          "row": 126,
+          "product": "li-premier-accident"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "ama-current-offering-identifiers",
+          "status": "matched",
+          "source": [
+            "Main!B117",
+            "Main!C117",
+            "Main!D117",
+            "Main!B118",
+            "Main!C118",
+            "Main!D118",
+            "Main!B119",
+            "Main!C119",
+            "Main!D119",
+            "Main!B120",
+            "Main!C120",
+            "Main!D120",
+            "Main!B121",
+            "Main!C121",
+            "Main!D121",
+            "Main!B122",
+            "Main!C122",
+            "Main!D122",
+            "Main!B123",
+            "Main!C123",
+            "Main!D123",
+            "Main!B124",
+            "Main!C124",
+            "Main!D124",
+            "Main!B125",
+            "Main!C125",
+            "Main!D125",
+            "Main!B126",
+            "Main!C126",
+            "Main!D126",
+            "Main!A117"
+          ],
+          "summary": "All ten active offerings have Site primary codes. Nine rows provide Illinois situs. The Hospital Indemnity row supplies no situs.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProducts"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productIdentifiers"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "products"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "site": "avmalifetrust",
+      "mainRows": [
+        {
+          "row": 187,
+          "product": "li-group-term"
+        },
+        {
+          "row": 188,
+          "product": "li-10yr"
+        },
+        {
+          "row": 189,
+          "product": "li-20yr"
+        },
+        {
+          "row": 190,
+          "product": "li-50plus"
+        },
+        {
+          "row": 191,
+          "product": "li-add"
+        },
+        {
+          "row": 192,
+          "product": "di-ltd"
+        },
+        {
+          "row": 193,
+          "product": "di-ltd-plus"
+        },
+        {
+          "row": 194,
+          "product": "di-short-term"
+        },
+        {
+          "row": 195,
+          "product": "sh-critical-illness"
+        },
+        {
+          "row": 196,
+          "product": "oo-professional"
+        },
+        {
+          "row": 197,
+          "planned": "avma-standard-basic-protection-package"
+        },
+        {
+          "row": 198,
+          "product": "sh-hospital-income"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "avmalifetrust-current-offering-identifiers",
+          "status": "matched",
+          "source": [
+            "Main!B187",
+            "Main!C187",
+            "Main!D187",
+            "Main!B188",
+            "Main!C188",
+            "Main!D188",
+            "Main!B189",
+            "Main!C189",
+            "Main!D189",
+            "Main!B190",
+            "Main!C190",
+            "Main!D190",
+            "Main!B191",
+            "Main!C191",
+            "Main!D191",
+            "Main!B192",
+            "Main!C192",
+            "Main!D192",
+            "Main!B193",
+            "Main!C193",
+            "Main!D193",
+            "Main!B194",
+            "Main!C194",
+            "Main!D194",
+            "Main!B195",
+            "Main!C195",
+            "Main!D195",
+            "Main!B196",
+            "Main!C196",
+            "Main!D196",
+            "Main!B198",
+            "Main!C198",
+            "Main!D198",
+            "Main!A187"
+          ],
+          "summary": "Eleven current offerings have Site primary codes and Illinois policy situs. Explicit workbook portal dummy codes match the current display roles. BPP has its own planned disposition.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProducts"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productIdentifiers"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "products"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        },
+        {
+          "id": "avma-standard-basic-protection-package",
+          "status": "planned",
+          "source": [
+            "Main!B197",
+            "Main!C197",
+            "Main!D197",
+            "Main!E197",
+            "Main!F197",
+            "Main!G197",
+            "Main!H197",
+            "Main!I197",
+            "Main!J197",
+            "Main!K197",
+            "Main!L197",
+            "Main!N197",
+            "Main!O197",
+            "Main!P197",
+            "Main!Q197",
+            "Main!R197",
+            "Main!S197",
+            "Main!T197",
+            "Main!U197",
+            "Main!V197",
+            "Main!W197",
+            "Main!AB197",
+            "Main!AC197",
+            "Main!AD197",
+            "Main!AE197",
+            "Main!AF197",
+            "Main!AG197"
+          ],
+          "summary": "Keep standard AVMA BPP planned per the December 4 decision. The Site plan records its Disability Income placement, bundled benefits, eligibility, identity fields, Beneficiary and tobacco prompts, and payment terms. The generic Term Life placeholder is disabled and its Site assignments have been retired.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "plannedRequirements"
+              ],
+              "keys": [
+                "avma-standard-basic-protection-package"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "site": "isitrust",
+      "mainRows": [
+        {
+          "row": 278,
+          "product": "li-group-term"
+        },
+        {
+          "row": 279,
+          "product": "di-ltd"
+        },
+        {
+          "row": 280,
+          "product": "oo-professional"
+        },
+        {
+          "row": 281,
+          "product": "di-short-term"
+        },
+        {
+          "row": 282,
+          "product": "li-add"
+        },
+        {
+          "row": 283,
+          "product": "li-10yr"
+        },
+        {
+          "row": 284,
+          "product": "li-20yr"
+        },
+        {
+          "row": 285,
+          "product": "sh-hospital-income"
+        },
+        {
+          "row": 286,
+          "product": "sh-critical-illness"
+        },
+        {
+          "row": 287,
+          "product": "li-50plus"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "isitrust-current-offering-identifiers",
+          "status": "matched",
+          "source": [
+            "Main!B278",
+            "Main!C278",
+            "Main!D278",
+            "Main!B279",
+            "Main!C279",
+            "Main!D279",
+            "Main!B280",
+            "Main!C280",
+            "Main!D280",
+            "Main!B281",
+            "Main!C281",
+            "Main!D281",
+            "Main!B282",
+            "Main!C282",
+            "Main!D282",
+            "Main!B283",
+            "Main!C283",
+            "Main!D283",
+            "Main!B284",
+            "Main!C284",
+            "Main!D284",
+            "Main!B285",
+            "Main!C285",
+            "Main!D285",
+            "Main!B286",
+            "Main!C286",
+            "Main!D286",
+            "Main!B287",
+            "Main!C287",
+            "Main!D287",
+            "Main!A278"
+          ],
+          "summary": "All ten current offerings have Site primary codes and Illinois policy situs. Main lists the primary offer and other worksheets retain association-specific identifier evidence.",
+          "owners": [
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "siteProducts"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "catalog",
+                "productIdentifiers"
+              ]
+            },
+            {
+              "file": "products.json",
+              "path": [
+                "products"
+              ]
+            }
+          ],
+          "checks": [
+            "src/domain/restoredSites.test.ts"
+          ]
+        }
+      ]
     }
   ],
   "sharedClauses": [
@@ -3477,7 +5147,7 @@
           "path": [
             "productNotes"
           ],
-          "site": "waepa-gi"
+          "site": "waepagi"
         }
       ],
       "checks": [
@@ -3534,7 +5204,7 @@
             "productNotes",
             "li-term"
           ],
-          "site": "ama-gi"
+          "site": "amagi"
         },
         {
           "scope": "site",
@@ -3543,7 +5213,7 @@
             "content",
             "beneficiary.note.replaces-prior"
           ],
-          "site": "ama-gi"
+          "site": "amagi"
         }
       ],
       "checks": [
@@ -3704,6 +5374,365 @@
         "Order of Products Across Site!A43"
       ],
       "summary": "The separate AMASI sample begins with Disability Pro and then lists Pure Term. AMASI is an archive scope and does not set ordering for enrolled AMA or AMA-GI.",
+      "owners": []
+    },
+    {
+      "id": "financial-questionnaire-visibility-and-inputs",
+      "status": "matched",
+      "source": [
+        "Financial questions!B2",
+        "Financial questions!B3",
+        "Financial questions!B4",
+        "Financial questions!B8",
+        "Financial questions!B9",
+        "Financial questions!B10"
+      ],
+      "summary": "The global Profile questionnaire collects net worth and annual unearned income. Self-employment controls the business and home-work follow-ups. Effective Sites assign their own active product thresholds and applicant participation.",
+      "owners": [
+        {
+          "scope": "global",
+          "file": "rules/application.json",
+          "path": [
+            "rules"
+          ],
+          "keys": [
+            "profile-financial-questionnaire-applicability"
+          ]
+        }
+      ],
+      "checks": [
+        "src/pages/Profile.test.tsx",
+        "src/pages/Profile.configuration.test.tsx"
+      ]
+    },
+    {
+      "id": "financial-questionnaire-business-totals",
+      "status": "matched",
+      "source": [
+        "Financial questions!A2",
+        "Financial questions!B5",
+        "Financial questions!B6",
+        "Financial questions!B7"
+      ],
+      "summary": "The shared rules calculate sole-proprietor net income and professional corporation earnings. Incomplete inputs produce zero and the application summary reads the same totals.",
+      "owners": [
+        {
+          "scope": "global",
+          "file": "application.json",
+          "path": [
+            "records",
+            "configurationValues"
+          ],
+          "keys": [
+            "shared.profile.financialCalculations"
+          ]
+        }
+      ],
+      "checks": [
+        "src/pages/Profile.test.tsx",
+        "src/domain/profileFinancialCalculations.test.ts"
+      ]
+    },
+    {
+      "id": "underwriting-tab-headings",
+      "status": "reference",
+      "source": [
+        "Underwriting!A1",
+        "Underwriting!B1",
+        "Underwriting!C1",
+        "Underwriting!D1",
+        "Underwriting!A4",
+        "Underwriting!A9",
+        "Underwriting!D11"
+      ],
+      "summary": "The tab distinguishes Standard and Quick Decision prompts and lists adult participants. D11 has an applicant value without an associated question.",
+      "owners": []
+    },
+    {
+      "id": "underwriting-adult-height-weight",
+      "status": "matched",
+      "source": [
+        "Underwriting!B4",
+        "Underwriting!D4",
+        "Underwriting!B5",
+        "Underwriting!D5",
+        "Underwriting!B9",
+        "Underwriting!D9",
+        "Underwriting!B10",
+        "Underwriting!D10"
+      ],
+      "summary": "The shared Profile fields collect height and weight for active adult applicants under the same field contracts. Each adult retains independent answers.",
+      "owners": [
+        {
+          "scope": "global",
+          "file": "fields.json",
+          "path": [
+            "fields"
+          ],
+          "keys": [
+            "height-feet",
+            "height-inches",
+            "weight-lbs"
+          ]
+        }
+      ],
+      "checks": [
+        "src/pages/Profile.test.tsx",
+        "src/pages/Profile.configuration.test.tsx"
+      ]
+    },
+    {
+      "id": "underwriting-travel-participation",
+      "status": "prototype-override",
+      "source": [
+        "Underwriting!B6",
+        "Underwriting!D6"
+      ],
+      "summary": "The Standard row asks about intended residence outside the US or Canada in the next 12 months. The approved prototype uses the shared QD Profile variant about residence outside the US or Canada for more than six months. Each adult’s follow-ups track their active selections.",
+      "owners": [
+        {
+          "scope": "global",
+          "file": "fields.json",
+          "path": [
+            "fields"
+          ],
+          "keys": [
+            "intend-live-outside-us"
+          ]
+        },
+        {
+          "scope": "global",
+          "file": "rules/application.json",
+          "path": [
+            "rules"
+          ],
+          "keys": [
+            "profile-underwriting-field-variants"
+          ]
+        }
+      ],
+      "checks": [
+        "src/pages/Profile.test.tsx"
+      ]
+    },
+    {
+      "id": "underwriting-correspondence-destinations",
+      "status": "reference",
+      "source": [
+        "Underwriting!B7",
+        "Underwriting!C7",
+        "Underwriting!D7",
+        "Underwriting!B8",
+        "Underwriting!C8",
+        "Underwriting!D8",
+        "Underwriting!B12",
+        "Underwriting!C12",
+        "Underwriting!D12",
+        "Underwriting!B13",
+        "Underwriting!C13",
+        "Underwriting!D13"
+      ],
+      "summary": "The workbook shows separate Home/Business destinations for certificate/premium correspondence and medical underwriting information. The reviewed Contact page uses the shared correspondence field for the applicant. Separate production destinations and applicant allocation remain source evidence.",
+      "owners": [
+        {
+          "scope": "global",
+          "file": "fields.json",
+          "path": [
+            "fields"
+          ],
+          "keys": [
+            "correspondence-to"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision-wording-standard-mock-outcomes",
+      "status": "prototype-override",
+      "source": [
+        "Standard Decision Wording !A1",
+        "Standard Decision Wording !A2",
+        "Standard Decision Wording !B2",
+        "Standard Decision Wording !A3",
+        "Standard Decision Wording !B3",
+        "Standard Decision Wording !A4",
+        "Standard Decision Wording !B4",
+        "Standard Decision Wording !A5",
+        "Standard Decision Wording !B5"
+      ],
+      "summary": "The shared prototype Receipt has the four explicit simulated QD outcomes from the standard decision family. Current approved descriptions and the coverage amount display use the global Receipt model. A missing or unknown result follows the shared technical-error behavior.",
+      "owners": [
+        {
+          "scope": "global",
+          "file": "rules/receipt.json",
+          "path": [
+            "rules"
+          ],
+          "keys": [
+            "receipt-result-integrity"
+          ]
+        },
+        {
+          "scope": "global",
+          "file": "content/receipt.json",
+          "path": [
+            "receipt.decision-statuses.conditionally-approved.label"
+          ]
+        }
+      ],
+      "checks": [
+        "src/domain/receiptPresentation.test.ts",
+        "src/pages/Receipt.test.tsx"
+      ]
+    },
+    {
+      "id": "decision-wording-ama-production-variants",
+      "status": "reference",
+      "source": [
+        "Standard Decision Wording !A11",
+        "Standard Decision Wording !A12",
+        "Standard Decision Wording !B12",
+        "Standard Decision Wording !A13",
+        "Standard Decision Wording !B13",
+        "Standard Decision Wording !A14",
+        "Standard Decision Wording !B14",
+        "Standard Decision Wording !A15",
+        "Standard Decision Wording !B15",
+        "Standard Decision Wording !A16",
+        "Standard Decision Wording !B16",
+        "Standard Decision Wording !A17",
+        "Standard Decision Wording !B17"
+      ],
+      "summary": "These AMA blocks describe production provider results, decision copy and non-QD combination wording. The approved prototype demonstrates the shared Receipt outcomes and standard review state.",
+      "owners": [
+        {
+          "scope": "global",
+          "file": "rules/receipt.json",
+          "path": [
+            "rules"
+          ],
+          "keys": [
+            "receipt-result-integrity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision-wording-nonenrolled-variants",
+      "status": "reference",
+      "source": [
+        "Standard Decision Wording !A6",
+        "Standard Decision Wording !A7",
+        "Standard Decision Wording !B7",
+        "Standard Decision Wording !A8",
+        "Standard Decision Wording !B8",
+        "Standard Decision Wording !A9",
+        "Standard Decision Wording !B9",
+        "Standard Decision Wording !A10",
+        "Standard Decision Wording !B10",
+        "Standard Decision Wording !A18",
+        "Standard Decision Wording !A19",
+        "Standard Decision Wording !B19",
+        "Standard Decision Wording !A20",
+        "Standard Decision Wording !B20"
+      ],
+      "summary": "AAFP and NYSBA/NYSSCPA wording is retained as source for those non-enrolled variants.",
+      "owners": []
+    },
+    {
+      "id": "smoker-tab-heading",
+      "status": "reference",
+      "source": [
+        "Smoker Question!A1",
+        "Smoker Question!B1",
+        "Smoker Question!C1",
+        "Smoker Question!D1"
+      ],
+      "summary": "The columns distinguish applicant questions, Yes follow-ups and production rate criteria.",
+      "owners": []
+    },
+    {
+      "id": "smoker-jet-issue-questions",
+      "status": "prototype-override",
+      "source": [
+        "Smoker Question!A5",
+        "Smoker Question!B5",
+        "Smoker Question!C5",
+        "Smoker Question!A20",
+        "Smoker Question!B20",
+        "Smoker Question!C20"
+      ],
+      "summary": "Jet Issue and the ABE source call for a tobacco or nicotine answer and applicable last-use and product follow-ups. The prototype uses the shared field definitions and the approved standardized tobacco choices. Product and Site applicability stay with the effective Coverage rules.",
+      "owners": [
+        {
+          "scope": "global",
+          "file": "fields.json",
+          "path": [
+            "fields"
+          ],
+          "keys": [
+            "smoker",
+            "tobacco-last-used",
+            "tobacco-products"
+          ]
+        },
+        {
+          "scope": "global",
+          "file": "coverage-questions.json",
+          "path": [
+            "LI"
+          ]
+        }
+      ],
+      "checks": [
+        "src/config/coverageQuestionRequirements.test.ts",
+        "src/migration/sharedTobaccoOptionsDecision.test.ts"
+      ]
+    },
+    {
+      "id": "smoker-standard-portal-timing",
+      "status": "reference",
+      "source": [
+        "Smoker Question!A2",
+        "Smoker Question!B2",
+        "Smoker Question!C2",
+        "Smoker Question!D2"
+      ],
+      "summary": "Retains the source 24-month question and rate lookback as source-specific evidence. Published rate lookbacks do not define the fictional estimate amounts.",
+      "owners": []
+    },
+    {
+      "id": "smoker-other-program-variants",
+      "status": "reference",
+      "source": [
+        "Smoker Question!A21",
+        "Smoker Question!B21",
+        "Smoker Question!C21",
+        "Smoker Question!D21",
+        "Smoker Question!A22",
+        "Smoker Question!B22",
+        "Smoker Question!C22",
+        "Smoker Question!D22",
+        "Smoker Question!A23",
+        "Smoker Question!B23",
+        "Smoker Question!C23",
+        "Smoker Question!D23",
+        "Smoker Question!A24",
+        "Smoker Question!B24",
+        "Smoker Question!C24",
+        "Smoker Question!D24",
+        "Smoker Question!A25",
+        "Smoker Question!B25",
+        "Smoker Question!C25",
+        "Smoker Question!A26",
+        "Smoker Question!B26",
+        "Smoker Question!C26",
+        "Smoker Question!D26",
+        "Smoker Question!A27",
+        "Smoker Question!B27",
+        "Smoker Question!C27"
+      ],
+      "summary": "Retains the distinct ASCE GI, OMA, APTA, AIA GI, LifeHelp, ACS Initiate GI and ROA scopes. The alternate program question wording and rate timing require a matching effective assignment.",
       "owners": []
     }
   ]

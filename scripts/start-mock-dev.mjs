@@ -16,12 +16,12 @@ const validatePayload = async payload => {
     inspections.set(payload, (async () => {
       const { isLibraryDraft } = await vite.ssrLoadModule('/src/domain/libraryDraft.ts');
       const { resolvePrototypeLibrary } = await vite.ssrLoadModule('/src/domain/prototypeLibrary.ts');
-      const { applicablePrototypePages } = await vite.ssrLoadModule('/src/domain/buildReviewPages.ts');
+      const { applicableSitePages } = await vite.ssrLoadModule('/src/domain/buildReviewPages.ts');
       const { effectiveAnalyticsTags } = await vite.ssrLoadModule('/src/analytics/effectiveTags.ts');
       if (!isLibraryDraft(payload)) throw new Error('Invalid Library snapshot');
       const library = resolvePrototypeLibrary(payload.data, payload.siteKey, payload.baseRevision);
       return {
-        pages: applicablePrototypePages(library).map(page => page.key),
+        pages: applicableSitePages(library).map(page => page.key),
         analytics: effectiveAnalyticsTags(analyticsTags, library),
       };
     })().catch(error => {

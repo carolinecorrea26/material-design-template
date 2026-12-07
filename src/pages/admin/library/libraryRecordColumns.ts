@@ -1,5 +1,6 @@
 import library from "../../../../requirements/global/admin/library.json";
 import type { BrowseColumn } from '../../../components/docs/BrowseTable';
+import type { ConfigurationDefinitionRow } from '../../../persistence/types';
 import type { StoredRow } from './storedLibraryModel';
 
 export const humanize = (key: string) => key.replace(/Html$/, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[._-]/g, ' ').replace(/^./, letter => letter.toUpperCase());
@@ -8,6 +9,17 @@ export function defaultDetail(value: string | null | undefined) {
   return value ? labelledDetail(library.labels.default, value) : "";
 }
 export const libraryEvidenceKeys = new Set(['source', 'sourceReference', 'sourceReferences', 'sourcePath', 'provenance', 'ref', 'authority']);
+export function isLibraryConfigurationValue(definition: ConfigurationDefinitionRow, value: unknown) {
+  const kind = definition.definition.target?.kind;
+  if (kind === 'product-rate-outcome') return false;
+  if (kind === 'product-rate-input-policy') {
+    return !!value && typeof value === 'object' && 'authority' in value && value.authority === 'source';
+  }
+  if (kind === 'product-rate-modifier-policy' || kind === 'product-rating-adjustments') {
+    return !!value && typeof value === 'object' && (!('provisional' in value) || value.provisional === false);
+  }
+  return true;
+}
 /** Library owners are functional records or code paths; evidence citations stay internal. */
 export function libraryImplementation(reference: string | undefined, fallback: string): string {
   const paths = reference?.match(/(?:src|requirements)\/[A-Za-z0-9_./-]+/g);

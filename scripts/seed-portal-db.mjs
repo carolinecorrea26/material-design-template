@@ -27,7 +27,7 @@ export async function preparePortalDatabase(pool, { catalogText, adminPassword, 
   const sites = data.sites.filter(site => site.status === 'active' && !site.deletedAt);
   if (!sites.length) throw new Error('The Library catalog contains no active Sites.');
   const revision = revisionOf(catalogText);
-  const schema = await Promise.all(['0001_portal.sql', '0002_association_identity.sql', '0003_template_editor.sql', '0004_avma_site_key.sql'].map(file =>
+  const schema = await Promise.all(['0001_portal.sql', '0002_association_identity.sql', '0003_template_editor.sql', '0004_avma_site_key.sql', '0005_gi_site_acronyms.sql'].map(file =>
     readFile(new URL(`../netlify/database/migrations/${file}`, import.meta.url), 'utf8')));
 
   await inTransaction(pool, async db => {

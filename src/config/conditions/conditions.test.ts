@@ -108,7 +108,7 @@ describe("canonical executable conditions", () => {
       ]));
     }
 
-    window.history.replaceState(null, "", "/?site=waepa-gi");
+    window.history.replaceState(null, "", "/?site=waepagi");
     expect(getClientPageFields("membership", {
       membership: "new",
       "waepa-attestation": "federal-active",
@@ -189,7 +189,7 @@ describe("canonical executable conditions", () => {
     expect(formatConditionVisibilityTargets("condition-membership-waepa-new"))
       .toContain("show-fields waepa");
     expect(formatConditionVisibilityTargets("condition-membership-waepa-new"))
-      .not.toContain("waepa-gi");
+      .not.toContain("waepagi");
   });
 
   it("discovers conditional fields outside Membership through the resolved registry", () => {
@@ -236,7 +236,7 @@ describe("canonical executable conditions", () => {
   it("derives applicable Site rules without treating overrides as rules", () => {
     const amaRules = getApplicableSiteRules({ clientId: "ama", siteId: "ama" });
     const waepaRules = getApplicableSiteRules({ clientId: "waepa", siteId: "waepa" });
-    const waepaGiRules = getApplicableSiteRules({ clientId: "waepa", siteId: "waepa-gi" });
+    const waepaGiRules = getApplicableSiteRules({ clientId: "waepa", siteId: "waepagi" });
     const waepaConditionIds = [
       "condition-membership-waepa-new",
       "condition-waepa-federal-active",

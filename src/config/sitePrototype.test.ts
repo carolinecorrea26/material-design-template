@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
-import { getSitePagePrototypeUrl, getSitePrototypeUrl } from './sitePrototype';
+import { getSitePagePrototypeUrl, getSitePrototypeUrl, preparePrototypeSiteSwitch } from './sitePrototype';
 import { generateFormDataUpToPage } from '../dev/utils/generateFormData';
 import { getActiveProgressStepIndex } from './progressSteps';
 import { getNextFormPageId, getPreviousFormPageId } from './formFlow';
@@ -17,6 +17,24 @@ import { applicantParticipatesInPage } from './flowGates';
 import { configuredHealthQuestionnaire } from '../domain/configuredHealthQuestionnaire';
 
 afterEach(() => { installPrototypeLibrary(null); window.history.replaceState({}, '', '/'); window.sessionStorage.clear(); });
+
+it.each([
+  { label: 'switching Sites', site: 'waepa-standard', expected: 'waepa' },
+  { label: 'clearing the override', site: undefined, expected: null },
+])('exits the prior preview when $label', ({ site, expected }) => {
+  window.history.replaceState({}, '', '/coverage?site=asce&client=asce&template=single&environment=uat&buildSite=preview&browserDraft=browser&portalDraft=portal&templateDraft=template&draftVersion=2&editorPreview=1&autofill=coverage&dev#estimate');
+  const oldPreview = ['activeSiteId', 'activeClientId', 'activeFormTemplate', 'previewBuildSite', 'siteBuilderBrowserPreview', 'prototypeReleaseEnvironment'];
+  for (const key of oldPreview) sessionStorage.setItem(key, 'old-preview');
+  sessionStorage.setItem('devtools:devMode', 'true');
+
+  const url = new URL(preparePrototypeSiteSwitch(site));
+  expect(url.pathname).toBe('/coverage');
+  expect(url.hash).toBe('#estimate');
+  expect(Object.fromEntries(url.searchParams)).toEqual(expected ? { site: expected, dev: '' } : { dev: '' });
+  expect(sessionStorage.getItem('activeSiteId')).toBe(expected);
+  expect(oldPreview.slice(1).every(key => sessionStorage.getItem(key) === null)).toBe(true);
+  expect(sessionStorage.getItem('devtools:devMode')).toBe('true');
+});
 
 describe('Library page previews', () => {
   it('prefills a supported global Health DI example with coverage that activates its questions', () => {

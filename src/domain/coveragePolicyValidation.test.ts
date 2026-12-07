@@ -71,7 +71,7 @@ describe("underwriting scope and boundaries", () => {
   it("supports GI only in its existing Site scope", () => {
     expect(() => validateUnderwritingBand(underwriting, "test", "member")).not.toThrow();
     expect(() => validateUnderwritingBand({ ...underwriting, pathway: "GI" }, "test", "member")).toThrow("Unsupported");
-    expect(() => validateUnderwritingBand({ ...underwriting, siteKey: "waepa-gi", pathway: "GI" }, "waepa-gi", "member")).not.toThrow();
+    expect(() => validateUnderwritingBand({ ...underwriting, siteKey: "waepagi", pathway: "GI" }, "waepagi", "member")).not.toThrow();
   });
 
   it.each([

@@ -1,12 +1,13 @@
 import { eligibilityFactCollectionFields } from "../../domain/eligibilityFacts";
-import { getPrototypeLibrary, type PrototypeLibrary } from "../../domain/prototypeLibrary";
+import { getPrototypeLibrary } from "../../domain/prototypeLibrary";
+import type { SiteRequirements } from "../../domain/siteRequirements";
 import type { CoverageDefinition } from "../../domain/coverage";
 import type { FieldId } from "../../domain/fields";
 import { getCategoryQuestionFieldIds } from "../coverageQuestionRequirements";
 import { coverageRequirementValue } from "../../domain/requirementCoveragePolicy";
 
 /** Additional collection points inferred from normalized requirements, never Site identity. */
-export function coverageFactFieldIds(products: CoverageDefinition[], values?: Record<string, unknown>, collection: "selected" | "presented" = "selected", library: PrototypeLibrary | null = getPrototypeLibrary()): FieldId[] {
+export function coverageFactFieldIds(products: CoverageDefinition[], values?: Record<string, unknown>, collection: "selected" | "presented" = "selected", library: Pick<SiteRequirements, "site" | "settings" | "client"> | null = getPrototypeLibrary()): FieldId[] {
   const ids = new Set<FieldId>();
   for (const product of products) if (collection === "presented" || Array.isArray(values?.coverageSelections) && values.coverageSelections.includes(product.id)) for (const requirement of product.requirements?.eligibility?.flatMap(rule => rule.factRequirements ?? []) ?? []) {
     const key = eligibilityFactCollectionFields[requirement.fact]; if (key) ids.add(key as FieldId);

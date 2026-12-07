@@ -2,7 +2,7 @@
 
 This describes the established fresh-start model: global template definitions
 and effective-Site requirements are authored once, layered and projected to consumers.
-The eleven enrolled effective Sites are ABE, AMA, AMA-GI, ASCE, AVMA Life Trust, AVMA Life Trust Graduate, CSEA, ISI Trust, NSO, WAEPA and WAEPA GI. Shared definitions remain global; each Site owns its assignments and overrides. See [Site enrollment and evidence](sites.md). Catalog inspection scope is explicit (`siteScope`); it propagates through Library and Storybook projections. Authored Site identities reconstruct missing saved rows within that scope. An unscoped complete catalog includes the enrolled Sites whose client identities are available.
+The eleven enrolled effective Sites use their acronyms as names, catalog keys and URL values. Each Site references its hosting Association. Shared definitions remain global, and each Site owns its assignments and overrides. Catalog inspection scope is explicit (`siteScope`) and propagates through Library and Storybook projections. Authored Site identities reconstruct missing saved rows within that scope. An unscoped complete catalog includes the enrolled Sites whose hosting Associations are available. [Site enrollment and evidence](sites.md)
 
 ## Keeping the model intact
 
@@ -13,6 +13,11 @@ Do not repeat those declarations as page-specific configuration rules. Keep dist
 business behavior explicit, and show its page placements as usage references rather
 than separate rule identities. Implementation progress and demonstration limitations
 belong in project-review documentation, outside system requirement statements.
+
+The Library presents finalized global and effective-Site requirements in plain
+language. Prototype and Storybook consume the same authored source for their
+examples and journeys. Fictional prices, mock service settings and outcomes,
+and runtime diagnostics belong with the simulation or its developer tools.
 
 Rules and workflows may declare `templates: ["single"]` or `templates: ["multi"]`
 for layout-specific behavior. Omission applies to both application layouts. This
@@ -493,16 +498,11 @@ between keys and mapped fields.
   Checks currently include `required-fields`, `date-format`, `field-definition`,
   `page-check`, `category-selection`, and `product-selection`. They are documentation,
   not an executable validation engine.
-- **Formulas** are typed calculation records with a `statement`, a `type` and
-  that type's values: `category-rates` (per-$1,000 or percent-of-amount rate by
-  coverage category, a default rate and a monthly minimum), `rider-factor`
-  (rider amount or base amount, times the rider's premium factor) and
-  `frequency-factors` (months per payment). `authority` is `mock` until an actual
-  rate requirement replaces the values, then `requirement`.
-  [`pricingFormulas.mjs`](../../src/domain/pricingFormulas.mjs) evaluates them for
-  both the prototype and the mock rating server, so every screen and the server
-  price the same way. Library rate modifiers, billing (annual credit, fees, annual
-  factors) and reference rate tables still apply on top; PRASE is not connected.
+- **Mock pricing formulas** provide category rates, rider factors and billing
+  frequency factors for fictional estimates. The prototype and mock rating
+  server share the [formula evaluator](../../src/domain/pricingFormulas.mjs).
+  Confirmed business requirements such as billing terms and reference rate
+  documents have their own Site assignments.
 - Each definition has a stable `id`, team-facing `name`, `status` (`draft` or
   `confirmed`), and implementation evidence in `source`. IDs are unique within
   the entire inventory across its subject files and categories. Neither `page` nor `component`

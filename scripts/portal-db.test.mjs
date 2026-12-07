@@ -70,9 +70,9 @@ test('the published catalog, admin scope, draft preview and submitted applicatio
     const admin = await login('portal.admin@example.test');
     const manager = await login('account.manager@example.test');
     const sites = await call('/sites', undefined, admin);
-    assert.deepEqual(sites.map(site => site.key).sort(), ['abe', 'ama', 'ama-gi', 'asce', 'avmalifetrust', 'avmalifetrustgrad', 'csea', 'isitrust', 'nso', 'waepa', 'waepa-gi']);
+    assert.deepEqual(sites.map(site => site.key).sort(), ['abe', 'ama', 'amagi', 'asce', 'avmalifetrust', 'avmalifetrustgrad', 'csea', 'isitrust', 'nso', 'waepa', 'waepagi']);
     assert.equal(sites.find(site => site.key === 'asce').migrationStage, 'Requirements');
-    assert.equal(sites.find(site => site.key === 'ama').hostingAssociationId, sites.find(site => site.key === 'ama-gi').hostingAssociationId);
+    assert.equal(sites.find(site => site.key === 'ama').hostingAssociationId, sites.find(site => site.key === 'amagi').hostingAssociationId);
     assert.equal(sites.find(site => site.key === 'asce').organizationName, 'Pearl Insurance');
     assert.ok(sites.filter(site => site.key !== 'asce').every(site => site.migrationStatus === 'Not started'));
     assert.deepEqual((await call('/sites', undefined, manager)).map(site => site.key), ['asce']);
@@ -279,6 +279,7 @@ test('backfills existing Site identities and preserves submissions, status, and 
     for (const row of legacy.data.sites) row.clientId = row.hostingAssociationId;
     const site = legacy.data.sites.find(row => row.key === 'asce');
     await query(await readFile(new URL('../netlify/database/migrations/0001_portal.sql', import.meta.url), 'utf8'));
+    await query(await readFile(new URL('../netlify/database/migrations/0003_template_editor.sql', import.meta.url), 'utf8'));
     await query('INSERT INTO portal_catalog (id, revision, payload) VALUES (1, $1, $2)', ['legacy', JSON.stringify(legacy)]);
     await query("INSERT INTO portal_sites (site_key, identity, migration_stage, migration_status) VALUES ('asce', $1, 'QA', 'In progress')", [JSON.stringify(site)]);
     await query("INSERT INTO portal_site_drafts (id, site_key, base_revision, form_template) VALUES ('asce-draft', 'asce', 'legacy', 'single')");
@@ -290,6 +291,16 @@ test('backfills existing Site identities and preserves submissions, status, and 
     await query("INSERT INTO portal_site_drafts (id, site_key, base_revision) VALUES ('avma-draft', 'avma', 'legacy')");
     await query("INSERT INTO portal_applicant_workflow VALUES ('avma', '{\"applications\":{\"saved\":{\"siteKey\":\"avma\"}}}')");
     await query("INSERT INTO portal_applications (id, site_key, catalog_revision, submitted_at, record) VALUES ('avma-existing', 'avma', 'legacy', now(), '{\"siteKey\":\"avma\",\"siteId\":\"avma\"}')");
+    const giRenames = [['ama-gi', 'amagi', 'ama'], ['waepa-gi', 'waepagi', 'waepa']];
+    for (const [former, current] of giRenames) {
+      const identity = legacy.data.sites.find(row => row.key === current);
+      await query("INSERT INTO portal_sites (site_key, identity, migration_stage, migration_status) VALUES ($1, $2, 'QA', 'In progress')", [former, JSON.stringify({ ...identity, id: former, key: former })]);
+      await query("INSERT INTO portal_user_sites VALUES ('avma-manager', $1)", [former]);
+      await query("INSERT INTO portal_site_drafts (id, site_key, base_revision) VALUES ($1, $2, 'legacy')", [`${former}-draft`, former]);
+      await query("INSERT INTO portal_template_drafts (id, base_revision, changes, reason, updated_by) VALUES ($1, 'legacy', $2, 'Site review', 'avma-manager')", [`${former}-editor-draft`, JSON.stringify([{ property: 'membership-next-label', site: former, value: 'Next' }])]);
+      await query('INSERT INTO portal_applicant_workflow VALUES ($1, $2)', [former, JSON.stringify({ applications: { saved: { siteKey: former } } })]);
+      await query("INSERT INTO portal_applications (id, site_key, catalog_revision, submitted_at, record) VALUES ($1, $2, 'legacy', now(), $3)", [`${former}-application`, former, JSON.stringify({ siteKey: former })]);
+    }
     const { revision } = await preparePortalDatabase(pool, { catalogText });
     const { rows: [backfilled] } = await query(`SELECT s.identity, s.migration_stage, a.id AS association_id, t.name AS tpa_name
       FROM portal_sites s JOIN portal_associations a ON a.id = s.hosting_association_id JOIN portal_tpas t ON t.id = a.tpa_id
@@ -304,7 +315,7 @@ test('backfills existing Site identities and preserves submissions, status, and 
     assert.deepEqual(application, { site_key: 'asce', catalog_revision: 'legacy' });
     const { rows: [renamed] } = await query("SELECT migration_stage, hosting_association_id FROM portal_sites WHERE site_key = 'avmalifetrust'");
     assert.deepEqual(renamed, { migration_stage: 'QA', hosting_association_id: 'avma' });
-    const { rows: [grant] } = await query("SELECT site_key FROM portal_user_sites WHERE user_id = 'avma-manager'");
+    const { rows: [grant] } = await query("SELECT site_key FROM portal_user_sites WHERE user_id = 'avma-manager' AND site_key = 'avmalifetrust'");
     assert.equal(grant.site_key, 'avmalifetrust');
     const { rows: [avmaDraft] } = await query("SELECT site_key FROM portal_site_drafts WHERE id = 'avma-draft'");
     assert.equal(avmaDraft.site_key, 'avmalifetrust');
@@ -313,6 +324,18 @@ test('backfills existing Site identities and preserves submissions, status, and 
     const { rows: [submission] } = await query("SELECT site_key, record, catalog_revision FROM portal_applications WHERE id = 'avma-existing'");
     assert.deepEqual(submission, { site_key: 'avmalifetrust', record: { siteKey: 'avmalifetrust', siteId: 'avmalifetrust' }, catalog_revision: 'legacy' });
     assert.equal((await query("SELECT site_key FROM portal_sites WHERE site_key = 'avma'")).rows.length, 0);
+    for (const [former, current, association] of giRenames) {
+      const { rows: [identity] } = await query("SELECT identity->>'name' AS name, hosting_association_id, migration_stage FROM portal_sites WHERE site_key = $1", [current]);
+      assert.deepEqual(identity, { name: current, hosting_association_id: association, migration_stage: 'QA' });
+      assert.equal((await query("SELECT site_key FROM portal_user_sites WHERE user_id = 'avma-manager' AND site_key = $1", [current])).rows[0].site_key, current);
+      assert.equal((await query('SELECT site_key FROM portal_site_drafts WHERE id = $1', [`${former}-draft`])).rows[0].site_key, current);
+      assert.deepEqual((await query('SELECT base_revision, changes FROM portal_template_drafts WHERE id = $1', [`${former}-editor-draft`])).rows[0], {
+        base_revision: 'legacy', changes: [{ property: 'membership-next-label', site: current, value: 'Next' }],
+      });
+      assert.equal((await query('SELECT state FROM portal_applicant_workflow WHERE site_key = $1', [current])).rows[0].state.applications.saved.siteKey, current);
+      assert.equal((await query('SELECT record FROM portal_applications WHERE id = $1', [`${former}-application`])).rows[0].record.siteKey, current);
+      assert.equal((await query('SELECT site_key FROM portal_sites WHERE site_key = $1', [former])).rows.length, 0);
+    }
     await assert.rejects(query("INSERT INTO portal_associations VALUES ('invalid', 'invalid', 'unknown', 'Invalid')"), /foreign key constraint/);
     await assert.rejects(query("UPDATE portal_sites SET hosting_association_id = NULL WHERE site_key = 'asce'"), /not-null constraint/);
   } finally {

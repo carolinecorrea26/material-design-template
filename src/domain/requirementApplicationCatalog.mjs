@@ -53,9 +53,16 @@ export function compileApplicationSiteIdentities(data, source, selectedSite, sit
     // for restricted snapshots; saved Site rows do not define that scope.
     if (!selectedSite && !data.associationEntities.some(client => client.id === site.hostingAssociationId)) continue;
     if (site.key !== key || site.id !== key || !data.associationEntities.some(client => client.id === site.hostingAssociationId) || !['single', 'multi'].includes(site.templateType) || output.sites.some(row => row.id === site.id && row.key !== key)) throw new Error(`Invalid authored Site identity: ${key}`);
+    if (site.name !== key || site.displayName !== key) throw new Error(`Site names must match the authored Site acronym: ${key}`);
     output.sites = [...output.sites.filter(row => row.key !== key), { ...libraryMetadata('sites', key), ...structuredClone(site), sourceReference: `requirements/parked/sites/${key}/application.json#sites/${key}` }];
   }
   return output;
+}
+
+/** Entry points admit authored Sites. The full compiler also retains historical records. */
+export function compileEnrolledSiteIdentities(data, source, siteScope) {
+  const enrolled = compileApplicationSiteIdentities(data, source, undefined, siteScope);
+  return { ...enrolled, sites: enrolled.sites.filter(site => Object.hasOwn(source.fields.sites, site.key)) };
 }
 
 export function compileApplicationCatalog(data, source, sites) {
@@ -122,6 +129,9 @@ export function compileApplicationCatalog(data, source, sites) {
   // A reviewed graph owns its complete topology, including the absence of old nodes/edges.
   const ownedFlows = new Set(globalRecords.flows?.map(identity) ?? []);
   for (const table of ['flowSteps', 'flowTransitions']) output[table] = output[table].filter(row => !ownedFlows.has(row.flowKey));
+  // Authored Site document assignments replace the saved Site document list.
+  const authoredSiteKeys = new Set(sites.filter(site => source.siteApplication[site.key]).map(site => site.key));
+  if (Array.isArray(output.siteDocuments)) output.siteDocuments = output.siteDocuments.filter(row => !authoredSiteKeys.has(row.siteKey));
   for (const [table, rows] of Object.entries(globalRecords)) merge(table, rows, 'requirements/global/application.json');
   for (const site of sites) {
     const document = source.siteApplication[site.key];

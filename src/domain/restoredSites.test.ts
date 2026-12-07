@@ -1,14 +1,15 @@
 import { templateSourceLibraries } from '../dev/storybook/globalTemplate';
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it } from 'vitest';
-import { freshStartSource } from './freshStartCatalog';
-import { installPrototypeLibrary, resolvePrototypeLibrary } from './prototypeLibrary';
+import { freshStartSource, withFreshStartCatalog } from './freshStartCatalog';
+import { installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolvePrototypeLibrary } from './prototypeLibrary';
 import { projectLibraryCatalog, type LibraryCatalog } from '../services/libraryCatalogService';
+import { prototypeCatalogData, validateSharedCatalog } from '../persistence/sharedCatalog';
 import { portalLibraryData } from './portalLibraryScope';
 import { getClientPageFields } from '../config/clientFields/getClientPageFields';
 import { getActiveClientCoverages } from '../config/client/getActiveClientCoverages';
 import { getCoverageAmountChoices } from '../utils/coverageAmounts';
-import { evaluateEligibility } from './coverageRequirements';
+import { coverageRelationshipErrors, evaluateEligibility } from './coverageRequirements';
 import { resolveNormalizedBenefit } from './benefitPolicy';
 import { resolveNormalizedAmountCap } from './amountCapPolicy';
 import { prototypeCoverageDecision } from './prototypeCoverageDecision';
@@ -28,17 +29,92 @@ import { resolveQuestionParticipation } from './coverageJourney';
 import { coverageProductRows } from '../pages/admin/library/coverageProductRows';
 import { orderCoveragePresentation } from './coveragePresentation';
 import { isSelectionPolicy, reconcileCoverageSelection } from './coverageSelectionPolicy';
+import { resolveFlowGate } from '../config/flowGates';
+import { evaluateCoverageHousehold } from './coverageHousehold';
+import { createMockPolicyVerificationService, type VerifiedPolicy } from './policyVerification';
+import { createCoverageJourneyFixture } from '../dev/utils/coverageScenario';
+import { libraryRequirementRows } from '../pages/admin/library/libraryRequirementRows';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
+const catalog = { ...validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'))), revision: 'restored-sites' };
 let projected: LibraryCatalog | undefined;
 const publishedLibrary = () => projected ??= projectLibraryCatalog(catalog);
+let applicantCatalog: ReturnType<typeof prototypeCatalogData> | undefined;
+const publishedPrototype = () => applicantCatalog ??= withFreshStartCatalog(
+  prototypeCatalogData(catalog), undefined, catalog.siteScope,
+);
+let publicApplicantCatalog: typeof catalog.data | undefined;
+const publishedPublicPrototype = () => publicApplicantCatalog ??= portalLibraryData({ ...catalog.data, ...publishedPrototype() });
 const expected = {
   ama: ['li-term', 'li-10yr', 'li-15yr', 'li-20yr', 'li-preferred', 'li-premier-accident', 'di-step-rated', 'di-level-rated', 'oo-office-overhead', 'sh-hospital-income'],
   waepa: ['li-group-term', 'di-short-term'],
-  'waepa-gi': ['li-group-term'],
-  'ama-gi': ['li-term', 'di-short-term'],
+  'waepagi': ['li-group-term'],
+  'amagi': ['li-term', 'di-short-term'],
 };
 afterEach(() => installPrototypeLibrary(null));
+
+it.each([
+  ['abe', 11, 'di-ltd-plus', 'G-29900-0', '601-b'],
+  ['ama', 10, 'li-preferred', 'G-30610-0', '101-b'],
+  ['avmalifetrust', 11, 'sh-hospital-income', 'G-14884-9', '303'],
+  ['isitrust', 10, 'li-group-term', 'G-31136-0', '101'],
+] as const)('projects the audited %s portfolio identifiers from the Site source', (site, count, key, gNumber, planCode) => {
+  const projected = resolvePrototypeLibrary(publishedLibrary().data, site, 'workbook-main-identifiers');
+  expect(projected.products).toHaveLength(count);
+  expect(projected.products.find(product => product.id === key)).toMatchObject({ gNumber: { primary: gNumber }, planCode: { primary: planCode }, groupPolicySitus: 'IL' });
+  for (const product of projected.products) {
+    if (site === 'ama' && product.id === 'sh-hospital-income') expect(product.groupPolicySitus).toBeUndefined();
+    else expect(product.groupPolicySitus).toBe('IL');
+  }
+}, 60000);
+
+it('keeps both AVMA Basic Protection Packages planned across current consumers', () => {
+  const site = 'avmalifetrust';
+  const stale = structuredClone(catalog);
+  const identity = stale.data.sites.find(row => row.key === site)!;
+  stale.data.siteProducts.find(row => row.siteId === identity.id && row.productKey === 'li-term')!.enabled = true;
+  const documentKey = `${site}.product.li-term.brochure`;
+  stale.data.siteDocuments.push({ id: documentKey, key: documentKey, siteKey: site, documentKey: 'product.li-term.brochure', position: 2 });
+  const constraintKey = `${site}.li-term.reviewed-age.member`;
+  stale.data.eligibilityConstraints.push({
+    id: constraintKey, key: constraintKey, siteKey: site, productKey: 'li-term', applicantTypeKey: 'member',
+    minimumAgeDays: null, minimumAgeYears: 17, maximumAgeYears: 69, studentMaximumAgeYears: null, minimumWorkHours: 20,
+  });
+  const prototype = resolvePrototypeLibrary(stale.data, site, 'workbook-planned-bpp');
+  expect(prototype.products.some(product => product.id === 'li-term')).toBe(false);
+  expect(templateSourceLibraries({ ...stale, siteScope: [site] })[0].products.some(product => product.id === 'li-term')).toBe(false);
+  const library = projectLibraryCatalog(stale, [site]);
+  expect(library.data.siteDocuments.some(row => row.key === documentKey)).toBe(false);
+  expect(library.data.siteDocuments.some(row => row.siteKey === site && row.documentKey === 'product.li-10yr.brochure')).toBe(true);
+  expect(library.data.eligibilityConstraints.some(row => row.key === constraintKey)).toBe(false);
+  expect(libraryRequirementRows(stale, site).find(row => row.key === 'avma-standard-basic-protection-package')?.status).toBe('Planned');
+  expect(libraryRequirementRows(catalog, 'avmalifetrustgrad').find(row => row.key === 'basic-protection-package')?.status).toBe('Planned');
+}, 60000);
+
+it('retains ABE approved mock Payment, adult Beneficiary and member financial participation', () => {
+  const abe = resolvePrototypeLibrary(publishedLibrary().data, 'abe', 'abe-current-workbook-review');
+  expect(abe.site.configuration.pages.find(page => page.key === 'payment')?.requirement).toBe('optional');
+  const sections = abe.site.configuration.pages.find(page => page.key === 'coverage')!.sections.map(section => section.definition.value);
+  expect(resolveCoverageQuestionSections({ sections, selectedCategories: ['SH'] }, abe).flatMap(section => section.fieldIds)).toContain('smoker');
+  for (const product of abe.products) {
+    for (const applicant of product.applicants) {
+      expect(collectsBeneficiaries(abe.site, product.id, product.categoryId, applicant)).toBe(applicant !== 'child' && ['LI', 'AD'].includes(product.categoryId));
+    }
+    expect(resolveCoverageJourneyPolicy(abe.site, product.id)?.payment).toMatchObject({
+      collection: 'optional', methods: [
+        { method: 'bank-account', frequencies: ['monthly'] },
+        { method: 'bill-me', frequencies: ['quarterly', 'semiannual', 'annual'] },
+      ],
+    });
+  }
+  expect(abe.site.configuration.lifeAggregates).toMatchObject([{ value: { groups: [{ maximum: 2000000, productKeys: ['li-term', 'li-10yr', 'li-20yr', 'li-50plus'] }] } }]);
+  const values = { coverageSelections: ['di-ltd', 'di-mtd', 'oo-professional'], productApplicants: { 'di-ltd': ['member'], 'di-mtd': ['member'], 'oo-professional': ['member'] }, coverageAmounts: { 'di-ltd:member': 4000, 'di-mtd:member': 3000, 'oo-professional:member': 2000 } };
+  const questionnaire = (mtd: number) => {
+    const applied = { ...values, coverageAmounts: { ...values.coverageAmounts, 'di-mtd:member': mtd } };
+    return financialQuestionnaireForApplication(abe.site.configuration, buildSelectedCoverageEntries(applied, abe.products), applied);
+  };
+  expect(questionnaire(3000)).toBe(true);
+  expect(questionnaire(2900)).toBe(false);
+}, 60000);
 
 it('enrolls the Graduate Site as a distinct AVMA multipage Site using the shared projection', () => {
   const siteKey = 'avmalifetrustgrad';
@@ -198,6 +274,10 @@ it('uses WAEPA rider thresholds, member-only ABI and base-only CIR across Librar
     expect(reconcileApplicationRiders([product], stale).coverageRiders).toEqual({ 'li-group-term:abi:member': true });
     const policy = library.site.configuration.products.find(row => row.productKey === product.id)?.selectionPolicies[0].value;
     if (!isSelectionPolicy(policy)) throw new Error('Missing WAEPA Life selection policy');
+    const mappings = resolveCoverageJourneyPolicy(library.site, product.id)!.mappings;
+    for (const mapping of mappings) {
+      expect(Object.hasOwn(mapping.riderCodes, 'rider.waepa.r16a')).toBe(mapping.when.applicantKey === 'member');
+    }
     for (const [ageYears, baseAmount, available] of [[49, 1750000, true], [50, 1750000, false], [49, 1775000, false]] as const) {
       const result = reconcileCoverageSelection(policy, { mode: 'new', applicantKey: 'member', ageYears, baseAmount, jurisdiction: 'US-VA' }, { riders: ['rider.waepa.r16a'], riderAmounts: {} });
       expect(result.election.riders.includes('rider.waepa.r16a')).toBe(available);
@@ -206,6 +286,88 @@ it('uses WAEPA rider thresholds, member-only ABI and base-only CIR across Librar
   const abi = coverageProductRows(publishedLibrary().data, 'waepa').find(row => row.id === 'li-group-term')?.riderDetails.find(rider => rider.id === 'abi');
   expect(abi).toMatchObject({ applicants: ['Member'], codes: 'R16a' });
 });
+
+it('applies NSO workbook identities, age 64 Disability and Senior Term Health through the shared projection', () => {
+  const nso = resolvePrototypeLibrary(publishedLibrary().data, 'nso', 'nso-workbook');
+  installPrototypeLibrary(nso);
+  window.history.replaceState(null, '', '/profile?site=nso');
+  const identifiers = {
+    'li-term': ['G-30330-0', '101'], 'li-50plus': ['G-30334-0', '153'],
+    'li-add': ['G-30331-0', '999'], 'di-ltd': ['G-30336-0', '601'],
+    'li-10yr': ['G-30332-0', '102'], 'li-20yr': ['G-30333-0', '121'],
+  };
+  expect(nso.products).toHaveLength(Object.keys(identifiers).length);
+  for (const product of nso.products) {
+    const [gNumber, planCode] = identifiers[product.id as keyof typeof identifiers];
+    expect(product).toMatchObject({ gNumber: { primary: gNumber }, planCode: { primary: planCode }, groupPolicySitus: 'AL' });
+    expect(resolveNormalizedResidency(nso.site, product.id, 'member', { jurisdiction: 'US-CA' }).allowed).toBe(true);
+    for (const code of ['US-AL', 'US-NY', 'US-VT']) expect(resolveNormalizedResidency(nso.site, product.id, 'member', { jurisdiction: code }).allowed).toBe(false);
+    const payment = resolveCoverageJourneyPolicy(nso.site, product.id)!.payment;
+    expect(payment).toMatchObject({ collection: 'required', synchronizeAcrossProducts: true, methods: [
+      { method: 'bank-account', frequencies: ['monthly', 'quarterly', 'semiannual', 'annual'] },
+      { method: 'bill-me', frequencies: ['quarterly', 'semiannual', 'annual'] },
+    ] });
+  }
+  const disability = nso.products.find(product => product.id === 'di-ltd')!;
+  expect(resolveNormalizedResidency(nso.site, disability.id, 'member', { jurisdiction: 'US-IL' }).allowed).toBe(false);
+  for (const [productKey, minimum, maximum, increment] of [
+    ['li-term', 25000, 500000, 25000], ['li-50plus', 10000, 100000, 10000],
+    ['li-10yr', 50000, 200000, 50000], ['li-20yr', 50000, 200000, 50000],
+  ] as const) {
+    const product = nso.products.find(item => item.id === productKey)!;
+    const amounts = Array.from({ length: (maximum - minimum) / increment + 1 }, (_, i) => minimum + i * increment);
+    expect(getCoverageAmountChoices(product, 'member')).toEqual(amounts);
+    expect(getCoverageAmountChoices(product, 'spouse')).toEqual(amounts);
+  }
+  for (const [ageYears, expected] of [[17, true], [59, true], [60, true], [64, true], [65, false]] as const) {
+    expect(evaluateEligibility(disability.requirements, 'member', { ageYears, workHoursPerWeek: 20 })).toBe(expected ? 'eligible' : 'ineligible');
+    expect(resolveNormalizedBenefit(nso.site, disability.id, 'member', { ageYears, monthlyIncome: 6000 }).allowed).toBe(expected);
+  }
+  const benefit = resolveNormalizedBenefit(nso.site, disability.id, 'member', { ageYears: 64, monthlyIncome: 6000 });
+  expect(benefit).toMatchObject({ minimum: 500, maximum: 3600, increment: 100, benefitPeriods: ['2-years', '5-years'] });
+  expect(benefit.waitingPeriods?.map(period => period.key)).toEqual(['30-days', '60-days', '90-days']);
+  for (const applicant of ['member', 'spouse']) {
+    expect(resolveJourneyUnderwriting(nso.site, 'li-50plus', applicant, 60, 100000)).toMatchObject({ pathway: 'FUW', healthPage: 'health-tele' });
+    expect(collectsBeneficiaries(nso.site, 'li-50plus', 'LI', applicant)).toBe(true);
+  }
+  const seniorElection = { coverageSelections: ['li-50plus'], productApplicants: { 'li-50plus': ['member', 'spouse'] }, coverageAmounts: { 'li-50plus:member': 100000, 'li-50plus:spouse': 100000 }, dependents: ['spouse'] };
+  expect(getClientPageFields('profile', seniorElection).some(field => field.id.includes('physician'))).toBe(false);
+  expect(resolveFlowGate('health-tele', { ...seniorElection, membership: 'yes', 'birth-date': '1966-01-01', 'spouse-birth-date': '1966-01-01', 'state-province': 'CA' }, nso.products)).toBe(true);
+  expect(resolveJourneyUnderwriting(nso.site, 'li-add', 'member', 50, 100000)).toMatchObject({ pathway: 'NA', healthPage: null });
+}, 60000);
+
+it('lets an NSO member Life election support child Level Term across plans', () => {
+  const nso = resolvePrototypeLibrary(publishedLibrary().data, 'nso', 'nso-child-prerequisite');
+  for (const childProduct of ['li-10yr', 'li-20yr']) {
+    expect(coverageRelationshipErrors(nso.products, { [childProduct]: ['child'], 'li-term': ['member'] })).toEqual([]);
+    expect(coverageRelationshipErrors(nso.products, { [childProduct]: ['child', 'member'] })).toEqual([]);
+    expect(coverageRelationshipErrors(nso.products, { [childProduct]: ['child'], 'li-term': ['spouse'] })).not.toEqual([]);
+    expect(coverageRelationshipErrors(nso.products, { [childProduct]: ['child'], 'li-add': ['member'] })).not.toEqual([]);
+    expect(coverageRelationshipErrors(nso.products, { [childProduct]: ['child'] }, [{ productKey: 'li-term', categoryId: 'LI', applicant: 'member', amount: 25000 }])).toEqual([]);
+  }
+}, 60000);
+
+it('preserves CSEA provisional scope and payroll-funded products', () => {
+  const csea = resolvePrototypeLibrary(publishedLibrary().data, 'csea', 'csea-workbook');
+  installPrototypeLibrary(csea);
+  window.history.replaceState(null, '', '/?site=csea');
+  expect(csea.products.map(product => product.id).sort()).toEqual(['di-ltd', 'li-add']);
+  const disability = csea.products.find(product => product.id === 'di-ltd')!;
+  expect(disability).toMatchObject({ applicants: ['member'], gNumber: { primary: 'G-11628-0' }, planCode: { primary: '601' } });
+  const spouseAccident = disability.riders?.find(rider => rider.id === 'csea.spouse-accident');
+  expect(getCoverageAmountChoices({ coverageAmounts: spouseAccident?.coverageAmounts }, 'member')).toEqual([500, 1000]);
+  for (const product of csea.products) {
+    expect(product.applicants).toEqual(['member']);
+    expect(resolveCoverageJourneyPolicy(csea.site, product.id)?.payment.collection).toBe('none');
+    for (const jurisdiction of ['US-NY', 'US-NJ', 'US-VT', 'US-PA', 'US-CT']) expect(resolveNormalizedResidency(csea.site, product.id, 'member', { jurisdiction }).allowed).toBe(true);
+    for (const jurisdiction of ['US-CA', 'CA-ON']) expect(resolveNormalizedResidency(csea.site, product.id, 'member', { jurisdiction }).allowed).toBe(false);
+  }
+  expect(csea.site.configuration.pages.find(page => page.key === 'payment')?.requirement).toBe('none');
+  expect(csea.site.configuration.features.find(feature => feature.key === 'feature-online-payment')?.enabled).toBe(false);
+  expect(resolveFlowGate('payment', { coverageSelections: ['di-ltd'], productApplicants: { 'di-ltd': ['member'] }, coverageAmounts: { 'di-ltd:member': 1500 } }, csea.products)).toBe(false);
+  expect(collectsBeneficiaries(csea.site, 'li-add', 'AD', 'member')).toBe(true);
+  expect(collectsBeneficiaries(csea.site, 'di-ltd', 'DI', 'member')).toBe(false);
+}, 60000);
 
 it('uses the WAEPA Main Disability age limit, amount schedule and verified identifiers', () => {
   const waepa = resolvePrototypeLibrary(publishedLibrary().data, 'waepa', 'waepa-main-products');
@@ -254,18 +416,39 @@ it('assigns optional WAEPA beneficiaries and the exclusive $5,000 member DI fina
     expect(check(5001)).toBe(true);
     expect(check(6000, false)).toBe(false);
   }
-  for (const site of ['asce', 'ama', 'waepa-gi']) expect(resolvePrototypeLibrary(catalog.data, site, 'unchanged-financial-policy').site.configuration.financialQuestionnairePolicies).toEqual([]);
+  for (const site of ['asce', 'ama', 'waepagi']) expect(resolvePrototypeLibrary(catalog.data, site, 'unchanged-financial-policy').site.configuration.financialQuestionnairePolicies).toEqual([]);
 });
+
+it('lets verified in-force NSO member Life qualify a child in the household evaluator', async () => {
+  const nso = resolvePrototypeLibrary(publishedLibrary().data, 'nso', 'nso-verified-child-prerequisite');
+  const now = () => Date.UTC(2026, 11, 2);
+  const policy: VerifiedPolicy = {
+    policyId: 'mock-nso-member-life', ownerReference: 'mock-nso-member', siteKey: 'nso', productKey: 'li-term', applicantKey: 'member',
+    status: 'active', amount: 25000, permittedChanges: ['increase'], billing: { method: 'bank-account', frequency: 'monthly' },
+    effectiveDate: '2026-01-01', expiresAt: Date.UTC(2030, 0, 1), riders: [],
+  };
+  const services = { policies: createMockPolicyVerificationService([policy], now), now };
+  for (const productKey of ['li-10yr', 'li-20yr']) {
+    const fixture = createCoverageJourneyFixture(nso.site, productKey, { applicantKey: 'child', mode: 'new' });
+    const input = { ...fixture.input, amount: 5000, jurisdiction: 'US-CA' };
+    const people = [{ personKey: 'nso-child', applicantKey: 'child' as const, inputs: [input], existingLifeAmount: 0 }];
+    const accepted = await evaluateCoverageHousehold(nso.site, people, services, [policy]);
+    expect(accepted, JSON.stringify(accepted.errors)).toMatchObject({ allowed: true });
+    expect((await evaluateCoverageHousehold(nso.site, people, services)).allowed).toBe(false);
+    const claimed = { ...input, eligibility: { ...input.eligibility, verifiedExistingPlans: [{ productKey: 'li-term', categoryKey: 'LI', applicantKey: 'member' }] } };
+    expect((await evaluateCoverageHousehold(nso.site, [{ ...people[0], inputs: [claimed] }], services)).allowed).toBe(false);
+  }
+}, 60000);
 
 it('projects the supplied WAEPA Membership note through the existing page-note slot', () => {
   const note = 'Note: Receipt of Accelerated Death Benefits may affect eligibility for Public Assistance Programs and may be taxable\nNOTICE FOR NEW YORK RESIDENTS, THE POLICY CONTAINS A WAR RESTRICTION';
   const projected = publishedLibrary();
   for (const data of [catalog.data, projected.data])
     expect(resolvePrototypeLibrary(data, 'waepa', 'membership-note').content.pages.membership?.infoNote).toBe(note);
-  expect(resolvePrototypeLibrary(catalog.data, 'waepa-gi', 'membership-note').content.pages.membership?.infoNote).not.toBe(note);
+  expect(resolvePrototypeLibrary(catalog.data, 'waepagi', 'membership-note').content.pages.membership?.infoNote).not.toBe(note);
 });
 
-it.each(['waepa', 'waepa-gi'])('shares %s question participation across Quote and Coverage', site => {
+it.each(['waepa', 'waepagi'])('shares %s question participation across Quote and Coverage', site => {
   const library = resolvePrototypeLibrary(catalog.data, site, 'site-question-participation');
   const sections = library.site.configuration.pages.find(page => page.key === 'coverage')!.sections.map(section => section.definition.value);
   const coverageFields = resolveCoverageQuestionSections({ sections, selectedCategories: ['LI', 'DI'], coverageQuestions: library.client.coverageQuestions }, library).flatMap(section => section.fieldIds);
@@ -284,16 +467,23 @@ it.each(['waepa', 'waepa-gi'])('shares %s question participation across Quote an
 it.each(Object.keys(freshStartSource().fields.sites))('projects %s from authored assignments across Library and prototype', site => {
   const products = expected[site as keyof typeof expected];
   const library = publishedLibrary();
-  const prototype = resolvePrototypeLibrary(portalLibraryData(catalog.data), site, 'restored-sites');
-  const reconstructed = resolvePrototypeLibrary(library.data, site, 'restored-sites');
+  const prototype = resolveCompiledPrototypeLibrary(publishedPrototype(), site, catalog.revision);
+  const publicPrototype = resolveCompiledPrototypeLibrary(publishedPublicPrototype(), site, catalog.revision);
+  const reconstructed = resolveCompiledPrototypeLibrary(library.data, site, library.revision);
+  expect(prototype.site.siteKey).toBe(site);
+  expect(prototype.pages.some(page => page.enabled)).toBe(true);
   if (products) expect(prototype.products.map(product => product.id).sort()).toEqual([...products].sort());
   expect(prototype.products.length).toBeGreaterThan(0);
   for (const product of prototype.products) for (const amount of product.coverageAmounts ?? [])
     if (amount.scope?.applicantType) expect(product.applicants).toContain(amount.scope.applicantType);
   expect(reconstructed.products).toEqual(prototype.products);
-  expect(reconstructed.client).toEqual(prototype.client);
-  expect(reconstructed.content).toEqual(prototype.content);
+  expect(reconstructed.client).toEqual(publicPrototype.client);
+  expect(reconstructed.content).toEqual(publicPrototype.content);
   expect(reconstructed.fieldSurfaces).toEqual(prototype.fieldSurfaces);
+  const eligibilityOrder = ['zip-postal-code', 'state-province', 'birth-date'];
+  const quoteOrder = prototype.fieldSurfaces.quoteInputs.mapping.fields.map(field => field.id).filter(key => eligibilityOrder.includes(key));
+  expect(quoteOrder).toEqual(eligibilityOrder.filter(key => quoteOrder.includes(key)));
+  expect(prototype.site.configuration.pages.find(page => page.key === 'eligibility')?.fields.filter(field => eligibilityOrder.includes(field.key)).map(field => field.key)).toEqual(eligibilityOrder);
   const membership = prototype.site.configuration.pages.find(page => page.key === 'membership')!;
   expect(membership.fields.find(field => field.key === 'email')).toMatchObject({ included: true, definition: { required: true } });
   expect(membership.fields.some(field => field.key === 'spouse-email' && field.included)).toBe(false);
@@ -303,15 +493,15 @@ it.each(Object.keys(freshStartSource().fields.sites))('projects %s from authored
     expect(contact.fields.find(field => field.key === 'spouse-email')).toMatchObject({ included: true });
   }
   expect(prototype.pages.some(page => ['health-li', 'health-di', 'health-ci'].includes(page.id))).toBe(false);
-  if (products) expect(prototype.site.configuration.pages.find(page => page.key === 'payment')?.requirement).toBe(site === 'ama-gi' ? 'none' : 'required');
-  if (products) expect(prototype.client.tpaIntegration?.mode).toBe(site === 'ama' || site === 'ama-gi' ? 'coverage-verification' : 'membership-auto-approval');
+  if (products) expect(prototype.site.configuration.pages.find(page => page.key === 'payment')?.requirement).toBe(site === 'amagi' ? 'none' : 'required');
+  if (products) expect(prototype.client.tpaIntegration?.mode).toBe(site === 'ama' || site === 'amagi' ? 'coverage-verification' : 'membership-auto-approval');
 });
 
 it('keeps GI assignments independent from standard WAEPA and the global template', () => {
   const source = freshStartSource();
-  expect(Object.keys(source.fields.sites).sort()).toEqual(['abe', 'ama', 'ama-gi', 'asce', 'avmalifetrust', 'avmalifetrustgrad', 'csea', 'isitrust', 'nso', 'waepa', 'waepa-gi']);
+  expect(Object.keys(source.fields.sites).sort()).toEqual(['abe', 'ama', 'amagi', 'asce', 'avmalifetrust', 'avmalifetrustgrad', 'csea', 'isitrust', 'nso', 'waepa', 'waepagi']);
   const standard = resolvePrototypeLibrary(catalog.data, 'waepa', 'restored-sites');
-  const gi = resolvePrototypeLibrary(catalog.data, 'waepa-gi', 'restored-sites');
+  const gi = resolvePrototypeLibrary(catalog.data, 'waepagi', 'restored-sites');
   expect(standard.site.configuration.products.find(product => product.productKey === 'li-group-term')?.applicantRules.length).toBeGreaterThan(1);
   expect(gi.products[0].applicants).toEqual(['member']);
   expect(gi.client.features?.defaultTemplate).toBe('single');
@@ -323,14 +513,14 @@ it('projects the common and Site-specific Beneficiary statements from current pa
   const source = freshStartSource();
   for (const [site, product, applicant, slot] of [
     ['abe', 'li-10yr', 'spouse', 'beneficiary.note.new-insurance'],
-    ['waepa-gi', 'li-group-term', 'member', 'beneficiary.note.replaces-prior'],
+    ['waepagi', 'li-group-term', 'member', 'beneficiary.note.replaces-prior'],
   ] as const) {
     const library = resolvePrototypeLibrary(publishedLibrary().data, site, 'beneficiary-note-workbook');
     expect(beneficiaryDesignationNote(library.site, product, applicant)).toBe(source.content[slot]);
     expect(beneficiaryDesignationNote(library.site, product, 'child')).toBeNull();
   }
   for (const [site, product, wording] of [
-    ['ama-gi', 'li-term', 'under this insurance plan and I hereby revoke'],
+    ['amagi', 'li-term', 'under this insurance plan and I hereby revoke'],
     ['csea', 'li-add', 'with respect to this AD&D insurance coverage'],
   ] as const) {
     const library = resolvePrototypeLibrary(publishedLibrary().data, site, 'beneficiary-note-workbook');
@@ -339,7 +529,7 @@ it('projects the common and Site-specific Beneficiary statements from current pa
 }, 60000);
 
 it('applies the WAEPA GI workbook underwriting, residency, questions and payment', () => {
-  const gi = resolvePrototypeLibrary(publishedLibrary().data, 'waepa-gi', 'waepa-gi-main');
+  const gi = resolvePrototypeLibrary(publishedLibrary().data, 'waepagi', 'waepagi-main');
   const product = gi.products[0];
   const journey = resolveCoverageJourneyPolicy(gi.site, product.id)!;
   const membership = gi.site.configuration.pages.find(page => page.key === 'membership')!;
@@ -389,8 +579,8 @@ it('preserves conditional physician and federal-membership follow-ups through th
   expect(current.find(field => field.id === 'active-military')?.label).toBe('Are you on active duty in the Armed Forces?');
   const spouse = getClientPageFields('eligibility', { dependents: ['spouse'] }).find(field => field.id === 'spouse-membership');
   expect(spouse?.options?.map(option => option.value)).toEqual(['yes', 'no']);
-  window.history.replaceState(null, '', '/membership?site=waepa-gi');
-  installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'waepa-gi', 'restored-membership'));
+  window.history.replaceState(null, '', '/membership?site=waepagi');
+  installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'waepagi', 'restored-membership'));
   expect(getClientPageFields('membership', { membership: 'yes' }).some(field => field.id === 'active-military')).toBe(true);
 });
 
@@ -418,7 +608,10 @@ it('collects AMA disability inputs through shared questions and isolates existin
 it('reconstructs authored enrollment without saved Site rows and honors explicit inspection scope', () => {
   const missing = { ...catalog, data: { ...catalog.data, sites: [] } };
   const restored = projectLibraryCatalog(missing);
-  expect(restored.data.sites.map(site => site.key).sort()).toEqual(Object.keys(freshStartSource().fields.sites).sort());
+  const enrolled = Object.keys(freshStartSource().fields.sites).sort();
+  expect(catalog.data.sites.map(site => site.key).sort()).toEqual(enrolled);
+  expect(publishedLibrary().data.sites.map(site => site.key).sort()).toEqual(enrolled);
+  expect(restored.data.sites.map(site => site.key).sort()).toEqual(enrolled);
   expect(resolvePrototypeLibrary(restored.data, 'asce', 'restored-enrollment').products).toEqual(resolvePrototypeLibrary(missing.data, 'asce', 'restored-enrollment').products);
   const scoped = projectLibraryCatalog(missing, ['ama']);
   expect(scoped.data.sites.map(site => site.key)).toEqual(['ama']);

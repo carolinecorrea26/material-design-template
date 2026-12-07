@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { getAnalyticsInventory } from "./inventory";
+import { getHistoricalAnalyticsInventory as getAnalyticsInventory } from "../migration/historicalAnalyticsInventory";
 import { getAnalyticsTrackingRows } from "./trackingRows";
 
 it("groups reusable controls while retaining every exact placement and tag ID", () => {

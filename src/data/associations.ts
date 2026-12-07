@@ -104,8 +104,8 @@ export const siteAssociationEntities: SiteAssociation[] = [
     enabled: true,
   },
   {
-    id: "waepa-gi--waepa",
-    siteId: "waepa-gi",
+    id: "waepagi--waepa",
+    siteId: "waepagi",
     associationId: "waepa",
     enabled: true,
   },

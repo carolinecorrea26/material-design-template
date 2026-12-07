@@ -6,6 +6,7 @@ import { projectLibraryCatalog } from '../services/libraryCatalogService';
 import { pageHelpItems } from '../content/helpContent';
 import { requirementPageHelp } from './requirementContent';
 import { resolveCoverageJourneyPolicy } from './coverageJourneyPolicy';
+import type { ReviewPolicy } from './reviewPolicy';
 import { resumeFlow } from '../content/docs/flows/resumeFlow';
 import { afterEach, describe, expect, it } from "vitest";
 import { setImmediate as yieldToWorker } from 'node:timers/promises';
@@ -14,10 +15,10 @@ import { applicationFormRows, applicationFormSource } from "./applicationForms";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { freshStartSource, withFreshStartCatalog } from "./freshStartCatalog";
 import { compileRequirementCatalog } from "./requirementCatalog.mjs";
-import { resolveEffectiveSite } from "./effectiveSite";
-import { resolvePrototypeLibrary } from "./prototypeLibrary";
+import { resolveCompiledEffectiveSite, resolveEffectiveSite } from "./effectiveSite";
+import { resolveCompiledPrototypeLibrary, resolvePrototypeLibrary } from "./prototypeLibrary";
 import { buildGlobalTemplate, templateSourceLibraries } from "../dev/storybook/globalTemplate";
-import { storedFieldRows, storedLibraryRows } from "../pages/admin/library/storedLibraryModel";
+import { compiledStoredFieldRows, storedFieldRows, storedLibraryRows } from "../pages/admin/library/storedLibraryModel";
 import { resolveEffectiveAmount, resolveEffectiveConfiguration } from "./effectiveConfiguration";
 import { validateNormalizedCoverageAmount } from "./normalizedCoverageAmounts";
 import { configurationRows } from "../pages/admin/library/configurationRows";
@@ -28,7 +29,7 @@ import { installPrototypeLibrary } from './prototypeLibrary';
 import { fieldCatalog } from '../config/fields';
 import { declaredPageComponents, confirmedRequirementBehaviors } from './requirementBehaviors';
 import { receiptDefaults } from '../content/defaults/receipt';
-import { buildPrototypeClient, buildPrototypeContent } from "./prototypeConfigurationProjection";
+import { projectSiteConfiguration, projectSiteContent } from "./siteRequirements";
 import { resolveHomePresentation, resolveHomePageSections } from "../config/homepagePresentation";
 import { validatePhoneFieldBindings } from "./phoneFields";
 import { filterEligibleStateOptions } from "./applicantExperience";
@@ -393,7 +394,7 @@ describe("fresh-start reviewed page ownership", () => {
     const compiled = compileRequirementCatalog(data, source, undefined, ['asce', 'example']);
     const base = resolvePrototypeLibrary(withoutReviewedRecords(), 'asce', 'eligibility-copy-default');
     expect(base.content.pages.eligibility?.sectionNotes?.selfEligibility).toBe('');
-    const example = buildPrototypeContent(compiled, { ...base.site, ...compiledConfiguration(compiled, 'example') });
+    const example = projectSiteContent(compiled, { ...base.site, ...compiledConfiguration(compiled, 'example') });
     expect(example.pages.eligibility).toMatchObject({ title: wording['eligibility.title'], subhead: wording['eligibility.subhead'], sectionNotes: { selfEligibility: wording['eligibility.note.self'], spouseSection: wording['eligibility.note.spouse'], childSection: wording['eligibility.note.children'] } });
     expect(base.content.pages.eligibility?.sectionNotes?.spouseSection).toBe(source.content['eligibility.note.spouse']);
     expect(base.content.pages.eligibility?.title).toBe(source.content['eligibility.title']);
@@ -586,7 +587,7 @@ describe("fresh-start reviewed page ownership", () => {
     const base = resolvePrototypeLibrary(withoutReviewedRecords(), 'asce', 'membership-copy-defaults');
     const compiled = compileRequirementCatalog(data, source);
     const asceNote = (source.fields.sitePages!.asce.membership as { content: Record<string, string> }).content[note];
-    const contentFor = (data: typeof compiled, key: string) => buildPrototypeContent(data, { ...base.site, ...compiledConfiguration(data, key) });
+    const contentFor = (data: typeof compiled, key: string) => projectSiteContent(data, { ...base.site, ...compiledConfiguration(data, key) });
     expect(contentFor(compiled, 'asce').pages.membership?.infoNote).toBe(asceNote);
     expect(contentFor(compiled, 'example').pages.membership?.infoNote).toBe('');
     const wording = {
@@ -647,7 +648,7 @@ describe("fresh-start reviewed page ownership", () => {
     const compiled = compileRequirementCatalog(data, source);
     const base = resolvePrototypeLibrary(withoutReviewedRecords(), 'asce', 'shared-header-defaults');
     const exampleConfiguration = compiledConfiguration(compiled, 'example');
-    const content = buildPrototypeContent(compiled, { ...base.site, ...exampleConfiguration });
+    const content = projectSiteContent(compiled, { ...base.site, ...exampleConfiguration });
     for (const page of pages) {
       expect(content.pages[page]).toMatchObject(expected[page]);
       expect(pagesDefaults[page]?.title).toBe(base.content.pages[page]?.title);
@@ -839,10 +840,15 @@ describe("fresh-start reviewed page ownership", () => {
     expect(evidence.contentEntries).toHaveLength(86);
     input.contentEntries.push(...evidence.contentEntries);
     input.contentValues.push(...evidence.contentValues);
-    const library = projectLibraryCatalog({ ...catalog, data: input }, input.sites.map(site => site.key));
+    const capturedCatalog = { ...catalog, data: input };
+    const before = JSON.stringify(capturedCatalog);
+    const library = projectLibraryCatalog(capturedCatalog, input.sites.map(site => site.key));
+    expect(JSON.stringify(capturedCatalog)).toBe(before);
     expect(library.data.sites.map(site => site.key)).toEqual(input.sites.filter(site => Object.hasOwn(source.fields.sites, site.key)).map(site => site.key));
     expect(library.data.products.map(row => row.key).sort()).toEqual(source.products.catalog.products.map(row => row.key).sort());
-    for (const table of ['contentEntries', 'contentValues', 'products', 'coveragePlanDefinitions'] as const) expect(library.data[table].some(row => row.key?.startsWith('mcr.')), table).toBe(false);
+    for (const table of ['contentEntries', 'contentValues', 'products', 'coverageCategories', 'riders', 'coveragePlanDefinitions', 'coveragePlanVariants'] as const) {
+      expect(library.data[table].some(row => row.key?.startsWith('mcr.')), table).toBe(false);
+    }
     const invalid = structuredClone(source);
     invalid.application.records.contentEntries.push(evidence.contentEntries[0]);
     expect(() => compileRequirementCatalog(input, invalid, 'asce')).toThrow('Active retired application definition: retiredContentRoots');
@@ -922,8 +928,8 @@ describe("fresh-start reviewed page ownership", () => {
     for (const key of ['asce', 'example']) {
       const compiledSite = compiledConfiguration(compiled, key);
       const effective = { ...base.site, ...compiledSite, configuration: { ...compiledSite.configuration, ratePresentationPolicies: base.site.configuration.ratePresentationPolicies } };
-      const { client } = buildPrototypeClient(compiled, effective);
-      const content = buildPrototypeContent(compiled, effective);
+      const { client } = projectSiteConfiguration(compiled, effective);
+      const content = projectSiteContent(compiled, effective);
       for (const [key, value] of Object.entries(marketing)) {
         const target = [source.contentBindings[key]].flat()[0];
         const projected = target.split('.').reduce<unknown>((current, key) => (current as Record<string, unknown>)[key], content);
@@ -945,7 +951,7 @@ describe("fresh-start reviewed page ownership", () => {
       expect(compiled.sites.find(site => site.key === key)?.templateType).toBe(client.features?.defaultTemplate);
       expect(content.home.hero.image.src).toBe(key === 'example' ? '/images/heroes/family-on-stairs.png' : '/images/heroes/family-at-home.png');
       expect(content.home.landingNotice.title).toBe(key === 'example' ? 'Example notice' : '');
-      expect(buildPrototypeClient(compiled, { ...effective, configuration: { ...effective.configuration, ratePresentationPolicies: [] } }).client.features?.homePageVariant).toBe('hero-image');
+      expect(projectSiteConfiguration(compiled, { ...effective, configuration: { ...effective.configuration, ratePresentationPolicies: [] } }).client.features?.homePageVariant).toBe('hero-image');
     }
     const invalid = structuredClone(source);
     (invalid.fields.sitePages!.example.home as { content: Record<string, unknown> }).content['home.unknown'] = 'Unbound content';
@@ -1066,6 +1072,10 @@ describe("fresh-start reviewed page ownership", () => {
     const library = projectLibraryCatalog({ ...deployed, revision: 'home-asset-audit' });
     const sites = templateSourceLibraries(deployed);
     expect(sites).toHaveLength(11);
+    for (const siteKey of ['waepa', 'waepagi']) {
+      expect(library.data.configurationValues.find(row => row.siteKey === siteKey && row.configurationKey === 'rates.reviewed-presentation'))
+        .toMatchObject({ key: `rates.reviewed-presentation.${siteKey}`, value: { quoteToolEnabled: true } });
+    }
     const imageLed = [];
     for (const { site, content, client } of sites) {
       const image = content.home.hero.image;
@@ -1075,10 +1085,10 @@ describe("fresh-start reviewed page ownership", () => {
       if (client.features?.homePageVariant === 'hero-image') imageLed.push(site.siteKey);
       else expect(client.features, site.siteKey).toMatchObject({ defaultTemplate: 'multi', homePageVariant: 'default' });
     }
-    expect(imageLed.sort()).toEqual(['ama-gi', 'avmalifetrustgrad', 'csea', 'waepa-gi']);
-    expect(sites.find(library => library.site.siteKey === 'ama-gi')!.content.home.hero.image.src).toBe('/images/heroes/blue-scrubs-clinic.png');
+    expect(imageLed.sort()).toEqual(['amagi', 'avmalifetrustgrad', 'csea', 'waepagi']);
+    expect(sites.find(library => library.site.siteKey === 'amagi')!.content.home.hero.image.src).toBe('/images/heroes/blue-scrubs-clinic.png');
     const waepa = sites.find(library => library.site.siteKey === 'waepa')!;
-    expect(waepa.content.home.hero.image).toEqual(sites.find(library => library.site.siteKey === 'waepa-gi')!.content.home.hero.image);
+    expect(waepa.content.home.hero.image).toEqual(sites.find(library => library.site.siteKey === 'waepagi')!.content.home.hero.image);
     expect(waepa.content.home.hero.image.src).toBe('/images/heroes/family-on-stairs.png');
   }, 45_000);
 
@@ -1203,7 +1213,7 @@ describe("fresh-start reviewed page ownership", () => {
     page.answerKeyPatterns = { spouse: 'invalid' };
     expect(() => compileRequirementCatalog(data, source, 'asce')).toThrow('Invalid fresh-start answer key pattern');
   });
-  it('owns Payment controls, banking validation and surface placement without batch defaults', () => {
+  it('reconstructs Payment controls, banking validation and Site assignments across consumers', () => {
     const source = freshStartSource();
     expect(source.pages.payment).not.toHaveProperty('fieldBindings');
     expect(source.pages.payment).not.toHaveProperty('looseFields');
@@ -1211,9 +1221,11 @@ describe("fresh-start reviewed page ownership", () => {
     expect(defaults).not.toHaveProperty('paymentControls');
     expect(defaults).not.toHaveProperty('paymentBank');
     const data = withoutReviewedRecords();
-    const prototype = resolvePrototypeLibrary(data, 'asce', 'payment-normalized');
-    const story = buildGlobalTemplate(catalog, 'multipleTerms');
-    const rows = storedFieldRows({ ...catalog, data }, 'asce');
+    const compiled = compileRequirementCatalog(data, source, 'asce');
+    const prototype = resolveCompiledPrototypeLibrary(compiled, 'asce', 'payment-final');
+    const library = projectLibraryCatalog({ ...catalog, data });
+    const story = buildGlobalTemplate({ ...catalog, data }, 'multipleTerms');
+    const rows = compiledStoredFieldRows(library, 'asce');
     expect(prototype.site.configuration.pages.find(page => page.key === 'payment')!.fields).toEqual([]);
     for (const name of ['paymentControls', 'paymentBank']) {
       expect(prototype.fieldSurfaces[name]).toEqual(story.fieldSurfaces[name]);
@@ -1225,14 +1237,7 @@ describe("fresh-start reviewed page ownership", () => {
     expect(prototype.fieldSurfaces.paymentBank.mapping.fields.find(field => field.id === 'bank-routing-number')).toMatchObject({ minLength: 9, maxLength: 9 });
     expect(prototype.content.pages.payment).toMatchObject({ title: source.content['page.payment.title'], subhead: source.content['page.payment.subhead'] });
     expect(libraryRequirementRows({ ...catalog, data }, 'asce').find(rule => rule.key === 'payment-effective-product-elections')?.dependsOn).toContain('rule-payment-bank-account-detail-display');
-  });
-  it('reconstructs Payment sections, defaults and ASCE notes with Library/prototype/Storybook parity', () => {
-    const source = freshStartSource();
-    const data = withoutReviewedRecords();
-    const prototype = resolvePrototypeLibrary(data, 'asce', 'payment-final', source);
-    const compiled = compileRequirementCatalog(data, source, 'asce');
-    const library = projectLibraryCatalog({ ...catalog, data });
-    const story = buildGlobalTemplate({ ...catalog, data });
+
     expect(source.pageDefaults.pages.payment.requirement).toBe('required');
     expect(library.data.sitePages.find(page => page.siteKey === 'asce' && page.pageKey === 'payment')?.requirement).toBe('optional');
     const expectedSections = ['paymentOptIn', 'paymentElections', 'paymentBanking'];
@@ -1247,7 +1252,7 @@ describe("fresh-start reviewed page ownership", () => {
     expect(library.data.pageSections.filter(section => section.pageKey === 'payment').map(section => section.definition.id)).toEqual(expectedSections);
     expect(compiled.contentValues.find(row => row.contentKey === 'payment.notes' && row.siteKey === 'asce')?.value).toEqual(prototype.site.configuration.content.find(row => row.key === 'payment.notes')?.value);
     expect(prototype.site.configuration.content.find(row => row.key === 'payment.notes')?.value).toEqual(story.site.configuration.content.find(row => row.key === 'payment.notes')?.value);
-    const noteRow = configurationRows({ ...catalog, data }, 'asce').find(row => row.key === 'content:payment.notes')!;
+    const noteRow = configurationRows(library, 'asce').find(row => row.key === 'content:payment.notes')!;
     expect(noteRow.values).toContain('Ontario and Manitoba');
     expect(noteRow.options).toContain('productKeys');
     expect(source.content['payment.notes']).toEqual([]);
@@ -1279,7 +1284,9 @@ describe("fresh-start reviewed page ownership", () => {
     expect(requirementUrlValues('flow')).toEqual(['advisor']);
     expect(source.pages.review.retiredDecisionKeys).toContain('business-decision.rules-review.important-notice-viewer-deferral');
     const global = source.application.records.configurationValues.find(row => row.configurationKey === key && row.scope === 'global')!;
-    (global.value as { premiumContributionStatement: string }).premiumContributionStatement = 'Shared source statement';
+    const defaults = global.value as ReviewPolicy;
+    defaults.premiumContributionStatement = 'Shared source statement';
+    defaults.fraud.defaultText = 'Shared fraud wording';
     const data = compileRequirementCatalog(withoutReviewedRecords(), source, 'asce');
     const site = compiledConfiguration(data, 'asce');
     expect(site.configuration.reviewPolicies[0].value).toMatchObject({ premiumContributionStatement: 'Shared source statement' });
@@ -1299,13 +1306,22 @@ describe("fresh-start reviewed page ownership", () => {
     for (const retired of ['rule-review-edit-confirmation-consumer-flow', 'rule-review-jurisdiction-fraud-notices', 'rule-review-conditional-consent-blocks']) expect(data.rules.some(row => row.key === retired)).toBe(false);
     assignment.value = { ...(global.value as object), underwritingFlag: { $default: true }, premiumContributionStatement: 'Independent effective override' };
     (global.value as { underwritingFlag: { rules: unknown[] } }).underwritingFlag.rules = [{ applicants: ['member'], categories: ['LI'] }];
-    expect(compiledConfiguration(compileRequirementCatalog(withoutReviewedRecords(), source, 'asce'), 'asce').configuration.reviewPolicies[0].value).toMatchObject({ premiumContributionStatement: 'Independent effective override' });
-    expect(compiledConfiguration(compileRequirementCatalog(withoutReviewedRecords(), source, 'asce'), 'asce').configuration.reviewPolicies[0].value).toMatchObject({ underwritingFlag: { rules: [{ applicants: ['member'], categories: ['LI'] }] } });
+    const overridden = compiledConfiguration(compileRequirementCatalog(withoutReviewedRecords(), source, 'asce'), 'asce').configuration.reviewPolicies[0].value;
+    expect(overridden).toMatchObject({
+      premiumContributionStatement: 'Independent effective override',
+      underwritingFlag: { rules: [{ applicants: ['member'], categories: ['LI'] }] },
+    });
     expect(global.value).toMatchObject({ premiumContributionStatement: 'Shared source statement' });
     const missing = structuredClone(source);
     missing.siteApplication.asce.records.configurationValues.find(row => row.configurationKey === key)!.value = { $default: true };
     missing.application.records.configurationValues = missing.application.records.configurationValues.filter(row => row.configurationKey !== key);
     expect(() => compileRequirementCatalog(withoutReviewedRecords(), missing, 'asce')).toThrow(/Missing or ambiguous shared configuration default/);
+    const gi = resolvePrototypeLibrary(withoutReviewedRecords(), 'waepagi', catalog.revision, source);
+    expect(gi.client.reviewPolicy).toMatchObject({
+      fraud: { defaultText: 'Shared fraud wording', nyAccidentLifeProducts: ['li-group-term'] },
+      consent: { underwrittenWhenHealthQuestions: true },
+      premiumContributionStatement: null,
+    });
   });
   it('owns cross-page applicant rules and URL scope globally without superseded display records', () => {
     const source = freshStartSource();
@@ -1494,51 +1510,52 @@ describe("fresh-start reviewed page ownership", () => {
     const conditions = data.conditions.find(row => row.key === 'condition-requirements-profile-profile-personal-spouse-drivers-license')!.definition;
     expect(conditions.conditions).toEqual([{ fieldId: 'dependents', operator: 'includes', value: 'spouse' }, { fieldId: 'spouse-has-drivers-license', operator: 'equals', value: 'yes' }]);
   });
-  it.each([
-    ['resume', ['resume-email', 'resume-phone']],
-    ['resume-method', ['resume-delivery-method']],
-    ['resume-code', ['resume-security-code']],
-    ['advisor-login', ['advisor-flow-type', 'advisor-email', 'advisor-phone', 'advisor-code', 'applicant-email']],
-  ] as const)('normalizes %s fields and sections for the Library, prototype and Storybook', (pageKey, fieldKeys) => {
+  it('normalizes shared Advisor and Resume fields across Library, prototype and Storybook', () => {
     const source = freshStartSource();
-    expect(source.pages[pageKey]).not.toHaveProperty('fieldBindings');
-    expect(source.pages[pageKey]).not.toHaveProperty('looseFields');
-    expect(source.pages[pageKey].fieldMapping).toEqual({ page: pageKey });
     expect(source.fields.fieldDetails).not.toHaveProperty('bindings');
     const data = withoutReviewedRecords();
     const prototype = resolvePrototypeLibrary(data, 'asce', 'simple-page-normalized');
-    const page = prototype.site.configuration.pages.find(page => page.key === pageKey)!;
-    expect(page.fields.filter(field => field.included).map(field => field.key)).toEqual(fieldKeys);
     const library = storedFieldRows({ ...catalog, data }, 'asce');
-    const storybook = buildGlobalTemplate(catalog, 'standard').site.configuration.pages.find(page => page.key === pageKey)!;
-    for (const field of page.fields) {
-      expect(library.find(row => row.key === field.key)?.definition).toEqual(field.definition);
-      expect(storybook.fields.find(row => row.key === field.key)?.definition).toEqual(field.definition);
-    }
-    const content = prototype.content.pages[pageKey]!;
-    expect(content.title).toBe(source.content[`page.${pageKey}.title`]);
-    expect(content.subhead).toBe(source.content[`page.${pageKey}.subhead`]);
-    expect(page.fields.every(field => field.included && field.definition.required)).toBe(true);
-    if (pageKey !== 'advisor-login') {
-      const invalid = structuredClone(source);
-      (invalid.fields.sites.asce as { fields: Record<string, unknown> }).fields[fieldKeys[0]] = { label: 'Site-specific Resume wording' };
-      expect(() => compileRequirementCatalog(data, invalid, 'asce')).toThrow(`Fixed mapped field property: asce/${pageKey}/${fieldKeys[0]}/label`);
-    }
-    if (pageKey === 'advisor-login') {
-      const mode = page.fields.find(field => field.key === 'advisor-flow-type')!;
-      expect(page.fields.every(field => field.included && field.definition.required)).toBe(true);
-      const code = page.fields.find(field => field.key === 'advisor-code')!.definition;
-      for (const property of ['format', 'minLength', 'maxLength']) expect(code).not.toHaveProperty(property);
-      expect(mode.definition.options).toEqual([{ value: 'new', label: 'Start' }, { value: 'saved', label: 'Continue' }]);
-      for (const [id, branch] of [['advisorLoginNew', 'new'], ['advisorLoginSaved', 'saved']]) {
-        const section = page.sections.find(section => section.definition.value.id === id)!;
-        expect(section.definition.value.visibilityConditionId).toBe(`condition-requirements-advisor-login-advisor-login-${branch}`);
+    const storybook = buildGlobalTemplate(catalog, 'standard');
+    for (const [pageKey, fieldKeys] of [
+      ['resume', ['resume-email', 'resume-phone']],
+      ['resume-method', ['resume-delivery-method']],
+      ['resume-code', ['resume-security-code']],
+      ['advisor-login', ['advisor-flow-type', 'advisor-email', 'advisor-phone', 'advisor-code', 'applicant-email']],
+    ] as const) {
+      expect(source.pages[pageKey], pageKey).not.toHaveProperty('fieldBindings');
+      expect(source.pages[pageKey], pageKey).not.toHaveProperty('looseFields');
+      expect(source.pages[pageKey].fieldMapping, pageKey).toEqual({ page: pageKey });
+      const page = prototype.site.configuration.pages.find(page => page.key === pageKey)!;
+      const storyPage = storybook.site.configuration.pages.find(page => page.key === pageKey)!;
+      expect(page.fields.filter(field => field.included).map(field => field.key), pageKey).toEqual(fieldKeys);
+      for (const field of page.fields) {
+        expect(library.find(row => row.key === field.key)?.definition, field.key).toEqual(field.definition);
+        expect(storyPage.fields.find(row => row.key === field.key)?.definition, field.key).toEqual(field.definition);
       }
-      for (const field of page.fields.filter(field => field.key !== 'advisor-flow-type')) expect(field.definition.labelVariant).toBe('floating');
-      const invalid = structuredClone(source);
-      (invalid.fields.sites.asce as { fields: Record<string, unknown> }).fields['advisor-code'] = { format: 'digits' };
-      expect(() => compileRequirementCatalog(data, invalid, 'asce')).toThrow('Fixed mapped field property: asce/advisor-login/advisor-code/format');
+      expect(prototype.content.pages[pageKey]).toMatchObject({
+        title: source.content[`page.${pageKey}.title`], subhead: source.content[`page.${pageKey}.subhead`],
+      });
+      expect(page.fields.every(field => field.included && field.definition.required), pageKey).toBe(true);
+      if (pageKey !== 'advisor-login') {
+        const invalid = structuredClone(source);
+        (invalid.fields.sites.asce as { fields: Record<string, unknown> }).fields[fieldKeys[0]] = { label: 'Site-specific Resume wording' };
+        expect(() => compileRequirementCatalog(data, invalid, 'asce')).toThrow(`Fixed mapped field property: asce/${pageKey}/${fieldKeys[0]}/label`);
+      }
     }
+    const advisor = prototype.site.configuration.pages.find(page => page.key === 'advisor-login')!;
+    const mode = advisor.fields.find(field => field.key === 'advisor-flow-type')!.definition;
+    expect(mode.options).toEqual([{ value: 'new', label: 'Start' }, { value: 'saved', label: 'Continue' }]);
+    const code = advisor.fields.find(field => field.key === 'advisor-code')!.definition;
+    for (const property of ['format', 'minLength', 'maxLength']) expect(code).not.toHaveProperty(property);
+    for (const [id, branch] of [['advisorLoginNew', 'new'], ['advisorLoginSaved', 'saved']]) {
+      const section = advisor.sections.find(section => section.definition.value.id === id)!;
+      expect(section.definition.value.visibilityConditionId).toBe(`condition-requirements-advisor-login-advisor-login-${branch}`);
+    }
+    for (const field of advisor.fields.filter(field => field.key !== 'advisor-flow-type')) expect(field.definition.labelVariant).toBe('floating');
+    const invalid = structuredClone(source);
+    (invalid.fields.sites.asce as { fields: Record<string, unknown> }).fields['advisor-code'] = { format: 'digits' };
+    expect(() => compileRequirementCatalog(data, invalid, 'asce')).toThrow('Fixed mapped field property: asce/advisor-login/advisor-code/format');
   });
   it('rejects dynamic substitutions in shared or Site decision descriptions', () => {
     const key = 'receipt.decision-statuses.conditionally-approved.description';
@@ -1597,7 +1614,7 @@ describe("fresh-start reviewed page ownership", () => {
     const compiled = compileRequirementCatalog(data, source);
     for (const key of ['asce', 'example']) {
       const effective = { ...base.site, ...compiledConfiguration(compiled, key) };
-      expect(buildPrototypeContent(compiled, effective).receipt.underwritingNote).toEqual(receiptDefaults.underwritingNote);
+      expect(projectSiteContent(compiled, effective).receipt.underwritingNote).toEqual(receiptDefaults.underwritingNote);
     }
     expect(buildGlobalTemplate(catalog).content.receipt.underwritingNote).toEqual(receiptDefaults.underwritingNote);
     const globalValue = compiled.contentValues.find(row => row.scope === 'global' && row.contentKey === 'receipt.underwritingNote');
@@ -1607,7 +1624,7 @@ describe("fresh-start reviewed page ownership", () => {
     const changed = compileRequirementCatalog(data, source);
     for (const key of ['asce', 'example']) {
       const effective = { ...base.site, ...compiledConfiguration(changed, key) };
-      expect(buildPrototypeContent(changed, effective).receipt.underwritingNote).toEqual(key === 'example' ? override : receiptDefaults.underwritingNote);
+      expect(projectSiteContent(changed, effective).receipt.underwritingNote).toEqual(key === 'example' ? override : receiptDefaults.underwritingNote);
     }
     expect(source.content['receipt.underwriting-note']).toEqual(receiptDefaults.underwritingNote);
   });
@@ -1861,7 +1878,7 @@ describe("fresh-start reviewed page ownership", () => {
     const compiled = compileRequirementCatalog(data, source);
     const base = resolvePrototypeLibrary(withoutReviewedRecords(), 'asce', 'contact-copy-default');
     const configuration = compiledConfiguration(compiled, 'example');
-    const example = buildPrototypeContent(compiled, { ...base.site, ...configuration });
+    const example = projectSiteContent(compiled, { ...base.site, ...configuration });
     expect(example.pages.contact?.messages?.businessHeading).toBe('Example employer heading');
     expect(base.content.pages.contact?.messages?.businessHeading).toBe(source.content['contact.section.business']);
     expect(pagesDefaults.contact?.messages?.businessHeading).toBe(source.content['contact.section.business']);
@@ -2123,7 +2140,7 @@ describe("fresh-start reviewed page ownership", () => {
     }
     const baseline = compileRequirementCatalog(input, source, 'asce');
     expect(baseline.configurationDefinitions.some(row => row.key.startsWith('stale-breakdown'))).toBe(false);
-    const inherited = buildPrototypeClient(baseline, resolveEffectiveSite(baseline, 'asce')).client;
+    const inherited = projectSiteConfiguration(baseline, resolveEffectiveSite(baseline, 'asce')).client;
     expect(inherited.coverages.productEstimatedCostBreakdown).toEqual({ enabled: false });
     const page = source.fields.sitePages!.asce.coverage as { hide?: string[]; configurations?: Record<string, unknown> };
     page.hide = ['smoker'];
@@ -2136,7 +2153,7 @@ describe("fresh-start reviewed page ownership", () => {
     expect(coverage.fields.find(row => row.key === 'hours-worked-per-week')?.definition.required).toBe(false);
     expect(effective.configuration.pages.find(row => row.key === 'home')?.fields.find(row => row.key === 'smoker')?.included).not.toBe(false);
     expect(changed.eligibilityConstraints).toEqual(baseline.eligibilityConstraints);
-    expect(buildPrototypeClient(changed, { ...resolveEffectiveSite(changed, 'asce'), ...effective }).client.coverages.productEstimatedCostBreakdown).toEqual({ enabled: true });
+    expect(projectSiteConfiguration(changed, { ...resolveEffectiveSite(changed, 'asce'), ...effective }).client.coverages.productEstimatedCostBreakdown).toEqual({ enabled: true });
     expect(configurationRows({ ...catalog, data: changed }, 'asce').find(row => row.name === 'Show itemized product cost breakdown')?.scope).toBe('Global template');
   });
 
@@ -2225,44 +2242,29 @@ describe("fresh-start reviewed page ownership", () => {
     expect(compiled.fields.filter(row => row.key === "self-employed-under-one-year")).toHaveLength(1);
     expect(compiled.pageSections.filter(row => row.key === "coverage.selfCoverageWorkIncome")).toHaveLength(1);
   });
-  it("reconstructs reviewed pages after removing all superseded records, without mutating its input", () => {
-    const data = withoutReviewedRecords();
-    const before = structuredClone(data);
-    const compiled = withFreshStartCatalog(data, "asce");
-    expect(data).toEqual(before);
-    const actual = resolveEffectiveSite(compiled, "asce");
-    const expected = resolveEffectiveSite(catalog.data, "asce");
-    for (const page of reviewedPages) expect(actual.configuration.pages.find(row => row.key === page)).toEqual(expected.configuration.pages.find(row => row.key === page));
-    expect(actual.products).toEqual(expected.products);
-    expect(actual.configuration.products).toEqual(expected.configuration.products);
-    const prototype = resolvePrototypeLibrary(data, 'asce', catalog.revision);
-    const expectedPrototype = resolvePrototypeLibrary(catalog.data, 'asce', catalog.revision);
-    expect(prototype.products).toEqual(expectedPrototype.products);
-    expect(prototype.client).toEqual(expectedPrototype.client);
-    expect(prototype.associationContext).toEqual(expectedPrototype.associationContext);
-    expect(urlParameterRows({ ...catalog, data }, 'asce')).toEqual(urlParameterRows(catalog, 'asce'));
-    const story = buildGlobalTemplate({ ...catalog, data }, 'multipleTerms');
-    expect(story.products).toEqual(buildGlobalTemplate(catalog, 'multipleTerms').products);
-    const repeated = withFreshStartCatalog(compiled, "asce");
-    expect(resolveEffectiveSite(repeated, "asce").configuration).toEqual(actual.configuration);
-  });
-
-  it('reconstructs the full application without legacy fields, policy inputs or workflow records', () => {
+  it('reconstructs the full application without legacy records and leaves the capture intact', () => {
     const source = freshStartSource();
     const data = withoutReviewedRecords();
     data.fields = [];
     data.validationRules = [];
     const tables = new Set([...Object.keys(source.application.records), ...Object.keys(source.siteApplication.asce.records)]);
     for (const table of tables) (data as unknown as Record<string, unknown[]>)[table] = [];
-    const library = resolvePrototypeLibrary(data, 'asce', catalog.revision);
+    const before = structuredClone(data);
+    const compiled = withFreshStartCatalog(data, 'asce');
+    const library = resolveCompiledPrototypeLibrary(compiled, 'asce', catalog.revision);
     const expected = resolvePrototypeLibrary(catalog.data, 'asce', catalog.revision);
+    expect(library.site.products).toEqual(expected.site.products);
+    expect(library.site.configuration.products).toEqual(expected.site.configuration.products);
+    expect(library.products).toEqual(expected.products);
     expect(library.client).toEqual(expected.client);
     expect(library.content).toEqual(expected.content);
+    expect(library.associationContext).toEqual(expected.associationContext);
     expect(library.fieldSurfaces).toEqual(expected.fieldSurfaces);
     expect(library.fieldCollections).toEqual(expected.fieldCollections);
-    const contactRows = storedFieldRows({ ...catalog, data }, 'asce').filter(row => row.placements.some(placement => placement.page === 'contact'));
+    const rows = storedFieldRows({ ...catalog, data }, 'asce');
+    const contactRows = rows.filter(row => row.placements.some(placement => placement.page === 'contact'));
     for (const field of library.site.configuration.pages.find(page => page.key === 'contact')!.fields) if (field.included) expect(contactRows.find(row => row.key === field.key)?.definition).toEqual(field.definition);
-    const beneficiaryRows = storedFieldRows({ ...catalog, data }, 'asce').filter(row => row.placements.some(placement => placement.page === 'beneficiary'));
+    const beneficiaryRows = rows.filter(row => row.placements.some(placement => placement.page === 'beneficiary'));
     for (const name of ['beneficiaryIndividual', 'beneficiaryTrust', 'beneficiaryControls', 'beneficiaryCopyControls']) {
       for (const field of library.fieldSurfaces[name].mapping.fields) expect(beneficiaryRows.find(row => row.key === field.id)?.definition).toEqual(field);
     }
@@ -2273,7 +2275,14 @@ describe("fresh-start reviewed page ownership", () => {
       expect(fieldCatalog['review-self-consent']).toBe(library.fields.find(field => field.id === 'review-self-consent'));
       expect(fieldCatalog['street-address']).toBe(library.fields.find(field => field.id === 'street-address'));
     } finally { installPrototypeLibrary(null); }
-    expect(buildGlobalTemplate({ ...catalog, data }, 'multipleTerms').content.pages).toEqual(buildGlobalTemplate(catalog, 'multipleTerms').content.pages);
+    expect(urlParameterRows({ ...catalog, data }, 'asce')).toEqual(urlParameterRows(catalog, 'asce'));
+    const story = buildGlobalTemplate({ ...catalog, data }, 'multipleTerms');
+    const expectedStory = buildGlobalTemplate(catalog, 'multipleTerms');
+    expect(story.products).toEqual(expectedStory.products);
+    expect(story.content.pages).toEqual(expectedStory.content.pages);
+    const repeated = withFreshStartCatalog(compiled, 'asce');
+    expect(resolveEffectiveSite(repeated, 'asce').configuration).toEqual(resolveCompiledEffectiveSite(repeated, 'asce').configuration);
+    expect(data).toEqual(before);
   });
 
   it('replaces stale product policies and derives all Life ceiling displays from one assignment', () => {

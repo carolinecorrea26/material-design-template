@@ -3,12 +3,12 @@ import { getActiveClient } from '../../config/client/getActiveClient';
 import { requirementText } from "../../domain/requirementContent";
 import {
   Box,
-  Chip,
   Divider,
   Stack,
   Typography,
 } from "@mui/material";
 import AppDrawer from "../layout/AppDrawer";
+import CoverageRiderChips from "./CoverageRiderChips";
 import { useComponentContent } from "../content/ComponentContentContext";
 import { formatUSD } from "../../utils/formatUSD";
 
@@ -83,24 +83,7 @@ export default function CoveragePortfolioDrawer({
                         : formatUSD(coverage.amount, 0)}
                     </Typography>
                   </Stack>
-                  {coverage.riders && coverage.riders.length > 0 && (
-                    <Stack
-                      direction="row"
-                      spacing={0.5}
-                      useFlexGap
-                      flexWrap="wrap"
-                      sx={{ mt: 1 }}
-                    >
-                      {coverage.riders.map((rider) => (
-                        <Chip
-                          key={rider.name}
-                          label={rider.amount != null ? `${rider.name}: ${formatUSD(rider.amount, 0)}` : rider.name}
-                          size="small"
-                          variant="outlined"
-                        />
-                      ))}
-                    </Stack>
-                  )}
+                  <CoverageRiderChips riders={coverage.riders} sx={{ mt: 1 }} />
                 </Box>
               ))}
             </Stack>

@@ -1,9 +1,10 @@
-import { getPrototypeLibrary, type PrototypeLibrary } from '../domain/prototypeLibrary';
+import { getRelatedPrototypeLibrary, type PrototypeLibrary } from '../domain/prototypeLibrary';
 import { getHostingAssociationForSite, getEffectiveSiteConfig, getTpaForAssociation } from '../repositories/sites';
 import type { SiteId } from '../domain/sites';
 import { applicationSupportReference, type ApplicationSupportIds } from '../domain/applicationSupportReference';
 import { readSavedApplication } from '../services/applicantSaveService';
-import { applicantSupportPhone } from '../domain/configuration';
+import { projectSiteSupportContact, type SiteSupportContact } from '../domain/configuration';
+export type { SiteSupportContact } from '../domain/configuration';
 
 export function resolveApplicationSupportReference(siteId: SiteId, ids: ApplicationSupportIds = {}) {
   const explicit = applicationSupportReference(ids);
@@ -13,32 +14,13 @@ export function resolveApplicationSupportReference(siteId: SiteId, ids: Applicat
     ?? applicationSupportReference({ applicationId: readSavedApplication(siteId)?.applicationId });
 }
 
-export type SiteSupportContact = {
-  name: string;
-  acronym: string;
-  phone: string;
-  email: string;
-  website: string;
-  hideInEmail: boolean;
-};
-
 /** One contact resolution for site cards and email HTML. Email visibility stays email-specific. */
-export function resolveSiteSupportContact(siteId: SiteId, library: PrototypeLibrary | null = getPrototypeLibrary(siteId)): SiteSupportContact {
+export function resolveSiteSupportContact(siteId: SiteId, library: PrototypeLibrary | null = getRelatedPrototypeLibrary(siteId)): SiteSupportContact {
   const client = library?.clientIdentity ?? getHostingAssociationForSite(siteId);
   if (!client) throw new Error(`Unknown support Site: ${siteId}`);
   const configuration = library?.client ?? getEffectiveSiteConfig(siteId);
-  const support = configuration.support;
-  const { phone, phoneDisplay } = applicantSupportPhone(support);
-  const email = configuration.emailSupport;
-  const administrator = getTpaForAssociation(client.id);
-  return {
-    name: email?.contactOverride?.name || administrator?.name || client.name,
-    acronym: email?.contactOverride?.acronym || administrator?.acronym || client.acronym,
-    phone: email?.supportOverride?.phone || phoneDisplay || phone || '',
-    email: email?.supportOverride?.email || support.email || '',
-    website: email?.supportOverride?.website || support.website || '',
-    hideInEmail: Boolean(email?.hideContactBox),
-  };
+  const administrator = library?.associationContext.tpa ?? getTpaForAssociation(client.id);
+  return projectSiteSupportContact(configuration, client, administrator);
 }
 
 export function supportPhoneHref(phone: string) { return `tel:${phone.replace(/[^\d+]/g, '')}`; }

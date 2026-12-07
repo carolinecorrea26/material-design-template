@@ -23,9 +23,9 @@ it("uses the stored rider definition and Site policy, without enabling WAEPA GI 
   expect(applicationUnderwriting(product, "member", values)).toEqual({ status: "resolved", underwritingType: "FUW" });
   expect(validateApplicationCoverages(standard.products, values)).toBeDefined(); // Missing age/residency facts remain blocking.
   expect(() => changeCoverageAmount(product, "member", values, 0, "abi")).toThrow("not available on its own");
-  const gi = resolvePrototypeLibrary(db, "waepa-gi", "test");
+  const gi = resolvePrototypeLibrary(db, "waepagi", "test");
   expect(getRiderOnlyOptions(gi.products.find(row => row.id === "li-group-term")!, "member")).toEqual([]);
-  expect(getRiderOnlyOptions(getClientCoverages(buildWaepaLegacyConfig("waepa-gi")).find(row => row.id === "li-group-term")!, "member")).toEqual([]);
+  expect(getRiderOnlyOptions(getClientCoverages(buildWaepaLegacyConfig("waepagi")).find(row => row.id === "li-group-term")!, "member")).toEqual([]);
   const source = standard.site.configuration.products.find(row => row.productKey === product.id)!.riders.find(row => row.definition?.value.id === "cir")!;
   db.riders.find(row => row.key === source.key)!.definition.riderOnlyApplicants = [];
   const edited = resolvePrototypeLibrary(db, "waepa", "edited");

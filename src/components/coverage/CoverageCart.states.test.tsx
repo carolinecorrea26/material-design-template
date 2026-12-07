@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { MemoryRouter } from 'react-router-dom';
 import { ApplicationFormContext } from '../../app/ApplicationFormContext';
 import { withFreshStartCatalog } from '../../domain/freshStartCatalog';
+import portfolio from '../../../requirements/global/prototype-fixtures/portfolio.json';
 vi.mock('../../app/usePrototypeRates', () => ({ usePrototypeRates: () => ({ enabled: false }) }));
 let root: Root, container: HTMLDivElement;
 beforeEach(() => {
@@ -65,8 +66,9 @@ it('retains a selected zero-cost summary while leaving an empty cart hidden', as
 
 it('uses the shared product heading and shows one estimate per applicant in each drawer card', async () => {
   const product = getActiveClientCoverages()[0];
+  const riders = portfolio.portfolios[0].coverages[0].riders!;
   await act(async () => root.render(<CoverageCartView variant="drawer" onClose={() => {}} onRemoveCoverage={() => {}} totalMonthly={25}
-    entries={[{ coverage: product, applicants: [{ applicantId: 'member', amount: 100000, riders: [], monthlyEstimate: 25, display: { status: 'available', amount: 25 } }] }]} />));
+    entries={[{ coverage: product, applicants: [{ applicantId: 'member', amount: 100000, riders, monthlyEstimate: 25, display: { status: 'available', amount: 25 } }] }]} />));
   const title = container.querySelector('h4')!;
   expect(title.textContent).toBe(product.name);
   const card = title.closest('.MuiPaper-root')!;
@@ -74,7 +76,40 @@ it('uses the shared product heading and shows one estimate per applicant in each
   expect(card.textContent).toContain('$100,000');
   expect(card.textContent).toContain('Est. cost');
   expect(card.textContent?.match(/\$25\.00/g)).toHaveLength(1);
+  expect(Array.from(card.querySelectorAll('.MuiChip-label'), chip => chip.textContent)).toEqual([
+    'Chronic Illness Rider (CIR)',
+    'Accidental Death Rider: $100,000',
+  ]);
   expect(card.querySelector(`button[aria-label="Remove ${product.name}"]`)).not.toBeNull();
+});
+
+it.each(['drawer', 'inline'] as const)('confirms the requested product in the %s cart before removing it', async variant => {
+  const products = getActiveClientCoverages().slice(0, 2);
+  const target = products[1];
+  const remove = vi.fn();
+  const view = variant === 'drawer'
+    ? <CoverageCartView variant="drawer" onClose={() => {}} onRemoveCoverage={remove} totalMonthly={50}
+        entries={products.map(coverage => ({ coverage, applicants: [] }))} />
+    : <CoverageCartView variant="inline" rateFrequency="monthly" showRateFrequencyToggle={false} grandTotal={50}
+        categoryProducts={products} selectedCoverageIds={products.map(product => product.id)} productApplicants={{}}
+        calculatingRateKeys={new Set()} frequencyCalculating={false} selectionCalculating={false} onFrequencyToggle={() => {}}
+        calcCoveragePremium={() => 25} isCoverageCalculating={() => false} onDeleteCoverage={remove} />;
+  await act(async () => root.render(view));
+
+  const removeButton = container.querySelector<HTMLButtonElement>(`button[aria-label="Remove ${target.name}"]`)!;
+  const dialog = () => document.querySelector<HTMLElement>('[role="alertdialog"]')!;
+  const action = (label: string) => Array.from(dialog().querySelectorAll('button')).find(button => button.textContent === label)!;
+
+  await act(async () => removeButton.click());
+  expect(dialog().querySelector('strong')?.textContent).toBe(target.name);
+  expect(dialog().textContent).toContain(`Are you sure you want to remove ${target.name} from your selections?`);
+  expect(remove).not.toHaveBeenCalled();
+
+  await act(async () => action('Cancel').click());
+  expect(remove).not.toHaveBeenCalled();
+  await act(async () => removeButton.click());
+  await act(async () => action('Remove').click());
+  expect(remove).toHaveBeenCalledExactlyOnceWith(target.id);
 });
 
 it('preserves nonnumeric rate states and hides cost labels when drawer pricing is suppressed', async () => {

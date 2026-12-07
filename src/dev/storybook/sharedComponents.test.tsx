@@ -60,7 +60,7 @@ it('isolates whole-page runtimes and safely restores nested preview owners', asy
   const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
   const previous = getPrototypeLibrary();
   const first = resolvePrototypeLibrary(catalog.data, 'asce', 'preview-isolation');
-  const second = resolvePrototypeLibrary(catalog.data, 'waepa-gi', 'preview-isolation');
+  const second = resolvePrototypeLibrary(catalog.data, 'waepagi', 'preview-isolation');
   const scenario = { capability: 'multipleTerms' as const, description: '', values: {} };
   function Probe({ id }: { id: string }) { return <output data-probe={id}>{getPrototypeLibrary()?.site.siteKey}</output>; }
   const host = document.createElement('div'), root = createRoot(host); document.body.append(host);
@@ -71,7 +71,7 @@ it('isolates whole-page runtimes and safely restores nested preview owners', asy
     expect(host.textContent).toContain('separate preview frames');
     expect(getPrototypeLibrary()).toBe(first);
     await act(async () => root.render(<MemoryRouter><PreviewRuntime library={first}><ApplicationPageExample key="isolated" library={second} scenario={scenario}><Probe id="nested" /></ApplicationPageExample><ApplicationPageExample library={first} scenario={scenario}><Probe id="sibling" /></ApplicationPageExample></PreviewRuntime></MemoryRouter>));
-    expect(host.querySelector('[data-probe="nested"]')?.textContent).toBe('waepa-gi');
+    expect(host.querySelector('[data-probe="nested"]')?.textContent).toBe('waepagi');
     expect(host.querySelector('[data-probe="sibling"]')).toBeNull();
   } finally { await act(async () => root.unmount()); host.remove(); }
   expect(getPrototypeLibrary()).toBe(previous);

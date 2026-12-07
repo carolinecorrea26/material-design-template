@@ -22,5 +22,5 @@ export const siteContentOverrides: Record<SiteId, DeepPartial<SiteContent>> = {
   "isitrust": isitrustContentOverrides,
   "nso": nsoContentOverrides,
   "waepa": waepaContentOverrides,
-  "waepa-gi": waepagiContentOverrides,
+  "waepagi": waepagiContentOverrides,
 };

@@ -3,11 +3,12 @@ import { afterEach, expect, it } from 'vitest';
 import { mkdtempSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 const temporaryStores = [];
 afterEach(() => { for (const path of temporaryStores.splice(0)) rmSync(path, { recursive: true, force: true }); });
 import { createMockPlatform, totp, base32 } from './mock-platform.mjs';
 
-const sites = ['demo','abe','ama','asce','avmalifetrust','csea','nso','isitrust','waepa','waepa-gi'];
+const sites = ['demo','abe','ama','asce','avmalifetrust','csea','nso','isitrust','waepa','waepagi'];
 const database = { sites: sites.map(key => ({ id: key, key })), siteProducts: sites.map(siteId => ({ siteId, productKey: 'test-life', enabled: true })) };
 let server;
 afterEach(async () => { if (server) await new Promise(resolve => server.close(resolve)); server = null; });
@@ -37,7 +38,31 @@ it('serves newly enrolled catalog Sites without a separate mock Site allowlist',
   const response = await client.request('/prototype/library', { siteKey: 'new-gi-site' });
   expect(response.status).toBe(200);
   expect(response.data.payload.siteKey).toBe('new-gi-site');
-  expect((await client.request('/prototype/library', { siteKey: 'ama-gi' })).status).toBe(404);
+  expect((await client.request('/prototype/library', { siteKey: 'amagi' })).status).toBe(404);
+});
+it('opens a former-key GI draft and preserves its release evidence until a deliberate save', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'mock-site-key-')); temporaryStores.push(dir);
+  const statePath = join(dir, 'state.json');
+  const payload = { formatVersion: 1, siteKey: 'waepa-gi', baseRevision: 'legacy', editVersion: 1, data: { sites: [{ id: 'waepa-gi', key: 'waepa-gi' }], configurationValues: [] } };
+  const payloadHash = createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+  const record = { id: 'old-draft', siteKey: 'waepa-gi', version: 1, payloadHash, payload, baseReleaseId: 'old-release' };
+  const release = { ...record, id: 'old-release' };
+  const build = { id: 'old-build', siteKey: record.siteKey, libraryDraftId: record.id, ownerId: 'caroline' };
+  writeFileSync(statePath, JSON.stringify({ version: 1, builderDrafts: { [build.id]: build }, drafts: { [record.id]: record }, releases: { [release.id]: release }, heads: { 'waepa-gi': release.id }, payments: {}, audit: [] }));
+
+  const client = await api({ statePath, accountSignInEnabled: false });
+  const opened = await client.request('/prototype/library', { siteKey: 'waepa-gi' });
+  expect(opened.data).toMatchObject({ revision: `prototype:${payloadHash}`, draft: { requiresResave: true }, payload: { siteKey: 'waepagi', data: { sites: [{ id: 'waepagi', key: 'waepagi' }] } } });
+  expect((await client.request('/builder/drafts', {})).data[0]).toMatchObject({ siteKey: 'waepagi', draftDataJson: { mockTransport: { requiresResave: true } } });
+  expect((await client.request('/builder/review', { id: record.id, expectedVersion: 1, payloadHash, visualChecks: [], serviceChecks: [] })).status).toBe(409);
+  expect(JSON.parse(readFileSync(statePath, 'utf8')).drafts[record.id].payload).toEqual(payload);
+
+  const saved = await client.request('/library/save', { id: record.id, expectedVersion: 1, payload: opened.data.payload });
+  expect(saved.status).toBe(200);
+  expect(saved.data).toMatchObject({ siteKey: 'waepagi', version: 2 });
+  expect(saved.data.payloadHash).toBe(createHash('sha256').update(JSON.stringify(saved.data.payload)).digest('hex'));
+  expect((await client.request('/builder/drafts', {})).data[0].draftDataJson.mockTransport).not.toHaveProperty('requiresResave');
+  expect(JSON.parse(readFileSync(statePath, 'utf8')).releases[release.id]).toMatchObject({ siteKey: 'waepagi', payloadHash, payload });
 });
 it('uses global recovery defaults despite captured Site overrides', async () => {
   const client = await api({ database: {

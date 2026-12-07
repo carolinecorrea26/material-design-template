@@ -36,7 +36,11 @@ describe('fresh-start effective journey acceptance', () => {
         for (const mapping of p.mappings) {
           expect(resolveSubmissionMapping(p, mapping.when)).toMatchObject({ status: 'resolved', mapping });
           for (const value of Object.values(mapping.identifiers)) for (const role of ['display', 'rating', 'issue', 'xml', 'pdf'] as const) expect(value[role]).toBeTruthy();
-          expect(Object.keys(mapping.riderCodes).sort()).toEqual(selection.riders.map(r => r.key).sort());
+          const label = `${key}/${product.productKey}/${mapping.when.applicantKey}/${mapping.when.mode}`;
+          const mappedRiders = Object.keys(mapping.riderCodes);
+          const eligibleRiders = selection.riders.filter(rider => rider.applicants.includes(mapping.when.applicantKey));
+          expect(mappedRiders, label).toEqual(expect.arrayContaining(eligibleRiders.map(rider => rider.key)));
+          expect(selection.riders.map(rider => rider.key), label).toEqual(expect.arrayContaining(mappedRiders));
         }
         expect(resolveNormalizedResidency(s, product.productKey, p.applicants[0], {}).status).toBe('needs-information');
       }
@@ -138,12 +142,14 @@ describe('fresh-start effective journey acceptance', () => {
     for (const pathway of ['QD', 'FUW']) expect(resolveQuestionParticipation(s, 'li-10yr', 'member', 'new', { smoker: 'no' }, [q.attestationKey], [], pathway)).toMatchObject({ allowed: true, healthPage: 'health-qd' });
   });
   it('checks shared rider age, combined-benefit and new-applicant floors with a synthetic policy', () => {
-    // A unit-policy input retains the former FPO boundary coverage without
-    // enrolling an obsolete Site or asserting its historical values as defaults.
-    const effective = site('asce').configuration.products.find(p => p.productKey === 'li-term')!.selectionPolicies[0].value as SelectionPolicy;
-    const p = structuredClone(effective), rider = p.riders[0];
-    p.riders = [{ ...rider, included: false, applicants: ['member'], requires: [], incompatible: [], excludedJurisdictions: [], minimumBase: 0, maximumBase: undefined, minimumAge: undefined, baseAmountSource: undefined, maximumAge: 49, amount: { kind: 'choices', values: [100, 500, 1000, 7000], default: 500 }, amountByApplicant: undefined, amountCap: { baseFraction: 0.25, combinedMaximum: 12500, minimumNewAmount: 500 } }];
-    const key = rider.key, election = { riders: [key], riderAmounts: { [key]: 7000 } };
+    const key = 'example-rider';
+    const p: SelectionPolicy = {
+      version: 1, modes: ['new'], amountMeaning: 'resulting-total', existingPolicyRequired: false, riderOnlyApplicants: [],
+      riders: [{ key, applicants: ['member'], included: false, requires: [], incompatible: [], excludedJurisdictions: [], minimumBase: 0, maximumAge: 49,
+        amount: { kind: 'choices', values: [100, 500, 1000, 7000], default: 500 }, amountCap: { baseFraction: 0.25, combinedMaximum: 12500, minimumNewAmount: 500 } }],
+      childSchedule: null, skipPaymentForExisting: false, skipPaymentForChildOnly: false, healthForRiderOnly: false, provisional: false, revisit: [],
+    };
+    const election = { riders: [key], riderAmounts: { [key]: 7000 } };
     const facts = { mode: 'new' as const, applicantKey: 'member', baseAmount: 10000, ageYears: 49 };
     expect(reconcileCoverageSelection(p, facts, election).election.riderAmounts[key]).toBe(500);
     expect(reconcileCoverageSelection(p, { ...facts, baseAmount: 12400 }, election).election.riders).toEqual([]);

@@ -6,4 +6,3 @@ export * from "./resolvers";
 export * from "./activeAssociation";
 export * from "./associationSelection";
 export * from "./tpas";
-export { isitrustAssociationCount } from "./associations";

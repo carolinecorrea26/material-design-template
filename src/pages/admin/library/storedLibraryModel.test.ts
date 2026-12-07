@@ -28,7 +28,7 @@ describe("stored Library collection and scope", () => {
     }
   });
   it("lists the enrolled Sites and excludes retired Sites from the active Library", () => {
-    expect(catalog.data.sites.map(site => site.key).sort()).toEqual(["ama", "ama-gi", "asce", "waepa", "waepa-gi"]);
+    expect(catalog.data.sites.map(site => site.key).sort()).toEqual(["ama", "amagi", "asce", "waepa", "waepagi"]);
     expect(storedApplicationPageRows(catalog, "abe")).toEqual([]);
     for (const site of catalog.data.sites) {
       const rows = storedApplicationPageRows(catalog, site.key);

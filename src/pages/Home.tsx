@@ -14,8 +14,9 @@ import { Link as RouterLink, useSearchParams, useNavigate } from "react-router-d
 import QuoteCalculator from "../app/workflows/QuoteCalculator";
 import type { QuoteCalculatorInitialValues } from "../app/workflows/QuoteCalculator";
 import AppDrawer from "../components/layout/AppDrawer";
-import HomeHero from "../app/sections/ConfiguredHomeHero";
-import HomeCoverageSection from "../app/sections/ConfiguredHomeCoverageSection";
+import HomeHero from "../components/home/HomeHero";
+import HomeCoverageSection from "../components/home/HomeCoverageSection";
+import { quoteEligibilityPresentation } from "../app/workflows/quoteEligibilityPresentation";
 import AssociationIntroduction from "../components/home/AssociationIntroduction";
 import UnderwriterCredentials from "../components/home/UnderwriterCredentials";
 import { getApplyingWorksPresentation, showSinglePageArtwork, resolveHomePresentation, resolveHomePageSections } from "../config/homepagePresentation";
@@ -24,11 +25,13 @@ import QuickDecisionDrawerContent, {
   QuickDecisionMark,
 } from "../components/content/QuickDecisionExplainer";
 import { ApplicationReviewDrawerContent } from "../content/helpContent";
-import { buildContentForClientAlias, getContent, resolveBrandingTemplate } from "../content";
+import { getContent, resolveBrandingTemplate, resolveTemplate } from "../content";
 import { getActiveClient } from "../config/client/getActiveClient";
+import { getActiveClientCoverages } from "../config/client/getActiveClientCoverages";
+import { activeFeaturedProduct } from "../config/client/coverageProductScope";
 import { getPagePath } from "../config/pages";
-import type { ClientConfig, HomePageVariant } from "../config/clients/types";
-import { getFormTemplate, DEFAULT_TEMPLATE } from "../config/template/resolveTemplate";
+import type { ClientFeatures, HomePageVariant } from "../config/clients/types";
+import { getFormTemplate } from "../config/template/resolveTemplate";
 import SinglePageApplication from "../app/SinglePageApplication";
 import HeroClouds from "../components/home/HeroClouds";
 import type { PageId } from "../types";
@@ -38,7 +41,7 @@ import { getActiveSite, resolveEffectiveBranding } from "../data";
 
 import { requirementText } from "../domain/requirementContent";
 import homePresentation from "../../requirements/global/configurations/presentation.json";
-import { getPrototypeLibrary } from "../domain/prototypeLibrary";
+import { getPrototypeLibrary, type PrototypeLibrary } from "../domain/prototypeLibrary";
 import type { RatePresentationPolicy } from "../domain/ratePresentation";
 import { homeQuoteSurfaceSx } from "../components/home/homeQuoteSurfaceSx";
 import { requirementUrlValues } from '../domain/requirementUrlParameters';
@@ -70,39 +73,50 @@ const HOME_VARIANTS = homePresentation.configurations.find(configuration => conf
 const VALID_VARIANTS = requirementUrlValues('variant');
 const DEFAULT_VARIANT = HOME_VARIANTS.default as HomePageVariant;
 
+type HomePreview = {
+  library: PrototypeLibrary;
+  template: "single" | "multi";
+  features: Pick<ClientFeatures, "homePageVariant" | "applyingStepsPresentation" | "singlePageArtwork">;
+};
+
 export default function Home({
-  previewClient,
+  preview,
   initialFormPageId,
-  previewTemplate = DEFAULT_TEMPLATE,
-}: { previewClient?: ClientConfig; initialFormPageId?: PageId; previewTemplate?: "single" | "multi" } = {}) {
-  const isPreview = Boolean(previewClient);
-  const isSingleTemplate = (isPreview ? previewTemplate : getFormTemplate()) === "single";
-  const client = previewClient ?? getActiveClient();
+}: { preview?: HomePreview; initialFormPageId?: PageId } = {}) {
+  const isPreview = Boolean(preview);
+  const previewLibrary = preview?.library;
+  const library = previewLibrary ?? getPrototypeLibrary();
+  const isSingleTemplate = (preview?.template ?? getFormTemplate()) === "single";
+  const client = previewLibrary?.client ?? getActiveClient();
+  const features = preview ? { ...client.features, ...preview.features } : client.features;
   const { activeAssociationId } = useApplicationForm();
   const startApplication = useStartApplication();
-  const effectiveBranding = previewClient
-    ? previewClient.branding
+  const effectiveBranding = previewLibrary
+    ? previewLibrary.client.branding
     : resolveEffectiveBranding({
         siteId: getActiveSite().id,
         associationId: activeAssociationId,
       });
-  const content = previewClient
-    ? buildContentForClientAlias(previewClient.id)
-    : getContent();
+  const content = previewLibrary?.content ?? getContent();
+  const paths = isPreview ? { membership: "#", resume: "#" } : { membership: getPagePath("membership"), resume: getPagePath("resume") };
   const [searchParams] = useSearchParams();
   const urlVariant = searchParams.get("variant") as HomePageVariant | null;
   const requestedVariant: HomePageVariant =
     !isPreview && urlVariant && VALID_VARIANTS.includes(urlVariant)
       ? urlVariant
-      : (client.features?.homePageVariant ?? DEFAULT_VARIANT);
-  const variant = resolveHomePresentation(requestedVariant, getPrototypeLibrary()?.site.configuration.ratePresentationPolicies[0]?.value as RatePresentationPolicy | undefined, isSingleTemplate ? 'single' : 'multi');
-  const showArtwork = showSinglePageArtwork(isSingleTemplate ? "single" : "multi", client.features);
+      : (features?.homePageVariant ?? DEFAULT_VARIANT);
+  const variant = resolveHomePresentation(requestedVariant, library?.site.configuration.ratePresentationPolicies[0]?.value as RatePresentationPolicy | undefined, isSingleTemplate ? 'single' : 'multi');
+  const showArtwork = showSinglePageArtwork(isSingleTemplate ? "single" : "multi", features);
   const showQuoteFirst = !isSingleTemplate && variant === "quoteFirst";
-  const homeSections = resolveHomePageSections(isSingleTemplate ? "single" : "multi", variant, isPreview ? null : getPrototypeLibrary());
+  const homeSections = resolveHomePageSections(isSingleTemplate ? "single" : "multi", variant, library);
   const navigate = useNavigate();
   const [landingNoticeOpen, setLandingNoticeOpen] = useState(false);
-  const landingNotice = client.features?.homeLandingNotice ? content.home.landingNotice : undefined;
+  const landingNotice = features?.homeLandingNotice ? content.home.landingNotice : undefined;
+  function handleResumeClick(event: MouseEvent<HTMLElement>) {
+    if (isPreview) event.preventDefault();
+  }
   function handleApplyClick(event: MouseEvent<HTMLElement>) {
+    if (isPreview) event.preventDefault();
     if (!landingNotice) { if (!isPreview) startApplication(); return; }
     event.preventDefault(); setLandingNoticeOpen(true);
   }
@@ -216,6 +230,7 @@ export default function Home({
 
                 <QuoteCalculator
                   open
+                  previewLibrary={previewLibrary}
                   onClose={() => undefined}
                   collectEligibility
                   displayMode="inline"
@@ -224,26 +239,27 @@ export default function Home({
             </Box>
 
             <Stack spacing={1.5} alignItems="center">
-              <Button component={RouterLink} to={getPagePath("membership")} onClick={handleApplyClick} variant="contained" size="large">
+              <Button component={RouterLink} to={paths.membership} onClick={handleApplyClick} variant="contained" size="large">
                 {content.home.hero.ctaLabel}
               </Button>
               <Typography variant="body2">{requirementText("home.hero.resume-prefix")}{" "}
-                <Link component={RouterLink} to={getPagePath("resume")}>{content.home.hero.secondaryCtaLabel}</Link>
+                <Link component={RouterLink} to={paths.resume} onClick={handleResumeClick}>{content.home.hero.secondaryCtaLabel}</Link>
               </Typography>
             </Stack>
           </Stack>
         ) : (
           <HomeHero
             content={content}
-            client={client}
             effectiveBranding={effectiveBranding}
             variant={variant}
             isSingleTemplate={isSingleTemplate}
             showImage={!initialFormPageId}
-            previewClient={previewClient}
-            activeAssociationId={activeAssociationId}
+            paths={paths}
+            description={isPreview ? undefined : resolveTemplate(content.home.hero.description, activeAssociationId)}
+            eligibilityPresentation={quoteEligibilityPresentation(library)}
             animationSx={FADE_IN_SECTION_SX(0)}
             onApply={handleApplyClick}
+            onResume={handleResumeClick}
             onOpenQuote={(eligibility) => {
               setQuoteEligibility(eligibility);
               setQuoteDrawerOpen(true);
@@ -260,14 +276,18 @@ export default function Home({
     HowApplyingWorksPanel: (<Box sx={FADE_IN_SECTION_SX(0.15)}>
             <HowApplyingWorksPanel
               variant="page"
-              presentation={getApplyingWorksPresentation(client.features)}
+              presentation={getApplyingWorksPresentation(features)}
               onOpenApplicationReview={() =>
                 setActiveDrawer("application-review")
               }
               onOpenQuickDecision={() => setActiveDrawer("quick-decision")}
             />
           </Box>),
-    HomeCoverageSection: (<HomeCoverageSection content={content} sx={FADE_IN_SECTION_SX(0.3)} />),
+    HomeCoverageSection: (<HomeCoverageSection content={content} branding={client.branding} sx={FADE_IN_SECTION_SX(0.3)} coverageOptions={{
+      coverages: previewLibrary?.products ?? getActiveClientCoverages(),
+      coverageConfig: client.coverages,
+      featuredProduct: isPreview ? null : activeFeaturedProduct(getActiveSite().id),
+    }} />),
     AssociationIntroduction: content.home.clientSection ? <AssociationIntroduction content={content} effectiveBranding={effectiveBranding} /> : null,
     UnderwriterCredentials: <UnderwriterCredentials content={content} />,
   };
@@ -321,12 +341,13 @@ export default function Home({
         )}
       </AppDrawer>
 
-      <QuoteCalculator
+      {(quoteDrawerOpen || !isPreview) && <QuoteCalculator
         open={quoteDrawerOpen}
+        previewLibrary={previewLibrary}
         onClose={() => setQuoteDrawerOpen(false)}
         collectEligibility={false}
         initialEligibility={quoteEligibility ?? undefined}
-      />
+      />}
     </Box>
   );
 }

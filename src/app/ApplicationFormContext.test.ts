@@ -8,6 +8,7 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prot
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { readSavedApplication, type SavedApplication } from "../services/applicantSaveService";
 import { mockRequest } from "../mock/client";
+import { applicationTimeoutKey, isApplicationSessionExpired } from './applicationTimeout';
 
 vi.mock("../mock/client", () => ({ mockRequest: vi.fn() }));
 let root: Root | undefined;
@@ -24,6 +25,28 @@ it("migrates legacy child answers without overwriting newer answers", () => {
   const values = { children: [{ firstName: "Old", "child-first-name": "New", lastName: "Name", birthDate: "2015-01-01", gender: "female", fullTimeStudent: "yes", honorablyDischargedServiceMember: "no", other: "kept" }] };
   expect(normalizeChildValues(values)).toEqual({ children: [{ "child-first-name": "New", "child-last-name": "Name", "child-birth-date": "2015-01-01", "child-gender": "female", "child-full-time-student": "yes", "child-honorably-discharged-service-member": "no", other: "kept" }] });
   expect(values.children[0].firstName).toBe("Old");
+});
+
+it('restores a GI tab cache and deadline using the former Site key and clears both on reset', async () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+  installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'waepagi', 'test:canonical-gi-cache'));
+  sessionStorage.setItem(applicationStorageKey('waepa-gi'), JSON.stringify({ 'first-name': 'Saved' }));
+  sessionStorage.setItem(applicationTimeoutKey('waepa-gi'), '1000');
+  expect(isApplicationSessionExpired('waepagi', 1500)).toBe(true);
+
+  let context!: ReturnType<typeof useApplicationForm>;
+  function Probe() { context = useApplicationForm(); return null; }
+  container = document.createElement('div');
+  document.body.append(container);
+  root = createRoot(container);
+  await act(async () => root!.render(createElement(ApplicationFormProvider, { children: createElement(Probe) })));
+  expect(context.values['first-name']).toBe('Saved');
+  expect(JSON.parse(sessionStorage.getItem(applicationStorageKey('waepagi'))!)['first-name']).toBe('Saved');
+  await act(async () => context.resetValues());
+  expect(context.values['first-name']).toBeUndefined();
+  expect(sessionStorage.getItem(applicationStorageKey('waepa-gi'))).toBeNull();
+  expect(isApplicationSessionExpired('waepagi', 1500)).toBe(false);
 });
 
 it("keeps cached email drafts local until Membership submission, then saves only submitted pages", async () => {

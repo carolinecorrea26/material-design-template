@@ -7,7 +7,7 @@
     "beneficiary",
     "contact"
   ],
-  "sourceCount": 10,
+  "sourceCount": 11,
   "rows": [
     {
       "capability": "standard",
@@ -152,7 +152,6 @@
           "monthly-business-expenses",
           "self-employed-under-one-year",
           "smoker",
-          "spouse-average-monthly-income",
           "spouse-gender",
           "spouse-hours-worked-per-week",
           "spouse-smoker",
@@ -279,7 +278,7 @@
     {
       "capability": "professionalEducation",
       "selection": "matched",
-      "sourceProvenance": "avma",
+      "sourceProvenance": "avmalifetrust",
       "globalTemplateKey": "storybook-template",
       "exampleScope": "Shared structure; effective Site values are verified separately",
       "examples": [
@@ -697,7 +696,7 @@
     {
       "capability": "membershipStatus",
       "selection": "matched",
-      "sourceProvenance": "waepa-gi",
+      "sourceProvenance": "waepagi",
       "globalTemplateKey": "storybook-template",
       "exampleScope": "Shared structure; effective Site values are verified separately",
       "examples": [

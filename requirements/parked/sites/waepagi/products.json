@@ -6,7 +6,7 @@
   },
   "plannedRequirements": [
     {
-      "id": "waepa-gi-production-form-and-review",
+      "id": "waepagi-production-form-and-review",
       "name": "WAEPA GI form and New York Review disclosure assignment",
       "status": "planned",
       "source": "Main!D386; Main!AA386",
@@ -74,8 +74,8 @@
         "sourceReference": "prototype:configurationValues/client:waepa.coverages.overrides.li-group-term.productWarning.message"
       },
       {
-        "id": "rates.reviewed-presentation.waepa",
-        "key": "rates.reviewed-presentation.waepa",
+        "id": "rates.reviewed-presentation.{{site}}",
+        "key": "rates.reviewed-presentation.{{site}}",
         "sourceReference": "docs/archive/step3-major-outstanding-items.md",
         "scope": "site",
         "hostingAssociationKey": null,
@@ -295,7 +295,7 @@
               "healthPage": null,
               "financialFields": [],
               "tobaccoFields": [],
-              "attestationKey": "waepa-gi.li-group-term.member.new.attestation",
+              "attestationKey": "waepagi.li-group-term.member.new.attestation",
               "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
             },
             {
@@ -306,7 +306,7 @@
               "healthPage": null,
               "financialFields": [],
               "tobaccoFields": [],
-              "attestationKey": "waepa-gi.li-group-term.member.increase.attestation",
+              "attestationKey": "waepagi.li-group-term.member.increase.attestation",
               "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
             }
           ],
@@ -603,7 +603,7 @@
         "productKey": "li-group-term",
         "applicantTypeKey": "member",
         "applicantClass": null,
-        "amountPatternKey": "waepa-gi.li-group-term.mcr-fixed-member-offer.pattern",
+        "amountPatternKey": "waepagi.li-group-term.mcr-fixed-member-offer.pattern",
         "conditionKey": null,
         "position": 0
       }
@@ -644,8 +644,8 @@
     "benefitCaps": [],
     "coverageAmountPatterns": [
       {
-        "id": "waepa-gi.li-group-term.mcr-fixed-member-offer.pattern",
-        "key": "waepa-gi.li-group-term.mcr-fixed-member-offer.pattern",
+        "id": "waepagi.li-group-term.mcr-fixed-member-offer.pattern",
+        "key": "waepagi.li-group-term.mcr-fixed-member-offer.pattern",
         "sourceReference": "Main!H386",
         "patternKey": "coverage-amount-options",
         "amountType": "fixed",

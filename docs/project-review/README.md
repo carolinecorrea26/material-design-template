@@ -13,7 +13,7 @@ The package covers **147 SQL tables**, **141 generic collections**, **100 Librar
 
 ## Package
 
-- [Full project audit and update tracker](full-project-audit.md) covers current JSON ownership, consumer parity, and staged follow-up.
+- [Project architecture audit and update tracker](full-project-audit.md) covers JSON ownership, consumer parity, shared components and refactoring across the prototype, Library and Storybook.
 - [Component reuse audit](component-reuse-audit.md): current global/ASCE review; R1–R7 closed, canonical owners and parts reconciled with source/build verification (November 13, 2026)
 
 - [Advisor component review](advisor-component-review.md): Start/Continue login, sent and edit-request confirmations, shared send dialog and service boundaries
@@ -26,7 +26,7 @@ The package covers **147 SQL tables**, **141 generic collections**, **100 Librar
 
 - [Health component review](health-component-review.md): shared question owners, restoration and validation corrections, source variants, QD loading and verification
 
-- [Health Storybook pages](health-storybook-pages.md): six separate Health route entries, questionnaire examples and the QuickDecision processing boundary
+- [Health Storybook pages](health-storybook-pages.md) documents the five application page families, QuickDecision handoff, and supplied form references.
 
 - [Unique phone bindings](phone-field-bindings.md): self/spouse/business fields, shared PhoneField and validation against accidental state sharing
 

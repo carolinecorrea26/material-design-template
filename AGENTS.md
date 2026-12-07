@@ -15,9 +15,17 @@ This is an established architecture, not an open design question.
   business Site. Synthetic Sites are appropriate for inheritance checks.
 - For each change, identify its owner: global definition/default or effective-Site
   assignment/override. Source references to ASCE or its MCR are provenance, not scope.
-- Library, prototype and Storybook must use the same fresh-start source/projection.
-  Do not add parallel constants, editable generated output, or legacy fallbacks
-  for reviewed surfaces. Shared Library definitions remain global under Site filters.
+- Use the enrolled Site's lowercase acronym for its name, key, requirements folder
+  and `site` URL value. Group Sites by their stored hosting Association. Preserve
+  former keys as compatibility aliases for links and saved records.
+- The Library states the finalized requirements from the global template and
+  effective Site JSON. The prototype and Storybook consume that same source.
+  Keep prototype behavior, fictional prices, mock-service outcomes, fixture
+  details and runtime diagnostics out of the Library. Show confirmed business
+  terms in plain language and keep technical metadata in source or developer
+  tools. Reuse existing definitions and components. Avoid parallel constants,
+  editable generated output and legacy fallbacks for reviewed surfaces.
+  Shared Library definitions remain global under Site filters.
 - Storybook examples must use real fresh-start fields and supported components.
   Keep variations only for meaningful differences in structure, configuration or
   behavior. Do not duplicate the same name layout by page or person; the Name
@@ -29,10 +37,11 @@ This is an established architecture, not an open design question.
   Keep distinct components for meaningful composition or behavior, and document
   that boundary. Check page integration and shared variations without duplicating
   canonical components, stories or approval rounds.
-- Keep confirmed user exceptions intact. Ask unresolved policy questions during the
-  migration; do not defer them or call a reviewed page complete while they remain open. Use the MCR for
-  effective-Site policy values. Record planned requirements separately from
-  implemented behavior. Prototype rates are fictional; no real service is implied.
+- Keep confirmed user exceptions intact and retain the distinction between
+  confirmed requirements and planned work. The project audit covers
+  architecture, ownership, reuse and consumer agreement against the finalized
+  JSON. Keep the MCR and workbook reconciliation as provenance. Prototype rates
+  are fictional and prototype email is simulated.
 - The animated Home illustration and Fast Track are excluded from requirements
   and content-hardcoding audits. Leave their demonstration implementations out of
   these source migrations.

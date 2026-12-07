@@ -9,12 +9,12 @@ import { getCoverageAmountControl, orderCoveragePresentation, selectableAmountSc
 import { resolveCompiledEffectiveSite, type EffectiveSiteData } from "../../../domain/effectiveSite";
 import { getCoverageAmountAssignment, getCoverageAmountChoices } from "../../../utils/coverageAmounts";
 import { requirementCoverageControl } from "../../../domain/requirementFields";
-import { resolveRatePresentation } from "../../../domain/ratePresentation";
-import { buildPrototypeClient } from "../../../domain/prototypeConfigurationProjection";
-import { buildPrototypeAmounts, buildPrototypeProduct } from "../../../domain/prototypeProductProjection";
+import { isReferenceRateTable } from "../../../domain/ratePresentation";
+import { projectSiteConfiguration } from "../../../domain/siteRequirements";
+import { projectCoverageAmounts, projectCoverageProduct } from "../../../domain/coverageProductProjection";
 import { formatProductIdentifiers } from "../../../utils/coverageIdentifiers";
 import { formatUSD } from "../../../utils/formatUSD";
-import { defaultDetail, humanize, readableValue } from "./libraryRecordColumns";
+import { defaultDetail, humanize } from "./libraryRecordColumns";
 import { libraryApplicantText } from "./libraryApplicants";
 import { applicantDetail, applicantLabel, coverageAmountDetails, detailBlock, distinctLines, formatCoverageDetails, type CoverageDetail } from "./coverageDetails";
 import { productBenefitDetails, productEligibility, productPayment, productResidency, productRiders } from "./coverageProductPolicies";
@@ -105,9 +105,9 @@ function selectableAmountDetails(product: CoverageProduct) {
 
 export function coverageProductRows(data: EffectiveSiteData, siteKey: string) {
   const site = siteKey === "all" ? null : resolveCompiledEffectiveSite(data, siteKey);
-  const client = site && buildPrototypeClient(data, site).client;
+  const client = site && projectSiteConfiguration(data, site).client;
   const products: CoverageProduct[] = site && client
-    ? site.configuration.products.map(product => buildPrototypeProduct(data, site, client, product))
+    ? site.configuration.products.map(product => projectCoverageProduct(data, site, client, product))
     : data.products.map(row => ({ ...row.definition, id: row.key, categoryId: row.categoryKey as CoverageDefinition["categoryId"] }));
   const productNames = new Map(products.map(product => [product.id, product.name]));
   const productName = (key: string) => productNames.get(key) ?? key;
@@ -144,30 +144,10 @@ export function coverageProductRows(data: EffectiveSiteData, siteKey: string) {
       if (amounts.status !== "resolved") return [`${choice.label}\n${amounts.reason}`];
       if (!amounts.overridden) return [];
       return [detailBlock(choice.label, formatCoverageDetails(selectableAmountDetails({
-        ...product, coverageAmounts: buildPrototypeAmounts({ ...effective, amounts: amounts.rules }),
+        ...product, coverageAmounts: projectCoverageAmounts({ ...effective, amounts: amounts.rules }),
       })))];
     }) : [];
     const projected = site && effective ? product as CoverageDefinition : null;
-    const rate = site && resolveRatePresentation(site, product.id);
-    const reference = rate && rate.referenceTable;
-    const rateDetails = effective ? distinctLines([
-      rate && rate.status === "resolved" ? rate.praseConfigured
-        ? "PRASE configured · Prototype quotes are fictional" : reference ? "Reference rates" : "Calculated rates disabled"
-        : "Rate configuration unresolved",
-      rate && rate.praseConfigured ? `Quote tool ${rate.quoteToolEnabled ? "enabled" : "disabled"} · Coverage quotes ${rate.coverageQuoteEnabled ? "enabled" : "disabled"}` : "",
-      ...(site?.configuration.ratePresentationPolicies ?? []).flatMap(({ value }) => {
-        if (typeof value !== "object" || !value || !("suppressedAssociationKeys" in value) || !Array.isArray(value.suppressedAssociationKeys)) return [];
-        return value.suppressedAssociationKeys.map(key => `Rates suppressed · ${journey?.associationChoices.find(choice => choice.key === key)?.label ?? key}`);
-      }),
-      reference ? `${reference.title} (${humanize(reference.kind)})` : "",
-      ...(reference ? reference.notes ?? [] : []),
-      ...(reference && reference.kind === "html-table" ? [reference.columns.join(" · "), ...reference.rows.map(row => row.join(" · "))] : []),
-      ...(reference ? (reference.sources ?? []).map(source => source.label) : []),
-      effective.rating.outcome ? readableValue(effective.rating.outcome.value) : "",
-      ...effective.rating.adjustments.map(row => readableValue(row.value)),
-      ...effective.rateInputPolicies.map(row => `Rate inputs · ${readableValue(row.value)}`),
-      ...effective.rateModifierPolicies.map(row => `Rate modifiers · ${readableValue(row.value)}`),
-    ]) : "";
     const fieldSurfaces = site?.fieldSurfaces;
     const amountControl = projected && client && fieldSurfaces
       ? formatCoverageDetails(projected.applicants.flatMap(applicant => {
@@ -194,6 +174,10 @@ export function coverageProductRows(data: EffectiveSiteData, siteKey: string) {
         });
       })) : "";
     const benefit = projected && effective ? productBenefitDetails(projected, effective, journey) : undefined;
+    const referenceDocuments = (effective?.referenceRateTables ?? []).flatMap<{ label: string; url: string }>(({ value }) => {
+      if (!isReferenceRateTable(value)) return [];
+      return value.kind === "html-table" ? value.sources ?? [] : [{ label: value.title, url: value.url }];
+    });
     return {
       id: product.id,
       name: product.name,
@@ -201,6 +185,7 @@ export function coverageProductRows(data: EffectiveSiteData, siteKey: string) {
       category,
       subtype,
       brochureUrl: product.brochureUrl,
+      referenceDocuments,
       situs: product.groupPolicySitus ?? "",
       notes: formatCoverageDetails([
         product.definition ?? "", product.description ?? "", product.descriptionNotice ?? "", product.coverageNote ?? "",
@@ -222,7 +207,6 @@ export function coverageProductRows(data: EffectiveSiteData, siteKey: string) {
       underwriting: benefit?.underwriting ?? "",
       residency: projected && effective ? productResidency(projected, effective, journey) : "",
       ...productPayment(journey, fieldSurfaces),
-      rateDetails,
       amountControl,
       aggregateDetails: distinctLines(aggregateDetails),
       riders: product.riders ?? [],

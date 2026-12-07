@@ -1,9 +1,11 @@
 import authoredCoverageQuestions from "../../requirements/global/coverage-questions.json";
-import { getPrototypeLibrary, type PrototypeLibrary } from "../domain/prototypeLibrary";
+import { getPrototypeLibrary } from "../domain/prototypeLibrary";
+import type { SiteRequirements } from "../domain/siteRequirements";
 import type { CoverageCategoryId } from "./coverages/types";
 import type { FieldId } from "./fields/types";
 
 export type CoverageQuestionApplicant = "self" | "spouse";
+export type CoverageQuestionContext = Pick<SiteRequirements, "settings" | "client">;
 
 type ApplicantQuestionFields = Partial<
   Record<CoverageQuestionApplicant, readonly FieldId[]>
@@ -25,7 +27,7 @@ export function getCategoryQuestionFieldIds(
   selectedCategories: CoverageCategoryId[],
   applicant: CoverageQuestionApplicant = "self",
   options?: { hideSmokerQuestion?: boolean },
-  library: PrototypeLibrary | null = getPrototypeLibrary(),
+  library: CoverageQuestionContext | null = getPrototypeLibrary(),
 ): FieldId[] {
   const policy = library?.settings.coveragePolicy as { questionRequirements: typeof coverageQuestionRequirements; questionOverrides?: Partial<typeof coverageQuestionRequirements> } | undefined;
   if (library && !policy?.questionRequirements) throw new Error("Missing fresh-start Coverage question requirements");

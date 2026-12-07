@@ -573,6 +573,7 @@ export function compileRequirementCatalog(data, source, selectedSite, siteScope)
     const authored = source.siteCoverage[site.key];
     const productApplicants = Object.fromEntries(output.siteProducts.filter(product => product.siteId === site.id && product.enabled)
       .map(product => [product.productKey, output.siteProductApplicants.filter(row => row.siteKey === site.key && row.productKey === product.productKey).map(row => row.applicantKey)]));
+    output.eligibilityConstraints = output.eligibilityConstraints.filter(row => row.siteKey !== site.key || !row.productKey || Object.hasOwn(productApplicants, row.productKey));
     const assignments = authored ? parseCoverageAssignments(authored, source.configurations, site.key, productApplicants) : [];
     resumePolicy(recoveryDefinitions, definition => effectiveRequirementConfiguration(site, definition.id));
     compileCoveragePolicies(output, source, site, row, setConfiguration, assignments);

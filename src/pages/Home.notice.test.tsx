@@ -5,7 +5,8 @@ import { MemoryRouter, useLocation } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import Home from "./Home";
 import { ApplicationSessionProvider } from "../app/ApplicationSessionContext";
-import { installPrototypeLibrary, resolvePrototypeLibrary, type PrototypeLibrary } from "../domain/prototypeLibrary";
+import { getPrototypeLibrary, installPrototypeLibrary, resolvePrototypeLibrary, type PrototypeLibrary } from "../domain/prototypeLibrary";
+import type { RatePresentationPolicy } from "../domain/ratePresentation";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { getSurfaceField } from '../config/fields/storedSurfaces';
 import type { PageId } from "../types";
@@ -33,6 +34,40 @@ async function render(notice?: string, query = "", configure?: (library: Prototy
   return library;
 }
 const dialogButton = (label: string) => [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(button => button.textContent === label)!;
+
+it.each([false, true])('uses the selected Theme Site’s sections, products and quote availability=%s', async quoteToolEnabled => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  window.history.replaceState(null, '', '/?site=asce&prods=G-99999-0');
+  const active = resolvePrototypeLibrary(catalog.data, 'asce', 'open-application');
+  const preview = resolvePrototypeLibrary(catalog.data, 'waepa', 'theme-preview');
+  installPrototypeLibrary(active);
+  (active.site.configuration.ratePresentationPolicies[0].value as RatePresentationPolicy).quoteToolEnabled = !quoteToolEnabled;
+  (preview.site.configuration.ratePresentationPolicies[0].value as RatePresentationPolicy).quoteToolEnabled = quoteToolEnabled;
+  preview.site.configuration.pages.find(page => page.key === 'home')!.sections.reverse();
+  preview.content.home.hero.title = 'Selected Theme Site';
+  preview.products.find(product => product.id === 'li-group-term')!.name = 'Selected Theme product';
+  const quoteInput = preview.fieldSurfaces.quoteInputs.mapping.fields.find(field => field.id === 'birth-date')!;
+  quoteInput.label = 'Selected Theme birth date';
+
+  container = document.createElement('div'); document.body.append(container); root = createRoot(container);
+  await act(async () => root!.render(<ApplicationSessionProvider><MemoryRouter initialEntries={['/theme']}>
+    <Home preview={{ library: preview, template: 'multi', features: { homePageVariant: 'default' } }} />
+    <Location />
+  </MemoryRouter></ApplicationSessionProvider>));
+
+  const text = container.textContent!;
+  expect(text).toContain('Selected Theme product');
+  expect(text.indexOf(preview.content.home.coverageOptions.title)).toBeLessThan(text.indexOf('Selected Theme Site'));
+  expect(Boolean(container.querySelector('input[name="home-birth-date"]'))).toBe(quoteToolEnabled);
+  expect(text.includes('Selected Theme birth date')).toBe(quoteToolEnabled);
+  for (const label of [preview.content.home.hero.ctaLabel, preview.content.home.hero.secondaryCtaLabel]) {
+    const link = [...container.querySelectorAll('a')].find(node => node.textContent === label)!;
+    await act(async () => link.click());
+    expect(container.querySelector('[data-testid="location"]')?.textContent).toBe('/theme');
+  }
+  expect(getPrototypeLibrary()).toBe(active);
+});
+
 it('renders the compiled section order and the selected hero asset without a client-path convention', async () => {
   const library = await render(undefined, '&variant=hero-image', fixture => {
     fixture.site.configuration.pages.find(page => page.key === 'home')!.sections.reverse();
@@ -46,7 +81,7 @@ it('renders the compiled section order and the selected hero asset without a cli
   expect(text.indexOf(library.content.home.coverageOptions.title)).toBeLessThan(text.indexOf(library.content.home.howApplyingWorks.title));
   expect(text.indexOf(library.content.home.howApplyingWorks.title)).toBeLessThan(text.indexOf(library.content.home.hero.title));
 });
-it.each(['ama-gi', 'csea', 'waepa-gi'])('shows the configured hero image above the single-page application for %s', async site => {
+it.each(['amagi', 'csea', 'waepagi'])('shows the configured hero image above the single-page application for %s', async site => {
   const library = await render(undefined, '', undefined, site);
   const image = container.querySelector(`img[src="${library.content.home.hero.image.src}"]`);
   expect(image?.getAttribute('alt')).toBe(library.content.home.hero.image.alt);
@@ -56,7 +91,7 @@ it.each(['ama-gi', 'csea', 'waepa-gi'])('shows the configured hero image above t
   expect(container.querySelector('input[name="home-birth-date"]')).toBeNull();
 });
 it('preserves single-page application deep links without adding the Home image', async () => {
-  const library = await render(undefined, '', undefined, 'waepa-gi', 'contact');
+  const library = await render(undefined, '', undefined, 'waepagi', 'contact');
   expect(container.querySelector(`img[src="${library.content.home.hero.image.src}"]`)).toBeNull();
   expect(container.textContent).toContain('Inline application');
 });

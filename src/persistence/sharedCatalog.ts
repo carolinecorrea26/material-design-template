@@ -6,6 +6,7 @@ import type { DatabaseSchema } from './types';
 import { validateIdentityCatalog } from './identityCatalog';
 import { validateComponentStructure } from '../domain/componentCatalog';
 import { portalDatabaseEnabled } from '../services/portalClient';
+import { canonicalSiteKey, normalizeSiteReferences } from '../domain/siteIdentity.mjs';
 
 export type CatalogScope = { siteScope?: readonly string[] };
 export type SharedCatalog = CatalogScope & {
@@ -23,10 +24,13 @@ export class PublishedCatalogMismatchError extends Error {
 
 /** A public configuration catalog, with no operational or account tables. */
 export function validateSharedCatalog(value: unknown): SharedCatalog {
-  const catalog = value as SharedCatalog;
+  let catalog = value as SharedCatalog;
   if (!catalog || catalog.formatVersion !== 1 || Object.keys(catalog).some(key => !['formatVersion', 'data', 'analyticsTags', 'siteScope'].includes(key)) || !Array.isArray(catalog.analyticsTags)) throw new Error('Invalid shared JSON catalog.');
   if (catalog.siteScope !== undefined && (!Array.isArray(catalog.siteScope) || catalog.siteScope.some(key => typeof key !== 'string' || !key.trim()) || new Set(catalog.siteScope).size !== catalog.siteScope.length)) throw new Error('Invalid catalog Site scope');
   validateSnapshotData(catalog.data, [...new Set(normalizedSnapshotTables)]);
+  if (catalog.data.sites.some(site => canonicalSiteKey(site.key) !== site.key)
+    || catalog.siteScope?.some(key => canonicalSiteKey(key) !== key)) catalog = normalizeSiteReferences(catalog);
+  if (catalog.siteScope && new Set(catalog.siteScope).size !== catalog.siteScope.length) throw new Error('Conflicting Site keys in catalog scope');
   validateIdentityCatalog(catalog.data);
   validateComponentStructure(catalog.data.components);
   for (const row of [...catalog.data.pages, ...catalog.data.fields]) {
@@ -51,6 +55,10 @@ export function prototypeCatalogData(catalog: SharedCatalog) {
   return Object.fromEntries([...new Set([...effectiveSiteSnapshotTables, 'components'] as const)].map(table => [table, catalog.data[table]])) as Pick<DatabaseSchema, typeof effectiveSiteSnapshotTables[number] | 'components'>;
 }
 
+function decompressCatalog(body: NonNullable<Response['body']>) {
+  return new Response(body.pipeThrough(new DecompressionStream('gzip')));
+}
+
 /** One fetch per document load keeps the prototype and Library on one revision. */
 export function createSharedCatalogReader(fetcher: typeof fetch, baseUrl: string, databaseCatalogHash?: string) {
   let pending: Promise<SharedCatalog & { revision: string }> | undefined;
@@ -63,8 +71,7 @@ export function createSharedCatalogReader(fetcher: typeof fetch, baseUrl: string
       const revision = response.headers.get('X-Portal-Catalog-Revision');
       if (!revision || !/^postgres:v1:sha256:[a-f0-9]{64}$/.test(revision) || !response.body) throw new Error('Invalid database catalog revision.');
       if (revision !== `postgres:v1:sha256:${databaseCatalogHash}`) throw new PublishedCatalogMismatchError();
-      const content = new Response(response.body.pipeThrough(new DecompressionStream('gzip')));
-      const bytes = await content.arrayBuffer();
+      const bytes = await decompressCatalog(response.body).arrayBuffer();
       const hash = await crypto.subtle.digest('SHA-256', bytes);
       if (Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('') !== databaseCatalogHash) {
         throw new PublishedCatalogMismatchError();
@@ -79,7 +86,12 @@ export function createSharedCatalogReader(fetcher: typeof fetch, baseUrl: string
 const embeddedCatalog = typeof document === 'undefined' ? null : document.getElementById('standalone-catalog');
 export const readSharedCatalog = createSharedCatalogReader(
   embeddedCatalog
-    ? async () => new Response(embeddedCatalog.textContent, { headers: { 'Content-Type': 'application/json' } })
+    ? async () => {
+        const binary = atob(embeddedCatalog.textContent ?? '');
+        const bytes = new Uint8Array(binary.length);
+        for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+        return decompressCatalog(new Response(bytes).body!);
+      }
     : (...args) => fetch(...args),
   import.meta.env.BASE_URL,
   !embeddedCatalog && portalDatabaseEnabled ? import.meta.env.PORTAL_CATALOG_SHA256 ?? '' : undefined,

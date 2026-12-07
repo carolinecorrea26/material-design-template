@@ -46,5 +46,9 @@
   "recovery.500.message": "recovery.technical-error.message",
   "eligibility.children.item": "people.child-item",
   "email.purge.copy-address": "email.common.copy-address",
-  "email.purge.closing": "email.common.closing"
+  "email.purge.closing": "email.common.closing",
+  "navigation.transition-messages.health-si": "navigation.transition-messages.health",
+  "navigation.transition-messages.health-qd": "navigation.transition-messages.health",
+  "navigation.transition-messages.health-cir": "navigation.transition-messages.health",
+  "navigation.transition-messages.health-di-supp": "navigation.transition-messages.health"
 }

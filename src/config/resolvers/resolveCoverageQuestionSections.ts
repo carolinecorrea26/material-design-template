@@ -1,7 +1,7 @@
 import type { ClientCoverageQuestions } from "../clients/types";
 import type { CoverageCategoryId } from "../coverages/types";
-import { getCategoryQuestionFieldIds } from "../coverageQuestionRequirements";
-import { getPrototypeLibrary, type PrototypeLibrary } from "../../domain/prototypeLibrary";
+import { getCategoryQuestionFieldIds, type CoverageQuestionContext } from "../coverageQuestionRequirements";
+import { getPrototypeLibrary } from "../../domain/prototypeLibrary";
 import type {
   PageSectionConfig,
 } from "../pageSections/types";
@@ -20,7 +20,7 @@ export function resolveCoverageQuestionSections({
   sections,
   selectedCategories,
   coverageQuestions,
-}: ResolveCoverageQuestionSectionsOptions, library: PrototypeLibrary | null = getPrototypeLibrary()): PageSectionConfig[] {
+}: ResolveCoverageQuestionSectionsOptions, library: CoverageQuestionContext | null = getPrototypeLibrary()): PageSectionConfig[] {
   if (selectedCategories.length === 0) return [];
 
   const removedDefaults = new Set(coverageQuestions?.removeDefaults ?? []);

@@ -1,9 +1,8 @@
 import { getPhoneTypeFieldId } from "../../../domain/phoneFields";
-import { resolveMappedFields, siteUsesRequirementFields } from "../../../domain/requirementFields";
-import { compileLibraryCatalog, isProjectedLibraryCatalog, type LibraryCatalog } from "../../../services/libraryCatalogService";
+import { compileLibraryCatalog, isProjectedLibraryCatalog, projectLibrarySites, type LibraryCatalog } from "../../../services/libraryCatalogService";
 import type { FieldDefinition } from "../../../domain/fields";
 import { getSiteFieldInventory } from "../../../config/fields/inspectionInventory";
-import { resolveCompiledPrototypeLibrary } from "../../../domain/prototypeLibrary";
+import type { SiteRequirements } from "../../../domain/siteRequirements";
 import { resolveRatePresentation } from "../../../domain/ratePresentation";
 import { compiledStoredFieldRows, compiledChildCollection } from "./storedLibraryModel";
 import { fieldSurfaceLabel } from "./fieldSurfaceLabel";
@@ -13,43 +12,49 @@ import { isHealthQuestionnairePolicy } from "../../../domain/configuredHealthQue
 
 export type FieldSurfaceRow = { position?: number; key: string; field: FieldDefinition; definitionKey?: string; surface: string; pages: string[]; order: number | null; optionsNote?: string; tool?: boolean; presentation?: "inline" | "drawer" | "modal"; container?: string; source?: "requirements-json" };
 
+export function libraryFixtureFieldIds(data: LibraryCatalog["data"]) {
+  return new Set(data.fields.filter(field => field.sourceReference?.startsWith("requirements/global/prototype-fixtures/")).map(field => field.key));
+}
+
 /** Saved page definitions remain authoritative; inspection metadata identifies shared tool surfaces. */
 export function fieldSurfaceRows(catalog: LibraryCatalog, siteKey: string): FieldSurfaceRow[] {
   return compiledFieldSurfaceRows(compileLibraryCatalog(catalog, siteKey), siteKey);
 }
 const fieldSurfacesByCatalog = new WeakMap<LibraryCatalog, Map<string, FieldSurfaceRow[]>>();
 
-export function compiledFieldSurfaceRows(catalog: LibraryCatalog, siteKey: string): FieldSurfaceRow[] {
-  if (!isProjectedLibraryCatalog(catalog)) return buildFieldSurfaceRows(catalog, siteKey);
+export function compiledFieldSurfaceRows(catalog: LibraryCatalog, siteKey: string, sites?: SiteRequirements[]): FieldSurfaceRow[] {
+  if (!isProjectedLibraryCatalog(catalog)) return buildFieldSurfaceRows(catalog, siteKey, sites);
   let bySite = fieldSurfacesByCatalog.get(catalog);
   if (!bySite) {
     bySite = new Map();
     fieldSurfacesByCatalog.set(catalog, bySite);
   }
-  const rows = bySite.get(siteKey) ?? buildFieldSurfaceRows(catalog, siteKey);
+  const rows = bySite.get(siteKey) ?? buildFieldSurfaceRows(catalog, siteKey, sites);
   bySite.set(siteKey, rows);
   return rows;
 }
 
-function buildFieldSurfaceRows(catalog: LibraryCatalog, siteKey: string): FieldSurfaceRow[] {
-  const fields = compiledStoredFieldRows(catalog, siteKey);
+function buildFieldSurfaceRows(catalog: LibraryCatalog, siteKey: string, sites = projectLibrarySites(catalog, siteKey)): FieldSurfaceRow[] {
+  if (siteKey !== "all" && !sites.length) return [];
+  const fixtureFields = libraryFixtureFieldIds(catalog.data);
+  const fields = compiledStoredFieldRows(catalog, siteKey).filter(field => !fixtureFields.has(field.key));
   const assignedFollowUps = siteKey === 'all' ? undefined : new Set(fields.filter(field =>
     field.placements.some(placement => placement.page === 'membership' && placement.section === 'membershipInformation')).map(field => field.key));
   const inlineKeys = (page: string) => catalog.data.pages.find(row => row.key === page)?.definition.inlineFieldKeys;
   const pageName = (page: string) => catalog.data.pages.find(row => row.key === page)?.definition.displayName ?? page;
   const quoteOrder = new Map<string, number>();
+  const homeFields = new Map<string, FieldDefinition>();
   const rows: FieldSurfaceRow[] = [];
-  const sites = siteKey === "all" ? catalog.data.sites.map(site => site.key) : [siteKey];
   const supplementalRows: Array<ReturnType<typeof getSiteFieldInventory>[number]> = [];
   const questionnaireRows = new Map<string, FieldSurfaceRow>();
   const effectiveFields = new Map<string, FieldDefinition>();
   const excludedFields = new Set<string>();
   const collectionFieldIds = new Set<string>();
-  const toolRows = sites.flatMap(site => {
-    const library = resolveCompiledPrototypeLibrary(catalog.data, site, catalog.revision);
-    for (const collection of Object.values(library.fieldCollections)) for (const field of collection.mapping.fields) collectionFieldIds.add(field.id);
-    const effective = library.site;
-    for (const [id, rank] of Object.entries(library.fieldSurfaces.quoteInputs.inspectionOrder ?? {})) quoteOrder.set(id, rank);
+  const toolRows = sites.flatMap(requirements => {
+    for (const collection of Object.values(requirements.fieldCollections)) for (const field of collection.mapping.fields) collectionFieldIds.add(field.id);
+    const effective = requirements.site;
+    for (const [id, rank] of Object.entries(requirements.fieldSurfaces.quoteInputs.inspectionOrder ?? {})) quoteOrder.set(id, rank);
+    if (siteKey !== "all") for (const field of requirements.fieldSurfaces.quoteInputs.mapping.fields) homeFields.set(field.id, field);
     const productKeys = new Set(effective.products.map(product => product.productKey));
     const pageKeys = new Set(effective.configuration.pages.filter(page => page.requirement !== "none").map(page => page.key));
     for (const policy of effective.configuration.healthQuestionnairePolicies) {
@@ -71,9 +76,9 @@ function buildFieldSurfaceRows(catalog: LibraryCatalog, siteKey: string): FieldS
       if (field.included) effectiveFields.set(key, field.definition);
       else if (siteKey !== "all") excludedFields.add(key);
     }
-    for (const surface of Object.values(library.fieldSurfaces)) for (const field of surface.mapping.fields) effectiveFields.set(`${surface.pageKey}:${field.id}`, field);
-    const inventory = getSiteFieldInventory(site, library);
-    const collection = compiledChildCollection(catalog, site);
+    for (const surface of Object.values(requirements.fieldSurfaces)) for (const field of surface.mapping.fields) effectiveFields.set(`${surface.pageKey}:${field.id}`, field);
+    const inventory = getSiteFieldInventory(effective.siteKey, requirements).filter(row => !fixtureFields.has(row.field.id));
+    const collection = compiledChildCollection(catalog, effective.siteKey, requirements);
     supplementalRows.push(...inventory.filter(row => row.pageId && pageKeys.has(row.pageId) && (row.area !== "childSection" || collection.collects && collection.fields.some(field => field.key === row.field.id)) && !excludedFields.has(`${row.pageId}:${row.field.id}`)));
     const quoteEnabled = effective.products.some(product => resolveRatePresentation(effective, product.productKey).quoteToolEnabled);
     return inventory.filter(row => row.group && (!row.field.id.startsWith("quote-selection:") && !row.field.id.startsWith("quote-amount:") || productKeys.has(row.field.id.split(":")[1])) && (row.group.id !== "quote-calculator" || quoteEnabled)).flatMap(row => {
@@ -92,8 +97,7 @@ function buildFieldSurfaceRows(catalog: LibraryCatalog, siteKey: string): FieldS
     if (siteKey !== "all" && placement?.page === "home" && toolRows.some(tool => tool.field.id === row.key && tool.placements.some(placement => placement.pageId === "home" && placement.presentation === "inline"))) continue;
     const surface = !placement ? "Unassigned" : placement.page === "home" ? "Home eligibility card" : fieldSurfaceLabel(catalog, placement.page, placement.section, row.key, siteKey, assignedFollowUps);
     const section = catalog.data.pageSections.find(section => section.pageKey === placement?.page && section.definition.id === placement?.section);
-    // Sites loading from requirements JSON render the Home card from the quote mapping.
-    const jsonField = siteUsesRequirementFields(siteKey) && surface === "Home eligibility card" ? resolveMappedFields({ component: "quote-calculator" }, { siteId: siteKey }).find(field => field.id === row.key) : undefined;
+    const jsonField = surface === "Home eligibility card" ? homeFields.get(row.key) : undefined;
     rows.push({ position: (section?.position ?? 0) * 10000 + (placement?.order ?? 0), key: `${row.id}:${placement?.page ?? "unassigned"}`, field: jsonField ?? row.definition, definitionKey: row.key, surface, pages: row.placements.map(placement => placement.page), order: placement ? placement.order + 1 : null, source: jsonField ? "requirements-json" : undefined });
   }
   rows.push(...questionnaireRows.values());

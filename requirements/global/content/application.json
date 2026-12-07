@@ -16,15 +16,7 @@
     "Preparing your application review...",
     "Checking for anything that needs attention..."
   ],
-  "navigation.transition-messages.health-si": [
-    "Saving your health information...",
-    "Preparing the next health questions..."
-  ],
-  "navigation.transition-messages.health-qd": [
-    "Saving your health information...",
-    "Preparing the next health questions..."
-  ],
-  "navigation.transition-messages.health-cir": [
+  "navigation.transition-messages.health": [
     "Saving your health information...",
     "Preparing the next health questions..."
   ],
@@ -274,9 +266,5 @@
   "dialogs.send-application.default-intro": "The application will be sent to the following email address:",
   "dialogs.send-application.send": "Send",
   "dialogs.send-application.name": "Name",
-  "dialogs.send-application.email": "Email",
-  "navigation.transition-messages.health-di-supp": [
-    "Saving your health information...",
-    "Preparing the next health questions..."
-  ]
+  "dialogs.send-application.email": "Email"
 }

@@ -46,7 +46,7 @@ it("changes client limits with the selected Site and compares all Sites without 
     expect(node.textContent).toContain("$4,000,000");
     expect(node.textContent).toContain("$15,000/month");
     expect(node.textContent).not.toContain("$800,000");
-    await act(async () => root.render(<CoverageAggregateLibrary siteKey="ama-gi" repository={captured} />));
+    await act(async () => root.render(<CoverageAggregateLibrary siteKey="amagi" repository={captured} />));
     expect(node.textContent).toContain("Individual product limits only");
     expect(node.textContent).not.toContain("$4,000,000");
     await act(async () => root.render(<CoverageAggregateLibrary siteKey={null} repository={captured} />));
@@ -82,7 +82,7 @@ it("reports snapshot failures without displaying stale or default limits", async
   } finally { await act(async () => root.unmount()); }
 });
 
-it.each(["ama-gi", "waepa-gi"])("shows the same explicit individual-only participation used by %s validation", siteKey => {
+it.each(["amagi", "waepagi"])("shows the same explicit individual-only participation used by %s validation", siteKey => {
   const site = resolveEffectiveSite(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")).data, siteKey);
   expect(inspectSiteAggregates(site).find(row => row.category === "LI")?.maximum).toBe("Individual product limits only");
   const product = site.configuration.products.find(row => row.catalog?.value.categoryKey === "LI")!;

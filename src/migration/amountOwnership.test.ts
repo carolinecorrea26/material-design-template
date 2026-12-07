@@ -6,8 +6,8 @@ import { consolidateAmountOwnership } from "./amountOwnership";
 import { validateMigrationDatabase } from "./integrity";
 import { resolveSnapshotSite as resolveEffectiveSite } from "../domain/effectiveSite";
 import { isBenefitPolicy, resolveNormalizedBenefit } from "../domain/benefitPolicy";
-import { buildPrototypeAmounts } from "../domain/prototypeProductProjection";
-import { buildPrototypeClient } from "../domain/prototypeConfigurationProjection";
+import { projectCoverageAmounts } from "../domain/coverageProductProjection";
+import { projectSiteConfiguration } from "../domain/siteRequirements";
 import { installPrototypeLibrary } from "../domain/prototypeLibrary";
 import { resolveSnapshotTestLibrary as resolvePrototypeLibrary } from "./snapshotTestLibrary";
 import { resolveApplicationCoverage } from "../domain/coverageRuntime";
@@ -39,9 +39,9 @@ describe("single structured amount owner", () => {
   it("derives every business compatibility amount view from the effective structured owner", () => {
     for (const key of business) {
       const site = resolveEffectiveSite(db, key);
-      const { client } = buildPrototypeClient(db, site);
+      const { client } = projectSiteConfiguration(db, site);
       expect(site.configuration.configurations.filter(row => row.key.startsWith("coverages.coverageAmounts."))).toEqual([]);
-      for (const product of site.configuration.products) expect(client.coverages.coverageAmounts?.[product.productKey]).toEqual(buildPrototypeAmounts({ ...product, benefitPolicies: [] }));
+      for (const product of site.configuration.products) expect(client.coverages.coverageAmounts?.[product.productKey]).toEqual(projectCoverageAmounts({ ...product, benefitPolicies: [] }));
     }
     expect(db.semanticRequirements.some(row => row.predicate === "superseded-amount-copy")).toBe(true);
   });
@@ -57,7 +57,7 @@ describe("single structured amount owner", () => {
     expect(validateNormalizedCoverageAmount(csea, "di-ltd", "member", 1100, "clerical").allowed).toBe(false);
     expect(validateNormalizedCoverageAmount(csea, "di-ltd", "member", 1100, "non-clerical").allowed).toBe(true);
     const product = csea.configuration.products.find(product => product.productKey === "di-ltd")!;
-    expect(buildPrototypeAmounts(product)[0]).toMatchObject({ scope: { applicantClassId: "clerical" }, selections: [{ type: "amountList", values: [1000, 1200, 1300, 1400, 1600, 1700, 1800, 1900, 2000] }] });
+    expect(projectCoverageAmounts(product)[0]).toMatchObject({ scope: { applicantClassId: "clerical" }, selections: [{ type: "amountList", values: [1000, 1200, 1300, 1400, 1600, 1700, 1800, 1900, 2000] }] });
   });
 
   it("propagates a stored WAEPA STD increment edit through compatibility, benefit and applicant decisions", () => {
@@ -107,7 +107,7 @@ describe("single structured amount owner", () => {
     const before = JSON.stringify(copy);
     const site = resolveEffectiveSite(copy, "nso");
     expect(resolveNormalizedBenefit(site, "di-ltd", "member", { ageYears: 40, monthlyIncome: 10000, amount: 750 })).toMatchObject({ allowed: true, increment: 250 });
-    expect(buildPrototypeAmounts(site.configuration.products.find(product => product.productKey === "di-ltd")!)[0].selections).toEqual([{ type: "range", min: 500, max: 5000, increment: 250 }]);
+    expect(projectCoverageAmounts(site.configuration.products.find(product => product.productKey === "di-ltd")!)[0].selections).toEqual([{ type: "range", min: 500, max: 5000, increment: 250 }]);
     expect(JSON.stringify(copy)).toBe(before);
   });
 

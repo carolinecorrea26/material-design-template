@@ -1,6 +1,6 @@
 # Health Storybook pages
 
-November 13, 2026 — CHG-066. Exactly five whole-page families live under **Components → Pages → Health → Whole page**. See the [final Health model](health-component-review.md).
+Updated December 5, 2026 in audit stage 36. Exactly five whole-page families live under **Components → Pages → Health → Whole page**. See the [final Health model](health-component-review.md).
 
 | Page | Route | Examples |
 | --- | --- | --- |
@@ -12,17 +12,15 @@ November 13, 2026 — CHG-066. Exactly five whole-page families live under **Com
 
 Self and spouse share each page and corresponding question headings, with independent answer controls and detail records. Active elections select participating adults; a spouse-only questionnaire has no member controls. TELE can resolve LI, DI, CI and combined questionnaires per adult; CI is a product variant, not a page family. The four internal page compositions use real fresh-start fields, shared components and source-compiled synthetic assignments. Fictional selections stay local; no additional real Site is enabled. QD uses ASCE’s effective two-image sequence and the shared final-click save/transition contract.
 
-The source-form previews below are provenance/examples of supplied medical forms; they do not add application routes or effective-Site assignments.
+The whole-page stories and shared question stories are the examples for answering, editing detail records, and validating questionnaires. The Library documents the finalized global and effective-Site questionnaire requirements.
 
 ## Supplied form pages
 
-**Pages → Health → Forms** contains a separate page for every supplied source section: 17 named workbook labels plus the separately recorded GPA-DI-EZ-3 variants section. There are 18 pages and 41 examples, with member-only and member-and-spouse examples for every form, plus WAEPAWL Simplified Issue, GPA without tobacco, California CI examples, and restored supplemental details.
+**Reference → Health source forms** contains one read-only story for each of the 18 supplied sections. Each story shows the workbook rows in order, with their source IDs, question wording, instructions and notes. The separately captured form text is available in an expandable section with its source citation.
 
-These standalone form previews use the shared page/form surfaces, HealthQuestion, field renderer, applicant divider and repeatable detail editor. They keep answers local and preserve the original source wording and notes in an expandable reference. They do not install or modify a Site, activate questionnaire assignments, or implement underwriting decisions.
+The reference stories reuse the shared page and paper layout. All 41 previous story URLs open their corresponding source reference. The 23 former applicant, jurisdiction, pathway and restoration variants are hidden from the sidebar. The original captures preserve instructions for GPA, PRS and TELE wording, Maryland family history, California CI, Indiana EZ-4, WAEPAWL Simplified Issue and GPA tobacco. Current application examples demonstrate behavior from the compiled questionnaire assignments.
 
-State controls demonstrate the specified GPA/PRS/TELE conviction alternatives, Maryland family-history omission, California CI wording and Indiana EZ-4 amendment. WAEPAWL Simplified Issue omits printed questions 1, 4 and 14. The GPA variant can omit tobacco. TELE-SUPP and Supp DI include the supplied detail controls and repeated records; TELE-SUPP questions embedded in the notes are included separately. Headings/instructions are rendered as text, not answer questions.
-
-The source is not a complete executable specification for every case. In particular, PRS1 refers to an attached Standard AIDS question and the amended GMA-EZ1 form calls for insertion of a QD tobacco question whose wording is absent. These references remain visible without invented questions. Exact source notes retain remaining placement and variant instructions for further form review; these previews do not establish production or PDF parity.
+PRS1's reference to an attached Standard AIDS question and the amended GMA-EZ1 instruction to insert a QD tobacco question remain visible in the captured wording. Placement and variant instructions are preserved as source evidence.
 
 | Source section | Storybook page |
 | --- | --- |
@@ -45,6 +43,6 @@ The source is not a complete executable specification for every case. In particu
 | 17 | EZ-4 for AKC |
 | 18 | CI-2014 - CI only applications |
 
-`src/dev/storybook/sourceHealthForms.test.tsx` verifies the workbook digest, all source sections/rows, every form story, adult answer independence, state/pathway examples, conditional TELE-SUPP details and the current QD image handoff beyond the old loader timeout. Existing recovery tests retain bounded pending-to-timeout behavior for regular application processing.
+`src/dev/storybook/sourceHealthForms.test.tsx` verifies the workbook digest, all 214 rows, original wording and notes, and the read-only render. `src/dev/storybook/healthStories.test.tsx` covers active questionnaire stories, independent adult answers, restored details and the QD image handoff beyond the old loader timeout.
 
-CHG-067: Health routes and source-form previews show no contextual help chips. The Health-specific help component and standalone help/drawer examples are removed. QD retains its configured external image handoff.
+CHG-067 removed Health-specific contextual help chips and their standalone examples. QD retains its configured external image handoff.

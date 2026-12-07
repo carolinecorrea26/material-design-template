@@ -1,4 +1,5 @@
 import { mergeConfiguration } from "./compatibility";
+import { createSiteRepository } from "./siteRepository";
 import { canonicalSiteKey } from "../domain/siteIdentity.mjs";
 import type { ClientConfig } from "../config/clients/types";
 import type { ClientId } from "../types";
@@ -99,35 +100,21 @@ const siteIdByClientAlias = new Map<ClientId, SiteId>([
   ["nso", "nso"],
   ["isitrust", "isitrust"],
   ["waepa", "waepa"],
-  ["waepagi", "waepa-gi"],
+  ["waepagi", "waepagi"],
 ]);
-const clientAliasBySiteId = new Map(
-  [...siteIdByClientAlias].map(([alias, siteId]) => [siteId, alias]),
-);
-
-function resolveEntityConfiguration(site: Site): ClientConfig {
+const siteCoverageEntities: SiteCoverage[] = siteEntities.flatMap((site) => {
   const client = hostingAssociations.find((entry) => entry.id === site.hostingAssociationId);
   if (!client) throw new Error(`Unknown client id: ${site.hostingAssociationId}`);
-  return {
-    id: getClientAliasForSite(site.id),
-    branding: mergeConfiguration(client.branding, site.brandingOverride),
-    support: mergeConfiguration(client.support, site.supportOverride),
-    ...mergeConfiguration(client.configurationDefaults, site.configurationOverrides),
-  };
-}
-
-const siteCoverageEntities: SiteCoverage[] = siteEntities.flatMap((site) =>
-  (resolveEntityConfiguration(site).coverages.enabled ?? []).map((coverageId) => ({
+  const coverages = mergeConfiguration(client.configurationDefaults, site.configurationOverrides).coverages;
+  return (coverages.enabled ?? []).map((coverageId) => ({
     id: `${site.id}--${coverageId}`,
     siteId: site.id,
     coverageId,
     enabled: true,
-  })),
-);
-
-/** Public asset folders and old persisted records still use these aliases. */
-function getClientAliasForSite(siteId: SiteId): ClientId {
-  return clientAliasBySiteId.get(siteId) ?? "demo";
-}
+  }));
+});
 
 export const staticSiteAdapter = { read: () => ({ hostingAssociations, tpaEntities, siteEntities, associationEntities, siteAssociationEntities, siteCoverageEntities, aliases: [...siteIdByClientAlias] }) };
+
+/** Historical exports, seed fixtures and uninstalled compatibility readers. */
+export const detachedSiteRepository = createSiteRepository(staticSiteAdapter);

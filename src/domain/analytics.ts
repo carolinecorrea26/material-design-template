@@ -8,6 +8,7 @@ export type AnalyticsTag = {
   description: string;
   source: "prototype-definition" | "proposed-interaction" | "shared-component" | "component-definition";
   sourceFile: string; condition: string;
+  surface?: string; component?: string;
   adobe: { mapping: string | null; status: "not-configured" };
   contentsquare: { mapping: string | null; status: "not-configured" };
 };

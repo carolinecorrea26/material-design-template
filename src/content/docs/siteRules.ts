@@ -589,7 +589,7 @@ const siteRuleInventory: (Omit<RuleDefinition, "id"> & { id?: RuleDefinition["id
     ref: "src/domain/applicantExperience.ts; src/pages/Membership.tsx; src/data/waepa.ts",
     type: "conditional",
     scope: "site",
-    siteIds: ["waepa", "waepa-gi"],
+    siteIds: ["waepa", "waepagi"],
     conditionIds: ["condition-active-military"],
   },
   {

@@ -21,5 +21,5 @@ export function resolvePortalDraft(catalog: SharedCatalog & { revision: string }
       ...pages, home: { ...home, page: 'home', configurations: { ...home?.configurations, 'form-template': draft.formTemplate } },
     } };
   }
-  return resolvePrototypeLibrary(prototypeCatalogData(catalog), siteKey, `draft:${draft.id}:${draft.version}`, source);
+  return resolvePrototypeLibrary(prototypeCatalogData(catalog), siteKey, `draft:${draft.id}:${draft.version}`, source, catalog.siteScope);
 }
