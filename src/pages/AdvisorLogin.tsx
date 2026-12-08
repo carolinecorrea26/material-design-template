@@ -1,5 +1,3 @@
-import { Controller } from 'react-hook-form';
-import { getFieldValidationRules } from '../utils/fieldValidation';
 import { useApplicationForm } from '../app/ApplicationFormContext';
 import { useApplicationSession } from '../app/ApplicationSessionContext';
 import { advisorEntryValues } from '../domain/advisorFlow';
@@ -8,10 +6,7 @@ import {
   Box,
   Button,
   Stack,
-  Tab,
-  Tabs,
   Typography,
-  FormHelperText,
 } from "@mui/material";
 import FormRoutePage, {
   isSectionVisible,
@@ -59,26 +54,7 @@ function AdvisorLoginFields({
   return (
     <Box>
       <Stack spacing={2.5} alignItems="center">
-        <Controller name={modeField.id} control={control} rules={getFieldValidationRules(modeField)} render={({ field: modeInput }) => <Tabs
-          value={modeField.options!.some(option => option.value === modeInput.value) ? modeInput.value : false}
-          variant="fullWidth"
-          onChange={(_, value: string) => modeInput.onChange(value)}
-          onBlur={modeInput.onBlur}
-          aria-label={modeField.label}
-          aria-describedby="advisor-mode-instructions"
-          sx={{
-            width: "100%",
-            borderBottom: 1,
-            borderColor: "divider",
-            minHeight: 44,
-            "& .MuiTab-root": {
-              minHeight: 44,
-            },
-          }}
-        >
-          {modeField.options!.map(option => <Tab key={option.value} label={option.label} value={option.value} />)}
-        </Tabs>} />
-        {errors[modeField.id]?.message && <FormHelperText error>{String(errors[modeField.id]!.message)}</FormHelperText>}
+        <FieldRenderer field={modeField} control={control} errors={errors} describedBy="advisor-mode-instructions" />
 
         <Typography id="advisor-mode-instructions" variant="body2" color="text.secondary" sx={{ width: "100%" }}>
           {getPageSectionNote("advisor-login", mode === "new" ? "advisorLoginNew" : "advisorLoginSaved")}
@@ -114,7 +90,7 @@ function AdvisorLoginFields({
             boxShadow: "0 14px 28px rgba(0, 0, 0, 0.16)",
           }}
         >
-          {requirementText("application.ui.log-in")}</Button>
+          {requirementText("navigation.next")}</Button>
       </Stack>
     </Box>
   );

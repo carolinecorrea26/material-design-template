@@ -15,6 +15,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useTransition,
   type ReactNode,
 } from "react";
 import { Alert, Box } from "@mui/material";
@@ -219,6 +220,7 @@ function getDevValue(field: {
   }
   if (
     field.inputType === "radio" ||
+    field.inputType === "tabs" ||
     field.inputType === "dropdown" ||
     field.inputType === "searchable-select"
   ) {
@@ -279,6 +281,7 @@ export default function FormRoutePage({
   const isSinglePage = Boolean(singlePageFlow);
 
   const [showProgressSaved, setShowProgressSaved] = useState(false);
+  const [isNavigating, startNavigation] = useTransition();
 
   useEffect(() => {
     if ((location.state as Record<string, unknown>)?.showProgressSaved) {
@@ -314,6 +317,7 @@ export default function FormRoutePage({
   } = useForm<FormRoutePageFormValues>({
     defaultValues,
   });
+  const isTransitioning = isSubmitting || isNavigating;
 
   const watchedValues = { ...values, ...watch() };
 
@@ -452,10 +456,12 @@ export default function FormRoutePage({
         singlePageFlow.completeSection(pageId, destination);
       } else {
         window.scrollTo({ top: 0 });
-        navigate(getPagePath(destination), { state: { showProgressSaved: true } });
+        startNavigation(async () => {
+          await navigate(getPagePath(destination), { state: { showProgressSaved: true } });
+        });
       }
     },
-    [navigate, pageId, resolveNextPageId, singlePageFlow],
+    [navigate, pageId, resolveNextPageId, singlePageFlow, startNavigation],
   );
 
   function analyticsEvent(event: "submit" | "validation-failed") {
@@ -521,7 +527,7 @@ export default function FormRoutePage({
   }
 
   function handleBack() {
-    if (isSubmitting) return;
+    if (isTransitioning) return;
     const previousPageId = getPreviousFormPageId(pageId, watchedValues);
 
     if (previousPageId) {
@@ -544,7 +550,7 @@ export default function FormRoutePage({
   }
 
   const renderProps: FormRouteRenderProps = {
-    navigationPending: isSubmitting || !!singlePageFlow?.navigationPending,
+    navigationPending: isTransitioning || !!singlePageFlow?.navigationPending,
     pageError,
     control,
     errors,
@@ -582,7 +588,7 @@ export default function FormRoutePage({
       <Box ref={analyticsRoot} data-analytics-page={pageId}>
         <FormShell
           sx={{
-            ...(formHeader ? { p: 0, overflow: "hidden" } : {}),
+            ...(formHeader ? { p: { xs: 0, sm: 0 }, overflow: "hidden" } : {}),
             mb: hasMainSteps ? 1 : 0,
           }}
         >
@@ -593,14 +599,14 @@ export default function FormRoutePage({
               <Breadcrumbs pageId={pageId} />
             </Box>
           )}
-          {isSubmitting && <PageTransitionSkeleton />}
-          <Box hidden={isSubmitting}>
+          {isTransitioning && <PageTransitionSkeleton />}
+          <Box hidden={isTransitioning}>
             {!noTitle && (
               <PageHeader
                 title={resolvedTitle}
                 subhead={resolvedSubhead}
                 onBack={
-                  !isSubmitting && !isAfterReview &&
+                  !isTransitioning && !isAfterReview &&
                   getPreviousFormPageId(pageId, watchedValues)
                     ? handleBack
                     : undefined
@@ -632,7 +638,7 @@ export default function FormRoutePage({
               : hideNextButton) && (
               <PageNav
                 formId={`${pageId}-form`}
-                isTransitioning={isSubmitting}
+                isTransitioning={isTransitioning}
                 disabled={typeof disableNextButton === "function"
                   ? disableNextButton(watchedValues)
                   : Boolean(disableNextButton)}

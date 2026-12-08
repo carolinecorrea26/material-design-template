@@ -37,6 +37,10 @@ export function readStoryInventory(root = 'src') {
     visit(ast);
     const component = property(meta, 'component')?.getText();
     if (component) used.add(component);
+    for (const entry of unwrap(property(meta, 'subcomponents'))?.properties ?? []) {
+      if (ts.isShorthandPropertyAssignment(entry)) used.add(entry.name.text);
+      if (ts.isPropertyAssignment(entry) && ts.isIdentifier(entry.initializer)) used.add(entry.initializer.text);
+    }
     const components = ast.statements.filter(ts.isImportDeclaration).flatMap(node => {
       if (!node.importClause || node.importClause.isTypeOnly || !node.moduleSpecifier.text.startsWith('.')) return [];
       const base = path.resolve(path.dirname(file), node.moduleSpecifier.text);

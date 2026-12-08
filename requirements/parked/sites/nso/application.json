@@ -151,17 +151,17 @@
         "id": "site:{{site}}",
         "key": "site:{{site}}",
         "definition": {
-          "phone": "8005417644",
-          "phoneDisplay": "(800) 541-7644",
-          "phoneHours": "M-F 7:30am–4:00pm CT",
-          "email": "service@nso.com",
-          "website": "www.nso.com",
           "address": {
             "street": "1100 Virginia Drive, Suite 250",
             "city": "Fort Washington",
             "state": "Pennsylvania",
             "zip": "19034"
-          }
+          },
+          "phone": "8005417644",
+          "phoneDisplay": "(800) 541-7644",
+          "email": "service@nso.com",
+          "website": "www.nso.com",
+          "phoneHours": "M-F 7:30am–4:00pm CT"
         },
         "position": 0,
         "scope": "site",

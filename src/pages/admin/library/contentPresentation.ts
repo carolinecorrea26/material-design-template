@@ -1,19 +1,16 @@
-import pageOrder from '../../../../requirements/global/pages.json';
-import { getSiteDetailsPageLabel } from '../../../config/resolvers/resolveClientPages';
-import type { PageId } from '../../../types';
 import type { ContentRow } from './contentRows';
 import { humanize } from './libraryRecordColumns';
 
 export type ContentPlacement = { pageKey: string; label: string };
 const sharedRoots = new Set(['action', 'people', 'navigation', 'display', 'list', 'support', 'insurer', 'footer', 'help', 'physician', 'validation']);
 /** Turn declared page placements into readable locations; binding paths remain search references. */
-export function presentContent(row: ContentRow, pageIds = pageOrder.pages.map(page => page.id as string)) {
-  const placements: ContentPlacement[] = [...new Set(row.usages.flatMap(usage => usage.pageKey ? [usage.pageKey] : []))].map(pageKey => ({ pageKey, label: getSiteDetailsPageLabel(pageKey as PageId) }));
+export function presentContent(row: ContentRow, pageIds: string[], pageNames: ReadonlyMap<string, string>) {
+  const placements: ContentPlacement[] = [...new Set(row.usages.flatMap(usage => usage.pageKey ? [usage.pageKey] : []))].map(pageKey => ({ pageKey, label: pageNames.get(pageKey) ?? pageKey }));
   const root = row.key.split('.')[0];
   const directPage = row.key.startsWith('page.') ? row.key.split('.')[1] : pageIds.includes(root) ? root : row.key.startsWith('application.document-preview.') ? 'review' : undefined;
   const shared = sharedRoots.has(root) || root === 'health' || !directPage && placements.length !== 1;
   const pageKey = directPage ?? (!shared ? placements[0]?.pageKey : undefined);
-  const area = root === 'health' ? 'Health · shared' : shared && !directPage ? 'Shared' : pageKey ? getSiteDetailsPageLabel(pageKey as PageId) : 'Shared';
+  const area = root === 'health' ? 'Health · shared' : shared && !directPage ? 'Shared' : pageKey ? pageNames.get(pageKey) ?? pageKey : 'Shared';
   const location = root === 'footer' ? 'Site footer' : root === 'support' ? 'Support alert' : root === 'help' ? 'Help drawers' : root === 'people' ? 'Applicant headings and labels' : root === 'physician' ? 'Physician information' : root === 'insurer' ? 'Insurer information' : root === 'action' || root === 'navigation' || root === 'display' || root === 'list' || root === 'validation' ? 'Shared application controls' : row.uses.some(use => use.startsWith('Product:')) ? 'Product information' : 'Shared content';
   let name = row.name;
   if (row.key.startsWith('application.document-preview.')) name = `Application preview · ${humanize(row.key.slice('application.document-preview.'.length))}`;

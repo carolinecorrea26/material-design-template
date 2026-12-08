@@ -15,6 +15,7 @@ import type { AssociationId, HostingAssociation, Site, SiteCoverage, SiteId, Tpa
 import { waepaClientEntity, waepaSites } from "../data/waepa";
 import { associationEntities, siteAssociationEntities } from "../data/associations";
 import { compatibilityTpaId, toCompatibilityTpa } from "../data/tpas";
+import { applicationTemplate } from '../domain/ruleTemplates.mjs';
 
 function toClientEntity(config: ClientConfig): HostingAssociation {
   const configurationDefaults = { ...config } as Partial<ClientConfig>;
@@ -75,7 +76,7 @@ const siteEntities: Site[] = [
       id: canonicalSiteKey(config.id),
       hostingAssociationId: config.id,
       name: `${config.branding.acronym} Site`,
-      templateType: config.features?.defaultTemplate ?? "multi",
+      templateType: config.features?.defaultTemplate ?? applicationTemplate.default,
       status: "active",
       associationSelection:
         config.id === "isitrust"

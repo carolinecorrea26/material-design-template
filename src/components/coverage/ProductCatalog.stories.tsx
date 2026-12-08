@@ -19,6 +19,8 @@ import ControlledFieldRenderer from "../forms/ControlledFieldRenderer";
 import CoverageScenario from "../../../.storybook/coverageScenario";
 import { readSharedCatalog, type SharedCatalog } from "../../persistence/sharedCatalog";
 import { coverageStoryBaseValues, coverageStoryScenarios, type CoverageStoryScenario } from "./coverageStoryScenarios";
+import CoveragePageExample from '../../../.storybook/coveragePageExample';
+import Coverage from '../../pages/Coverage';
 
 
 import ProductCatalogExample from '../../../.storybook/ProductCatalogExample';
@@ -134,13 +136,22 @@ function ScenarioExample({ scenario, catalog, storyId }: { scenario: CoverageSto
   </CoverageScenario>;
 }
 
+function missingCoverageFacts(scenario: CoverageStoryScenario): StoryObj {
+  return {
+    parameters: { layout: 'fullscreen', pageBody: true, router: { initialEntries: ['/coverage'] } },
+    render: (_args, context) => <CoveragePageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={scenario}>
+      <Coverage />
+    </CoveragePageExample>,
+  };
+}
+
 export const Interactive: StoryObj = { name: 'Standalone product reveal', parameters: { standalone: true }, render: () => <ComponentFixture>{fixture => <ProductCatalogExample fixture={fixture} />}</ComponentFixture> };
 export const FirstProductFromEmptyCart: StoryObj = { render: (_args, context) => <ScenarioExample scenario={coverageStoryScenarios.firstProduct} catalog={context.loaded.catalog as SharedCatalog} storyId={context.id} /> };
 export const AdditionalProductWithExistingCart: StoryObj = { render: (_args, context) => <ScenarioExample scenario={coverageStoryScenarios.additionalProduct} catalog={context.loaded.catalog as SharedCatalog} storyId={context.id} /> };
 export const AddAfterClearingCart: StoryObj = { render: (_args, context) => <ScenarioExample scenario={coverageStoryScenarios.addAfterClearingCart} catalog={context.loaded.catalog as SharedCatalog} storyId={context.id} /> };
 export const DisabilityBelowWorkHours: StoryObj = { render: (_args, context) => <ScenarioExample scenario={coverageStoryScenarios.diWorkHours} catalog={context.loaded.catalog as SharedCatalog} storyId={context.id} /> };
-export const DisabilityMissingWorkHours: StoryObj = { render: (_args, context) => <ScenarioExample scenario={coverageStoryScenarios.missingWorkHours} catalog={context.loaded.catalog as SharedCatalog} storyId={context.id} /> };
-export const DisabilityMissingIncome: StoryObj = { render: (_args, context) => <ScenarioExample scenario={coverageStoryScenarios.missingIncome} catalog={context.loaded.catalog as SharedCatalog} storyId={context.id} /> };
+export const DisabilityMissingWorkHours = missingCoverageFacts(coverageStoryScenarios.missingWorkHours);
+export const DisabilityMissingIncome = missingCoverageFacts(coverageStoryScenarios.missingIncome);
 export const MixedEligibleAndIneligibleCategories: StoryObj = { render: (_args, context) => <ScenarioExample scenario={coverageStoryScenarios.mixedEligibility} catalog={context.loaded.catalog as SharedCatalog} storyId={context.id} /> };
 export const SpouseNotEligible: StoryObj = { render: (_args, context) => <ScenarioExample scenario={coverageStoryScenarios.spouseIneligible} catalog={context.loaded.catalog as SharedCatalog} storyId={context.id} /> };
 export const SelectedWaitingAndBenefitPeriods: StoryObj = { render: (_args, context) => <ScenarioExample scenario={coverageStoryScenarios.selectedOptions} catalog={context.loaded.catalog as SharedCatalog} storyId={context.id} /> };

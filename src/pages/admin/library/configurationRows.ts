@@ -9,6 +9,7 @@ import { coverageConfigurationDefinitions, coveragePolicyConfigurationDefinition
 import { orderCoveragePresentation } from '../../../domain/coveragePresentation';
 import type { ClientCoverages } from '../../../domain/configuration';
 import { isRatePresentationPolicy } from '../../../domain/ratePresentation';
+import { applicationTemplate, applicationTemplateLabel, applicationTemplateOptions } from '../../../domain/ruleTemplates.mjs';
 import library from '../../../../requirements/global/admin/library.json';
 import amountControls from '../../../../requirements/global/configurations/coverage-amount-controls.json';
 import productPresentation from '../../../../requirements/global/configurations/product-presentation.json';
@@ -21,8 +22,8 @@ const peopleLabels = (value: unknown) => Array.isArray(value) ? value.map(key =>
 const presentationPaths: Record<string, string> = configurationPresentation.paths;
 const ratePresentationValue = (value: unknown) => {
   if (!isRatePresentationPolicy(value)) return readableValue(value);
-  const { version: _version, praseConfigured, ...settings } = value;
-  return readableValue({ [labels.praseConfigured]: praseConfigured, ...settings });
+  const settings = Object.entries(value).filter(([key]) => key !== 'version' && key !== 'praseConfigured');
+  return readableValue({ [labels.praseConfigured]: value.praseConfigured, ...Object.fromEntries(settings) });
 };
 
 export function configurationRows(catalog: LibraryCatalog, siteKey: string): ConfigurationInspectionRow[] {
@@ -60,7 +61,6 @@ export function configurationRows(catalog: LibraryCatalog, siteKey: string): Con
   };
   const configurationAt = (current: EffectiveSite, path: string) => current.configuration.configurations.find(value => value.key === definitionsByPath.get(path))?.value;
   const source = freshStartSource();
-  const formTemplate = source.configurations.find(configuration => configuration.id === 'form-template')!;
   const dedicatedPaths = new Set([...Object.values(presentationPaths), 'coverageRequirements', 'coverages.categorySectionLabels', ...amountControls.configurations.map(definition => source.configurationBindings[definition.id])]);
   const rows: ConfigurationInspectionRow[] = primaryConfigurationDefinitions(data.configurationDefinitions)
     .filter(row => {
@@ -107,9 +107,9 @@ export function configurationRows(catalog: LibraryCatalog, siteKey: string): Con
     rows.unshift({ key: `pages.requirements.${pageKey}`, name: `${label} collection`, description: `Set whether ${label.toLowerCase()} information is required, optional or not collected.`, group: 'Page settings', values,
       options: definition.siteRequirementOptions.map(pageModeLabel).join('\n'), scope: site ? site.name : 'Site', usedIn: `${label} page`, source: 'site_pages.requirement', owner: 'configurations', referenceKey: pageKey });
   }
-  rows.unshift({ key: 'site.templateType', name: labels.applicationTemplate, description: 'Select the application layout.', group: 'Application layout',
-    values: [site && site.templateType !== formTemplate.default ? site.templateType : '', defaultDetail(readableValue(formTemplate.default)), ...(!site ? sites.filter(current => current.templateType !== formTemplate.default).map(current => labelledDetail(current.name, current.templateType)) : [])].filter(Boolean).join('\n'),
-    options: formTemplate.options!.join('\n'), scope: labels.globalTemplate, usedIn: 'Application layout and page previews', source: 'requirements/global/configurations/presentation.json#form-template; effective-Site Home configuration', owner: 'configurations', referenceKey: 'site.templateType' });
+  rows.unshift({ key: 'site.templateType', name: applicationTemplate.name, description: 'Select the application layout.', group: 'Application layout',
+    values: [site && site.templateType !== applicationTemplate.default ? applicationTemplateLabel(site.templateType) : '', defaultDetail(applicationTemplateLabel(applicationTemplate.default)), ...(!site ? sites.filter(current => current.templateType !== applicationTemplate.default).map(current => labelledDetail(current.name, applicationTemplateLabel(current.templateType))) : [])].filter(Boolean).join('\n'),
+    options: applicationTemplateOptions.map(option => option.label).join('\n'), scope: labels.globalTemplate, usedIn: 'Application layout and page previews', source: 'requirements/global/configurations/presentation.json#form-template; effective-Site Home configuration', owner: 'configurations', referenceKey: 'site.templateType' });
   // Rate presentation owns the effective PRASE setting.
   for (const flag of data.flagDefinitions.filter(row => flagOwner(row.persistence) === 'configurations' && row.key !== 'site.product-rates-in-prase')) {
     const assignments = data.flagAssignments.filter(row => row.flagKey === flag.key && (!site || (!row.siteKey || row.siteKey === siteKey) && (!row.hostingAssociationKey || row.hostingAssociationKey === resolved?.hostingAssociationKey)));

@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { MemoryRouter } from 'react-router-dom';
 import { ApplicationFormContext } from '../../app/ApplicationFormContext';
 import { withFreshStartCatalog } from '../../domain/freshStartCatalog';
+import { requirementCoverageControl } from '../../domain/requirementFields';
 import portfolio from '../../../requirements/global/prototype-fixtures/portfolio.json';
 vi.mock('../../app/usePrototypeRates', () => ({ usePrototypeRates: () => ({ enabled: false }) }));
 let root: Root, container: HTMLDivElement;
@@ -62,6 +63,21 @@ it('retains a selected zero-cost summary while leaving an empty cart hidden', as
   expect(container.textContent).toContain(getActiveClientCoverages()[0].name);
   await render(0, false);
   expect(container.textContent).not.toContain('Your requested coverage');
+});
+
+it('uses the supplied rate frequency labels and calls the same change handler from the inline estimate', async () => {
+  const product = getActiveClientCoverages()[0];
+  const frequencyField = requirementCoverageControl('rate-frequency');
+  const setFrequency = vi.fn();
+  await act(async () => root.render(<CoverageCartView variant="inline" rateFrequency="monthly" showRateFrequencyToggle grandTotal={25}
+    frequencyField={{ ...frequencyField, label: 'Example frequency', options: frequencyField.options!.map(option => ({ ...option, label: `${option.label} estimate` })) }}
+    categoryProducts={[product]} selectedCoverageIds={[product.id]} productApplicants={{ [product.id]: ['member'] }}
+    calculatingRateKeys={new Set()} frequencyCalculating={false} selectionCalculating={false} onFrequencyToggle={setFrequency}
+    calcCoveragePremium={() => 25} isCoverageCalculating={() => false} />));
+  expect(container.textContent).toContain('Annual estimate');
+  const toggle = container.querySelector<HTMLInputElement>('input[aria-label="Example frequency"]')!;
+  await act(async () => toggle.click());
+  expect(setFrequency).toHaveBeenCalledExactlyOnceWith('annual');
 });
 
 it('uses the shared product heading and shows one estimate per applicant in each drawer card', async () => {

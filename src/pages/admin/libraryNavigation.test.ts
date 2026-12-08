@@ -76,17 +76,17 @@ it('links the legacy Portal Admin hub to the shared Site portfolio', async () =>
 it("shows ASCE Pages from the shared catalog with requirements, fields and saved preview routes", async () => {
   vi.mocked(readLibraryCatalog).mockResolvedValue({ ...JSON.parse(readFileSync("public/catalog/portal.json", "utf8")), revision: "saved-asce" });
   await render("/admin-center/library/pages?scope=effective&site=asce");
-  expect([...container.querySelectorAll("th")].map(header => header.textContent)).toEqual(["Page ID", "Flow", "Requirement", "Sections", "Fields", "Components"]);
+  expect([...container.querySelectorAll("th")].map(header => header.textContent)).toEqual(["Page", "Flow", "Requirement", "Sections", "Fields", "Components"]);
   expect(container.querySelector('[aria-label="Pages filters"] input')?.getAttribute("type")).toBe("text");
   expect(container.querySelector('[aria-label="Pages filters"] [role="combobox"]')).toBeNull();
   const table = container.querySelector('table[aria-label="Pages"]')!;
   expect(table.querySelectorAll("tbody tr").length).toBeGreaterThan(20);
   const ci = [...table.querySelectorAll("tbody tr")].find(row => row.querySelector("a")?.textContent === "Health QD")!;
-  expect(ci.textContent).toContain("application");
-  expect(ci.textContent).toContain("required");
+  expect(ci.textContent).toContain("Application");
+  expect(ci.textContent).toContain("Required");
   expect(ci.querySelector("a")?.getAttribute("href")).toContain("/health-qd?");
   const disabled = [...table.querySelectorAll("tbody tr")].find(row => row.querySelector("td")?.textContent === "Health SI")!;
-  expect(disabled.textContent).toContain("required");
+  expect(disabled.textContent).toContain("Required");
   expect(disabled.querySelector("td:first-child a")).not.toBeNull();
   expect(table.textContent).toContain("Add/edit child modal");
   expect(table.textContent).toContain("Member verification modal");
@@ -107,7 +107,7 @@ it("shows field requirements in Validation instead of the field catalog", async 
   const fields = container.querySelector('table[aria-label="Fields"]')!;
   expect(fields.querySelector("thead")?.textContent).not.toContain("Requirement");
   await render("/admin-center/library/validation?site=asce&q=first-name");
-  expect(container.querySelector('table[aria-label="Validation"]')?.textContent).toContain("required");
+  expect(container.querySelector('table[aria-label="Validation"]')?.textContent).toContain("Required");
 });
 const tab = (label: string) => [...container.querySelectorAll<HTMLElement>('[role="tab"]')].find((element) => element.textContent === label)!;
 async function click(element: HTMLElement) {
@@ -170,7 +170,7 @@ describe("stored Portal Library navigation", () => {
     expect(new Set(accessibilityCriteria.map(row => row.id)).size).toBe(55);
     expect(accessibilityCriteria.some(row => row.id === '4.1.1')).toBe(false);
     expect(accessibilityCriteria.filter(row => row.level === 'AA')).toHaveLength(24);
-    expect(container.textContent).toContain('Admin Center is outside this assessment scope');
+    expect(container.textContent).toContain('WCAG 2.2 AA assessment covers the applicant flow');
     expect(container.textContent).toContain('Assessment is pending');
     expect(container.querySelector('a[href="https://developer.chrome.com/docs/lighthouse/overview"]')).not.toBeNull();
     expect(container.querySelector('table[aria-label="Accessibility concerns"]')?.textContent).toContain('Needs review');
@@ -178,27 +178,51 @@ describe("stored Portal Library navigation", () => {
     await chooseSite('all');
     expect(container.textContent).toContain('Assessment is pending for all prototype sites');
   });
-  it("does not present missing Siteimprove results as a passing scan", async () => {
-    await render('/admin-center/accessibility?site=asce', h(AccessibilityWorkspace), '/admin-center/accessibility');
+  it("opens the canonical Library assessment from the old Admin accessibility URL", async () => {
+    const routes = h(Routes, null,
+      h(Route, { path: 'accessibility', element: h(AccessibilityWorkspace) }),
+      h(Route, { path: 'library/:domainId', element: h(PortalLibrary) }));
+    await render('/admin-center/accessibility?site=asce', routes, '/admin-center/*');
+    expect(location()).toBe('/admin-center/library/accessibility?site=asce');
     expect(container.textContent).toContain('Accessibility tracking setup pending');
-    expect(container.textContent).toContain('No scan results are available');
-    expect(container.textContent).toContain('Admin Center is outside this assessment scope');
-    expect(container.querySelector('a[href="/admin-center/library/accessibility?site=asce"]')).not.toBeNull();
-    await chooseSite('waepa');
-    expect(container.textContent).toContain('Assessment is pending for waepa');
-    expect(container.querySelector('a[href="/admin-center/library/accessibility?site=waepa"]')).not.toBeNull();
+    expect(container.textContent).toContain('No Siteimprove scan results are available');
+    expect(container.textContent).toContain('WCAG 2.2 AA assessment covers the applicant flow');
+    expect(container.querySelectorAll('table[aria-label="Accessibility concerns"]')).toHaveLength(1);
   });
   it("opens Site information first and displays the saved branding and TPA details", async () => {
     await render('/admin-center/library?site=asce');
     expect(tab('Overview').getAttribute('aria-selected')).toBe('true');
     expect(tab('Site information').getAttribute('aria-selected')).toBe('true');
     expect(container.querySelectorAll('table')).toHaveLength(1);
-    expect(container.querySelector('table[aria-label="Site information"]')?.textContent).toContain('Association contexts');
-    expect(tab('TPA information')).toBeUndefined();
-    expect(tab('Association information')).toBeUndefined();
-    expect(container.querySelector('img[alt="ASCE logo"]')?.getAttribute('src')).toBeTruthy();
-    expect(container.textContent).toContain('Pearl Insurance');
+    const table = container.querySelector('table[aria-label="Site information"]')!;
+    expect([...table.querySelectorAll('thead th')].map(cell => cell.textContent)).toEqual(['Site', 'Logo', 'TPA', 'Association']);
+    const [site, logo, tpa, association] = table.querySelectorAll('tbody tr > *');
+    expect(site.textContent).toBe('asce');
+    const prototype = site.querySelector<HTMLAnchorElement>('a')!;
+    expect(new URL(prototype.href).searchParams.get('site')).toBe('asce');
+    expect(prototype.getAttribute('aria-label')).toBe('asce prototype');
+    expect(logo.querySelector('img')?.getAttribute('src')).toBeTruthy();
+    expect(tpa.textContent).toMatch(/^Pearl Insurance1200 E\. Glen Avenue.*\(800\) 650-2723.*customerservice@asceinsurance\.com.*asceinsurance\.com$/s);
+    expect(association.textContent).toMatch(/^American Society of Civil Engineers.*1200 E\. Glen Avenue.*\(888\) 554-7255.*customerservice@asceinsurance\.com.*asceinsurance\.com$/s);
+    expect(table.textContent).not.toMatch(/Association contexts|Administration contact|Call:/);
     expect(container.textContent).not.toContain('MCR Associations!D16');
+  });
+  it('keeps the effective administrator phone when the TPA has its own contact profile', async () => {
+    const data = { ...projectedCatalog.data, organizationProfiles: projectedCatalog.data.organizationProfiles.map(row => row.organizationKey === 'tpa-asce'
+      ? { ...row, definition: { ...row.definition, support: { phone: '8005550199', email: 'tpa@example.invalid' } } } : row) };
+    vi.mocked(readLibraryCatalog).mockResolvedValue({ ...projectedCatalog, data });
+    await render('/admin-center/library/overview?site=asce');
+    const [, tpa, association] = container.querySelectorAll('table[aria-label="Site information"] tbody td');
+    expect(tpa.querySelector('a[href^="tel:"]')?.getAttribute('href')).toBe('tel:8006502723');
+    expect(tpa.querySelector('a[href^="mailto:"]')?.getAttribute('href')).toBe('mailto:tpa@example.invalid');
+    expect(association.querySelector('a[href^="tel:"]')?.getAttribute('href')).toBe('tel:8885547255');
+  });
+  it('shows shared contact details once and retains the assigned contact name', async () => {
+    await render('/admin-center/library/overview?site=isitrust');
+    const [, tpa, association] = container.querySelectorAll('table[aria-label="Site information"] tbody td');
+    expect(tpa.textContent?.match(/AIS Administrators, Inc\./g)).toHaveLength(1);
+    expect(association.textContent).toContain('Same contact as TPA');
+    expect(association.querySelector('a')).toBeNull();
   });
   it("opens Site information from the retired requirements report URL", async () => {
     await render("/admin-center/library/overview?site=asce&view=requirements");
@@ -217,7 +241,7 @@ describe("stored Portal Library navigation", () => {
     expect(tab('Coverage').getAttribute('aria-selected')).toBe('true');
     await click(container.querySelector<HTMLElement>('[aria-label="Site scope selector"] button[aria-label="Open"]')!);
     const options = [...document.querySelectorAll<HTMLElement>('[role="option"]')]
-      .filter(option => option.parentElement?.parentElement?.querySelector('.MuiListSubheader-root')?.textContent === association);
+      .filter(option => option.parentElement?.parentElement?.querySelector('.MuiAutocomplete-groupLabel')?.textContent === association);
     expect(options.map(option => option.textContent)).toEqual([standard, sibling]);
     expect(options[0].parentElement).toBe(options[1].parentElement);
     await click(options[1]);
@@ -231,11 +255,23 @@ describe("stored Portal Library navigation", () => {
     expect(location()).toBe('/admin-center/library/overview?site=avmalifetrust');
     await click(container.querySelector<HTMLElement>('[aria-label="Site scope selector"] button[aria-label="Open"]')!);
     const options = [...document.querySelectorAll<HTMLElement>('[role="option"]')]
-      .filter(option => option.parentElement?.parentElement?.querySelector('.MuiListSubheader-root')?.textContent === 'AVMA');
+      .filter(option => option.parentElement?.parentElement?.querySelector('.MuiAutocomplete-groupLabel')?.textContent === 'avmalifetrust');
     expect(options.map(option => option.textContent)).toEqual(['avmalifetrust', 'avmalifetrustgrad']);
     await click(options[1]);
     expect(location()).toBe('/admin-center/library/overview?site=avmalifetrustgrad');
-    expect(container.querySelector('table[aria-label="Site information"]')?.textContent).toContain('Site: avmalifetrustgrad');
+    const row = container.querySelector('table[aria-label="Site information"] tbody tr')!;
+    expect(row.querySelector('th')?.textContent).toBe('avmalifetrustgrad');
+    expect(row.querySelector('a')?.getAttribute('href')).toContain('site=avmalifetrustgrad');
+  });
+  it('keeps Sites with the same Association acronym in distinct groups', async () => {
+    const associationEntities = catalog.data.associationEntities.map(association => association.key === 'asce' ? { ...association, acronym: 'AMA' } : association);
+    vi.mocked(readLibraryIdentities).mockResolvedValue({ sites: catalog.data.sites, associationEntities });
+    await render('/admin-center/library/overview?site=asce');
+    await click(container.querySelector<HTMLElement>('[aria-label="Site scope selector"] button[aria-label="Open"]')!);
+    const options = [...document.querySelectorAll<HTMLElement>('[role="option"]')];
+    const optionGroup = (label: string) => options.find(option => option.textContent === label)?.parentElement;
+    expect(optionGroup('ama')).toBe(optionGroup('amagi'));
+    expect(optionGroup('asce')).not.toBe(optionGroup('ama'));
   });
   it("keeps Admin Center responsive breakpoints independent of a single-page applicant theme", async () => {
     const applicantTheme = createAppTheme({ type: "preset", preset: "default" }, { forceMobileLayout: true });
@@ -273,18 +309,19 @@ describe("stored Portal Library navigation", () => {
     expect(references.textContent).toContain("Preview");
     expect(references.textContent).not.toContain("Saved advisor journey");
   });
-  it("uses the selected Site's saved Home route for its interactive preview", async () => {
+  it("uses the same Site route and layout for the interactive preview and Overview link", async () => {
     const saved = structuredClone(catalog);
     saved.data.pages.find(page => page.key === "home")!.definition.path = "/";
     vi.mocked(readLibraryCatalog).mockResolvedValue(saved);
-    await render("/admin-center/library/site-preview?site=asce");
+    await render("/admin-center/library/site-preview?site=csea");
     expect(tab('Overview').getAttribute('aria-selected')).toBe('true');
     expect(container.querySelector('[aria-label="Overview views"] [aria-selected="true"]')?.textContent).toBe('Site preview');
     const preview = container.querySelector("iframe")!;
     expect(new URL(preview.src).pathname).toBe("/");
-    expect(new URL(preview.src).searchParams.get("site")).toBe("asce");
+    expect(new URL(preview.src).searchParams.get("site")).toBe("csea");
+    expect(new URL(preview.src).searchParams.get("template")).toBe("single");
     await click(tab('Site information'));
-    expect(container.querySelector('table[aria-label="Site information"]')).not.toBeNull();
+    expect(container.querySelector<HTMLAnchorElement>('table[aria-label="Site information"] a[aria-label="csea prototype"]')?.href).toBe(preview.src);
     await click(tab('Site preview'));
     expect(container.querySelector('iframe')).not.toBeNull();
   });
@@ -293,7 +330,7 @@ describe("stored Portal Library navigation", () => {
     expect(tab("Templates")).toBeUndefined();
     expect(tab("Configurations")?.getAttribute('aria-selected')).toBe('true');
     expect(container.querySelector('table[aria-label="Theme & branding settings"]')?.textContent).toContain("Application template");
-    expect(container.querySelector('table[aria-label="Theme & branding settings"]')?.textContent).toContain("multi");
+    expect(container.querySelector('table[aria-label="Theme & branding settings"]')?.textContent).toContain("Multi page");
   });
 
   it("shows Validations as a main tab and puts search first in every filter row", async () => {
@@ -334,11 +371,11 @@ describe("stored Portal Library navigation", () => {
     vi.mocked(readLibraryCatalog).mockResolvedValue({ ...JSON.parse(readFileSync("public/catalog/portal.json", "utf8")), revision: "saved-fields" });
     await render("/admin-center/library/fields?site=all&q=state-province");
     const table = container.querySelector('table[aria-label="Fields"]')!;
-    expect([...table.querySelectorAll("thead th")].map(cell => cell.textContent)).toEqual(["Field ID", "Input label", "Input type", "Component", "Keyboard", "Options", "Default option", "Helper text"]);
+    expect([...table.querySelectorAll("thead th")].map(cell => cell.textContent)).toEqual(["Field", "Input label", "Input type", "Component", "Keyboard", "Options", "Default", "Helper text"]);
     const state = table.querySelector("tbody tr")!;
     expect(state.querySelector("a")?.getAttribute("href")).toContain("forms-fieldrenderer--searchable-select");
     expect(state.querySelectorAll("li")).toHaveLength(67);
-    expect(state.textContent).toContain('Alabama (value="AL")');
+    expect(state.textContent).toContain('Alabama (AL)');
     await render("/admin-center/library/fields?site=asce&q=needs-annual-income");
     expect(container.querySelector('table[aria-label="Fields"]')?.textContent).not.toContain("Needs calculator drawer");
     expect(container.querySelector('table[aria-label="Field usage"]')?.textContent).toContain("Needs calculator drawer");
@@ -350,8 +387,8 @@ describe("stored Portal Library navigation", () => {
     expect(table.textContent).toContain("Coverage page · Spouse · Personal Details");
     expect(table.textContent).toContain("Coverage page · Member · Work & Income");
     expect(table.textContent).toContain("Coverage page · Spouse · Work & Income");
-    expect(table.textContent).toContain("tobacco-last-used");
-    expect(table.textContent).toContain("spouse-tobacco-products");
+    expect(table.querySelector('a[href*="q=tobacco-last-used"]')).not.toBeNull();
+    expect(table.querySelector('a[href*="q=spouse-tobacco-products"]')).not.toBeNull();
     expect(table.textContent).not.toContain("Self Coverage Tobacco");
   });
   it("opens authored email requirements for All and a selected Site", async () => {
@@ -462,13 +499,33 @@ describe("stored Portal Library navigation", () => {
     expect(tab('Emails').getAttribute('aria-selected')).toBe('true');
     expect(container.querySelector('table[aria-label="Email templates"]')).not.toBeNull();
   });
+  it('redirects duplicate view bookmarks to the canonical Content and Emails tabs', async () => {
+    await render('/admin-center/library/pages?site=asce&pageView=content&table=pages&q=footer.terms-of-use-content.title');
+    expect(location()).toBe('/admin-center/library/content?site=asce&table=content&q=footer.terms-of-use-content.title');
+    expect(container.querySelectorAll('table[aria-label="Content"] tbody tr')).toHaveLength(1);
+    expect(container.querySelector('table[aria-label="Pages"]')).toBeNull();
+    await render('/admin-center/library/flows?site=asce&flow=emails&table=flows&q=resume-magic-link');
+    expect(location()).toBe('/admin-center/library/emails?site=asce&table=emails&q=resume-magic-link');
+    expect(container.querySelectorAll('table[aria-label="Email templates"] tbody tr')).toHaveLength(1);
+    expect(container.querySelector('table[aria-label="Email templates"]')?.textContent).toContain('Application resume request');
+    expect(container.querySelector('[aria-label="Flow views"]')).toBeNull();
+  });
+  it('shows one authored Payment validation per check', async () => {
+    await render('/admin-center/library/validation?site=asce&view=pages&pages=payment');
+    const table = container.querySelector('table[aria-label="Validation"]')!;
+    const text = table.querySelector('tbody')?.textContent ?? '';
+    expect(text.match(/Choose a payment method available for all products\./g)).toHaveLength(1);
+    expect(text.match(/Choose a payment frequency available for all products\./g)).toHaveLength(1);
+    expect(text).not.toContain('Authorize payment for your current selections');
+    expect(table.querySelector('thead')?.textContent).not.toContain('Applies to');
+  });
   it('lists the shared redirect component content cases from fresh start', async () => {
     await render('/admin-center/library/validation?site=asce&view=states');
     const table = container.querySelector('table[aria-label="Redirect-page content cases"]')!;
     expect(table).not.toBeNull();
     for (const key of ['400', '404', '500', 'technical-error', 'session-expired', 'maintenance']) expect(table.textContent).toContain(key);
     for (const key of ['save-failed', 'save-conflict', 'application-unavailable', 'outcome-unknown', 'link-expired']) expect(table.textContent).not.toContain(key);
-    expect(container.textContent).toContain('One global redirect-page component');
+    expect(container.textContent).toContain('Recovery pages use the shared application error component');
   });
   it('keeps configuration values under Configurations and links to the Coverage table', async () => {
     await render('/admin-center/library/configurations?site=asce&view=coverage&q=Coverage%20amount%20dropdown%20order');
@@ -516,7 +573,7 @@ describe("stored Portal Library navigation", () => {
     const headers = [...table.querySelectorAll('th')].map(th => th.textContent);
     expect(container.querySelector('[aria-label="Coverages table actions"]')).toBeNull();
     expect(container.textContent).not.toMatch(/Export CSV|Export XML/);
-    expect(headers).toEqual(expect.arrayContaining(['Coverage', 'G-number', 'Plan code', 'Amount control', 'Product residency exclusions', 'Payment frequencies']));
+    expect(headers).toEqual(expect.arrayContaining(['Coverage', 'G-number', 'Plan code', 'Amount control', 'Residency exclusions', 'Payment frequencies']));
     expect(headers).not.toContain('Rate information');
     expect(row.textContent).not.toMatch(/prototype quotes|authoritative base premiums|rate inputs|rate modifiers/i);
     expect([...row.querySelectorAll('td')].map(td => td.textContent)).toEqual(expect.arrayContaining(['G-10500-1', '101']));
@@ -544,7 +601,7 @@ describe("stored Portal Library navigation", () => {
     await click(tab('Riders'));
     const table = container.querySelector('table[aria-label="Riders"]')!;
     expect(table.textContent).toContain('Chronic Illness Rider (CIR)');
-    expect(table.textContent).toContain('Rider residency exclusions');
+    expect(table.textContent).toContain('Residency exclusions');
     expect(table.querySelector('tbody button, tbody a')).toBeNull();
     expect(container.textContent).toContain('Base coverage');
   });
@@ -563,7 +620,7 @@ describe("stored Portal Library navigation", () => {
     expect(selector.querySelector<HTMLInputElement>('input')?.value).toBe('asce');
     await click(selector.querySelector<HTMLElement>('button[aria-label="Open"]')!);
     const option = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(row => row.textContent === 'asce');
-    expect(option?.parentElement?.parentElement?.querySelector('.MuiListSubheader-root')?.textContent).toBe('SAVED ASSOCIATION');
+    expect(option?.parentElement?.parentElement?.querySelector('.MuiAutocomplete-groupLabel')?.textContent).toBe('SAVED ASSOCIATION');
     expect(readLibraryIdentities).toHaveBeenCalledTimes(1);
     expect(readLibraryCatalog).toHaveBeenCalledExactlyOnceWith('asce');
   });
@@ -571,8 +628,8 @@ describe("stored Portal Library navigation", () => {
     await render("/admin-center/library/configurations?site=all&view=theme&q=Application template");
     const table = container.querySelector('table[aria-label="Theme & branding settings"]')!;
     expect(table.querySelectorAll('tbody tr')).toHaveLength(1);
-    expect(table.textContent).toContain("single");
-    expect(table.textContent).toContain("multi");
+    expect(table.textContent).toContain("Single page");
+    expect(table.textContent).toContain("Multi page");
     expect(table.textContent).not.toContain("Fast Track");
   });
 
@@ -585,11 +642,12 @@ describe("stored Portal Library navigation", () => {
     expect(table.querySelector('a[href*="/library/components"]')).toBeNull();
     expect(table.textContent).not.toContain("Review page components");
   });
-  it("shows rule sequence, category tags, dependencies, and behavior as columns", async () => {
+  it("shows rule categories, dependencies, and behavior without technical columns", async () => {
     await render("/admin-center/library/rules?site=all&q=Resolved next/back navigation");
     const table = container.querySelector('table[aria-label="Business rules"]')!;
     const headings = [...table.querySelectorAll('thead th')].map(cell => cell.textContent);
-    expect(headings).toContain("Sequence");
+    expect(headings).not.toContain("Sequence");
+    expect(headings).not.toContain("Owning definition");
     expect(headings).toContain("Category");
     expect(headings).toContain("Depends on");
     expect(table.textContent).toContain("Page advance");
@@ -626,13 +684,13 @@ it.each(['all', 'asce'])('shows the global Forms inventory under %s with only th
   expect(table).not.toBeNull();
   expect([...table.querySelectorAll('tbody tr')]).toHaveLength(4);
   const headers = [...table.querySelectorAll('th')].map(header => header.textContent);
-  expect(headers).toEqual(['Form', 'Hosting', 'Used on', 'Description']);
+  expect(headers).toEqual(['Form', 'Hosting', 'Used in', 'Description']);
   const expected = applicationFormRows().filter(form => form.hosting === 'External');
   expect([...table.querySelectorAll('tbody tr')].map(row => row.querySelector('td')?.textContent)).toEqual(expected.map(form => form.name));
   expect(table.textContent).toContain('Collects identity-verification responses to authenticate an existing member through LexisNexis integration.');
   expect(table.textContent).toContain('LexisNexis');
   expect(table.querySelector(`a[href*="site=${site}"]`)).not.toBeNull();
-  expect(container.textContent).toContain('global template inventory');
+  expect(container.textContent).toContain('Global template forms');
 });
 
 it('classifies portal resume code entry as internal despite external code delivery', async () => {

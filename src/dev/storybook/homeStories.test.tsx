@@ -45,7 +45,7 @@ it('uses compiled quote eligibility in the standalone Hero without imposing a se
   const container = document.createElement('div'), root = createRoot(container); document.body.append(container);
   const render = StandardQuote.render as unknown as (args: object, context: object) => ReactNode;
   try {
-    await act(async () => root.render(<MemoryRouter>{render({}, {})}</MemoryRouter>));
+    await act(async () => root.render(<MemoryRouter>{render({}, { id: 'standard-quote', loaded: { catalog } })}</MemoryRouter>));
     const enter = async (id: string, value: string) => {
       await act(async () => {
         const input = container.querySelector<HTMLInputElement>(`input[name="home-${id}"]`)!;
@@ -58,7 +58,7 @@ it('uses compiled quote eligibility in the standalone Hero without imposing a se
     expect(container.querySelector<HTMLInputElement>('input[name="home-state-province"]')?.value).toBe('New York');
     await act(async () => [...container.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'See my quote')!.click());
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 650)); });
-    expect(container.textContent).toContain('Quote requested.');
-    expect(getPrototypeLibrary()).toBe(previous);
+    expect(document.querySelector('[role="dialog"]')?.textContent).toContain('How much does it cost?');
   } finally { await act(async () => root.unmount()); container.remove(); }
+  expect(getPrototypeLibrary()).toBe(previous);
 });

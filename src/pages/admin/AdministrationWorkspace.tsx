@@ -22,8 +22,8 @@ export default function AdministrationWorkspace({ previewData }: { previewData?:
   });
   const openMember = (member: Member, edit: boolean) => { setError(''); setEditing(edit); setForm({ username: member.username, displayName: member.displayName, groupId: member.groupId, email: member.email, password: '', masterAdmin: !!member.canManageAccounts }); setOpen(true); };
   const interactive = canManage && !previewData && !!import.meta.env.VITE_MOCK_PLATFORM_ENABLED;
-  if (!canManage) return <Workspace><WorkspaceHeader title="Account management" description="Manage access to the Administration Center." /><AccountTabs value="profile" /><Alert severity="info">Account management requires Portal Master Admin membership.</Alert></Workspace>;
-  return <Workspace><WorkspaceHeader title="Account management" description="Individual accounts, group membership, and access to the Administration Center." actions={interactive ? <Button variant="contained" onClick={() => { setError(''); setEditing(false); setForm(emptyForm); setOpen(true); }}>Add account</Button> : undefined} />
+  if (!canManage) return <Workspace><WorkspaceHeader title="Account management" /><AccountTabs value="profile" /><Alert severity="info">Account management requires Portal Master Admin membership.</Alert></Workspace>;
+  return <Workspace><WorkspaceHeader title="Account management" actions={interactive ? <Button variant="contained" onClick={() => { setError(''); setEditing(false); setForm(emptyForm); setOpen(true); }}>Add account</Button> : undefined} />
     <AccountTabs value="management" />
     {error && <Alert severity="error">{error}</Alert>}{notice && <Alert severity="success">{notice}</Alert>}
     <Alert severity="info">Portal Master Admins control account setup, profiles, group membership, and suspension. Caroline belongs to Portal Team and Portal Master Admin and remains the only portal editor.</Alert>

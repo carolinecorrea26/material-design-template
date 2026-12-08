@@ -5,6 +5,7 @@ import { freshStartSource } from '../../../domain/freshStartCatalog';
 import { canonicalContentKey, resolveContentReferences } from '../../../domain/contentReferences.mjs';
 import { resolveCompiledEffectiveSite } from '../../../domain/effectiveSite';
 import { humanize } from './libraryRecordColumns';
+import { pageDisplayNames } from '../../../domain/pageCatalog';
 
 export type ContentUsage = { pageKey?: string; location: string; component?: string; when?: string; channel: string };
 export type ContentRow = { key: string; name: string; defaultValue: unknown; value: unknown; configurable: boolean; status: string; uses: string[]; references: string[]; usages: ContentUsage[]; sourceFile?: string; overrideFile?: string };
@@ -87,5 +88,12 @@ export function contentRows(catalog: LibraryCatalog, siteKey: string, sourceOver
   }
   const excluded = new Set(source.contentInventory.exclusions.flatMap(group => group.keys).map(owner));
   const pageIds = Object.values(source.pages).sort((a, b) => a.position - b.position).map(page => page.consumerKey ?? page.page);
-  return [...rows.values()].filter(row => !excluded.has(row.key) && row.usages.length).map(row => ({ ...row, status: siteKey === 'all' ? 'Global default' : overrides.has(row.key) || JSON.stringify(row.defaultValue) !== JSON.stringify(row.value) ? 'Site override' : 'Inherited', uses: [...new Set(row.uses)].sort(), references: [...new Set(row.references)].sort() })).map(row => presentContent(row, pageIds)).sort((a, b) => a.order - b.order || (a.area === 'Shared' ? a.key.split('.')[0].localeCompare(b.key.split('.')[0]) || a.name.localeCompare(b.name) : a.priority - b.priority));
+  const pageNames = pageDisplayNames(data);
+  return [...rows.values()].filter(row => !excluded.has(row.key) && row.usages.length).map(row => ({
+    ...row,
+    status: siteKey === 'all' ? 'Global default' : overrides.has(row.key) || JSON.stringify(row.defaultValue) !== JSON.stringify(row.value) ? 'Site override' : 'Inherited',
+    uses: [...new Set(row.uses)].sort(),
+    references: [...new Set(row.references)].sort(),
+    usages: [...new Map(row.usages.map(usage => [JSON.stringify([usage.pageKey, usage.location, usage.component, usage.when, usage.channel]), usage])).values()],
+  })).map(row => presentContent(row, pageIds, pageNames)).sort((a, b) => a.order - b.order || (a.area === 'Shared' ? a.key.split('.')[0].localeCompare(b.key.split('.')[0]) || a.name.localeCompare(b.name) : a.priority - b.priority));
 }

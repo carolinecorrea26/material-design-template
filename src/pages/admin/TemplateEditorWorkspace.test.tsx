@@ -54,7 +54,7 @@ const clickLink = async (host: HTMLElement, name: string) => {
   return link!;
 };
 
-it('shows the branded loader until editor data is ready and retains the current view during a refresh', async () => {
+it('shows the loading indicator until editor data is ready and retains the current view during a refresh', async () => {
   const initial = Promise.withResolvers<TemplateEditorData>();
   const refresh = Promise.withResolvers<TemplateEditorData>();
   vi.mocked(openTemplateEditor).mockReturnValueOnce(initial.promise).mockReturnValueOnce(refresh.promise);
@@ -66,7 +66,7 @@ it('shows the branded loader until editor data is ready and retains the current 
     await act(async () => root.render(editor()));
     expect(node.querySelector('h1')?.textContent).toBe('Template & Site Editor');
     expect(loadingLabels()).toEqual(['Loading Site map']);
-    expect(node.querySelector('[role="status"] img')?.getAttribute('src')).toBe('/logo.svg');
+    expect(node.querySelector('[role="status"] [role="progressbar"]')).not.toBeNull();
 
     await act(async () => initial.resolve(data));
     expect(loadingLabels()).toEqual([]);
@@ -87,6 +87,27 @@ it('shows the branded loader until editor data is ready and retains the current 
   }
 });
 
+it('shows effective support fields in contact order with their assignment scope', async () => {
+  vi.mocked(openTemplateEditor).mockResolvedValue(data);
+  const node = document.createElement('div');
+  document.body.append(node);
+  const root = createRoot(node);
+  try {
+    await act(async () => root.render(editor('?site=asce&map=identity/support')));
+    expect([...node.querySelectorAll('dt')].map(term => term.textContent)).toEqual([
+      'Address', 'Administrator phone', 'Applicant support phone', 'Email', 'Website', 'Phone hours',
+    ]);
+    const details = [...node.querySelectorAll('dd')];
+    expect(details[0].textContent).toContain('1200 E. Glen Avenue');
+    expect(details[0].textContent).toContain('Site assignment');
+    expect(details[1].textContent).toContain('(800) 650-2723');
+    expect(details[2].textContent).toContain('(888) 554-7255');
+  } finally {
+    await act(async () => root.unmount());
+    node.remove();
+  }
+});
+
 
 it('opens the Site map, reveals Contact settings after the preview, and retains the record across Sites', async () => {
   vi.mocked(openTemplateEditor).mockResolvedValue(data);
@@ -95,7 +116,7 @@ it('opens the Site map, reveals Contact settings after the preview, and retains 
   const root = createRoot(node);
   try {
     await act(async () => root.render(editor('?site=asce')));
-    expect(node.querySelector('[role="combobox"]')?.textContent).toBe('ASCE');
+    expect(node.querySelector<HTMLInputElement>('input[role="combobox"]')?.value).toBe('asce');
     expect(node.querySelector('h2')?.textContent).toBe('Site map');
     for (const title of ['Application journey', 'Products & eligibility', 'Site identity & support']) expect(node.textContent).toContain(title);
     expect(node.textContent).not.toContain('Your application details');
@@ -116,9 +137,9 @@ it('opens the Site map, reveals Contact settings after the preview, and retains 
     await clickLink(node, 'Contact page title');
     expect(node.querySelector('section[aria-label="Setting details"]')?.textContent).toContain('Inherited');
 
-    const select = node.querySelector('[role="combobox"]')!;
-    await act(async () => select.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 })));
-    const option = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(entry => entry.textContent === 'AMA-GI')!;
+    await act(async () => node.querySelector<HTMLButtonElement>('button[aria-label="Open"]')!.click());
+    const option = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(entry => entry.textContent === 'amagi')!;
+    expect(option.closest('ul')?.previousElementSibling?.textContent).toBe('AMA');
     await act(async () => option.click());
     expect(node.querySelector('h2')?.textContent).toBe('Contact page title');
     expect(node.querySelector('section[aria-label="Setting details"]')?.textContent).toContain('Overridden');

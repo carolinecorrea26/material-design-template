@@ -207,7 +207,7 @@ export const componentsData: ComponentRow[] = [
     name: "SelectionGroup",
     category: "forms",
     description:
-      "Full-width bordered clickable row for checkbox/radio/icon-toggle options.",
+      "Full-width bordered row for the application's checkbox and radio controls.",
     sourcePath: "src/components/forms/SelectionGroup.tsx",
     usedIn: "FieldRenderer (radio/checkbox)",
     storybookId: "forms-selectiongroup--checkbox-row-unselected",

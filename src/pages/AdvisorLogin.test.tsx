@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import meta from '../components/layout/AdvisorPages.stories';
 import { getPrototypeLibrary } from '../domain/prototypeLibrary';
+import { fieldInputType } from './admin/library/fieldCatalogRows';
 
 const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
 let container: HTMLDivElement, root: Root;
@@ -29,7 +30,10 @@ const fields = () => [...container.querySelectorAll<HTMLInputElement>('input')].
 it('uses configured mode labels and changes only the active branch of fields', async () => {
   await render('start');
   expect(fields()).toEqual(['advisor-email', 'advisor-phone', 'advisor-code']);
-  const modes = getPrototypeLibrary()!.site.configuration.pages.find(page => page.key === 'advisor-login')!.fields.find(field => field.key === 'advisor-flow-type')!.definition.options!;
+  const modeField = getPrototypeLibrary()!.site.configuration.pages.find(page => page.key === 'advisor-login')!.fields.find(field => field.key === 'advisor-flow-type')!.definition;
+  const modes = modeField.options!;
+  expect(fieldInputType(modeField)).toBe('Tabs');
+  expect(container.querySelector('[role="radiogroup"]')).toBeNull();
   const tabs = [...container.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   expect(tabs.map(tab => tab.textContent)).toEqual(modes.map(mode => mode.label));
   expect(container.querySelectorAll('.MuiInputLabel-root')).toHaveLength(3);

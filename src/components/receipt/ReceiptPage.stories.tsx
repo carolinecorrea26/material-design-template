@@ -5,7 +5,7 @@ import ApplicationPageExample, { type ApplicationPageScenario } from '../../../.
 import { readSharedCatalog, type SharedCatalog } from '../../persistence/sharedCatalog';
 import type { QdDecisionResult } from '../../utils/coverageDecisions';
 const meta = { id: 'pages-receipt-whole-page', title: 'Components/Pages/Receipt/Whole page', component: Receipt,
- loaders: [async () => ({ catalog: await readSharedCatalog() })], parameters: { catalog: { pages: { Received: 'receipt' } }, layout: 'fullscreen', docs: { description: { component: configuredComponent('ReceiptDecisions').description } } },
+ loaders: [async () => ({ catalog: await readSharedCatalog() })], parameters: { catalog: { pages: { Received: 'receipt' } }, pageBody: true, layout: 'fullscreen', docs: { description: { component: configuredComponent('ReceiptDecisions').description } } },
 } satisfies Meta<typeof Receipt>;
 export default meta;
 const base = { 'payment-information-opt-in': 'yes', membership: 'yes', gender: 'female', smoker: 'no', 'state-province': 'PA', 'zip-postal-code': '19103', 'first-name': 'Jordan', 'last-name': 'Rivera', 'birth-date': '1990-01-15', 'mock-submission-id': 'APP-EXAMPLE-1234', coverageSelections: ['li-10yr'], productApplicants: { 'li-10yr': ['member'] }, coverageAmounts: { 'li-10yr:member': 100000 }, 'payment-method:li-10yr': 'bank-account', 'payment-frequency:li-10yr': 'monthly' };

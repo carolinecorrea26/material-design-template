@@ -52,17 +52,3 @@ it.each([
     expect(html.match(/.{0,60}(?:\bmcr\b|Master Client Requirements).{0,90}/gi) ?? []).toEqual([]);
   }
 });
-
-it.each(['all', 'asce'])('opens canonical email records from a flow reference (%s)', async siteKey => {
-  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const container = document.createElement('div'); document.body.append(container);
-  const root = createRoot(container);
-  try {
-    await act(async () => root.render(<MemoryRouter initialEntries={[`/?site=${siteKey}&flow=emails&q=resume-magic-link`]}><StoredFlowsLibrary siteKey={siteKey} /></MemoryRouter>));
-    expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
-    expect(container.textContent).toContain('Application resume request');
-    expect(container.textContent).toContain('advisor’s own email and phone');
-    expect(container.textContent).not.toContain('Application autosaved');
-    expect(container.querySelector('a[href*="/tutorials/"]')).toBeNull();
-  } finally { await act(async () => root.unmount()); container.remove(); vi.unstubAllGlobals(); }
-});

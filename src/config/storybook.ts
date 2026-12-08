@@ -1,3 +1,5 @@
+import { standaloneStorybookUrl } from './standaloneStorybook';
+
 const DEFAULT_STORYBOOK_URL = "http://localhost:6006";
 
 export const storybookBaseUrl = (
@@ -5,6 +7,7 @@ export const storybookBaseUrl = (
 ).replace(/\/+$/, "");
 
 export function getStorybookUrl(route = ""): string {
+  if (import.meta.env.VITE_STANDALONE_HTML) return standaloneStorybookUrl(window.location.href, route);
   if (!route) return storybookBaseUrl;
   return `${storybookBaseUrl}/${route.replace(/^\/+/, "")}`;
 }

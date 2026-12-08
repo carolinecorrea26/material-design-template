@@ -17,7 +17,7 @@ const meta = {
 export default meta;
 
 export const InfoBoxInlineCollapse: StoryObj = {
-  name: "QuickDecisionInfoBox (inline collapsible banner)",
+  name: "Expandable banner",
   render: () => (
     <Box sx={{ maxWidth: 640 }}>
       <QuickDecisionInfoBox />
@@ -34,7 +34,7 @@ export const InfoBoxInlineCollapse: StoryObj = {
 };
 
 export const DrawerExplainerContent: StoryObj = {
-  name: "QuickDecisionDrawerContent (full explainer body)",
+  name: "Drawer content",
   render: () => (
     <Box sx={{ maxWidth: 420 }}>
       <QuickDecisionDrawerContent />

@@ -7,6 +7,7 @@ import { buildContent } from '../content';
 import SiteSupport from '../components/layout/SiteSupport';
 import ClientHelpBanner from '../components/layout/ClientHelpBanner';
 import AppFooter from '../components/layout/AppFooter';
+import AssociationContactDetails from '../components/layout/AssociationContactDetails';
 import { readMockEmailPreviews } from '../utils/mockEmail';
 import { rememberSavedApplication } from '../services/applicantSaveService';
 import { emailTemplateRows } from '../components/docs/emailTemplateRows';
@@ -49,6 +50,13 @@ it('projects the separate ASCE applicant and administrator phone numbers', () =>
   }
   const footer = new DOMParser().parseFromString(renderToStaticMarkup(<AppFooter client={client} />), 'text/html');
   expect(footer.querySelector('a[href="tel:8006502723"]')?.textContent).toBe('(800) 650-2723');
+  const menu = new DOMParser().parseFromString(renderToStaticMarkup(<AssociationContactDetails client={client} />), 'text/html');
+  for (const [block, phone] of [[footer, '8006502723'], [menu, '8885547255']] as const) {
+    expect(block.body.textContent).toMatch(/American Society of Civil Engineers.*1200 E\. Glen Avenue.*Peoria Heights/s);
+    expect([...block.querySelectorAll('a[href^="tel:"], a[href^="mailto:"], a[href="https://asceinsurance.com"]')].map(link => link.getAttribute('href'))).toEqual([
+      `tel:${phone}`, 'mailto:customerservice@asceinsurance.com', 'https://asceinsurance.com',
+    ]);
+  }
 });
 it('keeps email-only hiding separate from required site support and respects captured overrides', () => {
   window.history.replaceState(null, '', '/?site=asce');

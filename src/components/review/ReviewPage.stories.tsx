@@ -2,7 +2,8 @@ import { useState, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import Review from '../../pages/Review';
 import ApplicationPageExample, { type ApplicationPageScenario } from '../../../.storybook/applicationPageExample';
-import { ApplicationSessionContext } from '../../app/ApplicationSessionContext';
+import { ApplicationSessionProvider } from '../../app/ApplicationSessionContext';
+import { createMemoryApplicationSessionStore } from '../../app/applicationSessionStorage';
 import { readSharedCatalog, type SharedCatalog } from '../../persistence/sharedCatalog';
 
 type ReviewScenario = ApplicationPageScenario & { advisor?: boolean; submitted?: boolean };
@@ -34,23 +35,31 @@ const scenarios = {
 
 /** Explicit local workflow state so one scenario cannot lock or alter another. */
 function LocalReviewSession({ scenario, children }: { scenario: ReviewScenario; children: ReactNode }) {
-  const [reviewSubmitted, setSubmitted] = useState(scenario.submitted ?? false);
-  const [advisorApplicantFlow, setAdvisorApplicantFlow] = useState(scenario.advisor ?? false);
-  return <ApplicationSessionContext.Provider value={{ reviewSubmitted, advisorApplicantFlow, markReviewSubmitted: () => setSubmitted(true), setAdvisorApplicantFlow, resetApplicationSession: () => { setSubmitted(false); setAdvisorApplicantFlow(false); } }}>{children}</ApplicationSessionContext.Provider>;
+  const [store] = useState(() => {
+    const store = createMemoryApplicationSessionStore();
+    store.writeReviewSubmitted(scenario.submitted ?? false);
+    store.writeAdvisorApplicantFlow(scenario.advisor ?? false);
+    return store;
+  });
+  return <ApplicationSessionProvider store={store}>{children}</ApplicationSessionProvider>;
 }
 const meta = {
   id: "pages-review-whole-page",
   title: "Components/Pages/Review/Whole page", component: Review,
   loaders: [async () => ({ catalog: await readSharedCatalog() })],
   parameters: {
-    layout: 'fullscreen', review: {
+    pageBody: true, layout: 'fullscreen', review: {
       scope: 'page-composition', focus: 'Review document placement/edit routing, saved legal wording and notice order, independent adult acknowledgements, validation and advisor/submitted states. Shared surfaces and controls retain their own examples.',
       references: [{ label: 'Shared application frame', storyId: 'application-patterns-application-page-template--standard-form-page' }, { label: 'Document preview', storyId: 'content-applicationdocumentpreview--with-edit-buttons' }, { label: 'Statement placement', storyId: 'forms-review-statement--before-consent-notice' }, { label: 'Disclosure surface', storyId: 'forms-legal-review-section--default' }],
     },
   },
 } satisfies Meta<typeof Review>;
 export default meta;
-const example = (scenario: ReviewScenario): StoryObj<typeof meta> => ({ render: (_args, context) => <LocalReviewSession key={context.id} scenario={{ ...scenario, estimatedRates: true }}><ApplicationPageExample catalog={context.loaded.catalog as SharedCatalog} scenario={{ ...scenario, estimatedRates: true }}><Review /></ApplicationPageExample></LocalReviewSession> });
+const example = (scenario: ReviewScenario): StoryObj<typeof meta> => ({ render: (_args, context) =>
+  <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={{ ...scenario, estimatedRates: true }}>
+    <LocalReviewSession scenario={scenario}><Review /></LocalReviewSession>
+  </ApplicationPageExample>,
+});
 export const Empty = example(scenarios.empty);
 export const RestoredConsent = example(scenarios.accepted);
 export const MemberAndSpouse = example(scenarios.spouse);

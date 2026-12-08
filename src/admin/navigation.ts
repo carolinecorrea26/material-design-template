@@ -33,7 +33,7 @@ export const adminNavigation: AdminNavigationGroup[] = [
     { label: "Applications", path: "/admin-center/applications", icon: DescriptionRoundedIcon },
   ] },
   { label: "ADMIN", items: [
-    { label: "Account Management", path: "/admin-center/administration", icon: ManageAccountsRoundedIcon, masterAdminOnly: true },
+    { label: "Account management", path: "/admin-center/administration", icon: ManageAccountsRoundedIcon, masterAdminOnly: true },
     plannedWorkspace('tpa-admin', BusinessRoundedIcon),
     plannedWorkspace('customer-admin', GroupsRoundedIcon),
     { label: "Applicant Admin", path: "/admin-center/applicant-admin", icon: PersonSearchRoundedIcon },
@@ -58,9 +58,13 @@ export const adminNavigation: AdminNavigationGroup[] = [
     plannedWorkspace('contentsquare', TrackChangesRoundedIcon),
   ] },
 ];
-const libraryNavigation = ['Portal Library', 'Storybook', 'Tutorials', 'Applicant Admin', 'Site Builder'];
-export const visibleAdminNavigation = (database = false, admin = false, mock = false) => adminNavigation
+const sharedNavigation = new Set(['/admin-center/library', '/admin-center/tutorials', '/admin-center/applicant-admin', '/admin-center/site-builder']);
+export const isAdminNavigationSelected = (path: string, item: AdminNavigationItem) =>
+  !item.external && (path === item.path || item.path !== '/admin-center' && path.startsWith(`${item.path}/`));
+
+export const visibleAdminNavigation = (database = false, admin = false, siteWorkspaces = false) => adminNavigation
   .map(group => ({ ...group, items: group.items
-    .filter(item => libraryNavigation.includes(item.label) || (database || mock) && item.label === 'Sites' || database && (item.label === 'Applications' || admin && (item.masterAdminOnly || item.label === 'Template & Site Editor')))
+    .filter(item => item.external || sharedNavigation.has(item.path) || (database || siteWorkspaces) && item.path === '/admin-center/sites'
+      || database && (item.path === '/admin-center/applications' || admin && (item.masterAdminOnly || item.path === '/admin-center/template-editor')))
     .map(item => database && item.masterAdminOnly ? { ...item, label: 'Portal users' } : item) }))
   .filter(group => group.items.length > 0);

@@ -1,110 +1,53 @@
-import { useEffect, useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Typography } from "@mui/material";
-import AppShell from "./AppShell";
-import { getConfiguredPages, pageShellVariant } from "../../config/pages";
-import {
-  ApplicationFormContext,
-  type ApplicationFormValues,
-} from "../../app/ApplicationFormContext";
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import AppShell from './AppShell';
+import { getConfiguredPages, pageShellVariant } from '../../config/pages';
+import type { PageId } from '../../types';
+import ApplicationPageExample, { type ApplicationPageScenario } from '../../../.storybook/applicationPageExample';
+import { readSharedCatalog, type SharedCatalog } from '../../persistence/sharedCatalog';
+import Membership from '../../pages/Membership';
+import Home from '../../pages/Home';
+import AdvisorLogin from '../../pages/AdvisorLogin';
 
-/**
- * AppShell is the top-level layout composing AppHeader + AppBody +
- * AppFooter + the skip-link + CookieDialog + DevTools, selecting header/
- * footer chrome via `variant` — see the 5 variants documented on
- * AppShellVariant. It calls getActiveClient() internally (no client prop),
- * so every story here uses the real active client, same as AppHeader's
- * own stories. The cookie banner shows on first render unless
- * localStorage.cookieConsent is already "accepted" in this browser.
- */
 const meta = {
-  id: "layout-appshell",
-  title: "Components/Layout/Application shell",
+  id: 'layout-appshell',
+  title: 'Components/Layout/Application shell',
   component: AppShell,
-  parameters: { docs: { description: { component: "Controls which chrome elements AppLayout renders: - \"applicationForm\" Full chrome: header with hamburger menu + cart icon + progress bar, footer. Used for all application form pages. - \"homepage\" Marketing chrome: header with hamburger menu (no progress bar), footer. Used for the Home/Landing page. - \"advisorLogin\" | \"advisorSend\" Utility chrome: header with logo only, no menu, no progress bar. Used for advisor flow pages. - \"resumeEmailCode\" Utility chrome: header with logo only, no menu, no progress bar. Used for the resume magic-link / phone-code pages." } }, layout: "fullscreen" },
+  loaders: [async () => ({ catalog: await readSharedCatalog() })],
+  parameters: { docs: { description: { component: 'Shared header, footer and page notices around the application, Home and Advisor sign-in.' } }, layout: 'fullscreen', standalone: true },
 } satisfies Meta<typeof AppShell>;
 
 export default meta;
 
-function LocalFormProvider({ children }: { children: React.ReactNode }) {
-  const [values, setValues] = useState<ApplicationFormValues>({});
-  return (
-    <ApplicationFormContext.Provider
-      value={{
-        values,
-        setPageValues: (pageValues) =>
-          setValues((current) => ({ ...current, ...pageValues })),
-        resetValues: () => setValues({}),
-      }}
-    >
-      {children}
-    </ApplicationFormContext.Provider>
-  );
-}
-
-function useSetPathname(pathname: string) {
-  useEffect(() => {
-    window.history.pushState({}, "", pathname);
-  }, [pathname]);
+const scenario: ApplicationPageScenario = { capability: 'multipleTerms', description: 'The prototype shell and page with local answers.', values: {}, estimatedRates: true };
+function Shell({ pageId, children }: { pageId: PageId; children: React.ReactNode }) {
+  const page = getConfiguredPages().find(page => page.id === pageId)!;
+  // The canvas owns local answers. Session timeouts are reviewed with their own stories.
+  return <AppShell pageId={pageId} variant={pageShellVariant(page)} sessionActive={false}>{children}</AppShell>;
 }
 
 export const ApplicationFormVariant: StoryObj = {
-  render: () => {
-    function Demo() {
-      useSetPathname("/coverage");
-      return (
-        <AppShell variant={pageShellVariant(getConfiguredPages().find(page => page.id === "coverage")!)}>
-          <Typography variant="body2" color="text.secondary">
-            Form page content goes here.
-          </Typography>
-        </AppShell>
-      );
-    }
-    return (
-      <LocalFormProvider>
-        <Demo />
-      </LocalFormProvider>
-    );
-  },
+  parameters: { router: { initialEntries: ['/membership'] } },
+  render: (_args, context) => (
+    <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={scenario}>
+      <Shell pageId="membership"><Membership /></Shell>
+    </ApplicationPageExample>
+  ),
 };
 
 export const HomepageVariant: StoryObj = {
-  render: () => {
-    function Demo() {
-      useSetPathname("/");
-      return (
-        <AppShell variant={pageShellVariant(getConfiguredPages().find(page => page.id === "home")!)}>
-          <Typography variant="body2" color="text.secondary">
-            Homepage content goes here.
-          </Typography>
-        </AppShell>
-      );
-    }
-    return (
-      <LocalFormProvider>
-        <Demo />
-      </LocalFormProvider>
-    );
-  },
+  render: (_args, context) => (
+    <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={scenario}>
+      <Shell pageId="home"><Home /></Shell>
+    </ApplicationPageExample>
+  ),
 };
 
 export const AdvisorLoginVariant: StoryObj = {
-  name: 'variant="advisorLogin" (utility chrome — logo only)',
-  render: () => {
-    function Demo() {
-      useSetPathname("/advisor-login");
-      return (
-        <AppShell variant={pageShellVariant(getConfiguredPages().find(page => page.id === "advisor-login")!)}>
-          <Typography variant="body2" color="text.secondary">
-            Advisor login page content goes here.
-          </Typography>
-        </AppShell>
-      );
-    }
-    return (
-      <LocalFormProvider>
-        <Demo />
-      </LocalFormProvider>
-    );
-  },
+  name: 'Advisor sign-in layout',
+  parameters: { router: { initialEntries: ['/advisor-login'] } },
+  render: (_args, context) => (
+    <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={scenario}>
+      <Shell pageId="advisor-login"><AdvisorLogin /></Shell>
+    </ApplicationPageExample>
+  ),
 };

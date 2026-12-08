@@ -84,7 +84,7 @@ export default function MockAdminGate({ children }: { children: ReactNode }) {
     });
   };
   if (passkeyRecovery) return <Box sx={{ p: 3, maxWidth: 620, mx: "auto" }}><Paper variant="outlined" sx={{ p: 3 }}><Stack spacing={2}><Typography variant="h5">Save your recovery codes</Typography><Alert severity="warning">Save these one-use codes offline. They let you recover access if you lose your device.</Alert><Typography component="pre" sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{passkeyRecovery.join("\n")}</Typography><Button variant="contained" onClick={() => setPasskeyRecovery(null)}>I saved my recovery codes</Button></Stack></Paper></Box>;
-  if (status?.signInDisabled) return <AccountContext.Provider value={{ status, refresh, signOut: () => {}, changePassword: () => {} }}><Alert severity="info">Account sign-in is temporarily disabled while Admin Center and ASCE work is completed.</Alert>{children}</AccountContext.Provider>;
+  if (status?.signInDisabled) return <AccountContext.Provider value={{ status, refresh, signOut: () => {}, changePassword: () => {} }}><Alert severity="info">Local preview with sign-in disabled.</Alert>{children}</AccountContext.Provider>;
   if (status?.authenticated && !passwordForm) return <AccountContext.Provider value={{ status, refresh, signOut, changePassword: () => switchView("change") }}>{children}</AccountContext.Provider>;
   const needsEnrollment = status?.passwordAccepted && (status.enrollmentNeeded || status.recoveryRequired);
   const canVerify = status?.passwordAccepted && !status.mfaVerified && (!needsEnrollment || enrollment) && (status.totpEnrolled !== false || enrollment || recovering);

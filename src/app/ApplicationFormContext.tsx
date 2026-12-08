@@ -118,9 +118,11 @@ function loadStoredValues(): ApplicationFormValues {
   // reload. They pass ?autofill=<pageId> so that, once the app has booted
   // with the right client active, dummy data can be generated here — after
   // getActiveClient() reflects the new client, but before the first render.
-  const autofillPageId = new URLSearchParams(window.location.search).get(
-    AUTOFILL_QUERY_PARAM,
-  ) as PageId | null;
+  const url = new URL(window.location.href);
+  const route = import.meta.env.VITE_STANDALONE_HTML && url.hash.startsWith('#/')
+    ? new URL(url.hash.slice(1), 'https://prototype.invalid') : null;
+  const routeAutofill = route?.searchParams.get(AUTOFILL_QUERY_PARAM);
+  const autofillPageId = (routeAutofill ?? url.searchParams.get(AUTOFILL_QUERY_PARAM)) as PageId | null;
 
   if (autofillPageId) {
     parsedValues = {
@@ -129,9 +131,14 @@ function loadStoredValues(): ApplicationFormValues {
     };
     window.sessionStorage.setItem(storageKey, JSON.stringify(parsedValues));
 
-    const url = new URL(window.location.href);
-    url.searchParams.delete(AUTOFILL_QUERY_PARAM);
-    window.history.replaceState({}, "", url.toString());
+    if (route && routeAutofill) {
+      route.searchParams.delete(AUTOFILL_QUERY_PARAM);
+      url.hash = route.pathname + route.search + route.hash;
+      window.history.replaceState(window.history.state, "", url);
+    } else if (url.protocol !== 'file:') {
+      url.searchParams.delete(AUTOFILL_QUERY_PARAM);
+      window.history.replaceState(window.history.state, "", url);
+    }
   }
 
   return Object.keys(parsedValues).length > 0

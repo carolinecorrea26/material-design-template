@@ -5533,7 +5533,7 @@
         "definition": {
           "id": "tpaVerification",
           "title": "TPA Member Verification Flow",
-          "intro": "Global TPA workflow after Eligibility saves. Effective Site assignments supply integration mode, lookup fields and address requirements; they do not duplicate the graph. Verification and saved approval/portfolio outcomes are distinct. Fictional lookup records, identity questions and Text/Call outcomes simulate provider behavior; no live service or TPA approval executes."
+          "intro": "After Eligibility is saved, use the Site’s configured lookup and verification method. Record verification, approval and existing coverage separately."
         },
         "position": 5,
         "displayId": 98412108367981,
@@ -6153,7 +6153,7 @@
           "id": "advisor-receipt",
           "kind": "page",
           "label": "Receipt",
-          "description": "All required signatures complete submission and open Receipt. No separate portal submission action. Prototype final image click simulates this boundary without creating signing evidence.",
+          "description": "All required signatures complete submission and open Receipt.",
           "pageId": "receipt",
           "emailTemplateKeys": [
             "receipt",
@@ -6188,7 +6188,7 @@
           "id": "advisor-pending-applicant",
           "kind": "external",
           "label": "Applicant pending notification",
-          "description": "Reminder opens Resume; secure access remains required. Schedule and production delivery belong to the shared notification rules, not a live prototype batch.",
+          "description": "The reminder opens Resume, where secure access is required. The shared notification rules define the schedule.",
           "emailTemplateKeys": [
             "pending-reminder"
           ]
@@ -6404,7 +6404,7 @@
           "kind": "summary",
           "pageGroupId": "health",
           "label": "Health Routing",
-          "description": "Run only the configured SI, TELE, QD, DI SUPP and CIR questionnaires for participating applicants and selected products. No applicable health page continues directly to the next participating Payment or signing step. External QD uses the shared prototype image handoff; no live underwriting service is connected.",
+          "description": "Show the configured questionnaires for participating applicants and selected products. Continue to the next participating Payment or signing step when no questionnaire applies.",
           "flowIds": [
             "autosave"
           ]
@@ -6442,7 +6442,7 @@
           "kind": "page",
           "pageId": "docusign",
           "label": "E-Sign",
-          "description": "The member and any applying spouse complete the required electronic signatures; children do not sign. All required signatures complete submission and open Receipt. Unfinished signing can return through Resume. The prototype image sequence simulates completion and does not generate signing evidence.",
+          "description": "The member and any applying spouse complete the required electronic signatures. All required signatures complete submission and open Receipt. Unfinished signing can continue through Resume.",
           "flowIds": [
             "resume",
             "autosave"
@@ -6465,7 +6465,7 @@
           "kind": "page",
           "pageId": "receipt",
           "label": "Receipt",
-          "description": "Show the submission reference, coverage decisions, active document actions and configured next steps. The configured Receipt email follows submission. Submitted applications cannot be restored through Resume; document downloads remain explicit prototype placeholders.",
+          "description": "Show the submission reference, coverage decisions, available documents and next steps. Send the configured Receipt email after submission. Resume is available for applications in progress.",
           "emailTemplateKeys": [
             "receipt"
           ]
@@ -6557,7 +6557,7 @@
           "id": "autosave-outcome-decision",
           "kind": "decision",
           "label": "Save outcome?",
-          "description": "Separate confirmed saving, session expiry, service-signaled technical failure and an unsignaled local simulated failure."
+          "description": "Handle confirmed saves, session expiry, technical errors and save failures without a service signal."
         },
         "position": 4,
         "flowKey": "global:*.autosave",
@@ -6670,7 +6670,7 @@
           "id": "quote-calculate-estimates",
           "kind": "action",
           "label": "Calculate Estimates",
-          "description": "Reveal eligible assigned products and fictional estimates using the shared product/applicant policies. Show loading while calculating and recalculate after selection or amount changes. An empty eligible product set cannot continue to Apply.",
+          "description": "Show eligible products and estimated premiums. Indicate that calculation is in progress and recalculate after selections or amounts change. Apply is available when eligible products are shown.",
           "componentKey": "component-quote-calculator"
         },
         "position": 2,
@@ -6758,7 +6758,7 @@
           "id": "tpa-eligibility-lookup",
           "kind": "external",
           "label": "TPA Eligibility Lookup",
-          "description": "Look up exactly the configured applicant fields and return existing-member and active-coverage facts. Effective Site configuration supplies lookup fields and fictional prototype records; no live lookup executes.",
+          "description": "Use the applicant fields configured for the Site to look up membership and active coverage.",
           "configurationPaths": [
             "tpaIntegration.lookupFields"
           ]
@@ -6806,7 +6806,7 @@
           "id": "tpa-method-decision",
           "kind": "decision",
           "label": "Choose Verification Method",
-          "description": "Choose a configured verification method or skip. The prototype simulates Text/Call outcomes and security questions; it does not deliver an identity-verification code.",
+          "description": "Choose a configured verification method or skip.",
           "componentKey": "component-member-verification"
         },
         "position": 11,
@@ -6822,7 +6822,7 @@
           "id": "tpa-security-questions",
           "kind": "action",
           "label": "LexisNexis Security Questions",
-          "description": "Answer the configured fictional identity questions. The prototype failure answer produces unsuccessful verification; no live identity provider is connected.",
+          "description": "Answer the configured identity questions.",
           "componentKey": "component-member-verification"
         },
         "position": 12,
@@ -6853,7 +6853,7 @@
           "id": "tpa-verified-outcome",
           "kind": "end",
           "label": "Regular Application \u2014 Portfolio Enabled",
-          "description": "Save verified=true and portfolio=true and the configured auto-approval outcome for downstream processing. Continue to Coverage. This is a saved policy outcome; the prototype performs no real TPA approval."
+          "description": "Record successful verification, existing coverage and the configured approval outcome. Continue to Coverage."
         },
         "position": 14,
         "flowKey": "global:*.tpaVerification",
@@ -6989,7 +6989,7 @@
         "definition": {
           "id": "autosave-local-failure",
           "kind": "action",
-          "label": "Local simulated save failure",
+          "label": "Save failure without a service signal",
           "description": "A rejected local save without a service incident retains the current form, shared technical-error wording and current answers. Retry uses the same validation/save path; do not introduce a new redirect or a specialized autosave alert."
         }
       },
@@ -9044,7 +9044,7 @@
           "library": {
             "id": "advisor-sent-advisor",
             "flow": "Advisor",
-            "title": "Application sent [advisor]",
+            "title": "Application sent",
             "description": "Notifies the advisor that an application has been sent to the applicant for signature.",
             "whenSent": "Sent when the advisor confirms the \u201cSend to applicant\u201d dialog (the advisor Send Confirmation page is reached).",
             "notes": "\u2014"
@@ -9066,7 +9066,7 @@
           "library": {
             "id": "advisor-sent-applicant",
             "flow": "Advisor",
-            "title": "Application sent [applicant]",
+            "title": "Application sent",
             "description": "Lets the applicant know their advisor has prepared their application and it's ready to complete and sign.",
             "whenSent": "Sent when the advisor confirms the \u201cSend to applicant\u201d dialog (the advisor Send Confirmation page is reached).",
             "notes": "Sent to the applicant, not the advisor \u2014 modeled on the Application autosaved email, with the shared administrator contact support section. Technical support appears on pages only."
@@ -9087,7 +9087,7 @@
           "library": {
             "id": "advisor-pending-advisor",
             "flow": "Advisor",
-            "title": "Application pending [advisor]",
+            "title": "Application pending",
             "description": "Reminds the advisor that an application is still awaiting the applicant's signature.",
             "whenSent": "Sent on days 3, 5, 7, and 9 while the advisor-prepared application remains incomplete and has not been successfully submitted.",
             "notes": "\u2014"
@@ -9108,7 +9108,7 @@
           "library": {
             "id": "advisor-edit-advisor",
             "flow": "Advisor",
-            "title": "Application edit request [advisor]",
+            "title": "Application edit request",
             "description": "Notifies the advisor that the applicant requested an edit to the application.",
             "whenSent": "Sent when the applicant confirms Send in the optional Request edit dialog. The following confirmation page acknowledges the request.",
             "notes": "\u2014"
@@ -9129,7 +9129,7 @@
           "library": {
             "id": "advisor-submitted-advisor",
             "flow": "Advisor",
-            "title": "Application submitted [advisor]",
+            "title": "Application submitted",
             "description": "Notifies the advisor that the applicant's application was submitted.",
             "whenSent": "Sent after all required signatures complete and the application is successfully submitted.",
             "notes": "\u2014"
@@ -9150,10 +9150,10 @@
           "library": {
             "id": "advisor-deleted-advisor",
             "flow": "Advisor",
-            "title": "Application deleted [advisor]",
+            "title": "Application deleted",
             "description": "Notifies the saved advisor that the incomplete application has expired, been deleted and can no longer be resumed.",
             "whenSent": "Sent when an incomplete advisor-prepared application expires and is deleted, ten days after its initial save. Sending, edits and recovery do not extend that deadline.",
-            "notes": "Uses the shared email renderer and canonical JSON content."
+            "notes": "—"
           },
           "recipient": "Advisor"
         },
@@ -9170,10 +9170,10 @@
           "library": {
             "id": "advisor-deleted-applicant",
             "flow": "Advisor",
-            "title": "Application deleted [applicant]",
+            "title": "Application deleted",
             "description": "Notifies the applicant that the advisor-prepared application was deleted and directs them to their advisor, without an Apply button.",
             "whenSent": "Sent when an incomplete advisor-prepared application expires and is deleted, ten days after its initial save. Sending, edits and recovery do not extend that deadline.",
-            "notes": "Uses the shared email renderer and canonical JSON content."
+            "notes": "—"
           },
           "recipient": "Applicant"
         },

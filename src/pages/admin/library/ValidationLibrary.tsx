@@ -1,16 +1,14 @@
-import { Stack, Tab, Tabs, Typography } from "@mui/material";
+import { Stack, Tab, Tabs } from "@mui/material";
 import { useSearchParams } from "react-router-dom";
 import BrowseTable from "../../../components/docs/BrowseTable";
-import { getSiteDetailsPageLabel } from "../../../config/resolvers/resolveClientPages";
-import { errorMessages } from "../../../content/docs/errorMessages";
+import { pageDisplayNames } from "../../../domain/pageCatalog";
 import { fieldValidationChecks } from "../../../utils/fieldValidation";
-import type { PageId } from "../../../types";
 import LibraryLink from "./LibraryLink";
 import { useLibraryCatalog } from "./LibraryCatalogContext";
 import { storedFieldRows, storedFieldVisibility, storedLibraryRows } from "./storedLibraryModel";
 import { fieldSurfaceRows, type FieldSurfaceRow } from "./fieldSurfaceRows";
 import RecoveryStatesLibrary from "./RecoveryStatesLibrary";
-import { requirementPageValidations, requirementValidationMessage } from '../../../domain/requirementValidations';
+import { requirementPageValidations, requirementValidation, requirementValidationMessage } from '../../../domain/requirementValidations';
 
 type ValidationRow = { id: string; page: string; field: string | null; label: string; level: string; rule: string; message: string; when: string; required: boolean | null };
 export function requirementsFieldValidationRows(usages: FieldSurfaceRow[]): ValidationRow[] {
@@ -52,35 +50,30 @@ export default function ValidationLibrary({ siteKey }: { siteKey: string }) {
     level: "Field", rule: check.rule, message: check.message, when: usageConditions.get(`${placement.page}:${field.key}`) ?? storedFieldVisibility(catalog, field, fields), required: !!field.definition.required,
   }))));
   rows.push(...requirementsFieldValidationRows(usages));
-  const authoredPageRows = pages.flatMap(page => requirementPageValidations(page).map(definition => ({
-    id: `requirements:page:${page}:${definition.id}`, page, field: null, label: 'Page', level: 'Page',
-    rule: definition.name, message: definition.message ? requirementValidationMessage(definition.id) : "Determined by the effective product policy.", when: definition.statement, required: null,
+  const summary = requirementValidation('form-validation-summary');
+  const pageChecks = [
+    { page: 'global', definition: summary },
+    ...pages.flatMap(page => requirementPageValidations(page).filter(definition => definition.id !== summary.id).map(definition => ({ page, definition }))),
+  ];
+  rows.push(...pageChecks.map(({ page, definition }) => ({
+    id: `${page}:${definition.id}`, page, field: null, label: 'Page', level: 'Page',
+    rule: definition.name, message: definition.message ? requirementValidationMessage(definition.id) : 'Determined by the effective product policy.', when: definition.statement, required: null,
   })));
-  rows.push(...authoredPageRows);
-  const authoredPages = new Set(authoredPageRows.map(row => row.page));
-  for (const [index, entry] of errorMessages.entries()) {
-    if (entry.level === "Page" && !authoredPages.has(entry.page) && (entry.page === "global" || pages.includes(entry.page))) rows.push({ id: `page-validation:${index}`, page: entry.page, field: null, label: "Page", level: "Page", rule: entry.trigger, message: entry.message, when: entry.trigger, required: null });
-  }
-  for (const [page, rule, message] of [
-    ['beneficiary', 'Individual beneficiary shares must be positive and total no more than 100% for each designation.', 'Enter valid shares totaling at most 100% for {designation} beneficiaries.'],
-    ['payment', 'A shared payment method must be available for every selected product.', 'Choose a payment method available for all products.'],
-    ['payment', 'A shared payment frequency must be available for every selected product.', 'Choose a payment frequency available for all products.'],
-    ['payment', 'Payment authorization must match the current application selections before submission.', 'Authorize payment for your current selections before submitting.'],
-    ['review', 'Applicant type must resolve the applicable consent before continuing.', 'A valid applicant type is required to select the applicable consent.'],
-  ]) {
-    if (pages.includes(page)) rows.push({ id: `cross-field:${page}:${rule}`, page, field: null, label: 'Page', level: 'Page', rule, message, when: rule, required: null });
-  }
-  rows.sort((a, b) => (a.page === "global" ? -1 : pages.indexOf(a.page)) - (b.page === "global" ? -1 : pages.indexOf(b.page)));
-  const pageLabel = (page: string) => page === "global" ? "All pages" : getSiteDetailsPageLabel(page as PageId);
+  rows.sort((a, b) => (a.page === 'global' ? -1 : pages.indexOf(a.page)) - (b.page === 'global' ? -1 : pages.indexOf(b.page)));
+  const names = pageDisplayNames(catalog.data);
+  const pageLabel = (page: string) => page === 'global' ? 'Application forms' : names.get(page) ?? page;
   return <Stack spacing={2}>
-    <Tabs value={view} aria-label="Validation types" variant="scrollable" scrollButtons="auto" onChange={(_, next: string) => setSearch({ site: siteKey, view: next })}><Tab value="pages" label="Page errors" /><Tab value="fields" label="Field errors" /><Tab value="states" label="States" /></Tabs>
+    <Tabs value={view} aria-label="Validation types" variant="scrollable" scrollButtons="auto" onChange={(_, next: string) => setSearch({ site: siteKey, view: next })}><Tab value="pages" label="Page errors" /><Tab value="fields" label="Field errors" /><Tab value="states" label="Recovery states" /></Tabs>
     {view === 'states' ? <RecoveryStatesLibrary /> : <>
-    <Typography variant="body2" color="text.secondary">Field checks use the same validation definitions as the form. Page rules include their trigger and displayed error message.</Typography>
     <BrowseTable label="Validation" tableName="validation" hiddenColumns={["displayId"]} rows={rows.filter(row => row.level === (view === 'fields' ? 'Field' : 'Page'))} rowKey={row => row.id} columns={[
-      { id: "pages", label: "Page", width: 180, value: row => row.page, filter: true, render: row => row.page === "global" ? "All pages" : <LibraryLink domain="pages" filters={{ q: row.page }}>{pageLabel(row.page)}</LibraryLink> },
-      { id: "field", label: "Field", width: 240, value: row => `${row.label} ${row.field ?? ""}`, render: row => row.field ? <><LibraryLink domain="fields" filters={{ pages: row.page, q: row.field }}>{row.label}</LibraryLink><Typography variant="caption" display="block" color="text.secondary">{row.field}</Typography></> : "Whole page" },
-      { id: "level", label: "Applies to", width: 120, value: row => row.level, filter: true, tag: true },
-      { id: "required", label: "Required", width: 110, value: row => row.required === null ? "—" : row.required ? "Yes" : "No", filter: true, tag: true },
+      { id: 'pages', label: 'Page', width: 180, value: row => pageLabel(row.page), filter: true,
+        filterValues: row => [row.page], filterOptionLabel: pageLabel,
+        render: row => row.page === 'global' ? pageLabel(row.page) : <LibraryLink domain="pages" filters={{ q: row.page }}>{pageLabel(row.page)}</LibraryLink> },
+      ...(view === 'fields' ? [
+        { id: 'field', label: 'Field', width: 240, value: (row: ValidationRow) => `${row.label} ${row.field ?? ''}`,
+          render: (row: ValidationRow) => <LibraryLink domain="fields" filters={{ pages: row.page, q: row.field ?? '' }}>{row.label}</LibraryLink> },
+        { id: 'required', label: 'Required', width: 110, value: (row: ValidationRow) => row.required ? 'Yes' : 'No', filter: true, tag: true },
+      ] : []),
       { id: "rule", label: "Validation rule", width: 300, value: row => row.rule },
       { id: "message", label: "Error message", width: 340, value: row => row.message },
       { id: "when", label: "When it applies", width: 320, value: row => row.when },

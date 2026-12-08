@@ -23,7 +23,7 @@ const meta = {
   id: "pages-payment-whole-page",
   title: "Components/Pages/Payment/Whole page", component: Payment,
   loaders: [async () => ({ catalog: await readSharedCatalog() })],
-  parameters: { layout: 'fullscreen', review: { scope: 'page-composition', focus: 'Review optional collection, restored product elections, shared payment controls, banking visibility, cost placement and help. Payment collects details and continues through the normal form navigation; no payment service is called.', references: [
+  parameters: { pageBody: true, layout: 'fullscreen', review: { scope: 'page-composition', focus: 'Review optional collection, restored product elections, shared payment controls, banking visibility, cost placement and help. Payment collects details and continues through the normal form navigation; no payment service is called.', references: [
     { label: 'Application frame', storyId: 'application-patterns-application-page-template--standard-form-page' },
     { label: 'Shared payment choices', storyId: 'forms-shared-payment-controls--shared-method-and-frequency' },
   ] } },

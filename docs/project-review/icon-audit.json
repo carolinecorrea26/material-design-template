@@ -2,7 +2,7 @@
   "scope": "All explicit MUI icon imports under src and .storybook, separated by applicant, admin, development/reference and examples/tests. Import references are source evidence, not exhaustive runtime reachability. MUI internal default glyphs are owned by their controls.",
   "summary": {
     "applicantIcons": 50,
-    "allImportedIcons": 105,
+    "allImportedIcons": 104,
     "unusedImports": 0
   },
   "icons": [
@@ -13,13 +13,6 @@
           "icon": "AccessTimeRounded",
           "file": "src/components/feedback/recoveryIcons.ts",
           "line": 2,
-          "scope": "applicant",
-          "used": true
-        },
-        {
-          "icon": "AccessTimeRounded",
-          "file": "src/components/layout/AppFooter.tsx",
-          "line": 6,
           "scope": "applicant",
           "used": true
         },
@@ -93,7 +86,7 @@
         {
           "icon": "AddCircleOutlineRounded",
           "file": "src/components/forms/DynamicList.tsx",
-          "line": 4,
+          "line": 5,
           "scope": "applicant",
           "used": true
         },
@@ -769,13 +762,6 @@
       "usages": [
         {
           "icon": "EmailRounded",
-          "file": "src/components/layout/AppFooter.tsx",
-          "line": 5,
-          "scope": "applicant",
-          "used": true
-        },
-        {
-          "icon": "EmailRounded",
           "file": "src/components/layout/AssociationContactDetails.tsx",
           "line": 2,
           "scope": "applicant",
@@ -896,7 +882,7 @@
         {
           "icon": "FileDownloadRounded",
           "file": "src/components/receipt/ReceiptConfirmation.tsx",
-          "line": 3,
+          "line": 4,
           "scope": "applicant",
           "used": true
         }
@@ -987,7 +973,7 @@
         {
           "icon": "HomeRounded",
           "file": "src/pages/ApplicationEditConfirmation.tsx",
-          "line": 9,
+          "line": 10,
           "scope": "applicant",
           "used": true
         }
@@ -1046,13 +1032,6 @@
           "file": "src/admin/navigation.ts",
           "line": 6,
           "scope": "admin",
-          "used": true
-        },
-        {
-          "icon": "LanguageRounded",
-          "file": "src/components/layout/AppFooter.tsx",
-          "line": 3,
-          "scope": "applicant",
           "used": true
         },
         {
@@ -1156,7 +1135,7 @@
         {
           "icon": "LockRounded",
           "file": "src/components/forms/FieldRenderer.tsx",
-          "line": 32,
+          "line": 34,
           "scope": "applicant",
           "used": true
         },
@@ -1203,18 +1182,6 @@
       ]
     },
     {
-      "icon": "MailLockRounded",
-      "usages": [
-        {
-          "icon": "MailLockRounded",
-          "file": "src/components/feedback/ResumeFeedback.stories.tsx",
-          "line": 6,
-          "scope": "examples-and-tests",
-          "used": true
-        }
-      ]
-    },
-    {
       "icon": "ManageAccountsRounded",
       "usages": [
         {
@@ -1232,7 +1199,7 @@
         {
           "icon": "MenuRounded",
           "file": "src/components/layout/AppHeader.tsx",
-          "line": 15,
+          "line": 16,
           "scope": "applicant",
           "used": true
         }
@@ -1258,13 +1225,6 @@
           "file": "src/components/forms/Links.stories.tsx",
           "line": 3,
           "scope": "examples-and-tests",
-          "used": true
-        },
-        {
-          "icon": "OpenInNewRounded",
-          "file": "src/pages/admin/SitesWorkspace.tsx",
-          "line": 4,
-          "scope": "admin",
           "used": true
         }
       ]
@@ -1382,13 +1342,6 @@
     {
       "icon": "PhoneRounded",
       "usages": [
-        {
-          "icon": "PhoneRounded",
-          "file": "src/components/layout/AppFooter.tsx",
-          "line": 4,
-          "scope": "applicant",
-          "used": true
-        },
         {
           "icon": "PhoneRounded",
           "file": "src/components/layout/AssociationContactDetails.tsx",
@@ -1592,7 +1545,7 @@
         {
           "icon": "ShoppingCartRounded",
           "file": "src/components/layout/AppHeader.tsx",
-          "line": 16,
+          "line": 17,
           "scope": "applicant",
           "used": true
         }
@@ -1733,7 +1686,7 @@
         {
           "icon": "UndoRounded",
           "file": "src/pages/ApplicationEditConfirmation.tsx",
-          "line": 8,
+          "line": 9,
           "scope": "applicant",
           "used": true
         }

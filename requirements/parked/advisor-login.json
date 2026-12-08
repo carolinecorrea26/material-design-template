@@ -3,7 +3,7 @@
   "components": [
     {
       "type": "FormRoutePage",
-      "purpose": "configured Start/Continue tabs, branch-specific fields and login action",
+      "purpose": "configured Start/Continue tabs, branch-specific fields and Next action",
       "components": [
         {
           "type": "FieldRenderer",
@@ -75,7 +75,7 @@
       "page.advisor-login.section-notes.advisor-login-saved"
     ],
     "runtime": [
-      "application.ui.log-in"
+      "navigation.next"
     ]
   },
   "fieldMapping": {

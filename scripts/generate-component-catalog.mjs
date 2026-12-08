@@ -21,7 +21,11 @@ for (const story of modules) {
  if (story.file === 'src/app/RoutePage.stories.tsx') components.push({ name: 'FormRoutePage', source: 'src/app/RoutePage.tsx', ownsStory: true });
  for (const component of components) {
   const { name, source, ownsStory, packageImport } = component;
-  const example = packageImport ? renderedStories.find(story => story.elements.some(element => element.origin === packageImport.module && element.symbol === packageImport.symbol)) : storyForComponent(renderedStories, source);
+  const definition = configuredComponent(name);
+  const canonical = renderedStories.find(story => story.id === definition.registration.storyId);
+  const candidates = canonical ? [canonical] : renderedStories;
+  const example = packageImport ? candidates.find(story => story.elements.some(element => element.origin === packageImport.module && element.symbol === packageImport.symbol))
+   : storyForComponent(candidates, source, analyzer);
   if (!example) throw new Error(`No actual render found for ${source} in ${story.file}`);
   const examples = storyExamples.get(source) ?? new Map();
   const page = saved.data.pages.find(page => {
@@ -37,7 +41,7 @@ for (const story of modules) {
   }
   storyExamples.set(source, examples);
   if (rows.has(name) && !ownsStory) continue;
-  rows.set(name, { id: 'component-'+name.replace(/([a-z0-9])([A-Z])/g,'$1-$2').toLowerCase(), name, section: story.section, description: configuredComponent(name).description, displayName: configuredComponent(name).displayName, storyId: example.id, source, ...(packageImport ? { packageImport } : {}) });
+  rows.set(name, { id: 'component-'+name.replace(/([a-z0-9])([A-Z])/g,'$1-$2').toLowerCase(), name, section: story.section, description: definition.description, displayName: definition.displayName, storyId: example.id, source, ...(packageImport ? { packageImport } : {}) });
  }
 }
 const sectionOrder = ['Components', 'Reference'];
@@ -55,8 +59,7 @@ for (const module of modules.filter(module => Object.keys(module.pageStories).le
   const page = saved.data.pages.find(page => page.key === pageKey);
   const example = rendered.find(story => story.export === exportName);
   if (!page || !example) throw new Error(`Invalid page story: ${module.file} ${exportName} ${pageKey}`);
-  const reachable = new Set(example.components.map(component => component.source));
-  for (const source of reachable) for (const child of analyzer.trace(source, analyzer.module(source).ast).components) reachable.add(child.source);
+  const reachable = new Set(analyzer.renderedBindings(example.components).map(component => component.source));
   const owners = catalog.filter(component => reachable.has(component.source));
   if (!owners.length) throw new Error(`Page story has no registered production components: ${example.id}`);
   for (const owner of owners) {
@@ -66,7 +69,7 @@ for (const module of modules.filter(module => Object.keys(module.pageStories).le
  }
 }
 for (const row of catalog) for (const example of configuredComponent(row.name).registration.examples ?? []) {
- if (!storyIds.has(example.storyId) || !storyForComponent([storyIds.get(example.storyId)], row.source)) throw new Error(`Missing actual component render for example: ${example.storyId}`);
+ if (!storyIds.has(example.storyId) || !storyForComponent([storyIds.get(example.storyId)], row.source, analyzer)) throw new Error(`Missing actual component render for example: ${example.storyId}`);
  row.examples = [...row.examples.filter(prior => prior.storyId !== example.storyId), { ...example, section: row.section }];
 }
 for (const row of catalog) if (row.usages.length === 0) throw new Error(`Component has no production usage: ${row.name}. Remove its implementation and story instead of keeping a reference-only component.`);

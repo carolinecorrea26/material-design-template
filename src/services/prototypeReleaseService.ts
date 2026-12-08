@@ -28,11 +28,10 @@ export const prototypeReleaseService = {
 export function buildPreviewUrl(draft: LibraryDraft, environment?: 'uat' | 'production', page?: string, browserDraftId?: string) {
   const source = draft.data.sites.find(s => s.key === draft.siteKey)!;
   const alias = draft.data.sites.find(s => s.legacyClientId === source.legacyClientId && !s.id.startsWith('build-site-'))?.key ?? draft.siteKey;
-  const url = new URL(getSitePagePrototypeUrl(alias, page ? page as PageId : 'home'));
+  const pageId = (page ?? 'home') as PageId;
+  const url = new URL(getSitePagePrototypeUrl(alias, pageId, undefined, { template: null, autofill: Boolean(page) }));
   url.searchParams.set('buildSite', draft.siteKey);
-  url.searchParams.set('template', source.templateType);
   if (browserDraftId) url.searchParams.set('browserDraft', browserDraftId);
   if (environment) url.searchParams.set('environment', environment);
-  if (page) url.searchParams.set('autofill', page);
   return url.toString();
 }

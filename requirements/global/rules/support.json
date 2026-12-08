@@ -20,8 +20,8 @@
       "name": "Application shell feedback and navigation",
       "status": "confirmed",
       "appliesTo": "all-pages",
-      "statement": "Place the cookie alert at the bottom left of the application shell and keep it clear of the assistant launcher on small screens. When the application menu is available, open it from the right at all viewport sizes, with full viewport height on small screens. Standard drawers keep their responsive behavior. Show the insurer logo during application startup and use a page skeleton while an application page submission is pending.",
-      "source": "User prototype review December 2, 2026; src/components/layout/AppShell.tsx; src/components/layout/AppMenu.tsx; src/components/feedback/PageTransitionSkeleton.tsx"
+      "statement": "Place the cookie alert at the bottom left of the application shell and keep it clear of the assistant launcher on small screens. When the application menu is available, open it from the right at all viewport sizes, with full viewport height on small screens. Standard drawers keep their responsive behavior. Show the insurer logo on initial application load and reload, with the configured startup messages on Home. Open tutorial previews directly to their page. During form submission, keep the skeleton visible until the next page appears or submission returns control to the current page.",
+      "source": "User prototype reviews December 2 and 8, 2026; src/components/layout/AppShell.tsx; src/components/layout/AppMenu.tsx; src/main.tsx; src/components/feedback/PageTransitionSkeleton.tsx"
     }
   ]
 }

@@ -206,7 +206,7 @@ for (const field of read(fieldsFile).fields) {
   if (field.helperText && typeof field.helperText === 'object') for (const person of Object.keys(field.helperText)) if (!peopleOf(field).includes(person)) fail(fieldsFile, `field ${field.id} has helper text for ${person}, who it is not asked of`);
   const labels = [field.label, ...Object.values(field.configurations ?? {}).map(c => c.label)];
   for (const label of labels) if (label && typeof label === 'object') for (const key of Object.keys(label)) if (key !== 'default' && !peopleOf(field).includes(key) && !pagesOf(field).includes(key)) fail(fieldsFile, `field ${field.id} has a label for ${key}, which is neither a person it is asked of nor a page it is on`);
-  if (!field.configurations && ['radio', 'dropdown', 'searchable-select', 'checkbox-group', 'multi-select'].includes(field.type) && !field.options) fail(fieldsFile, `field ${field.id} is a ${field.type} with no options or option source`);
+  if (!field.configurations && ['radio', 'tabs', 'dropdown', 'searchable-select', 'checkbox-group', 'multi-select'].includes(field.type) && !field.options) fail(fieldsFile, `field ${field.id} is a ${field.type} with no options or option source`);
   if (field.options && !Array.isArray(field.options) && !lists[field.options.list] && !SOURCES.includes(field.options)) fail(fieldsFile, `field ${field.id} uses unknown list ${field.options.list}`);
   for (const [configId, config] of Object.entries(field.configurations ?? {})) {
     if (!kebab.test(configId)) fail(fieldsFile, `configuration ${configId} of ${field.id} is not lowercase with hyphens`);
@@ -273,7 +273,7 @@ for (const kind of requirementKinds) {
       records.push(entry);
       const where = `${file} (${entry.id})`;
       const allowed = ['id', 'name', 'status', 'source',
-        ...(kind === 'configurations' ? ['type', 'options', 'default', 'format', 'replaces', 'runtimeValues', 'policyKey', 'minimum', 'maximum', 'productApplicantOverrides', 'contentProperty', 'globalOnly'] : ['statement']),
+        ...(kind === 'configurations' ? ['type', 'options', 'optionLabels', 'default', 'format', 'replaces', 'runtimeValues', 'policyKey', 'minimum', 'maximum', 'productApplicantOverrides', 'contentProperty', 'globalOnly'] : ['statement']),
         ...(['rules', 'workflows'].includes(kind) ? ['fields', 'templates'] : []),
         ...(kind === 'rules' ? ['uses', 'replaces', 'appliesTo'] : []),
         ...(kind === 'validations' ? ['check', 'level', 'message', 'code'] : []),
@@ -302,6 +302,12 @@ for (const kind of requirementKinds) {
         if (entry.minimum !== undefined && entry.maximum !== undefined && entry.minimum > entry.maximum) fail(where, 'minimum must not exceed maximum');
         if (entry.type === 'number' && (entry.default < entry.minimum || entry.default > entry.maximum)) fail(where, 'number default must be within its bounds');
         if (entry.runtimeValues !== undefined && (entry.type !== 'enum' || !entry.runtimeValues || typeof entry.runtimeValues !== 'object' || Array.isArray(entry.runtimeValues) || Object.keys(entry.runtimeValues).some(key => !entry.options?.includes(key)) || entry.options?.some(key => typeof entry.runtimeValues[key] !== 'string' || !entry.runtimeValues[key].trim()))) fail(where, 'runtimeValues must map every authored enum option once');
+        if (entry.optionLabels !== undefined) {
+          const labels = entry.optionLabels;
+          if (entry.type !== 'enum' || !labels || typeof labels !== 'object' || Array.isArray(labels) || !Array.isArray(entry.options)
+            || Object.keys(labels).length !== entry.options.length || entry.options.some(option => typeof labels[option] !== 'string' || !labels[option].trim())
+            || new Set(Object.values(labels)).size !== entry.options.length) fail(where, 'optionLabels must give each enum option a distinct, non-empty label');
+        }
         if (entry.type !== 'string-list' && Object.hasOwn(entry, 'format')) fail(where, 'format is only supported on string-list configurations');
         if (entry.type === 'boolean') {
           if (typeof entry.default !== 'boolean') fail(where, 'boolean default must be true or false');

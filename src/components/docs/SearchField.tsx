@@ -17,6 +17,7 @@ export default function SearchField({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       slotProps={{
+        htmlInput: { 'aria-label': placeholder ?? 'Filter' },
         input: {
           startAdornment: (
             <InputAdornment position="start">

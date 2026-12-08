@@ -6,6 +6,7 @@ import { readSiteSessionStorage as readSiteStorage, clearSiteSessionStorage as c
 import { isApplicationSessionExpired } from '../app/applicationTimeout';
 import { applicationStateChanged, type ApplicationWorkflowStage } from '../domain/applicationLifecycle.mjs';
 import { portalDatabaseEnabled, portalPageInspection, portalRequest } from './portalClient';
+import { isTutorialPreviewRoute } from '../config/portalRoutes';
 
 const prototypeApplicantServicesEnabled = () => import.meta.env.VITE_MOCK_PLATFORM_ENABLED || portalDatabaseEnabled;
 const browserDraftPreview = () => getPrototypeLibrary()?.revision.startsWith('draft:builder:');
@@ -28,7 +29,7 @@ export type ResumeSession = MfaDetails & Omit<MfaChallenge, 'expiresAt'> & { cod
 export type ResumeMessage = { id: string; kind: 'link' | 'code'; applicationId: string; recipient: string; url?: string; code?: string; expiresAt: number; method?: string };
 export type ApplicationSavePage = 'membership' | 'coverage' | 'review';
 export const resumeMfaParameter = products.catalog.urlParameters.find(row => row.parameter === 'mfaSessionId')!.parameter;
-const previewPrefix = () => typeof window !== 'undefined' && window.location.pathname.includes('/admin-center/tutorial-preview/') ? 'tutorial-preview:' : '';
+const previewPrefix = () => typeof window !== 'undefined' && isTutorialPreviewRoute() ? 'tutorial-preview:' : '';
 const handleKey = (siteKey: string) => `${previewPrefix()}${portalDatabaseEnabled ? 'portal-db:' : ''}applicantSave:${siteKey}`;
 
 export function readSavedApplication(siteKey: string): SavedApplication | null {

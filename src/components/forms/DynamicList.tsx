@@ -1,6 +1,7 @@
 import { requirementText } from "../../domain/requirementContent";
 import { useRef, useState } from "react";
 import { Box, Button, DialogContentText } from "@mui/material";
+import { visuallyHidden } from "@mui/utils";
 import AddCircleOutlineRoundedIcon from "@mui/icons-material/AddCircleOutlineRounded";
 import {
   useFieldArray,
@@ -182,14 +183,7 @@ export default function DynamicList<T extends Record<string, string>>({
       <Box
         role="status"
         aria-live="polite"
-        sx={{
-          position: "absolute",
-          width: 1,
-          height: 1,
-          overflow: "hidden",
-          clip: "rect(0 0 0 0)",
-          whiteSpace: "nowrap",
-        }}
+        sx={visuallyHidden}
       >
         {statusMessage}
       </Box>

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import TotalCostSummary from "./TotalCostSummary";
+import { requirementText } from '../../domain/requirementContent';
 
 /**
  * TotalCostSummary is the shared "Total Estimated Cost" panel used by both
@@ -15,7 +16,7 @@ const meta = {
   id: "coverage-commerce-totalcostsummary",
   title: "Components/Coverage and pricing/Total cost summary",
   component: TotalCostSummary,
-  parameters: { standalone: true, docs: { description: { component: "Shared \"Total Estimated Cost\" panel used by EstimatedCostPanel (Coverage page) and CoverageSummary (ECart drawer). Styling: bg #f8fafd, border 2px solid primary, borderRadius 16px. Prices are 1rem in normal text color; only the total amount uses primary color." } }, layout: "padded" },
+  parameters: { standalone: true, docs: { description: { component: "Displays estimated costs on Coverage and in the coverage cart." } }, layout: "padded" },
 } satisfies Meta<typeof TotalCostSummary>;
 
 export default meta;
@@ -24,34 +25,32 @@ const sampleItems = [
   { id: "li", name: "Life Insurance", amount: 42.5 },
   { id: "di", name: "Disability Insurance", amount: 18.75 },
 ];
+const monthlyTotal = sampleItems.reduce((total, item) => total + item.amount, 0);
 
 export const Default: StoryObj = {
   render: () => (
     <Box sx={{ maxWidth: 360 }}>
-      <TotalCostSummary items={sampleItems} total={61.25} />
+      <TotalCostSummary items={sampleItems} total={monthlyTotal} />
     </Box>
   ),
 };
 
 export const AnnualSuffix: StoryObj = {
-  name: 'totalSuffix="/yr"',
+  name: 'Annual costs',
   render: () => (
     <Box sx={{ maxWidth: 360 }}>
-      <TotalCostSummary items={sampleItems} total={735} totalSuffix="/yr" />
+      <TotalCostSummary items={sampleItems.map(item => ({ ...item, amount: item.amount * 12 }))} total={monthlyTotal * 12} totalSuffix="/yr" />
     </Box>
   ),
 };
 
 export const Calculating: StoryObj = {
-  name: "isCalculating (recalculating spinner)",
+  name: "Recalculating",
   render: () => (
     <Box sx={{ maxWidth: 360 }}>
       <TotalCostSummary
-        items={[
-          { id: "li", name: "Life Insurance", amount: 42.5 },
-          { id: "di", name: "Disability Insurance", amount: 18.75, isCalculating: true },
-        ]}
-        total={61.25}
+        items={sampleItems.map(item => ({ ...item, isCalculating: item.id === 'di' }))}
+        total={monthlyTotal}
         isCalculating
       />
     </Box>
@@ -60,7 +59,7 @@ export const Calculating: StoryObj = {
     docs: {
       description: {
         story:
-          "Per-item isCalculating swaps that row's amount for a spinner; the top-level isCalculating does the same for the Total row. A consumer can show one without the other — e.g. one product recalculating while the grand total still reflects the last-known value.",
+          "The disability estimate and the total update while the life estimate stays visible.",
       },
     },
   },
@@ -71,17 +70,13 @@ export const WithDisclaimer: StoryObj = {
     <Box sx={{ maxWidth: 360 }}>
       <TotalCostSummary
         items={sampleItems}
-        total={61.25}
-        disclaimer={
-          <Typography component="span" variant="caption" color="text.secondary">
-            1. Estimated rates are subject to underwriting review.
-          </Typography>
-        }
+        total={monthlyTotal}
+        disclaimer={<><sup>1</sup>{requirementText('coverage.coverage-cart.quoted-cost-is-the-best-rate-available-final')}</>}
       />
     </Box>
   ),
 };
 
 export const TotalOnly: StoryObj = {
-  render: () => <TotalCostSummary showItems={false} items={sampleItems} total={61.25} />,
+  render: () => <TotalCostSummary showItems={false} items={sampleItems} total={monthlyTotal} />,
 };

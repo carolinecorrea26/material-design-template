@@ -11,6 +11,7 @@ const defaulted = node => node.modifiers?.some(modifier => modifier.kind === ts.
 const uiSource = file => /^src\/(components\/(?!admin\/|docs\/)|app\/|pages\/(?!admin\/))/.test(file) && /\.tsx$/.test(file) && !/\.(stories|test)\./.test(file);
 // Documentation stories render real source too, but remain outside the applicant inventory.
 const renderSource = file => uiSource(file) || /^src\/(components\/docs|docs)\/.*\.tsx$/.test(file) && !/\.(stories|test)\./.test(file);
+export const componentBindingKey = ({ source, symbol }) => `${source}:${symbol}`;
 
 /** Trace JSX render paths, including local harnesses and CSF args-only stories.
  * A meta.component/import alone never proves that an explicit render uses it.
@@ -146,6 +147,43 @@ export function createComponentAnalyzer(root = process.cwd()) {
     visit(entry);
     return { components: [...components.values()], elements: [...elements.values()], unresolved: [...unresolved] };
   }
+  function storyValue(node, mod, seen = new Set()) {
+    const value = unwrap(node);
+    if (!value || seen.has(value)) return null;
+    seen.add(value);
+    if (ts.isIdentifier(value)) {
+      if (mod.top.has(value.text)) return storyValue(mod.top.get(value.text), mod, seen);
+      const imported = mod.imports.get(value.text);
+      const entry = imported?.source && /\.stories\.[cm]?[jt]sx?$/.test(imported.source) ? exportBody(imported.source, imported.symbol) : null;
+      return entry ? storyValue(entry.body, module(entry.file), seen) : null;
+    }
+    if (ts.isCallExpression(value) && ts.isIdentifier(value.expression)) {
+      const factory = unwrap(mod.top.get(value.expression.text));
+      if (!factory || !(ts.isArrowFunction(factory) || ts.isFunctionDeclaration(factory) || ts.isFunctionExpression(factory)) || !factory.body) return null;
+      const body = factory.body;
+      const result = ts.isBlock(body) ? body.statements.find(ts.isReturnStatement)?.expression : body;
+      return storyValue(result, mod, seen);
+    }
+    return value;
+  }
+  const unknownRender = Symbol('unresolved story renderer');
+  function storyRender(node, mod, seen = new Set()) {
+    const value = storyValue(node, mod);
+    if (!value || !ts.isObjectLiteralExpression(value) || seen.has(value)) return unknownRender;
+    seen.add(value);
+    const scope = module(value.getSourceFile().fileName);
+    for (const entry of [...value.properties].reverse()) {
+      if ((ts.isPropertyAssignment(entry) || ts.isMethodDeclaration(entry) || ts.isShorthandPropertyAssignment(entry))
+        && entry.name.getText().replace(/^['"]|['"]$/g, '') === 'render') {
+        if (ts.isPropertyAssignment(entry)) return entry.initializer;
+        return ts.isShorthandPropertyAssignment(entry) ? scope.top.get(entry.name.text) ?? unknownRender : entry;
+      }
+      if (ts.isSpreadAssignment(entry)) {
+        const render = storyRender(entry.expression, scope, seen);
+        if (render !== undefined) return render;
+      }
+    }
+  }
   function stories(file) {
     const mod = module(file), assignment = mod.ast.statements.find(ts.isExportAssignment)?.expression;
     const meta = unwrap(assignment && ts.isIdentifier(assignment) ? mod.top.get(assignment.text) : assignment);
@@ -156,9 +194,15 @@ export function createComponentAnalyzer(root = process.cwd()) {
       if (!exported(node) || defaulted(node)) continue;
       const declarations = ts.isVariableStatement(node) ? node.declarationList.declarations : ts.isFunctionDeclaration(node) && node.name ? [{ name: node.name, initializer: node }] : [];
       for (const item of declarations) {
-        const name = item.name.getText(), value = unwrap(item.initializer);
-        const render = property(value, 'render') ?? property(meta, 'render');
-        const result = render ? trace(file, render) : value && (ts.isArrowFunction(value) || ts.isFunctionDeclaration(value) || ts.isFunctionExpression(value)) ? trace(file, value) : { ...trace(file, property(meta, 'component')), argsOnly: true };
+        const name = item.name.getText(), value = storyValue(item.initializer, mod);
+        const objectStory = value && ts.isObjectLiteralExpression(value) ? value : null;
+        const render = (objectStory ? storyRender(objectStory, mod) : undefined) ?? property(meta, 'render');
+        const unresolved = { components: [], elements: [], unresolved: ['Cannot resolve the story renderer'] };
+        const result = render === unknownRender ? unresolved
+          : render ? trace(render.getSourceFile().fileName, render)
+          : value && (ts.isArrowFunction(value) || ts.isFunctionDeclaration(value) || ts.isFunctionExpression(value)) ? trace(value.getSourceFile().fileName, value)
+          : objectStory ? { ...trace(file, property(meta, 'component')), argsOnly: true }
+          : unresolved;
         if (result.argsOnly) {
           const name = property(meta, 'component')?.getText(), imported = name && mod.imports.get(name);
           if (imported?.source && renderSource(imported.source) && module(imported.source).exports.has(imported.symbol)) result.components.push({ source: imported.source, symbol: imported.symbol, binding: name });
@@ -168,12 +212,50 @@ export function createComponentAnalyzer(root = process.cwd()) {
     }
     return rows;
   }
-  return { module, trace, stories, uiSource };
+
+  function renderedBindings(roots) {
+    const bindings = new Map(roots.map(binding => [componentBindingKey(binding), binding]));
+    for (const { source, symbol } of bindings.values()) {
+      const entry = exportBody(source, symbol);
+      if (!entry) continue;
+      for (const binding of trace(entry.file, entry.body).components) bindings.set(componentBindingKey(binding), binding);
+    }
+    return [...bindings.values()];
+  }
+
+  return { module, trace, stories, uiSource, renderedBindings };
+}
+
+export function applicationPageBindings(analyzer) {
+  const file = 'src/app/pageComponents.tsx';
+  const registry = analyzer.module(file);
+  const entry = unwrap(registry.top.get('applicationPageComponents'));
+  const pageMap = entry?.properties ? entry : unwrap(registry.top.get(entry?.getText()));
+  if (!pageMap?.properties) throw new Error('Could not resolve the application page registry');
+  return new Map(pageMap.properties.map(property => {
+    const pageId = property.name.getText().replace(/^['"]|['"]$/g, '');
+    const binding = property.initializer.getText();
+    const imported = registry.imports.get(binding);
+    const renderer = imported?.source ? imported : analyzer.trace(file, property.initializer).components[0];
+    if (!renderer) throw new Error(`Could not resolve the registered ${pageId} page`);
+    return [pageId, renderer];
+  }));
+}
+
+export function validateStoryPage(story, pageBindings, pageId) {
+  const bindings = new Set(story.components.map(componentBindingKey));
+  const matches = page => page && bindings.has(componentBindingKey(page));
+  if (pageId && !matches(pageBindings.get(pageId))) throw new Error(`${story.id} must render the registered ${pageId} page.`);
+  const usesFormFrame = story.components.some(component => component.source === 'src/app/RoutePage.tsx');
+  if ((story.title.endsWith('/Whole page') || usesFormFrame) && ![...pageBindings.values()].some(matches)) {
+    throw new Error(`${story.id} must render a registered application page. Pass fixture data to that page instead of rebuilding its controls.`);
+  }
 }
 
 /** Select the story that actually renders this source, preferring its default
  * export over a sibling named helper. Never select a file's first story blindly. */
-export function storyForComponent(stories, source) {
+export function storyForComponent(stories, source, analyzer) {
   return stories.find(story => story.components.some(component => component.source === source && component.symbol === 'default'))
-    ?? stories.find(story => story.components.some(component => component.source === source));
+    ?? stories.find(story => story.components.some(component => component.source === source))
+    ?? (analyzer && stories.find(story => analyzer.renderedBindings(story.components).some(component => component.source === source)));
 }

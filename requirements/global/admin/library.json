@@ -15,7 +15,6 @@
     "scope": "Scope",
     "usedIn": "Used in",
     "globalTemplate": "Global template",
-    "applicationTemplate": "Application template",
     "notConfigured": "Not configured",
     "notSpecified": "Not specified",
     "inherited": "Inherited",
@@ -40,6 +39,13 @@
     "required": "Required",
     "optional": "Optional",
     "none": "Not used"
+  },
+  "pageFlows": {
+    "application": "Application",
+    "resume": "Resume",
+    "advisor": "Advisor",
+    "utility": "Utility",
+    "internal": "Internal"
   },
   "configurationPresentation": {
     "paths": {

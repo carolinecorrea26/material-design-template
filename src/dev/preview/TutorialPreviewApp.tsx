@@ -11,8 +11,10 @@ import { applicationPageComponents as pageComponents } from '../../app/pageCompo
 import { getPagePath } from '../../config/pages';
 import { generateFormDataUpToPage } from '../utils/generateFormData';
 import { ApplicationSessionContext } from '../../app/ApplicationSessionContext';
+import { ApplicantRecoveryContext } from '../../app/ApplicantRecoveryContext';
+import { createRecoveryExample } from './recoveryExample';
 import { getResumePolicy } from '../../config/resumePolicy';
-import { applicantRecovery, resumeMfaParameter, rememberResumeSession, resumeSessionQuery, resumeSessionStorageKey } from '../../services/applicantSaveService';
+import { resumeMfaParameter, rememberResumeSession, resumeSessionQuery, resumeSessionStorageKey } from '../../services/applicantSaveService';
 import Resume from '../../pages/Resume';
 import { getMockEmailSamples } from '../../utils/mockEmail';
 import accessFixture from '../../../requirements/global/prototype-fixtures/tutorial-access.json';
@@ -72,17 +74,9 @@ function PreviewApp() {
     };
     return { capability: 'standard' as const, estimatedRates: true, description: 'Interactive Site preview with fictional answers.', values };
   }, [library]);
-  useLayoutEffect(() => {
-    const previous = { ...applicantRecovery };
-    const policy = getResumePolicy();
-    applicantRecovery.request = async () => ({ expiresAt: Date.now() + policy.linkValiditySeconds * 1000 });
-    applicantRecovery.challenge = async (_details, method) => ({ sessionId: 'tutorial-example', mfaToken: 'fictional-preview-proof', sessionExpiresAt: Date.now() + policy.mfaValiditySeconds * 1000, expiresAt: Date.now() + policy.codeValiditySeconds * 1000, method: method === 'phone' ? 'phone' : 'text', deliveryTarget: `(•••)•••${accessFixture.phoneSuffix}` });
-    applicantRecovery.verify = async (_details, code) => {
-      if (code !== accessFixture.verificationCode) throw new Error('Use the example code shown above the preview.');
-      return { mode: 'mock', applicationId: accessFixture.applicationId, siteKey: library.site.siteKey, recipient: String(scenario.values.email), revision: library.revision, expiresAt: Date.now() + policy.retentionDays * 86400000, requiresRevalidation: false, writeCapability: 'fictional-preview-proof', recoveryActor: actor === 'Advisor' ? 'advisor' : 'applicant', advisorFlow: actor === 'Applicant', resumePage: actor === 'Advisor' ? 'eligibility' : 'review', values: scenario.values };
-    };
-    return () => { Object.assign(applicantRecovery, previous); };
-  }, [library, scenario]);
+  const recovery = useMemo(() => createRecoveryExample(library.revision, scenario.values, {
+    actor: actor === 'Advisor' ? 'advisor' : 'applicant', advisorFlow: actor === 'Applicant',
+  }), [library, scenario]);
   const allowedRecord = record && canUpdateApplicantAdminExample(record);
   return <LocalizationProvider dateAdapter={AdapterDayjs}><ThemeProvider theme={createAppTheme(library.client.theme)}><CssBaseline />
     <MemoryRouter initialEntries={[`${getPagePath(pageId)}?site=${library.site.siteKey}${actor === 'Applicant' && pageId === 'review' ? '&flow=advisor' : ''}`]}>
@@ -90,7 +84,9 @@ function PreviewApp() {
         saveApplicantAdminAnswers(record!, values);
         window.parent.postMessage({ type: 'applicant-demo-saved', record, pageId }, window.location.origin);
       } : undefined}>
-        <ApplicationSessionContext.Provider value={{ reviewSubmitted: false, advisorApplicantFlow: actor === 'Applicant', markReviewSubmitted: () => {}, setAdvisorApplicantFlow: () => {}, resetApplicationSession: () => {} }}>{mode === 'verify-code' && <Alert severity="info">Example verification code: {accessFixture.verificationCode}</Alert>}<PreviewPage /></ApplicationSessionContext.Provider>
+        <ApplicantRecoveryContext.Provider value={recovery}>
+          <ApplicationSessionContext.Provider value={{ reviewSubmitted: false, advisorApplicantFlow: actor === 'Applicant', markReviewSubmitted: () => {}, setAdvisorApplicantFlow: () => {}, resetApplicationSession: () => {} }}>{mode === 'verify-code' && <Alert severity="info">Example verification code: {accessFixture.verificationCode}</Alert>}<PreviewPage /></ApplicationSessionContext.Provider>
+        </ApplicantRecoveryContext.Provider>
       </ApplicationPageExample>
     </MemoryRouter>
   </ThemeProvider></LocalizationProvider>;

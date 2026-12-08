@@ -282,7 +282,7 @@ One row per saved field ID used by ABE. Labels, input types, formats and options
 | `health-chr-form-107` | Have you received Medicare disability benefits within the past 5 years? | radio | — | Yes; No |
 | `health-chr-form-108` | In what type of dwelling do you reside? | dropdown | — | Private Home; Apartment; Retirement Home; Congregate Care Community; Nursing Care Facility; Mobile Home; Continuing Care/Care Community; Retirement Community; Assisted Living Unit; Personal Care Home or an Adult Care Home; Other |
 | `health-chr-form-109` | Within the past 5 years, have you been declined for issue, reinstatement or renewal of any type of long-term care insurance? | radio | — | Yes; No |
-| `advisor-flow-type` | Advisor login type | radio | — | Start (new); Continue (saved) |
+| `advisor-flow-type` | Advisor login type | tabs | — | Start (new); Continue (saved) |
 | `advisor-email` | Advisor email | text | email | — |
 | `advisor-phone` | Advisor phone number | text | phone | — |
 | `advisor-code` | Advisor code | text | — | — |

@@ -2,9 +2,9 @@ import { lazy, Suspense } from "react";
 import LoadingSpinner from "../../components/feedback/LoadingSpinner";
 import { Link as RouterLink, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { Alert, Box, Button, Stack, Tab, Tabs, useMediaQuery, Typography } from "@mui/material";
-import { portalDatabaseEnabled } from '../../services/portalClient';
 import { Workspace } from "../../components/admin/AdminPrimitives";
 import SitePreview from "../../components/docs/SitePreview";
+import { getSitePrototypeUrl } from '../../config/sitePrototype';
 import LibrarySiteSelector, { useLibrarySelection } from "./library/LibrarySiteSelector";
 import { libraryHref } from "./library/LibraryLink";
 import { LibraryCatalogProvider, useLibraryCatalog } from "./library/LibraryCatalogContext";
@@ -49,26 +49,7 @@ export const libraryTabs = [
   { id: "changes", label: "Fresh-start changelog" },
 ];
 const domainDescriptions: Record<string, string> = {
-  overview: "Site, Association and TPA information, with an interactive Site preview.",
-  pages: "Browse pages by flow, requirement and available fields, grouped by page, modal and drawer. Select a Site to see its configured requirements, including pages set to none. Page sequence is defined by the navigation rules for each flow.",
-  forms: "Application pages, calculators, dialogs and embedded forms, with their hosting and providers.",
-  fields: "Browse field IDs, input labels, types, Storybook components, keyboards, options, defaults and helper text. Page and section usage is listed below the field catalog.",
-  components: "The complete shared component reference used by Storybook, with examples and application placements.",
-  validation: "Page errors, field errors, and application recovery and processing states.",
-  analytics: "Review the pages, fields, controls, overlays, and tools that need analytics tags, including event triggers, Site applicability, and tagging gaps.",
-  changes: "Agreed requirement changes from the fresh-start migration: change ID, description and reason.",
-  accessibility: "Accessibility requirements and WCAG 2.2 AA review.",
-  coverage: "Browse coverage and rider details for the selected scope.",
-  patterns: "Review reusable integration, calculation, and coverage patterns.",
-  flags: "Review configured and derived flags, scopes, and decision values.",
-  rules: "Application behavior and coverage policies.",
-  flows: "Explore application journeys as branching diagrams or detailed steps.",
-  features: "Browse documented portal capabilities and impacted areas. Site-specific settings are listed in Configurations.",
-  configurations: "Applicant, coverage, theme and portal settings for the selected scope.",
-  "url-parameters": "Review supported URL parameters, their behavior, and recorded Site usage.",
-  content: "Shared wording, images, links and documents, with global defaults, effective Site values and all usage references.",
-  emails: "Inspect transactional email templates and their contact configuration.",
-  themes: "Inspect branding, icons and design foundations, with interactive theme previews for the selected scope.",
+  pages: "Select a Site for its page requirements. See Flows for navigation order.",
 };
 const aliases: Record<string, string> = { "client-information": "overview", "site-preview": "overview", templates: "configurations", themes: "configurations", "url-parameters": "configurations", features: "configurations", communications: "emails", documents: "content", "pages-fields": "pages", "site-details": "pages", "site-overview": "pages", patterns: "rules", flags: "rules", validations: "validation" };
 
@@ -82,7 +63,7 @@ function StoredSitePreview({ siteKey }: { siteKey: string }) {
   if (siteKey === "all") return <Typography>Select a Site to open its interactive preview.</Typography>;
   const site = catalog.data.sites.find(row => row.key === siteKey);
   const home = resolvePageCatalog(catalog.data, siteKey).find(page => page.enabled && page.definition.type === "home");
-  return home && site ? <SitePreview siteId={siteKey} clientName={site.name} homePath={home.definition.path} /> : <Typography>No Home page is enabled for this Site.</Typography>;
+  return home && site ? <SitePreview src={getSitePrototypeUrl(site.key, home.definition.path, { template: site.templateType })} title={`${site.name} interactive site preview`} /> : <Typography>No Home page is enabled for this Site.</Typography>;
 }
 
 function LibraryOverview({ siteKey, legacyPreview }: { siteKey: string; legacyPreview: boolean }) {
@@ -117,7 +98,7 @@ export default function PortalLibrary() {
   const domains = libraryTabs;
   const requested = domainId === "content" && search.get("view") === "emails" ? "emails" : aliases[domainId ?? ""] ?? domainId;
   const domain = domains.find(entry => entry.id === requested) ?? libraryTabs[0];
-  const globalOverview = domain.id === 'overview' && selection === 'all' && (portalDatabaseEnabled || import.meta.env.VITE_MOCK_PLATFORM_ENABLED);
+  const globalOverview = domain.id === 'overview' && selection === 'all';
   const legacyHref = legacyCoverageLibraryHref(domainId, search);
   const browserDraftId = search.get("browserDraft");
   const localDraftId = search.get("siteBuilderDraft");
@@ -125,6 +106,13 @@ export default function PortalLibrary() {
     return <SavedCoveragePreview id={browserDraftId ?? localDraftId!} storage={browserDraftId ? "browser" : "local"} />;
   }
   if (legacyHref) return <Navigate replace to={legacyHref} />;
+  if (domain.id === 'pages' && search.get('pageView') === 'content' || domain.id === 'flows' && search.get('flow') === 'emails') {
+    const target = domain.id === 'pages' ? 'content' : 'emails';
+    const next = new URLSearchParams(search);
+    for (const key of ['pageView', 'flow', 'view', 'stage']) next.delete(key);
+    if (next.has('table')) next.set('table', target);
+    return <Navigate replace to={`/admin-center/library/${target}?${next}`} />;
+  }
   if (domain.id === "overview" && search.get("view") === "requirements") {
     return <Navigate replace to={libraryHref("overview", search)} />;
   }
@@ -138,11 +126,11 @@ export default function PortalLibrary() {
       <Stack spacing={3} sx={{ flex: 1, minWidth: 0 }}>
         <Stack component="header" aria-label="Library domain heading" spacing={0.75}>
           <Typography component="h2" variant="h5">{domain.label}</Typography>
-          {!globalOverview && <Typography variant="body2" color="text.secondary">{domainDescriptions[domain.id]}</Typography>}
+          {domainDescriptions[domain.id] && <Typography variant="body2" color="text.secondary">{domainDescriptions[domain.id]}</Typography>}
         </Stack>
         <Suspense fallback={<LoadingSpinner />}>
         {globalOverview ? <Stack spacing={1} alignItems="flex-start">
-          <Typography>Choose a Site for its effective configuration, or browse the shared template definitions.</Typography>
+          <Typography>Choose a Site to see its logo, contacts, and prototype.</Typography>
           <Button component={RouterLink} to="/admin-center/library/pages?scope=global">Browse template pages</Button>
           <Button component={RouterLink} to="/admin-center/sites">View Site portfolio</Button>
         </Stack> : domain.id === "accessibility" ? <AccessibilityLibrary siteKey={selection} /> : domain.id === "changes" ? <RequirementChangesLibrary /> : <LibraryCatalogProvider siteKey={selection}>

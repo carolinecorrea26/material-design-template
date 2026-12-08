@@ -1,5 +1,5 @@
 {
-  "hostingDefinition": "Hosting identifies who renders the form interface, independently of any external services used to send or verify information.",
+  "hostingDefinition": "Hosting identifies who renders the form. External services may handle delivery or verification.",
   "forms": [
     {
       "id": "docusign",

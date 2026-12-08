@@ -457,16 +457,16 @@
         "id": "site:{{site}}",
         "key": "site:{{site}}",
         "definition": {
-          "phone": "8006218981",
-          "phoneDisplay": "(800) 621-8981",
-          "email": "information@abendowment.org",
-          "website": "abendowment.org",
           "address": {
             "street": "321 North Clark Street, 14th Floor",
             "city": "Chicago",
             "state": "Illinois",
             "zip": "60654-7648"
-          }
+          },
+          "phone": "8006218981",
+          "phoneDisplay": "(800) 621-8981",
+          "email": "information@abendowment.org",
+          "website": "abendowment.org"
         },
         "position": 0,
         "scope": "site",

@@ -9,7 +9,7 @@ const notice: ApplicationPageScenario = { ...standard,
   home: examples.entryNotice,
 };
 const meta = { id: "pages-home-whole-page",
-  title: "Components/Pages/Home/Whole page", component: Home, loaders: [async () => ({ catalog: await readSharedCatalog() })], parameters: { layout: 'fullscreen' } } satisfies Meta<typeof Home>;
+  title: "Components/Pages/Home/Whole page", component: Home, loaders: [async () => ({ catalog: await readSharedCatalog() })], parameters: { pageBody: true, layout: 'fullscreen' } } satisfies Meta<typeof Home>;
 export default meta;
 const example = (scenario: ApplicationPageScenario): StoryObj => ({ render: (_args, context) => <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={scenario}><Home /></ApplicationPageExample> });
 export const Default = example(standard);

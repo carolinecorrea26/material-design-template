@@ -9,31 +9,34 @@ import { Workspace, WorkspaceHeader } from '../../components/admin/AdminPrimitiv
 import ResponsiveTableContainer from '../../components/docs/ResponsiveTableContainer';
 import LoadingSpinner from '../../components/feedback/LoadingSpinner';
 import { getSitePagePrototypeUrl } from '../../config/sitePrototype';
-import { getPageDefinitions } from '../../config/pages';
 import { canonicalSiteKey } from '../../domain/siteIdentity.mjs';
-import { readLibraryCatalog } from '../../services/libraryCatalogService';
+import { readLibraryCatalog, type LibraryCatalog } from '../../services/libraryCatalogService';
 import { templateAssignmentPath, templateProperty, type TemplateEdit, type TemplateProperty } from '../../domain/templateEdits.mjs';
 import { useServiceData } from '../../hooks/useServiceData';
 import { openTemplateEditor, templateEditorRequest, type TemplateDraft, type TemplateEditorData } from '../../services/templateEditor';
 import TemplateEditorChat from './TemplateEditorChat';
 import TemplateEditorMap, { editorLocation, formatEditorValue, propertyLocation } from './TemplateEditorMap';
+import SitePicker from './SitePicker';
+import { globalTemplateChoice, siteChoices, type SiteChoice } from './siteChoices';
 
 const editorColumns = { display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) 320px' }, gap: 2, alignItems: 'start' };
 const editorPadding = { p: { xs: 2, md: 3 } };
 const statusLabels = { draft: 'Staged', discarded: 'Discarded', queued: 'Queued', publishing: 'Publishing', failed: 'Failed', published: 'Published' };
 
-function previewUrl(draft: TemplateDraft, site: string, page: Parameters<typeof getSitePagePrototypeUrl>[1]) {
-  const path = getPageDefinitions(site).find(definition => definition.id === page)?.path;
-  const url = new URL(getSitePagePrototypeUrl(site, page, path));
+function previewUrl(catalog: LibraryCatalog, draft: TemplateDraft, site: string, page: Parameters<typeof getSitePagePrototypeUrl>[1]) {
+  const path = catalog.data.pages.find(row => row.key === page)?.definition.path;
+  const template = catalog.data.sites.find(row => row.key === site)?.templateType;
+  const url = new URL(getSitePagePrototypeUrl(site, page, path, { template }));
   url.searchParams.set('templateDraft', draft.id);
   url.searchParams.set('draftVersion', String(draft.version));
   return url.href;
 }
 
-function DraftDetails({ data, draft, siteContext, onEdit }: { data: TemplateEditorData; draft: TemplateDraft; siteContext: string; onEdit?: (edit: TemplateEdit) => void }) {
+function DraftDetails({ catalog, siteOptions, draft, siteContext, onEdit }: { catalog: LibraryCatalog; siteOptions: SiteChoice[]; draft: TemplateDraft; siteContext: string; onEdit?: (edit: TemplateEdit) => void }) {
   const [previewSite, setPreviewSite] = useState('');
-  const affected = [...new Set(draft.impact.map(item => item.site))];
-  const site = [previewSite, siteContext, affected[0]].find(key => affected.includes(key));
+  const affected = siteOptions.filter(option => draft.impact.some(item => item.site === option.id));
+  const siteName = (key: string) => siteOptions.find(option => option.id === key)?.label ?? key;
+  const site = [previewSite, siteContext, affected[0]?.id].find(key => affected.some(option => option.id === key));
   const affectedPages = [...new Set(draft.impact.filter(item => item.site === site).flatMap(item => templateProperty(item.property)?.pages ?? []))];
 
   return <Stack gap={2}>
@@ -48,7 +51,7 @@ function DraftDetails({ data, draft, siteContext, onEdit }: { data: TemplateEdit
       <Table size="small" aria-label="Draft assignments">
         <TableHead><TableRow><TableCell>Property</TableCell><TableCell>Scope</TableCell><TableCell>Previous assignment</TableCell><TableCell>Proposed assignment</TableCell>{onEdit && <TableCell />}</TableRow></TableHead>
         <TableBody>{draft.changes.map(edit => <TableRow key={`${edit.property}/${edit.site}`}>
-          <TableCell>{templateProperty(edit.property)?.label}</TableCell><TableCell>{data.sites.find(site => site.key === edit.site)?.name ?? edit.site ?? 'Global template'}</TableCell>
+          <TableCell>{templateProperty(edit.property)?.label}</TableCell><TableCell>{edit.site ? siteName(edit.site) : globalTemplateChoice.label}</TableCell>
           <TableCell>{edit.previous === null ? 'Use global default' : formatEditorValue(templateProperty(edit.property), edit.previous)}</TableCell><TableCell>{edit.value === null ? 'Use global default' : formatEditorValue(templateProperty(edit.property), edit.value)}</TableCell>
           {onEdit && <TableCell><Button onClick={() => onEdit(edit)}>Edit</Button></TableCell>}
         </TableRow>)}</TableBody>
@@ -60,16 +63,14 @@ function DraftDetails({ data, draft, siteContext, onEdit }: { data: TemplateEdit
         <Table size="small" aria-label="Effective Site impact">
           <TableHead><TableRow><TableCell>Property</TableCell><TableCell>Site</TableCell><TableCell>Published</TableCell><TableCell>Preview</TableCell><TableCell>Source in preview</TableCell></TableRow></TableHead>
           <TableBody>{draft.impact.map(item => <TableRow key={`${item.property}/${item.site}`}>
-            <TableCell>{templateProperty(item.property)?.label}</TableCell><TableCell>{data.sites.find(site => site.key === item.site)?.name ?? item.site}</TableCell>
+            <TableCell>{templateProperty(item.property)?.label}</TableCell><TableCell>{siteName(item.site)}</TableCell>
             <TableCell>{formatEditorValue(templateProperty(item.property), item.before)}</TableCell><TableCell>{formatEditorValue(templateProperty(item.property), item.after)}</TableCell><TableCell>{item.inherited ? 'Global template' : 'Site override'}</TableCell>
           </TableRow>)}</TableBody>
         </Table>
       </ResponsiveTableContainer>
       {site && <Stack direction={{ xs: 'column', sm: 'row' }} gap={1} alignItems={{ sm: 'center' }}>
-        <TextField select size="small" label="Preview Site" value={site} onChange={event => setPreviewSite(event.target.value)}>
-          {affected.map(key => <MenuItem key={key} value={key}>{data.sites.find(candidate => candidate.key === key)?.name ?? key}</MenuItem>)}
-        </TextField>
-        {affectedPages.map(page => <Button key={page} href={previewUrl(draft, site, page)} target="_blank" rel="noopener noreferrer">Preview {getPageDefinitions(site).find(entry => entry.id === page)?.displayName ?? page}</Button>)}
+        <SitePicker options={affected} site={site} onChange={setPreviewSite} label="Preview Site" size="small" sx={{ minWidth: 240 }} />
+        {affectedPages.map(page => <Button key={page} href={previewUrl(catalog, draft, site, page)} target="_blank" rel="noopener noreferrer">Preview {catalog.data.pages.find(entry => entry.key === page)?.definition.displayName ?? page}</Button>)}
       </Stack>}
     </>}
   </Stack>;
@@ -197,6 +198,8 @@ function Editor() {
     return failure ? <Alert severity="error" action={<Button onClick={() => void Promise.all([refresh(), refreshCatalog()])}>Retry</Button>}>{failure.message}</Alert> : <LoadingSpinner ariaLabel="Loading Site map" />;
   }
   const draftContext = draft?.status === 'draft' ? { id: draft.id, expectedVersion: draft.version } : {};
+  const editableSites = new Set(data.sites.map(entry => entry.key));
+  const siteOptions = siteChoices(catalog.data.sites.filter(entry => editableSites.has(entry.key)), catalog.data.associationEntities, catalog.data.organizations);
   const saveChanges: SaveChanges = (changes, reason) => perform(async () => {
     const saved = await templateEditorRequest<TemplateDraft>({
       action: 'save', baseRevision: data.revision, ...draftContext, reason: reason || draft?.reason, changes,
@@ -226,11 +229,8 @@ function Editor() {
     {siteParam && !site && <Alert severity="info">The requested Site is unavailable. Choose an active Site to see its effective values.</Alert>}
     <Paper variant="outlined" sx={{ px: { xs: 2, md: 2.5 }, py: 1.5 }}>
       <Stack direction={{ xs: 'column', sm: 'row' }} gap={1.5} justifyContent="space-between" alignItems={{ sm: 'center' }}>
-        <TextField select size="small" label="Site context" value={site} sx={{ width: { xs: '100%', sm: 320 } }}
-          onChange={event => { setAssignment(undefined); go(path, event.target.value); }}>
-          <MenuItem value="">Global template</MenuItem>
-          {data.sites.map(entry => <MenuItem key={entry.key} value={entry.key}>{entry.name}</MenuItem>)}
-        </TextField>
+        <SitePicker options={[globalTemplateChoice, ...siteOptions]} site={site || 'all'} size="small" sx={{ width: { xs: '100%', sm: 320 } }}
+          onChange={key => { setAssignment(undefined); go(path, key === 'all' ? '' : key); }} />
         <Button component={RouterLink} to={editorLocation(site, showDrafts ? [] : ['drafts'])}>{showDrafts ? 'Site map' : 'Drafts & releases'}</Button>
       </Stack>
     </Paper>
@@ -245,7 +245,7 @@ function Editor() {
           <Button disabled={busy} loading={loading} onClick={() => void perform(async () => {})}>Refresh</Button>
         </Stack>
         {loading && draftId && !draft && <LoadingSpinner ariaLabel="Loading draft details" />}
-        {draft && <DraftDetails key={draft.id} data={data} draft={draft} siteContext={site} onEdit={draftContext.id && !draft.conflict ? editAssignment : undefined} />}
+        {draft && <DraftDetails key={draft.id} catalog={catalog} siteOptions={siteOptions} draft={draft} siteContext={site} onEdit={draftContext.id && !draft.conflict ? editAssignment : undefined} />}
         {draft && <Stack direction="row" gap={1} flexWrap="wrap">
           {draft.status === 'draft' && <Button variant="contained" disabled={busy || draft.conflict} onClick={() => setPublishing(true)}>Publish</Button>}
           {(draft.status === 'draft' || draft.status === 'queued' || draft.status === 'failed' && !draft.targetRevision) && <Button disabled={busy} onClick={() => void transition('discard')}>Discard draft</Button>}

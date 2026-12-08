@@ -3,7 +3,7 @@ import { afterEach, expect, it } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createComponentAnalyzer, storyForComponent } from './storybook-component-analysis.mjs';
+import { applicationPageBindings, createComponentAnalyzer, storyForComponent, validateStoryPage } from './storybook-component-analysis.mjs';
 
 const roots = [];
 afterEach(() => roots.splice(0).forEach(root => fs.rmSync(root, { recursive: true, force: true })));
@@ -28,6 +28,21 @@ it('does not count a declared meta component when the render replaces it with co
  const [row] = analyze(`import Real from './Real'; export default {title:'Forms/Real',component:Real}; export const Fake = {render: () => <div><input /></div>};`);
  expect(row.components).toEqual([]);
 });
+it('follows a story factory even when the resulting configuration is spread into a story', () => {
+ const rows = analyze(`import Real from './Real'; import Other from './Other'; export default {title:'Forms/Real',component:Real}; function example(){ return {render: () => <Other />}; } export const Direct = example(); export const Spread = { ...example(), args: {} }; export const Copied = { ...example(), render: () => <input /> };`);
+ expect(rows.map(row => row.renderKind)).toEqual(['explicit render', 'explicit render', 'explicit render']);
+ expect(rows.map(row => row.components.map(component => component.source))).toEqual([['src/components/Other.tsx'], ['src/components/Other.tsx'], []]);
+});
+it('reports an unresolved factory instead of crediting the metadata component', () => {
+ const [row] = analyze(`import Real from './Real'; import { createStory } from 'another-package'; export default {title:'Forms/Real',component:Real}; export const Unknown = createStory();`);
+ expect(row.components).toEqual([]);
+ expect(row.unresolved).toContain('Cannot resolve the story renderer');
+});
+it('does not credit an explicit or default renderer that an unresolved spread could replace', () => {
+ const rows = analyze(`import Real from './Real'; import { createStory } from 'another-package'; export default {title:'Forms/Real',component:Real}; export const Unknown = { ...createStory() }; export const Overwritten = { render: () => <Real />, ...createStory() }; export const LastRenderWins = { ...createStory(), render: () => <Real /> };`);
+ expect(rows.slice(0, 2).every(row => row.components.length === 0 && row.unresolved.length === 1)).toBe(true);
+ expect(rows[2].components.map(component => component.source)).toEqual(['src/components/Real.tsx']);
+});
 it('follows an aliased real import through a local interactive harness', () => {
  const [row] = analyze(`import ActualInput from './Real'; export default {title:'Forms/Real'}; function Harness(){ return <ActualInput />; } export const Interactive = {render: () => <Harness />};`);
  expect(row.components).toEqual([{ source:'src/components/Real.tsx', symbol:'default', binding:'ActualInput' }]);
@@ -48,6 +63,34 @@ it('does not count a type-only import as runtime UI', () => {
 it('links each component to its actual story, not the first export in a combined story module', () => {
  const rows = analyze(`import Real from './Real'; import Other from './Other'; export default {title:'Forms/Real'}; export const First = () => <Real />; export const Second = () => <Other />;`);
  expect(storyForComponent(rows,'src/components/Other.tsx').id).toBe('forms-real--second');
+});
+
+it('rejects a reconstructed Advisor form and accepts stories that reuse the registered page', () => {
+ const analyzer = createComponentAnalyzer();
+ const pages = applicationPageBindings(analyzer);
+ const frameStories = analyzer.stories('src/app/RoutePage.stories.tsx');
+ const advisor = frameStories.find(story => story.export === 'StandaloneVariant');
+ expect(() => validateStoryPage(advisor, pages, 'advisor-login')).not.toThrow();
+ expect(() => validateStoryPage(advisor, pages, 'membership')).toThrow('must render the registered membership page');
+ const fake = { ...advisor, components: [{ source: 'src/app/RoutePage.tsx' }, { source: 'src/components/forms/FieldRenderer.tsx' }] };
+ expect(() => validateStoryPage(fake, pages)).toThrow('must render a registered application page');
+ const helper = { ...advisor, components: [{ source: pages.get('advisor-login').source, symbol: 'AdvisorLoginFields' }] };
+ expect(() => validateStoryPage(helper, pages, 'advisor-login')).toThrow('must render the registered advisor-login page');
+ expect(storyForComponent(frameStories, 'src/app/RoutePage.tsx', analyzer)?.export).toBe('StandardFormPage');
+});
+
+it('traces only the exported component used by a story', () => {
+ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'storybook-export-audit-')); roots.push(root);
+ const directory = path.join(root, 'src/components');
+ fs.mkdirSync(directory, { recursive: true });
+ fs.writeFileSync(path.join(directory, 'Real.tsx'), 'export default function Real() { return <input />; }');
+ fs.writeFileSync(path.join(directory, 'Surface.tsx'), "import Real from './Real'; export default function Surface(){ return <p />; } export function WithRealControl(){ return <Real />; }");
+ fs.writeFileSync(path.join(directory, 'Surface.stories.tsx'), "import Surface, { WithRealControl } from './Surface'; export default {title:'Components/Surface',component:Surface}; export const Bare = {}; export const Composed = {render: () => <WithRealControl />};");
+ const analyzer = createComponentAnalyzer(root);
+ const [bare, composed] = analyzer.stories('src/components/Surface.stories.tsx');
+ expect(analyzer.renderedBindings(bare.components).map(component => component.source)).toEqual(['src/components/Surface.tsx']);
+ expect(analyzer.renderedBindings(composed.components).map(component => component.source)).toEqual(['src/components/Surface.tsx', 'src/components/Real.tsx']);
+ expect(storyForComponent([bare, composed], 'src/components/Real.tsx', analyzer)?.export).toBe('Composed');
 });
 
 it.each([true, false])('follows an imported fixture without counting copied fixture markup as a production component: real=%s', real => {

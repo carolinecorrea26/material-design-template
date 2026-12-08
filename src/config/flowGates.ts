@@ -1,6 +1,6 @@
 import { resolveCoverageJourneyPolicy } from '../domain/coverageJourneyPolicy';
 import { getFormTemplate } from './template/resolveTemplate';
-import { ruleAppliesToTemplate } from '../domain/ruleTemplates.mjs';
+import { applicationTemplate, ruleAppliesToTemplate } from '../domain/ruleTemplates.mjs';
 import { collectsBeneficiaries } from "../domain/beneficiaryParticipation";
 import { configuredHealthQuestionnaire } from "../domain/configuredHealthQuestionnaire";
 import { getPrototypeLibrary, getRelatedPrototypeLibrary } from "../domain/prototypeLibrary";
@@ -27,13 +27,13 @@ import type { FlowGate, FlowGateDefinition } from "../domain/routingRules";
 export type { FlowGate, FlowGateDefinition } from "../domain/routingRules";
 export type FlowInspectionContext = { site?: EffectiveSite; template: FormTemplate; definitions: FlowGateDefinition[] };
 export function libraryFlowContext(library: Pick<SiteRequirements, "site" | "client">): FlowInspectionContext {
-  return { site: library.site, template: library.client.features?.defaultTemplate ?? 'multi', definitions: library.site.configuration.routing?.definitions ?? [] };
+  return { site: library.site, template: library.client.features?.defaultTemplate ?? applicationTemplate.default, definitions: library.site.configuration.routing?.definitions ?? [] };
 }
 export function siteFlowContext(siteKey: string): FlowInspectionContext {
   const library = getRelatedPrototypeLibrary(siteKey);
   if (library) return libraryFlowContext(library);
   const client = getEffectiveSiteConfig(siteKey);
-  return { template: client.features?.defaultTemplate ?? 'multi', definitions: client.routingGates ?? flowGateDefinitions };
+  return { template: client.features?.defaultTemplate ?? applicationTemplate.default, definitions: client.routingGates ?? flowGateDefinitions };
 }
 
 /** Canonical business requirements controlling page participation. */

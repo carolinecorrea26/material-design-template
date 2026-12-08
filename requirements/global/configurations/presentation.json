@@ -26,13 +26,17 @@
     },
     {
       "id": "form-template",
-      "name": "Application form template",
+      "name": "Application template",
       "status": "confirmed",
       "type": "enum",
       "options": [
         "multi",
         "single"
       ],
+      "optionLabels": {
+        "multi": "Multi page",
+        "single": "Single page"
+      },
       "default": "multi",
       "source": "src/config/template/resolveTemplate.ts"
     },

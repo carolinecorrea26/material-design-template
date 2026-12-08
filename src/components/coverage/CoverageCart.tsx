@@ -507,6 +507,7 @@ export default function CoverageCart(props: CoverageCartProps) {
 
   return (
     <CoverageCartInline
+      frequencyField={props.frequencyField}
       rateFrequency={props.rateFrequency}
       showRateFrequencyToggle={props.showRateFrequencyToggle}
       grandTotal={props.grandTotal}

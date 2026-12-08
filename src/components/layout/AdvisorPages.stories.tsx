@@ -28,7 +28,7 @@ const meta = {
   loaders: [async () => ({ catalog: await readSharedCatalog() })],
   render: ({ example }: { example: Example }, context) => <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={scenarios[example]}><ApplicationSessionContext.Provider value={{ reviewSubmitted: false, advisorApplicantFlow: false, markReviewSubmitted: () => {}, setAdvisorApplicantFlow: () => {}, resetApplicationSession: () => {} }}><AdvisorPage example={example} /></ApplicationSessionContext.Provider></ApplicationPageExample>,
   parameters: {
-    layout: 'fullscreen',
+    pageBody: true, layout: 'fullscreen',
     docs: { description: { component: 'Advisor login uses fresh-start mode options, section conditions, notes and field presentation. Start and Continue remain local prototype routes; authentication and delivery are not connected.' } },
     catalog: { pages: { Start: 'advisor-login', SentToApplicant: 'advisor-send-confirmation', EditRequestSent: 'application-edit-confirmation' } },
     review: {

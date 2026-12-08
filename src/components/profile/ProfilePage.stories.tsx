@@ -30,7 +30,7 @@ const meta = {
   title: "Components/Pages/Profile/Whole page", component: Profile,
   loaders: [async () => ({ catalog: await readSharedCatalog() })],
   parameters: {
-    layout: 'fullscreen',
+    pageBody: true, layout: 'fullscreen',
     review: {
       scope: 'page-composition',
       focus: 'Review Profile wording, section order, separate adult bindings, license/travel and coverage follow-ups, financial threshold and advisor handoff. Carry shared fields, layout and record-dialog review forward.',

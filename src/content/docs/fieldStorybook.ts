@@ -55,6 +55,8 @@ export function getFieldStorybookReference(
         : story("dropdown-floating-label", "Dropdown — floating label");
     case "radio":
       return story("radio", "Radio");
+    case 'tabs':
+      return { label: 'Tabs', storyId: 'pages-advisor-whole-page--start' };
     case "checkbox":
       return story("checkbox-single", "Checkbox — single");
     case "checkbox-group":

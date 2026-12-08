@@ -2,8 +2,9 @@ import { normalizeSiteReferences } from '../domain/siteIdentity.mjs';
 import { getPrototypeLibrary } from '../domain/prototypeLibrary';
 import { syntheticRatingService } from '../domain/pricing';
 import { recoveryIncident, type RecoveryOperation } from '../domain/recoveryIncident';
+import { isTutorialPreviewRoute } from '../config/portalRoutes';
 export async function mockRequest<T>(path: string, body?: unknown): Promise<T> {
-  if (window.location.pathname.includes('/admin-center/tutorial-preview/') && path !== '/prototype/library') throw new Error('This interactive preview does not call application services.');
+  if (isTutorialPreviewRoute() && path !== '/prototype/library') throw new Error('This interactive preview does not call application services.');
   const environment = sessionStorage.getItem('prototypeReleaseEnvironment');
   if (!window.location.pathname.startsWith('/admin-center') && environment && ['/prototype/library', '/rates/quote', '/applications/submit'].includes(path) && body && typeof body === 'object') body = { ...body, environment };
   const applicantRequest = ['/applicant/save', '/rates/quote', '/applications/submit', '/payments/authorize'].includes(path) && !window.location.pathname.startsWith('/admin-center');

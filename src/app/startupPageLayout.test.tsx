@@ -5,12 +5,24 @@ import { expect, it, vi } from 'vitest';
 import LoadingSpinner from '../components/feedback/LoadingSpinner';
 import insurer from '../../requirements/global/content/insurer.json';
 import { startupMessages } from './homeStartupMessages';
+import { isAdminCenterRoute, isTutorialPreviewRoute } from '../config/portalRoutes';
+
+it.each([
+  ['/admin-center/tutorials/advisor', false],
+  ['/admin-center/tutorial-preview/page', true],
+  ['/ADMIN-CENTER/tutorials/advisor', false],
+  ['/ADMIN-CENTER/TUTORIAL-PREVIEW/page', true],
+])('keeps the application startup loader out of %s', (path, isPreview) => {
+  expect(isAdminCenterRoute(path)).toBe(true);
+  expect(isTutorialPreviewRoute(path)).toBe(isPreview);
+});
 
 it.each(['/resume', '/resume-method', '/resume-code', '/advisor-login', '/coverage'])('shows a silent branded loader on cold entry to %s', path => {
+  expect(isAdminCenterRoute(path)).toBe(false);
   const messages = startupMessages(new URL(`https://example.test/portal${path}?site=asce`), '/portal/');
   expect(messages).toBeUndefined();
   const container = document.createElement('div');
-  container.innerHTML = renderToStaticMarkup(<LoadingSpinner fullPage messages={messages} />);
+  container.innerHTML = renderToStaticMarkup(<LoadingSpinner fullPage variant="logo" messages={messages} />);
   const status = container.querySelector('[role="status"]')!;
   status.querySelectorAll('style').forEach(style => style.remove());
   expect(status.getAttribute('aria-label')).toBe('Loading page');
@@ -28,7 +40,7 @@ it('uses the authored insurer logo and gives the longer resolved Home message mo
   const messages = ['Please wait.', ...homeMessages];
   try {
     const logo = insurer['insurer.logo'];
-    await act(async () => root.render(<LoadingSpinner fullPage messages={messages} />));
+    await act(async () => root.render(<LoadingSpinner fullPage variant="logo" messages={messages} />));
     const image = container.querySelector('img')!;
     expect(image.getAttribute('src')).toBe(logo.src);
     expect(image.getAttribute('alt')).toBe(logo.alt);

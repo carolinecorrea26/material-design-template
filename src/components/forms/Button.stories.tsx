@@ -5,6 +5,7 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { createAppTheme } from '../../app/theme';
 import { readSharedCatalog } from '../../persistence/sharedCatalog';
 import { resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
+import { requirementText } from '../../domain/requirementContent';
 
 const meta = {
   id: "forms-button",
@@ -27,15 +28,15 @@ export const ColorOverride: Story = {
   loaders: [async () => ({ catalog: await readSharedCatalog() })],
   render: (_args, context) => {
     const catalog = context.loaded.catalog as Awaited<ReturnType<typeof readSharedCatalog>>;
-    const waepa = resolvePrototypeLibrary(catalog.data, 'waepa', catalog.revision).client;
+    const waepa = resolvePrototypeLibrary(catalog.data, 'waepa', catalog.revision);
     return <Stack spacing={4}>
-      {[{ name: 'Default — theme color', theme: createAppTheme() }, { name: 'WAEPA — button color override', theme: createAppTheme(waepa.theme) }].map(example =>
+      {[{ name: 'Theme color', theme: createAppTheme() }, { name: `${waepa.site.name.value} button color override`, theme: createAppTheme(waepa.client.theme) }].map(example =>
         <ThemeProvider key={example.name} theme={example.theme}>
           <Stack spacing={1.5}>
             <Typography variant="subtitle2">{example.name}</Typography>
             <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap" alignItems="center">
-              <Button variant="contained">Continue</Button>
-              <Button variant="outlined">Back</Button>
+              <Button variant="contained">{requirementText('navigation.next')}</Button>
+              <Button variant="outlined">{requirementText('navigation.back')}</Button>
               <Link href="#" onClick={event => event.preventDefault()}>View details</Link>
             </Stack>
           </Stack>
@@ -47,7 +48,7 @@ export const States: Story = {
   render: () => <Stack direction="row" spacing={2} flexWrap="wrap" useFlexGap>
     <Button variant="contained" disabled>Disabled</Button>
     <Button variant="contained" loading>Saving</Button>
-    <Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>Continue</Button>
+    <Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>{requirementText('navigation.next')}</Button>
   </Stack>,
 };
 export const Sizes: Story = {
@@ -59,20 +60,16 @@ export const Sizes: Story = {
 };
 
 export const Corners: Story = {
-  render: () => <Stack spacing={3}>
-    <Stack spacing={1}>
-      <Typography variant="body2">Rounded / pill</Typography>
-      <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
-        <Button variant="contained" sx={{ borderRadius: '9999px' }}>Contained</Button>
-        <Button variant="outlined" sx={{ borderRadius: '9999px' }}>Outlined</Button>
+  name: 'Button shape',
+  render: () => <Stack spacing={3}>{(['pill', 'standard'] as const).map(buttonShape => (
+    <ThemeProvider key={buttonShape} theme={createAppTheme({ type: 'preset', preset: 'default', buttonShape })}>
+      <Stack spacing={1}>
+        <Typography variant="body2">{buttonShape === 'pill' ? 'Pill' : 'Standard'}</Typography>
+        <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
+          <Button variant="contained">Contained</Button>
+          <Button variant="outlined">Outlined</Button>
+        </Stack>
       </Stack>
-    </Stack>
-    <Stack spacing={1}>
-      <Typography variant="body2">Square / standard</Typography>
-      <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
-        <Button variant="contained" sx={{ borderRadius: 1 }}>Contained</Button>
-        <Button variant="outlined" sx={{ borderRadius: 1 }}>Outlined</Button>
-      </Stack>
-    </Stack>
-  </Stack>,
+    </ThemeProvider>
+  ))}</Stack>,
 };

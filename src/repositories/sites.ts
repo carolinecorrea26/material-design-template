@@ -1,6 +1,7 @@
 import { getPrototypeLibrary, getRelatedPrototypeLibrary, type PrototypeLibrary } from '../domain/prototypeLibrary';
 import { detachedSiteRepository } from "./staticSiteAdapter";
 import type { Site } from "../domain/sites";
+import { applicationTemplate } from '../domain/ruleTemplates.mjs';
 
 function isHostingAssociation(library: PrototypeLibrary, id: string) {
   return id === library.clientIdentity.key || id === library.clientIdentity.id;
@@ -52,7 +53,7 @@ export function getSite(id: string): Site | undefined {
   const row = library.site;
   return {
     id: row.siteKey, hostingAssociationId: row.hostingAssociationKey, name: row.name.value,
-    templateType: library.client.features?.defaultTemplate ?? 'multi', status: 'active',
+    templateType: library.client.features?.defaultTemplate ?? applicationTemplate.default, status: 'active',
     associationSelection: structuredClone(library.associationContext.selection),
     associationBranding: structuredClone(library.associationContext.branding),
   };

@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { Box, Link, Stack, Typography } from "@mui/material";
-import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
-import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
-import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
-import AccessTimeRoundedIcon from "@mui/icons-material/AccessTimeRounded";
+import { ContactDetails } from "./AssociationContactDetails";
 import type { ClientConfig } from "../../config/clients/types";
 import { getContent } from "../../content";
 import AppModal from "../layout/AppModal";
@@ -66,88 +63,7 @@ export default function AppFooter({ client }: AppFooterProps) {
               {footerContent.administeredByLabel}
             </Typography>
 
-            <Typography variant="caption" color="text.secondary">
-              {client.branding.name}
-              {client.support.address?.organization && (
-                <>
-                  <br />
-                  {client.support.address.organization}
-                </>
-              )}
-              {client.support.address?.street && (
-                <>
-                  <br />
-                  {client.support.address.street}
-                </>
-              )}
-              {client.support.address?.city && (
-                <>
-                  <br />
-                  {client.support.address.city}
-                  {client.support.address.state &&
-                    `, ${client.support.address.state}`}
-                  {client.support.address.zip &&
-                    ` ${client.support.address.zip}`}
-                </>
-              )}
-            </Typography>
-
-            <Stack sx={{ mt: 2 }} spacing={0.75}>
-              {client.support.website && (
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <LanguageRoundedIcon
-                    sx={{ fontSize: 16, color: "text.secondary" }}
-                  />
-                  <Link
-                    href={/^https?:\/\//i.test(client.support.website) ? client.support.website : `https://${client.support.website}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="caption"
-                  >
-                    {client.support.website}
-                  </Link>
-                </Stack>
-              )}
-
-              {client.support.email && (
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <EmailRoundedIcon
-                    sx={{ fontSize: 16, color: "text.secondary" }}
-                  />
-                  <Link
-                    href={`mailto:${client.support.email}`}
-                    variant="caption"
-                  >
-                    {client.support.email}
-                  </Link>
-                </Stack>
-              )}
-
-              {(client.support.phoneDisplay ?? client.support.phone) && (
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <PhoneRoundedIcon
-                    sx={{ fontSize: 16, color: "text.secondary" }}
-                  />
-                  <Link
-                    href={`tel:${client.support.phone}`}
-                    variant="caption"
-                  >
-                    {client.support.phoneDisplay ?? client.support.phone}
-                  </Link>
-                </Stack>
-              )}
-
-              {client.support.phoneHours && (
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <AccessTimeRoundedIcon
-                    sx={{ fontSize: 16, color: "text.secondary" }}
-                  />
-                  <Typography variant="caption" color="text.secondary">
-                    {client.support.phoneHours}
-                  </Typography>
-                </Stack>
-              )}
-            </Stack>
+            <ContactDetails name={client.branding.name} support={client.support} compact showHours />
 
             {client.licenseInfo && client.licenseInfo.length > 0 && (
               <Typography variant="body1" color="text.secondary" sx={{ mt: 2 }}>

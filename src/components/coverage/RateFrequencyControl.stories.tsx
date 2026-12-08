@@ -12,16 +12,11 @@ const meta = {
 
 export default meta;
 
-export const Interactive = () => {
-  const [value, setValue] = useState<RateFrequency>("monthly");
-  return <ComponentFixture>{fixture => <RateFrequencyControl field={fixture.fieldSurfaces.coverageControls.mapping.fields.find(field => field.id === "rate-frequency")} value={value} onChange={setValue} />}</ComponentFixture>;
-};
+function Example({ aligned = false }: { aligned?: boolean }) {
+  const [value, setValue] = useState<RateFrequency>(aligned ? "annual" : "monthly");
+  return <ComponentFixture>{fixture => <RateFrequencyControl field={fixture.fieldSurfaces.coverageControls.mapping.fields.find(field => field.id === "rate-frequency")}
+    value={value} onChange={setValue} justifyContent={aligned ? "end" : undefined} />}</ComponentFixture>;
+}
 
-export const EndAligned = () => (
-  <ComponentFixture>{fixture => <RateFrequencyControl
-    field={fixture.fieldSurfaces.coverageControls.mapping.fields.find(field => field.id === "rate-frequency")}
-    value="annual"
-    onChange={() => {}}
-    justifyContent="end"
-  />}</ComponentFixture>
-);
+export const Interactive = () => <Example />;
+export const EndAligned = () => <Example aligned />;

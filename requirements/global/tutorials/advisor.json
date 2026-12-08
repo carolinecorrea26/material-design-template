@@ -13,7 +13,7 @@
     "start": {
       "title": "Start a new application",
       "paragraphs": [
-        "Open the advisor entry and select Start. Enter the advisor email, phone number and code, then choose Log in. The new application begins at Membership.",
+        "Open the advisor entry and select Start. Enter the advisor email, phone number and code, then choose Next. The new application begins at Membership.",
         "Use Continue when returning to an application already started."
       ],
       "actor": "Advisor",
@@ -280,7 +280,7 @@
     "continue": {
       "title": "Find the saved application",
       "paragraphs": [
-        "On advisor entry, select Continue and enter the applicant email used to begin the application. Choose Log in.",
+        "On advisor entry, select Continue and enter the applicant email used to begin the application. Choose Next.",
         "The applicant email identifies the application. The following authentication steps use the advisor’s own email and phone, matched to the saved advisor record; applicant contact details do not authenticate the advisor."
       ],
       "actor": "Advisor",

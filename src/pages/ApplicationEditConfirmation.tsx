@@ -5,6 +5,7 @@ import {
   Button,
   Stack,
 } from "@mui/material";
+import { visuallyHidden } from "@mui/utils";
 import UndoRoundedIcon from "@mui/icons-material/UndoRounded";
 import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
 import { useNavigate } from "react-router-dom";
@@ -66,14 +67,7 @@ export default function ApplicationEditConfirmation() {
             ref={announcementRef}
             role="status"
             aria-live="polite"
-            sx={{
-              position: "absolute",
-              width: 1,
-              height: 1,
-              overflow: "hidden",
-              clip: "rect(0 0 0 0)",
-              whiteSpace: "nowrap",
-            }}
+            sx={visuallyHidden}
           />
           <Alert severity="success" icon={<UndoRoundedIcon fontSize="small" />}>
             {requirementText('confirmation.edit.message')}

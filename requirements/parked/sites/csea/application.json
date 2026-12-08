@@ -198,17 +198,17 @@
         "id": "site:{{site}}",
         "key": "site:{{site}}",
         "definition": {
-          "phone": "8778472732",
-          "phoneDisplay": "(877) 847-2732",
-          "email": "cseainsurance@pearlinsurance.com",
-          "website": "www.pearlcarroll.com/csea",
           "address": {
             "organization": "Pearl Carroll & Associates, LLC",
             "street": "12 Cornell Road",
             "city": "Latham",
             "state": "New York",
             "zip": "12110"
-          }
+          },
+          "phone": "8778472732",
+          "phoneDisplay": "(877) 847-2732",
+          "email": "cseainsurance@pearlinsurance.com",
+          "website": "www.pearlcarroll.com/csea"
         },
         "position": 0,
         "scope": "site",

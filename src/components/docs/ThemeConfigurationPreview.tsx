@@ -1,3 +1,4 @@
+import { applicationTemplate, applicationTemplateOptions } from '../../domain/ruleTemplates.mjs';
 import { useMemo, useState } from "react";
 import { Box, Card, CardContent, Checkbox, FormControlLabel, Radio, RadioGroup, Stack, Typography } from "@mui/material";
 import { ColorField } from "./ColorField";
@@ -11,15 +12,14 @@ import Home from "../../pages/Home";
 import { getApplyingWorksPresentation } from '../../config/homepagePresentation';
 import type { PrototypeLibrary } from '../../domain/prototypeLibrary';
 
-const PRESET_IDS: ThemeColorId[] = ["default", "teal", "purple", "dark-blue"];
 const HEX_COLOR_PATTERN = /^#[\da-f]{3}([\da-f]{3})?$/i;
 type ThemeSelection = ThemeColorId | "custom";
-const presetOptions = PRESET_IDS.map((id) => ({ id, label: themeColorLabels[id], color: createAppTheme({ type: "preset", preset: id }).palette.primary.main }));
+const presetOptions = (Object.keys(themeColorLabels) as ThemeColorId[]).map(id => ({ id, label: themeColorLabels[id], color: createAppTheme(id).palette.primary.main }));
 
 export default function ThemeConfigurationPreview({ library }: { library: PrototypeLibrary }) {
   const { client } = library;
   const [themeSelection, setThemeSelection] = useState<ThemeSelection>(client.theme?.type === "custom" ? "custom" : client.theme?.preset ?? "default");
-  const [template, setTemplate] = useState<"single" | "multi">(client.features?.defaultTemplate ?? "multi");
+  const [template, setTemplate] = useState<"single" | "multi">(client.features?.defaultTemplate ?? applicationTemplate.default);
   const [singlePageArtwork, setSinglePageArtwork] = useState<"none" | "clouds-cat-umbrella">(client.features?.singlePageArtwork ?? "none");
   const [homePageVariant, setHomePageVariant] = useState<HomePageVariant>(client.features?.homePageVariant ?? "default");
   const [customColor, setCustomColor] = useState(client.theme?.type === "custom" ? client.theme.primary : createAppTheme(client.theme).palette.primary.main);
@@ -37,7 +37,7 @@ export default function ThemeConfigurationPreview({ library }: { library: Protot
 
   return <Stack spacing={2.5}>
     <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 900 }}>
-      Choose a theme color and optionally override the filled primary button color. Changes apply to this preview only.
+      Changes apply to this preview only.
     </Typography>
     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: "minmax(0, 1fr) 340px" }, gap: 3, alignItems: "start" }}>
       <Card variant="outlined" sx={{ minWidth: 0, overflow: "hidden" }}>
@@ -55,8 +55,7 @@ export default function ThemeConfigurationPreview({ library }: { library: Protot
       </Card>
       <Card variant="outlined" sx={{ position: { lg: "sticky" }, top: { lg: 24 } }}>
         <CardContent>
-          <Typography variant="h6" component="h2">Preview color theme</Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 2 }}>Select a preset or enter one custom theme color.</Typography>
+          <Typography variant="h6" component="h2" sx={{ mb: 1 }}>Theme color</Typography>
           <RadioGroup value={themeSelection} onChange={(event) => { const selection = event.target.value as ThemeSelection; setThemeSelection(selection); if (selection !== "custom") { setCustomColor(createAppTheme(selection).palette.primary.main); } }} aria-label="Theme color">
             <Stack spacing={1}>
               {presetOptions.map((option) => <Box key={option.id} sx={{ border: "1px solid", borderColor: themeSelection === option.id ? "primary.main" : "divider", borderRadius: 2, px: 1 }}>
@@ -79,15 +78,14 @@ export default function ThemeConfigurationPreview({ library }: { library: Protot
               <FormControlLabel value="dark" control={<Radio />} label="White text" />
             </RadioGroup>
           </Stack>}
-          <Typography variant="h6" component="h2" sx={{ mt: 3 }}>Buttons</Typography>
-          <Typography variant="subtitle2" sx={{ mt: 1 }}>Button shape</Typography>
+          <Typography variant="h6" component="h2" sx={{ mt: 3 }}>Button shape</Typography>
           <RadioGroup row value={buttonShape} onChange={event => setButtonShape(event.target.value as "standard" | "pill")} aria-label="Button shape">
             <FormControlLabel value="standard" control={<Radio />} label="Standard" />
             <FormControlLabel value="pill" control={<Radio />} label="Pill" />
           </RadioGroup>
 
-          <Typography variant="h6" component="h2" sx={{ mt: 3 }}>Form template</Typography>
-          <RadioGroup value={template} onChange={event => setTemplate(event.target.value as "single" | "multi")} aria-label="Form template"><FormControlLabel value="multi" control={<Radio />} label="Multi-page"/><FormControlLabel value="single" control={<Radio />} label="Single-page"/></RadioGroup>
+          <Typography variant="h6" component="h2" sx={{ mt: 3 }}>{applicationTemplate.name}</Typography>
+          <RadioGroup value={template} onChange={event => setTemplate(event.target.value as "single" | "multi")} aria-label={applicationTemplate.name}>{applicationTemplateOptions.map(option => <FormControlLabel key={option.value} value={option.value} control={<Radio />} label={option.label} />)}</RadioGroup>
           {template === "single" && <><Typography variant="subtitle2">Single-page artwork</Typography><RadioGroup value={singlePageArtwork} onChange={event => setSinglePageArtwork(event.target.value as "none" | "clouds-cat-umbrella")} aria-label="Single-page artwork"><FormControlLabel value="none" control={<Radio />} label="Hero text only (default)"/><FormControlLabel value="clouds-cat-umbrella" control={<Radio />} label="Clouds, cat and umbrella"/></RadioGroup><Typography variant="caption" color="text.secondary">Hero preview. Open the Site preview to inspect application sections and the desktop umbrella/cat scene.</Typography></>}
           <Typography variant="h6" component="h2" sx={{ mt: 3 }}>Preview homepage</Typography>
           <RadioGroup value={homePageVariant} onChange={(event) => setHomePageVariant(event.target.value as HomePageVariant)} aria-label="Homepage variant">

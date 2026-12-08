@@ -1,24 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, Stack } from '@mui/material';
 import StandaloneFormPage from './StandaloneFormPage';
-import FieldRenderer from '../forms/FieldRenderer';
-import { useForm } from 'react-hook-form';
-import { resolveMappedFields } from '../../domain/requirementFields';
-import { getPageTitle, getPageSubhead } from '../../config/pages';
+import Resume from '../../pages/Resume';
+import ApplicationPageExample, { type ApplicationPageScenario } from '../../../.storybook/applicationPageExample';
+import RecoveryExampleProvider from '../../../.storybook/RecoveryExampleProvider';
+import { readSharedCatalog, type SharedCatalog } from '../../persistence/sharedCatalog';
 
+const scenario: ApplicationPageScenario = { capability: 'standard', description: 'The Resume form in its standalone layout.', values: {} };
 const meta = {
   id: 'layout-standalone-form-page', title: 'Components/Layout/Containers/Standalone form page', component: StandaloneFormPage,
-  parameters: { layout: 'fullscreen', standalone: true },
+  parameters: { layout: 'fullscreen', pageBody: true, standalone: true, router: { initialEntries: ['/resume'] } },
+  loaders: [async () => ({ catalog: await readSharedCatalog() })],
 } satisfies Meta<typeof StandaloneFormPage>;
 export default meta;
-function Example() {
-  const field = resolveMappedFields({ page: 'resume' }).find(field => field.id === 'resume-email')!;
-  const form = useForm<Record<string, string | boolean | string[]>>({ defaultValues: { [field.id]: '' } });
-  return <StandaloneFormPage title={getPageTitle('resume')} subhead={getPageSubhead('resume')} onBack={() => {}}>
-    <Stack component="form" spacing={2} onSubmit={form.handleSubmit(() => {})}>
-      <FieldRenderer field={field} control={form.control} errors={form.formState.errors} />
-      <Button type="submit" variant="contained">Continue</Button>
-    </Stack>
-  </StandaloneFormPage>;
-}
-export const Default: StoryObj = { render: () => <Example /> };
+
+export const Default: StoryObj = {
+  render: (_args, context) => <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={scenario}>
+    <RecoveryExampleProvider><Resume /></RecoveryExampleProvider>
+  </ApplicationPageExample>,
+};

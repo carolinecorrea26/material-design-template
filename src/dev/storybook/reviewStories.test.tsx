@@ -6,10 +6,13 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { isReviewPolicy } from '../../domain/reviewPolicy';
 import * as stories from '../../components/review/ReviewPage.stories';
+import { Scrollable as ElectronicConsentNotice } from '../../components/content/LegalReviewSection.stories';
 
 const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
 afterEach(() => vi.unstubAllGlobals());
-it.each(Object.entries(stories).filter(([key]) => key !== 'default'))('renders Review %s from fresh-start fields and policies', async (name, story) => {
+const examples = Object.entries(stories).filter(([key]) => key !== 'default');
+examples.push(['Electronic Consent notice', ElectronicConsentNotice]);
+it.each(examples)('renders Review %s from fresh-start fields and policies', async (name, story) => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const previous = getPrototypeLibrary(), original = JSON.stringify(catalog);
   const container = document.createElement('div'), root = createRoot(container); document.body.append(container);
@@ -19,6 +22,12 @@ it.each(Object.entries(stories).filter(([key]) => key !== 'default'))('renders R
     expect(isReviewPolicy(getPrototypeLibrary()!.client.reviewPolicy)).toBe(true);
     expect(container.querySelectorAll('[data-legal-review-section]')).toHaveLength(2);
     expect(container.querySelector('input[name="review-self-consent"]')).not.toBeNull();
+    if (name === 'Electronic Consent notice') {
+      const play = ElectronicConsentNotice.play as unknown as (context: { canvasElement: HTMLElement }) => Promise<void>;
+      await act(async () => play({ canvasElement: container }));
+      const viewer = document.querySelector('#review-legal-document-content')?.closest('[role="dialog"]');
+      expect(viewer?.querySelector('h2')?.textContent).toContain('IMPORTANT NOTICE');
+    }
     if (name === 'Empty') {
       const readAndSign = container.querySelector<HTMLElement>('#read-and-sign-print-content')!;
       const electronicConsent = container.querySelector<HTMLElement>('#electronic-consent-print-content')!;

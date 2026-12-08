@@ -49,7 +49,7 @@ export const Info: StoryObj = {
 };
 
 export const ProgressSavedPreset: StoryObj = {
-  name: "ProgressSavedSnackbar (preset)",
+  name: "Progress saved",
   render: () => {
     const [open, setOpen] = useState(false);
     return (

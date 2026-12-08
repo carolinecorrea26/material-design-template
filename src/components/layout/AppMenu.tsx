@@ -19,7 +19,7 @@ import QuickDecisionDrawerContent, {
 } from "../content/QuickDecisionExplainer";
 import { useComponentContent } from "../content/ComponentContentContext";
 import type { ClientConfig } from "../../config/clients/types";
-import { router } from "../../app/router";
+import { useNavigate } from "react-router-dom";
 import AssociationContactDetails from "./AssociationContactDetails";
 
 type AppMenuProps = {
@@ -38,11 +38,12 @@ export default function AppMenu({ open, onClose, client }: AppMenuProps) {
 
 function AppMenuContent({ onClose, client }: Pick<AppMenuProps, "onClose" | "client">) {
   const openDrawer = useDrawerNavigation()!;
+  const navigate = useNavigate();
   const { titlePrefix } = useComponentContent().help.quickDecision;
 
   function handleNavigate(path: string) {
     onClose();
-    void router.navigate(path);
+    void navigate(path);
   }
 
   return (

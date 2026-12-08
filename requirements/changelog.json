@@ -22,8 +22,8 @@
     },
     {
       "id": "CHG-005",
-      "description": "ASCE, ABE and WAEPA's separately named membership ID fields are one shared field, member-id. It is optional by default and required for ASCE. Recorded in the requirements; the prototype still uses the site-specific fields.",
-      "reason": "The fields collect the same answer, so they share one definition with site-level required settings."
+      "description": "The shared member-id field is optional by default and required for ASCE. ABE and WAEPA use their assigned membership ID fields.",
+      "reason": "The global template defines member ID collection. Each Site assigns the membership fields and requirements it uses."
     },
     {
       "id": "CHG-006",

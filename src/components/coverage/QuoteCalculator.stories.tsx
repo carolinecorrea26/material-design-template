@@ -81,7 +81,7 @@ export const MultipleTermProducts: StoryObj = {
 };
 
 export const EligibilityAlreadyKnown: StoryObj = {
-  name: "collectEligibility=false + initialEligibility (Home page trigger)",
+  name: "Quote with eligibility answers",
   render: () => (
     <QuoteCalculatorDemo
       initialEligibility={{ birthday: "1990-05-14", zipCode: "10001", state: "NY" }}
@@ -98,7 +98,7 @@ export const EligibilityAlreadyKnown: StoryObj = {
 };
 
 export const InlineHomepage: StoryObj = {
-  name: "Inline progressive flow (quote-first homepage)",
+  name: "Quote-first Home page",
   render: () => (
     <Box sx={{ maxWidth: 840, mx: "auto", p: { xs: 2, sm: 4 } }}>
       <QuoteCalculator

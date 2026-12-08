@@ -24,6 +24,8 @@ import {
   MenuItem,
   Select,
   Stack,
+  Tab,
+  Tabs,
   TextField,
   Typography,
   type TextFieldProps,
@@ -58,6 +60,7 @@ type FieldRendererProps = {
   /** Keep a compact helper line so routine feedback does not move the next input. */
   reserveFeedbackSpace?: boolean;
   feedback?: ReactNode;
+  describedBy?: string;
 };
 
 
@@ -281,6 +284,7 @@ function FieldRendererInput({
   onValueChange,
   reserveFeedbackSpace,
   feedback,
+  describedBy,
 }: FieldRendererProps) {
   const relatedFields = useContext(FieldDefinitionsContext);
   const validationRules = getFieldValidationRules(field);
@@ -326,6 +330,25 @@ function FieldRendererInput({
     return <TextLikeField {...options} field={field} value={options.value ?? String(controllerField.value ?? "")}
       onChange={handleChange} onBlur={controllerField.onBlur} hideLabel={hideLabel} margin={margin}
       hasError={Boolean(errors[field.id])} helperText={options.helperText ?? resolvedHelperText} />;
+  }
+
+  if (field.inputType === 'tabs') {
+    const options = field.options ?? [];
+    const feedbackId = `${field.id}-tabs-feedback`;
+    const description = [describedBy, resolvedHelperText ? feedbackId : undefined].filter(Boolean).join(' ') || undefined;
+    return <Controller name={field.id} control={control} rules={validationRules} render={({ field: input }) => {
+      const selected = options.find(option => option.value === input.value)?.value ?? false;
+      return <Box sx={{ width: '100%' }}>
+        <Tabs value={selected} variant="fullWidth" onBlur={input.onBlur} aria-label={field.label}
+          aria-describedby={description} aria-invalid={hasError || undefined}
+          onChange={(_, value: string) => { input.onChange(value); onValueChange?.(value); }}
+          sx={{ borderBottom: 1, borderColor: 'divider', minHeight: 44, '& .MuiTab-root': { minHeight: 44 } }}>
+          {options.map((option, index) => <Tab key={option.value} label={option.label} value={option.value} disabled={field.disabled}
+            ref={(selected ? selected === option.value : index === 0) ? input.ref : undefined} />)}
+        </Tabs>
+        {resolvedHelperText && <FormHelperText id={feedbackId} error={hasError}>{resolvedHelperText}</FormHelperText>}
+      </Box>;
+    }} />;
   }
 
   if (field.inputType === "radio") {

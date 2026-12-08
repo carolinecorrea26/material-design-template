@@ -8,8 +8,7 @@ import businessMeta, { Default as business } from '../../components/contact/Busi
 import personalMeta, { IndependentApplicants } from '../../components/profile/ProfilePersonalInformation.stories';
 import addressMeta, { MappedPhysicianAddresses } from '../../components/forms/AddressFields.stories';
 import reviewMeta, { MemberAndSpouse as ReviewMemberAndSpouse } from '../../components/review/ReviewSections.stories';
-import { WithEditButtons } from '../../components/content/ApplicationDocumentPreview.stories';
-import { Default as LegalSection } from '../../components/content/LegalReviewSection.stories';
+import { Default as DocumentPreview } from '../../components/content/ApplicationDocumentPreview.stories';
 import profileMeta, { PersonalInformation, OtherCoverage, FinancialQuestionnaire, SpouseInformation } from '../../components/profile/ProfileSections.stories';
 import physicianMeta, { Default as physician } from '../../components/forms/PhysicianInformation.stories';
 import * as fieldStories from '../../components/forms/FieldRenderer.stories';
@@ -92,21 +91,15 @@ it('restores mapped physician addresses into distinct member and spouse bindings
   } finally { await act(async () => root.unmount()); container.remove(); }
 });
 
-it('invokes document edit and disclosure Print callbacks in their standalone examples', async () => {
+it('shows the read-only document preview without an application session', async () => {
   const installed = vi.spyOn(library, 'installPrototypeLibrary');
   const container = document.createElement('div'), root = createRoot(container);
   document.body.append(container);
   try {
     const render = (story: { render?: unknown; args?: object }) => (story.render as (args: object, context: object) => ReactNode)(story.args ?? {}, {});
-    await act(async () => root.render(<MemoryRouter>{render(WithEditButtons)}</MemoryRouter>));
-    const edit = container.querySelector<HTMLButtonElement>('button[aria-label="Edit Membership"]')!;
-    expect(edit).not.toBeNull();
-    await act(async () => edit.click());
-    expect(container.textContent).toContain('Edit requested: membership');
-    await act(async () => root.render(<MemoryRouter>{render(LegalSection)}</MemoryRouter>));
-    await act(async () => [...container.querySelectorAll('button')].find(button => button.textContent === 'Print')!.click());
-    expect(LegalSection.args?.onPrint).toHaveBeenCalledOnce();
-    expect(container.textContent).not.toContain('Print callback requested.');
+    await act(async () => root.render(<MemoryRouter>{render(DocumentPreview)}</MemoryRouter>));
+    expect(container.textContent).toContain('Jordan Morgan');
+    expect(container.querySelector('button[aria-label^="Edit"]')).toBeNull();
     expect(installed).not.toHaveBeenCalled();
   } finally { await act(async () => root.unmount()); container.remove(); }
 });

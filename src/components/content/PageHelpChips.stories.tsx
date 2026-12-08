@@ -24,7 +24,7 @@ export const Default: StoryObj = {
 };
 
 export const Empty: StoryObj = {
-  name: "Empty (renders null)",
+  name: "No help topics",
   render: () => (
     <>
       <PageHelpChips items={[]} onSelect={() => {}} />
@@ -34,7 +34,7 @@ export const Empty: StoryObj = {
 };
 
 export const NarrowContainerWithOverflow: StoryObj = {
-  name: "Narrow container (overflow-fade, mobile-only)",
+  name: "Narrow layout",
   render: () => (
     <Box sx={{ maxWidth: 280, border: "1px dashed", borderColor: "divider", p: 1 }}>
       <PageHelpChips

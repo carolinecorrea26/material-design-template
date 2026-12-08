@@ -1,7 +1,9 @@
 import presentation from '../../requirements/global/configurations/presentation.json' with { type: 'json' };
 
-/** Layout identities come from the shared application-template definition. */
-export const supportedRuleTemplates = presentation.configurations.find(row => row.id === 'form-template').options;
+export const applicationTemplate = presentation.configurations.find(row => row.id === 'form-template');
+export const supportedRuleTemplates = applicationTemplate.options;
+export const applicationTemplateLabel = template => applicationTemplate.optionLabels[template];
+export const applicationTemplateOptions = supportedRuleTemplates.map(value => ({ value, label: applicationTemplateLabel(value) }));
 
 export function validateRuleTemplates(templates) {
   if (templates === undefined) return;
@@ -16,10 +18,9 @@ export function ruleAppliesToTemplate(rule, template) {
   return rule.templates === undefined || rule.templates.includes(template);
 }
 
-const label = template => template === 'single' ? 'Single page' : 'Multi page';
 export function ruleTemplateFilterValues(rule) {
   validateRuleTemplates(rule.templates);
-  return (rule.templates ?? supportedRuleTemplates).map(label);
+  return (rule.templates ?? supportedRuleTemplates).map(applicationTemplateLabel);
 }
 export function ruleTemplateDisplay(rule) {
   const labels = ruleTemplateFilterValues(rule);

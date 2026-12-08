@@ -5,7 +5,6 @@ import { gunzipSync } from 'node:zlib';
 import { connectPortalDatabase, digest } from './portal-db.mjs';
 import { processTemplateRelease } from './template-editor-release.mjs';
 import { checkPortalCatalog, preparePortalDatabase } from './seed-portal-db.mjs';
-import { standaloneCatalogBytes } from './standalone-catalog.mjs';
 
 const branch = 'redesignv6';
 const hostedReleaseLock = 8615916;
@@ -92,8 +91,14 @@ async function checkArtifacts() {
     throw new Error('The standalone Admin Center catalog is stale. Run npm run build:release.');
   }
   const embedded = standalone.match(/<script id="standalone-catalog" type="application\/gzip">([^<]+)<\/script>/)?.[1];
-  if (!embedded || !gunzipSync(Buffer.from(embedded, 'base64')).equals(await standaloneCatalogBytes(catalogText))) {
+  if (!embedded || !gunzipSync(Buffer.from(embedded, 'base64')).equals(Buffer.from(catalogText))) {
     throw new Error('The standalone Admin Center embedded catalog differs from the release catalog. Run npm run build:release.');
+  }
+  const storybook = standalone.match(/<script id="standalone-storybook" type="application\/gzip">([^<]+)<\/script>/)?.[1];
+  const index = await readFile('storybook-static/index.json', 'utf8');
+  const packed = storybook && JSON.parse(gunzipSync(Buffer.from(storybook, 'base64')).toString('utf8'));
+  if (!packed || packed.index !== index || !packed.manager.script || !packed.preview.script) {
+    throw new Error('The standalone Storybook differs from the release build. Run npm run build:release.');
   }
   console.log(`Prototype, Storybook and standalone Admin Center match catalog ${hash}.`);
 }

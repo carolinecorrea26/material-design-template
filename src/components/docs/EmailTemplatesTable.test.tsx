@@ -22,11 +22,10 @@ it('displays authored email requirements without reading the mock outbox', async
   const root = createRoot(host);
   try {
     await act(async () => root.render(<MemoryRouter><CommunicationsLibrary /></MemoryRouter>));
-    expect([...host.querySelectorAll('th')].some(header => header.textContent === 'Recipient')).toBe(true);
-    for (const [title, recipient] of [['Application deleted [advisor]', 'Advisor'], ['Application deleted [applicant]', 'Applicant']]) {
-      const row = [...host.querySelectorAll('tbody tr')].find(row => row.textContent?.includes(title))!;
-      expect(row.querySelectorAll('td')[1].textContent).toBe(recipient);
-    }
+    const recipientIndex = [...host.querySelectorAll('th')].findIndex(header => header.textContent === 'Recipient');
+    expect(recipientIndex).toBeGreaterThan(-1);
+    const deletions = [...host.querySelectorAll('tbody tr')].filter(row => row.firstElementChild?.textContent === 'Application deleted');
+    expect(deletions.map(row => row.children[recipientIndex].textContent)).toEqual(['Applicant', 'Advisor', 'Applicant']);
     expect(host.textContent).toContain('Application submitted');
     expect(host.textContent).toContain('Sent after all required signatures complete and the application is successfully submitted.');
     expect(host.querySelector('iframe')).toBeNull();

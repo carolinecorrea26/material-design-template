@@ -4,6 +4,7 @@ import { getResumePolicy } from '../config/resumePolicy';
 import { resumeFailureMessage, resumePageIssue, resumeIssueMessage, type ResumePageIssue } from '../domain/resumeFeedback';
 import useDeadline from '../hooks/useDeadline';
 import { useApplicationForm } from '../app/ApplicationFormContext';
+import { useApplicantRecovery } from '../app/ApplicantRecoveryContext';
 import { requirementText } from "../domain/requirementContent";
 import { useEffect, useState, type FormEvent } from 'react';
 import { useForm } from 'react-hook-form';
@@ -13,7 +14,7 @@ import { Button, CircularProgress, Stack, Typography } from '@mui/material';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { getPagePath, getPageSubhead, getPageTitle } from '../config/pages';
 import { resolveSiteId } from '../data/activeSite';
-import { applicantRecovery, readAdvisorRecoveryLookup, readSavedApplication, recoveryFromSearch, forgetResumeSession, resumeEntryQuery } from '../services/applicantSaveService';
+import { readAdvisorRecoveryLookup, readSavedApplication, recoveryFromSearch, forgetResumeSession, resumeEntryQuery } from '../services/applicantSaveService';
 import ApplicantMockOutbox from '../components/demo/ApplicantMockOutbox';
 import useCountdown from '../hooks/useCountdown';
 import ExpiringCodeAlert from '../components/feedback/ExpiringCodeAlert';
@@ -23,6 +24,7 @@ import ResendCountdownRow from '../components/feedback/ResendCountdownRow';
 
 /** Explicit preview inputs do not perform lookup or delivery. */
 export default function Resume({ initialError, initialConfirmation }: { initialError?: ResumePageIssue; initialConfirmation?: { recipient: string; secondsLeft: number } }) {
+  const applicantRecovery = useApplicantRecovery();
   const navigate = useNavigate();
   const [search] = useSearchParams();
   const siteKey = resolveSiteId();
@@ -51,7 +53,7 @@ export default function Resume({ initialError, initialConfirmation }: { initialE
 
     setError(''); setIssue(undefined); setBusy(true);
     try {
-      if (!import.meta.env.VITE_MOCK_PLATFORM_ENABLED) throw new Error(requirementText("application.ui.application-recovery-is-unavailable-please-try-again-later"));
+      if (!applicantRecovery) throw new Error(requirementText("application.ui.application-recovery-is-unavailable-please-try-again-later"));
       const hint = search.get('applicationId') ?? (saved?.recipient === recipient.trim().toLowerCase() ? saved.applicationId : '');
       const result = advisorLookup ? await applicantRecovery.request('', siteKey, recipient.trim(), undefined, { applicantEmail: advisorLookup, phone: String(form.getValues('resume-phone') ?? '') }) : isAdvisorReviewQuery(search) ? await applicantRecovery.request(hint, siteKey, recipient.trim(), 'advisor') : await applicantRecovery.request(hint, siteKey, recipient.trim());
       restart(Math.max(0, Math.ceil((result.expiresAt - Date.now()) / 1000)));

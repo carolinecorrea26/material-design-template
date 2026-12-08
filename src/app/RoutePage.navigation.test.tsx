@@ -1,6 +1,6 @@
 import { act, type ComponentProps } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { MemoryRouter, useLocation } from "react-router-dom";
+import { createMemoryRouter, MemoryRouter, RouterProvider, useLocation } from "react-router-dom";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import FormRoutePage, { type BeforeNextContext } from "./RoutePage";
 import { ApplicationFormContext } from "./ApplicationFormContext";
@@ -31,8 +31,36 @@ afterEach(async () => {
 });
 function Location() { return <output data-location>{useLocation().pathname}</output>; }
 
-async function render({ pageId = "membership", name = "Taylor", validate, onBeforeNext, prepareSubmitValues }: { pageId?: PageId; name?: string; validate?: () => string | undefined; onBeforeNext?: (context: BeforeNextContext) => boolean; prepareSubmitValues?: ComponentProps<typeof FormRoutePage>["prepareSubmitValues"] } = {}) {
-  await act(async () => root.render(<MemoryRouter><Location /><ApplicationFormContext.Provider value={{ values: { "first-name": name }, setPageValues: setValues, resetValues: () => {}, saveApplication: save }}><FormRoutePage pageId={pageId} validate={validate} onBeforeNext={onBeforeNext} prepareSubmitValues={prepareSubmitValues}>{({ allFields, control, errors }) => <FieldRenderer field={allFields[0]} control={control} errors={errors} />}</FormRoutePage></ApplicationFormContext.Provider></MemoryRouter>));
+async function render({
+  pageId = "membership", name = "Taylor", validate, onBeforeNext, prepareSubmitValues, destinationLoader,
+}: {
+  pageId?: PageId;
+  name?: string;
+  validate?: () => string | undefined;
+  onBeforeNext?: (context: BeforeNextContext) => boolean;
+  prepareSubmitValues?: ComponentProps<typeof FormRoutePage>["prepareSubmitValues"];
+  destinationLoader?: () => Promise<null>;
+} = {}) {
+  const page = <>
+    <Location />
+    <ApplicationFormContext.Provider value={{
+      values: { "first-name": name },
+      setPageValues: setValues,
+      resetValues: () => {},
+      saveApplication: save,
+    }}>
+      <FormRoutePage pageId={pageId} validate={validate} onBeforeNext={onBeforeNext} prepareSubmitValues={prepareSubmitValues}>
+        {({ allFields, control, errors }) => <FieldRenderer field={allFields[0]} control={control} errors={errors} />}
+      </FormRoutePage>
+    </ApplicationFormContext.Provider>
+  </>;
+  const app = destinationLoader
+    ? <RouterProvider router={createMemoryRouter([
+      { path: "/", element: page },
+      { path: "/eligibility", loader: destinationLoader, element: <><Location /><h1>Destination</h1></> },
+    ])} />
+    : <MemoryRouter>{page}</MemoryRouter>;
+  await act(async () => root.render(app));
 }
 async function submit() { await act(async () => container.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }))); }
 
@@ -57,17 +85,39 @@ it("holds the completed page until the intermediate-step callback continues", as
   expect(container.querySelector("[data-location]")?.textContent).toBe("/eligibility");
 });
 
-it("shows shared placeholders while the current page saves before navigation", async () => {
+it("keeps the form hidden from saving through the destination load", async () => {
   let finish: (value: null) => void = () => {};
+  let finishNavigation: (value: null) => void = () => {};
   save.mockReturnValueOnce(new Promise(resolve => { finish = resolve; }));
+  const destinationLoader = vi.fn(() => new Promise<null>(resolve => { finishNavigation = resolve; }));
+  await render({ destinationLoader });
+  await submit();
+  const status = () => container.querySelector('[role="status"][aria-label="Loading page"]');
+  expect(status()?.querySelectorAll('.MuiSkeleton-root')).toHaveLength(3);
+  expect(status()?.querySelector('img')).toBeNull();
+  expect(container.querySelector('[hidden] #membership-form')).not.toBeNull();
+
+  await act(async () => finish(null));
+  expect(destinationLoader).toHaveBeenCalledOnce();
+  expect(status()).not.toBeNull();
+  expect(container.querySelector('[hidden] #membership-form')).not.toBeNull();
+
+  await act(async () => finishNavigation(null));
+  expect(container.querySelector('.MuiSkeleton-root')).toBeNull();
+  expect(container.querySelector('#membership-form')).toBeNull();
+  expect(container.querySelector('h1')?.textContent).toBe('Destination');
+  expect(container.querySelector('[data-location]')?.textContent).toBe('/eligibility');
+});
+
+it("restores the current form with feedback when saving fails", async () => {
+  save.mockRejectedValueOnce(new Error("Save unavailable"));
   await render();
   await submit();
-  const status = container.querySelector('[role="status"][aria-label="Loading page"]');
-  expect(status?.querySelectorAll('.MuiSkeleton-root')).toHaveLength(3);
-  expect(status?.querySelector('img')).toBeNull();
-  await act(async () => finish(null));
   expect(container.querySelector('.MuiSkeleton-root')).toBeNull();
-  expect(container.querySelector('[data-location]')?.textContent).toBe('/eligibility');
+  expect(container.querySelector('[hidden] #membership-form')).toBeNull();
+  expect(container.querySelector('#membership-form')).not.toBeNull();
+  expect(container.querySelector('[role="alert"]')).not.toBeNull();
+  expect(container.querySelector('[data-location]')?.textContent).toBe('/');
 });
 it("hides Back at entry and after submitted Review, and exposes it before submission", async () => {
   await render(); expect(container.querySelector('[aria-label="Go back"]')).toBeNull();

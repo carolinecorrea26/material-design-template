@@ -8,6 +8,8 @@ import { Link as RouterLink } from 'react-router-dom';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { progressSteps } from '../../config/progressSteps';
 import { getSitePagePrototypeUrl } from '../../config/sitePrototype';
+import { supportAddressLines, type ClientSupport } from '../../domain/configuration';
+import { supportPhoneHref } from '../../data/siteSupport';
 import { resolveCompiledEffectiveSite } from '../../domain/effectiveSite';
 import { resolvePageCatalog } from '../../domain/pageCatalog';
 import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
@@ -33,6 +35,10 @@ const identityGroups = [
   { id: 'associations', name: 'Association information' },
   { id: 'support', name: 'Applicant support' },
 ];
+const supportFields = {
+  contactName: 'Name', address: 'Address', phone: 'Phone',
+  helpPhone: 'Applicant support phone', email: 'Email', website: 'Website', phoneHours: 'Phone hours', salesContact: 'Sales contact',
+} satisfies Record<Exclude<keyof ClientSupport, 'phoneDisplay'>, string>;
 
 export function editorLocation(site: string, path: string[] = []) {
   const search = new URLSearchParams();
@@ -83,8 +89,7 @@ function Facts({ rows }: { rows: { key?: string; name: string; value: ReactNode;
 }
 
 function editorPagePreviewUrl(site: string, page: Page, template: 'single' | 'multi' | undefined) {
-  const url = new URL(getSitePagePrototypeUrl(site, page.id, page.path));
-  if (template) url.searchParams.set('template', template);
+  const url = new URL(getSitePagePrototypeUrl(site, page.id, page.path, { template }));
   url.searchParams.set('editorPreview', '1');
   return url.href;
 }
@@ -295,12 +300,35 @@ export default function TemplateEditorMap({ catalog, editor, site, path, renderP
       breadcrumbs.push({ name: title, path: [areaId, node] });
       const identity = data.sites.find(row => row.key === site);
       const profiles = node === 'branding' ? data.brandingProfiles : data.supportProfiles;
-      const profile = node === 'branding' ? effective?.configuration.branding : node === 'support' ? effective?.configuration.support : undefined;
+      const supportRows = effective?.configuration.support ?? [];
+      const support = Object.fromEntries(supportRows.map(row => [row.key, row.value])) as ClientSupport;
+      const administratorPhone = support.phone ?? support.phoneDisplay;
+      const distinctHelpPhone = support.helpPhone && (!administratorPhone || supportPhoneHref(support.helpPhone.phone) !== supportPhoneHref(administratorPhone));
+      const profile = node === 'branding' ? effective?.configuration.branding : node === 'support'
+        ? Object.keys(supportFields).flatMap(key => {
+          if (key === 'helpPhone' && !distinctHelpPhone) return [];
+          const displayKey = key === 'phone' && support.phoneDisplay ? 'phoneDisplay' : key;
+          const row = supportRows.find(entry => entry.key === displayKey);
+          return row ? [row] : [];
+        }) : undefined;
       const records = profile?.filter(row => row.value != null && row.value !== '').map(row => {
         const owner = profiles.find(candidate => candidate.key === row.provenance.at(-1)?.key);
         const scope = owner?.scope === 'global' ? 'Inherited' : owner?.scope === 'site'
           ? row.provenance.length > 1 ? 'Overridden' : 'Site assignment' : 'Association assignment';
-        return { name: humanize(row.key), value: readableValue(row.value), scope };
+        let name = humanize(row.key);
+        let value = readableValue(row.value);
+        if (node === 'support') {
+          const key = row.key as keyof ClientSupport;
+          if (key === 'phone' || key === 'phoneDisplay') {
+            name = distinctHelpPhone ? 'Administrator phone' : 'Phone';
+            value = support.phoneDisplay || administratorPhone || '';
+          } else {
+            name = supportFields[key];
+            if (key === 'address') value = supportAddressLines(support.address, support.contactName ?? '').join('\n');
+            if (key === 'helpPhone') value = support.helpPhone?.phoneDisplay || support.helpPhone?.phone || '';
+          }
+        }
+        return { name, value, scope };
       }) ?? [];
       if (identity && node === 'associations') {
         const associationIds = new Set([identity.hostingAssociationId, ...data.siteAssociationContexts.filter(row => row.siteId === identity.id).map(row => row.associationId)]);

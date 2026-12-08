@@ -53,7 +53,7 @@ export const NoneSelected: StoryObj = {
 };
 
 export const RequiredError: StoryObj = {
-  name: "error (nothing selected, required)",
+  name: "Selection required",
   render: () => (
     <SelectorDemo error errorMessage="Select at least one coverage type." />
   ),

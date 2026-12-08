@@ -1,3 +1,4 @@
+import { applicationTemplate, applicationTemplateOptions } from '../../domain/ruleTemplates.mjs';
 import { Alert, Button, MenuItem, Paper, Stack, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
@@ -8,10 +9,14 @@ import { useServiceData } from '../../hooks/useServiceData';
 import { readSharedCatalog } from '../../persistence/sharedCatalog';
 import { readPortalSites } from '../../services/portalClient';
 import { createPortalDraft, listPortalDrafts, openPortalDraft, savePortalDraft, type PortalDraft } from '../../services/portalDrafts';
+import { siteChoices } from './siteChoices';
+import SitePicker from './SitePicker';
 
 async function loadBuilder() {
   const [sites, drafts, catalog] = await Promise.all([readPortalSites(), listPortalDrafts(), readSharedCatalog()]);
-  return { sites, drafts, revision: catalog.revision };
+  const permitted = new Set(sites.map(site => site.key));
+  const choices = siteChoices(catalog.data.sites.filter(site => permitted.has(site.key)), catalog.data.associationEntities, catalog.data.organizations);
+  return { sites, choices, drafts, revision: catalog.revision };
 }
 
 function previewUrl(draft: PortalDraft) {
@@ -48,28 +53,24 @@ export default function PortalBuilderWorkspace() {
   }
 
   return <Workspace>
-    <WorkspaceHeader title="Site Builder" description="Save and preview a draft layout for an enrolled Site." />
+    <WorkspaceHeader title="Site Builder" />
     {canEdit && <Button component={RouterLink} to="/admin-center/site-builder/browser-drafts" sx={{ alignSelf: "flex-start" }}>Open browser drafts</Button>}
     {loading && <Typography role="status">Loading Sites and drafts…</Typography>}
     {error && <Alert severity="error" action={<Button onClick={() => void refresh()}>Retry</Button>}>{error.message}</Alert>}
     {actionError && <Alert severity="error">{actionError}</Alert>}
     {data && <Paper variant="outlined" sx={{ p: 2.5, maxWidth: 680 }}>
       <Stack spacing={2}>
-        <TextField select label="Site" value={siteKey} disabled={busy} onChange={event => {
-          setSiteKey(event.target.value); setDraft(null); setLayout(null); setActionError('');
-        }} sx={{ maxWidth: 420 }}>
-          <MenuItem value="" disabled>Choose a Site</MenuItem>
-          {data.sites.map(item => <MenuItem key={item.key} value={item.key}>{item.name}</MenuItem>)}
-        </TextField>
+        <SitePicker options={data.choices} site={siteKey} disabled={busy} onChange={key => {
+          setSiteKey(key); setDraft(null); setLayout(null); setActionError('');
+        }} sx={{ maxWidth: 420 }} />
         {site && <Stack direction="row" gap={1} flexWrap="wrap">
           {available ? <Button disabled={busy || draft?.id === available.id && !hasUnsavedChanges && !actionError} onClick={() => void update(() => openPortalDraft(available.id))}>Reopen draft</Button>
             : <Button disabled={busy || !canEdit} variant="contained" onClick={() => void update(() => createPortalDraft(site.key, data.revision))}>Start draft</Button>}
         </Stack>}
         {draft && <>
-          <TextField select label="Application layout" value={layout ?? ''} disabled={!canEdit || busy} onChange={event => setLayout(event.target.value === 'single' || event.target.value === 'multi' ? event.target.value : null)} slotProps={{ inputLabel: { shrink: true }, select: { displayEmpty: true } }} sx={{ maxWidth: 420 }}>
+          <TextField select label={applicationTemplate.name} value={layout ?? ''} disabled={!canEdit || busy} onChange={event => setLayout(event.target.value === 'single' || event.target.value === 'multi' ? event.target.value : null)} slotProps={{ inputLabel: { shrink: true }, select: { displayEmpty: true } }} sx={{ maxWidth: 420 }}>
             <MenuItem value="">Use published Site layout</MenuItem>
-            <MenuItem value="multi">Multi-page</MenuItem>
-            <MenuItem value="single">Single-page</MenuItem>
+            {applicationTemplateOptions.map(option => <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>)}
           </TextField>
           <Typography variant="body2" color="text.secondary">Saved version {draft.version} · {new Date(draft.updatedAt).toLocaleString()}</Typography>
           <Stack direction="row" gap={1} flexWrap="wrap">

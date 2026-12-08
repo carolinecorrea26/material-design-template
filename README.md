@@ -10,22 +10,25 @@ functions. Dependency installation needs npm access or a populated cache.
 Local mock development reads the included catalog without database credentials.
 See [the static Netlify prototype](#static-netlify-prototype) for the hosted workflow.
 
-## Downloadable Admin Center
+## Downloadable Admin Center, Storybook and Site prototypes
 
 Run `npm run build:admin-html` to create `dist/standalone/admin-center.html`.
-Share that single file; recipients can double-click it to open Admin Center in
-a modern browser without installing Node or starting a server. JavaScript must
-be enabled. The file embeds the current public catalog, application code, styles,
-and local images; rebuild it to distribute updated catalog content.
+Recipients can double-click the file to open Admin Center in a modern browser
+with JavaScript enabled. Open **Storybook** from the sidebar to browse and
+interact with the existing stories. Open **Sites** and select a Site's
+**Prototype / Sandbox** link to launch its applicant prototype. The Portal
+Library's Storybook links and example previews also open from the same file.
+Recipients need only the HTML file. Rebuild it to share an updated catalog or
+Storybook version.
 
 Navigation uses `#/admin-center` so links and reloads work under `file://`.
 Catalog data remains read-only, as in the hosted static build. Operational demo
 changes use browser storage; they do not change the downloaded file or sync to
 other people. Browser settings can restrict persistence for local files.
-Shared authentication, mock API workflows, publishing, Storybook, and external
-resources still require their respective services. No local account credentials
-or private mock-platform stores are included. `npm run build` replaces `dist`,
-so run the standalone command afterward if you need both outputs.
+Shared authentication, mock API workflows, publishing, and external resources
+still require their respective services. The export uses the public catalog and
+demo data. `npm run build` replaces `dist`, so run the standalone command
+afterward if you need both outputs.
 
 ## Current shared catalog
 

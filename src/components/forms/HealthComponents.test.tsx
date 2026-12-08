@@ -26,6 +26,11 @@ it.each([
       expect(container.querySelector<HTMLInputElement>('input[name="health-example-spouse"][value="yes"]')?.checked ?? false).toBe(false);
     }
     if (_name.startsWith('restored')) expect(container.textContent).toContain('Saved local treatment record');
+    if (_name === 'restored record') {
+      const announcement = container.querySelector('[role="status"][aria-live="polite"]');
+      expect(announcement).not.toBeNull();
+      expect(getComputedStyle(announcement!).width).toBe('1px');
+    }
     expect(installed).not.toHaveBeenCalled();
   } finally { await act(async () => root.unmount()); container.remove(); }
 });

@@ -81,7 +81,7 @@ export type RequirementCatalogSource = {
   }>;
   siteCoverage: Record<string, unknown>;
   siteCoveragePolicies: Record<string, unknown>;
-  configurations: Array<{ id: string; status: string; type: string; default?: unknown; options?: string[]; replaces?: string[]; runtimeValues?: Record<string, string>; minimum?: number; maximum?: number; policyKey?: string; productApplicantOverrides?: boolean; globalOnly?: boolean }>;
+  configurations: Array<{ id: string; status: string; type: string; default?: unknown; options?: string[]; optionLabels?: Record<string, string>; replaces?: string[]; runtimeValues?: Record<string, string>; minimum?: number; maximum?: number; policyKey?: string; productApplicantOverrides?: boolean; globalOnly?: boolean }>;
   verification: { failureAnswer: string; questions: Array<{ id: string; question: string; options: string[] }> };
   products: { catalog: Record<string, Array<Record<string, unknown>>>; products: Array<{ id: string; category: string; content: Partial<Record<string, string>>; amounts?: Record<string, { applicants: string[]; minimum: number; maximum: number | string; increment: number | null }> }> };
   siteProducts: Record<string, { catalog?: Record<string, Array<Record<string, unknown>>>; plannedRequirements?: Array<{ id: string; name: string; status: 'planned'; source: string; statement: string }>; categories?: Record<string, { name?: string; description?: string }>; products: Record<string, { name?: string; description?: string; descriptionNotice?: string; applicantNotes?: Partial<Record<'member' | 'spouse' | 'child', string>>; brochureUrl?: string }> }>;

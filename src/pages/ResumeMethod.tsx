@@ -12,11 +12,13 @@ import FieldRenderer from '../components/forms/FieldRenderer';
 import { getPageFieldDefinition } from '../config/fields/resolvedFieldRegistry';
 import { getPagePath, getPageTitle, getPageSubhead } from '../config/pages';
 import { resolveSiteId } from '../data/activeSite';
-import { applicantRecovery, recoveryFromSearch, resumeSessionFromSearch, resumeMfaParameter, rememberResumeSession, forgetResumeSession, mfaDetails, resumeSessionQuery, resumeSessionForChallenge } from '../services/applicantSaveService';
+import { recoveryFromSearch, resumeSessionFromSearch, resumeMfaParameter, rememberResumeSession, forgetResumeSession, mfaDetails, resumeSessionQuery, resumeSessionForChallenge } from '../services/applicantSaveService';
+import { useApplicantRecovery } from '../app/ApplicantRecoveryContext';
 import useResumeMfaDeadline from '../hooks/useResumeMfaDeadline';
 import ResumeSessionWarning from '../components/feedback/ResumeSessionWarning';
 
 export default function ResumeMethod() {
+  const applicantRecovery = useApplicantRecovery();
   const navigate = useNavigate();
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
@@ -32,7 +34,7 @@ export default function ResumeMethod() {
   const [terminalIssue, setTerminalIssue] = useState<ResumePageIssue | null>(null);
   const [busy, setBusy] = useState(false);
   async function submit() {
-    if (!details || !field.options?.some(option => option.value === method) || busy || remaining === 0 || !import.meta.env.VITE_MOCK_PLATFORM_ENABLED) return;
+    if (!details || !field.options?.some(option => option.value === method) || busy || remaining === 0 || !applicantRecovery) return;
     setBusy(true); setError('');
     try {
       const challenge = await applicantRecovery.challenge(details, method === 'call' ? 'phone' : method);
@@ -54,7 +56,7 @@ export default function ResumeMethod() {
       <Stack component="form" spacing={2} onSubmit={form.handleSubmit(() => void submit())}>
         <FieldRenderer field={{ ...field, disabled: field.disabled || busy }} control={form.control} errors={form.formState.errors} onValueChange={() => setError('')} />
         <PageAlert message={error} />
-        <Button type="submit" fullWidth size="large" variant="contained" disabled={busy || !method || remaining === 0 || !import.meta.env.VITE_MOCK_PLATFORM_ENABLED}>{busy ? requirementText('application.ui.sending-code') : requirementText('navigation.next')}</Button>
+        <Button type="submit" fullWidth size="large" variant="contained" disabled={busy || !method || remaining === 0 || !applicantRecovery}>{busy ? requirementText('application.ui.sending-code') : requirementText('navigation.next')}</Button>
       </Stack>
   </StandaloneFormPage>;
 }

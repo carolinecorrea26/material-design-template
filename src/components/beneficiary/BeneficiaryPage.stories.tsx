@@ -10,7 +10,7 @@ const meta = {
   title: "Components/Pages/Beneficiary/Whole page",
   component: Beneficiary,
   loaders: [async () => ({ catalog: await readSharedCatalog() })],
-  parameters: { layout: 'fullscreen', docs: { description: { component: 'The real Beneficiary page: optional participation, applicant/product cards, beneficiary editing, help and copy dialogs, and Next validation. Saved Site configuration with fictional local answers. Shared layout and controls retain their existing reference stories.' } } },
+  parameters: { pageBody: true, layout: 'fullscreen', docs: { description: { component: 'The real Beneficiary page: optional participation, applicant/product cards, beneficiary editing, help and copy dialogs, and Next validation. Saved Site configuration with fictional local answers. Shared layout and controls retain their existing reference stories.' } } },
 } satisfies Meta<typeof Beneficiary>;
 export default meta;
 

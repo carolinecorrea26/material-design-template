@@ -1,6 +1,5 @@
 import { composeReadAndSign, resolveReviewLegalSections } from '../../config/reviewExperience';
 import { requirementText } from '../../domain/requirementContent';
-import { fn } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import ReviewSections from './ReviewSections';
 import SectionStoryForm from '../../../.storybook/forms/SectionStoryForm';
@@ -23,8 +22,7 @@ function SectionsExample({ spouse = false, advisor = false }: { spouse?: boolean
       isAdvisorApplicantFlow={advisor} legalDocuments={policy.documentLinks?.map(link => ({ ...link, document: link.document === 'important-notice' ? reviewContent.importantNotices![policy.importantNotice!.defaultDocument] : fixture.content.footer.privacyNoticeContent }))} remainingSteps={['review.remaining-steps.payment', 'review.remaining-steps.docusign'].map(key => requirementText(key))} showSelfLabel={spouse}
       readAndSignText={composeReadAndSign(reviewContent.readAndSignContent, policy.fraud.defaultText, policy.consent!.underwrittenText, true, { introductoryStatement: policy.authorization!.introductoryStatement, text: policy.authorization!.wording!.defaultText }, policy.premiumContributionStatement)}
       beforeConsentNotices={[]} blocks={[]} additionalFields={[]}
-      selfConsentField={fixture.fields.find(field => field.id === 'review-self-consent')!} spouseConsentField={spouse ? fixture.fields.find(field => field.id === 'review-spouse-consent')! : undefined}
-      onPrint={fn()} />
+      selfConsentField={fixture.fields.find(field => field.id === 'review-self-consent')!} spouseConsentField={spouse ? fixture.fields.find(field => field.id === 'review-spouse-consent')! : undefined} />
   </>}</SectionStoryForm>; }}</ComponentFixture>;
 }
 export const Default: StoryObj = { render: () => <SectionsExample /> };

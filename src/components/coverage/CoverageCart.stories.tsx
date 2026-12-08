@@ -1,31 +1,38 @@
-import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Box, Button } from '@mui/material';
-import CoverageCart, { type CoverageSummaryEntry } from './CoverageCart';
-import AppDrawer from '../layout/AppDrawer';
-import ComponentFixture from '../../../.storybook/fixtures/ComponentFixture';
+import CoverageCart from './CoverageCart';
+import AppHeader from '../layout/AppHeader';
+import ApplicationPageExample from '../../../.storybook/applicationPageExample';
 import { openOverlay } from '../../../.storybook/previewInteractions';
+import { getActiveClient } from '../../config/client/getActiveClient';
+import { readSharedCatalog, type SharedCatalog } from '../../persistence/sharedCatalog';
 
 const meta = {
   id: 'coverage-commerce-coveragecart', title: "Components/Feedback and overlays/Dialogs and drawers/Application dialogs/Coverage summary", component: CoverageCart,
-  parameters: { standalone: true, layout: 'fullscreen', docs: { description: { component: 'Drawer and inline cart views receive explicit entries, rate states and callbacks. The application adapter owns saved answers, rating and navigation.' } } },
+  loaders: [async () => ({ catalog: await readSharedCatalog() })],
+  parameters: { router: { initialEntries: ['/coverage'] }, layout: 'fullscreen', docs: { description: { component: 'The application header opens the saved coverage summary and removes products through the same confirmation as the prototype.' } } },
 } satisfies Meta<typeof CoverageCart>;
 export default meta;
-function DrawerExample({ initialEntries = [] }: { initialEntries?: CoverageSummaryEntry[] }) {
-  const [entries, setEntries] = useState(initialEntries);
-  const [open, setOpen] = useState(true);
-  return <>
-    {!open && <Box sx={{ p: 2 }}><Button onClick={() => setOpen(true)}>Reopen drawer</Button></Box>}
-    <AppDrawer open={open} onClose={() => setOpen(false)} ariaLabel="Coverage cart">
-      <CoverageCart variant="drawer" onClose={() => setOpen(false)} entries={entries}
-        totalMonthly={entries.reduce((sum, entry) => sum + entry.applicants.reduce((sum, applicant) => sum + (applicant.monthlyEstimate ?? 0), 0), 0)}
-        onRemoveCoverage={id => setEntries(entries => entries.filter(entry => entry.coverage.id !== id))} />
-    </AppDrawer>
-  </>;
+
+function Header() {
+  return <AppHeader client={getActiveClient()} />;
 }
-export const EmptyDrawer: StoryObj = { name: 'Empty (no coverage selected)', render: () => <DrawerExample /> };
-export const PopulatedDrawer: StoryObj = { name: 'Populated (explicit example entries)', render: () => <ComponentFixture>{fixture => <DrawerExample initialEntries={fixture.products.filter(product => product.categoryId === 'LI').slice(0, 2).map(coverage => ({ coverage, applicants: [{ applicantId: 'member', amount: 100000, riders: [], monthlyEstimate: 25, display: { status: 'available', amount: 25 } }] }))} />}</ComponentFixture> };
-export const RemoveCoverageDialog: StoryObj = { ...PopulatedDrawer, play: async context => {
-  // The cart itself is a portal, so inspect its visible owner document.
-  await openOverlay(/^Remove /)({ canvasElement: context.canvasElement.ownerDocument.body });
-} };
+
+const values = {
+  membership: 'yes', 'birth-date': '1990-01-15', 'zip-postal-code': '19103', 'state-province': 'PA', gender: 'female', smoker: 'no',
+  coverageSelections: ['li-10yr', 'li-20yr'],
+  productApplicants: { 'li-10yr': ['member'], 'li-20yr': ['member'] },
+  coverageAmounts: { 'li-10yr:member': 100000, 'li-20yr:member': 100000 },
+};
+const openSummary = openOverlay(/^Open coverage summary/);
+function example(populated: boolean, name: string, play = openSummary): StoryObj {
+  return { name, render: (_args, context) => <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog}
+    scenario={{ capability: 'multipleTerms', description: 'Coverage summary from the application header.', values: populated ? values : {}, estimatedRates: true }}>
+    <Header />
+  </ApplicationPageExample>, play };
+}
+export const EmptyDrawer = example(false, 'No coverage selected');
+export const PopulatedDrawer = example(true, 'Coverage selected');
+export const RemoveCoverageDialog = example(true, 'Remove Coverage Dialog', async context => {
+  await openSummary(context);
+  await openOverlay(/^Remove /)(context);
+});

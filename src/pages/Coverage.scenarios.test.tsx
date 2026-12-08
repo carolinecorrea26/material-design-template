@@ -10,6 +10,7 @@ import type { SharedCatalog } from '../persistence/sharedCatalog';
 import { getPrototypeLibrary } from '../domain/prototypeLibrary';
 import { coverageLinkUnavailableMessage } from '../content/interactionLabels';
 import { requirementText } from '../domain/requirementContent';
+import { coverageStoryScenarios } from '../components/coverage/coverageStoryScenarios';
 
 const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as SharedCatalog;
 let root: Root;
@@ -66,6 +67,16 @@ it('runs whole-page validation before allowing navigation', async () => {
   expect(container.textContent).not.toContain('Coverage completed.');
   expect(container.textContent).toContain('Please select at least one coverage to continue.');
   expect(container.querySelector('#coverage-form')).not.toBeNull();
+});
+it.each([
+  ['hours-worked-per-week', coverageStoryScenarios.missingWorkHours],
+  ['average-monthly-income', coverageStoryScenarios.missingIncome],
+] as const)('validates missing %s before revealing Coverage products', async (field, scenario) => {
+  await render(scenario);
+  await click(requirementText('coverage.reveal.button'));
+  expect(container.querySelector(`[name="${field}"]`)?.getAttribute('aria-invalid')).toBe('true');
+  expect(container.textContent).toContain(requirementText('coverage.error.correct'));
+  expect(container.querySelector('input[name$="-selected"]')).toBeNull();
 });
 it('opens the dependent-only confirmation through Next, cancels and then continues', async () => {
   await render(coveragePageScenarios.dependentOnly);

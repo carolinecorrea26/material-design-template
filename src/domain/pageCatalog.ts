@@ -4,6 +4,10 @@ import type { PageFlow } from "../config/pageCatalog";
 type PageData = Pick<DatabaseSchema, "pages" | "sitePages">;
 const flows: PageFlow[] = ["application", "resume", "advisor", "utility", "internal"];
 
+export function pageDisplayNames({ pages }: Pick<PageData, 'pages'>) {
+  return new Map(pages.map(page => [page.key, page.definition.displayName ?? page.key]));
+}
+
 /** Page definitions own routes and flow identity. Site relationships own order
  * and participation; disabled pages remain inspectable in the Library. */
 export function resolvePageCatalog(data: PageData, siteKey?: string) {

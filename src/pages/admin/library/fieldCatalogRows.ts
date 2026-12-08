@@ -39,7 +39,7 @@ export function fieldDisplayName(key: string, catalog: LibraryCatalog) {
 
 export function fieldInputType(field: Pick<FieldDefinition, "inputType" | "multiline">) {
   if (field.multiline) return "Textarea";
-  const names = { text: "Text", number: "Number", date: "Date", radio: "Radio", dropdown: "Select",
+  const names = { text: "Text", number: "Number", date: "Date", radio: "Radio", tabs: "Tabs", dropdown: "Select",
     "searchable-select": "Searchable select", checkbox: "Checkbox", "checkbox-group": "Checkbox group",
     "multi-select": "Multi-select", percent: "Percent" };
   return names[field.inputType];

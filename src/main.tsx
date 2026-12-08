@@ -3,11 +3,12 @@ import { ThemeProvider } from '@mui/material/styles';
 import LoadingSpinner from './components/feedback/LoadingSpinner';
 import { startupMessages } from './app/homeStartupMessages';
 import { createAppTheme } from './app/theme';
+import { isAdminCenterRoute } from './config/portalRoutes';
 import { PublishedCatalogMismatchError, readSharedCatalog } from './persistence/sharedCatalog';
 
 const root = createRoot(document.getElementById('root')!);
 const standalone = Boolean(import.meta.env.VITE_STANDALONE_HTML);
-if (!standalone) {
+if (!standalone && !isAdminCenterRoute()) {
   const messages = startupMessages(new URL(window.location.href), import.meta.env.BASE_URL);
   root.render(<ThemeProvider theme={createAppTheme()}><LoadingSpinner fullPage variant="logo" messages={messages} /></ThemeProvider>);
 }

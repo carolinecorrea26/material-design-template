@@ -23,6 +23,12 @@ it.each(['all', 'asce'])('shows one content item for shared copy with every bind
   if (site === 'asce') { expect(note.value).toContain('Civil Engineering'); expect(note.status).toBe('Site override'); }
   expect(rows.find(row => row.key === 'receipt.email.subject')?.configurable).toBe(true);
   expect(rows.find(row => row.key === 'receipt.email.title')?.configurable).toBe(true);
+  const source = freshStartSource();
+  for (const key of ['page.advisor-login.title', 'page.advisor-login.subhead', 'page.advisor-login.section-notes.advisor-login-new', 'navigation.next']) {
+    const row = rows.find(row => row.key === key);
+    expect(row?.value).toBe(source.content[key]);
+    expect(row?.placements.map(placement => placement.pageKey)).toContain('advisor-login');
+  }
 });
 it('keeps Library, prototype and Storybook on the same canonical applicant labels without captured copies', () => {
   const source = structuredClone(freshStartSource());

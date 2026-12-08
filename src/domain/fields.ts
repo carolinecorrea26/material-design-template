@@ -18,6 +18,7 @@ export type FieldInputType =
   | "number"
   | "date"
   | "radio"
+  | "tabs"
   | "dropdown"
   | "searchable-select"
   | "checkbox"

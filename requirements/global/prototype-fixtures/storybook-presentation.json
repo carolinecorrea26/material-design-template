@@ -11,10 +11,10 @@
     "logoAlt": "Example association"
   },
   "support": {
-    "website": "example.org",
     "phone": "8005550100",
     "phoneDisplay": "(800) 555-0100",
     "email": "support@example.org",
+    "website": "example.org",
     "helpPhone": {
       "phone": "8005550100",
       "phoneDisplay": "(800) 555-0100"

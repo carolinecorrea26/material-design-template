@@ -25,6 +25,7 @@ it.each(['all', 'asce'])('shows unified Content and a separate Emails destinatio
     const emails = tabs().find(tab => tab.textContent === 'Emails')!;
     expect(emails.getAttribute('href')).toBe(`/admin-center/library/emails?site=${site}`);
     await act(async () => emails.click());
+    await act(() => vi.dynamicImportSettled());
     expect(tabs().find(tab => tab.textContent === 'Emails')?.getAttribute('aria-selected')).toBe('true');
     expect(host.querySelector('table[aria-label="Email templates"]')).not.toBeNull();
     expect(host.querySelector('table[aria-label="Content"]')).toBeNull();

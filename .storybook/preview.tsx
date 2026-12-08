@@ -3,7 +3,8 @@ import type { Preview } from "@storybook/react-vite";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { MemoryRouter } from "react-router-dom";
 import { createAppTheme } from "../src/app/theme";
-import type { ThemeColorId } from "../src/config/clients/types";
+import { themeColorLabels, type ThemeColorId } from "../src/config/clients/types";
+import AppBody from "../src/components/layout/AppBody";
 
 /**
  * Shared app chrome for every story: router context (many shared components
@@ -19,12 +20,12 @@ const preview: Preview = {
   decorators: [
     withGlobalTemplate,
     (Story, context) => (
-      <MemoryRouter initialEntries={context.parameters.router?.initialEntries}>
+      <MemoryRouter key={context.id} initialEntries={context.parameters.router?.initialEntries}>
           <ThemeProvider
-            theme={createAppTheme(context.globals.themeColor as ThemeColorId)}
+            theme={createAppTheme(context.globals.themeColor as ThemeColorId, { forceMobileLayout: context.parameters.formTemplate === 'single' })}
           >
             <CssBaseline />
-            <Story />
+            {context.parameters.pageBody ? <AppBody><Story /></AppBody> : <Story />}
           </ThemeProvider>
       </MemoryRouter>
     ),
@@ -69,16 +70,11 @@ const preview: Preview = {
   },
   globalTypes: {
     themeColor: {
-      description: "Client theme color preset (createAppTheme colorId)",
+      description: "Theme color preset for component examples",
       toolbar: {
         title: "Theme",
         icon: "paintbrush",
-        items: [
-          { value: "default", title: "Default (blue)" },
-          { value: "teal", title: "Teal" },
-          { value: "purple", title: "Purple" },
-          { value: "dark-blue", title: "Dark blue" },
-        ],
+        items: Object.entries(themeColorLabels).map(([value, title]) => ({ value, title })),
         dynamicTitle: true,
       },
     },

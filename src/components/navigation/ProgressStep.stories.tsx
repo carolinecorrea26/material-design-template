@@ -1,15 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
-import { Box, Button, Stack, ThemeProvider, Typography } from "@mui/material";
+import { Box, Button, Stack, Typography } from "@mui/material";
 import ProgressStep, { Breadcrumbs } from "./ProgressStep";
 import {
   ApplicationFormContext,
   type ApplicationFormValues,
 } from "../../app/ApplicationFormContext";
 import { generateFormDataUpToPage } from "../../dev/utils/generateFormData";
-import { createAppTheme } from "../../app/theme";
 import type { PageId } from "../../types";
-import FormRoutePage from "../../app/RoutePage";
+import AdvisorLogin from '../../pages/AdvisorLogin';
 import { SinglePageFlowContext } from "../../app/SinglePageFlowContext";
 import ApplicationPageExample from "../../../.storybook/applicationPageExample";
 import { readSharedCatalog, type SharedCatalog } from "../../persistence/sharedCatalog";
@@ -66,6 +65,7 @@ function DemoPageContent({ label }: { label: string }) {
 
 export const CollapsedSteps: Story = {
   name: "No coverage selected",
+  parameters: { pageBody: true },
   render: () => withDemoValues({}, (
     <ProgressStep pageId="eligibility">
       <DemoPageContent label="Eligibility page content" />
@@ -75,6 +75,7 @@ export const CollapsedSteps: Story = {
 
 export const ExpandedWithHealthBreadcrumb: Story = {
   name: "Health breadcrumb",
+  parameters: { pageBody: true },
   render: () => {
     const pageId = "health-si";
     return withDemoValues(generateFormDataUpToPage(pageId), (
@@ -106,22 +107,21 @@ type NavigationState = {
   session?: Partial<ApplicationSessionContextValue>;
   navigationPending?: boolean;
   pendingCompletion?: boolean;
-  mobile?: boolean;
   hidden?: boolean;
 };
 
 function NavigationStateExample({
   catalog, pageId = 'contact', breadcrumbsOnly = false, session = {}, navigationPending = false,
-  pendingCompletion = false, mobile = false, hidden = false,
+  pendingCompletion = false, hidden = false,
 }: NavigationState & { catalog: SharedCatalog }) {
   const content = <><Breadcrumbs pageId={pageId} />{pendingCompletion && <PendingCompletionControls />}</>;
-  const navigation = hidden ? <FormRoutePage pageId="advisor-login" hideActions><DemoPageContent label="Standalone page: main steps and breadcrumbs are omitted by the application frame." /></FormRoutePage>
+  const navigation = hidden ? <AdvisorLogin />
     : breadcrumbsOnly ? <Box sx={{ p: 3 }}>{content}</Box>
     : <ProgressStep pageId={pageId}>{content}<DemoPageContent label="Page content supplied to the shared application frame." /></ProgressStep>;
   return <ApplicationPageExample catalog={catalog} scenario={navigationScenario}>
     {withDemoValues(navigationScenario.values,
       <SinglePageFlowContext.Provider value={navigationPending ? { pageId, navigationPending: true, goToSection: () => {}, completeSection: () => {}, setNavigationPending: () => {} } : null}>
-        {mobile ? <ThemeProvider theme={createAppTheme('default', { forceMobileLayout: true })}>{navigation}</ThemeProvider> : navigation}
+        {navigation}
       </SinglePageFlowContext.Provider>, session)}
   </ApplicationPageExample>;
 }
@@ -136,6 +136,7 @@ const mainStepStates = {
 
 export const MainStepsStates: StoryObj<{ state: keyof typeof mainStepStates }> = {
   name: 'Main step states',
+  parameters: { pageBody: true },
   args: { state: 'current' },
   argTypes: {
     state: {
@@ -153,7 +154,9 @@ export const MainStepsStates: StoryObj<{ state: keyof typeof mainStepStates }> =
 };
 
 export const MainStepsHidden: Story = {
-  name: 'Standalone page',
+  name: 'Advisor sign-in frame',
+  tags: ['!dev'],
+  parameters: { pageBody: true },
   render: (_args, context) => <NavigationStateExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} hidden />,
 };
 
@@ -184,9 +187,4 @@ export const BreadcrumbStates: StoryObj<{ state: keyof typeof breadcrumbStates }
 export const BreadcrumbsPendingCompletion: Story = {
   name: 'Completion before navigation',
   render: (_args, context) => <NavigationStateExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} breadcrumbsOnly pendingCompletion />,
-};
-
-export const MobileStates: Story = {
-  name: 'Mobile accordion',
-  render: (_args, context) => <NavigationStateExample key={context.id} catalog={context.loaded.catalog as SharedCatalog} mobile />,
 };

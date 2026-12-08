@@ -14,7 +14,7 @@ const meta = {
 export default meta;
 
 export const PageVariant: StoryObj = {
-  name: 'variant="page" (Home page)',
+  name: 'Home page',
   render: () => (
     <Box sx={{ maxWidth: 900 }}>
       <ComponentFixture capability="multipleTerms">{fixture => <CoverageOptionsPanel variant="page"  content={fixture.content} coverages={fixture.products} coverageConfig={fixture.client.coverages} />}</ComponentFixture>
@@ -23,7 +23,7 @@ export const PageVariant: StoryObj = {
 };
 
 export const DrawerVariant: StoryObj = {
-  name: 'variant="drawer" (AppMenu)',
+  name: 'Menu drawer',
   render: () => (
     <Box sx={{ maxWidth: 420 }}>
       <ComponentFixture capability="multipleTerms">{fixture => <CoverageOptionsPanel variant="drawer"  content={fixture.content} coverages={fixture.products} coverageConfig={fixture.client.coverages} />}</ComponentFixture>

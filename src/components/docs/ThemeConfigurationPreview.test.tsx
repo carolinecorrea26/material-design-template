@@ -11,6 +11,7 @@ import DesignSystem from "../../pages/DesignSystem";
 import { resolveCompiledPrototypeLibrary, type PrototypeLibrary } from "../../domain/prototypeLibrary";
 import { projectLibraryCatalog } from "../../services/libraryCatalogService";
 import * as sharedCatalog from "../../persistence/sharedCatalog";
+import { applicationTemplate, applicationTemplateOptions } from '../../domain/ruleTemplates.mjs';
 
 vi.mock("../../pages/Home", () => ({ default: ({ preview }: { preview: { library: PrototypeLibrary } }) => <>
   <h1>{preview.library.content.home.hero.title}</h1>
@@ -50,6 +51,8 @@ it("passes selected Site copy to the shared Home preview", async () => {
   library.content.home.hero.title = 'Selected Site title';
   await act(async () => root.render(<ThemeConfigurationPreview library={library} />));
   expect(container.querySelector('h1')?.textContent).toBe('Selected Site title');
+  const choices = container.querySelector(`[role="radiogroup"][aria-label="${applicationTemplate.name}"]`)!;
+  expect([...choices.querySelectorAll('label')].map(label => label.textContent)).toEqual(applicationTemplateOptions.map(option => option.label));
 });
 
 it("previews WAEPA's button override while keeping other controls on its theme color", async () => {
@@ -98,7 +101,7 @@ it("loads the shared template on the Design System theme tab in a restricted rev
   await act(() => vi.dynamicImportSettled());
   expect(read).toHaveBeenCalledOnce();
   expect(container.textContent).toContain('Example Association');
-  expect(container.textContent).toContain('Preview color theme');
+  expect(container.textContent).toContain('Theme color');
   expect(container.querySelector('[data-preview-products]')?.textContent).toBe('di-ltd,li-add');
 });
 

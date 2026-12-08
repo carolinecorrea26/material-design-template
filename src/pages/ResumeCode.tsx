@@ -11,7 +11,8 @@ import { Button, CircularProgress, Stack } from '@mui/material';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { getPagePath, getPageTitle, getPageSubhead } from '../config/pages';
 import { resolveSiteId } from '../data/activeSite';
-import { applicantRecovery, forgetAdvisorRecoveryLookup, resumeSessionFromSearch, resumeMfaParameter, rememberResumeSession, forgetResumeSession, mfaDetails, resumeSessionQuery, resumeSessionForChallenge } from '../services/applicantSaveService';
+import { forgetAdvisorRecoveryLookup, resumeSessionFromSearch, resumeMfaParameter, rememberResumeSession, forgetResumeSession, mfaDetails, resumeSessionQuery, resumeSessionForChallenge } from '../services/applicantSaveService';
+import { useApplicantRecovery } from '../app/ApplicantRecoveryContext';
 import { useApplicationForm } from '../app/ApplicationFormContext';
 import { useApplicationSession } from '../app/ApplicationSessionContext';
 import ApplicantMockOutbox from '../components/demo/ApplicantMockOutbox';
@@ -22,6 +23,7 @@ import ExpiringCodeAlert from '../components/feedback/ExpiringCodeAlert';
 import ResendCountdownRow from '../components/feedback/ResendCountdownRow';
 
 export default function ResumeCode() {
+  const applicantRecovery = useApplicantRecovery();
   const navigate = useNavigate();
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
@@ -51,7 +53,7 @@ export default function ResumeCode() {
   }
 
   async function resend() {
-    if (!details || !session || remaining === 0 || busy || !import.meta.env.VITE_MOCK_PLATFORM_ENABLED) return;
+    if (!details || !session || remaining === 0 || busy || !applicantRecovery) return;
     setBusy(true); setError('');
     try {
       const challenge = await applicantRecovery.challenge(details, session.method);
@@ -64,7 +66,7 @@ export default function ResumeCode() {
     finally { setBusy(false); }
   }
   async function verify() {
-    if (!details || !session || remaining === 0 || !restoreApplication || busy || secondsLeft === 0 || !import.meta.env.VITE_MOCK_PLATFORM_ENABLED) return;
+    if (!details || !session || remaining === 0 || !restoreApplication || busy || secondsLeft === 0 || !applicantRecovery) return;
 
     setBusy(true); setError('');
     try {
@@ -80,7 +82,7 @@ export default function ResumeCode() {
     } catch (reason) { failure(reason); }
     finally { setBusy(false); }
   }
-  const unavailable = !details || !import.meta.env.VITE_MOCK_PLATFORM_ENABLED;
+  const unavailable = !details || !applicantRecovery;
   const subhead = session?.deliveryTarget ? <>{requirementText('application.ui.please-enter-the-verification-code-sent-to-the-phone-number')}<strong>{session.deliveryTarget}</strong>{'.'}</> : getPageSubhead('resume-code');
   if (returnPage) {
     return search.has(resumeMfaParameter)
@@ -92,7 +94,7 @@ export default function ResumeCode() {
 
       <ResumeSessionWarning secondsLeft={remaining} />
       <Stack component="form" spacing={2} onSubmit={form.handleSubmit(() => void verify())} noValidate sx={{ py: 1 }}>
-        <ExpiringCodeAlert secondsLeft={secondsLeft} kind="code" disabled={busy || !details || !import.meta.env.VITE_MOCK_PLATFORM_ENABLED} onResend={() => void resend()} showConfirmation={resent} confirmationMessage={requirementText("application.ui.a-new-verification-code-has-been-sent")} />
+        <ExpiringCodeAlert secondsLeft={secondsLeft} kind="code" disabled={busy || unavailable} onResend={() => void resend()} showConfirmation={resent} confirmationMessage={requirementText("application.ui.a-new-verification-code-has-been-sent")} />
         <FieldRenderer field={{ ...field, disabled: field.disabled || busy || secondsLeft === 0 }} control={form.control} errors={error ? { ...form.formState.errors, [field.id]: { type: 'manual', message: error } } : form.formState.errors} onValueChange={() => { setError(''); setResent(false); }} />
         <ResendCountdownRow secondsLeft={secondsLeft} kind="code" disabled={busy || unavailable} onResend={() => void resend()} />
         <Button type="submit" fullWidth size="large" variant="contained" disabled={busy || unavailable || secondsLeft === 0} sx={{ mt: '24px !important' }}>

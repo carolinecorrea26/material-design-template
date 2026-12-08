@@ -45,7 +45,9 @@ it.each(Object.entries(stories).filter(([key]) => key !== 'default'))('renders A
     await act(async () => root.render(<MemoryRouter initialEntries={example.parameters!.router.initialEntries}>{render(example.args!, { id: name, loaded: { catalog } })}</MemoryRouter>));
     if (['Start', 'RestoredAdvisorDetails', 'ContinueSaved'].includes(name)) {
       expect(container.querySelector('[aria-label="Advisor login type"]')).not.toBeNull();
-      expect(container.querySelector('button[type="submit"]')?.textContent).toContain('Log in');
+      expect(container.querySelector('h1')?.textContent).toBe('Advisor Portal');
+      expect(container.querySelector('h1 + p')?.textContent).toBe('Start or continue an advisor application.');
+      expect(container.querySelector('button[type="submit"]')?.textContent).toBe(requirementText('navigation.next'));
       if (name === 'ContinueSaved') {
         expect(field('applicant-email')?.value).toBe('jordan.rivera@example.com');
         expect(field('advisor-email')).toBeNull();
@@ -59,6 +61,7 @@ it.each(Object.entries(stories).filter(([key]) => key !== 'default'))('renders A
         expect(field('advisor-phone')?.value.replace(/\D/g, '')).toBe('2125550123');
       }
       if (name === 'Start') {
+        expect(container.querySelector('#advisor-mode-instructions')?.textContent).toBe('Enter your information to start a new application on behalf of an applicant. You will be directed to the application next.');
         await act(async () => container.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
         expect(container.querySelector('[aria-invalid="true"]')).not.toBeNull();
         await act(async () => [...container.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(tab => tab.textContent === 'Continue')!.click());

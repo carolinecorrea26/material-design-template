@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest";
 import { getFieldStorybookReference } from "./fieldStorybook";
 
 describe("getFieldStorybookReference", () => {
+  it('links tab fields to the real Advisor sign-in story', () => {
+    expect(getFieldStorybookReference({ id: 'advisor-flow-type', label: 'Advisor login type', inputType: 'tabs' })).toEqual({
+      label: 'Tabs', storyId: 'pages-advisor-whole-page--start',
+    });
+  });
+
   it("distinguishes floating and standard labels", () => {
     expect(
       getFieldStorybookReference({ id: "first", label: "First name", inputType: "text" })

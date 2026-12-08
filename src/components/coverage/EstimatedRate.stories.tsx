@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Available: Story = { args: { amount: 262.5, suffix: "/mo" } };
 export const Calculating: Story = { args: { amount: 262.5, suffix: '/mo', isCalculating: true }, parameters: { docs: { description: { story: 'Only the amount is replaced. The hidden price text reserves its exact dimensions and baseline, and the spinner inherits the price font size.' } } } };
-export const Unavailable: Story = { name: "Unavailable (technical failure)", args: { display: { status: "unavailable", reason: "technical" } } };
+export const Unavailable: Story = { name: "Rate unavailable", args: { display: { status: "unavailable", reason: "technical" } } };
 export const CostSummaries: Story = {
   args: { amount: NaN },
   render: () => <Stack spacing={3} sx={{ width: "min(560px, 90vw)" }}>

@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Resume from './Resume';
 import ResumeCode from './ResumeCode';
 import ResumeMethod from './ResumeMethod';
+import { ApplicantRecoveryContext, type ApplicantRecoveryActions } from '../app/ApplicantRecoveryContext';
 import { applicantRecovery, rememberResumeSession, resumeSessionQuery } from '../services/applicantSaveService';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { fieldCatalogRows } from './admin/library/fieldCatalogRows';
@@ -96,6 +97,36 @@ describe('restored resume flow', () => {
     await act(async () => complete({ applicationId: 'saved', expiresAt: Date.now() + 600000 }));
     expect(container.textContent).toContain('A secure link has been sent');
     expect(container.textContent).toContain('Resend link');
+  });
+  it('runs request, delivery, and verification through the tutorial service with the mock server disabled', async () => {
+    vi.stubEnv('VITE_MOCK_PLATFORM_ENABLED', undefined);
+    const preview: ApplicantRecoveryActions = {
+      request: vi.fn(async () => ({ expiresAt: Date.now() + 600000 })),
+      challenge: vi.fn(async () => ({ sessionId: 'example-session', mfaToken: 'example-proof', sessionExpiresAt: Date.now() + 1800000, expiresAt: Date.now() + 600000, method: 'text' as const, deliveryTarget: '(•••)•••1234' })),
+      verify: vi.fn(async () => ({ resumePage: 'review', advisorFlow: true, values: {} }) as Awaited<ReturnType<ApplicantRecoveryActions['verify']>>),
+    };
+    await act(async () => root.render(<MemoryRouter><Resume /></MemoryRouter>));
+    await input('member@example.invalid'); await submit();
+    expect(container.textContent).toContain('There was a technical issue.');
+    expect(applicantRecovery.request).not.toHaveBeenCalled();
+
+    await act(async () => root.render(<ApplicantRecoveryContext.Provider value={preview}><MemoryRouter><Resume /></MemoryRouter></ApplicantRecoveryContext.Provider>));
+    await input('member@example.invalid'); await submit();
+    expect(container.textContent).toContain('A secure link has been sent');
+
+    await act(async () => root.render(<ApplicantRecoveryContext.Provider value={preview}><MemoryRouter key="delivery" initialEntries={['/resume-method']}><Routes>
+      <Route path="/resume-method" element={<ResumeMethod />} />
+      <Route path="/resume-code" element={<ResumeCode />} />
+      <Route path="/review" element={<h1>Review</h1>} />
+    </Routes></MemoryRouter></ApplicantRecoveryContext.Provider>));
+    await act(async () => container.querySelector<HTMLInputElement>('input[value="text"]')!.click());
+    await submit();
+    expect(container.querySelector('input[name="resume-security-code"]')).not.toBeNull();
+    await input('123456'); await submit();
+    expect(container.querySelector('h1')?.textContent).toBe('Review');
+    expect(preview.verify).toHaveBeenCalledOnce();
+    expect(applicantRecovery.challenge).not.toHaveBeenCalled();
+    expect(applicantRecovery.verify).not.toHaveBeenCalled();
   });
   it('shows magic-link expiry on the email request page without a separate redirect or automatic request', async () => {
     await act(async () => root.render(<MemoryRouter initialEntries={['/resume']}><Resume initialError={{ kind: 'link' }} /><LocationProbe /></MemoryRouter>));

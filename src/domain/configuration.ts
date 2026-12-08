@@ -28,11 +28,6 @@ export type ClientBranding = {
 
 export type ClientSupportContact = {
   contactName?: string;
-  phone?: string;
-  phoneDisplay?: string;
-  phoneHours?: string;
-  email?: string;
-  website?: string;
   address?: {
     organization?: string;
     street?: string;
@@ -41,6 +36,11 @@ export type ClientSupportContact = {
     state?: string;
     zip?: string;
   };
+  phone?: string;
+  phoneDisplay?: string;
+  email?: string;
+  website?: string;
+  phoneHours?: string;
 };
 
 export type ClientSupport = ClientSupportContact & {
@@ -52,6 +52,14 @@ export type ClientSupport = ClientSupportContact & {
 
 export function applicantSupportPhone(support: ClientSupport) {
   return support.helpPhone ?? support;
+}
+
+export function supportAddressLines(address?: ClientSupportContact['address'], ...names: string[]) {
+  if (!address) return [];
+  const region = [address.state, address.zip].filter(Boolean).join(' ');
+  const locality = [address.city, region].filter(Boolean).join(', ');
+  const organization = names.includes(address.organization ?? '') ? undefined : address.organization;
+  return [organization, address.street, address.unit, locality].filter(Boolean);
 }
 
 export type ClientPages = {

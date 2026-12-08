@@ -33,11 +33,11 @@ function DrawerDemo({ hasSpouse = false }: { hasSpouse?: boolean }) {
 }
 
 export const MemberOnly: StoryObj = {
-  name: "hasSpouse=false (member portfolio only)",
+  name: "Member portfolio",
   render: () => <DrawerDemo />,
 };
 
 export const WithSpouse: StoryObj = {
-  name: "hasSpouse=true (member + spouse portfolios)",
+  name: "Member and spouse portfolios",
   render: () => <DrawerDemo hasSpouse />,
 };

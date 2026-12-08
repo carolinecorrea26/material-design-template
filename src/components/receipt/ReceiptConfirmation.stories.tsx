@@ -18,11 +18,9 @@ export const Documents: StoryObj = {
     content={getContent().receipt}
     confirmationNumber="APP-12345678"
     hasActivePaymentInformation
-    onDownloadApplication={() => {}}
-    onDownloadPayment={() => {}}
   />,
 };
 
 export const ApplicationDocumentOnly: StoryObj = {
-  render: () => <ReceiptConfirmation title={getPageTitle('receipt')} description={getPageSubhead('receipt')} content={getContent().receipt} confirmationNumber="APP-12345678" hasActivePaymentInformation={false} onDownloadApplication={() => {}} />,
+  render: () => <ReceiptConfirmation title={getPageTitle('receipt')} description={getPageSubhead('receipt')} content={getContent().receipt} confirmationNumber="APP-12345678" hasActivePaymentInformation={false} />,
 };

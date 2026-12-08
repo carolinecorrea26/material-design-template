@@ -1,14 +1,15 @@
-import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
+import { readSharedCatalog } from '../../persistence/sharedCatalog';
+import { Empty as ReviewPage } from '../review/ReviewPage.stories';
 import ApplicationDocumentPreview, { type ApplicationDocumentSection } from './ApplicationDocumentPreview';
 
 const meta = {
   id: 'content-applicationdocumentpreview', title: "Components/Content and data display/Document preview", component: ApplicationDocumentPreview,
   parameters: {
     standalone: true, layout: 'padded',
-    review: { scope: 'shared-component', focus: 'Review document pagination, placeholders, signatures and edit callbacks using explicit display sections. The application adapter owns field/page resolution.', references: [{ label: 'Review page composition', storyId: 'pages-review-whole-page--empty' }] },
-    docs: { description: { component: 'Application readout from supplied display sections, association name, dates and edit targets. No Site or application provider is required.' } },
+    review: { scope: 'shared-component', focus: 'Document pagination, placeholders, signatures and the Review edit workflow.' },
+    docs: { description: { component: 'Application document with read-only and editable examples.' } },
   },
 } satisfies Meta<typeof ApplicationDocumentPreview>;
 export default meta;
@@ -18,16 +19,15 @@ const exampleDocumentSections: ApplicationDocumentSection[] = [
   { title: 'Contact', groups: [{ entries: [{ label: 'Street address', value: '100 Example Street' }] }] },
   { title: 'Profile', groups: [{ entries: [{ label: 'Physician', value: '' }] }] },
 ];
-function PreviewExample({ hideSignature = false, editable = false }: { hideSignature?: boolean; editable?: boolean }) {
-  const [edited, setEdited] = useState('');
+function PreviewExample({ hideSignature = false }: { hideSignature?: boolean }) {
   return <Box sx={{ maxWidth: 800 }}>
     <ApplicationDocumentPreview sections={exampleDocumentSections} associationName="Example Association"
-      sectionPages={[{ title: 'Membership', pageId: 'membership' }, { title: 'Coverage', pageId: 'coverage' }, { title: 'Contact', pageId: 'contact' }, { title: 'Profile', pageId: 'profile' }]}
-      signatureName="Jordan Morgan" signedDate="2026-10-28" hideSignature={hideSignature}
-      onEditSection={editable ? pageId => setEdited(pageId) : undefined} />
-    <Typography role="status">{edited ? `Edit requested: ${edited}` : ''}</Typography>
+      signatureName="Jordan Morgan" signedDate="2026-10-28" hideSignature={hideSignature} />
   </Box>;
 }
 export const Default: StoryObj = { render: () => <PreviewExample /> };
-export const HiddenSignature: StoryObj = { name: 'hideSignature=true', render: () => <PreviewExample hideSignature /> };
-export const WithEditButtons: StoryObj = { name: 'onEditSection (per-section edit buttons)', render: () => <PreviewExample editable hideSignature /> };
+export const HiddenSignature: StoryObj = { name: 'Signature hidden', render: () => <PreviewExample hideSignature /> };
+export const WithEditButtons: StoryObj = {
+  ...ReviewPage, name: 'Editable sections', loaders: [async () => ({ catalog: await readSharedCatalog() })],
+  parameters: { standalone: false, pageBody: true, layout: 'fullscreen', router: { initialEntries: ['/review'] } },
+};

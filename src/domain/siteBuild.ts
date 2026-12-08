@@ -13,11 +13,11 @@ import { effectiveSiteSnapshotTables } from '../persistence/catalogTables';
 export type SiteBuildIdentity = {
   siteKey: string; siteName: string; template: 'single' | 'multi';
   organizationKey: string; organizationName: string; newOrganization: boolean;
-  organizationAcronym?: string; organizationEmail?: string; organizationPhone?: string;
-  organizationWebsite?: string; organizationAddress?: ClientSupportContact['address']; organizationLogo?: string;
+  organizationAcronym?: string; organizationAddress?: ClientSupportContact['address']; organizationPhone?: string;
+  organizationEmail?: string; organizationWebsite?: string; organizationLogo?: string;
   hostingAssociationKey: string; associationName: string; newAssociation: boolean;
-  associationAcronym?: string; associationEmail?: string; associationPhone?: string;
-  associationWebsite?: string; associationAddress?: ClientSupportContact['address']; associationLogo?: string;
+  associationAcronym?: string; associationAddress?: ClientSupportContact['address']; associationPhone?: string;
+  associationEmail?: string; associationWebsite?: string; associationLogo?: string;
 };
 
 export function suggestIdentityAcronym(name: string): string {
@@ -36,26 +36,26 @@ function normalizedWebsite(value = '') {
 
 export function prefillAssociationFromTpa(draft: LibraryDraft, identity: SiteBuildIdentity): Partial<SiteBuildIdentity> {
   const support = identity.newOrganization
-    ? { website: identity.organizationWebsite, email: identity.organizationEmail, phone: identity.organizationPhone, address: identity.organizationAddress }
+    ? { address: identity.organizationAddress, phone: identity.organizationPhone, email: identity.organizationEmail, website: identity.organizationWebsite }
     : draft.data.organizationProfiles.find(profile => profile.organizationKey === identity.organizationKey)?.definition.support;
   if (!support) return {};
-  const { website, email, phone, address } = support;
+  const { address, phone, email, website } = support;
   const addressFields = ['street', 'unit', 'city', 'state', 'zip'] as const;
   const availableAddress = addressFields.filter(key => address?.[key]?.trim());
   return {
-    ...(website?.trim() && { associationWebsite: website }),
-    ...(email?.trim() && { associationEmail: email }),
-    ...(phone?.trim() && { associationPhone: phone }),
     ...(availableAddress.length > 0 && { associationAddress: Object.fromEntries(availableAddress.map(key => [key, address?.[key]])) }),
+    ...(phone?.trim() && { associationPhone: phone }),
+    ...(email?.trim() && { associationEmail: email }),
+    ...(website?.trim() && { associationWebsite: website }),
   };
 }
 
 function identitySupport(identity: SiteBuildIdentity, kind: 'organization' | 'association'): ClientSupportContact {
   const website = normalizedWebsite(identity[`${kind}Website`]);
   return {
-    email: identity[`${kind}Email`]?.trim(),
-    phone: identity[`${kind}Phone`],
     address: identity[`${kind}Address`],
+    phone: identity[`${kind}Phone`],
+    email: identity[`${kind}Email`]?.trim(),
     ...(website && { website }),
   };
 }

@@ -53,6 +53,17 @@ it('shows unnumbered action contents, canonical email HTML, live Site frames and
   } finally { await act(async () => root.unmount()); node.remove(); vi.unstubAllGlobals(); }
 });
 
+it('preserves the selected Site when opening a tutorial from a different installed Site', async () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  const node = document.createElement('div'); document.body.append(node); const root = createRoot(node);
+  try {
+    await act(async () => root.render(<ThemeProvider theme={createTheme()}><MemoryRouter initialEntries={['/admin-center/tutorials/advisor?site=csea&section=complete&step=request-link']}><Routes><Route path="/admin-center/tutorials/:tutorialId" element={<TutorialsWorkspace />} /></Routes></MemoryRouter></ThemeProvider>));
+    expect(new URL(node.querySelector('iframe')!.src).searchParams.get('site')).toBe('csea');
+    expect(node.querySelector('a[href*="/admin-center/library/flows"]')?.getAttribute('href')).toBe('/admin-center/library/flows?site=csea&flow=advisor');
+    expect(node.querySelector('a[href="/admin-center/tutorials?site=csea"]')).not.toBeNull();
+  } finally { await act(async () => root.unmount()); node.remove(); vi.unstubAllGlobals(); }
+});
+
 it.each([
   ['advisor', 'review'],
   ['advisor-current', 'review-applicant'],

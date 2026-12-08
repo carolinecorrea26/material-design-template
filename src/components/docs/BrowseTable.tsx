@@ -49,7 +49,8 @@ function BrowseTableView<T>({ initialFilters = {}, filterControls, searchOnly = 
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(25);
   const values = (column: BrowseColumn<T>, row: T) => column.filterValues?.(row) ?? [column.value(row)];
-  const filtered = rows.filter((row) => columns.every((column) => !filters[column.id] || values(column, row).includes(filters[column.id])) && (rowKey(row).toLowerCase().includes(query.trim().toLowerCase()) || columns.some((column) => `${column.value(row)} ${column.missingDetails?.(row) ? "Details needed" : ""}`.toLowerCase().includes(query.trim().toLowerCase()))));
+  const queryText = query.trim().toLowerCase();
+  const filtered = rows.filter((row) => columns.every((column) => !filters[column.id] || values(column, row).includes(filters[column.id])) && (!queryText || rowKey(row).toLowerCase().includes(queryText) || columns.some((column) => `${column.value(row)} ${column.missingDetails?.(row) ? "Details needed" : ""}`.toLowerCase().includes(queryText))));
   const sortColumn = columns.find((column) => column.id === sort.id);
   if (sortColumn) filtered.sort((a, b) => sortColumn.value(a).localeCompare(sortColumn.value(b), undefined, { numeric: true, sensitivity: "base" }) * (sort.direction === "asc" ? 1 : -1));
   const activePage = Math.min(page, Math.max(0, Math.ceil(filtered.length / pageSize) - 1));
@@ -65,7 +66,7 @@ function BrowseTableView<T>({ initialFilters = {}, filterControls, searchOnly = 
         <MenuItem value="">All</MenuItem>
         {[...new Set(rows.filter(row => { const parent = columns.find(c => c.id === column.filterDependsOn); return !parent || !filters[parent.id] || values(parent, row).includes(filters[parent.id]); }).flatMap((row) => values(column, row)))].sort().map((value) => <MenuItem key={value} value={value}>{column.filterOptionLabel?.(value) ?? value}</MenuItem>)}
       </TextField>)}
-      {(!searchOnly || query) && <Button size="small" variant="contained" color="primary" sx={{ ml: "auto", flexShrink: 0 }} disabled={!query && !Object.values(filters).some(Boolean)} onClick={() => { setQuery(""); setFilters({}); setPage(0); }}>{searchOnly ? "Clear search" : "Clear filters"}</Button>}
+      {(query || Object.values(filters).some(Boolean)) && <Button size="small" sx={{ ml: "auto", flexShrink: 0 }} onClick={() => { setQuery(""); setFilters({}); setPage(0); }}>{searchOnly ? "Clear search" : "Clear filters"}</Button>}
     </Stack>
     <ResponsiveTableContainer scrollLabel={wideLayout ? `${label} table scroll area` : undefined}>
       <Table size="small" stickyHeader={wideLayout} aria-label={label} sx={{
@@ -88,6 +89,6 @@ function BrowseTableView<T>({ initialFilters = {}, filterControls, searchOnly = 
         </TableBody>
       </Table>
     </ResponsiveTableContainer>
-    <TablePagination component="div" count={filtered.length} page={activePage} rowsPerPage={pageSize} rowsPerPageOptions={[10, 25, 50, 100]} onPageChange={(_, next) => setPage(next)} onRowsPerPageChange={(event) => { setPageSize(Number(event.target.value)); setPage(0); }} />
+    {rows.length > 25 && <TablePagination component="div" count={filtered.length} page={activePage} rowsPerPage={pageSize} rowsPerPageOptions={[10, 25, 50, 100]} onPageChange={(_, next) => setPage(next)} onRowsPerPageChange={(event) => { setPageSize(Number(event.target.value)); setPage(0); }} />}
   </Stack>;
 }

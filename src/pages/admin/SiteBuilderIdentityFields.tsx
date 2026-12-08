@@ -65,14 +65,14 @@ export default function SiteBuilderIdentityFields({ kind, draft, identity, patch
     {!tpa && <Stack spacing={0.5} alignItems="flex-start">
       <Button type="button" variant="outlined" disabled={!canPrefill} onClick={() => patch(prefill)}>Same as TPA</Button>
       <Typography variant="caption" color="text.secondary">
-        {canPrefill ? 'Copies the available website, email, phone, and address.' : 'This TPA has no saved contact details to copy.'}
+        {canPrefill ? 'Copies the available address, phone, email, and website.' : 'No shared TPA contact is saved.'}
       </Typography>
     </Stack>}
+    <IdentityAddress label={`${label} address`} draft={draft} address={identity[`${kind}Address`]} onChange={value => patch({ [`${kind}Address`]: value })} />
+    <BuilderText field={phone} value={identity[`${kind}Phone`]} onChange={value => patch({ [`${kind}Phone`]: value })} />
+    <BuilderText field={email} value={identity[`${kind}Email`]} onChange={value => patch({ [`${kind}Email`]: value })} />
     <BuilderText field={{ id: `${kind}-website`, label: 'Website', inputType: 'text', autoComplete: 'url' }}
       value={identity[`${kind}Website`]} onChange={value => patch({ [`${kind}Website`]: value })} />
-    <BuilderText field={email} value={identity[`${kind}Email`]} onChange={value => patch({ [`${kind}Email`]: value })} />
-    <BuilderText field={phone} value={identity[`${kind}Phone`]} onChange={value => patch({ [`${kind}Phone`]: value })} />
-    <IdentityAddress label={`${label} address`} draft={draft} address={identity[`${kind}Address`]} onChange={value => patch({ [`${kind}Address`]: value })} />
     <LogoUploadField label={`${label} logo`} required={!tpa} value={identity[`${kind}Logo`]}
       onChange={value => patch({ [`${kind}Logo`]: value })} />
   </Stack>;

@@ -1,3 +1,4 @@
+import { componentDisplayName } from '../../../domain/componentDisplayNames';
 import { expect, it, vi } from "vitest";
 import * as prototype from "../../../domain/prototypeLibrary";
 import { readFileSync } from 'node:fs';
@@ -56,10 +57,10 @@ it("uses drawer ownership from Fields while retaining all entry-point tracking c
 it("links stored components and flags unmatched saved field specifications", () => {
   const rows = analyticsLibraryRows(catalog, "all");
   const cart = componentCatalog.find(component => component.name === "CoverageCart")!;
-  expect(rows.find(row => row.elementKey === "confirm-remove-coverage")?.components).toEqual([{ label: cart.name, storyId: cart.storyId }]);
+  expect(rows.find(row => row.elementKey === "confirm-remove-coverage")?.components).toEqual([{ label: componentDisplayName(cart), storyId: cart.storyId }]);
   const confirmation = componentCatalog.find(component => component.name === "ConfirmationDialog")!;
   expect(rows.find(row => row.id === "portal.v1/coverage/modal/remove-coverage")?.components).toEqual([
-    { label: confirmation.name, storyId: confirmation.storyId },
+    { label: componentDisplayName(confirmation), storyId: confirmation.storyId },
   ]);
   expect(rows.find(row => row.elementKey === "new-application")).toBeUndefined();
   const missing = structuredClone(catalog);
@@ -115,8 +116,8 @@ it("resolves actual navigation components for current and older stored specifica
     const stored = structuredClone(scoped);
     if (legacy) for (const tag of stored.analyticsTags.filter(tag => tag.kind === "navigation")) tag.sourceFile = "src/config/pages.ts";
     const rows = analyticsLibraryRows(stored, "ama");
-    expect(rows.find(row => row.elementKey === "next")?.components).toEqual([{ label: "PageNav", storyId: "navigation-pagenav--default" }]);
-    expect(rows.find(row => row.elementKey === "back")?.components).toEqual([{ label: "PageTitle", storyId: "layout-pagetitle--with-back-button" }]);
+    expect(rows.find(row => row.elementKey === "next")?.components).toEqual([{ label: componentDisplayName({ name: "PageNav" }), storyId: "navigation-pagenav--default" }]);
+    expect(rows.find(row => row.elementKey === "back")?.components).toEqual([{ label: componentDisplayName({ name: "PageTitle" }), storyId: "layout-pagetitle--with-back-button" }]);
     const unknown = stored.analyticsTags.find(tag => tag.elementKey === "back")!;
     unknown.elementKey = "unknown-navigation";
     unknown.sourceFile = "src/config/pages.ts";
@@ -169,7 +170,7 @@ it('lists the payment download only for Sites that can collect payment', () => {
   const asce = analyticsLibraryRows(catalog, 'asce');
   expect(asce.find(row => row.elementKey === 'download-payment')?.condition).toBe('Receipt displayed with saved payment method and frequency');
   expect(asce.some(row => row.pageId === 'review' && row.elementKey === 'download-application')).toBe(false);
-  expect(asce.find(row => row.pageId === 'review' && row.elementKey === 'print')?.components).toEqual([{ label: 'PrintAction', storyId: 'content-print-action--disclosure' }]);
+  expect(asce.find(row => row.pageId === 'review' && row.elementKey === 'print')?.components).toEqual([{ label: componentDisplayName({ name: 'PrintAction' }), storyId: 'content-print-action--disclosure' }]);
   const csea = analyticsLibraryRows(catalog, 'csea');
   expect(csea.some(row => row.pageId === 'receipt' && row.elementKey === 'download-application')).toBe(true);
   expect(csea.some(row => row.elementKey === 'download-payment')).toBe(false);

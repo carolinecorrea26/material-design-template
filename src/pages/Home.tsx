@@ -12,11 +12,9 @@ import {
 } from "@mui/material";
 import { Link as RouterLink, useSearchParams, useNavigate } from "react-router-dom";
 import QuoteCalculator from "../app/workflows/QuoteCalculator";
-import type { QuoteCalculatorInitialValues } from "../app/workflows/QuoteCalculator";
 import AppDrawer from "../components/layout/AppDrawer";
-import HomeHero from "../components/home/HomeHero";
+import HomeHero from "../app/sections/ConfiguredHomeHero";
 import HomeCoverageSection from "../components/home/HomeCoverageSection";
-import { quoteEligibilityPresentation } from "../app/workflows/quoteEligibilityPresentation";
 import AssociationIntroduction from "../components/home/AssociationIntroduction";
 import UnderwriterCredentials from "../components/home/UnderwriterCredentials";
 import { getApplyingWorksPresentation, showSinglePageArtwork, resolveHomePresentation, resolveHomePageSections } from "../config/homepagePresentation";
@@ -121,9 +119,6 @@ export default function Home({
     event.preventDefault(); setLandingNoticeOpen(true);
   }
   const [activeDrawer, setActiveDrawer] = useState<DrawerId>(null);
-  const [quoteDrawerOpen, setQuoteDrawerOpen] = useState(false);
-  const [quoteEligibility, setQuoteEligibility] =
-    useState<QuoteCalculatorInitialValues | null>(null);
 
   const DRAWER_CONFIG: Record<Exclude<DrawerId, null>, { title: ReactNode }> = {
     "application-review": {
@@ -249,6 +244,7 @@ export default function Home({
           </Stack>
         ) : (
           <HomeHero
+            previewLibrary={previewLibrary}
             content={content}
             effectiveBranding={effectiveBranding}
             variant={variant}
@@ -256,14 +252,9 @@ export default function Home({
             showImage={!initialFormPageId}
             paths={paths}
             description={isPreview ? undefined : resolveTemplate(content.home.hero.description, activeAssociationId)}
-            eligibilityPresentation={quoteEligibilityPresentation(library)}
             animationSx={FADE_IN_SECTION_SX(0)}
             onApply={handleApplyClick}
             onResume={handleResumeClick}
-            onOpenQuote={(eligibility) => {
-              setQuoteEligibility(eligibility);
-              setQuoteDrawerOpen(true);
-            }}
           />
         )}
 
@@ -341,13 +332,6 @@ export default function Home({
         )}
       </AppDrawer>
 
-      {(quoteDrawerOpen || !isPreview) && <QuoteCalculator
-        open={quoteDrawerOpen}
-        previewLibrary={previewLibrary}
-        onClose={() => setQuoteDrawerOpen(false)}
-        collectEligibility={false}
-        initialEligibility={quoteEligibility ?? undefined}
-      />}
     </Box>
   );
 }

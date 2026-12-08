@@ -186,16 +186,16 @@
         "id": "site:{{site}}",
         "key": "site:{{site}}",
         "definition": {
-          "phone": "8002287548",
-          "phoneDisplay": "(800) 228-7548",
-          "email": "support@avmainsuranceservices.com",
-          "website": "https://AVMAInsuranceServices.com",
           "address": {
             "street": "1200 E. Glen Avenue",
             "city": "Peoria Heights",
             "state": "Illinois",
             "zip": "61616"
-          }
+          },
+          "phone": "8002287548",
+          "phoneDisplay": "(800) 228-7548",
+          "email": "support@avmainsuranceservices.com",
+          "website": "https://AVMAInsuranceServices.com"
         },
         "position": 0,
         "scope": "site",

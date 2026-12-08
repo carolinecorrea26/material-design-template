@@ -820,6 +820,7 @@
         "storyId": "receipt-receiptconfirmation--documents"
       },
       "contains": [
+        "AppSnackbar",
         "Button",
         "InformationAlert"
       ]

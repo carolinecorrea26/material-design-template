@@ -28,7 +28,7 @@ export const Default: StoryObj = {
 };
 
 export const CustomPadding: StoryObj = {
-  name: "Custom sx (PaperProps passthrough)",
+  name: "Custom surface",
   render: () => (
     <FormShell sx={{ p: 4, maxWidth: 480 }}>
       <Typography variant="body2" color="text.secondary">

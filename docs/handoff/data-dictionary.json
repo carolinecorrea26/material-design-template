@@ -2531,7 +2531,7 @@
     {
       "table": "contentEntries",
       "file": "public/catalog/content/content.json",
-      "rowCount": 918,
+      "rowCount": 917,
       "rowType": "ContentEntryRow",
       "properties": [
         {
@@ -2684,7 +2684,7 @@
     {
       "table": "contentValues",
       "file": "public/catalog/content/content.json",
-      "rowCount": 11000,
+      "rowCount": 10988,
       "rowType": "ContentValueRow",
       "properties": [
         {
@@ -4022,7 +4022,7 @@
           "typeDeclarations": [
             {
               "file": "src/domain/fields.ts",
-              "line": 219
+              "line": 220
             }
           ],
           "properties": [
@@ -4034,7 +4034,7 @@
               "description": "Stored row identity. Preserve existing values.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 220
+                "line": 221
               }
             },
             {
@@ -4045,7 +4045,7 @@
               "description": "Selected configuration of this shared field, when it has variants.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 222
+                "line": 223
               }
             },
             {
@@ -4056,7 +4056,7 @@
               "description": "Supported shared variants, projected from the field's authored configurations.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 224
+                "line": 225
               },
               "typeDeclarations": [
                 {
@@ -4073,7 +4073,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 225
+                "line": 226
               }
             },
             {
@@ -4084,7 +4084,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 226
+                "line": 227
               }
             },
             {
@@ -4095,7 +4095,7 @@
               "description": "Stable catalog name, separate from applicant-facing input copy.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 228
+                "line": 229
               }
             },
             {
@@ -4106,7 +4106,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 229
+                "line": 230
               }
             },
             {
@@ -4117,7 +4117,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 230
+                "line": 231
               }
             },
             {
@@ -4128,7 +4128,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 231
+                "line": 232
               }
             },
             {
@@ -4139,7 +4139,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 232
+                "line": 233
               },
               "typeDeclarations": [
                 {
@@ -4156,7 +4156,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 233
+                "line": 234
               }
             },
             {
@@ -4167,7 +4167,7 @@
               "description": "Optional authored limit, measured in unformatted characters.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 235
+                "line": 236
               }
             },
             {
@@ -4178,7 +4178,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 236
+                "line": 237
               }
             },
             {
@@ -4189,7 +4189,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 237
+                "line": 238
               }
             },
             {
@@ -4200,7 +4200,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 238
+                "line": 239
               }
             },
             {
@@ -4211,7 +4211,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 239
+                "line": 240
               },
               "typeDeclarations": [
                 {
@@ -4228,7 +4228,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 240
+                "line": 241
               },
               "typeDeclarations": [
                 {
@@ -4277,7 +4277,7 @@
               "description": "Optional only when every active election for this person is listed.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 242
+                "line": 243
               },
               "typeDeclarations": [
                 {
@@ -4326,12 +4326,12 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 243
+                "line": 244
               },
               "typeDeclarations": [
                 {
                   "file": "src/domain/fields.ts",
-                  "line": 243
+                  "line": 244
                 }
               ]
             },
@@ -4343,7 +4343,7 @@
               "description": "Permit fractional numeric facts, such as years of employment.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 245
+                "line": 246
               }
             },
             {
@@ -4354,7 +4354,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 246
+                "line": 247
               }
             },
             {
@@ -4365,7 +4365,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 247
+                "line": 248
               }
             },
             {
@@ -4376,7 +4376,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 248
+                "line": 249
               },
               "typeDeclarations": [
                 {
@@ -4425,7 +4425,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 249
+                "line": 250
               },
               "typeDeclarations": [
                 {
@@ -4474,7 +4474,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 250
+                "line": 251
               }
             },
             {
@@ -4485,7 +4485,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 251
+                "line": 252
               }
             },
             {
@@ -4496,7 +4496,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 252
+                "line": 253
               }
             },
             {
@@ -4507,7 +4507,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 253
+                "line": 254
               }
             },
             {
@@ -4518,7 +4518,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 254
+                "line": 255
               }
             },
             {
@@ -4529,7 +4529,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 255
+                "line": 256
               }
             },
             {
@@ -4540,7 +4540,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 256
+                "line": 257
               }
             },
             {
@@ -4551,7 +4551,7 @@
               "description": "Override the companion field ID (default: \"<number-field-id>-type\"); distinct answers must not share it",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 258
+                "line": 259
               }
             },
             {
@@ -4562,7 +4562,7 @@
               "description": "Whether to show the companion phone type selector (default: true)",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 260
+                "line": 261
               }
             },
             {
@@ -4573,7 +4573,7 @@
               "description": "Canonical executable visibility source for any configurable field.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 262
+                "line": 263
               }
             },
             {
@@ -4584,7 +4584,7 @@
               "description": "Same-page questions that must remain visible before this follow-up can participate.",
               "declaration": {
                 "file": "src/domain/fields.ts",
-                "line": 264
+                "line": 265
               },
               "typeDeclarations": [
                 {
@@ -14759,6 +14759,23 @@
               }
             },
             {
+              "name": "address",
+              "required": false,
+              "nullable": false,
+              "type": "{ organization?: string; street?: string; unit?: string; city?: string; state?: string; zip?: string; } | undefined",
+              "description": "See the property declaration and owning domain contract.",
+              "declaration": {
+                "file": "src/domain/configuration.ts",
+                "line": 31
+              },
+              "typeDeclarations": [
+                {
+                  "file": "src/domain/configuration.ts",
+                  "line": 31
+                }
+              ]
+            },
+            {
               "name": "phone",
               "required": false,
               "nullable": false,
@@ -14766,7 +14783,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/configuration.ts",
-                "line": 31
+                "line": 39
               }
             },
             {
@@ -14777,18 +14794,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/configuration.ts",
-                "line": 32
-              }
-            },
-            {
-              "name": "phoneHours",
-              "required": false,
-              "nullable": false,
-              "type": "string | undefined",
-              "description": "See the property declaration and owning domain contract.",
-              "declaration": {
-                "file": "src/domain/configuration.ts",
-                "line": 33
+                "line": 40
               }
             },
             {
@@ -14799,7 +14805,7 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/configuration.ts",
-                "line": 34
+                "line": 41
               }
             },
             {
@@ -14810,25 +14816,19 @@
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/configuration.ts",
-                "line": 35
+                "line": 42
               }
             },
             {
-              "name": "address",
+              "name": "phoneHours",
               "required": false,
               "nullable": false,
-              "type": "{ organization?: string; street?: string; unit?: string; city?: string; state?: string; zip?: string; } | undefined",
+              "type": "string | undefined",
               "description": "See the property declaration and owning domain contract.",
               "declaration": {
                 "file": "src/domain/configuration.ts",
-                "line": 36
-              },
-              "typeDeclarations": [
-                {
-                  "file": "src/domain/configuration.ts",
-                  "line": 36
-                }
-              ]
+                "line": 43
+              }
             },
             {
               "name": "helpPhone",

@@ -20,27 +20,25 @@ export default function ThemesBrandingLibrary({ siteKey, rows }: { siteKey: stri
   const effective = site ? resolveCompiledEffectiveSite(data, siteKey).configuration : null;
   const branding = effective ? Object.fromEntries(effective.branding.map(row => [row.key, row.value])) as ClientBranding : null;
   const profiles = effective && site
-    ? effective.branding.map(row => ({ key: `branding.${row.key}`, setting: humanize(row.key), value: readableValue(row.value), options: '—', scope: site.name }))
-    : data.brandingProfiles.map(row => ({ key: row.key, setting: 'Branding profile', value: readableValue(row.definition), options: '—',
-      scope: data.sites.find(site => site.key === row.siteKey)?.name ?? data.associationEntities.find(association => association.key === row.hostingAssociationKey)?.name ?? labels.globalTemplate }));
+    ? effective.branding.filter(row => row.key !== 'icons').map(row => ({ key: `branding.${row.key}`, setting: row.key === 'logoAlt' ? 'Logo alt text' : humanize(row.key), value: readableValue(row.value), options: '—', scope: site.name }))
+    : [];
   const settings = [...rows.filter(row => row.key === 'site.templateType').map(row => ({ ...row, setting: row.name, value: row.values })), ...profiles,
     ...rows.filter(row => row.key !== 'site.templateType').map(row => ({ ...row, setting: row.name, value: row.values }))];
   return <Stack spacing={3}>
-    <Typography variant="body2" color="text.secondary">Logo, template, colors, buttons and custom icon settings. Try appearance changes in Site Builder’s Application theme preview.</Typography>
+    {!site && <Typography variant="body2" color="text.secondary">Select a Site for its branding.</Typography>}
     <Stack direction="row" gap={1} flexWrap="wrap">
       <Button component="a" href={getStorybookStoryUrl('foundations-typography--headings')} target="_blank" rel="noopener noreferrer" variant="outlined">Storybook: Typography</Button>
       <Button component="a" href={getStorybookStoryUrl('foundations-icons--icons')} target="_blank" rel="noopener noreferrer" variant="outlined">Storybook: Foundation icons</Button>
       <Button component="a" href={`/admin-center/site-builder?view=theme&site=${siteKey}`}>Application theme preview</Button>
     </Stack>
-    {branding?.logo && <Box component="img" src={branding.logo} alt={branding.logoAlt || branding.name} sx={{ maxWidth: 280, maxHeight: 100, objectFit: 'contain', alignSelf: 'flex-start' }} />}
     <BrowseTable wideLayout label={`${configurationViews.theme} settings`} hiddenColumns={['displayId']} rows={settings} rowKey={row => row.key} columns={[
       { id: 'setting', label: labels.setting, width: 260, value: row => row.setting },
-      { id: 'value', label: site ? labels.effectiveValue : labels.configuredValues, width: 480, value: row => row.value },
+      { id: 'value', label: site ? labels.effectiveValue : labels.configuredValues, width: 480, value: row => row.value,
+        render: row => row.key === 'branding.logo' && branding?.logo ? <Box component="img" src={branding.logo} alt={branding.logoAlt || branding.name} sx={{ maxWidth: 180, maxHeight: 64, objectFit: 'contain' }} /> : row.value },
       { id: 'options', label: labels.options, width: 160, value: row => row.options },
       { id: 'scope', label: labels.scope, width: 220, value: row => row.scope, filter: true },
     ]} />
-    <Typography variant="body2" color="text.secondary">All Sites inherit the global typography scale.</Typography>
-    {branding && <details><summary>Custom icons</summary><IconConfigurationPreview key={siteKey} branding={branding} /></details>}
+    {branding?.icons && <details><summary>Custom icons</summary><IconConfigurationPreview key={siteKey} branding={branding} /></details>}
     <details><summary>Branding guidelines</summary><BrandingGuidelines /></details>
   </Stack>;
 }

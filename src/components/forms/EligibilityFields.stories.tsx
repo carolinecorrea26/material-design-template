@@ -50,7 +50,7 @@ export const Default: StoryObj = {
 };
 
 export const ZipAutoDerivesState: StoryObj = {
-  name: "ZIP auto-derives State (try editing ZIP)",
+  name: "State from ZIP code",
   render: () => <EligibilityDemo initialValues={{ birthday: "", zipCode: "10001", state: "NY" }} />,
   parameters: { standalone: true,
     docs: {

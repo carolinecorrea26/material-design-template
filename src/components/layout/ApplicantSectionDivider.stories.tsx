@@ -46,7 +46,7 @@ export const WithNote: StoryObj = {
 };
 
 export const LabelHiddenMemberOnlyFlow: StoryObj = {
-  name: "showLabel=false (member-only flow)",
+  name: "Member-only layout",
   render: () => (
     <ApplicantSectionDivider applicant="self" showLabel={false}>
       <Typography variant="body2">Member information</Typography>
@@ -55,6 +55,6 @@ export const LabelHiddenMemberOnlyFlow: StoryObj = {
 };
 
 export const LabelStandalone: StoryObj = {
-  name: "ApplicantSectionLabel (named export, used standalone)",
+  name: "Heading only",
   render: () => <ApplicantSectionLabel label="Spouse" icon={SupervisorAccountRoundedIcon} />,
 };

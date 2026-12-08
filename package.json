@@ -52,7 +52,7 @@
     "catalog:build": "node scripts/build-catalog.mjs",
     "components:review": "node scripts/review-component-library.mjs",
     "storybook:template:check": "node scripts/check-storybook-organization.mjs && node scripts/generate-component-catalog.mjs --check && node scripts/audit-storybook-components.mjs && node scripts/review-global-template.mjs",
-    "build:admin-html": "npm run catalog:check && tsc -b && node scripts/build-admin-html.mjs",
+    "build:admin-html": "npm run catalog:check && tsc -b && storybook build && node scripts/build-admin-html.mjs",
     "icons:audit": "node scripts/audit-icons.mjs",
     "test:archive": "vitest run --config vitest.archive.config.ts"
   },

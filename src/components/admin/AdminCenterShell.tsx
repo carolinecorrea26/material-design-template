@@ -18,7 +18,7 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import { visibleAdminNavigation } from "../../admin/navigation";
+import { isAdminNavigationSelected, visibleAdminNavigation } from "../../admin/navigation";
 import { internalPersonas, type Persona } from "../../admin/access";
 import { ThemeProvider } from "@mui/material/styles";
 import { createAppTheme } from "../../app/theme";
@@ -35,7 +35,8 @@ function AdminCenterContent({ mockPlatformEnabled }: { mockPlatformEnabled: bool
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('adminRailCollapsed') === 'true');
   const dragStart = useRef<number | null>(null);
   const railWidth = collapsed ? 64 : expandedRailWidth;
-  const adminNavigation = visibleAdminNavigation(portalDatabaseEnabled, user?.roleKey === 'portal-admin', mockPlatformEnabled);
+  const siteWorkspacesEnabled = portalDatabaseEnabled || mockPlatformEnabled || Boolean(import.meta.env.VITE_STANDALONE_HTML);
+  const adminNavigation = visibleAdminNavigation(portalDatabaseEnabled, user?.roleKey === 'portal-admin', siteWorkspacesEnabled);
   const setRailCollapsed = (value: boolean) => { setCollapsed(value); localStorage.setItem('adminRailCollapsed', String(value)); };
   const defaultPersona = internalPersonas[0];
   const managerPersona = internalPersonas.find(persona => persona.id === 'account-manager')!;
@@ -46,7 +47,6 @@ function AdminCenterContent({ mockPlatformEnabled }: { mockPlatformEnabled: bool
   const sharedRoute = /^\/admin-center\/(?:library|tutorials|applicant-admin|site-builder)(?:\/|$)/.test(location.pathname);
   const siteRoute = /^\/admin-center\/sites(?:\/|$)/.test(location.pathname);
   const databaseRoute = /^\/admin-center\/(?:applications|administration|template-editor)(?:\/|$)/.test(location.pathname);
-  const siteWorkspacesEnabled = portalDatabaseEnabled || mockPlatformEnabled;
   if (!sharedRoute && !(siteWorkspacesEnabled && siteRoute) && !(portalDatabaseEnabled && databaseRoute)) {
     return <Navigate to={`/admin-center/${siteWorkspacesEnabled ? 'sites' : 'library'}${location.search}`} replace />;
   }
@@ -61,7 +61,7 @@ function AdminCenterContent({ mockPlatformEnabled }: { mockPlatformEnabled: bool
             <Typography variant="subtitle2" color="primary.dark">
               GMAD Portal
             </Typography>
-            <Typography variant="caption" color="text.secondary">Administration Center</Typography>
+            <Typography variant="caption" color="text.secondary">Admin Center</Typography>
             </Box>
           </Box>
         </Toolbar>
@@ -96,9 +96,7 @@ function AdminCenterContent({ mockPlatformEnabled }: { mockPlatformEnabled: bool
               </Typography>
               <List dense disablePadding>
                 {group.items.map((item) => {
-                  const selected = item.path === "/admin-center"
-                    ? location.pathname === item.path
-                    : location.pathname.startsWith(item.path);
+                  const selected = isAdminNavigationSelected(location.pathname, item);
                   return (
                     <Tooltip key={item.path} title={collapsed ? item.label : ""} placement="right"><ListItemButton aria-label={item.label} component={item.external ? "a" : RouterLink} {...(item.external ? { href: item.path, target: "_blank", rel: "noopener noreferrer" } : { to: item.path })} selected={selected} sx={{ mx: 1, borderRadius: 1.5, px: collapsed ? 1.5 : 2 }}>
                       <ListItemIcon sx={{ minWidth: collapsed ? 0 : 34 }}><item.icon fontSize="small" /></ListItemIcon>
@@ -122,7 +120,7 @@ function AdminCenterContent({ mockPlatformEnabled }: { mockPlatformEnabled: bool
           {import.meta.env.VITE_STANDALONE_HTML && <Alert severity="info">Local prototype. Demo changes stay in this browser. Shared accounts, publishing, and external resources require their online services.</Alert>}
           <Box sx={{ display: { xs: "flex", md: "none" }, overflowX: "auto", bgcolor: "background.paper", borderBottom: "1px solid", borderColor: "divider", px: 1 }}>
             {adminNavigation.flatMap((group) => group.items).map((item) => (
-              <ListItemButton key={item.path} component={item.external ? "a" : RouterLink} {...(item.external ? { href: item.path, target: "_blank", rel: "noopener noreferrer" } : { to: item.path })} selected={location.pathname === item.path} sx={{ minWidth: "max-content" }}>
+              <ListItemButton key={item.path} component={item.external ? "a" : RouterLink} {...(item.external ? { href: item.path, target: "_blank", rel: "noopener noreferrer" } : { to: item.path })} selected={isAdminNavigationSelected(location.pathname, item)} sx={{ minWidth: "max-content" }}>
                 <ListItemText primary={item.label} slotProps={{ primary: { variant: "caption", fontWeight: 700 } }} />
               </ListItemButton>
             ))}

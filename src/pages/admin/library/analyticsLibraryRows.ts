@@ -3,14 +3,15 @@ import { effectiveAnalyticsControls } from '../../../analytics/controlRequiremen
 import { compileLibraryCatalog, projectLibrarySites, type LibraryCatalog } from "../../../services/libraryCatalogService";
 import { getFieldStorybookReference, type FieldStorybookReference } from "../../../content/docs/fieldStorybook";
 import { getAnalyticsTrackingRows, type AnalyticsTrackingRow } from "../../../analytics/trackingRows";
-import { getSiteDetailsPageLabel } from "../../../config/resolvers/resolveClientPages";
+import { pageDisplayNames } from '../../../domain/pageCatalog';
+import { componentDisplayName } from '../../../domain/componentDisplayNames';
 import type { AnalyticsTag } from "../../../domain/analytics";
-import type { PageId } from "../../../types";
 import { compiledFieldSurfaceRows, libraryFixtureFieldIds, type FieldSurfaceRow } from "./fieldSurfaceRows";
 
 export type AnalyticsLibraryRow = AnalyticsTrackingRow & {
   components: FieldStorybookReference[];
   appearances: string[];
+  appearancePages: ReadonlyMap<string, Set<string>>;
   placementMissing: boolean;
 };
 
@@ -19,6 +20,7 @@ export type AnalyticsLibraryRow = AnalyticsTrackingRow & {
  * Component links only use references present in the Storybook component catalog. */
 export function analyticsLibraryRows(catalog: LibraryCatalog, siteKey: string, individual = false): AnalyticsLibraryRow[] {
   catalog = compileLibraryCatalog(catalog, siteKey);
+  const pageNames = pageDisplayNames(catalog.data);
   const sites = projectLibrarySites(catalog, siteKey);
   const fields = compiledFieldSurfaceRows(catalog, siteKey, sites);
   const index = new Map<string, FieldSurfaceRow[]>();
@@ -41,15 +43,20 @@ export function analyticsLibraryRows(catalog: LibraryCatalog, siteKey: string, i
     else storedTagsById.set(key, tag);
   }
   const tags = [...storedTagsById.values()].map(tag => {
-    if (tag.kind === "page" && catalog.data.pages.some(page => page.key === tag.pageId)) {
-      return { ...tag, label: getSiteDetailsPageLabel(tag.pageId as PageId) };
+    if (tag.kind === "page" && pageNames.has(tag.pageId)) {
+      return { ...tag, label: pageNames.get(tag.pageId)! };
     }
     const matches = isField(tag) ? fieldMatches(tag) : [];
     const labels = [...new Set(matches.map(field => field.field.label))];
     return labels.length === 1 ? { ...tag, label: labels[0] } : { ...tag };
   });
   return getAnalyticsTrackingRows(tags, individual).map(row => {
-    const appearances = new Set<string>();
+    const appearancePages = new Map<string, Set<string>>();
+    const addAppearance = (label: string, pageKey: string) => {
+      const pages = appearancePages.get(label) ?? new Set<string>();
+      if (pageNames.has(pageKey)) pages.add(pageKey);
+      appearancePages.set(label, pages);
+    };
     const components = new Map<string, FieldStorybookReference>();
     let placementMissing = false;
     for (const tag of row.placements) {
@@ -57,14 +64,14 @@ export function analyticsLibraryRows(catalog: LibraryCatalog, siteKey: string, i
         const matches = fieldMatches(tag);
         if (!matches.length) placementMissing = true;
         for (const match of matches) {
-          appearances.add(match.surface);
+          addAppearance(match.surface, tag.pageId);
           const story = getFieldStorybookReference(match.field);
           if (story) components.set(story.storyId, story);
         }
       } else {
-        const page = catalog.data.pages.find(page => page.key === tag.pageId);
-        if (tag.surface) appearances.add(page ? `${getSiteDetailsPageLabel(page.key as PageId)} page · ${tag.surface}` : tag.surface);
-        else if (page) appearances.add(`${getSiteDetailsPageLabel(page.key as PageId)} page${tag.kind === "navigation" ? tag.elementKey === "back" ? " · page header" : " · form actions" : ""}`);
+        const page = pageNames.get(tag.pageId);
+        if (tag.surface) addAppearance(page ? `${page} page · ${tag.surface}` : tag.surface, tag.pageId);
+        else if (page) addAppearance(`${page} page${tag.kind === "navigation" ? tag.elementKey === "back" ? " · page header" : " · form actions" : ""}`, tag.pageId);
         else placementMissing = true;
         // Older saved navigation specifications reference the page registry.
         // Resolve these two reviewed controls to their actual renderer without
@@ -75,10 +82,10 @@ export function analyticsLibraryRows(catalog: LibraryCatalog, siteKey: string, i
         const component = catalog.data.components.find(({ definition }) => tag.component ? definition.name === tag.component : definition.source === sourceFile)?.definition;
         if (component) {
           const storyId = tag.kind === "navigation" && tag.elementKey === "back" && component.name === "PageTitle" ? "layout-pagetitle--with-back-button" : component.storyId;
-          components.set(storyId, { label: component.name, storyId });
+          components.set(storyId, { label: componentDisplayName(component), storyId });
         }
       }
     }
-    return { ...row, appearances: [...appearances], components: [...components.values()], placementMissing };
+    return { ...row, appearances: [...appearancePages.keys()], appearancePages, components: [...components.values()], placementMissing };
   });
 }

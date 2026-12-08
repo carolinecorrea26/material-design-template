@@ -6,21 +6,35 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { createAppTheme } from '../../app/theme';
 import { Colors } from './Colors';
 import { readSharedCatalog } from '../../persistence/sharedCatalog';
+import { resolveCompiledEffectiveSite } from '../../domain/effectiveSite';
+import { projectSiteConfiguration } from '../../domain/siteRequirements';
+import { themeColorLabels } from '../../domain/configuration';
 
 vi.mock('../../persistence/sharedCatalog', () => ({ readSharedCatalog: vi.fn() }));
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-it('keeps the global palette separate from saved client colors and shows every Site in the table', async () => {
+it('shows every Site’s effective colors and keeps the global palette fixed', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const catalog = { ...JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')), revision: 'color-test' };
-  vi.mocked(readSharedCatalog).mockResolvedValue(catalog);
+  const legacySite = { ...catalog.data.sites[0], id: 'demo', key: 'demo', name: 'Demo' };
+  vi.mocked(readSharedCatalog).mockResolvedValue({ ...catalog, data: { ...catalog.data, sites: [...catalog.data.sites, legacySite] } });
   const container = document.createElement('div'); document.body.append(container);
   const root = createRoot(container);
   try {
-    await act(async () => root.render(<ThemeProvider theme={createAppTheme()}><Colors /></ThemeProvider>));
+    await act(async () => root.render(<ThemeProvider theme={createAppTheme('purple')}><Colors /></ThemeProvider>));
     expect(container.textContent).toContain('Global palette');
     const table = container.querySelector('table')!;
     expect(table.querySelectorAll('tbody tr')).toHaveLength(catalog.data.sites.length);
+    expect(table.querySelector('[data-site="demo"]')).toBeNull();
+    expect([...table.querySelectorAll('thead th')].map(cell => cell.textContent)).toEqual(['Site', 'Theme', 'Theme color', 'Button color override']);
+    for (const site of catalog.data.sites) {
+      const config = projectSiteConfiguration(catalog.data, resolveCompiledEffectiveSite(catalog.data, site.key)).client.theme;
+      const row = table.querySelector(`[data-site="${site.key}"]`)!;
+      expect([...row.querySelectorAll('th, td')].map(cell => cell.textContent)).toEqual([
+        site.key, config?.type === 'custom' ? 'Custom' : themeColorLabels[config?.preset ?? 'default'],
+        createAppTheme(config).palette.primary.main, config?.primaryAction?.main ?? 'Uses theme color',
+      ]);
+    }
     for (const siteKey of ['waepa', 'waepagi']) {
       const row = table.querySelector(`[data-site="${siteKey}"]`)!;
       expect(row.textContent).toContain('#002c85');
@@ -44,14 +58,14 @@ it('keeps the global palette separate from saved client colors and shows every S
   } finally { await act(async () => root.unmount()); container.remove(); }
 });
 
-it('shows a client-table load error while retaining the global palette', async () => {
+it('shows a Site color load error and retains the global palette', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   vi.mocked(readSharedCatalog).mockRejectedValue(new Error('Unavailable'));
   const container = document.createElement('div'); document.body.append(container);
   const root = createRoot(container);
   try {
     await act(async () => root.render(<ThemeProvider theme={createAppTheme()}><Colors /></ThemeProvider>));
-    expect(container.textContent).toContain('Client colors could not be loaded.');
+    expect(container.textContent).toContain('Site colors could not be loaded.');
     expect(container.textContent).toContain('#0668ff');
   } finally { await act(async () => root.unmount()); container.remove(); }
 });

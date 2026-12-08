@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-import { createComponentAnalyzer, unwrap } from './storybook-component-analysis.mjs';
+import { applicationPageBindings, componentBindingKey, createComponentAnalyzer } from './storybook-component-analysis.mjs';
 import { readStoryInventory, walkFiles } from './storybook-inventory.mjs';
 
 const analyzer = createComponentAnalyzer();
@@ -27,7 +27,8 @@ function reachable(roots) {
  for (const source of queue) for (const child of graph.get(source) ?? []) if (!result.has(child)) { result.add(child); queue.push(child); }
  return result;
 }
-const storyReach = new Map(stories.map(story => [story.id, reachable(story.components.map(component => component.source))]));
+const storyBindings = new Map(stories.map(story => [story.id, analyzer.renderedBindings(story.components)]));
+const storyReach = new Map(stories.map(story => [story.id, new Set(storyBindings.get(story.id).map(component => component.source))]));
 const catalog = JSON.parse(fs.readFileSync('public/catalog/portal.json', 'utf8'));
 const special = {
  'src/components/layout/InternalPageShell.tsx': { disposition: 'internal-reference-shell', reason: 'Shell for internal reference/documentation routes; accounted separately from applicant UI.' },
@@ -36,6 +37,18 @@ const special = {
  'src/components/demo/ApplicantMockOutbox.tsx': { disposition: 'demo-only-without-story', reason: 'Explicit local delivery simulation on Demo resume pages. No dedicated Storybook example.' },
  'src/components/demo/DemoApplicationActions.tsx': { disposition: 'demo-only-without-story', reason: 'Explicit Demo-only resume shortcuts. No dedicated Storybook example.' },
 };
+const pageBindings = applicationPageBindings(analyzer);
+const router = 'src/app/router.tsx';
+const shell = analyzer.trace(router, analyzer.module(router).ast).components.find(component => component.source === 'src/components/layout/AppShell.tsx');
+if (!shell) throw new Error('Could not resolve the prototype application shell');
+const prototypeBindings = analyzer.renderedBindings([...pageBindings.values(), shell]);
+for (const [source, factory] of Object.entries(special).filter(([, item]) => item.disposition === 'configured-component-factory')) {
+ const imports = file => [...analyzer.module(file).imports.values()];
+ if (prototypeBindings.some(({ source }) => imports(source).some(entry => entry.source === factory.relatedSource))) {
+  prototypeBindings.push(...imports(factory.relatedSource).filter(entry => entry.source === source));
+ }
+}
+const prototypeKeys = new Set(prototypeBindings.map(componentBindingKey));
 const components = allFiles.filter(source => source.startsWith('src/components/') && !/\/components\/(admin|docs)\//.test(source)).map(source => {
  const direct = stories.filter(story => story.components.some(component => component.source === source)).map(story => story.id);
  const composed = stories.filter(story => !direct.includes(story.id) && storyReach.get(story.id).has(source)).map(story => story.id);
@@ -48,6 +61,8 @@ const components = allFiles.filter(source => source.startsWith('src/components/'
 const matchesPackage = (story, binding) => story?.elements.some(element => element.kind === 'package-component' && element.origin === binding.module && element.symbol === binding.symbol);
 const packageStory = story => storyModules.find(module => module.file === story.file)?.packageComponents.some(component => matchesPackage(story, component.packageImport));
 const actualExample = story => story.components.length > 0 || packageStory(story);
+const componentStories = stories.filter(story => story.title.startsWith('Components/') && story.components.length > 0);
+const missingPrototypeSources = componentStories.filter(story => !storyBindings.get(story.id).some(binding => prototypeKeys.has(componentBindingKey(binding))));
 const catalogExamples = catalog.data.components.map(row => {
  const binding = row.definition.packageImport;
  const story = stories.find(story => story.id === row.definition.storyId);
@@ -64,13 +79,7 @@ const legacyExamples = analyzer.module('src/content/docs/componentInventory.ts')
 });
 // The shared application registry owns these renderers. The router also adds
 // internal/admin pages and spreads this registry; it is not another inventory.
-const registry = analyzer.module('src/app/pageComponents.tsx');
-const exportedPageMap = unwrap(registry.top.get('applicationPageComponents'));
-const pageMap = exportedPageMap?.properties ? exportedPageMap : unwrap(registry.top.get(exportedPageMap?.getText()));
-if (!pageMap?.properties) throw new Error('Could not resolve the shared application page registry');
-const pages = pageMap.properties.map(property => {
- const pageId = property.name.getText().replace(/^['"]|['"]$/g, ''), binding = property.initializer.getText();
- const source = registry.imports.get(binding)?.source ?? analyzer.trace('src/app/pageComponents.tsx', property.initializer).components[0]?.source;
+const pages = [...pageBindings].map(([pageId, { source }]) => {
  const definition = catalog.data.pages.find(page => page.key === pageId)?.definition;
  const descendants = reachable([source]);
  return { pageId, source, path: definition?.path ?? null, type: definition?.type ?? 'not-in-saved-page-catalog',
@@ -81,6 +90,7 @@ const pages = pageMap.properties.map(property => {
 const errors = [
  ...stories.filter(story => story.unresolved.length).map(story => ({ type:'unresolved-story-binding', story:story.id, details:story.unresolved })),
  ...stories.filter(story => !actualExample(story) && !noteStories[story.id]).map(story => ({ type:'story-without-real-source-render', story:story.id })),
+ ...missingPrototypeSources.map(story => ({ type:'component-story-without-prototype-source', story:story.id })),
  ...legacyExamples.filter(row => !row.sourceExists || !row.storyExists || !row.rendersSource).map(row => ({ type:'invalid-legacy-inventory-example', ...row })),
  ...catalogExamples.filter(row => !row.sourceExists || !row.storyExists || !row.rendersSource).map(row => ({ type:'invalid-catalog-example', ...row })),
 ];
@@ -107,9 +117,10 @@ const count = disposition => components.filter(row => row.disposition === dispos
 const report = {
  formatVersion:1,
  scope:'Current portal source and configured Storybook examples; Admin Center is excluded. Internal reference/documentation UI, compatibility shims and Demo-only utilities are explicitly accounted for, not silently counted as applicant stories.',
- method:'TypeScript JSX render tracing follows local harnesses, aliased imports and CSF default rendering. Explicit renders do not receive credit merely for declaring meta.component. Per-source JSX/package/native elements and page compositions are inventoried. Composition references are potential source coverage, not exhaustive runtime or state verification.',
+ method:'TypeScript JSX render tracing follows local harnesses, aliased imports, CSF default rendering and the exports used by each story. Explicit renders do not receive credit merely for declaring meta.component. Per-source JSX/package/native elements and page compositions are inventoried. Source coverage lists possible states. Browser checks verify the interactions exercised.',
  verdict:{ actualComponents:errors.length ? 'unresolved-errors' : 'all-component-examples-resolve-to-real-source', completeVisualCoverage:'incomplete', allComponentModulesAccountedFor:true, inventedComponentsDetected:stories.filter(story => story.unresolved.length || !actualExample(story) && !noteStories[story.id]).length },
  summary:{ nonAdminStoryModules:storyModules.length, exportedStories:stories.length, actualComponentExamples:stories.filter(actualExample).length, commentaryOnlyExamples:stories.filter(story => !actualExample(story) && noteStories[story.id]).length,
+ prototypeComponentStories:componentStories.length - missingPrototypeSources.length,
  componentModules:components.length, directStoryModules:count('direct-story'), composedReferenceOnly:count('composed-reference-only'), missingStoryModules:count('missing-story'), pageOnlyDecoration:count('page-only-decoration'), configuredFactories:count('configured-component-factory'), demoOnlyWithoutStory:count('demo-only-without-story'), compatibilityAliases:count('compatibility-alias'), internalReferenceShells:count('internal-reference-shell'), savedCatalogExamples:catalogExamples.length, legacyInventoryExamples:legacyExamples.length, invalidCatalogExamples:catalogExamples.filter(row => !row.sourceExists || !row.storyExists || !row.rendersSource).length, inventoriedSourceModules:sourceElements.length, inventoriedJsxReferences:sourceElements.reduce((sum,row) => sum+row.elements.reduce((sum,element) => sum+element.occurrences,0),0), errors:errors.length },
  theme:{ preview:'.storybook/preview.tsx', source:'src/app/theme.ts', status:'Shared createAppTheme, ThemeProvider and CssBaseline are used; preset switching changes theme only, not the selected Site or production integration data.' },
  fixtures:'Story-local form values, callbacks, provider values and sample content are test fixtures. They are not replacement component implementations and do not certify production service integration or every Site policy.',

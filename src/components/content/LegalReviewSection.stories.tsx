@@ -1,20 +1,19 @@
-import { fn } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Typography } from '@mui/material';
+import { userEvent, within } from 'storybook/test';
 import LegalReviewSection from './LegalReviewSection';
 import { getContent } from '../../content';
-import reviewDefinition from '../../../requirements/parked/review.json';
+import { readSharedCatalog } from '../../persistence/sharedCatalog';
+import { Empty as ReviewPage } from '../review/ReviewPage.stories';
 const meta = {
   id: "forms-legal-review-section",
   title: "Components/Pages/Review/Sections/Disclosures and consent", component: LegalReviewSection,
-  parameters: { standalone: true, layout: 'padded', review: { scope: 'shared-component', focus: 'Shared legal-section heading, bordered surface, optional scroll limit and supplied Print callback. Page examples use saved legal wording and the browser print action.', references: [{ label: 'Review page', storyId: 'pages-review-whole-page--empty' }] } },
+  loaders: [async () => ({ catalog: await readSharedCatalog() })],
+  parameters: { pageBody: true, layout: 'fullscreen', review: { scope: 'shared-component', focus: 'Disclosure layout, document links and Print use the real Review page.' } },
 } satisfies Meta<typeof LegalReviewSection>;
 export default meta;
-function SectionExample({ maxHeight, onPrint = fn() }: { maxHeight?: number; onPrint?: () => void }) {
-  const content = getContent().review;
-  return <LegalReviewSection id="electronic-consent" title={content.electronicConsentTitle} maxHeight={maxHeight} onPrint={onPrint}>
-    <Typography variant="caption" sx={{ whiteSpace: 'pre-wrap' }}>{content.electronicConsentContent}</Typography>
-  </LegalReviewSection>;
-}
-export const Default: StoryObj<{ onPrint: () => void }> = { args: { onPrint: fn() }, render: args => <SectionExample onPrint={args.onPrint} /> };
-export const Scrollable: StoryObj = { render: () => <SectionExample maxHeight={reviewDefinition.definition.legalSections['electronic-consent'].maxHeight} /> };
+export const Default: StoryObj = { ...ReviewPage, name: 'Read & Sign and Electronic Consent' };
+export const Scrollable: StoryObj = { ...ReviewPage, name: 'Electronic Consent notice', play: async ({ canvasElement }) => {
+  const consent = await within(canvasElement).findByRole('region', { name: getContent().review.electronicConsentTitle });
+  const [notice] = await within(consent).findAllByRole('link', { name: /important notice/i });
+  await userEvent.click(notice);
+} };

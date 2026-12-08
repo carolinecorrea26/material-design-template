@@ -2925,7 +2925,7 @@
     {
       "id": "advisor-flow-type",
       "name": "Advisor flow type",
-      "type": "radio",
+      "type": "tabs",
       "label": "Advisor login type",
       "defaultValue": "new",
       "people": [

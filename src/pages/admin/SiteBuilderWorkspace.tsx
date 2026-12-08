@@ -1,3 +1,4 @@
+import { applicationTemplate, applicationTemplateOptions } from '../../domain/ruleTemplates.mjs';
 import { useCanEdit, usePortalUser } from '../../admin/AccountContext';
 import { useState } from 'react';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
@@ -25,6 +26,8 @@ import ThemeConfigurationPreview from '../../components/docs/ThemeConfigurationP
 import LibrarySiteSelector, { useLibrarySelection } from './library/LibrarySiteSelector';
 import { LibraryCatalogProvider, useLibraryCatalog } from './library/LibraryCatalogContext';
 import { resolveCompiledPrototypeLibrary } from '../../domain/prototypeLibrary';
+import { siteChoices } from './siteChoices';
+import SitePicker from './SitePicker';
 
 function SavedThemePreview({ siteKey }: { siteKey: string }) {
   const catalog = useLibraryCatalog();
@@ -34,7 +37,7 @@ function SavedThemePreview({ siteKey }: { siteKey: string }) {
 }
 
 const steps = ['TPA', 'Association', 'Site and template', 'Library configuration', 'Site review', 'Scheduled launch'];
-const initial: SiteBuildIdentity = { siteKey: '', siteName: '', template: 'multi', organizationKey: '', organizationName: '', hostingAssociationKey: '', associationName: '', newOrganization: true, newAssociation: true };
+const initial: SiteBuildIdentity = { siteKey: '', siteName: '', template: applicationTemplate.default, organizationKey: '', organizationName: '', hostingAssociationKey: '', associationName: '', newOrganization: true, newAssociation: true };
 const tpaChoices = [{ value: 'new', label: 'New TPA' }, { value: 'existing', label: 'Existing TPA' }];
 export default function SiteBuilderWorkspace({ browserDrafts = false }: { browserDrafts?: boolean }) {
   const [search] = useSearchParams();
@@ -55,13 +58,9 @@ export default function SiteBuilderWorkspace({ browserDrafts = false }: { browse
   const [activeBuildStep, setActiveBuildStep] = useState(3);
   const [source, setSource] = useState<LibraryDraft | null>(null);
   const [attemptedStep, setAttemptedStep] = useState<number>();
-  const sources = (identities.data?.sites ?? []).filter(site => site.status === 'active' && !site.deletedAt).map(site => ({
-    key: site.key,
-    label: site.name,
-    association: identities.data?.associationEntities.find(row => row.id === site.hostingAssociationId)?.acronym ?? site.hostingAssociationId,
-  })).sort((a, b) => a.association.localeCompare(b.association) || a.label.localeCompare(b.label));
-  const selection = sources.find(site => site.key === selectedSite) ?? sources[0] ?? null;
-  const draftSite = selection?.key;
+  const sources = siteChoices((identities.data?.sites ?? []).filter(site => site.status === 'active' && !site.deletedAt), identities.data?.associationEntities ?? []);
+  const selection = sources.find(site => site.id === selectedSite) ?? sources[0] ?? null;
+  const draftSite = selection?.id;
   const usesMockServer = !browserDrafts && !!import.meta.env.VITE_MOCK_PLATFORM_ENABLED;
   const openSaved = (row: BuilderDraftView) => {
     if (hasLibraryDraftSnapshot(row.draftDataJson)) {
@@ -106,24 +105,21 @@ export default function SiteBuilderWorkspace({ browserDrafts = false }: { browse
       ? 'That Site acronym is already in use.'
       : undefined;
   const stepIssue = step < 2 ? siteBuildIdentityIssue(identity, step === 0 ? 'tpa' : 'association') : acronymIssue;
-  return <Workspace><WorkspaceHeader title="Site Builder" description={browserDrafts ? "Build, save, and preview Site drafts in this browser." : "Build a Site and review its configuration and applicant journey."} />
-    {browserDrafts && <Alert severity="info">Drafts are saved in this browser profile. Open their preview links here.</Alert>}
-    <Tabs value={tab} onChange={(_, value) => { setTab(value); setDraftError(''); }} aria-label="Site Builder views" variant="scrollable" scrollButtons="auto"><Tab value="new" label="Build new site" /><Tab value="progress" label="Sites in progress" /><Tab value="theme" label="Application theme preview" /></Tabs>
+  return <Workspace><WorkspaceHeader title="Site Builder" />
+    {browserDrafts && <Alert severity="info">Drafts are saved in this browser.</Alert>}
+    <Tabs value={tab} onChange={(_, value) => { setTab(value); setDraftError(''); }} aria-label="Site Builder views" variant="scrollable" scrollButtons="auto"><Tab value="new" label="New Site" /><Tab value="progress" label="Site drafts" /><Tab value="theme" label="Application theme preview" /></Tabs>
     {tab === 'theme' && <><LibrarySiteSelector siteId={previewSite} onChange={setPreviewSite} /><LibraryCatalogProvider siteKey={previewSite}><SavedThemePreview siteKey={previewSite} /></LibraryCatalogProvider></>}
     {draftError && <Alert severity="error">{draftError}</Alert>}
     {tab === 'new' && <Paper variant="outlined" sx={{ p: { xs: 2, md: 3 } }}><Stack spacing={3}>
       <Stepper activeStep={source ? step : 0} alternativeLabel sx={{ overflowX: 'auto' }}>{steps.slice(0, 3).map(label => <Step key={label}><StepLabel>{label}</StepLabel></Step>)}</Stepper>
       {!source ? <Stack spacing={2} sx={{ maxWidth: 640 }}>
-        <Typography>Choose the Library configuration to use as a starting point.</Typography>
         {identities.error && <Alert severity="error" action={<Button onClick={() => void identities.refresh()}>Retry</Button>}>{identities.error.message}</Alert>}
-        <Autocomplete options={sources} value={selection} loading={identities.loading} disableClearable groupBy={site => site.association}
-          getOptionLabel={site => site.label} isOptionEqualToValue={(site, value) => site.key === value.key}
-          onChange={(_, site) => setSelectedSite(site.key)} renderInput={params => <TextField {...params} required label="Starting Library site" />} />
+        <SitePicker options={sources} site={draftSite ?? ''} onChange={setSelectedSite} label="Starting Site" required loading={identities.loading} />
         <Button variant="contained" disabled={!canEdit || busy || !draftSite} onClick={() => void run(async () => {
           setSource(await loadLibrary());
           setIdentity({ ...initial, organizationKey: newBuildKey('tpa'), hostingAssociationKey: newBuildKey('association') });
           setAttemptedStep(undefined); setStep(0);
-        })}>{busy ? 'Loading Library…' : 'Start site build'}</Button>
+        })}>{busy ? 'Loading Library…' : 'Start draft'}</Button>
       </Stack> : <Stack component="form" noValidate onSubmit={event => { event.preventDefault(); if (!canEdit || busy) return; if (stepIssue) { setAttemptedStep(step); return; } if (step < 2) { setStep(step + 1); return; } void run(async () => {
         const draft = createSiteBuild(source, { ...identity, siteKey: acronym, siteName: acronym });
         const site = draft.data.sites.find(s => s.key === draft.siteKey)!;
@@ -144,7 +140,7 @@ export default function SiteBuilderWorkspace({ browserDrafts = false }: { browse
         </>}
         {step === 1 && <>
           {!identity.newOrganization && <RadioSelectionGroup name="association-selection" label="Association" value={identity.newAssociation ? 'new' : 'existing'} required
-            options={[{ value: 'existing', label: 'Existing Association under this TPA' }, { value: 'new', label: 'New Association' }]}
+            options={[{ value: 'existing', label: 'Existing Association' }, { value: 'new', label: 'New Association' }]}
             onChange={value => patch({ newAssociation: value === 'new', hostingAssociationKey: value === 'new' ? newBuildKey('association') : '', associationName: '' })} />}
           {identity.newAssociation ? <SiteBuilderIdentityFields kind="association" draft={source} identity={identity} patch={patch} />
             : <Autocomplete options={associations} value={associations.find(c => c.key === identity.hostingAssociationKey) ?? null} getOptionLabel={c => `${c.acronym} · ${c.name}`}
@@ -153,8 +149,8 @@ export default function SiteBuilderWorkspace({ browserDrafts = false }: { browse
         </>}
         {step === 2 && <>
           <BuilderText field={{ id: 'site-name', label: 'Site acronym', inputType: 'text', required: true }} value={identity.siteName} onChange={value => patch({ siteName: value })} />
-          <RadioSelectionGroup name="site-layout" label="Application layout" required value={identity.template} options={[{ value: 'multi', label: 'Multi-page' }, { value: 'single', label: 'Single-page' }]}
-            onChange={value => patch({ template: value === 'single' ? 'single' : 'multi' })} />
+          <RadioSelectionGroup name="site-layout" label={applicationTemplate.name} required value={identity.template} options={applicationTemplateOptions}
+            onChange={value => patch({ template: value === 'single' || value === 'multi' ? value : applicationTemplate.default })} />
           <Alert severity="info">Starts with {draftSite}'s Library configuration. Review copied product rules and branding before launch.</Alert>
         </>}
         {attemptedStep === step && stepIssue && <Alert severity="error">{stepIssue}</Alert>}
@@ -162,10 +158,9 @@ export default function SiteBuilderWorkspace({ browserDrafts = false }: { browse
       </Stack>}
     </Stack></Paper>}
     {tab === 'progress' && <>
-      <Typography color="text.secondary">Resume a saved build or open its saved coverage and applicant previews.</Typography>
       {error && <Alert severity="error">{error.message}</Alert>}{loading && <Typography>Loading builds…</Typography>}
       <ResponsiveTableContainer>
-        <Table size="small" aria-label="Sites in progress">
+        <Table size="small" aria-label="Site drafts">
           <TableHead><TableRow><TableCell>Site</TableCell><TableCell>Started by</TableCell><TableCell>Progress</TableCell><TableCell>Status</TableCell><TableCell>Actions</TableCell></TableRow></TableHead>
           <TableBody>
             {data?.map(row => {
@@ -178,10 +173,10 @@ export default function SiteBuilderWorkspace({ browserDrafts = false }: { browse
                 <TableCell><Stack direction="row" flexWrap="wrap">
                   {draft && !row.deletedAt && !needsCurrentLibrary && <>
                     <Button component={RouterLink} to={`/admin-center/library/coverage?${coverageQuery}`}>View coverage</Button>
-                    <Button component="a" href={buildPreviewUrl(draft, undefined, undefined, browserDrafts ? row.id : undefined)} target="_blank" rel="noopener noreferrer">View site</Button>
+                    <Button component="a" href={buildPreviewUrl(draft, undefined, undefined, browserDrafts ? row.id : undefined)} target="_blank" rel="noopener noreferrer">Open prototype</Button>
                   </>}
                   {canEdit && editable(row) && <>
-                    <Button disabled={!!row.deletedAt || !draft || needsCurrentLibrary} onClick={() => openSaved(row)}>Resume build / review</Button>
+                    <Button disabled={!!row.deletedAt || !draft || needsCurrentLibrary} onClick={() => openSaved(row)}>Resume draft</Button>
                     <Button disabled={busy} onClick={() => void run(async () => {
                       if (browserDrafts) await browserSiteDrafts.update(row.id, ownerId, { deletedAt: row.deletedAt ? null : new Date().toISOString() });
                       else await (row.deletedAt ? siteBuilderService.restoreDraft(row.id) : siteBuilderService.archiveDraft(row.id));

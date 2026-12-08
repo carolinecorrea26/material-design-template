@@ -8,6 +8,7 @@ import { Link as RouterLink, useParams, useSearchParams } from 'react-router-dom
 import { Workspace, WorkspaceHeader } from '../../components/admin/AdminPrimitives';
 import { tutorials, tutorialSectionSteps, tutorialApplicationAccess, type TutorialDefinition, type TutorialStep, type TutorialPreview } from '../../domain/tutorials';
 import { resolveSiteId } from '../../data/activeSite';
+import { getRelatedPrototypeLibrary } from '../../domain/prototypeLibrary';
 import TutorialLivePage from './tutorials/TutorialLivePage';
 import TutorialEmailPreview from './tutorials/TutorialEmailPreview';
 import TutorialNotifications from './tutorials/TutorialNotifications';
@@ -17,12 +18,15 @@ import TutorialScreenPlaceholder from './tutorials/TutorialScreenPlaceholder';
 
 export default function TutorialsWorkspace() {
   const { tutorialId } = useParams();
+  const [search] = useSearchParams();
+  const requestedSite = search.get('site');
+  const siteId = (requestedSite && getRelatedPrototypeLibrary(requestedSite)?.site.siteKey) || resolveSiteId();
   const tutorial = tutorials.find(item => item.id === tutorialId);
-  if (!tutorialId) return <Workspace><WorkspaceHeader title="Tutorials" description="Explore portal actions, notifications and troubleshooting." /><Stack spacing={2}>{tutorials.map(item => <Card key={item.id} variant="outlined"><CardContent><Stack spacing={2}><Typography variant="h5" component="h2">{item.title}</Typography><Typography>{item.summary}</Typography><Button component={RouterLink} to={`/admin-center/tutorials/${item.id}?site=${encodeURIComponent(resolveSiteId())}`} variant="contained" sx={{ alignSelf: 'flex-start' }}>Open tutorial</Button></Stack></CardContent></Card>)}</Stack></Workspace>;
-  if (!tutorial) return <Workspace><WorkspaceHeader title="Tutorial not found" description="Choose an available guide." /><Button component={RouterLink} to={`/admin-center/tutorials?site=${encodeURIComponent(resolveSiteId())}`}>All tutorials</Button></Workspace>;
-  return <TutorialActions key={tutorial.id} tutorial={tutorial} />;
+  if (!tutorialId) return <Workspace><WorkspaceHeader title="Tutorials" /><Stack spacing={2}>{tutorials.map(item => <Card key={item.id} variant="outlined"><CardContent><Stack spacing={2}><Typography variant="h5" component="h2">{item.title}</Typography><Typography>{item.summary}</Typography><Button component={RouterLink} to={`/admin-center/tutorials/${item.id}?site=${encodeURIComponent(siteId)}`} variant="contained" sx={{ alignSelf: 'flex-start' }}>Open tutorial</Button></Stack></CardContent></Card>)}</Stack></Workspace>;
+  if (!tutorial) return <Workspace><WorkspaceHeader title="Tutorial not found" description="Choose an available guide." /><Button component={RouterLink} to={`/admin-center/tutorials?site=${encodeURIComponent(siteId)}`}>All tutorials</Button></Workspace>;
+  return <TutorialActions key={`${tutorial.id}/${siteId}`} tutorial={tutorial} siteId={siteId} />;
 }
-function TutorialActions({ tutorial }: { tutorial: TutorialDefinition }) {
+function TutorialActions({ tutorial, siteId }: { tutorial: TutorialDefinition; siteId: string }) {
   const [search, setSearch] = useSearchParams();
   const desktop = useMediaQuery(theme => theme.breakpoints.up('lg'));
   const section = tutorial.sections.find(item => item.id === search.get('section')) ?? tutorial.sections[0];
@@ -31,7 +35,6 @@ function TutorialActions({ tutorial }: { tutorial: TutorialDefinition }) {
   const step: TutorialStep & { id: string } = steps[index] ?? { id: 'notifications', title: 'Email notifications', actor: section.actor, activeUser: 'Neither', accessStage: 'Unavailable', paragraphs: [] };
   const actor = step.actor === 'Current person' ? section.actor : step.actor;
   const access = tutorialApplicationAccess(step, actor);
-  const siteId = resolveSiteId();
   const [override, setOverride] = useState<TutorialPreview | null>(null);
   const [showRecoveryEmail, setShowRecoveryEmail] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -50,7 +53,7 @@ function TutorialActions({ tutorial }: { tutorial: TutorialDefinition }) {
   const preview = showRecoveryEmail ? undefined : override ?? step.preview;
   const Icon = actor === 'Advisor' ? SupportAgentRoundedIcon : PersonRoundedIcon;
   return <Workspace>
-    <WorkspaceHeader title={tutorial.title} description={tutorial.summary} actions={<Stack direction="row" spacing={1}>{tutorial.flowId && <Button component={RouterLink} to={`/admin-center/library/flows?site=${encodeURIComponent(siteId)}&flow=${tutorial.flowId}`}>View defined flow</Button>}<Button component={RouterLink} to={`/admin-center/tutorials?site=${encodeURIComponent(resolveSiteId())}`}>All tutorials</Button></Stack>} />
+    <WorkspaceHeader title={tutorial.title} description={tutorial.summary} actions={<Stack direction="row" spacing={1}>{tutorial.flowId && <Button component={RouterLink} to={`/admin-center/library/flows?site=${encodeURIComponent(siteId)}&flow=${tutorial.flowId}`}>View defined flow</Button>}<Button component={RouterLink} to={`/admin-center/tutorials?site=${encodeURIComponent(siteId)}`}>All tutorials</Button></Stack>} />
     <Box sx={{ display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: 3, minWidth: 0 }}>
       <Box component="nav" aria-label="Tutorial contents" sx={{ width: { lg: 225 }, flexShrink: 0 }}>
         <Tabs orientation={desktop ? 'vertical' : 'horizontal'} value={section.id} variant="scrollable" scrollButtons="auto" aria-label="Tutorial actions" onChange={(_, value: string) => go(value)} sx={{ borderRight: { lg: 1 }, borderBottom: { xs: 1, lg: 0 }, borderColor: 'divider', '& .MuiTab-root': { textTransform: 'none', alignItems: { lg: 'flex-start' }, textAlign: 'left', minHeight: 44 } }}>{tutorial.sections.map(item => <Tab key={item.id} value={item.id} label={item.title} />)}</Tabs>
@@ -63,7 +66,7 @@ function TutorialActions({ tutorial }: { tutorial: TutorialDefinition }) {
           {tutorial.exampleParticipants && <Box aria-label="People in these screenshots">{Object.entries(tutorial.exampleParticipants).map(([role, person]) => <Typography key={role} variant="body2" sx={{ overflowWrap: 'anywhere' }}><strong>{role}{person.name ? `: ${person.name}` : ''}</strong> — {person.email}</Typography>)}</Box>}
         </Stack></Alert>}
         {section.id === 'notifications' ? <TutorialNotifications siteId={siteId} tutorial={tutorial} /> : section.id === 'troubleshooting' ? <TutorialTroubleshooting /> : <>
-        <Stack direction="row" spacing={2} alignItems="center" sx={{ p: 2, bgcolor: actor === 'Advisor' ? 'primary.dark' : 'secondary.dark', color: 'common.white', borderRadius: 2 }}><Avatar sx={{ bgcolor: 'rgba(255,255,255,.15)', color: 'inherit' }}><Icon /></Avatar><Box><Typography fontWeight={800} variant="h6">{actor}</Typography><Typography>This person is taking the action shown below.</Typography></Box></Stack>
+        <Stack direction="row" spacing={2} alignItems="center" sx={{ p: 2, bgcolor: actor === 'Advisor' ? 'primary.dark' : 'secondary.dark', color: 'common.white', borderRadius: 2 }}><Avatar sx={{ bgcolor: 'rgba(255,255,255,.15)', color: 'inherit' }}><Icon /></Avatar><Typography fontWeight={800} variant="h6">{actor}</Typography></Stack>
         <Stack spacing={1}>
           <Stack direction="row" useFlexGap flexWrap="wrap" spacing={1} aria-label="Application access in this example">{access.people.map(person => <Chip key={person.person} icon={person.status === 'unavailable' ? <LockRoundedIcon /> : <LockOpenRoundedIcon />} color={person.status === 'active' ? 'success' : person.status === 'available' ? 'info' : 'default'} variant={person.status === 'available' ? 'outlined' : 'filled'} label={person.label} />)}</Stack>
           <Typography variant="body2" color="text.secondary">{access.explanation}</Typography>

@@ -30,7 +30,7 @@ export const Default: StoryObj = {
 };
 
 export const WithoutAccessibleLabel: StoryObj = {
-  name: "Without itemLabel (not recommended)",
+  name: "Without item label",
   render: () => (
     <Box sx={{ maxWidth: 420 }}>
       <DynamicListItem onEdit={() => {}} onRemove={() => {}}>

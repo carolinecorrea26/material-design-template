@@ -1,7 +1,10 @@
 import InformationAlert from '../feedback/InformationAlert';
+import AppSnackbar from '../feedback/AppSnackbar';
 import { Button, Stack, Typography } from '@mui/material';
 import FileDownloadRoundedIcon from '@mui/icons-material/FileDownloadRounded';
+import { useState } from 'react';
 import type { ReceiptContent } from '../../content/types';
+import { requirementText } from '../../domain/requirementContent';
 
 type ReceiptConfirmationProps = {
   title: string;
@@ -10,14 +13,15 @@ type ReceiptConfirmationProps = {
   confirmationNumber: string;
   hasActivePaymentInformation: boolean;
   documentsNote?: string;
-  onDownloadApplication: () => void;
-  onDownloadPayment?: () => void;
   underwritingNote?: ReceiptContent["underwritingNote"];
 };
 
 /** Submission receipt header, security notice and available document downloads. */
-export default function ReceiptConfirmation({ title, description, content, confirmationNumber, hasActivePaymentInformation, documentsNote, onDownloadApplication, onDownloadPayment, underwritingNote }: ReceiptConfirmationProps) {
+export default function ReceiptConfirmation({ title, description, content, confirmationNumber, hasActivePaymentInformation, documentsNote, underwritingNote }: ReceiptConfirmationProps) {
+  const [documentFeedbackOpen, setDocumentFeedbackOpen] = useState(false);
+  const showDocumentFeedback = () => setDocumentFeedbackOpen(true);
   return <Stack spacing={2.5}>
+    <AppSnackbar open={documentFeedbackOpen} autoHideDuration={4000} onClose={() => setDocumentFeedbackOpen(false)} severity="info" message={requirementText('application.ui.document-downloads-unavailable')} />
     <Stack spacing={1}>
       <Typography variant="h3" component="h1">{title}</Typography>
       {description && <Typography variant="body2" color="text.secondary">{description}</Typography>}
@@ -31,8 +35,8 @@ export default function ReceiptConfirmation({ title, description, content, confi
         </Stack>}
         <Typography variant="body2" fontWeight={700}>{documentsNote ?? content.documentsNote}</Typography>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} useFlexGap>
-          <Button variant="contained" startIcon={<FileDownloadRoundedIcon />} onClick={onDownloadApplication}>{content.documentDownloadLabels.application}</Button>
-          {onDownloadPayment && <Button variant="outlined" startIcon={<FileDownloadRoundedIcon />} onClick={onDownloadPayment}>{content.documentDownloadLabels.payment}</Button>}
+          <Button variant="contained" startIcon={<FileDownloadRoundedIcon />} onClick={showDocumentFeedback}>{content.documentDownloadLabels.application}</Button>
+          {hasActivePaymentInformation && <Button variant="outlined" startIcon={<FileDownloadRoundedIcon />} onClick={showDocumentFeedback}>{content.documentDownloadLabels.payment}</Button>}
         </Stack>
       </Stack>
     </InformationAlert>

@@ -8,7 +8,7 @@ const meta = {
   title: "Components/Pages/Coverage/Whole page",
   component: Coverage,
   loaders: [async () => ({ catalog: await readSharedCatalog() })],
-  parameters: { layout: 'fullscreen', docs: { description: { component: 'The complete Coverage page with its real form template, question validation, product reveal, Next gating, notices and overlays. Uses the saved catalog, fictional applicant answers and local synthetic rates.' } } },
+  parameters: { pageBody: true, layout: 'fullscreen', docs: { description: { component: 'The complete Coverage page with its real form template, question validation, product reveal, Next gating, notices and overlays. Uses the saved catalog, fictional applicant answers and local synthetic rates.' } } },
 } satisfies Meta<typeof Coverage>;
 export default meta;
 

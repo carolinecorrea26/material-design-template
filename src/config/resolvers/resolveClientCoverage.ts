@@ -10,6 +10,7 @@ import { getClientCoverages } from "../client/getActiveClientCoverages";
 import { coverageUnlocksPage, flowGateDefinitions, type FlowInspectionContext } from "../flowGates";
 import { HEALTH_PAGE_IDS } from "../progressSteps";
 import type { ResolutionStatus } from "./types";
+import { applicationTemplate } from '../../domain/ruleTemplates.mjs';
 
 export type ResolvedCoverage = {
   id: CoverageId;
@@ -39,6 +40,10 @@ export function resolveClientCoverage(client: ClientConfig, context?: FlowInspec
     products.map((coverage) => [coverage.id, coverage]),
   );
   const enabledIds = new Set(client.coverages.enabled ?? []);
+  const inspection = context ?? {
+    definitions: client.routingGates ?? flowGateDefinitions,
+    template: client.features?.defaultTemplate ?? applicationTemplate.default,
+  };
 
   return coverages.map((base): ResolvedCoverage => {
     const id = base.id as CoverageId;
@@ -64,7 +69,7 @@ export function resolveClientCoverage(client: ClientConfig, context?: FlowInspec
     ) clientDiffs.push("coverageAmounts");
     if (description && description !== base.description) clientDiffs.push("description");
     const healthPagesUnlocked = HEALTH_PAGE_IDS.filter((pageId) =>
-      coverageUnlocksPage(pageId, effective, context ?? { definitions: client.routingGates ?? flowGateDefinitions, template: client.features?.defaultTemplate ?? 'multi' }),
+      coverageUnlocksPage(pageId, effective, inspection),
     );
 
     return {

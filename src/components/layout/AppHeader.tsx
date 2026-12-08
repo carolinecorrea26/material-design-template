@@ -1,4 +1,5 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import {
   AppBar,
@@ -24,7 +25,6 @@ import type { ClientConfig } from "../../config/clients/types";
 import type { PageId } from "../../types";
 import { useApplicationForm } from "../../app/ApplicationFormContext";
 import { useApplicationSession } from "../../app/ApplicationSessionContext";
-import { router } from "../../app/router";
 import CoverageCart, { useCoverageCartBadge } from "../../app/sections/ConfiguredCoverageCart";
 import type { AppShellVariant } from "./AppShell";
 import ClientHelpBanner from "./ClientHelpBanner";
@@ -36,49 +36,6 @@ type AppHeaderProps = {
   /** Controls which header actions are shown. Defaults to "applicationForm". */
   variant?: AppShellVariant;
 };
-
-function patchHistoryForLocationChangeEvents() {
-  if (typeof window === "undefined") return;
-  if (
-    (window as typeof window & { __historyPatched__?: boolean })
-      .__historyPatched__
-  ) {
-    return;
-  }
-
-  const originalPushState = window.history.pushState;
-  const originalReplaceState = window.history.replaceState;
-
-  window.history.pushState = function (...args) {
-    originalPushState.apply(this, args);
-    window.dispatchEvent(new Event("locationchange"));
-  };
-
-  window.history.replaceState = function (...args) {
-    originalReplaceState.apply(this, args);
-    window.dispatchEvent(new Event("locationchange"));
-  };
-
-  (
-    window as typeof window & { __historyPatched__?: boolean }
-  ).__historyPatched__ = true;
-}
-
-function subscribeToPathname(callback: () => void) {
-  if (typeof window === "undefined") return () => {};
-  patchHistoryForLocationChangeEvents();
-  window.addEventListener("popstate", callback);
-  window.addEventListener("locationchange", callback);
-  return () => {
-    window.removeEventListener("popstate", callback);
-    window.removeEventListener("locationchange", callback);
-  };
-}
-
-function getPathnameSnapshot() {
-  if (typeof window === "undefined") return "/";
-  return window.location.pathname;
-}
 
 export default function AppHeader({
   client,
@@ -102,11 +59,8 @@ export default function AppHeader({
   });
   const summaryBadgeCount = useCoverageCartBadge();
 
-  const pathname = useSyncExternalStore(
-    subscribeToPathname,
-    getPathnameSnapshot,
-    () => "/",
-  );
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   const isMobile = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
   const trigger = useScrollTrigger({ threshold: 8 });
@@ -182,7 +136,7 @@ export default function AppHeader({
                     variant="h6"
                     noWrap
                     sx={{ cursor: variant === 'recovery' ? 'default' : 'pointer' }}
-                    onClick={variant === 'recovery' ? undefined : () => void router.navigate(getPagePath("home"))}
+                    onClick={variant === 'recovery' ? undefined : () => void navigate(getPagePath("home"))}
                   >
                     {effectiveBranding.name}
                   </Typography>
@@ -192,7 +146,7 @@ export default function AppHeader({
                     src={effectiveBranding.logo}
                     alt={effectiveBranding.logoAlt}
                     onError={() => setImageError(true)}
-                    onClick={variant === 'recovery' ? undefined : () => void router.navigate(getPagePath("home"))}
+                    onClick={variant === 'recovery' ? undefined : () => void navigate(getPagePath("home"))}
                     sx={{
                       height: "auto",
                       width: "auto",

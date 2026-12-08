@@ -31,7 +31,7 @@ export function resolveSiteId(availableSites?: readonly Pick<Site, 'key' | 'lega
   const requestedValue = params.get(SITE_QUERY_PARAM);
   const requestedSite = requestedValue ? canonicalSiteKey(requestedValue) : null;
   if (requestedSite && available(requestedSite)) {
-    if (requestedValue !== requestedSite) {
+    if (requestedValue !== requestedSite && window.location.protocol !== 'file:') {
       const url = new URL(window.location.href);
       url.searchParams.set(SITE_QUERY_PARAM, requestedSite);
       window.history.replaceState(window.history.state, '', url);

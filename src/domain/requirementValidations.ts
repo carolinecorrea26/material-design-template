@@ -8,11 +8,17 @@ const definitions = Object.values(import.meta.glob('../../requirements/global/va
 const mappings = Object.values(import.meta.glob('../../requirements/mappings/requirements/*.json', { eager: true })).map(module => unwrap<Mapping>(module));
 const pages = Object.values(import.meta.glob('../../requirements/parked/*.json', { eager: true })).map(module => unwrap<{ page: string; components?: Component[] }>(module));
 
+export function requirementValidation(id: string) {
+  const matches = definitions.filter(definition => definition.id === id);
+  if (matches.length !== 1) throw new Error(`Missing or ambiguous validation: ${id}`);
+  return matches[0];
+}
+
 /** Checks reference copy by key; the rendered wording has one content owner. */
 export function requirementValidationMessage(id: string, variables: Record<string, string> = {}) {
-  const matches = definitions.filter(definition => definition.id === id);
-  if (matches.length !== 1 || !matches[0].message) throw new Error(`Missing validation message reference: ${id}`);
-  return requirementText(matches[0].message, variables);
+  const { message } = requirementValidation(id);
+  if (!message) throw new Error(`Missing validation message reference: ${id}`);
+  return requirementText(message, variables);
 }
 
 /** The Library documents the same page checks and message references. */

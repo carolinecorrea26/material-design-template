@@ -342,6 +342,11 @@
         ],
         "examples": [
           {
+            "label": "Coverage summary",
+            "storyId": "coverage-commerce-coveragecart--empty-drawer",
+            "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs"
+          },
+          {
             "label": "Offline",
             "storyId": "feedback-technical-error--offline",
             "section": "Components / Feedback and overlays / Banners"
@@ -1229,6 +1234,27 @@
             "section": "Components / Content and data display / Help and support"
           },
           {
+            "label": "Beneficiary",
+            "storyId": "pages-beneficiary-whole-page--empty",
+            "section": "Components / Pages / Beneficiary / Whole page",
+            "pageKey": "beneficiary",
+            "position": 0
+          },
+          {
+            "label": "Contact",
+            "storyId": "pages-contact-whole-page--empty",
+            "section": "Components / Pages / Contact / Whole page",
+            "pageKey": "contact",
+            "position": 0
+          },
+          {
+            "label": "Eligibility",
+            "storyId": "pages-eligibility-whole-page--member",
+            "section": "Components / Pages / Eligibility / Whole page",
+            "pageKey": "eligibility",
+            "position": 0
+          },
+          {
             "label": "Resume",
             "storyId": "pages-resume-whole-page--email-request",
             "section": "Components / Pages / Resume / Whole page",
@@ -1299,6 +1325,13 @@
             "position": 0
           },
           {
+            "label": "Home",
+            "storyId": "pages-home-whole-page--default",
+            "section": "Components / Pages / Home / Whole page",
+            "pageKey": "home",
+            "position": 0
+          },
+          {
             "label": "Advisor Login",
             "storyId": "pages-advisor-whole-page--start",
             "section": "Components / Pages / Advisor Login / Whole page",
@@ -1317,6 +1350,41 @@
             "storyId": "pages-advisor-whole-page--edit-request-sent",
             "section": "Components / Pages / Application Edit Confirmation / Whole page",
             "pageKey": "application-edit-confirmation",
+            "position": 0
+          },
+          {
+            "label": "Membership",
+            "storyId": "pages-membership-whole-page--standard-membership",
+            "section": "Components / Pages / Membership / Whole page",
+            "pageKey": "membership",
+            "position": 0
+          },
+          {
+            "label": "Payment",
+            "storyId": "pages-payment-whole-page--empty",
+            "section": "Components / Pages / Payment / Whole page",
+            "pageKey": "payment",
+            "position": 0
+          },
+          {
+            "label": "Profile",
+            "storyId": "pages-profile-whole-page--empty",
+            "section": "Components / Pages / Profile / Whole page",
+            "pageKey": "profile",
+            "position": 0
+          },
+          {
+            "label": "Receipt",
+            "storyId": "pages-receipt-whole-page--received",
+            "section": "Components / Pages / Receipt / Whole page",
+            "pageKey": "receipt",
+            "position": 0
+          },
+          {
+            "label": "Review",
+            "storyId": "pages-review-whole-page--empty",
+            "section": "Components / Pages / Review / Whole page",
+            "pageKey": "review",
             "position": 0
           },
           {
@@ -4481,8 +4549,8 @@
         "parts": [],
         "usages": [
           {
-            "source": "src/pages/Home.tsx",
-            "label": "Home → Home",
+            "source": "src/app/sections/ConfiguredHomeHero.tsx",
+            "label": "Home → Configured Home Hero",
             "pageKey": "home"
           }
         ],
@@ -5189,11 +5257,6 @@
           {
             "label": "Coverage summary",
             "storyId": "coverage-commerce-coveragecart--empty-drawer",
-            "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs"
-          },
-          {
-            "label": "Edit or remove coverage",
-            "storyId": "components-feedback-and-overlays-dialogs-and-drawers-application-dialogs-edit-or-remove-coverage--edit-coverage",
             "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs"
           },
           {
@@ -5970,6 +6033,7 @@
         "source": "src/components/receipt/ReceiptConfirmation.tsx",
         "role": "page-section",
         "contains": [
+          "component-app-snackbar",
           "component-button",
           "component-information-alert"
         ],
@@ -6579,6 +6643,11 @@
         ],
         "parts": [],
         "usages": [
+          {
+            "source": "src/app/sections/ConfiguredHomeHero.tsx",
+            "label": "Home → Configured Home Hero",
+            "pageKey": "home"
+          },
           {
             "source": "src/pages/Home.tsx",
             "label": "Home → Home",
@@ -9351,9 +9420,25 @@
             "section": "Components / Layout / Headings and dividers"
           },
           {
-            "label": "Page container",
-            "storyId": "layout-pageshell--with-help-and-actions",
-            "section": "Components / Layout / Containers"
+            "label": "Beneficiary",
+            "storyId": "pages-beneficiary-whole-page--empty",
+            "section": "Components / Pages / Beneficiary / Whole page",
+            "pageKey": "beneficiary",
+            "position": 0
+          },
+          {
+            "label": "Contact",
+            "storyId": "pages-contact-whole-page--empty",
+            "section": "Components / Pages / Contact / Whole page",
+            "pageKey": "contact",
+            "position": 0
+          },
+          {
+            "label": "Eligibility",
+            "storyId": "pages-eligibility-whole-page--member",
+            "section": "Components / Pages / Eligibility / Whole page",
+            "pageKey": "eligibility",
+            "position": 0
           },
           {
             "label": "Resume",
@@ -9426,6 +9511,13 @@
             "position": 0
           },
           {
+            "label": "Home",
+            "storyId": "pages-home-whole-page--default",
+            "section": "Components / Pages / Home / Whole page",
+            "pageKey": "home",
+            "position": 0
+          },
+          {
             "label": "Advisor Login",
             "storyId": "pages-advisor-whole-page--start",
             "section": "Components / Pages / Advisor Login / Whole page",
@@ -9444,6 +9536,41 @@
             "storyId": "pages-advisor-whole-page--edit-request-sent",
             "section": "Components / Pages / Application Edit Confirmation / Whole page",
             "pageKey": "application-edit-confirmation",
+            "position": 0
+          },
+          {
+            "label": "Membership",
+            "storyId": "pages-membership-whole-page--standard-membership",
+            "section": "Components / Pages / Membership / Whole page",
+            "pageKey": "membership",
+            "position": 0
+          },
+          {
+            "label": "Payment",
+            "storyId": "pages-payment-whole-page--empty",
+            "section": "Components / Pages / Payment / Whole page",
+            "pageKey": "payment",
+            "position": 0
+          },
+          {
+            "label": "Profile",
+            "storyId": "pages-profile-whole-page--empty",
+            "section": "Components / Pages / Profile / Whole page",
+            "pageKey": "profile",
+            "position": 0
+          },
+          {
+            "label": "Receipt",
+            "storyId": "pages-receipt-whole-page--received",
+            "section": "Components / Pages / Receipt / Whole page",
+            "pageKey": "receipt",
+            "position": 0
+          },
+          {
+            "label": "Review",
+            "storyId": "pages-review-whole-page--empty",
+            "section": "Components / Pages / Review / Whole page",
+            "pageKey": "review",
             "position": 0
           }
         ],
@@ -12033,8 +12160,8 @@
             "pageKey": "receipt"
           },
           {
-            "source": "src/pages/Receipt.tsx",
-            "label": "Receipt → Receipt",
+            "source": "src/components/receipt/ReceiptConfirmation.tsx",
+            "label": "Receipt → Receipt Confirmation",
             "pageKey": "receipt"
           },
           {
@@ -13464,11 +13591,6 @@
         ],
         "examples": [
           {
-            "label": "Application page template",
-            "storyId": "application-patterns-application-page-template--standard-form-page",
-            "section": "Components / Layout"
-          },
-          {
             "label": "Page alert",
             "storyId": "feedback-pagealert--field-validation-on-next",
             "section": "Components / Feedback and overlays / Alerts"
@@ -13497,11 +13619,6 @@
             "label": "Section divider",
             "storyId": "layout-sectiondivider--subsection-preset",
             "section": "Components / Layout / Headings and dividers"
-          },
-          {
-            "label": "Standalone form page",
-            "storyId": "layout-standalone-form-page--default",
-            "section": "Components / Layout / Containers"
           },
           {
             "label": "Beneficiary",
@@ -14259,7 +14376,7 @@
         ],
         "examples": [
           {
-            "label": "Checkbox and toggle rows",
+            "label": "Checkbox and radio rows",
             "storyId": "forms-selectiongroup--checkbox-row-unselected",
             "section": "Components / Forms / Selection rows"
           },
@@ -16438,11 +16555,6 @@
         ],
         "examples": [
           {
-            "label": "Coverage summary",
-            "storyId": "coverage-commerce-coveragecart--empty-drawer",
-            "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs"
-          },
-          {
             "label": "How applying works",
             "storyId": "pages-home-how-applying-works--default",
             "section": "Components / Pages / Home / Sections",
@@ -17559,14 +17671,14 @@
             "section": "Components / Forms / Individual fields"
           },
           {
+            "label": "Checkbox and radio rows",
+            "storyId": "forms-selectiongroup--checkbox-row-unselected",
+            "section": "Components / Forms / Selection rows"
+          },
+          {
             "label": "Layout",
             "storyId": "layout-fieldgrid--stacked-fields",
             "section": "Components / Forms / Field groups"
-          },
-          {
-            "label": "Page container",
-            "storyId": "layout-pageshell--default",
-            "section": "Components / Layout / Containers"
           },
           {
             "label": "Beneficiary",

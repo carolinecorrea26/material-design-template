@@ -1,62 +1,13 @@
-import { useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 import { Box } from "@mui/material";
 
 type AppBodyProps = {
   children: ReactNode;
 };
 
-function patchHistoryForLocationChangeEvents() {
-  if (typeof window === "undefined") return;
-  if (
-    (window as typeof window & { __historyPatchedForAppBody__?: boolean })
-      .__historyPatchedForAppBody__
-  ) {
-    return;
-  }
-
-  const originalPushState = window.history.pushState;
-  const originalReplaceState = window.history.replaceState;
-
-  window.history.pushState = function (...args) {
-    originalPushState.apply(this, args);
-    window.dispatchEvent(new Event("locationchange"));
-  };
-
-  window.history.replaceState = function (...args) {
-    originalReplaceState.apply(this, args);
-    window.dispatchEvent(new Event("locationchange"));
-  };
-
-  (
-    window as typeof window & { __historyPatchedForAppBody__?: boolean }
-  ).__historyPatchedForAppBody__ = true;
-}
-
-function subscribeToPathname(callback: () => void) {
-  if (typeof window === "undefined") return () => {};
-
-  patchHistoryForLocationChangeEvents();
-
-  window.addEventListener("popstate", callback);
-  window.addEventListener("locationchange", callback);
-
-  return () => {
-    window.removeEventListener("popstate", callback);
-    window.removeEventListener("locationchange", callback);
-  };
-}
-
-function getPathnameSnapshot() {
-  if (typeof window === "undefined") return "/";
-  return window.location.pathname;
-}
-
 export default function AppBody({ children }: AppBodyProps) {
-  const pathname = useSyncExternalStore(
-    subscribeToPathname,
-    getPathnameSnapshot,
-    () => "/",
-  );
+  const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });

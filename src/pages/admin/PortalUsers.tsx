@@ -22,7 +22,7 @@ function UserDirectory() {
 export default function PortalUsers() {
   const user = usePortalUser();
   return <Workspace>
-    <WorkspaceHeader title="Portal users" description="Demo accounts and Site access." />
+    <WorkspaceHeader title="Portal users" />
     {user?.roleKey === 'portal-admin' ? <UserDirectory /> : <Alert severity="info">Portal Admin access is required.</Alert>}
   </Workspace>;
 }

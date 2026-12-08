@@ -1,7 +1,6 @@
 import ApplicationErrorState from '../components/feedback/ApplicationErrorState';
 import { applicationPaymentAnswers, hasPaymentDocument } from '../domain/paymentAnswers';
 import { receiptHasTechnicalIssue, receiptNeedsUnderwritingNote, receiptDecisionPresentation } from '../domain/receiptPresentation';
-import AppSnackbar from '../components/feedback/AppSnackbar';
 import { getPrototypeLibrary } from '../domain/prototypeLibrary';
 import { getPageSections } from '../config/pageSections/getPageSections';
 import { receiptConfirmationNumber } from '../domain/receiptConfirmation';
@@ -47,7 +46,6 @@ export default function Receipt() {
   const coverages = getActiveClientCoverages();
 
   const [confirmationNumber, setConfirmationNumber] = useState("");
-  const [documentPlaceholderOpen, setDocumentPlaceholderOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -76,7 +74,6 @@ export default function Receipt() {
 
   return (
     <PageShell title={getPageTitle("receipt")} maxWidth="lg" noTitle>
-      <AppSnackbar open={documentPlaceholderOpen} autoHideDuration={4000} onClose={() => setDocumentPlaceholderOpen(false)} severity="info" message={requirementText("application.ui.document-downloads-unavailable")} />
       <FormShell sx={{ p: { xs: 3, md: 5 } }}>
         <Stack spacing={4}>
           {sections.map(section => {
@@ -86,8 +83,6 @@ export default function Receipt() {
             content={receiptContent}
             confirmationNumber={confirmationNumber}
             hasActivePaymentInformation={paymentDocumentAvailable}
-            onDownloadApplication={() => setDocumentPlaceholderOpen(true)}
-            onDownloadPayment={paymentDocumentAvailable ? () => setDocumentPlaceholderOpen(true) : undefined}
             underwritingNote={underwritingNote}
           />;
 

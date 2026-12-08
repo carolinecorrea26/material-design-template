@@ -1,6 +1,6 @@
 /** Pure fresh-start field resolver shared by deployment generation and browser consumers. */
-const inputTypes = new Set(["text", "number", "date", "radio", "dropdown", "searchable-select", "checkbox", "checkbox-group", "multi-select", "percent"]);
-const optionTypes = new Set(["radio", "dropdown", "searchable-select", "checkbox-group", "multi-select"]);
+const inputTypes = new Set(["text", "number", "date", "radio", "tabs", "dropdown", "searchable-select", "checkbox", "checkbox-group", "multi-select", "percent"]);
+const optionTypes = new Set(["radio", "tabs", "dropdown", "searchable-select", "checkbox-group", "multi-select"]);
 const formats = new Set(["email", "phone", "ssn", "currency", "percent", "month-year", "digits", "postal-code", "alphanumeric"]);
 const inputModes = new Set(["text", "email", "tel", "numeric", "decimal"]);
 const supportedKeys = new Set(["id", "name", "type", "label", "required", "people", "options", "format", "inputMode", "placeholder", "helperText", "autoComplete", "allowDecimal", "multiline", "configurations", "defaultValue", "tooltip", "minLength", "maxLength", "minimum", "maximum", "helperTextWhen", "underwritingVariants", "labelVariant", "minRows", "disabled", "phoneTypeFieldId", "showPhoneTypeSelector", "visibilityConditionId", "optionExclusions", "coverageCategories", "optionalForProducts"]);

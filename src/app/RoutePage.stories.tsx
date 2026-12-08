@@ -1,12 +1,13 @@
 import { useRef, type ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button, Stack, Typography } from "@mui/material";
-import FormRoutePage, { type FormRouteRenderProps } from "./RoutePage";
+import { Button } from "@mui/material";
+import FormRoutePage from "./RoutePage";
 import {
   ApplicationFormContext,
   type ApplicationFormValues,
 } from "./ApplicationFormContext";
-import FieldRenderer from "../components/forms/FieldRenderer";
+import AdvisorLogin from '../pages/AdvisorLogin';
+import Membership from '../pages/Membership';
 
 /**
  * FormRoutePage is the application's de-facto page template. Seventeen
@@ -20,7 +21,7 @@ const meta = {
   id: "application-patterns-application-page-template",
   title: "Components/Layout/Application page template",
   component: FormRoutePage,
-  parameters: { docs: { description: { component: "Application frame: shared page/form surfaces, steps and breadcrumbs, heading/Back, help slot, notices, validation, transitions, saved values and Next. Pages supply their sections and shared pieces through the content slot. The saved component catalog records this role, contained components and internal parts; it does not replace React composition." } },  layout: "fullscreen" },
+  parameters: { docs: { description: { component: "Shared application form with navigation, validation, and save states. Each page supplies its own fields and content." } }, pageBody: true, layout: "fullscreen" },
 } satisfies Meta<typeof FormRoutePage>;
 
 export default meta;
@@ -37,39 +38,14 @@ function withValues(values: ApplicationFormValues, children: ReactNode) {
   );
 }
 
-function DemoFields({
-  control,
-  errors,
-  allFields,
-}: FormRouteRenderProps) {
-  return (
-    <Stack spacing={2.5}>
-      {allFields.slice(0, 3).map((field) => (
-        <FieldRenderer
-          key={field.id}
-          field={field}
-          control={control}
-          errors={errors}
-        />
-      ))}
-    </Stack>
-  );
-}
-
 export const StandardFormPage: Story = {
   name: "Standard form page",
-  render: () =>
-    withValues(
-      {},
-      <FormRoutePage pageId="membership">
-        {(props) => <DemoFields {...props} />}
-      </FormRoutePage>,
-    ),
+  render: () => withValues({}, <Membership />),
   parameters: {
     docs: {
       description: {
         story:
-          "The real first application step with live client field configuration. It demonstrates the complete template: responsive progress navigation and breadcrumbs, page heading, react-hook-form fields, validation summary, and the shared Continue action. Submit it empty to see field-level and page-level validation together.",
+          "Choose Next with the required fields empty to see the summary and field errors.",
       },
     },
   },
@@ -86,9 +62,7 @@ function SavingProgressExample() {
         saveApplication: () => new Promise(resolve => { completeSave.current = () => resolve(null); }),
       }}
     >
-      <FormRoutePage pageId="membership">
-        {props => <DemoFields {...props} />}
-      </FormRoutePage>
+      <Membership />
       <Button onClick={() => completeSave.current?.()}>Complete save</Button>
     </ApplicationFormContext.Provider>
   );
@@ -107,21 +81,7 @@ export const InitialTransition: Story = {
 };
 
 export const StandaloneVariant: Story = {
-  name: "Standalone variant — no progress or actions",
-  render: () =>
-    withValues(
-      {},
-      <FormRoutePage
-        pageId="advisor-login"
-        title="Standalone form"
-        subhead="The same template can omit flow navigation and provide a custom submit action."
-        formMaxWidth={500}
-        hideActions
-      >
-        <Typography variant="body2" color="text.secondary">
-          Advisor and confirmation routes use these template options when the
-          main application stepper and shared Continue action do not apply.
-        </Typography>
-      </FormRoutePage>,
-    ),
+  name: "Advisor sign-in frame",
+  tags: ['!dev'],
+  render: () => withValues({}, <AdvisorLogin />),
 };

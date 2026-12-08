@@ -29,7 +29,7 @@ function standaloneEntrySearch(documentUrl: URL, route: URL) {
 
 /** Reject invalid initial links before form startup reads or saves campaign state. */
 export function normalizeInitialCoverageEntry(url: URL, base: string, standalone: boolean) {
-  const route = standalone ? new URL(url.hash.startsWith('#/') ? url.hash.slice(1) : '/', url) : url;
+  const route = standalone ? new URL(url.hash.startsWith('#/') ? url.hash.slice(1) : '/', 'https://prototype.invalid') : url;
   const baseUrl = new URL(base, url);
   const basePath = standalone ? '/' : baseUrl.pathname;
   if (!route.pathname.toLowerCase().startsWith(basePath.toLowerCase())) return null;
@@ -48,7 +48,7 @@ export function normalizeInitialCoverageEntry(url: URL, base: string, standalone
 export function normalizeInitialApplicationEntry(url: URL, base: string, standalone: boolean) {
   if (!url.searchParams.has('form') && !url.searchParams.has('apply') && !standalone) return null;
   const homePath = getPagePath('home');
-  const route = standalone ? new URL(url.hash.startsWith('#/') ? url.hash.slice(1) : homePath, url) : url;
+  const route = standalone ? new URL(url.hash.startsWith('#/') ? url.hash.slice(1) : homePath, 'https://prototype.invalid') : url;
   const baseUrl = new URL(base, url);
   const entryPath = standalone ? route.pathname : route.pathname.startsWith(baseUrl.pathname) ? '/' + route.pathname.slice(baseUrl.pathname.length) : null;
   if (!entryPath || !matchPath(homePath, entryPath)) return null;

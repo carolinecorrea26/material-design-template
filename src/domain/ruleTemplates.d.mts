@@ -1,5 +1,8 @@
 import type { FormTemplate } from '../config/template/resolveTemplate';
 export type RuleTemplateScope = { templates?: FormTemplate[] };
+export const applicationTemplate: { name: string; default: FormTemplate; options: FormTemplate[]; optionLabels: Record<FormTemplate, string> };
+export const applicationTemplateOptions: { value: FormTemplate; label: string }[];
+export function applicationTemplateLabel(template: FormTemplate): string;
 export const supportedRuleTemplates: FormTemplate[];
 export function validateRuleTemplates(templates: unknown): void;
 export function ruleAppliesToTemplate(rule: RuleTemplateScope, template: FormTemplate): boolean;

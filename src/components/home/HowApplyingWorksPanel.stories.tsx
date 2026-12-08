@@ -22,7 +22,7 @@ const meta = {
 export default meta;
 
 export const PageVariant: StoryObj = {
-  name: 'variant="page" (Home page)',
+  name: 'Home page',
   render: () => (
     <Box sx={{ maxWidth: 900 }}>
       <HowApplyingWorksPanel variant="page" />
@@ -31,7 +31,7 @@ export const PageVariant: StoryObj = {
 };
 
 export const DrawerVariant: StoryObj = {
-  name: 'variant="drawer" (AppMenu, with sub-drawers)',
+  name: 'Menu drawer',
   render: () => (
     <AppDrawer open title={menuTools["how-applying-works"].title} onClose={() => {}}>
       <HowApplyingWorksPanel variant="drawer" />

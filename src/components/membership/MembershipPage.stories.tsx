@@ -3,7 +3,7 @@ import Membership from '../../pages/Membership';
 import ApplicationPageExample, { type ApplicationPageScenario } from '../../../.storybook/applicationPageExample';
 import { readSharedCatalog, type SharedCatalog } from '../../persistence/sharedCatalog';
 const meta = { id: "pages-membership-whole-page",
-  title: "Components/Pages/Membership/Whole page", component: Membership, loaders: [async () => ({ catalog: await readSharedCatalog() })], parameters: { layout: 'fullscreen' } } satisfies Meta<typeof Membership>;
+  title: "Components/Pages/Membership/Whole page", component: Membership, loaders: [async () => ({ catalog: await readSharedCatalog() })], parameters: { pageBody: true, layout: 'fullscreen' } } satisfies Meta<typeof Membership>;
 export default meta;
 const example = (membershipValue: string, membership?: ApplicationPageScenario['membership']): StoryObj => ({ render: (_args, context) => <ApplicationPageExample pageId="membership" key={context.id} catalog={context.loaded.catalog as SharedCatalog} scenario={{ capability: 'standard', membership, description: 'Fresh-start membership composition and outcome conditions. Synthetic configuration assignments and answers remain local to this example.', values: { membership: membershipValue } }}><Membership /></ApplicationPageExample> });
 export const StandardMembership = example('');

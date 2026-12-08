@@ -4,7 +4,7 @@ import ApplicationPageExample, { type ApplicationPageScenario } from '../../../.
 import { readSharedCatalog, type SharedCatalog } from '../../persistence/sharedCatalog';
 
 const meta = { id: 'pages-eligibility-whole-page', title: 'Components/Pages/Eligibility/Whole page', component: Eligibility,
-  loaders: [async () => ({ catalog: await readSharedCatalog() })], parameters: { layout: 'fullscreen', catalog: { pages: { Member: 'eligibility' } } },
+  loaders: [async () => ({ catalog: await readSharedCatalog() })], parameters: { pageBody: true, layout: 'fullscreen', catalog: { pages: { Member: 'eligibility' } } },
 } satisfies Meta<typeof Eligibility>;
 export default meta;
 const example = (dependents: string[] = [], eligibility?: ApplicationPageScenario['eligibility']): StoryObj => ({ render: (_args, context) => <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog}

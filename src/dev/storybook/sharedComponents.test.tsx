@@ -1,10 +1,12 @@
 import ApplicationPageExample from '../preview/ApplicationPageExample';
 import PreviewRuntime from '../preview/PreviewRuntime';
 import preview from '../../../.storybook/preview';
+import type { Decorator } from '@storybook/react-vite';
 import { readFileSync } from 'node:fs';
 import { act, useContext, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
+import { ThemeProvider } from '@mui/material';
 import { afterEach, expect, it, vi } from 'vitest';
 import { ApplicationSessionContext, useApplicationSession } from '../../app/ApplicationSessionContext';
 import { applicationSessionStorage } from '../../app/applicationSessionStorage';
@@ -17,25 +19,67 @@ import { capturedCoverageEntryScope } from '../../config/client/coverageProductS
 import { getPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
 import { getFormTemplate } from '../../config/template/resolveTemplate';
 import { Embedded } from '../../app/SinglePageApplication.stories';
+import { createAppTheme } from '../../app/theme';
 import { ConfiguredArtwork, BrokenArtwork } from '../../components/content/ClientCategoryIcon.stories';
 
 afterEach(() => vi.unstubAllGlobals());
+it('uses the prototype main content container only for page examples', async () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  const decorator = (preview.decorators as Decorator[]).at(-1)!;
+  const host = document.createElement('div');
+  const root = createRoot(host);
+  const Story = () => <p>Example content</p>;
+  const context = { id: 'page-body', globals: { themeColor: 'default' }, parameters: { pageBody: true } } as Parameters<Decorator>[1];
+  document.body.append(host);
+  try {
+    await act(async () => root.render(decorator(Story, context)));
+    expect(host.querySelector('main')?.textContent).toBe('Example content');
+    await act(async () => root.render(decorator(Story, { ...context, parameters: {} })));
+    expect(host.querySelector('main')).toBeNull();
+    expect(host.textContent).toBe('Example content');
+  } finally {
+    await act(async () => root.unmount());
+    host.remove();
+  }
+});
+
 it('mounts real embedded application sections through the supported template contract and restores preview state', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
   const original = JSON.stringify(catalog), previous = getPrototypeLibrary(), url = window.location.href;
   const stored = sessionStorage.getItem('activeFormTemplate');
+  const withOtherTemplate = new URL(url);
+  withOtherTemplate.searchParams.set('template', 'multi');
+  window.history.replaceState(window.history.state, '', withOtherTemplate);
   const host = document.createElement('div'), root = createRoot(host); document.body.append(host);
   const render = Embedded.render as unknown as (args: object, context: object) => ReactNode;
   try {
-    await act(async () => root.render(<MemoryRouter><ApplicationSessionContext value={{ reviewSubmitted: false, advisorApplicantFlow: false, markReviewSubmitted() {}, setAdvisorApplicantFlow() {}, resetApplicationSession() {} }}>{render({}, { loaded: { catalog } })}</ApplicationSessionContext></MemoryRouter>));
+    await act(async () => root.render(<MemoryRouter><ThemeProvider theme={createAppTheme('default', { forceMobileLayout: true })}><ApplicationSessionContext value={{ reviewSubmitted: false, advisorApplicantFlow: false, markReviewSubmitted() {}, setAdvisorApplicantFlow() {}, resetApplicationSession() {} }}>{render({}, { loaded: { catalog } })}</ApplicationSessionContext></ThemeProvider></MemoryRouter>));
     expect(getFormTemplate()).toBe('single');
+    expect(host.querySelector('main [data-single-page-step]')).not.toBeNull();
     expect(host.querySelector('[data-single-page-step] form')).not.toBeNull();
     const fields = getPrototypeLibrary()!.site.configuration.pages.find(page => page.key === 'membership')!.fields.filter(field => field.included).map(field => field.definition.id);
     expect([...host.querySelectorAll<HTMLInputElement>('form input')].some(input => fields.includes(input.name))).toBe(true);
     expect(JSON.stringify(catalog)).toBe(original);
-  } finally { await act(async () => root.unmount()); host.remove(); }
-  expect(window.location.href).toBe(url);
+    window.dispatchEvent(new Event('pagehide'));
+    expect(sessionStorage.getItem('activeFormTemplate')).toBe(stored);
+    expect(window.location.href).toBe(withOtherTemplate.href);
+    sessionStorage.setItem('activeFormTemplate', 'multi');
+    window.dispatchEvent(new Event('pageshow'));
+    expect(getFormTemplate()).toBe('single');
+    window.dispatchEvent(new Event('pagehide'));
+    expect(sessionStorage.getItem('activeFormTemplate')).toBe('multi');
+    sessionStorage.removeItem('activeFormTemplate');
+  } finally {
+    await act(async () => root.unmount()); host.remove();
+    const afterUnmount = window.location.href;
+    const storedAfterUnmount = sessionStorage.getItem('activeFormTemplate');
+    window.history.replaceState(window.history.state, '', url);
+    if (stored === null) sessionStorage.removeItem('activeFormTemplate');
+    else sessionStorage.setItem('activeFormTemplate', stored);
+    expect(afterUnmount).toBe(withOtherTemplate.href);
+    expect(storedAfterUnmount).toBeNull();
+  }
   expect(sessionStorage.getItem('activeFormTemplate')).toBe(stored);
   expect(getPrototypeLibrary()).toBe(previous);
 });

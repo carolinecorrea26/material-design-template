@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import AppHeader from "./AppHeader";
 import { getActiveClient } from "../../config/client/getActiveClient";
@@ -7,15 +7,6 @@ import {
   type ApplicationFormValues,
 } from "../../app/ApplicationFormContext";
 
-/**
- * AppHeader determines which page it's on via `window.location.pathname`
- * through its own history-patched subscription — not react-router's
- * `useLocation()` — so Storybook's MemoryRouter decorator alone can't drive
- * its progress-bar/cart-icon visibility. Every story below sets the real
- * browser URL via `window.history.pushState()` before rendering, which is
- * exactly the API AppHeader's own patch listens to, rather than faking the
- * behavior some other way.
- */
 const meta = {
   id: "layout-appheader",
   title: "Components/Layout/Header",
@@ -47,24 +38,8 @@ function LocalFormProvider({
   );
 }
 
-function useSetPathname(pathname: string) {
-  useEffect(() => {
-    window.history.pushState({}, "", pathname);
-  }, [pathname]);
-}
-
 export const HomepageVariant: StoryObj = {
-  render: () => {
-    function Demo() {
-      useSetPathname("/");
-      return <AppHeader client={getActiveClient()} variant="homepage" />;
-    }
-    return (
-      <LocalFormProvider>
-        <Demo />
-      </LocalFormProvider>
-    );
-  },
+  render: () => <LocalFormProvider><AppHeader client={getActiveClient()} variant="homepage" /></LocalFormProvider>,
 };
 export const RecoveryVariant: StoryObj = {
   name: 'Recovery header — logo only',
@@ -74,10 +49,6 @@ export const RecoveryVariant: StoryObj = {
 export const ApplicationFormVariant: StoryObj = {
   name: "applicationForm variant, mid-flow with coverage in cart",
   render: () => {
-    function Demo() {
-      useSetPathname("/coverage");
-      return <AppHeader client={getActiveClient()} variant="applicationForm" />;
-    }
     return (
       <LocalFormProvider
         initialValues={{
@@ -86,11 +57,12 @@ export const ApplicationFormVariant: StoryObj = {
           coverageAmounts: { "li-term:member": 100000 },
         }}
       >
-        <Demo />
+        <AppHeader client={getActiveClient()} variant="applicationForm" />
       </LocalFormProvider>
     );
   },
   parameters: {
+    router: { initialEntries: ["/coverage"] },
     docs: {
       description: {
         story:
@@ -101,16 +73,7 @@ export const ApplicationFormVariant: StoryObj = {
 };
 
 export const UtilityVariant: StoryObj = {
-  name: 'variant="advisorLogin" (logo only, no menu/progress/cart)',
-  render: () => {
-    function Demo() {
-      useSetPathname("/advisor-login");
-      return <AppHeader client={getActiveClient()} variant="advisorLogin" />;
-    }
-    return (
-      <LocalFormProvider>
-        <Demo />
-      </LocalFormProvider>
-    );
-  },
+  name: 'Advisor sign-in header',
+  parameters: { router: { initialEntries: ["/advisor-login"] } },
+  render: () => <LocalFormProvider><AppHeader client={getActiveClient()} variant="advisorLogin" /></LocalFormProvider>,
 };

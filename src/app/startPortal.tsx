@@ -12,6 +12,7 @@ import { portalDatabaseEnabled, portalPageInspection, portalRequest } from '../s
 import { applyTemplateEdits } from '../domain/templateEdits.mjs';
 import type { TemplateDraft } from '../services/templateEditor';
 import { openPortalDraft, resolvePortalDraft } from '../services/portalDrafts';
+import { isAdminCenterRoute, isTutorialPreviewRoute, portalPathname } from '../config/portalRoutes';
 
 export async function startPortal(root: Root, catalog: SharedCatalog & { revision: string }) {
   const data = prototypeCatalogData(catalog);
@@ -21,8 +22,8 @@ export async function startPortal(root: Root, catalog: SharedCatalog & { revisio
   const params = new URLSearchParams(window.location.search);
   const draftId = portalDatabaseEnabled ? params.get('portalDraft') : null;
   const templateDraftId = portalDatabaseEnabled ? params.get('templateDraft') : null;
-  const pathname = import.meta.env.VITE_STANDALONE_HTML ? window.location.hash.slice(1) : window.location.pathname;
-  const isAdmin = pathname.startsWith('/admin-center');
+  const pathname = portalPathname();
+  const isAdmin = isAdminCenterRoute(pathname);
   const browserDraftSessionKey = 'siteBuilderBrowserPreview';
   const requestedDraft = isAdmin ? null : params.get('browserDraft');
   if (!isAdmin && !requestedDraft && (params.has('site') || params.has('client') || draftId || templateDraftId)) {
@@ -80,7 +81,7 @@ export async function startPortal(root: Root, catalog: SharedCatalog & { revisio
   if (installed && !isAdmin) {
     installAnalyticsSpecifications(installed, catalog.analyticsTags);
   }
-  if (window.location.pathname.includes('/admin-center/tutorial-preview/')) {
+  if (isTutorialPreviewRoute(pathname)) {
     const { renderTutorialPreview } = await import('../dev/preview/TutorialPreviewApp');
     renderTutorialPreview(root);
     return;
@@ -90,6 +91,10 @@ export async function startPortal(root: Root, catalog: SharedCatalog & { revisio
   const standalone = Boolean(import.meta.env.VITE_STANDALONE_HTML);
   const entry = normalizeInitialCoverageEntry(incoming, import.meta.env.BASE_URL, standalone)
     ?? normalizeInitialApplicationEntry(incoming, import.meta.env.BASE_URL, standalone);
+  if (entry && incoming.protocol === 'file:' && entry.search !== incoming.search) {
+    window.location.replace(entry);
+    return;
+  }
   if (entry) window.history.replaceState(window.history.state, '', entry);
   // Applicant modules capture their configuration at import time.
   const { default: App } = await import('./App');

@@ -81,6 +81,6 @@ export const QuickDecisionEligible: StoryObj = {
 };
 
 export const Calculating: StoryObj = {
-  name: "isCalculating (recalculating estimate)",
+  name: "Recalculating",
   render: () => <EstimatorProductCardDemo initialSelected isCalculating />,
 };

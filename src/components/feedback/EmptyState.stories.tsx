@@ -17,7 +17,7 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj = {
-  name: "Default icon (PrivacyTipIcon)",
+  name: "Default icon",
   render: () => <EmptyState title="Nothing to show yet." />,
 };
 

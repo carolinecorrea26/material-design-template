@@ -418,9 +418,7 @@
         "id": "site:{{site}}",
         "key": "site:{{site}}",
         "definition": {
-          "phone": "8552837651",
-          "phoneDisplay": "855-283-7651",
-          "email": "assist@aisadmin.com",
+          "contactName": "AIS Administrators, Inc.",
           "address": {
             "organization": "AIS Administrators, Inc.",
             "street": "P.O. Box 12009",
@@ -428,18 +426,20 @@
             "state": "Connecticut",
             "zip": "06410"
           },
-          "contactName": "AIS Administrators, Inc.",
+          "phone": "8552837651",
+          "phoneDisplay": "855-283-7651",
+          "email": "assist@aisadmin.com",
           "salesContact": {
-            "phone": "8884741959",
-            "phoneDisplay": "888-474-1959 (Sales)",
-            "email": "sales@isidirect.com",
-            "website": "www.isi1959.com",
             "address": {
               "street": "2964 Peachtree Road NW, Ste. 105",
               "city": "Atlanta",
               "state": "Georgia",
               "zip": "30305"
-            }
+            },
+            "phone": "8884741959",
+            "phoneDisplay": "888-474-1959 (Sales)",
+            "email": "sales@isidirect.com",
+            "website": "www.isi1959.com"
           }
         },
         "position": 0,

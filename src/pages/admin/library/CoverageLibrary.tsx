@@ -16,17 +16,18 @@ function CoveragesTable({ rows }: { rows: CoverageRow[] }) {
   return <BrowseTable label="Coverages" tableName="products" rows={rows} rowKey={row => row.id} wideLayout hiddenColumns={["displayId"]} columns={[
     { id: "name", label: "Coverage", width: 244, value: row => row.name },
     { id: "category", label: "Category", width: 188, filter: true, filterValues: row => [row.categoryKey], filterOptionLabel: value => categoryNames.get(value) ?? value,
-      value: row => distinctLines([[row.categoryKey, row.subtype].filter(Boolean).join(" · "), row.category]) },
+      value: row => `${row.categoryKey} ${row.category} ${row.subtype ?? ''}`,
+      render: row => distinctLines([row.category, row.subtype ?? '']) },
     { id: "gNumber", label: "G-number", width: 290, value: row => row.gNumbers.inline },
     { id: "planCode", label: "Plan code", width: 250, value: row => row.planCodes.inline },
     { id: "brochure", label: "Documents", width: 175,
       value: row => distinctLines([row.brochureUrl ?? "", ...row.referenceDocuments.map(document => document.label)]) || "—",
       render: row => {
-        const brochure = row.brochureUrl && /^(?:https?:\/\/|\/(?![\/\\]))/i.test(row.brochureUrl) ? row.brochureUrl : null;
+        const brochure = row.brochureUrl && /^(?:https?:\/\/|\/(?![/\\]))/i.test(row.brochureUrl) ? row.brochureUrl : null;
         if (!brochure && !row.referenceDocuments.length) return "—";
         return <Stack spacing={0.5}>
           {brochure && <Link href={brochure} target="_blank" rel="noopener noreferrer" aria-label={`View brochure for ${row.name}`}>View brochure</Link>}
-          {row.referenceDocuments.map(({ label, url }) => <Link key={url} href={url} target="_blank" rel="noopener noreferrer">{label}</Link>)}
+          {row.referenceDocuments.filter(document => document.url !== brochure).map(({ label, url }) => <Link key={url} href={url} target="_blank" rel="noopener noreferrer">{label}</Link>)}
         </Stack>;
       } },
     { id: "applicant", label: "Applicant eligibility", width: 305, filter: true, filterLabel: "Applicant", filterValues: row => row.applicants,
@@ -34,7 +35,7 @@ function CoveragesTable({ rows }: { rows: CoverageRow[] }) {
     { id: "amounts", label: "Coverage amount", width: 330,
       value: row => [row.amounts, ...row.associationAmounts].join("\n\n") },
     { id: "amountControl", label: "Amount control", width: 250, value: row => row.amountControl || "—" },
-    { id: "residency", label: "Product residency exclusions", width: 310, value: row => row.residency || "—" },
+    { id: "residency", label: "Residency exclusions", width: 310, value: row => row.residency || "—" },
     { id: "aggregate", label: "Maximum aggregate", width: 270, value: row => row.aggregateDetails || "—" },
     { id: "situs", label: "Group policy situs", width: 195, value: row => row.situs || "—" },
     { id: "riders", label: "Riders", width: 240, value: row => distinctLines(row.riderDetails.map(rider => `${rider.name} · ${rider.inclusion}`)) || "—" },
@@ -43,7 +44,7 @@ function CoveragesTable({ rows }: { rows: CoverageRow[] }) {
     { id: "paymentMethods", label: "Payment methods", width: 185, value: row => row.paymentMethods || "—" },
     { id: "paymentFrequencies", label: "Payment frequencies", width: 240, value: row => row.paymentFrequencies || "—" },
     { id: "billing", label: "Billing", width: 245, value: row => row.billing || "—" },
-    { id: "notes", label: "Product description and notes", width: 385, value: row => row.notes || "—" },
+    { id: "notes", label: "Description and notes", width: 385, value: row => row.notes || "—" },
   ]} />;
 }
 
@@ -55,12 +56,12 @@ function RidersTable({ rows }: { rows: RiderRow[] }) {
       filter: rows.some(row => row.baseId), filterValues: row => [row.baseId], filterOptionLabel: value => coverageNames.get(value) ?? value },
     { id: "codes", label: "Rider code", width: 165, value: row => row.codes || "—" },
     { id: "inclusion", label: "Participation", width: 165, value: row => row.inclusion },
-    { id: "applicant", label: "Applicants", width: 160, value: row => distinctLines(row.applicants) || "—",
+    { id: "applicant", label: "Applicants", filterLabel: "Applicant", width: 160, value: row => distinctLines(row.applicants) || "—",
       filter: rows.some(row => row.applicants.length), filterValues: row => row.applicants },
     { id: "amounts", label: "Rider amount", width: 235, value: row => row.amounts || "—" },
     { id: "eligibility", label: "Eligibility and requirements", width: 335, value: row => row.eligibility || "—" },
-    { id: "residency", label: "Rider residency exclusions", width: 280, value: row => row.residency || "—" },
-    { id: "notes", label: "Rider description and notes", width: 380, value: row => row.notes || "—" },
+    { id: "residency", label: "Residency exclusions", width: 280, value: row => row.residency || "—" },
+    { id: "notes", label: "Description and notes", width: 380, value: row => row.notes || "—" },
   ]} />;
 }
 

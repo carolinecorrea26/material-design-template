@@ -8,11 +8,10 @@ The current examples live under **Components → Navigation → Main steps and b
 | --- | --- |
 | [No coverage selected](http://localhost:6006/?path=/story/navigation-progressstep--collapsed-steps) | Main steps reflect the pages available before an applicant selects Coverage. |
 | [Health breadcrumb](http://localhost:6006/?path=/story/navigation-progressstep--expanded-with-health-breadcrumb) | Health pages appear as a single breadcrumb within Review. |
-| [Main step states](http://localhost:6006/?path=/story/navigation-progressstep--main-steps-states) | Use the State control to compare progress, the first step, a step with one page, submission locks, and advisor handoff locks. The one-page step omits its breadcrumb trail. |
-| [Standalone page](http://localhost:6006/?path=/story/navigation-progressstep--main-steps-hidden) | The shared page frame omits main steps and breadcrumbs outside the application flow. |
+| [Main step states](http://localhost:6006/?path=/story/navigation-progressstep--main-steps-states) | Use the State control to compare progress, the first step, a step with one page, submission locks, and advisor handoff locks. At tablet and mobile widths, the active step holds the page content. |
+| [Advisor sign-in frame](http://localhost:6006/?path=/story/navigation-progressstep--main-steps-hidden) | The shared page frame omits main steps and breadcrumbs outside the application flow. |
 | [Breadcrumb states](http://localhost:6006/?path=/story/navigation-progressstep--breadcrumb-states) | Use the State control to see the first, middle, and last breadcrumb active, or a transition with navigation temporarily disabled. |
 | [Completion before navigation](http://localhost:6006/?path=/story/navigation-progressstep--breadcrumbs-pending-completion) | The story buttons dispatch the shared completion and reset events. The current breadcrumb can show completion before navigation. |
-| [Mobile accordion](http://localhost:6006/?path=/story/navigation-progressstep--mobile-states) | The mobile layout expands the active step and places content beneath it. |
 
 Stage 45 moved data-only variants into the State controls above. Main steps and breadcrumbs expose named navigation landmarks, and current entries carry `aria-current`. Permitted story navigation stops at a local completion message.
 

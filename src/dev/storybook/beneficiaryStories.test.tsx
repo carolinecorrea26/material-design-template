@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { act } from 'react';
+import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -11,6 +11,7 @@ import { buildGlobalTemplate } from './globalTemplate';
 import { freshStartSource } from '../../domain/freshStartCatalog';
 import { beneficiaryStoredValues, beneficiarySemanticValues } from '../../config/fields/storedSurfaces';
 import { resolvePrototypeLibrary, installPrototypeLibrary } from '../../domain/prototypeLibrary';
+import { Empty as EmptyProductRecords, Individual as IndividualProductRecords, Trust as TrustProductRecords } from '../../components/beneficiary/BeneficiaryProductRecords.stories';
 const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
 let root: Root, container: HTMLDivElement;
 beforeEach(() => {
@@ -36,6 +37,18 @@ it('renders the default optional page from source and continues after No', async
   const next = [...container.querySelectorAll('button')].find(button => button.textContent === 'Next')!;
   await act(async () => next.click()); await act(async () => vi.advanceTimersByTimeAsync(10000));
   expect(container.textContent).toContain('The application would now open');
+});
+
+it.each([
+  ['Add Beneficiary', EmptyProductRecords, 'Add Beneficiary'],
+  ['Edit Alex Example (100%)', IndividualProductRecords, 'Edit Beneficiary'],
+  ['Edit Example Family Trust', TrustProductRecords, 'Edit Beneficiary'],
+] as const)('opens the actual editor when the story runs %s', async (buttonName, story, dialogTitle) => {
+  const render = story.render as unknown as (args: object, context: object) => ReactNode;
+  await act(async () => root.render(<MemoryRouter>{render({}, { id: buttonName, loaded: { catalog } })}</MemoryRouter>));
+  const button = [...container.querySelectorAll('button')].find(button => (button.getAttribute('aria-label') ?? button.textContent)?.toLowerCase() === buttonName.toLowerCase())!;
+  await act(async () => button.click());
+  expect(document.querySelector('[role="dialog"] h2')?.textContent).toContain(dialogTitle);
 });
 
 it('stores only authored record bindings while restoring semantic display values', () => {

@@ -25,7 +25,7 @@ const meta = {
   title: "Components/Pages/Contact/Whole page",
   component: Contact,
   loaders: [async () => ({ catalog: await readSharedCatalog() })],
-  parameters: { layout: 'fullscreen',
+  parameters: { pageBody: true, layout: 'fullscreen',
     review: {
       scope: 'page-composition',
       focus: 'Review Contact’s wording, section order, correspondence, same-as-home copying and conditional business/spouse sections. Shared address and phone UI are reviewed once in their own examples.',
