@@ -1,0 +1,2 @@
+/api/applicant/* /.netlify/functions/applicant/:splat 200
+/* /index.html 200

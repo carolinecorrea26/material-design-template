@@ -16,3 +16,10 @@
 
 [build.environment]
   NODE_VERSION = "24.15.0"
+
+[context.portal-sandbox]
+  command = "npm run build:portals"
+  publish = "portals/dist"
+
+[context.portal-sandbox.functions]
+  directory = "portals/functions"
