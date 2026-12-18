@@ -1,0 +1,39 @@
+{
+  "component": "receipt",
+  "pages": [
+    "receipt"
+  ],
+  "rules": [
+    "receipt-source-composition",
+    "receipt-confirmation-reference",
+    "receipt-confirmation-email",
+    "receipt-document-boundary",
+    "receipt-result-integrity",
+    "recovery-start-new",
+    "reset-application-draft",
+    "receipt-underwriting-next-steps",
+    "applicant-section-headings",
+    "applicant-active-participation",
+    "applicant-owner-requirements",
+    "applicant-availability-url",
+    "global-page-configuration-boundary",
+    "shared-content-references",
+    "shared-action-typography",
+    "receipt-payment-notice-applicability"
+  ],
+  "workflows": [
+    "receipt-after-submission"
+  ],
+  "validations": [
+    {
+      "validation": "receipt-outcome-required",
+      "trigger": "open-receipt",
+      "scope": "page"
+    },
+    {
+      "validation": "receipt-preview-download",
+      "trigger": "download-document",
+      "scope": "page"
+    }
+  ]
+}

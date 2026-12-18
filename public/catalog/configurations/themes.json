@@ -1,0 +1,106 @@
+{
+  "brandingProfiles": [
+    {
+      "id": "client:demo",
+      "key": "client:demo",
+      "definition": {
+        "name": "Demo Client",
+        "acronym": "DEMO",
+        "logo": "/client/demo/logo.svg",
+        "logoAlt": "Demo Client logo"
+      },
+      "position": 0,
+      "scope": "association",
+      "siteKey": null,
+      "displayId": 115642963028690,
+      "providedBy": null,
+      "sourceReference": "prototype:brandingProfiles/client:demo",
+      "hostingAssociationKey": "demo"
+    },
+    {
+      "id": "client:abe",
+      "key": "client:abe",
+      "definition": {
+        "name": "American Bar Endowment",
+        "acronym": "ABE",
+        "logo": "/client/abe/logo.png",
+        "logoAlt": "ABE Logo"
+      },
+      "position": 0,
+      "scope": "association",
+      "siteKey": null,
+      "displayId": 153729455122985,
+      "providedBy": null,
+      "sourceReference": "prototype:brandingProfiles/client:abe",
+      "hostingAssociationKey": "abe"
+    },
+    {
+      "id": "client:avma",
+      "key": "client:avma",
+      "definition": {
+        "name": "AVMA LIFE Trust",
+        "acronym": "AVMA",
+        "logo": "/client/avma/logo.png",
+        "logoAlt": "AVMA Logo"
+      },
+      "position": 0,
+      "scope": "association",
+      "siteKey": null,
+      "displayId": 272693664026788,
+      "providedBy": null,
+      "sourceReference": "prototype:brandingProfiles/client:avma",
+      "hostingAssociationKey": "avma"
+    },
+    {
+      "id": "client:csea",
+      "key": "client:csea",
+      "definition": {
+        "name": "CSEA Group Sponsored Insurance Program",
+        "acronym": "CSEA",
+        "logo": "/client/csea/logo.png",
+        "logoAlt": "CSEA Logo"
+      },
+      "position": 0,
+      "scope": "association",
+      "siteKey": null,
+      "displayId": 221092954454621,
+      "providedBy": null,
+      "sourceReference": "prototype:brandingProfiles/client:csea",
+      "hostingAssociationKey": "csea"
+    },
+    {
+      "id": "client:nso",
+      "key": "client:nso",
+      "definition": {
+        "name": "Nurses Services Organization",
+        "acronym": "NSO",
+        "logo": "/client/nso/logo.png",
+        "logoAlt": "NSO Logo"
+      },
+      "position": 0,
+      "scope": "association",
+      "siteKey": null,
+      "displayId": 273577460109039,
+      "providedBy": null,
+      "sourceReference": "prototype:brandingProfiles/client:nso",
+      "hostingAssociationKey": "nso"
+    },
+    {
+      "id": "client:isitrust",
+      "key": "client:isitrust",
+      "definition": {
+        "name": "Insurance Specialists, Inc.",
+        "acronym": "ISITRUST",
+        "logo": "/client/isitrust/logo.png",
+        "logoAlt": "ISITRUST Logo"
+      },
+      "position": 0,
+      "scope": "association",
+      "siteKey": null,
+      "displayId": 125011441419282,
+      "providedBy": null,
+      "sourceReference": "prototype:brandingProfiles/client:isitrust",
+      "hostingAssociationKey": "isitrust"
+    }
+  ]
+}

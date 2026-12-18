@@ -1,0 +1,120 @@
+{
+  "rules": [
+    {
+      "id": "beneficiary-applicable-applicants-products",
+      "name": "Applicable applicants/products",
+      "status": "confirmed",
+      "statement": "When the Site enables Beneficiary collection, use current member and spouse product elections and the effective category, product, applicant and Association policy. Require a positive benefit amount for products with an amount choice. An elected package benefit can participate. Keep inactive and child elections out of adult collection.",
+      "uses": ["applicant-active-participation"],
+      "source": "CHG-009; src/pages/Beneficiary.tsx",
+      "replaces": [
+        "rule-beneficiary-applicable-applicants-products"
+      ]
+    },
+    {
+      "id": "beneficiary-optional-page-opt-in",
+      "name": "Optional page opt-in",
+      "status": "confirmed",
+      "statement": "Optional mode asks whether to add beneficiary information. Yes opens the questions and No allows continuation without records. Required mode opens the applicable questions directly.",
+      "source": "CHG-009; src/pages/Beneficiary.tsx",
+      "replaces": [
+        "rule-beneficiary-optional-page-opt-in"
+      ]
+    },
+    {
+      "id": "beneficiary-required-beneficiary-per-applicable-product",
+      "name": "Required beneficiary per applicable product",
+      "status": "confirmed",
+      "statement": "When beneficiary questions are active, each applicable product/applicant must have at least one Primary beneficiary before continuing. Contingent beneficiaries are optional and cannot satisfy the Primary requirement. An individual or a trust can be Primary.",
+      "source": "CHG-009; src/pages/Beneficiary.tsx; User clarification November 13, 2026",
+      "replaces": [
+        "rule-beneficiary-required-beneficiary-per-applicable-product"
+      ]
+    },
+    {
+      "id": "beneficiary-add-edit-remove-modal",
+      "name": "Add/edit/remove modal",
+      "status": "confirmed",
+      "statement": "Add opens a record for the product and applicant. Select a designation and type to see the applicable fields, slots and unassigned share. Edit opens the saved record. Remove deletes the record immediately and returns focus to Add when available. When both designations are full, show the capacity notice.",
+      "source": "CHG-009; src/pages/Beneficiary.tsx; src/components/layout/AppModal.tsx",
+      "replaces": [
+        "rule-beneficiary-add-edit-remove-modal"
+      ]
+    },
+    {
+      "id": "beneficiary-primary-contingent-designation",
+      "name": "Primary/contingent designation",
+      "status": "confirmed",
+      "statement": "Each product/applicant must have a saved Primary before adding, copying or reclassifying a record as Contingent. Reclassifying the last Primary is blocked. The same prerequisite applies to the copy destination.",
+      "source": "CHG-009; src/pages/Beneficiary.tsx",
+      "replaces": [
+        "rule-beneficiary-primary-contingent-designation"
+      ]
+    },
+    {
+      "id": "beneficiary-individual-vs-trust",
+      "name": "Individual vs. trust",
+      "status": "confirmed",
+      "statement": "A designation can contain individuals or a single trust. A trust takes the whole designation and has no share field.",
+      "source": "CHG-009; src/pages/Beneficiary.tsx",
+      "replaces": [
+        "rule-beneficiary-individual-vs-trust"
+      ]
+    },
+    {
+      "id": "beneficiary-maximum-beneficiaries",
+      "name": "Maximum beneficiaries",
+      "status": "confirmed",
+      "statement": "Apply the compiled capacity independently to each product, applicant and designation. Reaching capacity blocks additional records for that designation.",
+      "uses": ["beneficiary-individual-vs-trust"],
+      "source": "CHG-009; src/pages/Beneficiary.tsx",
+      "replaces": [
+        "rule-beneficiary-maximum-beneficiaries",
+        "beneficiary-trust-exclusivity",
+        "rule-beneficiary-trust-exclusivity"
+      ]
+    },
+    {
+      "id": "beneficiary-individual-allocation",
+      "name": "Individual allocation",
+      "status": "confirmed",
+      "statement": "Add, edit and copy accept positive whole percentages within the designation’s remaining share. The draft can hold a partial allocation. When an individual designation reaches 100%, block new shares. On Next, each populated individual designation must total exactly 100% per product and applicant. Empty Contingent designations and trusts require no share total.",
+      "source": "CHG-009; src/pages/Beneficiary.tsx; User decision November 13, 2026; src/domain/beneficiaryValidation.ts; src/pages/Beneficiary.tsx; User clarification November 13, 2026",
+      "replaces": [
+        "rule-beneficiary-individual-allocation",
+        "beneficiary-complete-individual-allocation",
+        "beneficiary-allocation-reaches-100",
+        "rule-beneficiary-allocation-reaches-100"
+      ],
+      "uses": [
+        "beneficiary-primary-contingent-designation",
+        "beneficiary-maximum-beneficiaries"
+      ]
+    },
+    {
+      "id": "beneficiary-apply-to-other-coverages",
+      "name": "Apply to other coverages",
+      "status": "confirmed",
+      "statement": "After adding a beneficiary, offer copying to other eligible member or spouse product/applicant targets when compatible targets exist. Preselect compatible targets. Copies receive independent IDs and preserve the source record. Editing does not automatically offer copying; existing records can be copied explicitly. Revalidate all targets atomically against current participation and allocation rules before writing. Do not offer the action when no eligible compatible target remains.",
+      "source": "CHG-009; src/pages/Beneficiary.tsx",
+      "replaces": [
+        "rule-beneficiary-apply-to-other-coverages"
+      ]
+    },
+    {
+      "id": "beneficiary-product-presentation",
+      "name": "Inherit shared Site product/category presentation",
+      "status": "confirmed",
+      "statement": "Use the shared effective Site category/product ordering, configured names and featured/first-category entry priorities for applicable selected products. Determine the QD indicator from the selected applicant/product underwriting outcome. Definition notes remain independent of participation and allocation validation.",
+      "source": "src/domain/coveragePresentation.ts; src/domain/coverageRuntime.ts; src/pages/Beneficiary.tsx"
+    },
+    {
+      "id": "beneficiary-configuration-boundaries",
+      "name": "Validate beneficiary participation and note assignments",
+      "status": "confirmed",
+      "statement": "Reject note or participation policies outside the assigned product, applicant and Association scope. Match the resolved Association rather than a membership attestation. Reuse assigned note content wherever its key applies.",
+      "uses": ["beneficiary-applicable-applicants-products"],
+      "source": "User Beneficiary configuration decision November 16, 2026; shared field constraints and Beneficiary/effective-Site/flow-gate resolvers"
+    }
+  ]
+}

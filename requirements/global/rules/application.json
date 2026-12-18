@@ -1,0 +1,32 @@
+{
+  "rules": [
+    {
+      "id": "shared-disclosure-print",
+      "name": "Print individual legal disclosures",
+      "status": "confirmed",
+      "statement": "Terms of Use and Privacy Notice modals, Read & Sign and Electronic Consent each offer the same PrintAction at the bottom. Print only the selected disclosure, not the surrounding application.",
+      "source": "User request 2026-11-10; src/components/content/PrintAction.tsx"
+    },
+    {
+      "id": "shared-action-typography",
+      "name": "Inherit shared link and button presentation",
+      "status": "confirmed",
+      "statement": "Global presentation tokens specify weight 600 for links and buttons. Native and email text links follow the same presentation without an underline in resting, hover and focus states. Inline drawer actions retain button semantics and a visible focus outline. Current and completed breadcrumbs use weight 500. All Sites inherit the global Inter theme. Display and major section headlines scale with viewport width while PageTitle stays at 1.5rem. Body, label and action sizes stay stable across viewports, with a 0.875rem application text minimum.",
+      "source": "User shared-control update November 15, 2026; requirements/global/presentation/controls.json; requirements/global/presentation-tokens.json; src/app/theme.ts; User typography correction November 23, 2026"
+    },
+    {
+      "id": "global-page-configuration-boundary",
+      "name": "Use shared page definitions and evaluate participation",
+      "status": "confirmed",
+      "statement": "All Sites use the global page routes, structure and order. Resolve participation through declared page settings and current product/applicant journey policies. A disabled optional collection keeps its shared position; applicable Health forms are selected by the assigned journey and questionnaire. Page selection does not create a Site-specific page definition.",
+      "source": "User page-configuration clarification November 15, 2026; requirements/parked/pages.json; src/domain/requirementPagePresentation.mjs; src/config/flowGates.ts"
+    },
+    {
+      "id": "shared-content-references",
+      "name": "Author shared content once and reference every use",
+      "status": "confirmed",
+      "statement": "Each content item has one global authoring owner and default. Repeated uses reference that item through declared bindings instead of copied editable strings. Reject cycles, missing owners and a second authored value for a reference. Keep separate content identities when meaning or independently supported configuration differs. Content selections affect wording and presentation, not applicant answers, underwriting results or business-policy execution.",
+      "source": "User Content Library consolidation decision November 17, 2026; requirements/global/content-references.json; requirements/global/content-bindings.json"
+    }
+  ]
+}

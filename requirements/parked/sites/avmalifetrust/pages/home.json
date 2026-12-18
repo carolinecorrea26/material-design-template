@@ -1,0 +1,9 @@
+{
+  "page": "home",
+  "content": {
+    "home.hero.image": {
+      "src": "/images/heroes/family-with-dog.png",
+      "alt": "A family with their dog at the kitchen table"
+    }
+  }
+}

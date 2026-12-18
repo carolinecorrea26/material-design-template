@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {
+      "id": "state-province-from-postal-code",
+      "name": "Derive state or province from location",
+      "status": "confirmed",
+      "fields": [
+        "zip-postal-code",
+        "state-province"
+      ],
+      "statement": "When a complete ZIP or postal code changes, select the matching state or province if it is available. US ZIP+4 and Canadian postal formatting are supported. A manual selection persists until the postal code changes again, and an unresolved lookup keeps the current selection. Validate the selected state or province independently against the effective options.",
+      "replaces": ["quote-entry-location-feedback", "rule-eligibility-zip-can-derive-state-province"],
+      "source": "src/components/forms/EligibilityFields.tsx; src/app/sections/ConfiguredEligibilityFields.tsx"
+    }
+  ]
+}

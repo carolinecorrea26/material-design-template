@@ -1,0 +1,13 @@
+{
+  "page": "payment",
+  "requirement": "required",
+  "content": {
+    "payment.notes": [
+      {
+        "id": "direct-bill-fee",
+        "text": "Direct Bill fee: $5.00.",
+        "productKeys": ["li-term"]
+      }
+    ]
+  }
+}

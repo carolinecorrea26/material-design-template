@@ -1,0 +1,50 @@
+{
+  "page": "coverage",
+  "include": [
+    "disability-membership-class",
+    "disability-hazardous-duty-pay",
+    "disability-hazardous-duty-details",
+    "other-monthly-disability-benefits"
+  ],
+  "fieldVisibility": [
+    {
+      "field": "disability-hazardous-duty-pay",
+      "when": {
+        "field": "disability-membership-class",
+        "oneOf": [
+          "uniformed-resident",
+          "uniformed-grade-o3",
+          "uniformed-grade-o4",
+          "uniformed-grade-o4-morb"
+        ]
+      }
+    },
+    {
+      "field": "disability-hazardous-duty-details",
+      "when": {
+        "all": [
+          {
+            "field": "disability-membership-class",
+            "oneOf": [
+              "uniformed-resident",
+              "uniformed-grade-o3",
+              "uniformed-grade-o4",
+              "uniformed-grade-o4-morb"
+            ]
+          },
+          {
+            "field": "disability-hazardous-duty-pay",
+            "equals": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "field": "other-monthly-disability-benefits",
+      "when": {
+        "field": "disability-membership-class",
+        "equals": "resident"
+      }
+    }
+  ]
+}

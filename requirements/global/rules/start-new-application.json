@@ -1,0 +1,31 @@
+{
+  "rules": [
+    {
+      "id": "reset-application-draft",
+      "name": "Reset the current application",
+      "status": "confirmed",
+      "pages": ["home", "advisor-login", "advisor-send-confirmation", "error-500", "technical-error", "session-expired", "receipt"],
+      "statement": "Use the same reset for every explicit Start new application path.",
+      "steps": [
+        "Discard queued saves and ignore results and form callbacks from the previous draft, including any request that already reached the service.",
+        "Clear local answers, the saved application reference and deadline, recovery lookup and verification state, the receipt reference, and submitted and advisor-applicant session flags. Reset the inactivity timer.",
+        "Keep the effective Site and entry restrictions. Keep any previously saved application on the server under its existing retention and recovery rules.",
+        "Initialize the new draft with only the values allowed by the entry path, then open that path’s destination."
+      ],
+      "source": "User Start new application review; src/app/useStartApplication.ts; src/app/ApplicationFormContext.tsx; src/app/RoutePage.tsx; src/services/applicantSaveService.ts"
+    },
+    {
+      "id": "recovery-start-new",
+      "name": "Start new from a recovery page or Receipt",
+      "status": "confirmed",
+      "pages": ["error-500", "technical-error", "session-expired", "receipt"],
+      "statement": "Use the same restart action on recovery pages that offer Start new application and on the Receipt technical-error state. Resume uses verified recovery.",
+      "steps": [
+        "Select Start new application.",
+        { "reference": "reset-application-draft" },
+        "Return to the effective Site’s Home page. In Single-page, reopen the embedded application at Membership."
+      ],
+      "source": "User Start new application review; requirements/global/recovery.json; src/pages/ErrorPage.tsx; src/pages/Receipt.tsx; src/app/SinglePageApplication.tsx"
+    }
+  ]
+}

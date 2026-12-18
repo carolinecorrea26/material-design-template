@@ -1,0 +1,37 @@
+{
+  "workflows": [
+    {
+      "id": "health-underwriting-intake",
+      "name": "Route the application through Review and Health",
+      "status": "confirmed",
+      "statement": "Multi-page, Single-page and Express use the same Health decisions. An advisor-prepared applicant enters this sequence after verifying the Advisor Resume link.",
+      "steps": [
+        { "reference": "underwriting-processing-pathway" },
+        { "reference": "health-participation-and-storage" },
+        { "reference": "review-and-consent-path" },
+        "After Review saves, open only the participating Health pages in the order shown below. When none participate, continue to the next applicable step.",
+        { "reference": "health-online-questionnaire-path" },
+        { "reference": "health-external-qd-boundary" },
+        "The local QuickDecision preview shows the configured image sequence. Completing the last screen uses the shared save and transition.",
+        { "reference": "health-prototype-qd-outcome" },
+        "Continue through the applicable Payment, signing and Receipt paths for the selected layout."
+      ],
+      "source": "src/config/flowGates.ts; src/app/RoutePage.tsx; src/config/template/express.ts; src/pages/Receipt.tsx"
+    },
+    {
+      "id": "health-online-questionnaire-path",
+      "name": "Collect and validate a portal Health questionnaire",
+      "status": "confirmed",
+      "statement": "Use the same field, detail and save rules on each participating portal Health page.",
+      "steps": [
+        { "reference": "health-questionnaire-selection" },
+        { "reference": "health-answer-and-details" },
+        { "reference": "form-submit-validation" },
+        { "reference": "health-active-question-validation" },
+        { "reference": "form-next-save" },
+        "Continue to the next participating page in the application order."
+      ],
+      "source": "src/app/sections/ConfiguredHealthPage.tsx; src/config/healthFollowUps.ts; src/domain/healthQuestionnaire.ts; src/app/RoutePage.tsx"
+    }
+  ]
+}

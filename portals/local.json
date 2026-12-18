@@ -1,0 +1,10 @@
+{
+  "advisorSite": "asce",
+  "approvedExample": {
+    "site": "asce",
+    "product": "li-term",
+    "record": "fast-track-approved",
+    "reference": "APP-0972",
+    "amount": 250000
+  }
+}

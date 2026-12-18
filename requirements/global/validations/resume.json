@@ -1,0 +1,84 @@
+{
+  "validations": [
+    {
+      "id": "resume-link-active",
+      "name": "Require an active one-use email link",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "recovery.link-expired.message",
+      "statement": "An invalid, expired or already-used link returns to Resume. Applicants can request another link. Advisors without their original lookup context return to Advisor Continue to identify the applicant again.",
+      "source": "src/hooks/useResumeVerification.ts; src/domain/resumeFeedback.ts; requirements/global/rules/advisor-resume.json"
+    },
+    {
+      "id": "resume-link-request-budget",
+      "name": "Apply the email-link request limit",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "resume.error.link-limit",
+      "statement": "Apply the same request budget and cooldown to the email and Site before displaying the uniform request response.",
+      "source": "src/hooks/useResumeVerification.ts; src/domain/resumeFeedback.ts; requirements/global/rules/advisor-resume.json"
+    },
+    {
+      "id": "resume-mfa-active",
+      "name": "Require a current verification session",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "recovery.session-expired.message",
+      "statement": "The fixed phone-verification session cannot be extended. Expiry opens the shared Session expired page.",
+      "source": "src/hooks/useResumeVerification.ts; src/domain/resumeFeedback.ts; requirements/global/rules/advisor-resume.json"
+    },
+    {
+      "id": "resume-code-active",
+      "name": "Require the current unexpired phone code",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "resume.feedback.expired-code",
+      "statement": "When the phone code expires, disable verification and offer resend while the verification session is active.",
+      "source": "src/hooks/useResumeVerification.ts; src/domain/resumeFeedback.ts; requirements/global/rules/advisor-resume.json"
+    },
+    {
+      "id": "resume-code-issue-budget",
+      "name": "Apply the phone-code request limit",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "resume.error.code-limit",
+      "statement": "Apply the shared application request budget to sending and resending phone codes. Starting another browser session does not restore the budget.",
+      "source": "src/hooks/useResumeVerification.ts; src/domain/resumeFeedback.ts; requirements/global/rules/advisor-resume.json"
+    },
+    {
+      "id": "resume-code-current",
+      "name": "Reject a superseded phone code",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "resume.error.code-replaced",
+      "statement": "When a code has been superseded, ask the user to check the most recent code or request another.",
+      "source": "src/hooks/useResumeVerification.ts; src/domain/resumeFeedback.ts; requirements/global/rules/advisor-resume.json"
+    },
+    {
+      "id": "resume-code-matches",
+      "name": "Check the submitted phone code",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "resume.error.invalid-code",
+      "statement": "An incorrect current code consumes an attempt when the application is eligible for verification; answers stay unavailable until verification succeeds.",
+      "source": "src/hooks/useResumeVerification.ts; src/domain/resumeFeedback.ts; requirements/global/rules/advisor-resume.json"
+    },
+    {
+      "id": "resume-attempt-budget",
+      "name": "Enforce the shared verification lock",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "resume.error.attempts-locked",
+      "statement": "After the effective attempt limit is reached, lock application recovery for the configured interval across links and browsers.",
+      "source": "src/hooks/useResumeVerification.ts; src/domain/resumeFeedback.ts; requirements/global/rules/advisor-resume.json"
+    }
+  ]
+}

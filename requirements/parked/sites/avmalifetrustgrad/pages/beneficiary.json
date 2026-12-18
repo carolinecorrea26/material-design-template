@@ -1,0 +1,65 @@
+{
+  "page": "beneficiary",
+  "productNotes": {
+    "li-group-term": {
+      "content": "beneficiary.note.replaces-prior",
+      "applicants": [
+        "member",
+        "spouse"
+      ],
+      "sourceReferences": [
+        "Beneficiary Note!C3",
+        "Main!C205:D205",
+        "User confirmed shared Beneficiary wording for matching product types on AAFP, ASCE GI and AVMA Graduate"
+      ]
+    },
+    "li-10yr": {
+      "content": "beneficiary.note.new-insurance",
+      "applicants": [
+        "member",
+        "spouse"
+      ],
+      "sourceReferences": [
+        "Beneficiary Note!C2",
+        "Main!C206:D206",
+        "User confirmed shared Beneficiary wording for matching product types on AAFP, ASCE GI and AVMA Graduate"
+      ]
+    },
+    "li-20yr": {
+      "content": "beneficiary.note.new-insurance",
+      "applicants": [
+        "member",
+        "spouse"
+      ],
+      "sourceReferences": [
+        "Beneficiary Note!C2",
+        "Main!C207:D207",
+        "User confirmed shared Beneficiary wording for matching product types on AAFP, ASCE GI and AVMA Graduate"
+      ]
+    },
+    "li-add": {
+      "content": "beneficiary.note.replaces-prior",
+      "applicants": [
+        "member",
+        "spouse"
+      ],
+      "sourceReferences": [
+        "Beneficiary Note!C3",
+        "Main!C208:D208",
+        "User confirmed shared Beneficiary wording for matching product types on AAFP, ASCE GI and AVMA Graduate"
+      ]
+    },
+    "di-basic-protection": {
+      "content": "beneficiary.note.replaces-prior",
+      "applicants": [
+        "member"
+      ],
+      "sourceReferences": [
+        "Beneficiary Note!C3",
+        "Main!C214:D214",
+        "Main!AB214",
+        "User confirmed shared Beneficiary wording for matching product types on AAFP, ASCE GI and AVMA Graduate"
+      ]
+    }
+  }
+}

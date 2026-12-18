@@ -1,0 +1,264 @@
+{
+  "validationRules": [
+    {
+      "id": "title.validation",
+      "key": "title.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "title",
+      "displayId": 152879677717994,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/title.validation"
+    },
+    {
+      "id": "avma-vet-college.validation",
+      "key": "avma-vet-college.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "avma-vet-college",
+      "displayId": 40364180260359,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/avma-vet-college.validation"
+    },
+    {
+      "id": "avma-graduation-year.validation",
+      "key": "avma-graduation-year.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "avma-graduation-year",
+      "displayId": 280866253843444,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/avma-graduation-year.validation"
+    },
+    {
+      "id": "avma-occupation.validation",
+      "key": "avma-occupation.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "avma-occupation",
+      "displayId": 121957813539857,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/avma-occupation.validation"
+    },
+    {
+      "id": "actively-at-work.validation",
+      "key": "actively-at-work.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "actively-at-work",
+      "displayId": 227906611586689,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/actively-at-work.validation"
+    },
+    {
+      "id": "monthly-business-expenses.validation",
+      "key": "monthly-business-expenses.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "monthly-business-expenses",
+      "displayId": 105907917967300,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/monthly-business-expenses.validation"
+    },
+    {
+      "id": "business-expense-responsibility.validation",
+      "key": "business-expense-responsibility.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "business-expense-responsibility",
+      "displayId": 195324053001168,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/business-expense-responsibility.validation"
+    },
+    {
+      "id": "average-employees-6-months.validation",
+      "key": "average-employees-6-months.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "average-employees-6-months",
+      "displayId": 125841844956162,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/average-employees-6-months.validation"
+    },
+    {
+      "id": "spouse-phone-type.validation",
+      "key": "spouse-phone-type.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "spouse-phone-type",
+      "displayId": 60181074490091,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/spouse-phone-type.validation"
+    },
+    {
+      "id": "disability-carrier.validation",
+      "key": "disability-carrier.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "disability-carrier",
+      "displayId": 51753998284407,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/disability-carrier.validation"
+    },
+    {
+      "id": "disability-monthly-benefit.validation",
+      "key": "disability-monthly-benefit.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "disability-monthly-benefit",
+      "displayId": 194118251380666,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/disability-monthly-benefit.validation"
+    },
+    {
+      "id": "disability-benefit-period.validation",
+      "key": "disability-benefit-period.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "disability-benefit-period",
+      "displayId": 207848744780542,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/disability-benefit-period.validation"
+    },
+    {
+      "id": "disability-waiting-period.validation",
+      "key": "disability-waiting-period.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "disability-waiting-period",
+      "displayId": 128513061390942,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/disability-waiting-period.validation"
+    },
+    {
+      "id": "spouse-disability-carrier.validation",
+      "key": "spouse-disability-carrier.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "spouse-disability-carrier",
+      "displayId": 60856515679143,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/spouse-disability-carrier.validation"
+    },
+    {
+      "id": "spouse-monthly-benefit.validation",
+      "key": "spouse-monthly-benefit.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "spouse-monthly-benefit",
+      "displayId": 249214280985225,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/spouse-monthly-benefit.validation"
+    },
+    {
+      "id": "spouse-benefit-period.validation",
+      "key": "spouse-benefit-period.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "spouse-benefit-period",
+      "displayId": 181776929954503,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/spouse-benefit-period.validation"
+    },
+    {
+      "id": "spouse-waiting-period.validation",
+      "key": "spouse-waiting-period.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "spouse-waiting-period",
+      "displayId": 162025320843315,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/spouse-waiting-period.validation"
+    },
+    {
+      "id": "dividend-acknowledgement.validation",
+      "key": "dividend-acknowledgement.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "dividend-acknowledgement",
+      "displayId": 157959084558188,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/dividend-acknowledgement.validation"
+    },
+    {
+      "id": "dividend-first-name.validation",
+      "key": "dividend-first-name.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "dividend-first-name",
+      "displayId": 65717861334276,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/dividend-first-name.validation"
+    },
+    {
+      "id": "dividend-last-name.validation",
+      "key": "dividend-last-name.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "dividend-last-name",
+      "displayId": 4745006489420,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/dividend-last-name.validation"
+    },
+    {
+      "id": "dividend-birth-date.validation",
+      "key": "dividend-birth-date.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "dividend-birth-date",
+      "displayId": 252972502328390,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/dividend-birth-date.validation"
+    },
+    {
+      "id": "review-self-consent.validation",
+      "key": "review-self-consent.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "review-self-consent",
+      "displayId": 16813569959786,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/review-self-consent.validation"
+    },
+    {
+      "id": "review-spouse-consent.validation",
+      "key": "review-spouse-consent.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "review-spouse-consent",
+      "displayId": 103615675374485,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/review-spouse-consent.validation"
+    },
+    {
+      "id": "csea-performing-duties.validation",
+      "key": "csea-performing-duties.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "csea-performing-duties",
+      "displayId": 33813243469791,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/csea-performing-duties.validation"
+    },
+    {
+      "id": "csea-occupation-group.validation",
+      "key": "csea-occupation-group.validation",
+      "definition": {},
+      "position": 0,
+      "fieldKey": "csea-occupation-group",
+      "displayId": 105215314773854,
+      "providedBy": null,
+      "sourceReference": "prototype:validationRules/csea-occupation-group.validation"
+    },
+    {
+      "id": "business-phone-type.validation",
+      "key": "business-phone-type.validation",
+      "displayId": 95382902550198,
+      "providedBy": null,
+      "sourceReference": "User decision: separate contact phone bindings",
+      "position": 0,
+      "fieldKey": "business-phone-type",
+      "definition": {}
+    }
+  ]
+}

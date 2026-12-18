@@ -1,0 +1,17 @@
+{
+  "page": "coverage",
+  "sections": [
+    "portfolio",
+    "categories",
+    "self-personal",
+    "self-tobacco",
+    "self-work",
+    "self-business",
+    "spouse-personal",
+    "spouse-tobacco",
+    "spouse-work",
+    "reveal",
+    "products",
+    "summary"
+  ]
+}

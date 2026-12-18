@@ -1,0 +1,70 @@
+{
+  "rules": [
+    {
+      "id": "repeating-entry-list",
+      "name": "Add, edit and remove repeating entries",
+      "status": "confirmed",
+      "statement": "Use the shared record list for repeatable child, disability company and health detail records. Add opens a blank dialog and Edit loads the saved record into the same dialog. Save adds or updates the record using its mapped fields. Remove deletes on confirmation. Hide Add at the configured maximum. The list defaults to ten entries.",
+      "replaces": ["rule-dynamiclist-add-edit-remove-modal-pattern"],
+      "source": "src/components/forms/DynamicList.tsx"
+    },
+    {
+      "id": "dependents-from-site-people",
+      "name": "Offer only the people the site covers",
+      "status": "confirmed",
+      "fields": [
+        "dependents"
+      ],
+      "statement": "Offer spouse and child only when the effective Site covers them and its option exclusions and applicant URL scope allow them. Show a dependent section only for an offered and selected person. Apply the same effective selection on submit, so a retained answer for an unavailable person does not activate their section or checks.",
+      "replaces": ["rule-eligibility-membership-conditional-dependent-options", "rule-eligibility-spouse-selection-displays-spouse-information"],
+      "uses": ["applicant-availability-url"],
+      "source": "requirements/global/configurations/people.json; requirements/parked/eligibility.json; src/domain/requirementCatalog.mjs"
+    },
+    {
+      "id": "applicant-disqualifying-answer",
+      "name": "Stop on a disqualifying answer",
+      "status": "confirmed",
+      "statement": "On Eligibility Next, check the effective Site’s configured disqualifying answers for the member and offered, selected dependents. Child checks read records only in details mode. A match shows the shared ineligibility alert and holds the form for correction.",
+      "source": "src/pages/Eligibility.tsx; src/domain/applicantExperience.ts"
+    },
+    {
+      "id": "eligibility-dependent-collection",
+      "name": "Collect and check participating dependent details",
+      "status": "confirmed",
+      "statement": "Use the effective spouse fields for an offered and selected spouse. When name fields are configured, require at least one spouse name on Next. For an offered and selected child in details mode, require at least one entry and check every current or restored entry against effective fields and the maximum. Use the Site’s section note when supplied. Notice-only mode displays its required note and collects no records.",
+      "replaces": ["rule-eligibility-child-records-via-dynamiclist", "rule-eligibility-spouse-dependent-requires-spouse-details", "rule-eligibility-child-section-displays-unmarried-children-notice"],
+      "uses": ["dependents-from-site-people", "repeating-entry-list"],
+      "source": "requirements/parked/eligibility.json; requirements/global/validations/eligibility.json; src/pages/Eligibility.tsx; src/components/eligibility/EligibilitySections.tsx"
+    },
+    {
+      "id": "tpa-member-lookup",
+      "name": "Look up the applicant with the TPA on Next",
+      "status": "confirmed",
+      "statement": "After Eligibility validation and the configured save, use the effective TPA mode and lookup fields. An active lookup uses exactly the configured owner fields collected through Eligibility submission. Follow the TPA Member Verification Flow for the resulting application decision.",
+      "uses": ["coverage-tpa-portfolio-access"],
+      "source": "src/pages/Eligibility.tsx; src/domain/tpaIntegration.ts"
+    },
+    {
+      "id": "applicant-product-eligibility",
+      "name": "Decide which products each person is eligible for",
+      "status": "confirmed",
+      "statement": "Use the selected Site and product rules with each participating applicant's known answers. Eligibility blocks Next when known answers rule out all offered products. Coverage re-evaluates after its questions, hides excluded products and applicants, and removes elections for excluded applicants. Remove the product election when no elected applicant remains. Use the same page-level message and effective Site support contacts if no offered product remains. A missing later-page answer is not a disqualification.",
+      "source": "requirements/global/products.json; requirements/parked/sites/<site>/products.json; src/domain/prototypeCoverageDecision.ts; src/domain/dependentPolicy.ts"
+    },
+    {
+      "id": "eligibility-shared-feedback-spacing",
+      "name": "Render only real feedback in shared location and birth-date fields",
+      "status": "confirmed",
+      "statement": "The shared ZIP/state/date-of-birth group used by Home, quote tools and application Eligibility renders no empty reserved helper paragraphs. Keep its one normal field gap, real date-format guidance, inferred-state feedback and complete validation messages. Shared FieldRenderer and controlled/form adapters retain their ownership and answer bindings; do not patch spacing separately per page.",
+      "source": "User shared field-spacing correction November 15, 2026; src/components/forms/EligibilityFields.tsx; src/components/forms/FieldRenderer.tsx"
+    },
+    {
+      "id": "eligibility-configuration-boundary",
+      "name": "Collect eligibility facts and validate TPA lookup inputs",
+      "status": "confirmed",
+      "statement": "Collect the member’s location and date of birth through the shared fields. Adding a question collects a fact; it creates an exclusion only through an applicable eligibility rule. Optional Home quote answers, later forms and dependent facts cannot satisfy the active TPA owner-field contract.",
+      "uses": ["state-province-from-postal-code", "dependents-from-site-people", "applicant-product-eligibility", "tpa-member-lookup"],
+      "source": "User Eligibility configuration decisions November 15, 2026; requirements/mappings/components/eligibility.json#constraints; requirements/global/configurations/{people,address}.json; src/domain/requirementCatalog.mjs; src/domain/tpaIntegration.ts; User member/dependent collection clarification November 15, 2026"
+    }
+  ]
+}

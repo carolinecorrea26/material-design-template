@@ -1,0 +1,16 @@
+{
+  "page": "eligibility",
+  "fieldParticipation": {
+    "spouse": {
+      "hide": [
+        "membership"
+      ]
+    }
+  },
+  "content": {
+    "eligibility.note.spouse": "If your spouse is also a member of a participating association, they may apply for coverage either as a member or as a spouse, but not both."
+  },
+  "configurations": {
+    "spouse-eligibility-note-severity": "warning"
+  }
+}

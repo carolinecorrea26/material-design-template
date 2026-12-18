@@ -1,0 +1,1029 @@
+{
+  "placements": [
+    {
+      "id": "home-startup-messages",
+      "location": "Initial application loading",
+      "component": "LoadingSpinner",
+      "when": "Shown in order while Home loads in Multi-page, Single-page and Express. The second message uses the effective Site’s branding acronym.",
+      "keys": [
+        "home.startup-messages"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "cir-minimum-base",
+      "location": "Chronic Illness Rider selection",
+      "renderer": "src/domain/prototypeProductProjection.ts",
+      "when": "When the rider requires a specific minimum Life coverage amount for the applicant. Uses the Site’s effective rider selection policy.",
+      "keys": ["coverage.note.cir-minimum-base"],
+      "pages": ["home", "coverage"],
+      "channel": "Site"
+    },
+    {
+      "id": "coverage-options-group-names",
+      "location": "About Coverage on Home and in the drawer",
+      "component": "CoverageOptionsPanel",
+      "when": "When category labels or product names are displayed",
+      "keys": [
+        "coverage.category.section-title"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "coverage-options-applicant-labels",
+      "location": "About Coverage on Home and in the drawer",
+      "component": "CoverageOptionsPanel",
+      "when": "When a product displays coverage amounts by applicant",
+      "keys": [
+        "people.self",
+        "home.coverage-options.applicant-labels.spouse",
+        "home.coverage-options.applicant-labels.child"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "home-quote-card",
+      "location": "Home › Quote eligibility card",
+      "component": "HomeHero",
+      "when": "When the effective Site shows the Quote card on the default or Quote-first Home layout",
+      "templates": ["multi", "express"],
+      "keys": ["home.quote-section.title", "home.quote-section.description", "home.quote-section.action"],
+      "pages": ["home"],
+      "channel": "Site"
+    },
+    {
+      "id": "home-quote-first",
+      "location": "Home › Quote-first introduction",
+      "renderer": "src/pages/Home.tsx",
+      "when": "When the effective Site uses the Quote-first Home layout",
+      "templates": ["multi", "express"],
+      "keys": ["home.quote-first.title", "home.quote-first.description"],
+      "pages": ["home"],
+      "channel": "Site"
+    },
+    {
+      "id": "home-quote",
+      "location": "Home › Quote drawer",
+      "component": "QuoteCalculator",
+      "when": "When the effective Site enables Quote from Home",
+      "templates": ["multi", "express"],
+      "keys": [
+        "home.quote.how-much-does-it-cost",
+        "home.quote.please-correct-the-quote-answers-before-applying",
+        "home.quote.please-complete-the-coverage-eligibility-information-before-applying",
+        "home.quote.see-my-quote",
+        "home.quote.your-estimated-cost-will-appear-here",
+        "home.quote.select-a-coverage-category-to-see-your-estimated-cost",
+        "home.quote.loading-your-coverage-options",
+        "home.quote.we-re-sorry-but-products-in-this-category-require-working-at-least",
+        "home.quote.hours-per-week",
+        "home.quote.based-on-your-answers-you-are-not-eligible-for-coverage-in-this-category-at-this",
+        "home.quote.rider-benefit-amount",
+        "home.quote.quoted-cost-is-the-best-rate-available-final-cost-may-vary-based-on-gender-healt",
+        "home.quote.apply-for-coverage",
+        "home.quote.invalid-field",
+        "home.quote.selection-label"
+      ],
+      "pages": ["home"],
+      "channel": "Site"
+    },
+    {
+      "id": "home-eligibility-feedback",
+      "location": "Home eligibility card and standalone Quote example",
+      "component": "EligibilityFields",
+      "when": "When the postal code determines the State or the applicant is outside the allowed age or State range",
+      "templates": ["multi", "express"],
+      "keys": ["validation.page.ineligible", "eligibility.inferred-state"],
+      "pages": ["home"],
+      "channel": "Site"
+    },
+    {
+      "id": "footer",
+      "location": "Site footer",
+      "component": "AppFooter",
+      "when": "When the site footer is displayed",
+      "keys": [
+        "footer.administered-by-label",
+        "footer.underwritten-by.label",
+        "footer.underwritten-by.policy-form",
+        "footer.underwritten-by.address",
+        "footer.legal",
+        "footer.links.terms-of-use",
+        "footer.links.privacy-notice"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "terms",
+      "location": "Site footer \u203a Terms of Use dialog",
+      "component": "AppFooter",
+      "when": "After opening Terms of Use",
+      "keys": [
+        "footer.terms-of-use-content.title",
+        "footer.terms-of-use-content.sections",
+        "footer.terms-of-use-content.revision"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "privacy",
+      "location": "Privacy Notice dialog opened from the footer, cookie notice, or SSN help",
+      "component": "AppFooter",
+      "when": "After opening Privacy Notice",
+      "keys": [
+        "footer.privacy-notice-content.title",
+        "footer.privacy-notice-content.sections"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "cookie",
+      "location": "Fixed cookie notice at the bottom of the application viewport",
+      "component": "CookieDialog",
+      "when": "Until the cookie notice is dismissed",
+      "keys": [
+        "shared.cookie-banner.message",
+        "shared.cookie-banner.learn-more-label"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "application-menu-resume",
+      "location": "Application menu \u203a Continue Saved Application",
+      "component": "AppMenu",
+      "when": "When the application menu is open",
+      "keys": [
+        "navigation.menu.resume-description"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "progress",
+      "location": "Application progress",
+      "component": "ProgressStep",
+      "when": "When the application progress navigation is displayed",
+      "keys": [
+        "navigation.progress-step-labels.getting-started",
+        "navigation.progress-step-labels.coverage-options",
+        "navigation.progress-step-labels.profile",
+        "navigation.progress-step-labels.application-review",
+        "navigation.progress-step-labels.esign-submit"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "express-receipt-next-steps",
+      "location": "Receipt › Express submission and tracking",
+      "renderer": "src/pages/Receipt.tsx",
+      "when": "On the Express receipt. The tracking action appears when Applicant Admin is enabled.",
+      "projectState": "Future",
+      "templates": ["express"],
+      "keys": ["receipt.express.next-steps", "receipt.express.tracking-action"],
+      "pages": ["receipt"],
+      "channel": "Site"
+    },
+    {
+      "id": "express-advisor-tutorial-receipt",
+      "location": "Express advisor tutorial › Receipt and next steps",
+      "renderer": "src/domain/tutorials.ts",
+      "when": "In the Express advisor walkthrough after submission.",
+      "projectState": "Future",
+      "templates": ["express"],
+      "keys": ["receipt.express.next-steps"],
+      "channel": "Site"
+    },
+    {
+      "id": "receipt-document-downloads",
+      "location": "Receipt document downloads",
+      "renderer": "src/pages/Receipt.tsx",
+      "when": "When a requested document download is unavailable",
+      "keys": [
+        "application.ui.document-downloads-unavailable"
+      ],
+      "pages": [
+        "receipt"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "receipt-payment-documents",
+      "location": "Receipt › Payment notice and document",
+      "component": "ReceiptConfirmation",
+      "when": "When the submitted intake application contains active payment information",
+      "templates": ["multi", "single"],
+      "keys": ["receipt.payment-notice", "receipt.document-download-labels.payment"],
+      "pages": ["receipt"],
+      "channel": "Site"
+    },
+    {
+      "id": "receipt-intake-decisions-intro",
+      "location": "Receipt › Coverage decisions",
+      "component": "ReceiptDecisions",
+      "when": "When Receipt shows the decision summary after intake collection",
+      "templates": ["multi", "single"],
+      "keys": ["receipt.coverage-decisions.description"],
+      "pages": ["receipt"],
+      "channel": "Site"
+    },
+    {
+      "id": "express-receipt-decisions-intro",
+      "location": "Receipt › Coverage decisions",
+      "component": "ReceiptDecisions",
+      "when": "When the Express Receipt shows results before any payment setup",
+      "projectState": "Future",
+      "templates": ["express"],
+      "keys": ["receipt.express.coverage-decisions-description"],
+      "pages": ["receipt"],
+      "channel": "Site"
+    },
+    {
+      "id": "express-approved-collection-loading",
+      "location": "Applicant Admin › Collection after approval",
+      "renderer": "src/dev/preview/ApprovedApplicantPreview.tsx",
+      "when": "While the approved coverage is loading in the local preview",
+      "projectState": "Future",
+      "templates": ["express"],
+      "keys": ["application.ui.loading-approved-coverage"],
+      "pages": ["payment", "beneficiary"],
+      "channel": "Site"
+    },
+    {
+      "id": "express-approved-payment-unavailable",
+      "location": "Applicant Admin › Payment after approval",
+      "renderer": "src/dev/preview/ApprovedApplicantPreview.tsx",
+      "when": "When the approved coverage and Site setting do not allow Payment setup",
+      "projectState": "Future",
+      "templates": ["express"],
+      "keys": ["application.ui.approved-payment-unavailable"],
+      "pages": ["payment"],
+      "channel": "Site"
+    },
+    {
+      "id": "express-approved-beneficiary-unavailable",
+      "location": "Applicant Admin › Beneficiary after approval",
+      "renderer": "src/dev/preview/ApprovedApplicantPreview.tsx",
+      "when": "When the approved coverage and Site setting do not allow Beneficiary setup",
+      "projectState": "Future",
+      "templates": ["express"],
+      "keys": ["application.ui.approved-beneficiary-unavailable"],
+      "pages": ["beneficiary"],
+      "channel": "Site"
+    },
+    {
+      "id": "help-group-insurance",
+      "location": "Shared help topic",
+      "renderer": "src/content/helpContent.tsx",
+      "when": "After opening the corresponding help topic",
+      "keys": [
+        "help.group-insurance.intro",
+        "help.group-insurance.explore-title",
+        "help.group-insurance.explore-items"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "help-why-asked",
+      "location": "Shared help topic",
+      "renderer": "src/content/helpContent.tsx",
+      "when": "After opening the corresponding help topic",
+      "keys": [
+        "help.why-asked.intro",
+        "help.why-asked.sections"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "help-payment-handling",
+      "location": "Virtual Application Assistant \u203a Payment handling",
+      "component": "InactivityHelpChat",
+      "when": "After opening the corresponding help topic",
+      "keys": [
+        "help.payment-handling.intro",
+        "help.payment-handling.sections"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "send-applicant",
+      "location": "Send to applicant dialog",
+      "component": "SendApplicationDialog",
+      "when": "Advisor chooses to send the application to the applicant",
+      "keys": [
+        "dialogs.send-application.send-to-applicant.title",
+        "dialogs.send-application.send-to-applicant.intro-text"
+      ],
+      "pages": [
+        "profile"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "send-shared",
+      "location": "Send application dialog \u203a recipient and actions",
+      "component": "SendApplicationDialog",
+      "when": "When the send application or request edit dialog is open",
+      "keys": [
+        "dialogs.send-application.default-title",
+        "dialogs.send-application.default-intro",
+        "dialogs.send-application.send",
+        "dialogs.send-application.name",
+        "dialogs.send-application.email",
+        "dialogs.send-application.cancel",
+        "dialogs.send-application.missing-value"
+      ],
+      "pages": [
+        "profile",
+        "review"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "lists",
+      "location": "Repeated records \u203a add, edit and remove dialogs",
+      "component": "DynamicList",
+      "when": "When managing children, beneficiaries, insurance carriers or health detail records",
+      "keys": [
+        "list.add",
+        "list.edit",
+        "list.remove-title",
+        "list.updated",
+        "list.added",
+        "list.removed",
+        "list.save",
+        "list.edit-action",
+        "list.remove-named",
+        "list.remove-unnamed",
+        "list.remove-label",
+        "list.cancel",
+        "list.remove-action"
+      ],
+      "pages": [
+        "eligibility",
+        "beneficiary",
+        "profile",
+        "health-si",
+        "health-tele",
+        "health-di-supp",
+        "health-cir"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "print",
+      "location": "Legal document \u203a Print action",
+      "component": "PrintAction",
+      "when": "When a printable disclosure is open",
+      "keys": [
+        "document.print"
+      ],
+      "pages": [
+        "review"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "membership-status",
+      "location": "Membership information",
+      "component": "MembershipStatus",
+      "when": "According to membership status and assigned association",
+      "keys": [
+        "membership.not-member.message",
+        "membership.association.link-missing",
+        "membership.association.link-invalid",
+        "membership.association.link-required"
+      ],
+      "pages": [
+        "membership"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "child-label",
+      "location": "Product applicant selection",
+      "component": "ProductCatalog",
+      "when": "When child coverage can be selected",
+      "keys": [
+        "people.child"
+      ],
+      "pages": [
+        "home",
+        "coverage"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "child-item",
+      "location": "Add or edit child dialog",
+      "component": "EligibilitySections",
+      "when": "When managing child records",
+      "keys": [
+        "people.child-item"
+      ],
+      "pages": [
+        "eligibility"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "eligibility-errors",
+      "location": "Eligibility validation",
+      "component": "EligibilitySections",
+      "when": "When dependent information is incomplete",
+      "keys": [
+        "eligibility.error.child-required",
+        "eligibility.error.spouse-details"
+      ],
+      "pages": [
+        "eligibility"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "field-validation",
+      "location": "Form fields \u203a validation feedback",
+      "component": "FieldRenderer",
+      "when": "When an entered field value fails validation",
+      "keys": [
+        "validation.field.required",
+        "validation.field.select-one",
+        "validation.field.available-options",
+        "validation.field.available-option",
+        "validation.field.maximum-length",
+        "validation.field.postal-code",
+        "validation.field.email",
+        "validation.field.phone",
+        "validation.field.ssn",
+        "validation.field.percent",
+        "validation.field.month-year",
+        "validation.field.date",
+        "validation.field.number",
+        "validation.field.minimum-length",
+        "validation.field.digits",
+        "validation.field.alphanumeric",
+        "validation.field.numeric-range"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "collection-validation",
+      "location": "Repeated records \u203a validation feedback",
+      "component": "DynamicList",
+      "when": "When a collection has unfinished edits",
+      "keys": [
+        "validation.collection.review"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "health-assignment-error",
+      "location": "Health questionnaire validation",
+      "component": "HealthQuestionList",
+      "when": "When selected Critical Illness coverage has no assigned TELE questionnaire",
+      "keys": [
+        "validation.health.ci-unassigned"
+      ],
+      "pages": [
+        "health-tele"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "additional-membership",
+      "location": "Additional membership information",
+      "component": "AdditionalMembershipInformation",
+      "when": "When additional membership fields are configured",
+      "keys": [
+        "membership.additional.title"
+      ],
+      "pages": [
+        "membership"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "print-footer",
+      "location": "Site footer \u203a legal disclosure \u203a Print action",
+      "component": "PrintAction",
+      "when": "When Terms of Use or Privacy Notice is open",
+      "keys": [
+        "document.print"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "applicant-email-salutation",
+      "location": "Applicant-facing emails \u203a Salutation",
+      "when": "At the start of each applicant-facing email; use the applicant name when available",
+      "keys": [
+        "email.applicant-salutation",
+        "email.applicant-fallback"
+      ],
+      "channel": "Email",
+      "renderer": "src/utils/mockEmail.ts"
+    },
+    {
+      "id": "advisor-email-details",
+      "location": "Advisor notification emails \u203a Application details and login link",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "For advisor notifications and advisor recovery emails",
+      "keys": [
+        "email.advisor.association",
+        "email.advisor.applicant-name",
+        "email.advisor.applicant-email",
+        "email.advisor.sent-for-signature",
+        "email.advisor.submitted",
+        "email.advisor.scheduled-for-deletion",
+        "email.advisor.edit-requested",
+        "email.advisor.portal-intro",
+        "email.advisor.edit-request-intro",
+        "email.advisor.status.sent-for-signature",
+        "email.advisor.status.pending-signature",
+        "email.advisor.status.edit-requested",
+        "email.advisor.status.submitted",
+        "email.advisor.edit-request-subject",
+        "email.advisor.status.deleted",
+        "email.advisor.deleted",
+        "email.advisor.purged-message"
+      ],
+      "channel": "Email"
+    },
+    {
+      "id": "advisor-email-coverage",
+      "location": "Application sent for signature email › Coverage summary",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "When the advisor notification lists requested coverage",
+      "keys": [
+        "email.advisor.coverage-heading"
+      ],
+      "channel": "Email"
+    },
+    {
+      "id": "email-sender",
+      "location": "Email sender display name",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "For applicant and advisor notifications",
+      "keys": [
+        "email.sender-name"
+      ],
+      "channel": "Email"
+    },
+    {
+      "id": "purge-emails",
+      "location": "Application deletion emails \u203a Applicant notification and next steps",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "When an incomplete application is deleted; advisor-prepared applicants receive advisor-contact guidance",
+      "keys": [
+        "email.purge.subject",
+        "email.purge.intro",
+        "email.purge.start-new",
+        "email.purge.apply-label",
+        "email.purge.copy-address",
+        "email.purge.questions",
+        "email.purge.closing",
+        "email.purge.advisor-next-step",
+        "email.purge.advisor-contact-label"
+      ],
+      "channel": "Email"
+    },
+    {
+      "id": "needs-calculator-copy",
+      "location": "Shared tools \u203a Coverage needs calculator",
+      "component": "CoverageNeedsCalculator",
+      "when": "When the calculator opens; group headings and the estimate label follow the selected tab",
+      "keys": [
+        "coverage.needs-calculator.intro",
+        "coverage.needs-calculator.calculate",
+        "coverage.needs-calculator.no-additional-coverage",
+        "coverage.needs-calculator.monthly-result",
+        "coverage.needs-calculator.life-estimate",
+        "coverage.needs-calculator.disability-estimate",
+        "coverage.needs-calculator.life-tab",
+        "coverage.needs-calculator.disability-tab",
+        "coverage.needs-calculator.income",
+        "coverage.needs-calculator.expenses",
+        "coverage.needs-calculator.assets",
+        "coverage.needs-calculator.monthly-income",
+        "coverage.needs-calculator.monthly-expenses"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "email-messages-common",
+      "location": "Applicant emails \u203a Shared recovery instructions, retention notice and closing",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "Autosave, invitation and pending messages; dated notices require the original saved expiry",
+      "keys": [
+        "email.common.copy-address",
+        "email.common.closing",
+        "email.common.identity-notice",
+        "email.common.continue-label",
+        "email.common.retention-title",
+        "email.common.retention-description"
+      ],
+      "channel": "Email"
+    },
+    {
+      "id": "email-messages-autosave",
+      "location": "Application autosaved email \u203a Subject and body",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "After successful initial saving",
+      "keys": [
+        "email.autosave.subject",
+        "email.autosave.intro",
+        "email.autosave.deadline"
+      ],
+      "channel": "Email"
+    },
+    {
+      "id": "email-messages-invitation",
+      "location": "Advisor invitation to applicant \u203a Subject and body",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "When the advisor sends the prepared application",
+      "keys": [
+        "email.invitation.subject",
+        "email.invitation.intro",
+        "email.invitation.deadline"
+      ],
+      "channel": "Email"
+    },
+    {
+      "id": "email-messages-pending",
+      "location": "Application pending email \u203a Subject and body",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "For the configured incomplete-application reminder",
+      "keys": [
+        "email.pending.subject",
+        "email.pending.intro"
+      ],
+      "channel": "Email"
+    },
+    {
+      "id": "email-messages-resume",
+      "location": "Resume request email \u203a Subject, instructions and verification action",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "For an authorized secure-link request",
+      "keys": [
+        "email.resume.subject",
+        "email.resume.intro",
+        "email.resume.verify-label",
+        "email.resume.expiry",
+        "email.resume.not-requested-title",
+        "email.resume.not-requested-description"
+      ],
+      "channel": "Email"
+    },
+    {
+      "id": "email-messages-footer",
+      "location": "All emails \u203a Automated-message footer",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "For applicant and advisor notification templates",
+      "keys": [
+        "email.footer.no-reply"
+      ],
+      "channel": "Email"
+    },
+    {
+      "id": "session-warning",
+      "location": "Application inactivity warning",
+      "renderer": "src/components/feedback/SessionExpiryAlert.tsx",
+      "when": "When the shared application inactivity warning is open",
+      "keys": [
+        "interface.session-title",
+        "interface.session-description",
+        "interface.session-keep-active",
+        "interface.session-time-remaining"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "loading-indicator",
+      "location": "Page, form and workspace loading",
+      "component": "LoadingSpinner",
+      "when": "While the page, form, or workspace is loading",
+      "keys": ["interface.loading-page", "insurer.logo"],
+      "channel": "Site"
+    },
+    {
+      "id": "help-ribbon",
+      "location": "Site help ribbon and scheduling dialog",
+      "renderer": "src/components/layout/ClientHelpBanner.tsx",
+      "when": "When the assistant is disabled and the header help ribbon has a configured help phone; chat and scheduling also require their configured destinations",
+      "keys": [
+        "interface.help-call",
+        "interface.help-chat",
+        "interface.help-link",
+        "interface.help-schedule",
+        "interface.help-schedule-title",
+        "interface.help-schedule-close"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "inactivity-help",
+      "location": "Portal pages with the application shell",
+      "renderer": "src/components/layout/InactivityHelpChat.tsx",
+      "when": "When enabled, the launcher is available. The assistant opens when selected or after the effective Site’s inactivity delay in a visible tab. It opens automatically at most once per Site per browser tab. The panel shows configured contact options at the top.",
+      "keys": [
+        "interface.inactivity-help-prompt",
+        "interface.inactivity-help-open",
+        "interface.inactivity-help-title",
+        "interface.inactivity-help-close",
+        "interface.assistant-support-open",
+        "interface.assistant-support-closed",
+        "interface.inactivity-help-coverage",
+        "interface.inactivity-help-eligibility",
+        "interface.inactivity-help-eligibility-description",
+        "interface.inactivity-help-site-help",
+        "interface.inactivity-help-support",
+        "interface.assistant-page-topics",
+        "interface.assistant-coverage-intro",
+        "interface.assistant-plan-brochure",
+        "interface.assistant-select-plan",
+        "interface.assistant-eligible-applicants",
+        "interface.assistant-standard-criteria",
+        "interface.assistant-association-criteria",
+        "interface.assistant-association-age-replacement",
+        "interface.assistant-association-unavailable",
+        "interface.assistant-no-plan-criteria",
+        "interface.assistant-minimum-age-days",
+        "interface.assistant-minimum-age-years",
+        "interface.assistant-maximum-age-years",
+        "interface.assistant-student-maximum-age",
+        "interface.assistant-minimum-work-hours"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "assistant-general-support",
+      "location": "Below the chat header and in the General support topic",
+      "renderer": "src/components/layout/AssociationContactDetails.tsx",
+      "when": "When the assistant is open, each configured contact action appears on its own row below the association name. Full contact details are available in General support.",
+      "keys": [
+        "interface.inactivity-help-support",
+        "support.call-label",
+        "support.email-label",
+        "interface.help-link",
+        "interface.inactivity-help-specialist",
+        "interface.inactivity-help-representative",
+        "interface.help-schedule-title",
+        "interface.help-schedule-close"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "assistant-site-help",
+      "location": "Site issues topic in the Virtual Application Assistant",
+      "renderer": "src/components/layout/AssistantSiteHelp.tsx",
+      "when": "When the applicant opens the site issues topic or previews an issue message",
+      "keys": [
+        "interface.assistant-site-help-resume-description",
+        "interface.assistant-site-help-resume-action",
+        "interface.assistant-site-help-email-description",
+        "interface.assistant-site-help-message-description",
+        "interface.assistant-site-help-issue-label",
+        "interface.assistant-site-help-preview-action",
+        "interface.assistant-site-help-preview-status",
+        "support.technical-email-address"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "progress-accessibility",
+      "location": "Progress navigation and section editing",
+      "renderer": "src/components/navigation/ProgressStep.tsx",
+      "when": "When progress breadcrumbs or editable completed sections are rendered",
+      "keys": [
+        "interface.go-to-step",
+        "interface.breadcrumbs"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "routed-progress-saved",
+      "location": "Application page save confirmation",
+      "component": "ProgressSavedSnackbar",
+      "when": "After successful forward navigation to the next application page",
+      "templates": ["multi", "express"],
+      "keys": ["recovery.progress-saved"],
+      "channel": "Site"
+    },
+    {
+      "id": "embedded-progress-saved",
+      "location": "Embedded application section save confirmation",
+      "renderer": "src/components/layout/SinglePageSections.tsx",
+      "when": "After successful forward navigation to the next embedded application section",
+      "templates": ["single"],
+      "keys": ["recovery.progress-saved"],
+      "channel": "Site"
+    },
+    {
+      "id": "section-edit-label",
+      "location": "Completed section edit button",
+      "renderer": "src/components/navigation/StepEditButton.tsx",
+      "when": "When a completed section may be edited",
+      "templates": ["single"],
+      "keys": [
+        "interface.edit-step"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "product-presentation",
+      "location": "Home and Coverage product cards, cart and summaries",
+      "component": "ProductCatalog",
+      "when": "For products assigned to the effective Site",
+      "keys": [
+        "coverage.product.li-term.name",
+        "coverage.product.li-term.definition",
+        "coverage.product.li-10yr.name",
+        "coverage.product.li-10yr.definition",
+        "coverage.product.li-10yr.description",
+        "coverage.product.li-20yr.name",
+        "coverage.product.li-20yr.definition",
+        "coverage.product.li-20yr.description",
+        "coverage.product.li-add.name",
+        "coverage.product.li-add.definition",
+        "coverage.product.di-ltd.name",
+        "coverage.product.di-ltd.definition",
+        "coverage.product.di-ltd.description",
+        "coverage.product.li-15yr.name",
+        "coverage.product.li-15yr.definition",
+        "coverage.product.li-50plus.name",
+        "coverage.product.li-50plus.definition",
+        "coverage.product.li-preferred.name",
+        "coverage.product.li-preferred.definition",
+        "coverage.product.li-premier-accident.name",
+        "coverage.product.li-premier-accident.definition",
+        "coverage.product.li-group-term.name",
+        "coverage.product.li-group-term.definition",
+        "coverage.product.li-group-term.description",
+        "coverage.product.di-ltd-plus.name",
+        "coverage.product.di-ltd-plus.definition",
+        "coverage.product.di-mtd.name",
+        "coverage.product.di-mtd.definition",
+        "coverage.product.di-step-rated.name",
+        "coverage.product.di-step-rated.definition",
+        "coverage.product.di-level-rated.name",
+        "coverage.product.di-level-rated.definition",
+        "coverage.product.di-short-term.name",
+        "coverage.product.di-short-term.definition",
+        "coverage.product.oo-professional.name",
+        "coverage.product.oo-professional.definition",
+        "coverage.product.oo-office-overhead.name",
+        "coverage.product.oo-office-overhead.definition",
+        "coverage.product.sh-critical-illness.name",
+        "coverage.product.sh-critical-illness.definition",
+        "coverage.product.sh-hospital-money.name",
+        "coverage.product.sh-hospital-money.definition",
+        "coverage.product.sh-hospital-income.name",
+        "coverage.product.sh-hospital-income.definition",
+        "coverage.product.sh-hospital-income.description",
+        "coverage.product.di-basic-protection.name",
+        "coverage.product.di-basic-protection.definition"
+      ],
+      "pages": [
+        "home",
+        "coverage"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "membership-follow-ups",
+      "location": "Membership additional information",
+      "component": "AdditionalMembershipInformation",
+      "when": "When the selected membership category or qualification requires physician or associated-member details",
+      "keys": [
+        "membership.physician.title",
+        "membership.physician.note",
+        "membership.associate-notices.spouse",
+        "membership.associate-notices.child",
+        "membership.associate-notices.other"
+      ],
+      "pages": [
+        "membership"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "eligibility-no-products",
+      "location": "Eligibility and Coverage page validation",
+      "component": "FormRoutePage",
+      "when": "All participating applicants are definitively ineligible for all offered products",
+      "keys": [
+        "eligibility.no-eligible-products"
+      ],
+      "pages": [
+        "eligibility",
+        "coverage"
+      ],
+      "channel": "Site"
+    },
+    {
+      "id": "coverage-joint-spouse-validation",
+      "location": "Coverage election validation",
+      "renderer": "src/domain/requirementCoveragePolicy.ts",
+      "when": "On Coverage or Review Next when a joint election falls below the configured member amount required for spouse coverage",
+      "keys": ["coverage.alert.joint-spouse-benefit"],
+      "pages": ["coverage", "review"],
+      "channel": "Site"
+    }
+  ],
+  "exclusions": [
+    {
+      "reason": "Retained wording for the former timed transitions. Applicant pages now wait for the save or load itself.",
+      "keys": [
+        "membership.loading",
+        "eligibility.loading",
+        "coverage.loading",
+        "beneficiary.loading",
+        "navigation.transition-defaults",
+        "navigation.back-message",
+        "navigation.transition-messages.membership",
+        "navigation.transition-messages.contact",
+        "navigation.transition-messages.profile",
+        "navigation.transition-messages.review",
+        "navigation.transition-messages.health-si",
+        "navigation.transition-messages.health-qd",
+        "navigation.transition-messages.health-di-supp",
+        "navigation.transition-messages.health-cir",
+        "navigation.transition-messages.payment",
+        "navigation.transition-messages.docusign",
+        "navigation.transition-messages.receipt"
+      ]
+    },
+    {
+      "reason": "Form inventory descriptions and contextual names describe implementations in the Forms Library; they are not site wording.",
+      "keys": [
+        "forms.membership.description",
+        "forms.eligibility.description",
+        "forms.coverage.description",
+        "forms.beneficiary.description",
+        "forms.contact.description",
+        "forms.profile.description",
+        "forms.review.description",
+        "forms.payment.description",
+        "forms.dividend-notices.description",
+        "forms.resume-email-request.description",
+        "forms.resume-delivery-method.description",
+        "forms.advisor-login.description",
+        "forms.docusign.description",
+        "forms.health-qd.description",
+        "forms.payment-credit-card.description",
+        "forms.member-authentication.description",
+        "forms.dividend-notices.name",
+        "forms.payment-credit-card.name",
+        "forms.member-authentication.name",
+        "forms.health-qd.name",
+        "forms.health-questionnaires.name",
+        "forms.health-questionnaires.description",
+        "forms.member-verification.description",
+        "forms.resume-code.description"
+      ]
+    },
+    {
+      "reason": "Administration, design documentation and simulator page names are not applicant or advisor site content.",
+      "keys": [
+        "page.mock-email-preview.title",
+        "page.mock-email-preview.nav-title",
+        "page.site-details.title",
+        "page.site-details.nav-title",
+        "page.design-system.title",
+        "page.design-system.nav-title",
+        "page.portal-admin.title",
+        "page.portal-admin.nav-title",
+        "page.cms.title",
+        "page.cms.nav-title",
+        "page.portal-template-project.title",
+        "page.portal-template-project.nav-title",
+        "page.portal-requirements-project.title",
+        "page.portal-requirements-project.nav-title"
+      ]
+    },
+    {
+      "reason": "Inspection labels identify form surfaces and dialogs in the Library; the site uses its actual field or dialog heading.",
+      "keys": [
+        "beneficiary.dialog.library-label",
+        "coverage.controls.label",
+        "eligibility.children.library",
+        "eligibility.verification.methods-label",
+        "eligibility.verification.questions-label",
+        "eligibility.verification.library-label",
+        "health.condition-details-modal",
+        "payment.controls-label",
+        "profile.disability.member-modal",
+        "profile.disability.spouse-modal",
+        "review.acknowledgements-label",
+        "review.policy-fields-label"
+      ]
+    }
+  ]
+}

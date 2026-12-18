@@ -1,0 +1,92 @@
+{
+  "workflows": [
+    {
+      "id": "form-template-selection",
+      "name": "Select the application template",
+      "status": "confirmed",
+      "statement": "A saved Site Builder draft preview uses its draft template. Otherwise use a supported URL template, then the stored template, the effective Site default, and the global default. Returning to Current clears a retained Express choice when a supported template is absent from the URL.",
+      "source": "src/config/template/resolveTemplate.ts"
+    },
+    {
+      "id": "home-start-and-resume",
+      "name": "Start from Home",
+      "status": "confirmed",
+      "templates": ["multi", "express"],
+      "statement": "Start application begins a new draft. Continue application opens the resume flow.",
+      "steps": [
+        "Select Start application on Home.",
+        "If the effective Site enables the entry notice, display it and wait for Continue. Cancel or dismissal stays on Home with the current draft. If the notice is disabled, proceed immediately.",
+        { "reference": "reset-application-draft" },
+        "Open Membership."
+      ],
+      "source": "User Home review 2026-11-11; src/pages/Home.tsx"
+    },
+    {
+      "id": "home-single-page-entry",
+      "name": "Open the embedded Single-page application",
+      "status": "confirmed",
+      "templates": ["single"],
+      "statement": "Single-page Home hosts the application inline.",
+      "steps": [
+        { "reference": "form-single-page-layout" },
+        "Open Home to use the embedded form, which ordinarily opens at Membership. Opening Home keeps the current draft.",
+        "If the Site offers View notice, select it to display the entry notice. Continue, Cancel or dismissal closes the notice and keeps the form and draft in place."
+      ],
+      "source": "src/pages/Home.tsx; src/app/SinglePageApplication.tsx"
+    },
+    {
+      "id": "form-next-transition",
+      "name": "Transition between application form pages",
+      "status": "confirmed",
+      "statement": "Next uses the same validation, save and continuation order for Multi-page, Single-page and Express. A form may supply its own submit action, confirmation or destination.",
+      "replaces": ["form-next-intermediate-step", "form-next-action-state", "rule-application-flow-intermediate-step-next-interception"],
+      "steps": [
+        "Submit with the available Next action or the page’s own submit control. Honor its visibility and disabled conditions, including Membership’s inline attestation stop. Disable repeat submissions while processing.",
+        { "reference": "form-submit-validation" },
+        { "reference": "form-transition-loading" },
+        { "reference": "form-next-save" },
+        "Apply accepted answers to the current draft and any page completion state. If the page requires confirmation, wait on the current form. Continue uses the accepted answers from that submission. Cancel ends that attempt to advance.",
+        { "reference": "coverage-dependent-only-confirmation" },
+        { "reference": "profile-advisor-handoff" },
+        { "reference": "form-navigation-destination" },
+        "Open the destination route in Multi-page and Express, or advance the embedded section in Single-page.",
+        { "reference": "recovery-transient-notifications" }
+      ],
+      "source": "User form transition review December 16, 2026; src/app/RoutePage.tsx; src/app/formPageTransition.ts; src/components/layout/AppBody.tsx; src/components/layout/SinglePageSections.tsx; src/app/RoutePage.navigation.test.tsx"
+    },
+    {
+      "id": "form-back-transition",
+      "name": "Go back from an application form",
+      "status": "confirmed",
+      "statement": "The form’s Back action returns to the preceding participating step. Hide the Back control when there is no previous participating step or after Review has been submitted and the applicant is on a later page.",
+      "replaces": ["rule-progress-navigation-post-review-back-disabled", "rule-progress-navigation-back-button-hidden-with-no-previous-page"],
+      "steps": [
+        "Select Back while the form is idle and a previous participating page is available.",
+        { "reference": "form-navigation-destination" },
+        { "reference": "form-local-draft" },
+        { "reference": "form-transition-loading" },
+        "Open the preceding route in Multi-page and Express. In Single-page, reopen the embedded section and apply its edit and completion state."
+      ],
+      "source": "src/app/RoutePage.tsx; src/config/formFlow.ts; src/components/layout/SinglePageSections.tsx; src/app/RoutePage.navigation.test.tsx; src/app/RoutePage.persistence.test.tsx"
+    },
+    {
+      "id": "form-browser-back",
+      "name": "Use browser Back during an application",
+      "status": "confirmed",
+      "statement": "Browser Back follows browser history. Single-page section transitions occur within the current route.",
+      "steps": [
+        "Select browser Back to open the preceding history entry.",
+        "Between routed application forms in Multi-page and Express, show the shared page skeleton while loading that history entry.",
+        "When the form unmounts, apply the local draft rule to outstanding form values."
+      ],
+      "source": "src/app/router.tsx; src/app/RoutePage.tsx; src/app/RoutePage.navigation.test.tsx; src/components/layout/SinglePageSections.tsx"
+    },
+    {
+      "id": "home-entry-notice",
+      "name": "Show the selected entry notice before Start",
+      "status": "confirmed",
+      "statement": "The Home entry notice uses the effective Site’s home-landing-notice setting and selected title and text. The Start from Home and Single-page Home paths define when the notice appears and what its actions do.",
+      "source": "src/pages/Home.tsx; requirements/parked/home.json; current optional notice behavior"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "fields": {
+    "membership": {
+      "configuration": "yes-no",
+      "label": {
+        "self": "Are you a member of the American Academy of Family Physicians?",
+        "spouse": "Is your spouse also a member of the American Academy of Family Physicians?"
+      }
+    },
+    "member-id": {
+      "required": true
+    },
+    "coverage-categories": {
+      "options": [
+        "LI",
+        "DI",
+        "OO"
+      ]
+    },
+    "average-monthly-income": {
+      "required": false
+    }
+  }
+}

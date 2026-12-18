@@ -1,0 +1,91 @@
+{
+  "workflows": [
+    {
+      "id": "profile-details-path",
+      "name": "Collect and validate Profile",
+      "status": "confirmed",
+      "statement": "Profile uses the same decisions in Multi-page, Single-page and Express when the page participates.",
+      "steps": [
+        { "reference": "profile-applicant-participation" },
+        { "reference": "profile-underwriting-field-variants" },
+        { "reference": "profile-ssn-requiredness" },
+        { "reference": "profile-physician-information" },
+        { "reference": "profile-other-coverage-applicability" },
+        { "reference": "profile-other-coverage-followups" },
+        { "reference": "profile-life-replacement-notice" },
+        { "reference": "profile-financial-questionnaire-applicability" },
+        { "reference": "profile-self-employment-followups" },
+        { "reference": "profile-financial-calculations" },
+        { "reference": "form-submit-validation" },
+        { "reference": "profile-disability-records" },
+        { "reference": "form-next-save" },
+        { "reference": "profile-advisor-handoff" }
+      ],
+      "source": "src/pages/Profile.tsx; src/components/profile/ProfileSections.tsx; src/domain/profileValidation.ts; src/app/RoutePage.tsx"
+    },
+    {
+      "id": "contact-details-path",
+      "name": "Collect and validate Contact",
+      "status": "confirmed",
+      "statement": "Contact uses the same owner, address and applicant rules in Multi-page, Single-page and Express.",
+      "steps": [
+        { "reference": "contact-location-carry-forward" },
+        { "reference": "contact-owner-address" },
+        { "reference": "contact-business-participation" },
+        { "reference": "contact-same-as-home" },
+        { "reference": "contact-spouse-participation" },
+        { "reference": "contact-storage-and-validation" },
+        { "reference": "form-submit-validation" },
+        { "reference": "form-next-save" },
+        "Continue to the next applicable step through the shared form transition."
+      ],
+      "source": "src/pages/Contact.tsx; src/components/contact/BusinessInformation.tsx; src/app/sections/ConfiguredContactSections.tsx; src/app/RoutePage.tsx"
+    },
+    {
+      "id": "beneficiary-intake-path",
+      "name": "Collect Beneficiary during intake",
+      "status": "confirmed",
+      "templates": ["multi", "single"],
+      "statement": "In Multi-page and Single-page, resolve Beneficiary between Coverage and Contact. Its mode and the active elections determine whether the step opens.",
+      "steps": [
+        { "reference": "beneficiary-applicable-applicants-products" },
+        { "reference": "beneficiary-optional-page-opt-in" },
+        { "reference": "beneficiary-records-path" },
+        { "reference": "beneficiary-submit-checks" },
+        { "reference": "form-next-save" },
+        "Continue to Contact when it participates in the resolved application order."
+      ],
+      "source": "src/config/flowGates.ts; src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts; src/app/RoutePage.tsx"
+    },
+    {
+      "id": "beneficiary-records-path",
+      "name": "Add, edit or copy beneficiary records",
+      "status": "confirmed",
+      "statement": "Use separate product and adult records and the same record rules wherever the Beneficiary form participates.",
+      "steps": [
+        { "reference": "beneficiary-add-edit-remove-modal" },
+        { "reference": "beneficiary-primary-contingent-designation" },
+        { "reference": "beneficiary-individual-vs-trust" },
+        { "reference": "beneficiary-maximum-beneficiaries" },
+        { "reference": "beneficiary-individual-allocation" },
+        { "reference": "beneficiary-apply-to-other-coverages" }
+      ],
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts; requirements/global/express.json"
+    },
+    {
+      "id": "beneficiary-submit-checks",
+      "name": "Validate Beneficiary on Next",
+      "status": "confirmed",
+      "statement": "Apply the same checks to active Beneficiary records in intake and approved setup.",
+      "steps": [
+        { "reference": "form-submit-validation" },
+        "Require records for each participating product and adult. Check the type, designation and fields of each saved record.",
+        { "reference": "beneficiary-required-beneficiary-per-applicable-product" },
+        { "reference": "beneficiary-maximum-beneficiaries" },
+        { "reference": "beneficiary-individual-vs-trust" },
+        { "reference": "beneficiary-individual-allocation" }
+      ],
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts; src/dev/preview/ApprovedApplicantPreview.tsx"
+    }
+  ]
+}

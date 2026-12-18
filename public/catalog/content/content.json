@@ -1,0 +1,568 @@
+{
+  "contentEntries": [],
+  "contentValues": [
+    {
+      "id": "site:abe.home.hero.title",
+      "key": "site:abe.home.hero.title",
+      "scope": "site",
+      "siteKey": "abe",
+      "contentKey": "home.hero.title",
+      "value": "High quality insurance and exclusive rates for members",
+      "position": 0,
+      "displayId": 50630935296488,
+      "providedBy": null,
+      "sourceReference": "prototype:contentValues/site:abe.home.hero.title",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "site:ama.home.hero.description",
+      "key": "site:ama.home.hero.description",
+      "scope": "site",
+      "siteKey": "ama",
+      "contentKey": "home.hero.description",
+      "value": "Coverage designed exclusively for American Medical Association members. Get started today!",
+      "position": 0,
+      "displayId": 37302933452911,
+      "providedBy": null,
+      "sourceReference": "prototype:contentValues/site:ama.home.hero.description",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "site:ama.home.clientSection.tagline",
+      "key": "site:ama.home.clientSection.tagline",
+      "scope": "site",
+      "siteKey": "ama",
+      "contentKey": "home.clientSection.tagline",
+      "value": "Helping physicians protect what matters most",
+      "position": 1,
+      "displayId": 25645518763447,
+      "providedBy": null,
+      "sourceReference": "prototype:contentValues/site:ama.home.clientSection.tagline",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "site:ama.home.clientSection.paragraphs",
+      "key": "site:ama.home.clientSection.paragraphs",
+      "scope": "site",
+      "siteKey": "ama",
+      "contentKey": "home.clientSection.paragraphs",
+      "value": [
+        "For more than 50 years, AMA-sponsored insurance has helped protect physicians and their families.",
+        "As a subsidiary of the American Medical Association, AMA Insurance uses the group buying power of more than one million physicians to offer specially negotiated rates and tailored benefits from top insurance companies."
+      ],
+      "position": 2,
+      "displayId": 50963112797704,
+      "providedBy": null,
+      "sourceReference": "prototype:contentValues/site:ama.home.clientSection.paragraphs",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "site:avma.pages.membership.infoNote",
+      "key": "site:avma.pages.membership.infoNote",
+      "scope": "site",
+      "siteKey": "avma",
+      "contentKey": "pages.membership.infoNote",
+      "value": "SAVMA members and graduating SAVMA members should visit http://avmalife.org/Students.",
+      "position": 0,
+      "displayId": 78050183601454,
+      "providedBy": null,
+      "sourceReference": "prototype:contentValues/site:avma.pages.membership.infoNote",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "site:csea.pages.membership.infoNote",
+      "key": "site:csea.pages.membership.infoNote",
+      "scope": "site",
+      "siteKey": "csea",
+      "contentKey": "pages.membership.infoNote",
+      "value": "This program is available exclusively to CSEA members. c/o Pearl Insurance, 13 Airline Drive, Albany, NY 12205.",
+      "position": 0,
+      "displayId": 172644293388211,
+      "providedBy": null,
+      "sourceReference": "prototype:contentValues/site:csea.pages.membership.infoNote",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "site:waepa.home.hero.title",
+      "key": "site:waepa.home.hero.title",
+      "scope": "site",
+      "siteKey": "waepa",
+      "contentKey": "home.hero.title",
+      "value": "Safeguard your family's future.",
+      "position": 0,
+      "displayId": 52019063960166,
+      "providedBy": null,
+      "sourceReference": "prototype:contentValues/site:waepa.home.hero.title",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "site:waepa.home.hero.description",
+      "key": "site:waepa.home.hero.description",
+      "scope": "site",
+      "siteKey": "waepa",
+      "contentKey": "home.hero.description",
+      "value": "Group Term Life and Group Short Term Disability Insurance, available exclusively to Civilian Federal Employees. Start your application today.",
+      "position": 1,
+      "displayId": 260597067701882,
+      "providedBy": null,
+      "sourceReference": "prototype:contentValues/site:waepa.home.hero.description",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "site:waepa.pages.membership.infoNote",
+      "key": "site:waepa.pages.membership.infoNote",
+      "scope": "site",
+      "siteKey": "waepa",
+      "contentKey": "pages.membership.infoNote",
+      "value": "",
+      "position": 2,
+      "displayId": 18043138781313,
+      "providedBy": null,
+      "sourceReference": "prototype:contentValues/site:waepa.pages.membership.infoNote",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "site:waepa-gi.pages.membership.infoNote",
+      "key": "site:waepa-gi.pages.membership.infoNote",
+      "scope": "site",
+      "siteKey": "waepa-gi",
+      "contentKey": "pages.membership.infoNote",
+      "value": "Applying for coverage will make you a new member if you are not currently a WAEPA member.",
+      "position": 0,
+      "displayId": 29661418324708,
+      "providedBy": null,
+      "sourceReference": "prototype:contentValues/site:waepa-gi.pages.membership.infoNote",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "site:isitrust.pages.eligibility.sectionNotes.spouseSection",
+      "key": "site:isitrust.pages.eligibility.sectionNotes.spouseSection",
+      "displayId": 105831549203503,
+      "providedBy": null,
+      "sourceReference": "Attestation Online and PDF!C86; source-backed adoption October 21, 2026",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "isitrust",
+      "contentKey": "pages.eligibility.sectionNotes.spouseSection",
+      "value": "If your Spouse is also a member of a participating association, they may apply as a Spouse or Member but not both.",
+      "hostingAssociationKey": null
+    }
+  ],
+  "documentDefinitions": [
+    {
+      "id": "mcr.electronic-consent.standard",
+      "key": "mcr.electronic-consent.standard",
+      "displayId": 200360894057936,
+      "providedBy": null,
+      "sourceReference": "ElectrConsent!A2:A69",
+      "position": 7,
+      "definition": {
+        "contentKey": "mcr.electronic-consent.standard",
+        "productKey": null,
+        "source": "ElectrConsent!A2:A69"
+      }
+    }
+  ],
+  "siteDocuments": [
+    {
+      "id": "demo.footer.termsOfUseContent",
+      "key": "demo.footer.termsOfUseContent",
+      "siteKey": "demo",
+      "documentKey": "footer.termsOfUseContent",
+      "position": 0,
+      "displayId": 43034523724674,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/demo.footer.termsOfUseContent"
+    },
+    {
+      "id": "demo.footer.privacyNoticeContent",
+      "key": "demo.footer.privacyNoticeContent",
+      "siteKey": "demo",
+      "documentKey": "footer.privacyNoticeContent",
+      "position": 1,
+      "displayId": 268187322612973,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/demo.footer.privacyNoticeContent"
+    },
+    {
+      "id": "demo.product.li-term.brochure",
+      "key": "demo.product.li-term.brochure",
+      "siteKey": "demo",
+      "documentKey": "product.li-term.brochure",
+      "position": 2,
+      "displayId": 125314188299356,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/demo.product.li-term.brochure"
+    },
+    {
+      "id": "demo.product.li-10yr.brochure",
+      "key": "demo.product.li-10yr.brochure",
+      "siteKey": "demo",
+      "documentKey": "product.li-10yr.brochure",
+      "position": 3,
+      "displayId": 3201474098920,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/demo.product.li-10yr.brochure"
+    },
+    {
+      "id": "demo.product.li-20yr.brochure",
+      "key": "demo.product.li-20yr.brochure",
+      "siteKey": "demo",
+      "documentKey": "product.li-20yr.brochure",
+      "position": 4,
+      "displayId": 46131133372081,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/demo.product.li-20yr.brochure"
+    },
+    {
+      "id": "demo.product.li-add.brochure",
+      "key": "demo.product.li-add.brochure",
+      "siteKey": "demo",
+      "documentKey": "product.li-add.brochure",
+      "position": 5,
+      "displayId": 103514839776887,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/demo.product.li-add.brochure"
+    },
+    {
+      "id": "demo.product.di-ltd.brochure",
+      "key": "demo.product.di-ltd.brochure",
+      "siteKey": "demo",
+      "documentKey": "product.di-ltd.brochure",
+      "position": 6,
+      "displayId": 67761096770410,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/demo.product.di-ltd.brochure"
+    },
+    {
+      "id": "abe.footer.termsOfUseContent",
+      "key": "abe.footer.termsOfUseContent",
+      "siteKey": "abe",
+      "documentKey": "footer.termsOfUseContent",
+      "position": 0,
+      "displayId": 227049243968501,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/abe.footer.termsOfUseContent"
+    },
+    {
+      "id": "abe.footer.privacyNoticeContent",
+      "key": "abe.footer.privacyNoticeContent",
+      "siteKey": "abe",
+      "documentKey": "footer.privacyNoticeContent",
+      "position": 1,
+      "displayId": 29982717468012,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/abe.footer.privacyNoticeContent"
+    },
+    {
+      "id": "abe.product.li-term.brochure",
+      "key": "abe.product.li-term.brochure",
+      "siteKey": "abe",
+      "documentKey": "product.li-term.brochure",
+      "position": 2,
+      "displayId": 149475294191047,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/abe.product.li-term.brochure"
+    },
+    {
+      "id": "abe.product.li-10yr.brochure",
+      "key": "abe.product.li-10yr.brochure",
+      "siteKey": "abe",
+      "documentKey": "product.li-10yr.brochure",
+      "position": 3,
+      "displayId": 223940112909479,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/abe.product.li-10yr.brochure"
+    },
+    {
+      "id": "abe.product.li-20yr.brochure",
+      "key": "abe.product.li-20yr.brochure",
+      "siteKey": "abe",
+      "documentKey": "product.li-20yr.brochure",
+      "position": 4,
+      "displayId": 60600301352282,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/abe.product.li-20yr.brochure"
+    },
+    {
+      "id": "abe.product.li-add.brochure",
+      "key": "abe.product.li-add.brochure",
+      "siteKey": "abe",
+      "documentKey": "product.li-add.brochure",
+      "position": 5,
+      "displayId": 87884981943006,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/abe.product.li-add.brochure"
+    },
+    {
+      "id": "abe.product.di-ltd.brochure",
+      "key": "abe.product.di-ltd.brochure",
+      "siteKey": "abe",
+      "documentKey": "product.di-ltd.brochure",
+      "position": 6,
+      "displayId": 217184592179667,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/abe.product.di-ltd.brochure"
+    },
+    {
+      "id": "avma.footer.termsOfUseContent",
+      "key": "avma.footer.termsOfUseContent",
+      "siteKey": "avma",
+      "documentKey": "footer.termsOfUseContent",
+      "position": 0,
+      "displayId": 104942657417384,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/avma.footer.termsOfUseContent"
+    },
+    {
+      "id": "avma.footer.privacyNoticeContent",
+      "key": "avma.footer.privacyNoticeContent",
+      "siteKey": "avma",
+      "documentKey": "footer.privacyNoticeContent",
+      "position": 1,
+      "displayId": 94522709523635,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/avma.footer.privacyNoticeContent"
+    },
+    {
+      "id": "avma.product.li-10yr.brochure",
+      "key": "avma.product.li-10yr.brochure",
+      "siteKey": "avma",
+      "documentKey": "product.li-10yr.brochure",
+      "position": 3,
+      "displayId": 219702994939058,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/avma.product.li-10yr.brochure"
+    },
+    {
+      "id": "avma.product.li-20yr.brochure",
+      "key": "avma.product.li-20yr.brochure",
+      "siteKey": "avma",
+      "documentKey": "product.li-20yr.brochure",
+      "position": 4,
+      "displayId": 23854997092159,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/avma.product.li-20yr.brochure"
+    },
+    {
+      "id": "avma.product.li-add.brochure",
+      "key": "avma.product.li-add.brochure",
+      "siteKey": "avma",
+      "documentKey": "product.li-add.brochure",
+      "position": 5,
+      "displayId": 139821498622801,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/avma.product.li-add.brochure"
+    },
+    {
+      "id": "avma.product.di-ltd.brochure",
+      "key": "avma.product.di-ltd.brochure",
+      "siteKey": "avma",
+      "documentKey": "product.di-ltd.brochure",
+      "position": 6,
+      "displayId": 279657032449788,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/avma.product.di-ltd.brochure"
+    },
+    {
+      "id": "csea.footer.termsOfUseContent",
+      "key": "csea.footer.termsOfUseContent",
+      "siteKey": "csea",
+      "documentKey": "footer.termsOfUseContent",
+      "position": 0,
+      "displayId": 218364231678499,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/csea.footer.termsOfUseContent"
+    },
+    {
+      "id": "csea.footer.privacyNoticeContent",
+      "key": "csea.footer.privacyNoticeContent",
+      "siteKey": "csea",
+      "documentKey": "footer.privacyNoticeContent",
+      "position": 1,
+      "displayId": 250335755038522,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/csea.footer.privacyNoticeContent"
+    },
+    {
+      "id": "csea.product.li-term.brochure",
+      "key": "csea.product.li-term.brochure",
+      "siteKey": "csea",
+      "documentKey": "product.li-term.brochure",
+      "position": 2,
+      "displayId": 159629801959033,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/csea.product.li-term.brochure"
+    },
+    {
+      "id": "csea.product.li-10yr.brochure",
+      "key": "csea.product.li-10yr.brochure",
+      "siteKey": "csea",
+      "documentKey": "product.li-10yr.brochure",
+      "position": 3,
+      "displayId": 86166129379393,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/csea.product.li-10yr.brochure"
+    },
+    {
+      "id": "csea.product.li-20yr.brochure",
+      "key": "csea.product.li-20yr.brochure",
+      "siteKey": "csea",
+      "documentKey": "product.li-20yr.brochure",
+      "position": 4,
+      "displayId": 226778746782584,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/csea.product.li-20yr.brochure"
+    },
+    {
+      "id": "csea.product.li-add.brochure",
+      "key": "csea.product.li-add.brochure",
+      "siteKey": "csea",
+      "documentKey": "product.li-add.brochure",
+      "position": 5,
+      "displayId": 189158398505048,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/csea.product.li-add.brochure"
+    },
+    {
+      "id": "csea.product.di-ltd.brochure",
+      "key": "csea.product.di-ltd.brochure",
+      "siteKey": "csea",
+      "documentKey": "product.di-ltd.brochure",
+      "position": 6,
+      "displayId": 164683379144997,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/csea.product.di-ltd.brochure"
+    },
+    {
+      "id": "nso.footer.termsOfUseContent",
+      "key": "nso.footer.termsOfUseContent",
+      "siteKey": "nso",
+      "documentKey": "footer.termsOfUseContent",
+      "position": 0,
+      "displayId": 206243005680815,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/nso.footer.termsOfUseContent"
+    },
+    {
+      "id": "nso.footer.privacyNoticeContent",
+      "key": "nso.footer.privacyNoticeContent",
+      "siteKey": "nso",
+      "documentKey": "footer.privacyNoticeContent",
+      "position": 1,
+      "displayId": 70603820299406,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/nso.footer.privacyNoticeContent"
+    },
+    {
+      "id": "nso.product.li-term.brochure",
+      "key": "nso.product.li-term.brochure",
+      "siteKey": "nso",
+      "documentKey": "product.li-term.brochure",
+      "position": 2,
+      "displayId": 247299449609613,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/nso.product.li-term.brochure"
+    },
+    {
+      "id": "nso.product.li-10yr.brochure",
+      "key": "nso.product.li-10yr.brochure",
+      "siteKey": "nso",
+      "documentKey": "product.li-10yr.brochure",
+      "position": 3,
+      "displayId": 153619659962893,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/nso.product.li-10yr.brochure"
+    },
+    {
+      "id": "nso.product.li-20yr.brochure",
+      "key": "nso.product.li-20yr.brochure",
+      "siteKey": "nso",
+      "documentKey": "product.li-20yr.brochure",
+      "position": 4,
+      "displayId": 238030721928788,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/nso.product.li-20yr.brochure"
+    },
+    {
+      "id": "nso.product.li-add.brochure",
+      "key": "nso.product.li-add.brochure",
+      "siteKey": "nso",
+      "documentKey": "product.li-add.brochure",
+      "position": 5,
+      "displayId": 176176119543644,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/nso.product.li-add.brochure"
+    },
+    {
+      "id": "nso.product.di-ltd.brochure",
+      "key": "nso.product.di-ltd.brochure",
+      "siteKey": "nso",
+      "documentKey": "product.di-ltd.brochure",
+      "position": 6,
+      "displayId": 47886096299441,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/nso.product.di-ltd.brochure"
+    },
+    {
+      "id": "isitrust.footer.termsOfUseContent",
+      "key": "isitrust.footer.termsOfUseContent",
+      "siteKey": "isitrust",
+      "documentKey": "footer.termsOfUseContent",
+      "position": 0,
+      "displayId": 229961728755794,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/isitrust.footer.termsOfUseContent"
+    },
+    {
+      "id": "isitrust.footer.privacyNoticeContent",
+      "key": "isitrust.footer.privacyNoticeContent",
+      "siteKey": "isitrust",
+      "documentKey": "footer.privacyNoticeContent",
+      "position": 1,
+      "displayId": 263507224195613,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/isitrust.footer.privacyNoticeContent"
+    },
+    {
+      "id": "isitrust.product.li-10yr.brochure",
+      "key": "isitrust.product.li-10yr.brochure",
+      "siteKey": "isitrust",
+      "documentKey": "product.li-10yr.brochure",
+      "position": 3,
+      "displayId": 7241556453816,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/isitrust.product.li-10yr.brochure"
+    },
+    {
+      "id": "isitrust.product.li-20yr.brochure",
+      "key": "isitrust.product.li-20yr.brochure",
+      "siteKey": "isitrust",
+      "documentKey": "product.li-20yr.brochure",
+      "position": 4,
+      "displayId": 138916530346881,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/isitrust.product.li-20yr.brochure"
+    },
+    {
+      "id": "isitrust.product.li-add.brochure",
+      "key": "isitrust.product.li-add.brochure",
+      "siteKey": "isitrust",
+      "documentKey": "product.li-add.brochure",
+      "position": 5,
+      "displayId": 22432553375143,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/isitrust.product.li-add.brochure"
+    },
+    {
+      "id": "isitrust.product.di-ltd.brochure",
+      "key": "isitrust.product.di-ltd.brochure",
+      "siteKey": "isitrust",
+      "documentKey": "product.di-ltd.brochure",
+      "position": 6,
+      "displayId": 31593766861690,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/isitrust.product.di-ltd.brochure"
+    }
+  ]
+}

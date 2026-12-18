@@ -1,0 +1,32 @@
+{
+  "component": "docusign",
+  "pages": [
+    "docusign"
+  ],
+  "rules": [
+    "docusign-shared-handoff",
+    "docusign-shared-document-content",
+    "signing-evidence-integrity",
+    "docusign-required-signers",
+    "docusign-completion-submits",
+    "advisor-recovery-identity",
+    "advisor-access-stages",
+    "resume-signing-and-submission"
+  ],
+  "workflows": [
+    "external-provider-handoff",
+    "sign-and-submit-path"
+  ],
+  "validations": [
+    {
+      "validation": "docusign-start-workflow",
+      "trigger": "open-signing",
+      "scope": "page"
+    },
+    {
+      "validation": "docusign-complete-workflow",
+      "trigger": "complete-signing",
+      "scope": "page"
+    }
+  ]
+}

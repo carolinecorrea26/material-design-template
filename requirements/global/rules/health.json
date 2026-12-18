@@ -1,0 +1,101 @@
+{
+  "rules": [
+    {
+      "id": "health-tele-questionnaire",
+      "name": "Resolve TELE questions for each participating applicant",
+      "status": "confirmed",
+      "statement": "TELE hosts Life, Disability and Critical Illness (CI) questions and their configured combinations. Use the global TELE set when no questionnaire is assigned, except that an active CI election requires an assigned source questionnaire. CI uses the TELE page. Group corresponding questions from the member and spouse when both participate.",
+      "uses": ["health-questionnaire-selection", "health-answer-and-details"],
+      "source": "requirements/parked/health-tele.json; src/domain/configuredHealthQuestionnaire.ts; src/config/healthFollowUps.ts",
+      "replaces": [
+        "health-life-questionnaire",
+        "health-ci-questionnaire",
+        "rule-application-flow-health-ci-routing"
+      ]
+    },
+    {
+      "id": "health-si-questionnaire",
+      "name": "Collect Simplified Issue answers and active details",
+      "status": "confirmed",
+      "statement": "Simplified Issue has five standard questions. Their follow-ups use the shared condition-details collection for onset, condition or treatment, and physician or facility information.",
+      "uses": ["health-participation-and-storage", "health-answer-and-details"],
+      "source": "requirements/parked/health-si.json; src/config/flowGates.ts; src/config/healthFollowUps.ts"
+    },
+    {
+      "id": "health-di-questionnaire",
+      "name": "Resolve Disability supplemental questions and details",
+      "status": "confirmed",
+      "statement": "DI SUPP needs an explicit product or portfolio route. Use the assigned questionnaire when it matches. The global set has seven questions covering assistance, falls or diagnoses, condition details, and general text.",
+      "uses": ["health-participation-and-storage", "health-questionnaire-selection", "health-answer-and-details"],
+      "source": "requirements/parked/health-di-supp.json; src/domain/configuredHealthQuestionnaire.ts; src/config/healthFollowUps.ts",
+      "replaces": [
+        "rule-application-flow-health-di-supp-routing"
+      ]
+    },
+    {
+      "id": "health-cir-questionnaire",
+      "name": "Render the assigned questionnaire for the selected CIR rider",
+      "status": "confirmed",
+      "statement": "CIR requires an available Site page, an active adult rider election and the effective rider questionnaire. The assigned questionnaire defines the order, activities, dwelling follow-ups and required fields.",
+      "uses": ["health-participation-and-storage", "health-questionnaire-selection"],
+      "source": "requirements/parked/health-cir.json; src/config/flowGates.ts; src/domain/configuredHealthQuestionnaire.ts",
+      "replaces": ["rule-application-flow-health-qd-cir-routing"]
+    },
+    {
+      "id": "health-participation-and-storage",
+      "name": "Resolve Health participation for each adult",
+      "status": "confirmed",
+      "statement": "Start with current member and spouse elections, the Site's page availability, and each product's effective route. Apply portfolio or rider routes for the same adult. A matching combined TELE questionnaire can suppress SI, QD or DI SUPP for that adult. A page participates when any adult still needs it. Children never create adult Health answers.",
+      "uses": ["applicant-active-participation", "underwriting-processing-pathway"],
+      "source": "User Health configuration decision November 16, 2026; src/config/flowGates.ts; src/domain/portfolioHealthParticipation.ts"
+    },
+    {
+      "id": "underwriting-processing-pathway",
+      "name": "Resolve the underwriting pathway for each election",
+      "status": "confirmed",
+      "statement": "For a standalone rider election, use the effective rider-only policy. For other elections, apply the configured QuickDecision policy when there is no applicant-specific pathway override. Otherwise resolve eligible Association-specific bands, then the applicable age, amount and class bands, and apply any configured rider limits to a matching band. With no applicable band definitions, use the applicant or product default. Incomplete facts and unresolved bands require the appropriate inputs or policy before selecting a pathway. This step determines processing and the initial Health route.",
+      "uses": ["applicant-active-participation"],
+      "source": "src/domain/coverageJourneyUnderwriting.ts; src/domain/quickDecisionPolicy.ts; src/domain/coverageRuntime.ts"
+    },
+    {
+      "id": "health-questionnaire-selection",
+      "name": "Resolve the applicable questionnaire and question order",
+      "status": "confirmed",
+      "statement": "Resolve one matching assigned questionnaire and product combination for each adult. Use the effective Site and active Association, product or rider election and processing combination. Within that variant, apply jurisdiction, gender and earlier-answer conditions in the authored question order. Use a page's global questions only where that page allows a default.",
+      "source": "src/domain/configuredHealthQuestionnaire.ts; src/config/healthFollowUps.ts"
+    },
+    {
+      "id": "health-answer-and-details",
+      "name": "Collect each adult's active answers and follow-up details",
+      "status": "confirmed",
+      "statement": "Use separate answer keys and detail records for each adult. Show only the fields and details activated by the effective questionnaire and the current answers. Repeatable details use the shared record editor. Hidden drafts stay available if their fields participate again. Use the shared applicant headings and omit Health page-help chips.",
+      "uses": ["applicant-section-headings", "repeating-entry-list"],
+      "source": "src/app/sections/ConfiguredHealthPage.tsx; src/app/sections/ConfiguredHealthQuestions.tsx; src/components/forms/HealthQuestionList.tsx",
+      "replaces": ["rule-health-applicant-health-sections", "rule-health-yes-no-with-inline-dynamiclist"]
+    },
+    {
+      "id": "health-active-question-validation",
+      "name": "Validate active answers and saved follow-up records",
+      "status": "confirmed",
+      "statement": "Resolve and check each participating adult's assigned questionnaire first. An unresolved assignment blocks Next. A CI election needs an assigned TELE questionnaire. The CIR route requires an assigned rider questionnaire. Where a default question set participates, validate required answers, active detail records, effective fields and the default collection limits. Use the same checks for restored answers and skip drafts that no longer participate.",
+      "uses": ["form-submit-validation", "health-questionnaire-selection"],
+      "source": "src/config/healthFollowUps.ts; src/domain/configuredHealthQuestionnaire.ts; src/domain/healthQuestionnaire.ts; src/app/RoutePage.tsx"
+    },
+    {
+      "id": "health-external-qd-boundary",
+      "name": "Keep provider-owned Health questionnaires separate from portal answers",
+      "status": "confirmed",
+      "statement": "QuickDecision℠ owns its external questionnaire, state variations and validation. Live outcomes require verified provider results. Review statements follow the separate product-based underwriting flag.",
+      "uses": ["review-jurisdiction-and-consent"],
+      "source": "User external handoff request November 10, 2026; confirmed Review policy CHG-061; Master Client Requirements v78, SUP DI Health questions!A19:F19; requirements/parked/sites/asce/coverage-policies.json; requirements/parked/sites/asce/prototype-handoffs.json"
+    },
+    {
+      "id": "health-prototype-qd-outcome",
+      "name": "Record the simulated QuickDecision outcome at the routed Health step",
+      "status": "confirmed",
+      "statement": "Record the configured simulated QuickDecision result on completion of the page to which that election was routed. This can be the shared TELE page for a combined questionnaire. Receipt applies its separate result checks.",
+      "uses": ["receipt-result-integrity"],
+      "source": "src/domain/prototypeQdOutcomes.ts; src/app/RoutePage.tsx; src/utils/coverageDecisions.ts"
+    }
+  ]
+}

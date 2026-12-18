@@ -1,0 +1,60 @@
+{
+  "component": "payment",
+  "pages": [
+    "payment"
+  ],
+  "rules": [
+    "payment-product-participation",
+    "payment-effective-product-elections",
+    "payment-defaults-and-sharing",
+    "payment-configurable-notes",
+    "payment-active-storage",
+    "payment-collection-service-boundary",
+    "payment-active-validation"
+  ],
+  "workflows": [
+    "payment-intake-path",
+    "payment-entry-and-validation"
+  ],
+  "validations": [
+    {
+      "validation": "field-definition-checks",
+      "trigger": "next",
+      "scope": "visible-fields"
+    },
+    {
+      "validation": "payment-products-required",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "payment-shared-method",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "payment-shared-frequency",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "payment-all-products",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "payment-available-choices",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "payment-policy-choices",
+      "trigger": "next",
+      "scope": "page"
+    }
+  ],
+  "configurations": [
+    "payment-share-method",
+    "payment-share-frequency"
+  ]
+}

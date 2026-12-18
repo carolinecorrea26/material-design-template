@@ -1,0 +1,248 @@
+{
+  "site": "aafpins",
+  "records": {
+    "siteEnvironmentLinks": [
+      {
+        "id": "aafpins-preview",
+        "key": "aafpins-preview",
+        "siteKey": "{{site}}",
+        "environment": "uat-sandbox",
+        "linkType": "launch",
+        "label": "AAFP UAT Sandbox",
+        "url": "https://site2ux2preview.nylinsure2.com/",
+        "active": true,
+        "position": 0,
+        "sourceReference": "User request, December 15, 2026"
+      },
+      {
+        "id": "aafpins-uat",
+        "key": "aafpins-uat",
+        "siteKey": "{{site}}",
+        "environment": "test",
+        "linkType": "launch",
+        "label": "AAFP UAT",
+        "url": "https://aafpinspreview.nylinsure2.com",
+        "active": true,
+        "position": 1,
+        "sourceReference": "User request, December 15, 2026"
+      },
+      {
+        "id": "aafpins-pre-production",
+        "key": "aafpins-pre-production",
+        "siteKey": "{{site}}",
+        "environment": "pre-production",
+        "linkType": "launch",
+        "label": "AAFP pre-production",
+        "url": "https://aafpins.nylinsure2.com",
+        "active": true,
+        "position": 2,
+        "sourceReference": "User request, December 15, 2026"
+      },
+      {
+        "id": "aafpins-production",
+        "key": "aafpins-production",
+        "siteKey": "{{site}}",
+        "environment": "production",
+        "linkType": "launch",
+        "label": "AAFP production",
+        "url": "https://aafpins.nylinsure.com",
+        "active": true,
+        "position": 3,
+        "sourceReference": "User request, December 15, 2026"
+      }
+    ],
+    "sites": [
+      {
+        "id": "aafpins",
+        "key": "aafpins",
+        "sourceReference": "User request, December 11, 2026; URLs!D3",
+        "hostingAssociationId": "mcr.client.aafp",
+        "name": "American Academy of Family Physicians",
+        "displayName": "AAFP Insurance",
+        "status": "active",
+        "migrationStage": "QA",
+        "environment": "demo",
+        "templateType": "multi",
+        "legacyClientId": "aafpins",
+        "deletedAt": null,
+        "createdAt": "2026-12-11T00:00:00.000Z",
+        "updatedAt": "2026-12-11T00:00:00.000Z"
+      }
+    ],
+    "siteAssociations": [
+      {
+        "id": "{{site}}--mcr.association.aafp.2",
+        "key": "{{site}}--mcr.association.aafp.2",
+        "sourceReference": "Associations!A2:C2",
+        "siteKey": "{{site}}",
+        "associationKey": "mcr.association.aafp.2",
+        "enabled": true,
+        "position": 0
+      }
+    ],
+    "brandingProfiles": [
+      {
+        "id": "site:{{site}}",
+        "key": "site:{{site}}",
+        "sourceReference": "User request, December 11, 2026",
+        "siteKey": "{{site}}",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "definition": {
+          "name": "American Academy of Family Physicians",
+          "acronym": "AAFP",
+          "logo": "/client/aafpins/logo.png",
+          "logoAlt": "AAFP Insurance logo"
+        },
+        "position": 0
+      }
+    ],
+    "supportProfiles": [
+      {
+        "id": "site:{{site}}",
+        "key": "site:{{site}}",
+        "sourceReference": "Associations!D2",
+        "siteKey": "{{site}}",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "position": 0,
+        "definition": {
+          "phone": "8003258166",
+          "phoneDisplay": "(800) 325-8166",
+          "email": "insurance@aafp.org",
+          "website": "www.aafpins.com",
+          "address": {
+            "organization": "AAFP Insurance Services, Inc.",
+            "street": "11400 Tomahawk Creek Parkway, Suite 430",
+            "city": "Leawood",
+            "state": "KS",
+            "zip": "66211"
+          }
+        }
+      }
+    ],
+    "configurationValues": [
+      {
+        "id": "{{site}}.licenseInfo",
+        "key": "{{site}}.licenseInfo",
+        "sourceReference": "Associations!D2",
+        "siteKey": "{{site}}",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "configurationKey": "licenseInfo",
+        "value": [
+          "Arkansas Insurance License #246260",
+          "California Insurance License #0547426"
+        ],
+        "position": 0
+      },
+      {
+        "id": "{{site}}.applicantExperience.factSources",
+        "key": "{{site}}.applicantExperience.factSources",
+        "sourceReference": "Main!H11",
+        "siteKey": "{{site}}",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "configurationKey": "applicantExperience.factSources",
+        "value": {
+          "oo-office-overhead:member:eligibleExpenseFraction": {
+            "field": "business-expense-responsibility",
+            "divisor": 100
+          },
+          "di-ltd:member:existingMonthlyBenefit": {
+            "field": "other-monthly-disability-benefits",
+            "divisor": 1
+          }
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.applicantExperience.factMappings.applicantClass",
+        "key": "{{site}}.applicantExperience.factMappings.applicantClass",
+        "sourceReference": "Disability!B2:I4",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "applicantExperience.factMappings.applicantClass",
+        "value": {
+          "field": "disability-membership-class",
+          "values": {
+            "non-uniformed": "non-uniformed",
+            "resident": "resident",
+            "uniformed-resident": "uniformed-resident",
+            "uniformed-grade-o3": "uniformed-grade-o3",
+            "uniformed-grade-o4": "uniformed-grade-o4",
+            "uniformed-grade-o4-morb": "uniformed-grade-o4-morb"
+          }
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.coveragePolicy.questionOverrides",
+        "key": "{{site}}.coveragePolicy.questionOverrides",
+        "sourceReference": "Main!AC10; Disability!B2:I4",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "coveragePolicy.questionOverrides",
+        "value": {
+          "DI": {
+            "self": [
+              "gender",
+              "smoker",
+              "hours-worked-per-week",
+              "disability-membership-class",
+              "disability-hazardous-duty-pay",
+              "disability-hazardous-duty-details",
+              "average-monthly-income",
+              "other-monthly-disability-benefits"
+            ]
+          }
+        },
+        "position": 0
+      }
+    ],
+    "siteDocuments": [
+      {
+        "id": "{{site}}.product.li-term.brochure",
+        "key": "{{site}}.product.li-term.brochure",
+        "sourceReference": "User request, December 11, 2026",
+        "siteKey": "{{site}}",
+        "documentKey": "product.li-term.brochure",
+        "position": 0
+      },
+      {
+        "id": "{{site}}.product.li-10yr.brochure",
+        "key": "{{site}}.product.li-10yr.brochure",
+        "sourceReference": "User request, December 11, 2026",
+        "siteKey": "{{site}}",
+        "documentKey": "product.li-10yr.brochure",
+        "position": 1
+      },
+      {
+        "id": "{{site}}.product.li-20yr.brochure",
+        "key": "{{site}}.product.li-20yr.brochure",
+        "sourceReference": "User request, December 11, 2026",
+        "siteKey": "{{site}}",
+        "documentKey": "product.li-20yr.brochure",
+        "position": 2
+      },
+      {
+        "id": "{{site}}.product.di-ltd.brochure",
+        "key": "{{site}}.product.di-ltd.brochure",
+        "sourceReference": "User request, December 11, 2026",
+        "siteKey": "{{site}}",
+        "documentKey": "product.di-ltd.brochure",
+        "position": 3
+      },
+      {
+        "id": "{{site}}.product.oo-office-overhead.brochure",
+        "key": "{{site}}.product.oo-office-overhead.brochure",
+        "sourceReference": "User request, December 11, 2026",
+        "siteKey": "{{site}}",
+        "documentKey": "product.oo-office-overhead.brochure",
+        "position": 4
+      }
+    ]
+  }
+}

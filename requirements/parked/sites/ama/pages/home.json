@@ -1,0 +1,16 @@
+{
+  "page": "home",
+  "configurations": {
+    "form-template": "multi"
+  },
+  "content": {
+    "home.hero.description": "Coverage designed exclusively for American Medical Association members. Get started today!",
+    "home.client-section": {
+      "tagline": "Helping physicians protect what matters most",
+      "paragraphs": [
+        "For more than 50 years, AMA-sponsored insurance has helped protect physicians and their families.",
+        "As a subsidiary of the American Medical Association, AMA Insurance uses the group buying power of more than one million physicians to offer specially negotiated rates and tailored benefits from top insurance companies."
+      ]
+    }
+  }
+}

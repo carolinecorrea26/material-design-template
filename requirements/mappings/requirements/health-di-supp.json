@@ -1,0 +1,75 @@
+{
+  "component": "health-di-supp",
+  "pages": [
+    "health-di-supp"
+  ],
+  "rules": [
+    "health-di-questionnaire",
+    "health-participation-and-storage",
+    "underwriting-processing-pathway",
+    "health-questionnaire-selection",
+    "health-answer-and-details",
+    "health-active-question-validation"
+  ],
+  "validations": [
+    {
+      "validation": "health-questionnaire-resolution",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "health-required-answer",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "health-yes-details",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "health-details-limit",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "health-detail-record-shape",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "health-restored-field-value",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "health-restored-calendar-date",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "health-restored-month-year",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "health-detail-field-error",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "field-definition-checks",
+      "trigger": "next",
+      "scope": "visible-fields"
+    },
+    {
+      "validation": "field-definition-checks",
+      "trigger": "save-details",
+      "scope": "registered-fields"
+    }
+  ],
+  "workflows": [
+    "health-underwriting-intake",
+    "health-online-questionnaire-path"
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "flows": [
+    {
+      "id": "client:waepa.tpaVerification",
+      "key": "client:waepa.tpaVerification",
+      "definition": {
+        "id": "tpaVerification",
+        "title": "TPA Member Verification Flow",
+        "intro": "WAEPA performs membership attestation and a TPA lookup by First Name, Last Name and DOB. Neither branch runs LexisNexis or shows a coverage portfolio. New members auto-approve at submission; existing members go to the TPA admin for manual review, regardless of coverage status."
+      },
+      "position": 0,
+      "displayId": 247693024278927,
+      "providedBy": null,
+      "sourceReference": "prototype:flows/client:waepa.tpaVerification"
+    }
+  ],
+  "siteFlows": [],
+  "flowSteps": [
+    {
+      "id": "client:waepa.tpaVerification.waepa-attestation",
+      "key": "client:waepa.tpaVerification.waepa-attestation",
+      "definition": {
+        "id": "waepa-attestation",
+        "kind": "page",
+        "pageId": "membership",
+        "label": "Membership attestation"
+      },
+      "position": 0,
+      "flowKey": "client:waepa.tpaVerification",
+      "displayId": 103282496732844,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/client:waepa.tpaVerification.waepa-attestation"
+    },
+    {
+      "id": "client:waepa.tpaVerification.waepa-lookup",
+      "key": "client:waepa.tpaVerification.waepa-lookup",
+      "definition": {
+        "id": "waepa-lookup",
+        "kind": "external",
+        "label": "TPA API lookup",
+        "description": "First Name, Last Name and DOB. Return existing-member and coverage status."
+      },
+      "position": 1,
+      "flowKey": "client:waepa.tpaVerification",
+      "displayId": 57231596050376,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/client:waepa.tpaVerification.waepa-lookup"
+    },
+    {
+      "id": "client:waepa.tpaVerification.waepa-membership-decision",
+      "key": "client:waepa.tpaVerification.waepa-membership-decision",
+      "definition": {
+        "id": "waepa-membership-decision",
+        "kind": "decision",
+        "label": "Existing member?",
+        "description": "Use the lookup result; coverage status does not change the outcome."
+      },
+      "position": 2,
+      "flowKey": "client:waepa.tpaVerification",
+      "displayId": 246453055831123,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/client:waepa.tpaVerification.waepa-membership-decision"
+    },
+    {
+      "id": "client:waepa.tpaVerification.waepa-new-member",
+      "key": "client:waepa.tpaVerification.waepa-new-member",
+      "definition": {
+        "id": "waepa-new-member",
+        "kind": "action",
+        "label": "New Member",
+        "description": "No LexisNexis verification and no coverage portfolio."
+      },
+      "position": 3,
+      "flowKey": "client:waepa.tpaVerification",
+      "displayId": 254606849403253,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/client:waepa.tpaVerification.waepa-new-member"
+    },
+    {
+      "id": "client:waepa.tpaVerification.waepa-new-member-outcome",
+      "key": "client:waepa.tpaVerification.waepa-new-member-outcome",
+      "definition": {
+        "id": "waepa-new-member-outcome",
+        "kind": "end",
+        "label": "Auto-approve — No Portfolio",
+        "description": "Continue the application; mark submission for TPA auto-approval."
+      },
+      "position": 4,
+      "flowKey": "client:waepa.tpaVerification",
+      "displayId": 241640323078572,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/client:waepa.tpaVerification.waepa-new-member-outcome"
+    },
+    {
+      "id": "client:waepa.tpaVerification.waepa-current-member",
+      "key": "client:waepa.tpaVerification.waepa-current-member",
+      "definition": {
+        "id": "waepa-current-member",
+        "kind": "end",
+        "label": "Manual Review — No Portfolio",
+        "description": "No LexisNexis verification. Continue the application; send submission to the TPA admin for manual review."
+      },
+      "position": 5,
+      "flowKey": "client:waepa.tpaVerification",
+      "displayId": 238668415681264,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/client:waepa.tpaVerification.waepa-current-member"
+    }
+  ],
+  "flowTransitions": [
+    {
+      "id": "client:waepa.tpaVerification.waepa-attestation-lookup",
+      "key": "client:waepa.tpaVerification.waepa-attestation-lookup",
+      "definition": {
+        "id": "waepa-attestation-lookup",
+        "source": "waepa-attestation",
+        "target": "waepa-lookup"
+      },
+      "position": 0,
+      "flowKey": "client:waepa.tpaVerification",
+      "sourceStepKey": "client:waepa.tpaVerification.waepa-attestation",
+      "targetStepKey": "client:waepa.tpaVerification.waepa-lookup",
+      "displayId": 187955057316774,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/client:waepa.tpaVerification.waepa-attestation-lookup"
+    },
+    {
+      "id": "client:waepa.tpaVerification.waepa-lookup-result",
+      "key": "client:waepa.tpaVerification.waepa-lookup-result",
+      "definition": {
+        "id": "waepa-lookup-result",
+        "source": "waepa-lookup",
+        "target": "waepa-membership-decision"
+      },
+      "position": 1,
+      "flowKey": "client:waepa.tpaVerification",
+      "sourceStepKey": "client:waepa.tpaVerification.waepa-lookup",
+      "targetStepKey": "client:waepa.tpaVerification.waepa-membership-decision",
+      "displayId": 39166251342655,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/client:waepa.tpaVerification.waepa-lookup-result"
+    },
+    {
+      "id": "client:waepa.tpaVerification.waepa-tpa-e1",
+      "key": "client:waepa.tpaVerification.waepa-tpa-e1",
+      "definition": {
+        "id": "waepa-tpa-e1",
+        "source": "waepa-membership-decision",
+        "target": "waepa-new-member",
+        "condition": "New member"
+      },
+      "position": 2,
+      "flowKey": "client:waepa.tpaVerification",
+      "sourceStepKey": "client:waepa.tpaVerification.waepa-membership-decision",
+      "targetStepKey": "client:waepa.tpaVerification.waepa-new-member",
+      "displayId": 194881346112937,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/client:waepa.tpaVerification.waepa-tpa-e1"
+    },
+    {
+      "id": "client:waepa.tpaVerification.waepa-tpa-e2",
+      "key": "client:waepa.tpaVerification.waepa-tpa-e2",
+      "definition": {
+        "id": "waepa-tpa-e2",
+        "source": "waepa-new-member",
+        "target": "waepa-new-member-outcome"
+      },
+      "position": 3,
+      "flowKey": "client:waepa.tpaVerification",
+      "sourceStepKey": "client:waepa.tpaVerification.waepa-new-member",
+      "targetStepKey": "client:waepa.tpaVerification.waepa-new-member-outcome",
+      "displayId": 191582811228304,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/client:waepa.tpaVerification.waepa-tpa-e2"
+    },
+    {
+      "id": "client:waepa.tpaVerification.waepa-tpa-e3",
+      "key": "client:waepa.tpaVerification.waepa-tpa-e3",
+      "definition": {
+        "id": "waepa-tpa-e3",
+        "source": "waepa-membership-decision",
+        "target": "waepa-current-member",
+        "condition": "Existing member"
+      },
+      "position": 4,
+      "flowKey": "client:waepa.tpaVerification",
+      "sourceStepKey": "client:waepa.tpaVerification.waepa-membership-decision",
+      "targetStepKey": "client:waepa.tpaVerification.waepa-current-member",
+      "displayId": 192682322856515,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/client:waepa.tpaVerification.waepa-tpa-e3"
+    }
+  ]
+}

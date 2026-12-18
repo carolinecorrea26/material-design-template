@@ -1,0 +1,401 @@
+{
+  "site": "avmalifetrustgrad",
+  "assignments": [
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "li-group-term",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "Main!O205"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-group-term",
+      "applicants": [
+        "member"
+      ],
+      "value": 69,
+      "source": "Main!O205"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "li-group-term",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 17,
+      "source": "Main!P205"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-group-term",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 69,
+      "source": "Main!P205"
+    },
+    {
+      "configuration": "coverage-minimum-age-days",
+      "product": "li-group-term",
+      "applicants": [
+        "child"
+      ],
+      "value": 14,
+      "source": "Main!Q205"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-group-term",
+      "applicants": [
+        "child"
+      ],
+      "value": 22,
+      "source": "Main!Q205"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "li-10yr",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "Main!O206"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-10yr",
+      "applicants": [
+        "member"
+      ],
+      "value": 69,
+      "source": "Main!O206"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "li-10yr",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 17,
+      "source": "Main!P206"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-10yr",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 69,
+      "source": "Main!P206"
+    },
+    {
+      "configuration": "coverage-minimum-age-days",
+      "product": "li-10yr",
+      "applicants": [
+        "child"
+      ],
+      "value": 14,
+      "source": "Main!Q206"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-10yr",
+      "applicants": [
+        "child"
+      ],
+      "value": 22,
+      "source": "Main!Q206"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "li-20yr",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "Main!O207"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-20yr",
+      "applicants": [
+        "member"
+      ],
+      "value": 59,
+      "source": "Main!O207"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "li-20yr",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 17,
+      "source": "Main!P207"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-20yr",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 59,
+      "source": "Main!P207"
+    },
+    {
+      "configuration": "coverage-minimum-age-days",
+      "product": "li-20yr",
+      "applicants": [
+        "child"
+      ],
+      "value": 14,
+      "source": "Main!Q207"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-20yr",
+      "applicants": [
+        "child"
+      ],
+      "value": 22,
+      "source": "Main!Q207"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "li-add",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "Main!O208"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-add",
+      "applicants": [
+        "member"
+      ],
+      "value": 64,
+      "source": "Main!O208"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "li-add",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 17,
+      "source": "Main!P208"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-add",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 64,
+      "source": "Main!P208"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "di-ltd",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "Main!O209"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "di-ltd",
+      "applicants": [
+        "member"
+      ],
+      "value": 69,
+      "source": "Main!O209"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "di-ltd",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 17,
+      "source": "Main!P209"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "di-ltd",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 69,
+      "source": "Main!P209"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "di-ltd-plus",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "Main!O210"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "di-ltd-plus",
+      "applicants": [
+        "member"
+      ],
+      "value": 49,
+      "source": "Main!O210"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "di-short-term",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "Main!O211"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "di-short-term",
+      "applicants": [
+        "member"
+      ],
+      "value": 64,
+      "source": "Main!O211"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "sh-critical-illness",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "Main!O212"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "sh-critical-illness",
+      "applicants": [
+        "member"
+      ],
+      "value": 64,
+      "source": "Main!O212"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "sh-critical-illness",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 17,
+      "source": "Main!P212"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "sh-critical-illness",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 64,
+      "source": "Main!P212"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "oo-professional",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "Main!O213"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "oo-professional",
+      "applicants": [
+        "member"
+      ],
+      "value": 69,
+      "source": "Main!O213"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "sh-hospital-income",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "Main!O215"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "sh-hospital-income",
+      "applicants": [
+        "member"
+      ],
+      "value": 64,
+      "source": "Main!O215"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "sh-hospital-income",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 17,
+      "source": "Main!P215"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "sh-hospital-income",
+      "applicants": [
+        "spouse"
+      ],
+      "value": 64,
+      "source": "Main!P215"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "sh-hospital-income",
+      "applicants": [
+        "child"
+      ],
+      "value": 0,
+      "source": "Main!Q215"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "sh-hospital-income",
+      "applicants": [
+        "child"
+      ],
+      "value": 25,
+      "source": "Main!Q215"
+    },
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "di-basic-protection",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "MCR v78 Main!O214"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "di-basic-protection",
+      "applicants": [
+        "member"
+      ],
+      "value": 69,
+      "source": "MCR v78 Main!O214"
+    }
+  ]
+}

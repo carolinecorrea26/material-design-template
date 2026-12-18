@@ -1,0 +1,61 @@
+{
+  "components": [
+    {
+      "id": "quote-calculator",
+      "implementation": "QuoteCalculator"
+    },
+    {
+      "id": "app-header",
+      "implementation": "AppHeader"
+    },
+    {
+      "id": "app-menu",
+      "implementation": "AppMenu"
+    },
+    {
+      "id": "needs-calculator",
+      "implementation": "CoverageNeedsCalculator"
+    },
+    {
+      "id": "member-verification",
+      "implementation": "MemberVerification"
+    },
+    {
+      "id": "form-route-page",
+      "implementation": "FormRoutePage"
+    },
+    {
+      "id": "verification-address",
+      "name": "Verification address",
+      "implementation": "VerificationAddress"
+    },
+    {
+      "id": "profile",
+      "implementation": "ProfileSections"
+    },
+    {
+      "id": "review",
+      "implementation": "ReviewSections"
+    },
+    {
+      "id": "receipt",
+      "implementation": "ReceiptDecisions"
+    },
+    {
+      "id": "site-support",
+      "implementation": "SiteSupport"
+    },
+    {
+      "id": "recovery",
+      "implementation": "ApplicationErrorState"
+    },
+    {
+      "id": "page-help",
+      "implementation": "InactivityHelpChat"
+    },
+    {
+      "id": "page-help-chips",
+      "implementation": "PageHelpChips"
+    }
+  ]
+}

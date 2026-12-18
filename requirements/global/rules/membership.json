@@ -1,0 +1,60 @@
+{
+  "rules": [
+    {
+      "id": "abandoned-lead-nightly-batch",
+      "name": "Make incomplete applications available to the nightly TPA lead batch",
+      "status": "confirmed",
+      "fields": [
+        "first-name",
+        "last-name",
+        "email",
+        "phone"
+      ],
+      "statement": "After Membership is successfully validated, submitted and saved, the application's applicant name, email and phone are available for abandoned-lead processing. Applications still incomplete when the nightly batch is prepared are included in batch files for their site's TPA. Merely viewing, editing or failing Membership validation does not qualify an application. These rules describe actual system behavior.",
+      "source": "docs/requirements-spec/page-review.md; Membership review decision"
+    },
+    {
+      "id": "membership-initial-autosave-email",
+      "name": "Send the initial autosave email after successful Membership submission",
+      "status": "confirmed",
+      "fields": [
+        "email"
+      ],
+      "statement": "The initial autosave email is triggered for the applicant as soon as Membership is successfully validated, submitted and saved, confirming the start of saved application progress. It is not triggered by viewing the page, entering an email address, failed validation or a failed save. These rules describe actual system behavior.",
+      "source": "docs/requirements-spec/page-review.md; Membership review decision"
+    },
+    {
+      "id": "membership-attestation-inline-stop",
+      "name": "Stop inline for a disqualifying membership attestation",
+      "status": "confirmed",
+      "fields": [
+        "membership"
+      ],
+      "statement": "Only the applicant’s yes/no Membership attestation uses this inline stop. A disqualifying answer shows non-member feedback immediately, hides the follow-up fields and disables Next. An accepted answer restores the configured follow-up fields and clears this stop. Unanswered attestations, other disqualifications and the spouse membership question follow normal submission validation.",
+      "source": "docs/requirements-spec/page-review.md; src/pages/Membership.tsx; src/components/membership/MembershipStatus.tsx"
+    },
+    {
+      "id": "membership-follow-up-fields",
+      "name": "Configure additional membership fields per site",
+      "status": "confirmed",
+      "statement": "An accepted membership outcome shows the name and contact fields, including the applicable Phone Type companion, and the effective Site’s additional fields. Each option uses its declared member, new-member or not-eligible outcome. Reject missing or unknown outcomes. The Site can assign follow-up fields and customize supported labels, options and requiredness. The global page controls the placement and order.",
+      "source": "docs/requirements-spec/page-review.md; requirements/mappings/components/membership.json; requirements/parked/sites/asce/pages/membership.json; Membership configuration audit November 15, 2026; src/domain/requirementFieldDefinitions.mjs"
+    },
+    {
+      "id": "membership-core-configuration-constraints",
+      "name": "Collect member identity before saving and recovery",
+      "status": "confirmed",
+      "statement": "Membership is the first required application form. Collect the membership answer and the applicant’s first name, last name, email, phone and phone type when applicable before saving the application or enabling recovery.",
+      "uses": ["membership-follow-up-fields", "form-submit-validation"],
+      "source": "User Membership configuration decisions November 15, 2026; requirements/mappings/components/membership.json#constraints; requirements/parked/pages.json; global-page-configuration-boundary"
+    },
+    {
+      "id": "membership-submit-disqualification",
+      "name": "Check Membership disqualification on submit",
+      "status": "confirmed",
+      "statement": "After registered fields pass, check the effective Site’s configured Membership answer restrictions and show the matching message as a page alert. If no restriction matches, a not-eligible membership outcome also stops submission. The yes/no inline exception has its own rule.",
+      "uses": ["membership-attestation-inline-stop"],
+      "source": "requirements/global/application.json#applicantExperience.membershipDisqualifications; src/domain/applicantExperience.ts; src/pages/Membership.tsx"
+    }
+  ]
+}

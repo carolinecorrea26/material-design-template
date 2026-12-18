@@ -1,0 +1,11 @@
+{
+  "presentation": [
+    {
+      "id": "estimated-rate-states",
+      "name": "Display estimated rate states",
+      "status": "confirmed",
+      "statement": "Quote and Coverage show dummy estimates wherever the effective display configuration enables them. Use the shared dummy formula with the displayed benefit amount, riders and frequency. Keep production rating factors, classifications, modifiers and lookbacks in the Library. They do not validate, change or withhold a dummy estimate. Preserve configured reference tables and suppression.",
+      "source": "src/app/usePrototypeRates.ts; src/domain/rateDisplay.ts; src/app/useCoverageState.ts; src/app/workflows/QuoteCalculator.tsx"
+    }
+  ]
+}

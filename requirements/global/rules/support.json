@@ -1,0 +1,34 @@
+{
+  "rules": [
+    {
+      "id": "shared-site-support",
+      "name": "Share administrator support across pages and emails; retain technical support on pages",
+      "status": "confirmed",
+      "statement": "Use one SiteSupport content source everywhere support appears. All page uses render a standard MUI info Alert with AlertTitle and no leading alert icon and configured MUI Link styling. Do not override link underlining. Show the effective Site administrator and available phone, email and website with channel icons instead of visible channel labels; retain accessible channel names. Do not show an Application or product support heading. On pages only, below the divider, display the configured technical-support sentence with Send an email as its only link, using the globally configured technical email destination without displaying the address. Shared wording comes from global support content. Email output reuses the standard MUI info Alert, AlertTitle and MUI channel icons with self-contained theme-derived inline styling. Email support contains administrator contact details and available reference context only; omit the technical-support divider, sentence and link. Existing email contact-box visibility remains an email-only configuration. Include only approved application or confirmation identifiers when available.",
+      "source": "User request 2026-11-10; src/components/layout/SiteSupport.tsx; src/utils/mockEmail.ts; User decision November 13, 2026; User email support instruction November 18, 2026"
+    },
+    {
+      "id": "inactivity-help-chat",
+      "name": "Show and open the configured virtual assistant",
+      "status": "confirmed",
+      "appliesTo": "all-pages",
+      "statement": "Sites inherit an enabled application help chat by default. Show a circular icon-only launcher at the bottom right of application shell pages and keep the launcher and panel above the cookie notice while it is visible. Use HelpRounded for the launcher in both states and show an X on the close button in the top right of the chat header. Show the answer as soon as the applicant selects a topic. Animate the panel with reduced-motion support. Open it on request or once per Site per browser tab after the effective inactivity delay. When it opens automatically it leaves focus where it was. Browser interaction or returning to a hidden tab starts the delay again. Closing the panel keeps it closed until the applicant reopens it. Sites inherit the global delay and can set zero to keep the launcher manual. When support hours are published, show them in the header with a green Online indicator during local support hours or a red Offline indicator outside them. Show the association name on its own line below the header, then show each configured contact action on a separate row. Use consistent row styling for the contact actions during and outside support hours. Use text buttons for representative chat and scheduling. Representative chat opens the configured service in a small window. Scheduling opens in a modal. Show active-page help, coverage and eligibility by category, site troubleshooting, and full General support details as right-aligned filled topic buttons. List association-specific eligibility criteria under their applicable association. In the site troubleshooting response, offer the saved-application link and missing-email guidance and allow an inline preview of the message a live portal would send to Portal Support. The header help ribbon is reserved for Sites with the assistant disabled. The application session deadline follows its own policy.",
+      "source": "User requests November 26 and December 2 and 14, 2026; src/app/useInactivityHelp.ts; src/components/layout/InactivityHelpChat.tsx; src/components/layout/AssistantSiteHelp.tsx; src/components/layout/AssociationContactDetails.tsx; src/components/layout/SupportScheduleDialog.tsx; src/data/supportHours.ts"
+    },
+    {
+      "id": "support-and-tpa-phone-profiles",
+      "name": "Configure applicant support and administrator phones separately",
+      "status": "confirmed",
+      "statement": "The effective Site support profile supplies the administrator phone and optional applicant support phone. The footer uses the administrator phone. The help banner, application support panels, Receipt and email support use the assigned applicant support phone, falling back to the administrator phone when an applicant phone is unassigned. An explicit email support contact override retains its existing precedence for the shared support card.",
+      "source": "User prototype review December 2, 2026; supportProfiles definition.phone, definition.phoneDisplay and definition.helpPhone; src/data/siteSupport.ts; src/components/layout/AppFooter.tsx"
+    },
+    {
+      "id": "application-shell-feedback-and-navigation",
+      "name": "Application shell feedback and navigation",
+      "status": "confirmed",
+      "appliesTo": "all-pages",
+      "statement": "Show the cookie text in a compact dismissible strip fixed to the bottom of the viewport. The inline link opens the shared Privacy Notice modal. Reserve the height of the notice in the page so the footer can scroll above it. Keep the application header and overall progress bar visible once they reach the top while scrolling. When the application menu is available, open it from the right at all viewport sizes, with full viewport height on small screens. Standard drawers keep their responsive behavior. Show the insurer logo during application startup. Follow the shared Transition between application form pages workflow for form navigation feedback.",
+      "source": "User prototype reviews December 2, 11 and 14, 2026; src/components/layout/AppShell.tsx; src/components/layout/AppMenu.tsx; requirements/global/workflows/navigation.json#form-next-transition"
+    }
+  ]
+}

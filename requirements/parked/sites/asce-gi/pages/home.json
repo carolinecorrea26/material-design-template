@@ -1,0 +1,15 @@
+{
+  "page": "home",
+  "configurations": {
+    "form-template": "single",
+    "home-variant": "hero-image"
+  },
+  "content": {
+    "home.hero.title": "Guaranteed Issue ASCE Group Term Life Insurance",
+    "home.hero.description": "No medical exam. Guaranteed acceptance. Exclusively for ASCE members, get $100,000 of term life coverage, guaranteed.",
+    "home.hero.image": {
+      "src": "/images/heroes/asce-gi.png",
+      "alt": "A father carries a child on his shoulders at the beach"
+    }
+  }
+}

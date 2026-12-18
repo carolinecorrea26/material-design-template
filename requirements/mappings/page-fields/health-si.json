@@ -1,0 +1,167 @@
+{
+  "page": "health-si",
+  "fields": [
+    {
+      "field": "health-si-q1",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "health-si-q2",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "health-si-q3",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "health-si-q4",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "health-si-q5",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "health-detail-onset",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "health-detail-conditions",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "health-detail-physician-address",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    }
+  ],
+  "constraints": {
+    "health-si-q1": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "health-si-q2": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "health-si-q3": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "health-si-q4": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "health-si-q5": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "health-detail-onset": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "health-detail-conditions": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "health-detail-physician-address": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    }
+  }
+}

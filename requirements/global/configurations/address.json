@@ -1,0 +1,46 @@
+{
+  "configurations": [
+    {
+      "id": "eligible-states-only",
+      "name": "Only show eligible states",
+      "status": "confirmed",
+      "type": "boolean",
+      "default": false,
+      "source": "src/domain/applicantExperience.ts; src/config/clientFields/getClientPageFields.ts"
+    },
+    {
+      "id": "eligible-states",
+      "name": "Eligible state codes",
+      "status": "confirmed",
+      "type": "string-list",
+      "format": "state-code",
+      "default": [],
+      "source": "src/domain/applicantExperience.ts"
+    },
+    {
+      "id": "contact-hide-business-address",
+      "name": "Hide business address on Contact",
+      "status": "confirmed",
+      "type": "boolean",
+      "default": false,
+      "source": "Global Contact setting. When business collection is effectively hidden (no selected product-scope exception), hide all business controls and the correspondence question; persist the global Home correspondence value. Business address drafts remain retained."
+    },
+    {
+      "id": "contact-hide-correspondence",
+      "name": "Hide correspondence choice on Contact",
+      "status": "confirmed",
+      "type": "boolean",
+      "default": false,
+      "source": "Global Contact setting. Hide the correspondence question and persist the global Home value. Automatic employer/business collection remains governed independently by current product scope."
+    },
+    {
+      "id": "contact-business-address-products",
+      "name": "Products that automatically enable Contact business information",
+      "status": "confirmed",
+      "type": "string-list",
+      "format": "product-id",
+      "default": [],
+      "source": "Global Contact product-scope capability. Empty uses DI/OO for automatic collection; a nonempty effective-Site list uses selected assigned products instead and provides exceptions to hide-business-address. When business collection is not effectively hidden, choosing Business correspondence independently reveals address-only fields even for products outside automatic scope. Current URL-filtered product/applicant elections determine participation."
+    }
+  ]
+}

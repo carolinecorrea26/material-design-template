@@ -1,0 +1,17 @@
+{
+  "workflows": [
+    {
+      "id": "form-next-save",
+      "name": "Apply the configured save before continuing",
+      "status": "confirmed",
+      "statement": "A validated submission awaits the applicable application save. The local draft and application save have separate lifecycles.",
+      "steps": [
+        "Apply the pre-save membership lookup handoff where it participates. Then check whether this page and service save application progress. Advisor Login skips this save. The portal database’s DocuSign path uses the signing completion step.",
+        "When a save applies, await it before continuing. Membership can establish the saved application. Later submissions save to that application; only a successful Coverage or Review save records revalidation against the current revision.",
+        "On success or when this path has no service save, continue the normal form transition. A local rejection stays on the form with technical feedback and allows retry. A classified service incident follows its recovery destination, including Session expired. Preserve the answers on failure.",
+        "Discard late save results and recovery events from a replaced draft. A deferred confirmation can continue only from its original form and current draft."
+      ],
+      "source": "src/app/RoutePage.tsx; src/app/ApplicationFormContext.tsx; src/services/applicantSaveService.ts; src/mock/client.ts; src/app/RoutePage.persistence.test.tsx; src/services/applicantSaveService.test.ts"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "validations": [
+    {
+      "id": "coverage-election-acceptance",
+      "name": "Check the product and applicant election",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "statement": "Check whether the elected product offers coverage for the applicant. Quote checks the member's estimate options. Coverage and Review check participation, residency, relationships, prerequisites and application amount limits. Configured prerequisites can use verified existing coverage. Default and preselected elections go through the same checks.",
+      "source": "src/domain/coverageRuntime.ts",
+      "message": "coverage.error.product-validation"
+    },
+    {
+      "id": "coverage-product-election",
+      "name": "Require an elected product",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.select-product",
+      "statement": "Require at least one selected product on Coverage Next, Review Next and Quote Apply.",
+      "source": "src/pages/Coverage.tsx; src/app/useCoverageState.ts"
+    },
+    {
+      "id": "coverage-applicant-election",
+      "name": "Require an applicant for each Coverage election",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.select-applicant",
+      "statement": "Require at least one participating applicant for each elected product. Quote elects coverage for the member.",
+      "source": "src/pages/Coverage.tsx; src/app/useCoverageState.ts"
+    },
+    {
+      "id": "coverage-amount-election",
+      "name": "Require an allowed benefit amount",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.applicant-amount",
+      "statement": "For each applicable product and applicant, require an available amount and honor a configured lock. A supported rider-only election or a product with no amount election uses its own checks.",
+      "source": "src/pages/Coverage.tsx; src/app/useCoverageState.ts"
+    },
+    {
+      "id": "coverage-reveal-fields",
+      "name": "Correct Coverage questions before reveal",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.correct",
+      "statement": "When applicable registered question fields fail validation on See my coverage options, retain inline errors and show the Coverage page alert.",
+      "source": "src/pages/Coverage.tsx; src/app/useCoverageState.ts"
+    },
+    {
+      "id": "coverage-joint-spouse-minimum",
+      "name": "Check the joint member and spouse benefit minimum",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.alert.joint-spouse-benefit",
+      "statement": "When both adults elect the product, check the member amount against the effective joint-election threshold on Coverage and Review Next.",
+      "source": "src/domain/requirementCoveragePolicy.ts"
+    },
+    {
+      "id": "coverage-combined-life-maximum",
+      "name": "Check the combined Life maximum",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.combined-life-maximum",
+      "statement": "On Coverage and Review Next, check each applying adult’s total Life elections and applicable verified in-force amounts against the effective combined maximum.",
+      "source": "src/domain/coverageSubmitValidation.ts"
+    },
+    {
+      "id": "coverage-category-election",
+      "name": "Highlight a missing Coverage category",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.select-category",
+      "statement": "When Next produces a page error and no category is selected, highlight the category chooser and show its guidance.",
+      "source": "src/pages/Coverage.tsx"
+    },
+    {
+      "id": "coverage-product-availability",
+      "name": "Require each elected product to remain available",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.product-unavailable",
+      "statement": "Check each selected product against the current offering before checking its applicants.",
+      "source": "src/domain/coverageRuntime.ts"
+    },
+    {
+      "id": "coverage-rider-only-election",
+      "name": "Require the rider on a rider-only election",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.rider-only-selection",
+      "statement": "When the product uses a rider-only election, require the applicable rider for that applicant.",
+      "source": "src/domain/coverageRuntime.ts"
+    },
+    {
+      "id": "coverage-rider-availability",
+      "name": "Validate elected riders and their amounts",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.rider-amount",
+      "statement": "Check an elected rider against the applicable options. When the rider requires an amount, require an available amount.",
+      "source": "src/domain/coverageRuntime.ts"
+    },
+    {
+      "id": "coverage-benefit-period-election",
+      "name": "Validate waiting and benefit periods",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.applicant-options",
+      "statement": "For products with waiting or benefit period choices, check the selected or default option against the applicable options and any required value.",
+      "source": "src/domain/coverageRuntime.ts"
+    },
+    {
+      "id": "coverage-underwriting-unresolved",
+      "name": "Require a resolved underwriting decision",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.underwriting-unresolved",
+      "statement": "Show the product error when its underwriting requirements cannot be resolved for the applicant and amount.",
+      "source": "src/domain/coverageRuntime.ts"
+    },
+    {
+      "id": "coverage-underwriting-existing-life",
+      "name": "Require existing Life information when underwriting needs it",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.existing-life-information",
+      "statement": "Coverage Next can defer the decision when existing Life coverage is the only missing fact and Profile will collect it. Review requires the information before the application continues.",
+      "source": "src/domain/coverageRuntime.ts; src/pages/Review.tsx"
+    },
+    {
+      "id": "coverage-underwriting-age-benefit",
+      "name": "Require applicant age and benefit information for underwriting",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "coverage.error.age-benefit-information",
+      "statement": "On Coverage and Review Next, require the applicant and benefit facts that the applicable underwriting bands need.",
+      "source": "src/domain/coverageRuntime.ts"
+    }
+  ]
+}

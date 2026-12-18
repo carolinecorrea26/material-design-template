@@ -1,0 +1,87 @@
+{
+  "validations": [
+    {
+      "id": "applicant-ineligible",
+      "name": "Applicant fails an eligibility requirement",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.page.ineligible",
+      "statement": "When a configured eligibility requirement disqualifies the applicant, show the shared ineligibility alert on submission. The eligibility rules retain their own facts, values and thresholds; this defines their common message only. Missing or malformed field values use normal field validation.",
+      "source": "User confirmation; src/pages/Eligibility.tsx; src/components/forms/EligibilityFields.tsx",
+      "code": "VALIDATION_FAILED"
+    },
+    {
+      "id": "eligible-state-required",
+      "name": "State must be eligible",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.page.ineligible",
+      "statement": "When eligible-states-only is enabled, validate the selected State / Province against the effective eligible options. ZIP/postal inference is optional; an unresolved code does not reject a valid manual selection.",
+      "source": "src/pages/Eligibility.tsx; src/components/forms/EligibilityFields.tsx",
+      "code": "VALIDATION_FAILED"
+    },
+    {
+      "id": "child-required",
+      "name": "At least one child when Child is selected",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "eligibility.error.child-required",
+      "statement": "When Child is offered and selected, and the effective child mode collects details, at least one child must be added. Notice-only and unoffered child sections do not require records.",
+      "source": "src/pages/Eligibility.tsx",
+      "code": "VALIDATION_FAILED"
+    },
+    {
+      "id": "spouse-details-required",
+      "name": "Spouse details when Spouse is selected",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "eligibility.error.spouse-details",
+      "statement": "When an offered Spouse is selected and spouse name fields are configured, require at least one of those names. Registered-field validation still applies to other visible spouse fields.",
+      "source": "src/pages/Eligibility.tsx",
+      "code": "VALIDATION_FAILED"
+    },
+    {
+      "id": "membership-association-required",
+      "name": "Resolve the required Association link",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "membership.association.link-required",
+      "statement": "When the Site identifies the Association through the application link, require it to resolve before enabling Next.",
+      "source": "src/pages/Membership.tsx; src/components/membership/MembershipStatus.tsx"
+    },
+    {
+      "id": "membership-attestation-required",
+      "name": "Apply the Membership attestation outcome",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "membership.not-member.message",
+      "statement": "A disqualifying answer on the applicant’s yes/no attestation stops inline, hides follow-up fields and disables Next. A not-eligible outcome also stops on Next when no configured Membership restriction matched.",
+      "source": "src/pages/Membership.tsx; src/components/membership/MembershipStatus.tsx"
+    },
+    {
+      "id": "membership-configured-disqualification",
+      "name": "Apply the effective Membership answer restrictions",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "statement": "On Next, after field checks, compare the current answers with the effective Site restrictions and display the first matching message.",
+      "source": "src/pages/Membership.tsx; src/domain/applicantExperience.ts"
+    },
+    {
+      "id": "eligibility-available-coverage",
+      "name": "Require an available product for an applying person",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "eligibility.no-eligible-products",
+      "statement": "If all products are ineligible for every applying person, display the unavailable coverage message and the effective Site’s support contacts.",
+      "source": "src/pages/Eligibility.tsx; src/domain/coverageRuntime.ts"
+    }
+  ]
+}

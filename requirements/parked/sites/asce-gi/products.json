@@ -1,0 +1,529 @@
+{
+  "products": {
+    "li-term": {
+      "name": "Traditional Term Life Insurance",
+      "description": "Guaranteed issue term life insurance for eligible ASCE members.",
+      "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/251997-ASCE-GI-OFFER-FAQ.pdf",
+      "groupPolicySitus": "MO"
+    }
+  },
+  "catalog": {
+    "configurationValues": [
+      {
+        "id": "{{site}}.coverages.categories",
+        "key": "{{site}}.coverages.categories",
+        "sourceReference": "MCR v78 Main!C171",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "coverages.categories",
+        "value": [
+          "LI"
+        ],
+        "position": 0
+      },
+      {
+        "id": "{{site}}.coveragePolicy.questionOverrides",
+        "key": "{{site}}.coveragePolicy.questionOverrides",
+        "sourceReference": "MCR v78 Main!U171, AC171 and AE171; user confirmed no tobacco question, December 11, 2026",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "coveragePolicy.questionOverrides",
+        "value": {
+          "LI": {
+            "self": [],
+            "spouse": []
+          }
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.template.page-participation",
+        "key": "{{site}}.template.page-participation",
+        "sourceReference": "Shared template page participation",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "template.page-participation",
+        "value": {
+          "version": 2,
+          "source": "sitePages"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.template.product-availability",
+        "key": "{{site}}.template.product-availability",
+        "sourceReference": "Shared template product availability",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "template.product-availability",
+        "value": {
+          "version": 2,
+          "source": "siteProducts"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.template.site-structure",
+        "key": "{{site}}.template.site-structure",
+        "sourceReference": "Shared template site structure",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "template.site-structure",
+        "value": {
+          "version": 2,
+          "source": "stored-structure"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.template.li-term.rider-set",
+        "key": "{{site}}.template.li-term.rider-set",
+        "sourceReference": "MCR v78 Main!L171, AT171",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "template.li-term.rider-set",
+        "value": {
+          "version": 2,
+          "source": "productRiders"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.template.li-term.selection-policy",
+        "key": "{{site}}.template.li-term.selection-policy",
+        "sourceReference": "MCR v78 Main!H171:L171; Read & Sign!C30",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "template.li-term.selection-policy",
+        "value": {
+          "version": 1,
+          "modes": [
+            "new"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": false,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.template.li-term.journey-residency",
+        "key": "{{site}}.template.li-term.journey-residency",
+        "sourceReference": "MCR v78 Main!M171:N171",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "template.li-term.journey-residency",
+        "value": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "CA-AB",
+            "US-AZ",
+            "US-AR",
+            "CA-BC",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "CA-MB",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "CA-NB",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "CA-NL",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "CA-NT",
+            "CA-NS",
+            "CA-NU",
+            "US-OH",
+            "US-OK",
+            "CA-ON",
+            "US-OR",
+            "US-PA",
+            "CA-PE",
+            "US-PR",
+            "US-RI",
+            "CA-SK",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "CA-YT"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": false,
+          "revisit": []
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.template.li-term.journey-policy",
+        "key": "{{site}}.template.li-term.journey-policy",
+        "sourceReference": "MCR v78 Main!D171:G171, R171:AB171 and AE171; Attestation Online and PDF!C10",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "template.li-term.journey-policy",
+        "value": {
+          "version": 1,
+          "applicants": [
+            "member"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "GI",
+          "healthPageByUnderwriting": {
+            "GI": null
+          },
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "methods": [],
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": false
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-10500-1",
+                  "rating": "G-10500-1",
+                  "issue": "G-10500-1",
+                  "xml": "G-10500-1",
+                  "pdf": "G-10500-1",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Verify the production filing and submission mapping for GMA-GI L/H1."
+          ]
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.template.coveragePolicy.lifeAggregateParticipation",
+        "key": "{{site}}.template.coveragePolicy.lifeAggregateParticipation",
+        "sourceReference": "MCR v78 Main!H171:K171",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "template.coveragePolicy.lifeAggregateParticipation",
+        "value": {
+          "version": 1,
+          "mode": "individual-only",
+          "provisional": false,
+          "reason": "The offer has one fixed member benefit and no combined life maximum."
+        },
+        "position": 0
+      }
+    ],
+    "siteProducts": [
+      {
+        "id": "{{site}}--li-term--product",
+        "key": "{{site}}.li-term",
+        "sourceReference": "MCR v78 Main!D171; User request, December 11, 2026",
+        "siteId": "{{siteId}}",
+        "productKey": "li-term",
+        "enabled": true
+      }
+    ],
+    "siteProductApplicants": [
+      {
+        "id": "{{site}}.li-term.member",
+        "key": "{{site}}.li-term.member",
+        "sourceReference": "MCR v78 Main!H171:J171",
+        "siteKey": "{{site}}",
+        "productKey": "li-term",
+        "applicantKey": "member",
+        "position": 0
+      }
+    ],
+    "productApplicantEligibility": [
+      {
+        "id": "{{site}}.li-term.member",
+        "key": "{{site}}.li-term.member",
+        "sourceReference": "MCR v78 Main!H171:J171",
+        "siteKey": "{{site}}",
+        "productKey": "li-term",
+        "applicantTypeKey": "member",
+        "eligible": true,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-term.spouse",
+        "key": "{{site}}.li-term.spouse",
+        "sourceReference": "MCR v78 Main!H171:J171",
+        "siteKey": "{{site}}",
+        "productKey": "li-term",
+        "applicantTypeKey": "spouse",
+        "eligible": false,
+        "conditionKey": null
+      },
+      {
+        "id": "{{site}}.li-term.child",
+        "key": "{{site}}.li-term.child",
+        "sourceReference": "MCR v78 Main!H171:J171",
+        "siteKey": "{{site}}",
+        "productKey": "li-term",
+        "applicantTypeKey": "child",
+        "eligible": false,
+        "conditionKey": null
+      }
+    ],
+    "underwritingBands": [
+      {
+        "id": "{{site}}.li-term.gi-member",
+        "key": "{{site}}.li-term.gi-member",
+        "sourceReference": "MCR v78 Main!H171:O171; user confirmed $100,000 for ages 17–49, December 11, 2026; MCR v78 Main!U171",
+        "siteKey": "{{site}}",
+        "productKey": "li-term",
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "pathway": "GI",
+        "minimumAge": 17,
+        "maximumAge": 49,
+        "minimumAmount": 100000,
+        "maximumAmount": 100000,
+        "minimumAmountExclusive": false,
+        "mortalityMorbidity": null,
+        "conditionKey": null,
+        "evaluation": "age-and-amount",
+        "status": "documented"
+      }
+    ],
+    "coverageDependencies": [],
+    "maximumPlanRules": [],
+    "aggregateLimits": [],
+    "benefitPeriodOptions": [],
+    "productAmountRules": [
+      {
+        "id": "{{site}}.li-term.member.amount",
+        "key": "{{site}}.li-term.member.amount",
+        "sourceReference": "MCR v78 Main!H171:O171; user confirmed $100,000 for ages 17–49, December 11, 2026",
+        "siteKey": "{{site}}",
+        "productKey": "li-term",
+        "hostingAssociationKey": null,
+        "applicantTypeKey": "member",
+        "applicantClass": null,
+        "amountPatternKey": "asce-gi.li-term.member.fixed",
+        "conditionKey": null,
+        "position": 0
+      }
+    ],
+    "productIdentifiers": [
+      {
+        "id": "{{site}}.li-term.gNumber",
+        "key": "{{site}}.li-term.gNumber",
+        "sourceReference": "MCR v78 Main!E171",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "li-term",
+        "kind": "gNumber",
+        "definition": {
+          "primary": "G-10500-1"
+        },
+        "position": 0
+      },
+      {
+        "id": "{{site}}.li-term.planCode",
+        "key": "{{site}}.li-term.planCode",
+        "sourceReference": "MCR v78 Main!G171",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "productKey": "li-term",
+        "kind": "planCode",
+        "definition": {
+          "primary": "101"
+        },
+        "position": 1
+      }
+    ],
+    "productRiders": [],
+    "siteRiders": [],
+    "riderAmountRules": [],
+    "benefitCaps": [],
+    "coverageAmountPatterns": [
+      {
+        "id": "asce-gi.li-term.member.fixed",
+        "key": "asce-gi.li-term.member.fixed",
+        "sourceReference": "MCR v78 Main!H171:O171; user confirmed $100,000 for ages 17–49, December 11, 2026",
+        "patternKey": "coverage-amount-options",
+        "amountType": "fixed",
+        "minimum": 100000,
+        "maximum": 100000,
+        "increment": null,
+        "formula": null,
+        "baseProductKey": null,
+        "baseApplicantKey": null,
+        "baseApplicantClass": null,
+        "multiplier": null
+      }
+    ],
+    "amountBands": [],
+    "amountOptions": [],
+    "siteFeatures": [
+      {
+        "id": "{{site}}.feature-health-flows",
+        "key": "{{site}}.feature-health-flows",
+        "sourceReference": "MCR v78 Main!U171",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-health-flows",
+        "enabled": false,
+        "position": 0
+      },
+      {
+        "id": "{{site}}.feature-instant-quote",
+        "key": "{{site}}.feature-instant-quote",
+        "sourceReference": "MCR v78 Main!AE171, AM171",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-instant-quote",
+        "enabled": false,
+        "position": 1
+      },
+      {
+        "id": "{{site}}.feature-coverage-brochure",
+        "key": "{{site}}.feature-coverage-brochure",
+        "sourceReference": "User request, December 11, 2026",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-coverage-brochure",
+        "enabled": true,
+        "position": 2
+      },
+      {
+        "id": "{{site}}.feature-online-beneficiary",
+        "key": "{{site}}.feature-online-beneficiary",
+        "sourceReference": "MCR v78 Main!AB171; Read & Sign!C30",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-online-beneficiary",
+        "enabled": true,
+        "position": 3
+      },
+      {
+        "id": "{{site}}.feature-online-payment",
+        "key": "{{site}}.feature-online-payment",
+        "sourceReference": "MCR v78 Main!AE171",
+        "siteKey": "{{site}}",
+        "featureKey": "feature-online-payment",
+        "enabled": false,
+        "position": 4
+      }
+    ],
+    "siteUrlParameters": [],
+    "sitePolicies": [
+      {
+        "id": "{{site}}",
+        "key": "{{site}}",
+        "sourceReference": "MCR v78 Associations!A17:D17; MCR v78 Main!AE171",
+        "siteKey": "{{site}}",
+        "position": 0,
+        "definition": {
+          "associationSelection": {
+            "mode": "fixed",
+            "fixedAssociationId": "american-society-of-civil-engineers"
+          },
+          "payment": {
+            "collection": "none",
+            "methods": [],
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": false
+          }
+        }
+      }
+    ]
+  },
+  "plannedRequirements": [
+    {
+      "id": "asce-gi-current-offer",
+      "productKey": "li-term",
+      "name": "Current GI offer deadline and filing",
+      "status": "planned",
+      "source": "MCR v78 Main!171; ASCE GI offer FAQ",
+      "statement": "What is the current offer’s response deadline and which application form code is approved for this offer?"
+    }
+  ]
+}

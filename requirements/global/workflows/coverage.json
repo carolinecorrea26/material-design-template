@@ -1,0 +1,62 @@
+{
+  "workflows": [
+    {
+      "id": "coverage-page-stages",
+      "name": "Use question and product stages on the Coverage page",
+      "status": "confirmed",
+      "statement": "Coverage uses the same election and submission order in Multi-page, Single-page and Express.",
+      "steps": [
+        { "reference": "coverage-category-availability" },
+        { "reference": "coverage-question-participation" },
+        { "reference": "coverage-product-reveal" },
+        { "reference": "applicant-product-eligibility" },
+        { "reference": "coverage-tpa-inforce-amounts" },
+        { "reference": "coverage-product-selection" },
+        { "reference": "coverage-estimate-summary" },
+        { "reference": "coverage-application-next-checks" }
+      ],
+      "source": "docs/requirements-spec/page-review.md; src/pages/Coverage.tsx; src/app/useCoverageState.ts"
+    },
+    {
+      "id": "coverage-product-reveal",
+      "name": "Reveal coverage products",
+      "status": "confirmed",
+      "statement": "Coverage and Quote use the same question-before-product order.",
+      "steps": [
+        "If the selected categories have no applicable questions, reveal products automatically. Otherwise show See my coverage options on Coverage or See my quote in the calculator.",
+        "Validate the applicable fields. An invalid answer holds the question stage and shows its error. Coverage also shows a page alert and scrolls to the first invalid field.",
+        "On success, reveal the products. Coverage keeps the answers in the draft and hides Next while the reveal action is shown or no eligible products are available. Quote moves focus to the results after an explicit reveal.",
+        "Editing an applicable answer or adding a category that requires questions returns to the question stage."
+      ],
+      "source": "src/app/workflows/QuoteCalculator.tsx; src/app/useCoverageState.ts; src/pages/Coverage.tsx"
+    },
+    {
+      "id": "coverage-product-selection",
+      "name": "Select products and configured amounts",
+      "status": "confirmed",
+      "statement": "Use the effective offering to choose a product and its applicable applicants, amounts, periods and riders. Coverage supports each eligible participant; Quote elects for the member.",
+      "steps": [
+        "Show the applicable amount and benefit controls for the product and applicant. Coverage uses configured defaults and valid locks. Quote starts at the first displayed amount choice.",
+        { "reference": "coverage-rider-controls-after-selection" },
+        { "reference": "coverage-selection-policy" }
+      ],
+      "source": "src/app/workflows/QuoteCalculator.tsx; src/app/useCoverageState.ts"
+    },
+    {
+      "id": "coverage-application-next-checks",
+      "name": "Validate and save Coverage on Next",
+      "status": "confirmed",
+      "statement": "Coverage Next validates the applicant’s requested elections before the shared save and navigation.",
+      "steps": [
+        { "reference": "form-submit-validation" },
+        { "reference": "applicant-product-eligibility" },
+        { "reference": "coverage-joint-spouse-submit-alert" },
+        { "reference": "coverage-selection-policy" },
+        { "reference": "coverage-combined-life-submit-maximum" },
+        { "reference": "form-next-save" },
+        { "reference": "coverage-dependent-only-confirmation" }
+      ],
+      "source": "src/app/useCoverageState.ts; src/domain/coverageRuntime.ts; src/domain/coverageSubmitValidation.ts; src/pages/Coverage.tsx"
+    }
+  ]
+}

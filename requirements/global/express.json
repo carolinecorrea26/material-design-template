@@ -1,0 +1,99 @@
+{
+  "id": "express",
+  "name": "Express",
+  "baseTemplate": "multi",
+  "projectState": "Future",
+  "postApprovalPages": [
+    {
+      "page": "beneficiary",
+      "name": "Beneficiary",
+      "continuesAt": "contact"
+    },
+    {
+      "page": "payment",
+      "name": "Payment",
+      "continuesAt": "docusign"
+    }
+  ],
+  "currentIntakeOnlyRules": ["payment-collection-service-boundary", "payment-product-participation", "payment-intake-path", "beneficiary-intake-path"],
+  "records": [
+    {
+      "id": "express-template",
+      "domain": "configurations",
+      "name": "Express template",
+      "detail": "Inherits Multi-page, including its Site settings, with post-approval collection."
+    },
+    {
+      "id": "express-beneficiary-collection",
+      "domain": "pages",
+      "page": "beneficiary",
+      "name": "Beneficiary after approval",
+      "detail": "Collect eligible beneficiary details in Applicant Admin after approval.",
+      "steps": [
+        "Skip Beneficiary during intake. Opening its intake route goes to Contact.",
+        "After approval, open the form in Applicant Admin for applicable approved coverage and Site mode.",
+        { "reference": "beneficiary-optional-page-opt-in" },
+        { "reference": "beneficiary-records-path" },
+        { "reference": "beneficiary-submit-checks" },
+        "Save the form’s answers to the approved-application preview."
+      ]
+    },
+    {
+      "id": "express-payment-collection",
+      "domain": "pages",
+      "page": "payment",
+      "name": "Payment after approval",
+      "detail": "Collect eligible payment details in Applicant Admin after approval.",
+      "steps": [
+        "Skip Payment during Express intake. Opening its intake route continues to DocuSign.",
+        "After approval, the local Applicant Admin opens setup when the Site allows collection and approved coverage has a collecting product.",
+        { "reference": "payment-entry-and-validation" },
+        "Save only active Payment answers to the approved-application preview. This step does not charge payment or advance signing."
+      ]
+    },
+    {
+      "id": "express-beneficiary-form",
+      "domain": "forms",
+      "page": "beneficiary",
+      "name": "Approved beneficiary form",
+      "detail": "Uses the Site’s existing Beneficiary form and product rules."
+    },
+    {
+      "id": "express-payment-form",
+      "domain": "forms",
+      "page": "payment",
+      "name": "Approved payment form",
+      "detail": "Uses the Site’s existing Payment form and product rules."
+    },
+    {
+      "id": "express-post-approval",
+      "domain": "rules",
+      "name": "Post-approval setup",
+      "detail": "Payment and Beneficiary are excluded from intake and available for applicable approved coverage."
+    },
+    {
+      "id": "express-underwriting-review",
+      "domain": "rules",
+      "name": "Express case review after submission",
+      "detail": "The Express prototype supports TPA membership review and an Underwriter decision on submitted cases.",
+      "steps": [
+        "After application submission, the TPA reviews the case and sends it to Underwriting.",
+        "The Underwriter opens the case and confirms approval or decline. The case then appears among final decisions.",
+        "In the local demo, applicable approved cases can open their setup in Applicant Admin.",
+        { "reference": "express-post-approval" }
+      ]
+    },
+    {
+      "id": "express-transition",
+      "domain": "flows",
+      "name": "Express application and review",
+      "detail": "Coverage → Contact. Review → applicable health questions → DocuSign → Receipt. Submitted cases proceed through membership review and underwriting."
+    },
+    {
+      "id": "express-workspaces",
+      "domain": "overview",
+      "name": "Express workspaces",
+      "detail": "Applicant Admin, Advisor Admin, TPA Admin, and Underwriting. The Applicant Admin prototype uses sample applications and opens both example forms after approval."
+    }
+  ]
+}

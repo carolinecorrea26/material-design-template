@@ -1,0 +1,54 @@
+{
+  "help.beneficiary.what-is": [
+    "A beneficiary is the person, people, or trust you choose to receive the money from your policy when you pass away.",
+    "This can be a family member, friend, or trust, and you can update your beneficiary choices if your situation changes.",
+    "A primary beneficiary is the person or entity who would receive the policy proceeds first.",
+    "A contingent beneficiary would receive the policy proceeds if the primary beneficiary is unable to receive them.",
+    "You may add up to ten primary and ten contingent beneficiaries online. If no beneficiary is named, proceeds will be paid according to the policy provisions.",
+    "For dependent child coverage, the beneficiary is the member."
+  ],
+  "help.beneficiary.share": [
+    "The percentage share determines how much of the policy payout each beneficiary will receive.",
+    "You assign a percentage to each individual beneficiary, and the percentages for that designation must add up to 100%.",
+    "For example, if one beneficiary is assigned 60% and another is assigned 40%, they would receive those portions of the total benefit.",
+    "If you name a trust as beneficiary, 100% of the proceeds will be paid to the trust."
+  ],
+  "help.how-applying-works.intro": "This online experience is designed to help you complete your application quickly and easily.",
+  "help.how-applying-works.steps": [
+    {
+      "title": "Apply online",
+      "body": "Complete our online application to apply for coverage that fits your needs. You'll be able to review your options and see your estimated cost."
+    },
+    {
+      "title": "Answer health questions",
+      "body": "Many types of insurance require health information to provide a decision on your application. We may ask health questions on your application, or a representative of New York Life or their medical service provider may contact you to collect your health history. If needed, we will schedule a medical exam at no cost to you and at a time and place convenient to you."
+    },
+    {
+      "title": "Get a decision",
+      "body": "Decisions are made after all information is received and reviewed by New York Life. If your application is approved, you will receive a certificate of insurance and have a 30-day no-obligation free look."
+    }
+  ],
+  "help.how-applying-works.sub-drawer-titles.quick-decision": "QuickDecision℠",
+  "help.application-review.title": "About the application review process",
+  "help.application-review.intro": "The standard application review process typically takes **a few weeks**. When **QuickDecision℠** is available, you may receive a faster decision on your application, typically without a medical exam.",
+  "help.application-review.requirements-intro": "Depending on your application, additional requirements may include:",
+  "help.application-review.what-to-expect-items": [
+    "A telephone interview",
+    "Blood and urine tests",
+    "Medical records from your physician",
+    "Additional medical or financial information"
+  ],
+  "help.application-review.decision": "Once all requirements are received, a decision is typically made within **5 business days**. If your application is approved, you will receive your Certificate of Insurance. If your application is not approved, you will receive a confidential letter explaining the decision.",
+  "help.application-review.closing-note": "**To avoid delays,** provide complete and accurate information and respond promptly to any additional requests.",
+  "help.coverage-options.intro": "Review the coverage categories available and the products offered within each category.",
+  "help.quick-decision.title-prefix": "What is",
+  "help.quick-decision.availability": "available! Get a real-time or faster decision on your application, typically without a medical exam.",
+  "help.quick-decision.show-more": "Show more",
+  "help.quick-decision.show-less": "Show less",
+  "help.quick-decision.intro": "QuickDecision℠ uses your responses to health questions and securely accessed data—such as prescription history, medical claims, driving records, and prior insurance activity—to help us make faster decisions on your application. In many cases, this means no medical exams or lab tests are needed.",
+  "help.quick-decision.approval": "Approval decisions are conditional upon confirmation of your group status and eligibility for the selected coverage amount. If more review is needed, your application may be referred to an underwriter who may contact you for additional information.",
+  "help.quick-decision.legal": "QuickDecision℠ may not be available for all insurance products and may not be available in all states and territories.",
+  "help.coverage-portfolio.title": "Coverage portfolio",
+  "help.coverage-portfolio.intro": "The following coverage is currently in force based on your membership record.",
+  "payment.help.handling": "How is my payment information handled?"
+}

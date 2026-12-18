@@ -1,0 +1,88 @@
+{
+  "workflows": [
+    {
+      "id": "review-and-consent-path",
+      "name": "Review the application and save consent",
+      "status": "confirmed",
+      "statement": "Applicant and verified advisor-prepared applications use the same Review checks. Save Review before entering the participating Health, Payment or signing steps.",
+      "steps": [
+        { "reference": "review-applicable-completed-sections" },
+        { "reference": "review-shared-policy" },
+        { "reference": "review-jurisdiction-and-consent" },
+        { "reference": "review-legal-presentation" },
+        { "reference": "review-important-notice-viewer" },
+        { "reference": "review-edit-workflow" },
+        { "reference": "review-adult-acknowledgements" },
+        { "reference": "review-remaining-steps" },
+        { "reference": "form-submit-validation" },
+        { "reference": "review-next-checks" },
+        { "reference": "form-next-save" },
+        "After the save, lock Review edits and proceed to the first participating Health page. If Health is skipped, continue to Payment when applicable in Multi-page or Single-page, or proceed to signing."
+      ],
+      "source": "src/pages/Review.tsx; src/config/reviewExperience.ts; src/app/RoutePage.tsx; src/config/template/express.ts"
+    },
+    {
+      "id": "payment-intake-path",
+      "name": "Collect Payment before signing",
+      "status": "confirmed",
+      "templates": ["multi", "single"],
+      "statement": "After applicable Health pages, open Payment when the Site permits collection and a current product collects payment.",
+      "steps": [
+        { "reference": "payment-product-participation" },
+        { "reference": "payment-entry-and-validation" },
+        { "reference": "form-next-save" },
+        { "reference": "payment-collection-service-boundary" }
+      ],
+      "source": "src/config/flowGates.ts; src/pages/Payment.tsx; src/app/RoutePage.tsx"
+    },
+    {
+      "id": "payment-entry-and-validation",
+      "name": "Apply effective Payment rules and validate the active answers",
+      "status": "confirmed",
+      "statement": "Use the same Payment form and product policy in Current intake and Express approved setup.",
+      "steps": [
+        { "reference": "payment-effective-product-elections" },
+        { "reference": "payment-defaults-and-sharing" },
+        { "reference": "payment-configurable-notes" },
+        { "reference": "payment-active-storage" },
+        { "reference": "form-submit-validation" },
+        { "reference": "payment-active-validation" }
+      ],
+      "source": "src/pages/Payment.tsx; src/domain/paymentProducts.ts; src/domain/sharedPaymentChoices.ts; src/domain/paymentAnswers.ts; src/dev/preview/ApprovedApplicantPreview.tsx"
+    },
+    {
+      "id": "sign-and-submit-path",
+      "name": "Sign and submit the application",
+      "status": "confirmed",
+      "statement": "All three layouts use the shared signing and submission requirements after preceding applicable steps are saved.",
+      "steps": [
+        { "reference": "docusign-required-signers" },
+        { "reference": "docusign-shared-document-content" },
+        { "reference": "docusign-shared-handoff" },
+        { "reference": "external-provider-handoff" },
+        { "reference": "signing-evidence-integrity" },
+        { "reference": "docusign-completion-submits" },
+        { "reference": "receipt-confirmation-email" },
+        "The local preview opens the configured image sequence. The last screen advances the simulated workflow; the saved application service can return an idempotent submission reference, and the browser-only preview can continue without a service. This interaction supplies no provider signing evidence."
+      ],
+      "source": "src/pages/DocuSign.tsx; src/components/feedback/PrototypeHandoffPage.tsx; src/app/RoutePage.tsx; src/services/applicantSaveService.ts; scripts/applicant-saves.mjs"
+    },
+    {
+      "id": "receipt-after-submission",
+      "name": "Confirm the submitted application on Receipt",
+      "status": "confirmed",
+      "statement": "Show the confirmation and applicable documents before the ordered coverage decisions. Read the submission already made.",
+      "steps": [
+        { "reference": "receipt-result-integrity" },
+        { "reference": "receipt-confirmation-reference" },
+        { "reference": "receipt-payment-notice-applicability" },
+        { "reference": "receipt-underwriting-next-steps" },
+        { "reference": "receipt-document-boundary" },
+        { "reference": "receipt-source-composition" },
+        "Express Receipt suppresses intake payment information and offers application tracking when the workspace is enabled.",
+        "Receipt email is an example in the local preview. The local download actions show an unavailable message and the browser uses a scoped preview reference when no submission reference is returned."
+      ],
+      "source": "src/pages/Receipt.tsx; src/domain/receiptConfirmation.ts; src/domain/receiptPresentation.ts; src/utils/mockEmail.ts"
+    }
+  ]
+}

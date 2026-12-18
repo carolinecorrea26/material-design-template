@@ -1,0 +1,897 @@
+{
+  "page": "profile",
+  "fields": [
+    {
+      "field": "height-feet",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "height-inches",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "weight-lbs",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "weight-12-months-ago-lbs",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "social-security-number",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "marital-status",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "has-drivers-license",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "intend-live-outside-us",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "travel-outside-us-six-months",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "drivers-license-number",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "drivers-license-state",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "outside-us-country",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "travel-outside-us-country",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "physician-first-name",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "physician-last-name",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "physician-phone",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "medical-facility-name",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "medical-facility-street-address",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "medical-facility-apt-suite",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "medical-city",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "medical-state",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "medical-zip-code",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "has-other-life-insurance",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "existing-life-insurance-amount",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "is-replacing-life-insurance",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "has-pending-life-insurance-applications",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "pending-life-insurance-amount",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "pending-life-insurance-company",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "has-disability-insurance",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "di-company-name",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "di-company-monthly-benefit",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "di-company-benefit-period",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "di-company-waiting-period",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "is-replacing-disability-insurance",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "disability-replacement-amount",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "field": "total-net-worth",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "total-annual-unearned-income",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "is-self-employed",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "is-sole-proprietor",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "is-professional-corporation",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "sole-proprietor-gross-income",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "sole-proprietor-gross-earnings",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "sole-proprietor-business-expenses",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "professional-corporation-annual-salary",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "professional-corporation-s-corp-distribution",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "professional-corporation-dividends",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "professional-corporation-bonus",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "bonus-payment-frequency",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "professional-corporation-commission",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "commission-payment-frequency",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "professional-corporation-benefits-cost",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "years-self-employed",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "work-from-home",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "has-work-location-outside-home",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "work-location-details",
+      "people": [
+        "self"
+      ]
+    }
+  ],
+  "constraints": {
+    "social-security-number": {
+      "fixedProperties": [
+        "format",
+        "inputMode"
+      ]
+    },
+    "drivers-license-number": {
+      "fixedProperties": [
+        "format",
+        "inputMode"
+      ]
+    },
+    "physician-phone": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "medical-zip-code": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "existing-life-insurance-amount": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "pending-life-insurance-amount": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "di-company-name": {
+      "included": true,
+      "required": true
+    },
+    "di-company-monthly-benefit": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "format",
+        "inputMode"
+      ]
+    },
+    "di-company-benefit-period": {
+      "included": true,
+      "required": true
+    },
+    "di-company-waiting-period": {
+      "included": true,
+      "required": true
+    },
+    "disability-replacement-amount": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "total-net-worth": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "total-annual-unearned-income": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "sole-proprietor-gross-income": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "sole-proprietor-gross-earnings": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "sole-proprietor-business-expenses": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "professional-corporation-annual-salary": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "professional-corporation-s-corp-distribution": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "professional-corporation-dividends": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "professional-corporation-bonus": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "professional-corporation-commission": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "professional-corporation-benefits-cost": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "has-other-life-insurance": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "is-replacing-disability-insurance": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "work-from-home": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "pending-life-insurance-company": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "years-self-employed": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "has-disability-insurance": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "commission-payment-frequency": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "has-pending-life-insurance-applications": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "work-location-details": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "bonus-payment-frequency": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "has-work-location-outside-home": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "is-replacing-life-insurance": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "is-self-employed": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "is-professional-corporation": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "is-sole-proprietor": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "physician-first-name": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "physician-last-name": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "medical-facility-name": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "medical-facility-street-address": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "medical-facility-apt-suite": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "medical-city": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    },
+    "medical-state": {
+      "included": true,
+      "fixedProperties": [
+        "label",
+        "required",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength",
+        "optionalForProducts"
+      ]
+    }
+  }
+}

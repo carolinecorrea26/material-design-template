@@ -1,0 +1,58 @@
+{
+  "rules": [
+    {
+      "id": "form-submit-validation",
+      "name": "Validate the form before saving or advancing",
+      "status": "confirmed",
+      "replaces": ["form-next-validation", "rule-validation-page-advance"],
+      "statement": "Validate registered fields first. On a field error, show a summary and direct the applicant toward the first invalid field. Prepare the submitted values and apply the page check after field validation. On a page error, show its message and scroll to the top. Keep the current form open on failure. Passing both checks clears the page error and allows the configured save.",
+      "source": "src/app/RoutePage.tsx; requirements/mappings/requirements/form-route-page.json; src/app/RoutePage.navigation.test.tsx"
+    },
+    {
+      "id": "form-navigation-destination",
+      "name": "Resolve the participating form destination",
+      "status": "confirmed",
+      "statement": "Resolve Next and form Back from the current answers and effective page order. Omit disabled Site pages and skip pages whose current participation gate does not apply. Next honors a page’s explicit destination first, including a deliberate stop. When Payment has no next destination, continue to Receipt. Express defers its Payment and Beneficiary collection to post-approval.",
+      "replaces": ["form-next-destination", "rule-application-flow-resolved-next-back-navigation", "rule-application-flow-client-page-mode-none"],
+      "source": "src/config/formFlow.ts; src/app/RoutePage.tsx; requirements/global/express.json"
+    },
+    {
+      "id": "form-progress-stages",
+      "name": "Show progress for participating stages",
+      "status": "confirmed",
+      "statement": "Group participating Health pages within the shared Review progress stage. Apply the effective route and participation gates and retain the current page while it is in the route. Drop progress stages with no remaining pages.",
+      "uses": ["form-navigation-destination", "health-participation-and-storage"],
+      "replaces": ["rule-progress-navigation-health-grouped-in-progress", "rule-progress-navigation-skipped-stages-removed"],
+      "source": "src/config/progressSteps.ts; requirements/global/navigation.json"
+    },
+    {
+      "id": "form-single-page-layout",
+      "name": "Use the shared application pages in the Single-page layout",
+      "status": "confirmed",
+      "templates": ["single"],
+      "statement": "Render the shared application forms as vertical sections beneath the configured Home content and artwork. Advance within the embedded flow and reopen earlier sections for permitted edits. Apply the shared form checks and participation. The Single-page theme forces narrow layout at md, lg and xl and retains the real sm breakpoint.",
+      "replaces": [
+        "rule-form-template-single-template-forces-the-narrow-screen-layout-not-a-separate-one-page-form",
+        "rule-form-template-sm-breakpoint-stays-real-so-sm-level-padding-isn-t-lost",
+        "rule-form-template-home-hero-membership-share-one-column-at-different-max-widths"
+      ],
+      "source": "src/app/App.tsx; src/app/theme.ts; src/app/SinglePageApplication.tsx; src/components/layout/SinglePageSections.tsx"
+    },
+    {
+      "id": "form-local-draft",
+      "name": "Retain current form answers in the browser draft",
+      "status": "confirmed",
+      "statement": "Write accepted submissions and current Back values to the shared browser draft. On unmount, cache values from the current draft when the form has not already written them. Form Back and unmount affect only the browser draft. Start new application and a verified Resume can supersede the draft.",
+      "replaces": ["rule-persistence-values-preserved-during-navigation"],
+      "uses": ["reset-application-draft", "resume-verification-and-return"],
+      "source": "src/app/RoutePage.tsx; src/app/ApplicationFormContext.tsx; src/app/RoutePage.persistence.test.tsx"
+    },
+    {
+      "id": "form-transition-loading",
+      "name": "Show shared form transition feedback",
+      "status": "confirmed",
+      "statement": "Show the Next spinner from submission through the configured save and forward load when the shared Next control is visible. After validation, show the form skeleton while saving or loading the destination. Use the same skeleton for form Back and for browser Back between routed form pages. Reserve the outgoing form height during loading, including fast transitions. On routed pages, reset scroll while the skeleton is visible and keep the header and progress on the outgoing page until the destination is ready. Reveal the destination and ease to its height when motion is enabled. Single-page uses the same loading feedback for embedded section transitions.",
+      "source": "User form transition review December 16, 2026; src/app/RoutePage.tsx; src/app/formPageTransition.ts; src/components/layout/AppBody.tsx; src/components/layout/SinglePageSections.tsx; src/app/RoutePage.navigation.test.tsx"
+    }
+  ]
+}

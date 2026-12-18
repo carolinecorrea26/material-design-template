@@ -1,0 +1,44 @@
+{
+  "validations": [
+    {
+      "id": "docusign-start-workflow",
+      "name": "Open the saved signing workflow",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "resume.error.technical",
+      "statement": "When a saved application uses the workflow service, open the signing stage before enabling the preview. An entry failure stays on the signing screen and the continue action retries entry.",
+      "source": "src/pages/DocuSign.tsx; src/components/feedback/PrototypeHandoffPage.tsx"
+    },
+    {
+      "id": "docusign-complete-workflow",
+      "name": "Wait for submission before opening Receipt",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "recovery.technical-error.message",
+      "statement": "The last screen completes the signing workflow. A saved application waits for the service response. A failed save or submission stays on signing and shows the shared technical message. A returned submission reference passes to Receipt.",
+      "source": "src/app/RoutePage.tsx; src/services/applicantSaveService.ts; scripts/applicant-saves.mjs"
+    },
+    {
+      "id": "receipt-outcome-required",
+      "name": "Require resolved underwriting and explicit QuickDecision results",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "recovery.technical-error.message",
+      "statement": "Before rendering confirmation, resolve underwriting for the selected entries and require a recognized outcome for each QuickDecision election. Missing or unrecognized results and unresolved underwriting display the shared technical-error page. An explicit Database unavailable result remains an underwriting outcome.",
+      "source": "src/domain/receiptPresentation.ts; src/pages/Receipt.tsx"
+    },
+    {
+      "id": "receipt-preview-download",
+      "name": "Report preview document availability",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "application.ui.document-downloads-unavailable",
+      "statement": "Local preview download actions display the document-status message while keeping the confirmation and decisions visible. The same active-payment rule controls the Payment PDF action and the payment notice.",
+      "source": "src/pages/Receipt.tsx; src/domain/paymentAnswers.ts"
+    }
+  ]
+}

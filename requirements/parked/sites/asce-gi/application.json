@@ -1,0 +1,135 @@
+{
+  "site": "asce-gi",
+  "records": {
+    "sites": [
+      {
+        "id": "asce-gi",
+        "key": "asce-gi",
+        "sourceReference": "User request, December 11, 2026; MCR v78 URLs!A46",
+        "hostingAssociationId": "asce",
+        "name": "ASCE GI",
+        "displayName": "ASCE GI",
+        "status": "active",
+        "environment": "demo",
+        "templateType": "single",
+        "legacyClientId": "ascegi",
+        "deletedAt": null,
+        "createdAt": "2026-12-11T00:00:00.000Z",
+        "updatedAt": "2026-12-11T00:00:00.000Z"
+      }
+    ],
+    "siteAssociations": [
+      {
+        "id": "{{site}}--american-society-of-civil-engineers",
+        "key": "{{site}}--american-society-of-civil-engineers",
+        "sourceReference": "MCR v78 Associations!A17:D17",
+        "siteKey": "{{site}}",
+        "associationKey": "american-society-of-civil-engineers",
+        "enabled": true,
+        "position": 0
+      }
+    ],
+    "brandingProfiles": [
+      {
+        "id": "site:{{site}}",
+        "key": "site:{{site}}",
+        "sourceReference": "MCR v78 Associations!A17:D17; existing ASCE logo",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "position": 0,
+        "definition": {
+          "name": "American Society of Civil Engineers",
+          "acronym": "ASCE",
+          "logo": "/client/asce/logo.png",
+          "logoAlt": "American Society of Civil Engineers logo"
+        }
+      }
+    ],
+    "supportProfiles": [
+      {
+        "id": "site:{{site}}",
+        "key": "site:{{site}}",
+        "sourceReference": "MCR v78 Associations!A17:D17",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "position": 0,
+        "definition": {
+          "phone": "8006502723",
+          "phoneDisplay": "(800) 650-2723",
+          "email": "customerservice@asceinsurance.com",
+          "website": "asceinsurance.com",
+          "address": {
+            "organization": "Pearl Insurance",
+            "street": "1200 E. Glen Avenue",
+            "city": "Peoria Heights",
+            "state": "Illinois",
+            "zip": "61616"
+          }
+        }
+      }
+    ],
+    "configurationValues": [
+      {
+        "id": "{{site}}.licenseInfo",
+        "key": "{{site}}.licenseInfo",
+        "sourceReference": "MCR v78 Associations!A17:D17",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "licenseInfo",
+        "value": [
+          "CA Agency License # 0F76076",
+          "AR Agency License # 100106280"
+        ],
+        "position": 0
+      },
+      {
+        "id": "{{site}}.review-policy",
+        "key": "{{site}}.review-policy",
+        "sourceReference": "MCR v78 Read & Sign!C30 and Main!U171",
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "shared.review-policy",
+        "value": {
+          "version": 1,
+          "underwritingFlag": {
+            "rules": []
+          },
+          "fraud": {
+            "$default": true
+          },
+          "blocks": {
+            "$default": true
+          },
+          "authorization": {
+            "$default": true
+          },
+          "consent": {
+            "$default": true
+          },
+          "premiumContributionStatement": "I understand that insurance will become effective on the date my application is received provided (a) it is received by the Plan Administrator within the “Limited Time Offer” period indicated; (b) the initial contribution is paid in a timely manner; (c) I am not confined or incapacitated on the date insurance would otherwise take effect; (d) I have never previously been declined for this coverage; and (e) I am not currently insured under the requested plan.  I understand that the beneficiary will be in accord with the group policy until I name a different beneficiary.",
+          "importantNotice": {
+            "$default": true
+          },
+          "documentLinks": {
+            "$default": true
+          }
+        },
+        "position": 0
+      }
+    ],
+    "siteDocuments": [
+      {
+        "id": "{{site}}.product.li-term.brochure",
+        "key": "{{site}}.product.li-term.brochure",
+        "sourceReference": "User request, December 11, 2026",
+        "siteKey": "{{site}}",
+        "documentKey": "product.li-term.brochure",
+        "position": 0
+      }
+    ]
+  }
+}

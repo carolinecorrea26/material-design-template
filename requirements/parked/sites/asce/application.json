@@ -1,0 +1,466 @@
+{
+  "site": "asce",
+  "records": {
+    "siteEnvironmentLinks": [
+      {
+        "key": "asce-production",
+        "environment": "production",
+        "linkType": "launch",
+        "label": "ASCE production",
+        "url": "https://asce.nylinsure.com",
+        "active": true,
+        "id": "asce-production",
+        "siteKey": "{{site}}",
+        "position": 0,
+        "displayId": 274148522317982,
+        "providedBy": null,
+        "sourceReference": "ASCE_Portal_Site_Rules.xlsx, URLs!A2:D8"
+      },
+      {
+        "key": "asce-pre-production",
+        "environment": "pre-production",
+        "linkType": "launch",
+        "label": "ASCE pre-production",
+        "url": "https://ascepreview.nylinsure2.com",
+        "active": true,
+        "id": "asce-pre-production",
+        "siteKey": "{{site}}",
+        "position": 1,
+        "displayId": 31545682336250,
+        "providedBy": null,
+        "sourceReference": "ASCE_Portal_Site_Rules.xlsx, URLs!A2:D8"
+      },
+      {
+        "key": "asce-test",
+        "environment": "test",
+        "linkType": "launch",
+        "label": "ASCE test / model",
+        "url": "https://asce.nylinsure2.com",
+        "active": true,
+        "id": "asce-test",
+        "siteKey": "{{site}}",
+        "position": 2,
+        "displayId": 76149427432833,
+        "providedBy": null,
+        "sourceReference": "ASCE_Portal_Site_Rules.xlsx, URLs!A2:D8"
+      },
+      {
+        "key": "asce-automation",
+        "environment": "automation",
+        "linkType": "launch",
+        "label": "ASCE automation",
+        "url": "https://ascepreview2.nylinsure2.com",
+        "active": true,
+        "id": "asce-automation",
+        "siteKey": "{{site}}",
+        "position": 3,
+        "displayId": 168598626771654,
+        "providedBy": null,
+        "sourceReference": "ASCE_Portal_Site_Rules.xlsx, URLs!A2:D8"
+      },
+      {
+        "key": "asce-campaign",
+        "environment": "production",
+        "linkType": "campaign",
+        "label": "ASCE campaign (pending confirmation)",
+        "url": "https://asce.nylinsure.com/?campaign=online",
+        "active": false,
+        "id": "asce-campaign",
+        "siteKey": "{{site}}",
+        "position": 4,
+        "displayId": 76094045886031,
+        "providedBy": null,
+        "sourceReference": "ASCE_Portal_Site_Rules.xlsx, URLs!A2:D8"
+      },
+      {
+        "key": "asce-apply",
+        "environment": "test",
+        "linkType": "apply",
+        "label": "ASCE apply form",
+        "url": "https://asce.nylinsure2.com/index.html?apply=form",
+        "active": true,
+        "id": "asce-apply",
+        "siteKey": "{{site}}",
+        "position": 5,
+        "displayId": 124618629395935,
+        "providedBy": null,
+        "sourceReference": "ASCE_Portal_Site_Rules.xlsx, URLs!A2:D8"
+      },
+      {
+        "key": "asce-returning",
+        "environment": "production",
+        "linkType": "returning",
+        "label": "ASCE no-save variation (behavior unconfirmed)",
+        "url": "https://asce.nylinsure.com/?nsc=true",
+        "active": false,
+        "id": "asce-returning",
+        "siteKey": "{{site}}",
+        "position": 6,
+        "displayId": 268663963087717,
+        "providedBy": null,
+        "sourceReference": "ASCE_Portal_Site_Rules.xlsx, URLs!A2:D8"
+      },
+      {
+        "id": "asce-uat",
+        "key": "asce-uat",
+        "siteKey": "{{site}}",
+        "environment": "uat-sandbox",
+        "linkType": "launch",
+        "label": "ASCE UAT Sandbox",
+        "url": "https://site1ux2preview.nylinsure2.com",
+        "active": true,
+        "position": 7,
+        "sourceReference": "User request, December 15, 2026"
+      }
+    ],
+    "configurationValues": [
+      {
+        "id": "client:{{site}}.theme.type",
+        "key": "client:{{site}}.theme.type",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "theme.type",
+        "value": "preset",
+        "position": 0,
+        "displayId": 92164992451949,
+        "providedBy": null,
+        "sourceReference": "prototype:configurationValues/client:asce.theme.type"
+      },
+      {
+        "id": "client:{{site}}.theme.preset",
+        "key": "client:{{site}}.theme.preset",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "theme.preset",
+        "value": "default",
+        "position": 1,
+        "displayId": 40050374471390,
+        "providedBy": null,
+        "sourceReference": "prototype:configurationValues/client:asce.theme.preset"
+      },
+      {
+        "id": "client:{{site}}.features.chat",
+        "key": "client:{{site}}.features.chat",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "features.chat",
+        "value": true,
+        "position": 69,
+        "displayId": 113964927207489,
+        "providedBy": null,
+        "sourceReference": "prototype:configurationValues/client:asce.features.chat"
+      },
+      {
+        "id": "client:{{site}}.features.chatUrl",
+        "key": "client:{{site}}.features.chatUrl",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "features.chatUrl",
+        "value": "https://app.five9.com/clients/consoles/ChatConsole/index.html?title=Chat&tenant=Pearl%20Insurance&profiles=ASCE%20-%20Current%2CASCE%20-%20New%20or%20Additional&showProfiles=true&autostart=true&profileLabel=Are%20you%20looking%20for%20help%20with%20Current%20or%20New%2FAdditional%20coverage%3F&theme=default-theme.css&surveyOptions=%7B%22showComment%22%3Afalse%2C%22requireComment%22%3Afalse%7D&fields=%7B%22name%22%3A%7B%22value%22%3A%22Chat%20User%22%2C%22show%22%3Afalse%2C%22label%22%3A%22Name%22%7D%2C%22email%22%3A%7B%22value%22%3A%22%22%2C%22show%22%3Atrue%2C%22label%22%3A%22Email%22%7D%2C%22Chat.First_Name%22%3A%7B%22value%22%3A%22%22%2C%22show%22%3Atrue%2C%22label%22%3A%22First%20Name%22%2C%22required%22%3Atrue%7D%2C%22Chat.Last_Name%22%3A%7B%22value%22%3A%22%22%2C%22show%22%3Atrue%2C%22label%22%3A%22Last%20Name%22%2C%22required%22%3Atrue%7D%2C%22UserLocale%22%3A%7B%22value%22%3A%22en%22%2C%22show%22%3Afalse%7D%7D&playSoundOnMessage=true&allowCustomerToControlSoundPlay=false&showEmailButton=false&hideDuringAfterHours=true&useBusinessHours=false&showPrintButton=true&allowUsabilityMenu=false&enableCallback=false&allowRequestLiveAgent=false&namespace=asceinsurance.com&ga=G-XYD9Q953HL",
+        "position": 70,
+        "displayId": 262799600624786,
+        "providedBy": null,
+        "sourceReference": "prototype:configurationValues/client:asce.features.chatUrl"
+      },
+      {
+        "id": "client:{{site}}.licenseInfo",
+        "key": "client:{{site}}.licenseInfo",
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "configurationKey": "licenseInfo",
+        "value": [
+          "CA Agency License # 0F76076",
+          "AR Agency License # 100106280"
+        ],
+        "position": 71,
+        "displayId": 272872043465907,
+        "providedBy": null,
+        "sourceReference": "prototype:configurationValues/client:asce.licenseInfo"
+      },
+      {
+        "id": "{{site}}.review-policy",
+        "key": "{{site}}.review-policy",
+        "displayId": 245822556998220,
+        "providedBy": null,
+        "sourceReference": "Inherit shared Review policy/default; Master Client Requirements v78, Read & Sign; confirmed review decisions",
+        "position": 0,
+        "scope": "site",
+        "siteKey": "{{site}}",
+        "hostingAssociationKey": null,
+        "configurationKey": "shared.review-policy",
+        "value": {
+          "$default": true
+        }
+      }
+    ],
+    "siteFlows": [],
+    "brandingProfiles": [
+      {
+        "id": "client:asce",
+        "key": "client:asce",
+        "definition": {
+          "name": "American Society of Civil Engineers",
+          "acronym": "ASCE",
+          "logo": "/client/asce/logo.png",
+          "logoAlt": "American Society of Civil Engineers logo"
+        },
+        "position": 0,
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "displayId": 137453496738385,
+        "providedBy": null,
+        "sourceReference": "prototype:brandingProfiles/client:asce"
+      }
+    ],
+    "supportProfiles": [
+      {
+        "id": "client:asce",
+        "key": "client:asce",
+        "definition": {
+          "phone": "8006502723",
+          "phoneDisplay": "(800) 650-2723",
+          "helpPhone": {
+            "phone": "8885547255",
+            "phoneDisplay": "(888) 554-7255"
+          },
+          "phoneHours": "M-F 8:00am-5:00pm CST",
+          "email": "customerservice@asceinsurance.com",
+          "website": "asceinsurance.com",
+          "address": {
+            "organization": "Pearl Insurance",
+            "street": "1200 E. Glen Avenue",
+            "city": "Peoria Heights",
+            "state": "Illinois",
+            "zip": "61616"
+          }
+        },
+        "position": 0,
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "sourceReference": "Associations!D16; user prototype review December 2, 2026",
+        "providedBy": null,
+        "displayId": 93993997753463
+      }
+    ],
+    "siteDocuments": [
+      {
+        "id": "{{site}}.footer.termsOfUseContent",
+        "key": "{{site}}.footer.termsOfUseContent",
+        "siteKey": "{{site}}",
+        "documentKey": "footer.termsOfUseContent",
+        "position": 0,
+        "displayId": 116742127134503,
+        "providedBy": null,
+        "sourceReference": "prototype:siteDocuments/asce.footer.termsOfUseContent"
+      },
+      {
+        "id": "{{site}}.footer.privacyNoticeContent",
+        "key": "{{site}}.footer.privacyNoticeContent",
+        "siteKey": "{{site}}",
+        "documentKey": "footer.privacyNoticeContent",
+        "position": 1,
+        "displayId": 91906338017478,
+        "providedBy": null,
+        "sourceReference": "prototype:siteDocuments/asce.footer.privacyNoticeContent"
+      },
+      {
+        "id": "{{site}}.product.li-term.brochure",
+        "key": "{{site}}.product.li-term.brochure",
+        "siteKey": "{{site}}",
+        "documentKey": "product.li-term.brochure",
+        "position": 2,
+        "displayId": 170480215437877,
+        "providedBy": null,
+        "sourceReference": "prototype:siteDocuments/asce.product.li-term.brochure"
+      },
+      {
+        "id": "{{site}}.product.li-10yr.brochure",
+        "key": "{{site}}.product.li-10yr.brochure",
+        "siteKey": "{{site}}",
+        "documentKey": "product.li-10yr.brochure",
+        "position": 3,
+        "displayId": 7378795593557,
+        "providedBy": null,
+        "sourceReference": "prototype:siteDocuments/asce.product.li-10yr.brochure"
+      },
+      {
+        "id": "{{site}}.product.li-20yr.brochure",
+        "key": "{{site}}.product.li-20yr.brochure",
+        "siteKey": "{{site}}",
+        "documentKey": "product.li-20yr.brochure",
+        "position": 4,
+        "displayId": 230040706456540,
+        "providedBy": null,
+        "sourceReference": "prototype:siteDocuments/asce.product.li-20yr.brochure"
+      },
+      {
+        "id": "{{site}}.product.li-add.brochure",
+        "key": "{{site}}.product.li-add.brochure",
+        "siteKey": "{{site}}",
+        "documentKey": "product.li-add.brochure",
+        "position": 5,
+        "displayId": 123790412645380,
+        "providedBy": null,
+        "sourceReference": "prototype:siteDocuments/asce.product.li-add.brochure"
+      },
+      {
+        "id": "{{site}}.product.di-ltd.brochure",
+        "key": "{{site}}.product.di-ltd.brochure",
+        "siteKey": "{{site}}",
+        "documentKey": "product.di-ltd.brochure",
+        "position": 6,
+        "displayId": 90304672004537,
+        "providedBy": null,
+        "sourceReference": "prototype:siteDocuments/asce.product.di-ltd.brochure"
+      }
+    ],
+    "siteEmailTemplates": [
+      {
+        "id": "{{site}}.autosave",
+        "key": "{{site}}.autosave",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "autosave",
+        "enabled": true,
+        "position": 0,
+        "displayId": 47943270916495,
+        "providedBy": null,
+        "sourceReference": "prototype:siteEmailTemplates/asce.autosave"
+      },
+      {
+        "id": "{{site}}.receipt",
+        "key": "{{site}}.receipt",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "receipt",
+        "enabled": true,
+        "position": 1,
+        "displayId": 65722702072567,
+        "providedBy": null,
+        "sourceReference": "prototype:siteEmailTemplates/asce.receipt"
+      },
+      {
+        "id": "{{site}}.resume-magic-link",
+        "key": "{{site}}.resume-magic-link",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "resume-magic-link",
+        "enabled": true,
+        "position": 2,
+        "displayId": 269131139221795,
+        "providedBy": null,
+        "sourceReference": "prototype:siteEmailTemplates/asce.resume-magic-link"
+      },
+      {
+        "id": "{{site}}.pending-reminder",
+        "key": "{{site}}.pending-reminder",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "pending-reminder",
+        "enabled": true,
+        "position": 3,
+        "displayId": 171418439713741,
+        "providedBy": null,
+        "sourceReference": "prototype:siteEmailTemplates/asce.pending-reminder"
+      },
+      {
+        "id": "{{site}}.purge-reminder",
+        "key": "{{site}}.purge-reminder",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "purge-reminder",
+        "enabled": true,
+        "position": 4,
+        "displayId": 144908318604997,
+        "providedBy": null,
+        "sourceReference": "prototype:siteEmailTemplates/asce.purge-reminder"
+      },
+      {
+        "id": "{{site}}.advisor-sent-for-signature",
+        "key": "{{site}}.advisor-sent-for-signature",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "advisor-sent-for-signature",
+        "enabled": true,
+        "position": 5,
+        "displayId": 128087695474769,
+        "providedBy": null,
+        "sourceReference": "prototype:siteEmailTemplates/asce.advisor-sent-for-signature"
+      },
+      {
+        "id": "{{site}}.advisor-sent-to-applicant",
+        "key": "{{site}}.advisor-sent-to-applicant",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "advisor-sent-to-applicant",
+        "enabled": true,
+        "position": 6,
+        "displayId": 235983205655165,
+        "providedBy": null,
+        "sourceReference": "prototype:siteEmailTemplates/asce.advisor-sent-to-applicant"
+      },
+      {
+        "id": "{{site}}.advisor-pending-reminder",
+        "key": "{{site}}.advisor-pending-reminder",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "advisor-pending-reminder",
+        "enabled": true,
+        "position": 7,
+        "displayId": 59787655341938,
+        "providedBy": null,
+        "sourceReference": "prototype:siteEmailTemplates/asce.advisor-pending-reminder"
+      },
+      {
+        "id": "{{site}}.advisor-edit-request",
+        "key": "{{site}}.advisor-edit-request",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "advisor-edit-request",
+        "enabled": true,
+        "position": 8,
+        "displayId": 212400063503946,
+        "providedBy": null,
+        "sourceReference": "prototype:siteEmailTemplates/asce.advisor-edit-request"
+      },
+      {
+        "id": "{{site}}.advisor-application-complete",
+        "key": "{{site}}.advisor-application-complete",
+        "siteKey": "{{site}}",
+        "emailTemplateKey": "advisor-application-complete",
+        "enabled": true,
+        "position": 9,
+        "displayId": 75688634336056,
+        "providedBy": null,
+        "sourceReference": "prototype:siteEmailTemplates/asce.advisor-application-complete"
+      }
+    ],
+    "sites": [
+      {
+        "id": "asce",
+        "hostingAssociationId": "asce",
+        "key": "asce",
+        "name": "ASCE Site",
+        "displayName": "ASCE Site",
+        "status": "active",
+        "migrationStage": "QA",
+        "environment": "demo",
+        "templateType": "multi",
+        "legacyClientId": "asce",
+        "deletedAt": null,
+        "sourceReference": "prototype:sites/asce",
+        "createdAt": "2026-09-01T12:00:00.000Z",
+        "updatedAt": "2026-09-01T12:00:00.000Z"
+      }
+    ],
+    "siteAssociations": [
+      {
+        "id": "{{site}}--american-society-of-civil-engineers",
+        "key": "{{site}}--american-society-of-civil-engineers",
+        "siteKey": "{{site}}",
+        "associationKey": "american-society-of-civil-engineers",
+        "enabled": true,
+        "position": 1,
+        "sourceReference": "prototype:siteAssociations/{{site}}--american-society-of-civil-engineers"
+      }
+    ]
+  }
+}

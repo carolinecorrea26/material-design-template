@@ -1,0 +1,60 @@
+{
+  "component": "form-route-page",
+  "pages": [
+    "membership",
+    "eligibility",
+    "coverage",
+    "beneficiary",
+    "contact",
+    "profile",
+    "review",
+    "health-si",
+    "health-tele",
+    "health-di-supp",
+    "health-cir",
+    "payment",
+    "docusign",
+    "health-qd",
+    "advisor-login"
+  ],
+  "rules": [
+    "browser-autofill-self-only",
+    "shared-disclosure-print",
+    "recovery-technical-failure",
+    "applicant-section-headings",
+    "applicant-active-participation",
+    "applicant-owner-requirements",
+    "applicant-availability-url",
+    "shared-action-typography",
+    "global-page-configuration-boundary",
+    "shared-content-references",
+    "form-submit-validation",
+    "form-navigation-destination",
+    "form-progress-stages",
+    "form-local-draft",
+    "form-transition-loading"
+  ],
+  "workflows": [
+    "form-next-save",
+    "form-next-transition",
+    "form-back-transition",
+    "form-browser-back"
+  ],
+  "validations": [
+    {
+      "validation": "field-definition-checks",
+      "trigger": "next",
+      "scope": "registered-fields"
+    },
+    {
+      "validation": "form-validation-summary",
+      "trigger": "next",
+      "scope": "workflow"
+    },
+    {
+      "validation": "page-validation-callback",
+      "trigger": "next",
+      "scope": "workflow"
+    }
+  ]
+}

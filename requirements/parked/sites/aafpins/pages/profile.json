@@ -1,0 +1,28 @@
+{
+  "page": "profile",
+  "fieldVisibility": [
+    {
+      "field": "has-disability-insurance",
+      "when": {
+        "all": [
+          {
+            "field": "disability-membership-class",
+            "notEquals": "uniformed-resident"
+          },
+          {
+            "field": "disability-membership-class",
+            "notEquals": "uniformed-grade-o3"
+          },
+          {
+            "field": "disability-membership-class",
+            "notEquals": "uniformed-grade-o4"
+          },
+          {
+            "field": "disability-membership-class",
+            "notEquals": "uniformed-grade-o4-morb"
+          }
+        ]
+      }
+    }
+  ]
+}

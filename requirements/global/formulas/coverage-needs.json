@@ -1,0 +1,45 @@
+{
+  "formulas": [
+    {
+      "id": "life-and-disability-coverage-needs",
+      "name": "Life and Disability coverage needs",
+      "status": "confirmed",
+      "authority": "requirement",
+      "source": "Legacy client/template_2.0/<site>/js/apps/utilities/jp.js and December 2026 requirements review",
+      "statement": "Life adds income replacement capital, college capital, final expenses, and debts, then subtracts assets and existing life insurance. Disability subtracts monthly income from monthly expenses. Blank amounts contribute zero. Show a message for a negative result before rounding.",
+      "type": "coverage-needs",
+      "roundToDollars": 100,
+      "life": {
+        "yearFactors": {
+          "needs-years-to-replace": { "10": 8.8, "15": 12.4, "20": 15.4, "25": 18.1, "30": 20.4, "35": 22.4, "40": 24.1 },
+          "needs-years-before-college": { "5": 0.95, "10": 0.91, "15": 0.86, "20": 0.82 }
+        },
+        "finalExpensePercent": 4,
+        "finalExpenseMinimum": 15000
+      },
+      "disability": {
+        "incomeFields": [
+          "needs-group-disability-income",
+          "needs-individual-disability-income",
+          "needs-family-monthly-income",
+          "needs-monthly-investment-income"
+        ],
+        "expenseFields": [
+          "needs-mortgage-or-rent",
+          "needs-home-insurance",
+          "needs-car-expenses",
+          "needs-utilities",
+          "needs-food-clothing",
+          "needs-child-care-expenses",
+          "needs-loan-card-payments",
+          "needs-medical-expenses",
+          "needs-health-premiums",
+          "needs-other-insurance-premiums",
+          "needs-monthly-contributions",
+          "needs-home-maintenance",
+          "needs-other-monthly-expenses"
+        ]
+      }
+    }
+  ]
+}

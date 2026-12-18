@@ -1,0 +1,21 @@
+{
+  "membership.title": "Your application for {{clientAcronym}}-sponsored insurance",
+  "membership.subhead": "You can start now and return for up to 10 days to complete your application. Progress saves as you go, and we're here to guide you through each step.",
+  "membership.breadcrumb": "Membership",
+  "membership.loading": "Loading your membership application...",
+  "membership.additional.title": "Additional Membership Information",
+  "membership.not-member.message": "We're sorry, but only members are eligible to apply for this coverage.",
+  "membership.not-member.heading": "Not yet a member?",
+  "membership.not-member.body": "You can apply for membership with your association to become eligible for coverage. Contact {{clientName}} or visit your association's website to learn about membership options and how to join.",
+  "membership.not-member.website": "For more information, visit {{clientWebsite}} or call {{clientPhone}}.",
+  "membership.association.link-missing": "This application link is missing the required association parameter.",
+  "membership.association.link-invalid": "This application link contains an Association that is not available for this Site.",
+  "membership.association.link-required": "Please request a valid application link.",
+  "membership.association.attestation": "Are you a member of {{associationName}}?",
+  "membership.page-note": "",
+  "membership.physician.title": "Physician Information",
+  "membership.physician.note": "To apply as a spouse of a physician, please include the physician's information below.",
+  "membership.associate-notices.spouse": "To apply as an Associate Member, please include your spouse's current {{associationName}} membership information.",
+  "membership.associate-notices.child": "To apply as an Associate Member, please include your parent's current {{associationName}} membership information.",
+  "membership.associate-notices.other": "To apply as an Associate Member, please include the current {{associationName}} member's membership information."
+}

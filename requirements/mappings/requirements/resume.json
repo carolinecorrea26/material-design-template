@@ -1,0 +1,150 @@
+{
+  "component": "resume",
+  "pages": [
+    "resume",
+    "resume-method",
+    "resume-code",
+    "advisor-send-confirmation"
+  ],
+  "rules": [
+    "resume-entry-and-privacy",
+    "resume-verification-and-return",
+    "resume-retention-and-limits",
+    "advisor-resume-content-and-storage",
+    "resume-mfa-lifecycle",
+    "resume-request-cooldowns",
+    "resume-phone-code-attempts",
+    "shared-action-typography",
+    "advisor-recovery-identity",
+    "advisor-access-stages",
+    "resume-signing-and-submission",
+    "pending-application-email-reminders",
+    "consumer-deletion-notification",
+    "advisor-deletion-notifications",
+    "shared-content-references"
+  ],
+  "configurations": [
+    "saved-application-retention-days",
+    "resume-link-validity-seconds",
+    "resume-code-validity-seconds",
+    "resume-code-attempt-limit",
+    "resume-code-issue-limit",
+    "resume-request-limit",
+    "resume-request-window-seconds",
+    "resume-mfa-validity-seconds",
+    "resume-mfa-warning-seconds",
+    "resume-code-issue-window-seconds",
+    "resume-code-issue-cooldown-seconds",
+    "resume-code-attempt-lock-seconds",
+    "resume-request-cooldown-seconds"
+  ],
+  "validations": [
+    {
+      "validation": "field-definition-checks",
+      "trigger": "request-link",
+      "fields": [
+        "resume-email",
+        "resume-phone"
+      ]
+    },
+    {
+      "validation": "field-definition-checks",
+      "trigger": "request-code",
+      "fields": [
+        "resume-delivery-method"
+      ]
+    },
+    {
+      "validation": "field-definition-checks",
+      "trigger": "verify-code",
+      "fields": [
+        "resume-security-code"
+      ]
+    },
+    {
+      "validation": "resume-link-request-budget",
+      "trigger": "request-link",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-link-request-budget",
+      "trigger": "resend-link",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-link-active",
+      "trigger": "open-link",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-link-active",
+      "trigger": "request-code",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-mfa-active",
+      "trigger": "request-code",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-mfa-active",
+      "trigger": "resend-code",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-mfa-active",
+      "trigger": "verify-code",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-mfa-active",
+      "trigger": "session-expiry",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-code-issue-budget",
+      "trigger": "request-code",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-code-issue-budget",
+      "trigger": "resend-code",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-code-active",
+      "trigger": "code-expiry",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-code-active",
+      "trigger": "verify-code",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-code-current",
+      "trigger": "verify-code",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-code-matches",
+      "trigger": "verify-code",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-attempt-budget",
+      "trigger": "request-code",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-attempt-budget",
+      "trigger": "resend-code",
+      "scope": "workflow"
+    },
+    {
+      "validation": "resume-attempt-budget",
+      "trigger": "verify-code",
+      "scope": "workflow"
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "page": "eligibility",
+  "components": [
+    {
+      "type": "FormRoutePage",
+      "components": [
+        {
+          "type": "ProgressStep"
+        },
+        {
+          "type": "PageHeader"
+        },
+        {
+          "type": "PageAlert",
+          "purpose": "ineligibility and submission validation feedback"
+        },
+        {
+          "type": "EligibilitySections",
+          "mapping": "eligibility",
+          "components": [
+            {
+              "type": "SectionNote",
+              "section": "self",
+              "partOf": "EligibilitySections"
+            },
+            {
+              "type": "FieldGroup",
+              "section": "self",
+              "components": [
+                {
+                  "type": "EligibilityFields",
+                  "fields": [
+                    "birth-date",
+                    "zip-postal-code",
+                    "state-province"
+                  ]
+                },
+                {
+                  "type": "FieldRenderer",
+                  "fields": [
+                    "dependents"
+                  ]
+                }
+              ],
+              "partOf": "SectionDivider"
+            },
+            {
+              "type": "SectionNote",
+              "section": "spouse",
+              "partOf": "EligibilitySections"
+            },
+            {
+              "type": "FieldGroup",
+              "section": "spouse",
+              "components": [
+                {
+                  "type": "FieldRenderer",
+                  "fields": [
+                    "membership"
+                  ]
+                },
+                {
+                  "type": "FieldGrid",
+                  "fields": [
+                    "first-name",
+                    "last-name"
+                  ]
+                },
+                {
+                  "type": "FieldRenderer",
+                  "fields": [
+                    "birth-date"
+                  ]
+                }
+              ],
+              "partOf": "SectionDivider"
+            },
+            {
+              "type": "SectionNote",
+              "section": "children",
+              "partOf": "EligibilitySections"
+            },
+            {
+              "type": "FieldGroup",
+              "section": "children",
+              "components": [
+                {
+                  "type": "DynamicList"
+                }
+              ],
+              "partOf": "SectionDivider"
+            }
+          ]
+        },
+        {
+          "type": "PageNav"
+        }
+      ]
+    },
+    {
+      "type": "MemberVerification",
+      "mapping": "member-verification",
+      "dialog": "member-verification"
+    },
+    {
+      "type": "VerificationAddress",
+      "dialog": "verification-address",
+      "mapping": "verification-address"
+    }
+  ],
+  "sections": {
+    "self": {
+      "title": "people.self",
+      "note": "eligibility.note.self"
+    },
+    "spouse": {
+      "title": "people.spouse",
+      "note": "eligibility.note.spouse"
+    },
+    "children": {
+      "title": "people.child",
+      "note": "eligibility.note.children",
+      "content": [
+        "eligibility.children.item",
+        "eligibility.children.library",
+        "list.add",
+        "list.edit",
+        "list.remove-title",
+        "list.updated",
+        "list.added",
+        "list.removed",
+        "list.save",
+        "list.cancel",
+        "list.edit-action",
+        "list.remove-action",
+        "list.remove-named",
+        "list.remove-unnamed",
+        "list.remove-label"
+      ]
+    }
+  },
+  "fieldMapping": {
+    "component": "eligibility"
+  },
+  "definition": {
+    "id": "eligibility",
+    "path": "/eligibility",
+    "type": "form",
+    "groupId": "get-started",
+    "flow": "application",
+    "displayName": "Eligibility"
+  },
+  "position": 2,
+  "content": {
+    "title": "eligibility.title",
+    "subhead": "eligibility.subhead",
+    "breadcrumb": "eligibility.breadcrumb",
+    "loading": "eligibility.loading",
+    "verification": [
+      "eligibility.verification.address.title",
+      "eligibility.verification.address.message",
+      "eligibility.verification.address.continue",
+      "eligibility.verification.cancel",
+      "eligibility.verification.title",
+      "eligibility.verification.close",
+      "eligibility.verification.method-intro",
+      "eligibility.verification.code-notice",
+      "eligibility.verification.next",
+      "eligibility.verification.questions-intro",
+      "eligibility.verification.success.title",
+      "eligibility.verification.success.body",
+      "eligibility.verification.failure.title",
+      "eligibility.verification.failure.body",
+      "eligibility.verification.continue",
+      "eligibility.verification.steps",
+      "eligibility.verification.methods-label",
+      "eligibility.verification.questions-label",
+      "eligibility.verification.library-label"
+    ],
+    "inferred-state": "eligibility.inferred-state",
+    "shared-navigation": [
+      "navigation.next",
+      "navigation.submitting",
+      "navigation.back"
+    ],
+    "eligibility-failure": "validation.page.ineligible",
+    "wording": [
+      "eligibility.title",
+      "eligibility.subhead",
+      "eligibility.note.self",
+      "eligibility.note.spouse",
+      "eligibility.note.children"
+    ]
+  },
+  "layout": {
+    "sections": {
+      "self": {
+        "id": "selfEligibility",
+        "for": "self",
+        "display": {
+          "label": "Your information",
+          "templates": [
+            "multi",
+            "single"
+          ]
+        }
+      },
+      "spouse": {
+        "id": "spouseSection",
+        "for": "spouse",
+        "when": {
+          "field": "dependents",
+          "includes": "spouse"
+        },
+        "display": {
+          "label": "Spouse information",
+          "templates": [
+            "multi",
+            "single"
+          ]
+        }
+      },
+      "children": {
+        "id": "childSection",
+        "for": "child",
+        "remaining": true,
+        "collection": "children",
+        "when": {
+          "field": "dependents",
+          "includes": "child"
+        },
+        "repeats": {
+          "item": "eligibility.children.item",
+          "max": "child-list-maximum",
+          "grid": [
+            "first-name",
+            "last-name"
+          ],
+          "libraryLabel": "eligibility.children.library"
+        },
+        "display": {
+          "label": "Children information",
+          "templates": [
+            "multi",
+            "single"
+          ]
+        }
+      }
+    },
+    "sectionOrder": "eligibility",
+    "dialogs": {
+      "member-verification": {},
+      "verification-address": {}
+    }
+  },
+  "surfaces": {
+    "verificationControls": {
+      "mapping": {
+        "component": "member-verification"
+      },
+      "dialog": "member-verification",
+      "definition": {
+        "label": "eligibility.verification.methods-label",
+        "fields": [
+          {
+            "fieldKey": "verification-method",
+            "valueKey": "verification-method"
+          }
+        ],
+        "libraryGroup": {
+          "label": "eligibility.verification.library-label"
+        }
+      }
+    },
+    "verificationQuestions": {
+      "fixture": "verification",
+      "dialog": "member-verification",
+      "definition": {
+        "label": "eligibility.verification.questions-label",
+        "fields": [
+          {
+            "fieldKey": "sq-1",
+            "valueKey": "sq-1"
+          },
+          {
+            "fieldKey": "sq-2",
+            "valueKey": "sq-2"
+          },
+          {
+            "fieldKey": "sq-3",
+            "valueKey": "sq-3"
+          }
+        ],
+        "libraryGroup": {
+          "label": "eligibility.verification.library-label"
+        }
+      }
+    },
+    "verificationAddress": {
+      "mapping": {
+        "component": "verification-address"
+      },
+      "dialog": "verification-address",
+      "definition": {
+        "label": "eligibility.verification.address.title",
+        "fields": [
+          {
+            "fieldKey": "street-address",
+            "valueKey": "street-address"
+          },
+          {
+            "fieldKey": "apt-suite",
+            "valueKey": "apt-suite"
+          },
+          {
+            "fieldKey": "city",
+            "valueKey": "city"
+          },
+          {
+            "fieldKey": "state",
+            "valueKey": "state"
+          },
+          {
+            "fieldKey": "zip-code",
+            "valueKey": "zip-code"
+          }
+        ],
+        "libraryGroup": {
+          "label": "eligibility.verification.address.title"
+        }
+      }
+    }
+  },
+  "contentSlots": {
+    "eligibility.title": {
+      "name": "Eligibility page title"
+    },
+    "eligibility.subhead": {
+      "name": "Eligibility page introduction"
+    },
+    "eligibility.note.self": {
+      "name": "Member eligibility note",
+      "optional": true
+    },
+    "eligibility.note.spouse": {
+      "name": "Spouse eligibility note"
+    },
+    "eligibility.note.children": {
+      "name": "Child eligibility note",
+      "requiredWhen": {
+        "configuration": "child-collection-mode",
+        "equals": "notice-only"
+      }
+    }
+  }
+}

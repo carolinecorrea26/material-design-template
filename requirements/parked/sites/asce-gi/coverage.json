@@ -1,0 +1,23 @@
+{
+  "site": "asce-gi",
+  "assignments": [
+    {
+      "configuration": "coverage-minimum-age-years",
+      "product": "li-term",
+      "applicants": [
+        "member"
+      ],
+      "value": 17,
+      "source": "MCR v78 Main!O171"
+    },
+    {
+      "configuration": "coverage-maximum-age-years",
+      "product": "li-term",
+      "applicants": [
+        "member"
+      ],
+      "value": 49,
+      "source": "MCR v78 Main!O171; user confirmation December 11, 2026"
+    }
+  ]
+}

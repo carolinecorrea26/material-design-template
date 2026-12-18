@@ -1,0 +1,91 @@
+{
+  "rules": [
+    {
+      "id": "review-applicable-completed-sections",
+      "name": "Preview completed applicable answers only",
+      "status": "confirmed",
+      "statement": "Project the application from effective page sections and visible fields. Omit empty sections, hidden answers and the prepared-on timestamp. Mask SSNs and use the effective choice labels. Apply the same Profile financial questions and child participation that the application uses.",
+      "source": "User request 2026-11-10; src/components/content/applicationDocumentSections.ts; src/domain/financialQuestionnaire.ts"
+    },
+    {
+      "id": "review-shared-policy",
+      "name": "Reuse legal policy across Review and signing",
+      "status": "confirmed",
+      "statement": "Use one effective legal policy for fraud, authorization, consent, premium wording and common notice blocks across Review and signing documents. Keep the page introduction separate from legal text. Policy assignments select supported legal text, applicability and documents while retaining the shared field definitions.",
+      "source": "Review final audit November 13, 2026; Master Client Requirements v78, Read & Sign; existing confirmed consent/authorization decisions",
+      "replaces": [
+        "rule-review-jurisdiction-fraud-notices",
+        "rule-review-conditional-consent-blocks"
+      ]
+    },
+    {
+      "id": "review-jurisdiction-and-consent",
+      "name": "Resolve Review statements from active coverage and residence",
+      "status": "confirmed",
+      "statement": "Use current product and applicant elections, member residence and the effective legal policy. The global underwriting flag uses adult Life, Disability and Office or Professional Overhead elections. Each Site's effective authorization and consent policy decides whether to use this flag, Health participation, processing or a product and applicant assignment. Apply configured jurisdiction wording before processing wording and defaults. The default NY fraud rule omits Life-only unless an active accident rider or product exception applies.",
+      "source": "User decision November 13, 2026; MCR v78 Read & Sign!B3:B4, B35:B53, B78:B93 and B118:B119"
+    },
+    {
+      "id": "review-adult-acknowledgements",
+      "name": "Require owner and active spouse acknowledgements",
+      "status": "confirmed",
+      "statement": "The member/application owner acknowledges Review for every application, including dependent-only applications. An actively applying spouse independently acknowledges; removed-product spouse maps do not reveal or require a spouse acknowledgement. Global field definitions fix acknowledgement wording and requiredness; effective Sites cannot hide or relax them; the source surfaces preserve the two established answer keys.",
+      "source": "Review final audit November 13, 2026; Master Client Requirements v78, Read & Sign; existing confirmed consent/authorization decisions"
+    },
+    {
+      "id": "review-remaining-steps",
+      "name": "Describe only the remaining applicable application steps",
+      "status": "confirmed",
+      "statement": "Use the resolved order of remaining pages. Group applicable questionnaires under Health, include Payment when it participates in Current intake, and include the configured signing step. Express leaves Payment out of the intake sequence.",
+      "source": "Review final audit November 13, 2026; Master Client Requirements v78, Read & Sign; existing confirmed consent/authorization decisions"
+    },
+    {
+      "id": "review-edit-workflow",
+      "name": "Confirm edits and use the advisor edit-request flow",
+      "status": "confirmed",
+      "statement": "Before submitting Review, a consumer can confirm Edit to return to the owning page or single-page section. For advisor-prepared applications, the confirmed Request edit action notifies the saved advisor when an address is available and opens the confirmation page. Cancel in either dialog stays on Review. Use the shared advisor identity and handoff rules to select this context. Hide Edit and apply the shared navigation lock after Review saves.",
+      "uses": ["advisor-access-stages", "advisor-recovery-identity", "profile-advisor-handoff"],
+      "source": "Review final audit November 13, 2026; Master Client Requirements v78, Read & Sign; existing confirmed consent/authorization decisions",
+      "replaces": [
+        "rule-review-edit-confirmation-consumer-flow"
+      ]
+    },
+    {
+      "id": "review-policy-fields",
+      "name": "Restore and validate active policy controls",
+      "status": "confirmed",
+      "statement": "Store and restore independent owner and spouse acknowledgements and active policy answers under the shared field definitions. Register active controls for the same field checks as other forms, including valid calendar dates. Inactive draft answers stay outside the rendered form and its required checks.",
+      "source": "Requirements mappings for Review policy fields; Review final audit November 13, 2026; Master Client Requirements v78, Read & Sign",
+      "replaces": ["review-content-and-storage"]
+    },
+    {
+      "id": "review-legal-presentation",
+      "name": "Use two shared legal sections and scoped printing",
+      "status": "confirmed",
+      "statement": "Review has two legal sections: Read & Sign and Electronic Consent. Source blocks honor before-review, before-consent, Read & Sign appendix, after-electronic-consent, before-signature and before-member-signature placements. CT underwritten warning appears immediately above the member Review acknowledgement, and its required DocuSign/PDF position is immediately above the member e-signature. Supplemental-health attestation is 14pt above the acknowledgement/signature area when applicable. Print uses the shared isolated action for the selected disclosure. The Review application preview has no PDF-download action or signature section. Read & Sign remains fully expanded. Electronic Consent uses the shared keyboard-focusable rich-text scroll region, globally limited to 240px on screen; both print in full and retain legal-document links. This presentation belongs to the global page definition, not a Site override.",
+      "source": "User CT placement decision November 13, 2026; MCR v78 Read & Sign!B115:B119; Review final audit"
+    },
+    {
+      "id": "review-next-checks",
+      "name": "Revalidate Coverage and the active Review policy on Next",
+      "status": "confirmed",
+      "statement": "After the shared active-field checks, rerun Coverage submission validation against the current elections. Resolve the residence-dependent Review wording and any applicant-type consent prerequisite, then check the active legal block fields. Stop before saving when a check fails.",
+      "uses": ["form-submit-validation", "review-jurisdiction-and-consent", "review-policy-fields"],
+      "source": "src/pages/Review.tsx; src/app/RoutePage.tsx; requirements/global/validations/forms.json"
+    },
+    {
+      "id": "review-important-notice-viewer",
+      "name": "Open the applicable Important Notice in the shared legal viewer",
+      "status": "confirmed",
+      "statement": "Each IMPORTANT NOTICE reference in Review legal text opens the existing AppModal and LegalDocList viewer with a configured document. The shared policy selects the standard notice, the standard notice plus New Mexico protected-person/abuse-information paragraphs for NM, or the Virginia document for VA. Shared PrintAction prints only the displayed notice; Close returns to Review without changing acknowledgement answers. Document definitions, link token and jurisdiction defaults are global; the effective Site selects/overrides its Review policy. No separate page, read-tracking field or acknowledgement is introduced. This confirms implementation and supersedes the October 20 notice-viewer deferral. Electronic Consent Important Notice references open the same jurisdiction-selected document; its New York Life Online Privacy Notice references open the existing shared Footer Privacy Notice in that same viewer. Section-specific link tokens leave the generic IMPORTANT NOTICE warning heading as plain text. No Privacy Notice wording is duplicated.",
+      "source": "User decision November 13, 2026; Master Client Requirements v78, Read & Sign!B142:B162 and B187; requirements/global/content/review-notices.json"
+    },
+    {
+      "id": "review-configuration-boundaries",
+      "name": "Validate legal policy assignments against the effective Site",
+      "status": "confirmed",
+      "statement": "Legal policy assignments may select supported wording, predicates, placements and documents. Explicit products and product/applicant pairs must be assigned to the effective Site; Associations must be enabled for it. Policy fields must reference the shared policy-field surface, including inactive blocks. Applicant-type prerequisites must reference collected fields and valid options. Reject unknown filters and duplicate active field bindings. Use current URL-filtered elections, the canonical Association context and normalized residence code. Membership attestation and retained unrelated Association answers do not establish Association identity. Existing coverage-mode predicates retain their established context and default to new.",
+      "source": "User Review field decision November 16, 2026; requirements/mappings/page-fields/review.json; requirements/global/application.json#shared.review-policy; src/config/reviewExperience.ts; src/domain/reviewPolicy.ts"
+    }
+  ]
+}

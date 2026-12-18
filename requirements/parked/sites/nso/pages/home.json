@@ -1,0 +1,9 @@
+{
+  "page": "home",
+  "content": {
+    "home.hero.image": {
+      "src": "/images/heroes/nurse.png",
+      "alt": "A nurse in blue scrubs wearing a stethoscope"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "component": "home",
+  "calculators": [
+    "quote-calculator"
+  ],
+  "fields": [
+    {"field":"birth-date","people":["self"]},
+    {"field":"zip-postal-code","people":["self"]},
+    {"field":"state-province","people":["self"]}
+  ]
+}

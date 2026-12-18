@@ -1,0 +1,14 @@
+{
+  "validations": [
+    {
+      "id": "quote-apply-answers",
+      "name": "Correct the applicable quote answers before Apply",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "home.quote.please-correct-the-quote-answers-before-applying",
+      "statement": "On Apply, validate the visible quote answers before checking the selected estimates. Preserve invalid answers and keep the drawer open.",
+      "source": "src/app/workflows/QuoteCalculator.tsx"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "controls": {
+    "fontWeight": 600,
+    "attentionDurationMs": 1000
+  },
+  "tags": {
+    "neutral": {
+      "meaning": "Inactive, planned, or descriptive",
+      "examples": [
+        "Not started",
+        "Optional",
+        "Inherited"
+      ],
+      "labels": [
+        "Not started",
+        "Not assessed",
+        "Inactive",
+        "Archived",
+        "Draft",
+      "Discarded",
+        "Future",
+        "Planned",
+        "No",
+        "Off",
+        "Disabled",
+        "False",
+        "Optional",
+        "Not applicable",
+        "None",
+        "Inherited"
+      ]
+    },
+    "info": {
+      "meaning": "Work underway or active configuration",
+      "examples": [
+        "Requirements",
+        "Development",
+        "Current"
+      ],
+      "labels": [
+        "Design",
+        "Requirements",
+        "Development",
+        "In progress",
+        "Planning",
+        "Scheduled",
+      "Staged",
+      "Queued",
+      "Publishing",
+      "Site default",
+        "Underwriting",
+        "Requested",
+        "Submitted",
+        "Current",
+        "Required",
+        "Global"
+      ]
+    },
+    "success": {
+      "meaning": "Complete, approved, or enabled",
+      "examples": [
+        "Complete",
+        "Approved",
+        "Enabled"
+      ],
+      "labels": [
+        "Complete",
+        "Completed",
+        "Approved",
+        "Active",
+        "Released",
+      "Published",
+        "Yes",
+        "On",
+        "Enabled",
+        "True",
+        "Implemented"
+      ]
+    },
+    "warning": {
+      "meaning": "Review, exception, or follow-up",
+      "examples": [
+        "QA",
+        "Stakeholder review",
+        "Overridden"
+      ],
+      "labels": [
+        "QA",
+        "Stakeholder review",
+        "In review",
+        "Review",
+        "Pending TPA Review",
+        "Pending review",
+        "Waiting for Advisor",
+        "Overridden",
+        "Modified",
+        "Mock",
+        "Provisional"
+      ]
+    },
+    "error": {
+      "meaning": "Blocked, failed, or missing details",
+      "examples": [
+        "Blocked",
+        "Failed",
+        "Details needed"
+      ],
+      "labels": [
+        "Blocked",
+        "Failed",
+        "Rejected",
+        "Invalid",
+        "Cancelled",
+        "Details needed",
+        "Error",
+        "Delayed"
+      ]
+    }
+  },
+  "email": {
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "body": {
+      "fontSize": 16,
+      "lineHeight": 1.55
+    },
+    "footer": {
+      "fontSize": 11,
+      "legalFontSize": 10,
+      "noReplyFontSize": 13
+    }
+  },
+  "productCards": {
+    "unselectedPrimaryOpacity": 0.04
+  },
+  "headings": {
+    "sectionGap": 3,
+    "contentGap": 1,
+    "descriptionGap": 0.5
+  },
+  "formFields": {
+    "rowGap": 3,
+    "columnGap": 2
+  }
+}

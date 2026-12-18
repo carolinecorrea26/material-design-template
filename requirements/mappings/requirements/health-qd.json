@@ -1,0 +1,16 @@
+{
+  "component": "health-qd",
+  "pages": [
+    "health-qd"
+  ],
+  "rules": [
+    "health-external-qd-boundary",
+    "underwriting-processing-pathway",
+    "health-participation-and-storage",
+    "health-prototype-qd-outcome"
+  ],
+  "workflows": [
+    "external-provider-handoff",
+    "health-underwriting-intake"
+  ]
+}

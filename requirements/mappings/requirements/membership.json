@@ -1,0 +1,40 @@
+{
+  "component": "membership",
+  "rules": [
+    "membership-attestation-inline-stop",
+    "membership-follow-up-fields",
+    "abandoned-lead-nightly-batch",
+    "membership-initial-autosave-email",
+    "membership-core-configuration-constraints",
+    "membership-submit-disqualification"
+  ],
+  "workflows": [
+    "membership-entry-and-submit",
+    "membership-starts-autosave"
+  ],
+  "pages": [
+    "membership"
+  ],
+  "validations": [
+    {
+      "validation": "membership-association-required",
+      "trigger": "open-page",
+      "scope": "page"
+    },
+    {
+      "validation": "membership-attestation-required",
+      "trigger": "change-membership",
+      "scope": "page"
+    },
+    {
+      "validation": "membership-configured-disqualification",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "membership-attestation-required",
+      "trigger": "next",
+      "scope": "page"
+    }
+  ]
+}

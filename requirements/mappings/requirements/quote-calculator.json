@@ -1,0 +1,105 @@
+{
+  "component": "quote-calculator",
+  "configurations": [
+    "category-order",
+    "product-order",
+    "estimated-rate-frequency",
+    "estimated-rate-frequency-toggle",
+    "eligible-states-only",
+    "eligible-states"
+  ],
+  "rules": [
+    "reset-application-draft",
+    "category-product-presentation-order",
+    "browser-autofill-self-only",
+    "coverage-category-availability",
+    "coverage-question-participation",
+    "coverage-selection-policy",
+    "coverage-estimate-summary",
+    "coverage-rider-applicant-wording",
+    "coverage-rider-controls-after-selection",
+    "eligibility-shared-feedback-spacing"
+  ],
+  "presentation": [
+    "eligible-state-options",
+    "estimated-rate-states"
+  ],
+  "workflows": [
+    "coverage-product-reveal",
+    "coverage-product-selection",
+    "quote-estimate-path",
+    "quote-apply-carry-forward"
+  ],
+  "validations": [
+    {
+      "validation": "field-definition-checks",
+      "trigger": "see-quote",
+      "scope": "visible-fields"
+    },
+    {
+      "validation": "field-definition-checks",
+      "trigger": "apply",
+      "scope": "applicable-quote-fields"
+    },
+    {
+      "validation": "required-fields",
+      "trigger": "standalone-entry-apply",
+      "scope": "quote-entry-fields"
+    },
+    {
+      "validation": "date-value-format",
+      "trigger": "standalone-entry-apply",
+      "scope": "quote-entry-fields"
+    },
+    {
+      "validation": "quote-apply-answers",
+      "trigger": "apply",
+      "scope": "workflow"
+    },
+    {
+      "validation": "coverage-product-election",
+      "trigger": "apply",
+      "scope": "workflow"
+    },
+    {
+      "validation": "coverage-product-availability",
+      "trigger": "apply",
+      "scope": "workflow"
+    },
+    {
+      "validation": "coverage-applicant-election",
+      "trigger": "apply",
+      "scope": "workflow"
+    },
+    {
+      "validation": "coverage-election-acceptance",
+      "trigger": "apply",
+      "scope": "workflow"
+    },
+    {
+      "validation": "coverage-amount-election",
+      "trigger": "apply",
+      "scope": "workflow"
+    },
+    {
+      "validation": "coverage-rider-availability",
+      "trigger": "apply",
+      "scope": "workflow"
+    },
+    {
+      "validation": "coverage-benefit-period-election",
+      "trigger": "apply",
+      "scope": "workflow"
+    },
+    {
+      "validation": "eligible-state-required",
+      "trigger": "standalone-entry-apply",
+      "scope": "workflow"
+    }
+  ],
+  "formulas": [
+    "base-premium",
+    "rider-premium",
+    "payment-frequency-factors"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "rules": [
+    {
+      "id": "payment-effective-product-elections",
+      "name": "Collect payment for applicable selected products",
+      "status": "confirmed",
+      "statement": "Use the effective Site collection mode. Required collection opens the form directly. Optional collection requires an answer and opens payment questions on Yes. No allows continuation without payment. Use the ordered current products and collect one election per applicable product and its participating applicants.",
+      "uses": [
+        "payment-defaults-and-sharing",
+        "payment-active-storage"
+      ],
+      "source": "src/pages/Payment.tsx; src/domain/sharedPaymentChoices.ts; src/domain/paymentPolicy.ts; requirements/mappings/page-fields/payment.json; User Payment configuration decision November 16, 2026",
+      "replaces": [
+        "rule-payment-optional-payment-opt-in",
+        "rule-payment-payment-per-applicable-product"
+      ]
+    },
+    {
+      "id": "payment-defaults-and-sharing",
+      "name": "Seed configured defaults and reconcile available choices",
+      "status": "confirmed",
+      "statement": "Leave Payment Method unanswered unless the effective Site and product payment policy explicitly sets a default or the applicant has a saved choice. Frequency options follow the selected method; retain a valid frequency on method change, otherwise use an allowed configured default or clear it. A locked frequency common to all allowed methods is filled and disabled before any method is chosen. Shared controls use choices accepted by every collecting product and update the canonical per-product answers.",
+      "source": "User Payment decisions November 14, 2026; src/pages/Payment.tsx; src/domain/sharedPaymentChoices.ts"
+    },
+    {
+      "id": "payment-configurable-notes",
+      "name": "Show configured shared or product payment notes",
+      "status": "confirmed",
+      "statement": "The global Payment notes content slot defaults to an empty list. A Site may supply stable-id plain-text notes shared once above product cards (empty productKeys) or inside assigned selected product cards (one or more productKeys). Notes appear only while collecting payment and never calculate or change estimates. Effective-Site copy may describe taxes or billing fees. Payment has three content slots: page title, introduction and notes. Billing-timing explanation and estimate disclaimer remain global system wording. Field labels, allowed choices, requiredness and payment policy retain their existing shared configuration contracts.",
+      "source": "User Payment copy decision November 15, 2026; User decision November 14, 2026; MCR Main!AJ165; requirements/global/content/payment.json; requirements/parked/sites/asce/pages/payment.json"
+    },
+    {
+      "id": "payment-active-storage",
+      "name": "Keep draft answers separate from active payment information",
+      "status": "confirmed",
+      "statement": "Store one election per product under payment-method:<product> and payment-frequency:<product>. Store optional consent under payment-information-opt-in. Shared :all values belong to the controls; save the corresponding canonical product answers. Use the application-level bank-* keys only for active Bank account elections and preserve leading zeroes. Retain inactive drafts separately from the active answers. Document and notice eligibility uses at least one complete allowed method and frequency for a current collecting election, including Bill me.",
+      "source": "src/domain/paymentAnswers.ts; src/domain/paymentProducts.ts; src/utils/applicationPdf.ts; src/pages/Payment.tsx",
+      "replaces": [
+        "rule-payment-bank-account-detail-display"
+      ]
+    },
+    {
+      "id": "payment-collection-service-boundary",
+      "name": "Collect payment details before signing",
+      "status": "confirmed",
+      "statement": "After successful validation and save in Current intake, continue to DocuSign. The Payment form collects information. Payment authorization, billing and application submission have their own service boundaries.",
+      "uses": ["recovery-technical-failure"],
+      "source": "User Payment decisions November 14, 2026; MCR New UX Multi-page Requirements!AT21; src/pages/Payment.tsx"
+    },
+    {
+      "id": "payment-product-participation",
+      "name": "Resolve Payment page participation",
+      "status": "confirmed",
+      "statement": "In the Current application flow, Payment participates when the effective Site page setting allows collection and at least one selected active product collects payment. Page routing and Library reachability use the same effective product policy.",
+      "source": "Existing product payment policy; CSEA Main!AE246 payroll deduction requires no collected payment data."
+    },
+    {
+      "id": "payment-active-validation",
+      "name": "Check collecting products and current Payment choices",
+      "status": "confirmed",
+      "statement": "Apply shared required and bank-field checks to the active controls. Confirm there is a current applied-for product. When collecting, reconcile configured shared controls, require complete methods and frequencies for collecting products, and reject choices that the effective fields or product policy no longer allow.",
+      "uses": ["form-submit-validation", "payment-defaults-and-sharing", "payment-active-storage"],
+      "source": "src/pages/Payment.tsx; requirements/global/validations/payment.json"
+    }
+  ]
+}

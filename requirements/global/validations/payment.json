@@ -1,0 +1,64 @@
+{
+  "validations": [
+    {
+      "id": "payment-shared-method",
+      "name": "Require a common payment method",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "payment.error.shared-method",
+      "statement": "When a shared payment method is enabled, require an allowed method applied to every collecting product.",
+      "source": "src/pages/Payment.tsx"
+    },
+    {
+      "id": "payment-shared-frequency",
+      "name": "Require a common payment frequency",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "payment.error.shared-frequency",
+      "statement": "When a shared payment frequency is enabled, require an allowed frequency applied to every collecting product.",
+      "source": "src/pages/Payment.tsx"
+    },
+    {
+      "id": "payment-all-products",
+      "name": "Require product payment elections",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "payment.error.all-products",
+      "statement": "When collection is active, each applicable collecting product requires its method and frequency.",
+      "source": "src/pages/Payment.tsx"
+    },
+    {
+      "id": "payment-available-choices",
+      "name": "Check authored payment choices",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "payment.error.available-choices",
+      "statement": "Reject choices absent from the effective field options after product policy filtering.",
+      "source": "src/pages/Payment.tsx"
+    },
+    {
+      "id": "payment-policy-choices",
+      "name": "Check effective payment policy",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "payment.error.policy-choices",
+      "statement": "Reject a method/frequency pair not accepted by its effective product policy.",
+      "source": "src/pages/Payment.tsx"
+    },
+    {
+      "id": "payment-products-required",
+      "name": "Require selected coverage before Payment",
+      "status": "confirmed",
+      "message": "payment.error.products-required",
+      "statement": "Payment cannot continue without an active applied-for product. Missing or stale selections do not establish an election.",
+      "source": "Coverage selection prerequisite; Payment final review November 14, 2026",
+      "check": "page-check",
+      "level": "page"
+    }
+  ]
+}

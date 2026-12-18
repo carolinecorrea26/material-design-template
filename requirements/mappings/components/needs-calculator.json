@@ -1,0 +1,32 @@
+{
+  "component": "needs-calculator",
+  "fields": [
+    {"field":"needs-annual-income","people":["self"]},
+    {"field":"needs-other-annual-income","people":["self"]},
+    {"field":"needs-years-to-replace","people":["self"]},
+    {"field":"needs-final-expenses","people":["self"]},
+    {"field":"needs-outstanding-debts","people":["self"]},
+    {"field":"needs-college-capital","people":["self"]},
+    {"field":"needs-years-before-college","people":["self"]},
+    {"field":"needs-savings-investments","people":["self"]},
+    {"field":"needs-retirement-savings","people":["self"]},
+    {"field":"needs-existing-coverage","people":["self"]},
+    {"field":"needs-group-disability-income","people":["self"]},
+    {"field":"needs-individual-disability-income","people":["self"]},
+    {"field":"needs-family-monthly-income","people":["self"]},
+    {"field":"needs-monthly-investment-income","people":["self"]},
+    {"field":"needs-mortgage-or-rent","people":["self"]},
+    {"field":"needs-home-insurance","people":["self"]},
+    {"field":"needs-car-expenses","people":["self"]},
+    {"field":"needs-utilities","people":["self"]},
+    {"field":"needs-food-clothing","people":["self"]},
+    {"field":"needs-child-care-expenses","people":["self"]},
+    {"field":"needs-loan-card-payments","people":["self"]},
+    {"field":"needs-medical-expenses","people":["self"]},
+    {"field":"needs-health-premiums","people":["self"]},
+    {"field":"needs-other-insurance-premiums","people":["self"]},
+    {"field":"needs-monthly-contributions","people":["self"]},
+    {"field":"needs-home-maintenance","people":["self"]},
+    {"field":"needs-other-monthly-expenses","people":["self"]}
+  ]
+}

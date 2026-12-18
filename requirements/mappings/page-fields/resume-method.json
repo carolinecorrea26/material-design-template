@@ -1,0 +1,25 @@
+{
+  "page": "resume-method",
+  "fields": [
+    {
+      "field": "resume-delivery-method",
+      "people": [
+        "self"
+      ]
+    }
+  ],
+  "constraints": {
+    "resume-delivery-method": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "label",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    }
+  }
+}

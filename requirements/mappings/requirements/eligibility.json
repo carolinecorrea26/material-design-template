@@ -1,0 +1,86 @@
+{
+  "component": "eligibility",
+  "configurations": [
+    "eligible-states-only",
+    "eligible-states",
+    "site-people",
+    "child-list-maximum",
+    "tpa-integration",
+    "child-collection-mode",
+    "tpa-lookup-fields",
+    "tpa-require-address-before-verification",
+    "spouse-eligibility-note-severity"
+  ],
+  "rules": [
+    "state-province-from-postal-code",
+    "dependents-from-site-people",
+    "repeating-entry-list",
+    "applicant-disqualifying-answer",
+    "eligibility-dependent-collection",
+    "tpa-member-lookup",
+    "applicant-product-eligibility",
+    "coverage-tpa-portfolio-access",
+    "eligibility-shared-feedback-spacing",
+    "eligibility-configuration-boundary"
+  ],
+  "workflows": [
+    "eligibility-participation-and-submit"
+  ],
+  "validations": [
+    {
+      "validation": "postal-code-format",
+      "trigger": "next",
+      "fields": [
+        "zip-postal-code"
+      ]
+    },
+    {
+      "validation": "date-value-format",
+      "trigger": "next",
+      "fields": [
+        "birth-date"
+      ]
+    },
+    {
+      "validation": "field-definition-checks",
+      "trigger": "save-child",
+      "scope": "registered-fields"
+    },
+    {
+      "validation": "applicant-ineligible",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "eligible-state-required",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "child-required",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "repeated-entry-values",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "spouse-details-required",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "eligibility-available-coverage",
+      "trigger": "next",
+      "scope": "page"
+    }
+  ],
+  "presentation": [
+    "eligible-state-options"
+  ],
+  "pages": [
+    "eligibility"
+  ]
+}

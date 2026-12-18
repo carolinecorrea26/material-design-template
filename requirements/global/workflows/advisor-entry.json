@@ -1,0 +1,30 @@
+{
+  "workflows": [
+    {
+      "id": "advisor-login-start",
+      "name": "Start from Advisor Login",
+      "status": "confirmed",
+      "pages": ["advisor-login"],
+      "statement": "Start uses the advisor details for a new application.",
+      "steps": [
+        "Select Start and validate the advisor email, ten-digit phone and advisor code.",
+        { "reference": "reset-application-draft" },
+        "Carry the validated advisor details and Start mode into Membership."
+      ],
+      "source": "requirements/parked/advisor-login.json; src/pages/AdvisorLogin.tsx; src/domain/advisorFlow.ts"
+    },
+    {
+      "id": "advisor-login-continue",
+      "name": "Continue from Advisor Login",
+      "status": "confirmed",
+      "pages": ["advisor-login"],
+      "statement": "Continue enters secure recovery for an existing application.",
+      "steps": [
+        "Select Continue and validate the entered applicant email.",
+        { "reference": "reset-application-draft" },
+        "Open Resume with the lookup email, Continue mode and any retained advisor details. Previously saved answers are available only after successful verification."
+      ],
+      "source": "requirements/parked/advisor-login.json; src/pages/AdvisorLogin.tsx; src/domain/advisorFlow.ts; src/pages/Resume.tsx"
+    }
+  ]
+}

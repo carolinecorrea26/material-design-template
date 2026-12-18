@@ -1,0 +1,102 @@
+{
+  "page": "resume-code",
+  "components": [
+    {
+      "type": "StandaloneFormPage",
+      "components": [
+        {
+          "type": "PageShell",
+          "components": [
+            {
+              "type": "FormShell",
+              "components": [
+                {
+                  "type": "PageHeader"
+                },
+                {
+                  "type": "ResumeSessionWarning",
+                  "purpose": "fixed MFA-session deadline warning; shared PageAlert without session extension"
+                },
+                {
+                  "type": "ExpiringCodeAlert"
+                },
+                {
+                  "type": "FieldRenderer",
+                  "section": "verification-code"
+                },
+                {
+                  "type": "ResendCountdownRow"
+                },
+                {
+                  "type": "Button"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "definition": {
+    "shellVariant": "resumeEmailCode",
+    "id": "resume-code",
+    "path": "/resume-code",
+    "type": "resume",
+    "flow": "resume",
+    "healthGate": false,
+    "displayName": "Resume Code"
+  },
+  "position": 19,
+  "layout": {
+    "sections": {
+      "verification-code": {
+        "id": "resumeVerificationCode",
+        "for": "self",
+        "fields": [
+          "resume-security-code"
+        ]
+      }
+    }
+  },
+  "content": {
+    "wording": [
+      "page.resume-code.title",
+      "page.resume-code.subhead",
+      "page.resume-code.nav-title"
+    ],
+    "runtime": [
+      "application.ui.a-new-verification-code-has-been-sent",
+      "application.ui.has-expired",
+      "application.ui.please-enter-the-verification-code-sent-to-the-phone-number",
+      "application.ui.secure-link",
+      "application.ui.verification-code",
+      "application.ui.verified-successfully",
+      "application.ui.verifying-code",
+      "application.ui.your",
+      "navigation.next",
+      "recovery.link-expired.message",
+      "resume.error.attempts-locked",
+      "resume.error.code-limit",
+      "resume.error.code-replaced",
+      "resume.error.invalid-code",
+      "resume.error.link-limit",
+      "resume.error.technical",
+      "resume.feedback.code",
+      "resume.feedback.expired",
+      "resume.feedback.expired-code",
+      "resume.feedback.expires-in",
+      "resume.feedback.link",
+      "resume.feedback.resend-code",
+      "resume.feedback.resend-link",
+      "resume.mfa.remaining",
+      "resume.mfa.warning-message",
+      "resume.mfa.warning-title"
+    ],
+    "shared-feedback": [
+      "recovery.resume-loaded"
+    ]
+  },
+  "fieldMapping": {
+    "page": "resume-code"
+  }
+}

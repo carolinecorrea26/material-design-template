@@ -1,0 +1,19 @@
+{
+  "fields": {
+    "membership": {
+      "label": {
+        "self": "Are you a member in good standing of the American Veterinary Medical Association (AVMA) or Student AVMA (SAVMA)?"
+      }
+    },
+    "avma-vet-college": {
+      "label": {
+        "self": "Veterinary School"
+      }
+    },
+    "avma-graduation-year": {
+      "format": "digits",
+      "minLength": 4,
+      "maxLength": 4
+    }
+  }
+}

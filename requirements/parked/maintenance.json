@@ -1,0 +1,68 @@
+{
+  "page": "maintenance",
+  "components": [
+    {
+      "type": "ApplicationErrorState",
+      "components": [
+        {
+          "type": "SiteSupport",
+          "mapping": "site-support"
+        }
+      ],
+      "mapping": "recovery"
+    }
+  ],
+  "definition": {
+    "id": "maintenance",
+    "path": "/maintenance",
+    "type": "error",
+    "displayName": "Maintenance",
+    "flow": "utility",
+    "healthGate": false,
+    "recoveryFamily": "maintenance"
+  },
+  "position": 35,
+  "layout": {
+    "sections": {}
+  },
+  "contentSlots": {
+    "recovery.maintenance.title": {
+      "name": "Maintenance title"
+    },
+    "recovery.maintenance.message": {
+      "name": "Maintenance explanation"
+    },
+    "recovery.maintenance.guidance": {
+      "name": "Maintenance guidance",
+      "optional": true
+    }
+  },
+  "content": {
+    "wording": [
+      "recovery.maintenance.title",
+      "recovery.maintenance.message",
+      "recovery.maintenance.guidance"
+    ],
+    "actions": [
+      "recovery.action.home",
+      "recovery.action.resume",
+      "recovery.action.start-new"
+    ],
+    "contextual": [
+      "recovery.page.failed"
+    ],
+    "support": [
+      "support.title",
+      "support.technical-title",
+      "support.technical-email-label",
+      "support.technical-email-address",
+      "support.administrator-suffix",
+      "support.call-label",
+      "support.email-label",
+      "support.website-label",
+      "support.application-reference",
+      "support.confirmation-reference",
+      "support.email-subject"
+    ]
+  }
+}

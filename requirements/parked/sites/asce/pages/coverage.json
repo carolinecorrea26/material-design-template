@@ -1,0 +1,8 @@
+{
+  "page": "coverage",
+  "fieldParticipation": {
+    "spouse": {
+      "hide": ["average-monthly-income"]
+    }
+  }
+}

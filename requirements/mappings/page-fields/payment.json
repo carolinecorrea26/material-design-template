@@ -1,0 +1,172 @@
+{
+  "page": "payment",
+  "fields": [
+    {
+      "field": "payment-information-opt-in",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "payment-method",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "payment-frequency",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "payment-shared-method",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "payment-shared-frequency",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "bank-name-on-account",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "bank-institution",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "bank-routing-number",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "bank-account-number",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "bank-authorization",
+      "people": [
+        "self"
+      ]
+    }
+  ],
+  "constraints": {
+    "payment-information-opt-in": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    },
+    "payment-method": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    },
+    "payment-frequency": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    },
+    "payment-shared-method": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    },
+    "payment-shared-frequency": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    },
+    "bank-name-on-account": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    },
+    "bank-institution": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    },
+    "bank-routing-number": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    },
+    "bank-account-number": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    },
+    "bank-authorization": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    }
+  }
+}

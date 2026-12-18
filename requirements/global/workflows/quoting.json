@@ -1,0 +1,50 @@
+{
+  "workflows": [
+    {
+      "id": "home-quote-entry-handoff",
+      "name": "Open the Quote calculator from Home",
+      "status": "confirmed",
+      "templates": ["multi", "express"],
+      "fields": [
+        "birth-date",
+        "zip-postal-code",
+        "state-province"
+      ],
+      "replaces": ["quote-entry-open-calculator", "rule-home-quote-tool-quote-reveal-mirrors-coverage-page-s-category-reveal"],
+      "statement": "If the effective Multi-page or Express Home offers a quote, collect date of birth, state and ZIP there. Invalid answers stay on Home. Pass valid answers to the drawer and keep those fields on Home.",
+      "source": "User clarified Home and quote drawer scope; src/pages/Home.tsx; src/components/home/HomeHero.tsx; src/app/workflows/QuoteCalculator.tsx"
+    },
+    {
+      "id": "quote-estimate-path",
+      "name": "Estimate coverage and apply from Quote",
+      "status": "confirmed",
+      "templates": ["multi", "express"],
+      "statement": "Multi-page and Express can open the Quote drawer from the effective Home layout. Single-page uses the embedded application.",
+      "steps": [
+        { "reference": "home-quote-entry-handoff" },
+        { "reference": "coverage-category-availability" },
+        { "reference": "coverage-question-participation" },
+        { "reference": "coverage-product-reveal" },
+        { "reference": "coverage-product-selection" },
+        { "reference": "coverage-estimate-summary" },
+        { "reference": "quote-apply-carry-forward" },
+        "Closing the drawer before Apply returns to Home and keeps the current application."
+      ],
+      "source": "src/pages/Home.tsx; src/components/home/HomeHero.tsx; src/app/workflows/QuoteCalculator.tsx"
+    },
+    {
+      "id": "quote-apply-carry-forward",
+      "name": "Carry quote choices into the application",
+      "status": "confirmed",
+      "templates": ["multi", "express"],
+      "statement": "Apply opens Membership directly, even when the Site enables the Home entry notice. Coverage presents the carried answers and elections for editing and checks application eligibility.",
+      "steps": [
+        "Select Apply. Check the presented quote answers first, then validate the elections for an estimate using the shared election policy. If the calculator collected location and date of birth itself, validate those fields before continuing. Invalid input stays in the calculator with feedback.",
+        "Capture the allowed answers and elections from the current quote, including applicable tobacco answers, products, amounts, benefit and waiting periods, and riders.",
+        { "reference": "reset-application-draft" },
+        "Load the captured quote values, close the calculator and open Membership directly."
+      ],
+      "source": "src/config/applicationTransitions/applicationTransitions.ts; src/config/applicationTransitions/executeApplicationTransition.ts; src/app/workflows/QuoteCalculator.tsx; docs/requirements-spec/page-review.md; src/app/useStartApplication.ts; src/components/coverage/QuoteCalculator.prefill.test.tsx"
+    }
+  ]
+}

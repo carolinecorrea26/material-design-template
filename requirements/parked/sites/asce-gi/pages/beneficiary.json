@@ -1,0 +1,17 @@
+{
+  "page": "beneficiary",
+  "requirement": "optional",
+  "productNotes": {
+    "li-term": {
+      "content": "beneficiary.note.replaces-prior",
+      "applicants": [
+        "member"
+      ],
+      "sourceReferences": [
+        "Beneficiary Note!C3",
+        "Main!C171:D171",
+        "User confirmed shared Beneficiary wording for matching product types on AAFP, ASCE GI and AVMA Graduate"
+      ]
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "component": "eligibility",
+  "drawers": [
+    "member-verification",
+    "verification-address"
+  ],
+  "fields": [
+    {
+      "field": "membership",
+      "people": [
+        "spouse"
+      ]
+    },
+    {
+      "field": "first-name",
+      "people": [
+        "spouse",
+        "child"
+      ]
+    },
+    {
+      "field": "last-name",
+      "people": [
+        "spouse",
+        "child"
+      ]
+    },
+    {
+      "field": "birth-date",
+      "people": [
+        "self",
+        "spouse",
+        "child"
+      ]
+    },
+    {
+      "field": "zip-postal-code",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "state-province",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "dependents",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "field": "gender",
+      "people": [
+        "child"
+      ]
+    },
+    {
+      "field": "full-time-student",
+      "people": [
+        "child"
+      ],
+      "default": "off"
+    },
+    {
+      "field": "active-military",
+      "people": [
+        "child"
+      ],
+      "default": "off"
+    },
+    {
+      "field": "unmarried",
+      "people": [
+        "child"
+      ],
+      "default": "off"
+    },
+    {
+      "field": "honorably-discharged-service-member",
+      "people": [
+        "child"
+      ],
+      "default": "off"
+    }
+  ],
+  "constraints": {
+    "zip-postal-code": {
+      "fixedProperties": [
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ],
+      "included": true,
+      "required": true
+    },
+    "birth-date": {
+      "fixedProperties": [
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ],
+      "included": [
+        "self"
+      ],
+      "required": [
+        "self"
+      ]
+    },
+    "state-province": {
+      "included": true,
+      "required": true
+    }
+  }
+}

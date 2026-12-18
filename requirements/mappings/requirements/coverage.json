@@ -1,0 +1,168 @@
+{
+  "component": "coverage",
+  "configurations": [
+    "category-order",
+    "product-order",
+    "coverage-amount-order",
+    "coverage-amount-default-mode",
+    "coverage-amount-default-value",
+    "coverage-amount-locked",
+    "coverage-deduct-inforce-amount",
+    "estimated-rate-frequency",
+    "estimated-rate-frequency-toggle",
+    "coverage-minimum-work-hours",
+    "coverage-minimum-annual-income",
+    "coverage-minimum-age-years",
+    "coverage-maximum-age-years",
+    "coverage-minimum-age-days",
+    "coverage-excluded-states",
+    "coverage-new-application-minimum-amount",
+    "coverage-verified-existing-minimum-amount",
+    "coverage-age-maximum-amount",
+    "coverage-member-benefit-submit-minimum",
+    "coverage-self-employment-question",
+    "coverage-child-requires-member",
+    "coverage-student-maximum-age-years",
+    "coverage-increase-note",
+    "tpa-integration",
+    "coverage-cost-breakdown"
+  ],
+  "rules": [
+    "category-product-presentation-order",
+    "coverage-amount-presentation-defaults",
+    "coverage-url-product-presentation",
+    "coverage-configured-rider-participation",
+    "coverage-configured-benefit-periods",
+    "coverage-child-one-life-plan",
+    "coverage-tpa-inforce-amounts",
+    "coverage-category-availability",
+    "coverage-question-participation",
+    "coverage-selection-policy",
+    "coverage-estimate-summary",
+    "coverage-child-product-election",
+    "coverage-configured-eligibility",
+    "coverage-configured-residency",
+    "coverage-configured-amount-limits",
+    "coverage-joint-spouse-submit-alert",
+    "coverage-child-member-dependency",
+    "coverage-self-employment-benefits",
+    "coverage-combined-life-submit-maximum",
+    "coverage-tpa-portfolio-access",
+    "coverage-existing-policy-participation",
+    "coverage-rider-applicant-wording",
+    "coverage-rider-controls-after-selection",
+    "coverage-verified-spouse-cap",
+    "coverage-product-copy-and-verified-spouse-cap",
+    "coverage-dependent-only-confirmation",
+    "coverage-configuration-scope"
+  ],
+  "presentation": [
+    "estimated-rate-states"
+  ],
+  "workflows": [
+    "coverage-page-stages",
+    "coverage-application-next-checks",
+    "coverage-product-reveal",
+    "coverage-product-selection"
+  ],
+  "formulas": [
+    "base-premium",
+    "rider-premium",
+    "payment-frequency-factors"
+  ],
+  "validations": [
+    {
+      "validation": "field-definition-checks",
+      "trigger": "reveal-products",
+      "scope": "registered-fields"
+    },
+    {
+      "validation": "field-definition-checks",
+      "trigger": "next",
+      "scope": "registered-fields"
+    },
+    {
+      "validation": "coverage-reveal-fields",
+      "trigger": "reveal-products",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-category-election",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "eligibility-available-coverage",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-joint-spouse-minimum",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-product-election",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-product-availability",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-applicant-election",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-election-acceptance",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-amount-election",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-rider-only-election",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-rider-availability",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-benefit-period-election",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-underwriting-unresolved",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-underwriting-existing-life",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-underwriting-age-benefit",
+      "trigger": "next",
+      "scope": "page"
+    },
+    {
+      "validation": "coverage-combined-life-maximum",
+      "trigger": "next",
+      "scope": "page"
+    }
+  ],
+  "pages": [
+    "coverage"
+  ]
+}

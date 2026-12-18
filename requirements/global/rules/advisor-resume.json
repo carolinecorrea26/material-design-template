@@ -1,0 +1,142 @@
+{
+  "rules": [
+    {
+      "id": "advisor-entry-and-identity",
+      "name": "Validate the active advisor entry mode and fields",
+      "status": "confirmed",
+      "statement": "Validate only the active Start or Continue fields. Required text must contain a non-whitespace value. Advisor Login collects entry details without saving an application. Secure Resume authorizes access before restoring application data.",
+      "uses": [
+        "effective-site-configuration-resolution"
+      ],
+      "source": "User Advisor configuration decision November 17, 2026; User Advisor copy decision November 15, 2026; Advisor final audit November 13, 2026; requirements/parked/advisor-login.json"
+    },
+    {
+      "id": "advisor-handoff-and-return",
+      "name": "Send prepared applications to the applicant and return edits to their advisor",
+      "status": "confirmed",
+      "statement": "Use the shared Profile Send branch when the advisor is ready to hand off. A successful confirmed Send triggers the invitation to the applicant and the status notification to the saved advisor. The invitation opens Resume, where a separate secure link and phone verification establish access to Review. Advisor-completed steps are locked for the applicant. The optional Request edit branch uses the saved advisor email, omits a missing recipient, and confirms the return to the advisor. Both confirmation pages and the dialog’s wording come from global content. Applicant and advisor identity, contact details and retention remain effective data.",
+      "uses": ["profile-advisor-handoff", "resume-verification-and-return", "review-edit-workflow"],
+      "source": "User confirmation copy decision November 15, 2026; Existing Profile/Review decisions; advisor/resume final audit November 13, 2026",
+      "replaces": [
+        "rule-advisor-flow-send-to-applicant-dialog",
+        "rule-advisor-flow-advisor-mode-review-edit-dialog",
+        "rule-progress-navigation-advisor-applicant-steps-locked"
+      ]
+    },
+    {
+      "id": "advisor-new-application",
+      "name": "Start new from Advisor Send Confirmation",
+      "status": "confirmed",
+      "pages": ["advisor-send-confirmation"],
+      "statement": "Return the advisor to Login ready to start another application.",
+      "steps": [
+        "Select Start new application and capture the advisor entry details.",
+        { "reference": "reset-application-draft" },
+        "Prefill Advisor Login with the advisor email, phone and code, and select Start."
+      ],
+      "source": "User decision November 13, 2026"
+    },
+    {
+      "id": "resume-entry-and-privacy",
+      "name": "Use a uniform public resume confirmation",
+      "status": "confirmed",
+      "statement": "Applicant Resume collects the applicant email. Advisor Continue follows the advisor identity rule. Requests and resends require an explicit action. Use the same public confirmation for eligible, missing, expired, locked and ineligible applications. Send only when recovery is allowed. Show any link-request cooldown consistently for matching and missing records. Keep application identifiers, match status, answers and raw diagnostics out of public confirmation.",
+      "uses": ["advisor-recovery-identity", "resume-request-cooldowns"],
+      "source": "portal_inventory.xlsx, Rules - Resume!C2:D19; user clarifications November 13, 2026; fresh-start global model"
+    },
+    {
+      "id": "resume-verification-and-return",
+      "name": "Verify before restoring and apply the correct return context",
+      "status": "confirmed",
+      "statement": "Verify the current phone code against the active recovery proof and recheck actor, application, Site, access stage and deadlines. On success, consume the verification session, rotate write access and return the authorized restore result. Restore those answers and their entry scope, reset application-session flags, apply the authorized advisor-applicant state and open the service-selected destination. Only the initiating page, draft and verification session may apply an asynchronous result. Disable duplicate actions while a request or successful transition is pending.",
+      "uses": ["resume-mfa-lifecycle", "resume-phone-code-attempts", "advisor-access-stages", "resume-signing-and-submission"],
+      "source": "portal_inventory.xlsx, Rules - Resume!C2:D19; user clarifications November 13, 2026; fresh-start global model"
+    },
+    {
+      "id": "resume-retention-and-limits",
+      "name": "Use confirmed production retention and recovery defaults",
+      "status": "confirmed",
+      "statement": "Use the shared recovery-policy values for application retention, email-link validity, MFA and phone-code deadlines, request windows, attempt limits, cooldowns and recovery locks. Measure retention from initial application saving. Save updates, recovery requests, verification and advisor sending never extend that deadline. Advisor confirmations display the application’s actual deadline. Service deadlines are authoritative; delayed callbacks, navigation, reload and changed query values cannot extend them.",
+      "source": "portal_inventory.xlsx, Rules - Resume!C2:D19; user clarifications November 13, 2026; fresh-start global model; user decision November 17, 2026: all recovery timings and limits, including retention, fixed globally",
+      "replaces": [
+        "rule-persistence-resume-verification"
+      ]
+    },
+    {
+      "id": "advisor-resume-content-and-storage",
+      "name": "Keep advisor and recovery content and storage in fresh start",
+      "status": "confirmed",
+      "statement": "Keep advisor identity and applicant lookup separate. Store verification proof, request history, absolute deadlines and cooldown or lock state separately from saved answers. Replace a consumed email link with the opaque verification session ID in the code and method-return URL. Clear only the applicable recovery session on a terminal result. A new-application reset clears local recovery context. A retry can reuse applicant lookup from the same advisor verification session. When that lookup is unavailable, offer Advisor Continue to identify the applicant again. Retry context never authorizes access.",
+      "source": "User Resume copy decision November 15, 2026; non-copy configuration review November 17, 2026; portal_inventory.xlsx, Rules - Resume!C2:D19; user clarifications November 13, 2026; fresh-start global model"
+    },
+    {
+      "id": "resume-mfa-lifecycle",
+      "name": "Consume the email link once and keep MFA expiry independent",
+      "status": "confirmed",
+      "statement": "Opening the email link displays the method page. The delivery-method Next action atomically consumes a valid link and starts the fixed verification session with the first six-digit code. Text and Call use the verified party's saved phone and display its last four digits only. Back from code entry, resend and method changes use the same session and deadline. A new session replaces the earlier session for the same application, with its application-wide budgets and locks intact. Cap each code at the earlier of the session deadline and original retention deadline. Show the fixed-session warning during the configured final interval. Activity and reload keep the same deadline. Link and code expiry take precedence over resend confirmation. Editing a code clears resend confirmation and inline input feedback.",
+      "uses": ["resume-retention-and-limits", "recovery-expired-access"],
+      "source": "User shared Session expired destination decision November 15, 2026; portal_inventory.xlsx, Rules - Resume!C2:D19; user-confirmed edge cases November 13, 2026"
+    },
+    {
+      "id": "resume-request-cooldowns",
+      "name": "Enforce shared request budgets and fixed cooldowns",
+      "status": "confirmed",
+      "statement": "Allow five link requests per rolling fifteen minutes by Site and normalized email, including unmatched emails; issuing, replacing, using or expiring links does not reset this budget. The sixth request starts a fixed ten-minute cooldown. Allow five total phone-code requests per rolling fifteen minutes per application, including initial issuance, shared across Text, Call, links and MFA sessions; the sixth starts a fixed thirty-minute cooldown. Blocked retries neither add requests nor extend cooldowns. At cooldown expiry, reset that request counter. Switching method/browser/link does not bypass a stored application code budget or lock. Preserve uniform public link confirmation except for the same email-request limit response for all emails. Only the latest unconsumed email link is usable; resend replaces the current code. Previously issued still-valid codes remain subject to MFA expiry and application locks. No automatic retry or real delivery is implied. On initial Resume, show a returned cooldown/lock issue only while its absolute retryAt deadline is still in the future and its recipient matches the normalized entered email, or the issue has no recipient restriction. Hide that timed issue when the deadline elapses or the entered recipient no longer matches; this only clears visible blocking for that entry and does not reset service budgets or locks. An issue without retryAt stays visible until the owning request clears/replaces it or the page is left. Starting an allowed request clears the previous page issue; a rejected request may replace it through the shared incident-to-feedback resolver. These visibility conditions do not reveal whether a saved application exists.",
+      "source": "portal_inventory.xlsx, Rules - Resume!C2:D19; user-confirmed edge cases November 13, 2026"
+    },
+    {
+      "id": "resume-phone-code-attempts",
+      "name": "Keep the MFA attempt budget through resends and enforce application locks",
+      "status": "confirmed",
+      "statement": "Only a well-formed six-digit value that is incorrect for the current unexpired code spends an attempt. Malformed, expired and recognized replaced codes are rejected without spending an attempt. A resend or Text/Call switch does not reset the MFA-session attempt count. The third incorrect attempt immediately starts a fixed thirty-minute application recovery lock, invalidates existing recovery sessions and returns to initial Resume with its attempt-limit error. Every browser, new link and MFA session honors the application lock; retries do not extend it. Public email requests never reveal that lock or saved-application existence. After unlock a fresh valid link and verification are required. Concurrent consumption or verification can succeed only once; a consumed MFA session cannot restore answers again.",
+      "source": "portal_inventory.xlsx, Rules - Resume!C2:D19; user-confirmed edge cases November 13, 2026"
+    },
+    {
+      "id": "advisor-recovery-identity",
+      "name": "Authenticate the advisor against the identified applicant application",
+      "status": "confirmed",
+      "statement": "Advisor Continue collects applicant email solely to identify the application. Resume then requires the advisor’s own email and ten-digit phone and matches both to that application’s saved advisor identity. Issue the secure link only to that saved advisor email and the Text/Call code only to that saved advisor phone. Never substitute applicant contacts or authorize by a URL role/flow value. Bind link/MFA proofs to the actual actor, entered identity, application and Site; recheck access stage and saved advisor identity when issuing codes or restoring answers. Mismatch, missing, expired, submitted or disallowed applications use the same public confirmation; no existence or stored-contact disclosure. Existing Site-plus-entered-email budgets and application-wide code budgets/locks remain unchanged. Recovery identity fields and guidance are global, reuse shared field components and are not stored as applicant answers.",
+      "source": "User Advisor Continue clarification November 17, 2026"
+    },
+    {
+      "id": "advisor-access-stages",
+      "name": "Apply advisor and applicant access by lifecycle stage",
+      "status": "confirmed",
+      "statement": "During preparation or requested revision, only the saved advisor may recover an advisor-prepared application. After Send, the applicant may recover and the saved advisor may authenticate to take over before DocuSign starts. Successful advisor takeover returns to Eligibility, ends the prior active session and requires a new Send before applicant access resumes. Sending and edit requests invalidate prior recovery proofs. Starting DocuSign ends advisor access; only the applicant may resume unfinished signing. Active-session ownership is distinct from eligibility to authenticate. All submitted, expired or deleted applications are unavailable to both actors through saved-application recovery. enforces these authorization transitions.",
+      "source": "Tutorials Advisor model (new template), application-access; user decisions November 17, 2026"
+    },
+    {
+      "id": "resume-signing-and-submission",
+      "name": "Resume unfinished signing and end recovery at submission",
+      "status": "confirmed",
+      "statement": "After successful applicant email-link and phone-code verification, return an advisor-prepared application to Review if signing has not started or to DocuSign when signing is unfinished. Once all required signatures complete and submission succeeds, stop issuing saved-application recovery links; retain the same privacy-safe public confirmation. Existing proofs must no longer restore a submitted application. Do not introduce a read-only Receipt recovery path or another underwriting/error outcome.",
+      "source": "User recovery decisions November 17, 2026"
+    },
+    {
+      "id": "pending-application-email-reminders",
+      "name": "Send pending reminders for incomplete applications",
+      "status": "confirmed",
+      "statement": "Send reminders on days 3, 5, 7 and 9 while the saved application is incomplete and before its original deletion deadline. For consumer applications, notify the applicant on the saved application schedule. For advisor-prepared applications, start the reminder schedule when the advisor sends the application and notify the saved advisor only. Completion or deletion ends the schedule.",
+      "uses": ["advisor-handoff-and-return", "resume-retention-and-limits"],
+      "source": "docs/requirements-spec/email-templates.md"
+    },
+    {
+      "id": "consumer-deletion-notification",
+      "name": "Notify the applicant when an incomplete consumer application is deleted",
+      "status": "confirmed",
+      "statement": "When an incomplete consumer application expires and is deleted at the original retention deadline, notify the applicant. Offer a new application for the effective Site.",
+      "uses": ["resume-retention-and-limits"],
+      "source": "docs/requirements-spec/email-templates.md"
+    },
+    {
+      "id": "advisor-deletion-notifications",
+      "name": "Notify the advisor and applicant when an advisor-prepared application is deleted",
+      "status": "confirmed",
+      "statement": "At the original retention deadline, end recovery for the incomplete advisor-prepared application. Notify both the saved advisor and the applicant. Use the shared advisor status format with the deletion timestamp and Site-scoped Advisor Login link. The applicant version reuses the consumer deletion wording, salutation and footer, and directs them to their saved advisor when available. It omits Apply, Start and Resume actions. The consumer deletion email keeps its new-application action. Local examples preview both notifications; delivery requires the application service.",
+      "uses": [
+        "resume-retention-and-limits"
+      ],
+      "source": "User advisor/applicant purge-notification instruction November 18, 2026; requirements/global/application.json; requirements/global/content/emails.json"
+    }
+  ]
+}

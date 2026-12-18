@@ -1,0 +1,235 @@
+{
+  "states": {
+    "404": {
+      "actions": [
+        "home",
+        "resume"
+      ],
+      "placement": "page",
+      "severity": "error",
+      "icon": "not-found",
+      "content": {
+        "title": "recovery.404.title",
+        "message": "recovery.404.message",
+        "guidance": "recovery.404.guidance"
+      },
+      "family": "error"
+    },
+    "500": {
+      "actions": [
+        "resume",
+        "start-new"
+      ],
+      "placement": "page",
+      "severity": "error",
+      "icon": "error",
+      "content": {
+        "title": "recovery.500.title",
+        "message": "recovery.500.message",
+        "guidance": "recovery.500.guidance"
+      },
+      "family": "error"
+    },
+    "session-expired": {
+      "actions": [
+        "resume",
+        "start-new"
+      ],
+      "placement": "page",
+      "severity": "error",
+      "icon": "expired",
+      "content": {
+        "title": "recovery.session-expired.title",
+        "message": "recovery.session-expired.message",
+        "guidance": "recovery.session-expired.guidance"
+      },
+      "family": "expired"
+    },
+    "technical-error": {
+      "actions": [
+        "resume",
+        "start-new"
+      ],
+      "placement": "page",
+      "severity": "error",
+      "icon": "error",
+      "content": {
+        "title": "recovery.technical-error.title",
+        "message": "recovery.technical-error.message",
+        "guidance": "recovery.technical-error.guidance"
+      },
+      "family": "error"
+    },
+    "maintenance": {
+      "actions": [],
+      "placement": "page",
+      "severity": "info",
+      "icon": "maintenance",
+      "content": {
+        "title": "recovery.maintenance.title",
+        "message": "recovery.maintenance.message",
+        "guidance": "recovery.maintenance.guidance"
+      },
+      "family": "maintenance"
+    },
+    "validation": {
+      "actions": [],
+      "placement": "field",
+      "severity": "error",
+      "icon": "error",
+      "content": {
+        "title": "recovery.validation.title",
+        "message": "recovery.validation.message",
+        "guidance": "recovery.validation.guidance"
+      }
+    },
+    "offline": {
+      "actions": [],
+      "placement": "alert",
+      "severity": "warning",
+      "icon": "error",
+      "content": {
+        "title": "recovery.offline.title",
+        "message": "recovery.offline.message",
+        "guidance": "recovery.offline.guidance"
+      }
+    },
+    "processing-pending": {
+      "actions": [],
+      "placement": "status",
+      "severity": "info",
+      "icon": "pending",
+      "content": {
+        "title": "recovery.processing-pending.title",
+        "message": "recovery.processing-pending.message",
+        "guidance": "recovery.processing-pending.guidance"
+      }
+    },
+    "processing-complete": {
+      "actions": [],
+      "placement": "status",
+      "severity": "success",
+      "icon": "complete",
+      "content": {
+        "title": "recovery.processing-complete.title",
+        "message": "recovery.processing-complete.message",
+        "guidance": "recovery.processing-complete.guidance"
+      }
+    },
+    "400": {
+      "actions": [
+        "home",
+        "resume"
+      ],
+      "placement": "page",
+      "severity": "error",
+      "icon": "error",
+      "content": {
+        "title": "recovery.400.title",
+        "message": "recovery.400.message",
+        "guidance": "recovery.400.guidance"
+      },
+      "family": "error"
+    },
+    "link-expired": {
+      "actions": [],
+      "placement": "alert",
+      "severity": "error",
+      "icon": "error",
+      "content": {
+        "title": "recovery.link-expired.title",
+        "message": "recovery.link-expired.message",
+        "guidance": "recovery.link-expired.guidance"
+      },
+      "hostPage": "resume"
+    }
+  },
+  "codeStates": {
+    "PAGE_NOT_FOUND": 404,
+    "PAGE_LOAD_FAILED": "technical-error",
+    "SESSION_EXPIRED": "session-expired",
+    "TECHNICAL_ERROR": "technical-error",
+    "MAINTENANCE": "maintenance",
+    "VALIDATION_FAILED": "validation",
+    "OFFLINE": "offline",
+    "OPERATION_PENDING": "processing-pending",
+    "OPERATION_TIMED_OUT": "technical-error",
+    "OUTCOME_UNKNOWN": "technical-error",
+    "OPERATION_COMPLETE": "processing-complete"
+  },
+  "actions": {
+    "home": {
+      "label": "recovery.action.home",
+      "page": "home"
+    },
+    "resume": {
+      "label": "recovery.action.resume",
+      "page": "resume"
+    },
+    "start-new": {
+      "label": "recovery.action.start-new",
+      "page": "home"
+    }
+  },
+  "template": {
+    "id": "recovery",
+    "component": "ApplicationErrorState",
+    "header": "recovery",
+    "footer": "shared",
+    "maxWidth": 720,
+    "messageMaxWidth": 560,
+    "sections": [
+      "indicator",
+      "title",
+      "message",
+      "guidance",
+      "actions",
+      "support"
+    ],
+    "indicatorSize": 48
+  },
+  "families": {
+    "error": {
+      "name": "Error",
+      "description": "Content group for specific HTTP errors and the generic technical error used only when no specific error-code mapping applies. All use the one shared redirect-page component."
+    },
+    "maintenance": {
+      "name": "Maintenance",
+      "description": "Temporary Site unavailability with support and no navigation into the unavailable flow."
+    },
+    "expired": {
+      "name": "Session expired",
+      "description": "The shared expiration page for application inactivity and Resume MFA session expiry. Magic-link and phone-code expiry remain inline on their respective pages."
+    }
+  },
+  "retiredPageKeys": [
+    "application-unavailable",
+    "outcome-unknown",
+    "link-expired"
+  ],
+  "retiredContentRoots": [
+    "pages.application-unavailable",
+    "pages.outcome-unknown",
+    "recovery.application-unavailable",
+    "recovery.save-failed",
+    "recovery.save-conflict",
+    "recovery.action.retry",
+    "recovery.processing-timeout",
+    "recovery.outcome-unknown",
+    "recovery.payment",
+    "recovery.submission",
+    "recovery.operation",
+    "recovery.link",
+    "recovery.code",
+    "recovery.resume.failed",
+    "recovery.resume.guidance",
+    "recovery.action.payment",
+    "support.application-title",
+    "shared.support.applicationTitle",
+    "pages.link-expired",
+    "recovery.action.request-link"
+  ],
+  "retiredComponentKeys": [
+    "component-recovery-alert"
+  ]
+}

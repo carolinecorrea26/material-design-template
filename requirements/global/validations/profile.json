@@ -1,0 +1,14 @@
+{
+  "validations": [
+    {
+      "id": "profile-disability-record-required",
+      "name": "Require the minimum number of disability carriers",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "profile.disability.required",
+      "statement": "On Next, require the effective carrier-record minimum for each participating Disability applicant whose visible existing Disability answer is Yes. Saved records then use the shared repeated-entry check.",
+      "source": "User decision November 13, 2026; src/domain/profileValidation.ts; src/domain/fieldCollections.ts"
+    }
+  ]
+}

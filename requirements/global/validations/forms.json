@@ -1,0 +1,361 @@
+{
+  "validations": [
+    {
+      "id": "field-definition-checks",
+      "name": "Validate using the effective field definition",
+      "status": "confirmed",
+      "check": "field-definition",
+      "statement": "Apply the shared checks defined by the effective field: required values/checks/selections, authored option membership, maximum length, configured formats, valid calendar dates and nonnegative numbers where applicable. Required flags and limits remain on the field definition, not copied here. Quote inputs additionally reject supplied values outside their authored options. Only fields participating in the mapped context are checked.",
+      "source": "src/utils/fieldValidation.ts; src/app/workflows/QuoteCalculator.tsx"
+    },
+    {
+      "id": "page-validation-callback",
+      "name": "Run the page-specific acceptance check",
+      "status": "confirmed",
+      "check": "page-check",
+      "statement": "After registered field checks pass, invoke the configured page validation callback with merged current application/form values. A returned error message blocks forward submission. Page-specific business checks must be authored separately; this defines only the shared invocation.",
+      "source": "src/app/RoutePage.tsx"
+    },
+    {
+      "id": "form-validation-summary",
+      "name": "Show the standard field-validation page alert",
+      "status": "confirmed",
+      "check": "field-definition",
+      "level": "page",
+      "message": "recovery.validation.message",
+      "statement": "When submitted participating fields fail their shared checks, keep their inline messages, show the standard page alert and move to the first invalid field. Eligibility failures use their separate shared ineligibility message.",
+      "source": "src/app/RoutePage.tsx"
+    },
+    {
+      "id": "review-residency",
+      "name": "Review requires residence to resolve the fraud notice",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "review.missing-residency",
+      "statement": "Block Review Next when selected coverage has no residence for notice selection.",
+      "source": "src/pages/Review.tsx"
+    },
+    {
+      "id": "review-applicant-type",
+      "name": "Review requires a resolved consent opening",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "review.missing-applicant-type",
+      "statement": "When the applicable consent wording uses a configured applicant-type opening, block Review Next until the saved answer resolves that opening.",
+      "source": "src/pages/Review.tsx"
+    },
+    {
+      "id": "health-required-answer",
+      "name": "Require a valid answer for active Health questions",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.health.answer",
+      "statement": "Default required questions need a Yes or No answer. Configured questions and detail fields validate a supplied choice against their effective options. Configured requiredness comes from the field definition.",
+      "source": "src/domain/healthQuestionnaire.ts; src/domain/configuredHealthQuestionnaire.ts"
+    },
+    {
+      "id": "health-yes-details",
+      "name": "Require a record when repeated details open",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.health.add-details",
+      "statement": "Require at least one record when the active answer opens repeated details. Default questions open details on Yes. Configured questions use the answer assigned by their variant. Direct follow-ups use their field checks.",
+      "source": "src/domain/healthQuestionnaire.ts; src/domain/configuredHealthQuestionnaire.ts"
+    },
+    {
+      "id": "health-details-limit",
+      "name": "Enforce the configured detail record limit",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.health.maximum-records",
+      "statement": "When a default Health detail collection has an authored limit, reject restored or newly entered rows above that limit.",
+      "source": "src/domain/healthQuestionnaire.ts"
+    },
+    {
+      "id": "health-detail-record-shape",
+      "name": "Require valid saved Health detail records",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.health.update-details",
+      "statement": "On Next, each saved detail row of an active repeated question must be a record. Check its fields using the effective definitions.",
+      "source": "src/domain/healthQuestionnaire.ts; src/domain/configuredHealthQuestionnaire.ts"
+    },
+    {
+      "id": "health-restored-field-value",
+      "name": "Check the type of saved Health field values",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.health.value",
+      "statement": "On Next, a supplied saved text, number, date or percentage value must be a string or number.",
+      "source": "src/domain/healthQuestionnaire.ts"
+    },
+    {
+      "id": "health-restored-calendar-date",
+      "name": "Require a valid saved Health calendar date",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.health.date",
+      "statement": "On Next, an active date field uses the calendar date format YYYY-MM-DD and must resolve to an actual date.",
+      "source": "src/domain/healthQuestionnaire.ts"
+    },
+    {
+      "id": "health-restored-month-year",
+      "name": "Require a valid saved Health month and year",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.health.month-year",
+      "statement": "On Next, an active month and year field must use a valid month and four-digit year in MM/YYYY format.",
+      "source": "src/domain/healthQuestionnaire.ts"
+    },
+    {
+      "id": "health-detail-field-error",
+      "name": "Identify the question with invalid default details",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.health.detail-error",
+      "statement": "On Next, identify the default question when one of its saved detail fields is invalid and include the effective field error.",
+      "source": "src/domain/healthQuestionnaire.ts"
+    },
+    {
+      "id": "health-questionnaire-resolution",
+      "name": "Require a unique configured questionnaire",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.health.questionnaire-unresolved",
+      "statement": "An assigned unresolved or ambiguous configured questionnaire blocks Next; it does not silently fall back to the default question set.",
+      "source": "src/domain/healthQuestionnaire.ts; src/domain/configuredHealthQuestionnaire.ts"
+    },
+    {
+      "id": "health-ci-questionnaire-assignment",
+      "name": "Require the CI questionnaire within TELE",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.health.ci-unassigned",
+      "statement": "An adult participating in TELE with a selected Critical Illness coverage must have an assigned effective questionnaire. Do not substitute default medical questions when that assignment is missing. CI is a product-dependent TELE variant, not a separate page.",
+      "source": "src/config/healthFollowUps.ts"
+    },
+    {
+      "id": "health-cir-questionnaire-assignment",
+      "name": "Show the CIR load alert when the page has no questions",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "application.ui.unable-to-load-health-questions-please-try-again",
+      "statement": "The CIR route depends on a selected adult rider with an effective questionnaire. If the page opens without question entries, show the load alert. An unresolved participating assignment uses the shared questionnaire check on Next.",
+      "source": "src/config/healthFollowUps.ts; src/pages/HealthCir.tsx"
+    },
+    {
+      "id": "repeated-entry-values",
+      "name": "Validate participating repeated entries on submission",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "validation.collection.review",
+      "statement": "For a participating collection, enforce its effective maximum, record shape and each enabled field’s existing checks against saved or restored rows. Field definitions and collection configuration own requiredness, options and limits. Inactive sections and notice-only child sections do not validate stored child rows.",
+      "source": "src/domain/fieldCollections.ts; src/pages/Eligibility.tsx; src/domain/profileValidation.ts",
+      "code": "VALIDATION_FAILED"
+    },
+    {
+      "id": "beneficiary-required-records",
+      "name": "Require beneficiary records for participating products",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.missing",
+      "statement": "When collection is required or the optional answer is Yes, require records for each applicable product and applicant election. This includes assigned package benefits without an amount choice.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts; CHG-009"
+    },
+    {
+      "id": "beneficiary-record-shape",
+      "name": "Validate beneficiary record shape",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.record",
+      "statement": "Validate each saved/restored record as an object before reading its authored fields.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts; CHG-009"
+    },
+    {
+      "id": "beneficiary-record-selectors",
+      "name": "Validate beneficiary type and designation",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.record-type",
+      "statement": "Require a supported individual/trust type and primary/contingent designation.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts; CHG-009"
+    },
+    {
+      "id": "beneficiary-record-capacity",
+      "name": "Enforce beneficiary record limits",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.maximum",
+      "statement": "Enforce the effective individual/trust surface maximum separately for each product/applicant/designation. Add/edit and copying use the same check as restored records.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts; CHG-009"
+    },
+    {
+      "id": "beneficiary-type-exclusivity",
+      "name": "Use individuals or a single trust",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.mixed-types",
+      "statement": "A designation may contain individuals or one trust; never mix the types. Primary and contingent are independent.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts; CHG-009"
+    },
+    {
+      "id": "beneficiary-share-acceptance",
+      "name": "Validate beneficiary allocations",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.shares",
+      "statement": "Individual allocations use the canonical percent field format, must be positive, and must not exceed the available share or a total of 100 for the designation.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts; CHG-009"
+    },
+    {
+      "id": "beneficiary-copy-target-required",
+      "name": "Require a selected copy target",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.apply.error-empty",
+      "statement": "Apply requires at least one target; Skip closes without copying.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts; CHG-009"
+    },
+    {
+      "id": "beneficiary-current-copy-target",
+      "name": "Recheck beneficiary target participation",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.coverage-unavailable",
+      "statement": "Before saving or applying, require every target product/applicant to remain participating; validate all copy targets before writing any copied records.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts; CHG-009"
+    },
+    {
+      "id": "beneficiary-individual-allocation-total",
+      "name": "Require complete individual designation allocations on Next",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.allocation-total",
+      "statement": "For each applicable product/applicant, each primary or contingent designation containing individuals must total exactly 100% on Next. Evaluate designations separately; a Primary beneficiary is required by the accompanying designation check. Trusts need no shares. Draft add/edit/copy accepts partial allocations.",
+      "source": "User decision November 13, 2026; src/domain/beneficiaryValidation.ts; src/pages/Beneficiary.tsx; User clarification November 13, 2026"
+    },
+    {
+      "id": "beneficiary-primary-required",
+      "name": "Require a Primary beneficiary for each applicable product/applicant",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.primary-required",
+      "statement": "On Next, require at least one Primary beneficiary (individual or trust) for each applicable product/applicant when beneficiary questions are active. Contingent-only records do not satisfy this requirement. Draft add/edit/copy may retain incomplete allocations; optional No and inactive product/applicant records are exempt.",
+      "source": "User clarification November 13, 2026; src/domain/beneficiaryValidation.ts; src/pages/Beneficiary.tsx"
+    },
+    {
+      "id": "beneficiary-contingent-primary-required",
+      "name": "Require a Primary before saving a Contingent beneficiary",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.contingent-primary-required",
+      "statement": "Disable the Contingent tab while the product/applicant has no Primary. When saving or copying a Contingent beneficiary, require a Primary in the resulting records.",
+      "source": "User decision December 11, 2026; src/domain/beneficiaryValidation.ts; src/pages/Beneficiary.tsx"
+    },
+    {
+      "id": "beneficiary-record-available-option",
+      "name": "Require a current beneficiary field option",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.available-option",
+      "statement": "For a record field with assigned options, reject a value outside the effective options if the field checks have not already rejected it.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts"
+    },
+    {
+      "id": "beneficiary-share-positive",
+      "name": "Require a positive individual share in the dialog",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.share-positive",
+      "statement": "When saving an individual from the dialog, require a finite share greater than zero.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts"
+    },
+    {
+      "id": "beneficiary-share-remaining",
+      "name": "Keep an individual share within the remaining allocation",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.share-exceeds",
+      "statement": "When saving an individual from the dialog, allow only the share remaining for that designation.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts"
+    },
+    {
+      "id": "beneficiary-dialog-designation-full",
+      "name": "Show when a designation has no remaining slots",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.designation-full",
+      "statement": "When adding to a designation at its effective record limit, disable adding another record.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts"
+    },
+    {
+      "id": "beneficiary-dialog-individual-trust",
+      "name": "Block an individual where a trust is assigned",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.trust-exists",
+      "statement": "When adding an individual to a designation already held by a trust, disable its fields.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts"
+    },
+    {
+      "id": "beneficiary-dialog-allocation-full",
+      "name": "Block an individual when the designation is fully allocated",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.no-unassigned-share",
+      "statement": "When adding an individual with no unassigned share and no trust in that designation, disable its fields.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts"
+    },
+    {
+      "id": "beneficiary-dialog-single-trust",
+      "name": "Block a second trust in the same designation",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.one-trust",
+      "statement": "When selecting Trust, block adding another trust to a designation already held by a trust.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts"
+    },
+    {
+      "id": "beneficiary-dialog-trust-individual",
+      "name": "Block a trust where individuals are assigned",
+      "status": "confirmed",
+      "check": "page-check",
+      "level": "page",
+      "message": "beneficiary.error.individual-exists",
+      "statement": "When selecting Trust, block adding a trust to a designation containing individuals.",
+      "source": "src/pages/Beneficiary.tsx; src/domain/beneficiaryValidation.ts"
+    }
+  ]
+}

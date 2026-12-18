@@ -1,0 +1,7 @@
+{
+  "page": "coverage",
+  "configurations": {
+    "coverage-amount-locked": true,
+    "coverage-increase-note": "hidden"
+  }
+}

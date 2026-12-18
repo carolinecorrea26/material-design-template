@@ -1,0 +1,48 @@
+{
+  "component": "advisor-login",
+  "pages": [
+    "advisor-login",
+    "advisor-send-confirmation",
+    "application-edit-confirmation"
+  ],
+  "rules": [
+    "advisor-entry-and-identity",
+    "advisor-handoff-and-return",
+    "advisor-new-application",
+    "reset-application-draft",
+    "advisor-resume-content-and-storage",
+    "shared-action-typography",
+    "advisor-recovery-identity",
+    "advisor-access-stages",
+    "resume-signing-and-submission"
+  ],
+  "workflows": [
+    "advisor-login-start",
+    "advisor-login-continue"
+  ],
+  "validations": [
+    {
+      "validation": "field-definition-checks",
+      "trigger": "submit",
+      "fields": [
+        "advisor-flow-type"
+      ]
+    },
+    {
+      "validation": "field-definition-checks",
+      "trigger": "start",
+      "fields": [
+        "advisor-email",
+        "advisor-phone",
+        "advisor-code"
+      ]
+    },
+    {
+      "validation": "field-definition-checks",
+      "trigger": "continue",
+      "fields": [
+        "applicant-email"
+      ]
+    }
+  ]
+}

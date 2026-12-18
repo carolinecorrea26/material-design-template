@@ -1,0 +1,45 @@
+{
+  "page": "docusign",
+  "components": [
+    {
+      "type": "PrototypeHandoffPage",
+      "purpose": "shared full-screen prototype sequence; delegates saving and transition lifecycle to FormRoutePage",
+      "components": [
+        {
+          "type": "FormRoutePage",
+          "mapping": "form-route-page"
+        }
+      ],
+      "mapping": "docusign"
+    }
+  ],
+  "definition": {
+    "id": "docusign",
+    "path": "/docusign",
+    "type": "form",
+    "groupId": "review",
+    "flow": "application",
+    "healthGate": false,
+    "displayName": "DocuSign"
+  },
+  "position": 15,
+  "layout": {
+    "sections": {}
+  },
+  "content": {
+    "wording": [
+      "page.docusign.title",
+      "page.docusign.subhead",
+      "page.docusign.nav-title"
+    ],
+    "runtime": [
+      "handoff.continue",
+      "handoff.image-unavailable",
+      "resume.error.technical"
+    ]
+  },
+  "retiredContentKeys": [
+    "application.ui.prototype-preview-docusign-is-not-connected-use-the-simulation-below-to-previe",
+    "application.ui.simulate-signing-completion"
+  ]
+}

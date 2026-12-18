@@ -1,0 +1,281 @@
+{
+  "navigation.progress-step-labels.getting-started": "Getting started",
+  "navigation.progress-step-labels.coverage-options": "Choose your coverage",
+  "navigation.progress-step-labels.profile": "Your application details",
+  "navigation.progress-step-labels.application-review": "Review your application",
+  "navigation.progress-step-labels.esign-submit": "E-sign and submit",
+  "navigation.transition-messages.contact": [
+    "Saving your contact information...",
+    "Preparing the next section with your contact details..."
+  ],
+  "navigation.transition-messages.profile": [
+    "Saving your personal information...",
+    "Preparing your application for review..."
+  ],
+  "navigation.transition-messages.review": [
+    "Preparing your application review...",
+    "Checking for anything that needs attention..."
+  ],
+  "navigation.transition-messages.health-si": [
+    "Saving your health information...",
+    "Preparing the next health questions..."
+  ],
+  "navigation.transition-messages.health-qd": [
+    "Saving your health information...",
+    "Preparing the next health questions..."
+  ],
+  "navigation.transition-messages.health-cir": [
+    "Saving your health information...",
+    "Preparing the next health questions..."
+  ],
+  "navigation.transition-messages.payment": [
+    "Preparing your payment step...",
+    "Setting up a secure path to complete your application..."
+  ],
+  "navigation.transition-messages.docusign": [
+    "Preparing your signature step...",
+    "Getting your documents ready to sign..."
+  ],
+  "navigation.transition-messages.receipt": [
+    "Finalizing your confirmation...",
+    "Preparing your receipt details..."
+  ],
+  "navigation.transition-defaults": [
+    "Saving your information...",
+    "Preparing the next step..."
+  ],
+  "navigation.back-message": "Returning to the previous step...",
+  "footer.administered-by-label": "Administered By:",
+  "footer.underwritten-by.label": "Underwritten By:",
+  "footer.underwritten-by.policy-form": "on Policy Form GMR",
+  "footer.underwritten-by.address": "51 Madison Avenue\nNew York, New York 10010",
+  "footer.legal": [
+    "New York Life Insurance Company is licensed/authorized to transact business in all of the 50 United States, the District of Columbia, Puerto Rico and Canada. However, not all group policies it underwrites are available in all jurisdictions. Please check the Coverage detail sections for current availability. New York Life Insurance Company's state of domicile is New York, and NAIC ID is #66915.",
+    "NEW YORK LIFE and the NEW YORK LIFE Box Logo are trademarks of New York Life Insurance Company."
+  ],
+  "footer.links.terms-of-use": "NYL Terms of Use",
+  "footer.links.privacy-notice": "NYL Privacy Notice",
+  "footer.terms-of-use-content.title": "New York Life Terms of Use",
+  "footer.terms-of-use-content.sections": [
+    {
+      "type": "paragraph",
+      "text": "If you are applying online, you are applying for insurance coverage using electronic processes that include the use of electronic records and electronic signatures. New York Life is required by law to provide you with certain disclosures and information regarding your insurance application. Upon your consent, these notices will be delivered electronically."
+    },
+    {
+      "type": "paragraph",
+      "text": "Please print or download New York Life's Online Privacy Notice and retain it for your records. Your consent also permits the use of electronic records and electronic signatures throughout your application."
+    },
+    {
+      "type": "paragraph",
+      "text": "If you do not consent to electronic delivery of these disclosures, New York Life cannot continue processing your electronic application. A paper application may be required instead."
+    },
+    {
+      "type": "paragraph",
+      "text": "This notice contains important information regarding your consent to the use of electronic signatures and records. Please read it carefully before continuing."
+    },
+    {
+      "type": "paragraph",
+      "text": "By electronically signing your application, you consent to the use of electronic transactions, electronic signatures, and electronic delivery of records related to your insurance application. You also agree that any consent or agreement transmitted through this website is legally binding and has the same legal effect as your handwritten signature."
+    },
+    {
+      "type": "paragraph",
+      "text": "Your consent applies to:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Information required to complete your insurance application.",
+        "Your insurance application.",
+        "Associated notices, disclosures, and supporting documents."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "You may withdraw your consent at any time. However, withdrawing consent will prevent New York Life from continuing to process your electronic application. You may instead submit a paper application through your plan administrator."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "System Requirements"
+    },
+    {
+      "type": "list",
+      "items": [
+        "128-bit SSL encryption.",
+        "Screen resolution of 1280 × 800 or higher.",
+        "A current version of Google Chrome. Other browsers may not be fully supported."
+      ]
+    }
+  ],
+  "footer.terms-of-use-content.revision": "November 1, 2011",
+  "footer.privacy-notice-content.title": "New York Life Privacy Notice",
+  "footer.privacy-notice-content.sections": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Our Information Practices"
+    },
+    {
+      "type": "paragraph",
+      "text": "This Privacy Notice applies to information collected in connection with financial products and services provided by members of the New York Life Family of Companies that are subject to the Gramm-Leach-Bliley Act."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Information We Collect"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Information provided on applications and forms.",
+        "Transaction information.",
+        "Publicly available information.",
+        "Website and cookie information.",
+        "Consumer reporting information.",
+        "Health information collected with authorization."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Safeguarding Your Information"
+    },
+    {
+      "type": "paragraph",
+      "text": "We maintain physical, electronic, and procedural safeguards designed to protect confidential information and comply with applicable regulations."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How We Use Information"
+    },
+    {
+      "type": "paragraph",
+      "text": "Information may be shared as permitted by law for normal business administration and servicing."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Within the New York Life Family of Companies.",
+        "With service providers performing business functions.",
+        "When required by law."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Privacy Notice Distribution"
+    },
+    {
+      "type": "paragraph",
+      "text": "This Privacy Notice was last updated in January 2026."
+    },
+    {
+      "type": "address",
+      "lines": [
+        "Group Membership Compliance Officer",
+        "New York Life Insurance Company",
+        "44 South Broadway",
+        "White Plains, NY 10601"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Phone: (866) 891-0631 Ext. 3004595"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "New York Life Family of Companies"
+    },
+    {
+      "type": "paragraph",
+      "text": "The New York Life Family of Companies includes New York Life Insurance Company and numerous affiliated insurance, investment, and asset management companies."
+    },
+    {
+      "type": "note",
+      "text": "Form 22294-CA (January 2026) · © 2026 New York Life Insurance Company"
+    }
+  ],
+  "help.group-insurance.intro": "With group insurance through {{associationName}}, eligible applicants can take advantage of specially negotiated rates made available through the group.",
+  "help.group-insurance.explore-title": "Explore available group insurance options",
+  "help.group-insurance.explore-items": [
+    "Group rates may be available to eligible applicants through their association or sponsoring organization.",
+    "Because eligibility and coverage needs can vary, the application helps confirm which products, coverage amounts, and rates are available for each applicant.",
+    "Availability and rates may vary based on state, eligibility, underwriting requirements, coverage selected, and other application details."
+  ],
+  "help.why-asked.intro": "We understand these questions can feel personal. Here's how this information is used in your application.",
+  "help.why-asked.sections": [
+    {
+      "title": "Determining your coverage options",
+      "description": "Your answers help us identify the coverage types and amounts available to you. Different products have different eligibility requirements, and this information ensures we show you the right options."
+    },
+    {
+      "title": "Calculating your estimated cost",
+      "description": "Health and lifestyle information is used to calculate personalized premium estimates. The more accurate your answers, the more accurate your quoted rate will be."
+    },
+    {
+      "title": "Your information is protected",
+      "description": "All information you provide is transmitted securely and used only for the purpose of evaluating your application. It is never sold or shared for marketing purposes."
+    }
+  ],
+  "help.payment-handling.intro": "We take the security of your payment information seriously. Here's how we handle it throughout the application process.",
+  "help.payment-handling.sections": [
+    {
+      "title": "You will not be charged yet.",
+      "description": "Your payment information is collected as part of the application, but you will not be charged until and unless you are approved for coverage. No money leaves your account during the application process."
+    },
+    {
+      "title": "Stored securely",
+      "description": "All payment data is encrypted in transit and at rest using industry-standard security protocols. Your information is stored in PCI-compliant systems and is never accessible in plain text."
+    },
+    {
+      "title": "How payment is processed",
+      "description": "If your application is approved, payment will be processed according to the frequency you select (monthly, quarterly, semiannually, or annually). You'll receive confirmation before any charge is made."
+    },
+    {
+      "title": "Cancellation & data purge",
+      "description": "You can cancel your application at any time before approval with no obligation. All payment and application information is purged from our systems 10 days after submission if no action is taken or the application is not approved."
+    }
+  ],
+  "shared.cookie-banner.message": "New York Life uses cookies to enhance your experience and analyze site performance. By continuing, you agree to",
+  "shared.cookie-banner.learn-more-label": "our use of cookies.",
+  "page.docusign.title": "Review and sign your application.",
+  "page.docusign.subhead": "Review and sign your application documents electronically.",
+  "page.docusign.nav-title": "E-sign",
+  "page.health-qd.title": "About your health",
+  "page.health-qd.subhead": "Answer health questions required for your selected coverage.",
+  "page.mock-email-preview.title": "Mock Email Preview",
+  "page.mock-email-preview.nav-title": "Mock email preview",
+  "page.site-details.title": "Site Details",
+  "page.site-details.nav-title": "Site Details",
+  "page.design-system.title": "Design System",
+  "page.design-system.nav-title": "Design system",
+  "page.portal-admin.title": "Portal Admin",
+  "page.portal-admin.nav-title": "Portal Admin",
+  "page.cms.title": "CMS",
+  "page.cms.nav-title": "CMS",
+  "page.portal-template-project.title": "Portal Site Template (v3) Project",
+  "page.portal-template-project.nav-title": "Portal Site Template (v3) Project",
+  "page.portal-requirements-project.title": "Portal Admin Project",
+  "page.portal-requirements-project.nav-title": "Portal Admin Project",
+  "dialogs.confirmation.edit-application.title": "Edit your application",
+  "dialogs.confirmation.edit-application.message": "To edit your application, you will be sent back to the page where that information is collected. Do you want to go to this page to make edits?",
+  "dialogs.send-application.send-to-applicant.title": "Send to applicant for review",
+  "dialogs.send-application.send-to-applicant.intro-text": "This application will be sent to the following applicant for review, completion of any remaining steps, and e-signature.",
+  "dialogs.send-application.request-edit-to-application.title": "Request edit to application",
+  "dialogs.send-application.request-edit-to-application.intro-text": "Your advisor will be notified of your request to edit your application and will contact you for additional details.",
+  "navigation.transition-messages.membership": [
+    "Saving your membership information...",
+    "Checking your member details before we continue..."
+  ],
+  "dialogs.send-application.default-title": "Send application to {{recipient}}?",
+  "dialogs.send-application.default-intro": "The application will be sent to the following email address:",
+  "dialogs.send-application.send": "Send",
+  "dialogs.send-application.name": "Name",
+  "dialogs.send-application.email": "Email",
+  "navigation.transition-messages.health-di-supp": [
+    "Saving your health information...",
+    "Preparing the next health questions..."
+  ]
+}

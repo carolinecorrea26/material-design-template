@@ -1,0 +1,537 @@
+{
+  "page": "home",
+  "components": [
+    {
+      "type": "HomeHero",
+      "mapping": "home",
+      "section": "hero"
+    },
+    {
+      "type": "HowApplyingWorksPanel",
+      "section": "how-applying-works"
+    },
+    {
+      "type": "HomeCoverageSection",
+      "section": "coverage-options"
+    },
+    {
+      "type": "AssociationIntroduction",
+      "section": "about"
+    },
+    {
+      "type": "UnderwriterCredentials",
+      "section": "about"
+    },
+    {
+      "type": "AppModal",
+      "purpose": "configured landing notice with Cancel and Continue actions",
+      "dialog": "landing-notice"
+    }
+  ],
+  "definition": {
+    "shellVariant": "homepage",
+    "id": "home",
+    "path": "/",
+    "type": "home",
+    "flow": "application",
+    "healthGate": false,
+    "displayName": "Home",
+    "inlineFieldKeys": [
+      "birth-date",
+      "zip-postal-code",
+      "state-province"
+    ]
+  },
+  "position": 0,
+  "layout": {
+    "sectionOrder": "home",
+    "sections": {
+      "hero": {
+        "id": "hero",
+        "fields": [
+          "birth-date",
+          "zip-postal-code",
+          "state-province"
+        ],
+        "display": {
+          "label": "Hero",
+          "templates": [
+            "multi",
+            "single"
+          ]
+        }
+      },
+      "how-applying-works": {
+        "id": "how-applying-works",
+        "fields": [],
+        "display": {
+          "label": "How applying works",
+          "templates": [
+            "multi"
+          ],
+          "excludeVariants": [
+            "welcome-back"
+          ]
+        }
+      },
+      "coverage-options": {
+        "id": "coverage-options",
+        "fields": [],
+        "display": {
+          "label": "Coverage options",
+          "templates": [
+            "multi"
+          ],
+          "excludeVariants": [
+            "welcome-back"
+          ]
+        }
+      },
+      "about": {
+        "id": "about",
+        "fields": [],
+        "display": {
+          "label": "About",
+          "templates": [
+            "multi"
+          ]
+        }
+      }
+    },
+    "dialogs": {
+      "landing-notice": {}
+    }
+  },
+  "fieldMapping": {
+    "component": "home"
+  },
+  "contentRoots": [
+    "home"
+  ],
+  "content": {
+    "globalOnly": [
+      "home.hero.tagline"
+    ],
+    "wording": [
+      "home.hero.title",
+      "home.hero.description",
+      "home.hero.cta-label",
+      "home.hero.secondary-cta-label",
+      "home.how-applying-works.title",
+      "home.how-applying-works.description",
+      "home.applying-steps",
+      "home.coverage-options.title",
+      "home.coverage-options.description",
+      "insurer.name",
+      "home.nyl-credentials.tagline",
+      "home.nyl-credentials.description",
+      "insurer.ratings-note",
+      "insurer.ratings",
+      "home.quote-section.title",
+      "home.quote-section.description",
+      "home.review-process-link-label",
+      "home.quick-decision-available-suffix",
+      "home.no-coverage-categories-message",
+      "home.title",
+      "home.quote-first.title",
+      "home.quote-first.description",
+      "home.quote-section.action",
+      "home.landing-notice.view",
+      "home.landing-notice.cancel",
+      "home.landing-notice.continue",
+      "home.applying-steps.when",
+      "home.applying-illustrations",
+      "home.quote.how-much-does-it-cost",
+      "home.quote.please-correct-the-quote-answers-before-applying",
+      "home.quote.please-complete-the-coverage-eligibility-information-before-applying",
+      "home.quote.see-my-quote",
+      "home.quote.your-estimated-cost-will-appear-here",
+      "home.quote.select-a-coverage-category-to-see-your-estimated-cost",
+      "home.quote.loading-your-coverage-options",
+      "home.quote.we-re-sorry-but-products-in-this-category-require-working-at-least",
+      "home.quote.hours-per-week",
+      "home.quote.based-on-your-answers-you-are-not-eligible-for-coverage-in-this-category-at-this",
+      "home.quote.rider-benefit-amount",
+      "home.quote.quoted-cost-is-the-best-rate-available-final-cost-may-vary-based-on-gender-healt",
+      "home.quote.apply-for-coverage",
+      "home.quote.invalid-field",
+      "home.quote.selection-label",
+      "home.client-section",
+      "home.hero.image",
+      "home.landing-notice"
+    ],
+    "runtime": [
+      "home.startup-messages",
+      "help.quick-decision.availability",
+      "help.quick-decision.show-more",
+      "help.quick-decision.show-less",
+      "help.quick-decision.intro",
+      "help.quick-decision.approval",
+      "help.quick-decision.legal",
+      "coverage.summary.variable-amount",
+      "coverage.summary.amount-range",
+      "coverage.summary.starting-at",
+      "coverage.summary.up-to",
+      "home.tools.quote-title",
+      "home.tools.needs-title",
+      "insurer.logo"
+    ],
+    "hero-actions": [
+      "home.hero.resume-prefix",
+      "home.hero.start-prefix",
+      "home.hero.continue-label",
+      "home.hero.welcome-title",
+      "home.hero.welcome-description"
+    ]
+  },
+  "surfaces": {
+    "quoteInputs": {
+      "mapping": {
+        "component": "quote-calculator"
+      },
+      "aliases": {
+        "quote-selection": {
+          "field": "add-coverage",
+          "label": "home.quote.selection-label"
+        },
+        "quote-amount": {
+          "field": "coverage-amount"
+        },
+        "quote-monthly-amount": {
+          "field": "monthly-benefit-amount"
+        },
+        "quote-categories": {
+          "field": "coverage-categories"
+        },
+        "quote-rate-frequency": {
+          "field": "rate-frequency"
+        }
+      },
+      "definition": {
+        "label": "home.tools.quote-title",
+        "fields": [
+          {
+            "fieldKey": "birth-date",
+            "valueKey": "birth-date"
+          },
+          {
+            "fieldKey": "zip-postal-code",
+            "valueKey": "zip-postal-code"
+          },
+          {
+            "fieldKey": "state-province",
+            "valueKey": "state-province"
+          },
+          {
+            "fieldKey": "gender",
+            "valueKey": "gender"
+          },
+          {
+            "fieldKey": "smoker",
+            "valueKey": "smoker"
+          },
+          {
+            "fieldKey": "tobacco-last-used",
+            "valueKey": "tobacco-last-used"
+          },
+          {
+            "fieldKey": "tobacco-products",
+            "valueKey": "tobacco-products"
+          },
+          {
+            "fieldKey": "average-monthly-income",
+            "valueKey": "average-monthly-income"
+          },
+          {
+            "fieldKey": "hours-worked-per-week",
+            "valueKey": "hours-worked-per-week"
+          },
+          {
+            "fieldKey": "self-employed-under-one-year",
+            "valueKey": "self-employed-under-one-year"
+          },
+          {
+            "fieldKey": "actively-at-work",
+            "valueKey": "actively-at-work"
+          },
+          {
+            "fieldKey": "monthly-business-expenses",
+            "valueKey": "monthly-business-expenses"
+          },
+          {
+            "fieldKey": "business-expense-responsibility",
+            "valueKey": "business-expense-responsibility"
+          },
+          {
+            "fieldKey": "quote-selection",
+            "valueKey": "quote-selection"
+          },
+          {
+            "fieldKey": "quote-amount",
+            "valueKey": "quote-amount"
+          },
+          {
+            "fieldKey": "quote-monthly-amount",
+            "valueKey": "quote-monthly-amount"
+          },
+          {
+            "fieldKey": "quote-categories",
+            "valueKey": "quote-categories"
+          },
+          {
+            "fieldKey": "quote-rate-frequency",
+            "valueKey": "quote-rate-frequency"
+          }
+        ],
+        "inspectionLabel": "Quote calculator",
+        "inspectionOrder": {
+          "birth-date": 0,
+          "zip-postal-code": 1,
+          "state-province": 2,
+          "quote-categories": 3,
+          "gender": 4,
+          "smoker": 5,
+          "average-monthly-income": 6,
+          "hours-worked-per-week": 7,
+          "actively-at-work": 8,
+          "monthly-business-expenses": 9,
+          "business-expense-responsibility": 10,
+          "quote-selection": 100,
+          "quote-amount": 100,
+          "quote-monthly-amount": 100,
+          "quote-rate-frequency": 200
+        }
+      },
+      "kind": "tool"
+    },
+    "needsCalculator": {
+      "mapping": {
+        "component": "needs-calculator"
+      },
+      "definition": {
+        "label": "coverage.needs-calculator.income",
+        "fields": [
+          {
+            "fieldKey": "needs-annual-income",
+            "valueKey": "needs-annual-income"
+          },
+          {
+            "fieldKey": "needs-other-annual-income",
+            "valueKey": "needs-other-annual-income"
+          },
+          {
+            "fieldKey": "needs-years-to-replace",
+            "valueKey": "needs-years-to-replace"
+          }
+        ],
+        "inspectionLabel": "Needs calculator"
+      },
+      "kind": "tool"
+    },
+    "needsCalculatorLifeExpenses": {
+      "mapping": {
+        "component": "needs-calculator"
+      },
+      "definition": {
+        "label": "coverage.needs-calculator.expenses",
+        "fields": [
+          {
+            "fieldKey": "needs-final-expenses",
+            "valueKey": "needs-final-expenses"
+          },
+          {
+            "fieldKey": "needs-outstanding-debts",
+            "valueKey": "needs-outstanding-debts"
+          },
+          {
+            "fieldKey": "needs-college-capital",
+            "valueKey": "needs-college-capital"
+          },
+          {
+            "fieldKey": "needs-years-before-college",
+            "valueKey": "needs-years-before-college"
+          }
+        ]
+      },
+      "kind": "tool"
+    },
+    "needsCalculatorLifeAssets": {
+      "mapping": {
+        "component": "needs-calculator"
+      },
+      "definition": {
+        "label": "coverage.needs-calculator.assets",
+        "fields": [
+          {
+            "fieldKey": "needs-savings-investments",
+            "valueKey": "needs-savings-investments"
+          },
+          {
+            "fieldKey": "needs-retirement-savings",
+            "valueKey": "needs-retirement-savings"
+          },
+          {
+            "fieldKey": "needs-existing-coverage",
+            "valueKey": "needs-existing-coverage"
+          }
+        ]
+      },
+      "kind": "tool"
+    },
+    "needsCalculatorDisabilityIncome": {
+      "mapping": {
+        "component": "needs-calculator"
+      },
+      "definition": {
+        "label": "coverage.needs-calculator.monthly-income",
+        "fields": [
+          {
+            "fieldKey": "needs-group-disability-income",
+            "valueKey": "needs-group-disability-income"
+          },
+          {
+            "fieldKey": "needs-individual-disability-income",
+            "valueKey": "needs-individual-disability-income"
+          },
+          {
+            "fieldKey": "needs-family-monthly-income",
+            "valueKey": "needs-family-monthly-income"
+          },
+          {
+            "fieldKey": "needs-monthly-investment-income",
+            "valueKey": "needs-monthly-investment-income"
+          }
+        ]
+      },
+      "kind": "tool"
+    },
+    "needsCalculatorDisabilityExpenses": {
+      "mapping": {
+        "component": "needs-calculator"
+      },
+      "definition": {
+        "label": "coverage.needs-calculator.monthly-expenses",
+        "fields": [
+          {
+            "fieldKey": "needs-mortgage-or-rent",
+            "valueKey": "needs-mortgage-or-rent"
+          },
+          {
+            "fieldKey": "needs-home-insurance",
+            "valueKey": "needs-home-insurance"
+          },
+          {
+            "fieldKey": "needs-car-expenses",
+            "valueKey": "needs-car-expenses"
+          },
+          {
+            "fieldKey": "needs-utilities",
+            "valueKey": "needs-utilities"
+          },
+          {
+            "fieldKey": "needs-food-clothing",
+            "valueKey": "needs-food-clothing"
+          },
+          {
+            "fieldKey": "needs-child-care-expenses",
+            "valueKey": "needs-child-care-expenses"
+          },
+          {
+            "fieldKey": "needs-loan-card-payments",
+            "valueKey": "needs-loan-card-payments"
+          },
+          {
+            "fieldKey": "needs-medical-expenses",
+            "valueKey": "needs-medical-expenses"
+          },
+          {
+            "fieldKey": "needs-health-premiums",
+            "valueKey": "needs-health-premiums"
+          },
+          {
+            "fieldKey": "needs-other-insurance-premiums",
+            "valueKey": "needs-other-insurance-premiums"
+          },
+          {
+            "fieldKey": "needs-monthly-contributions",
+            "valueKey": "needs-monthly-contributions"
+          },
+          {
+            "fieldKey": "needs-home-maintenance",
+            "valueKey": "needs-home-maintenance"
+          },
+          {
+            "fieldKey": "needs-other-monthly-expenses",
+            "valueKey": "needs-other-monthly-expenses"
+          }
+        ]
+      },
+      "kind": "tool"
+    }
+  },
+  "retiredContentKeys": [
+    "home.quote.about-you",
+    "home.quote.tell-us-a-little-about-yourself-to-see-the-coverage-available-to-you",
+    "home.quote.coverage-needs",
+    "home.quote.choose-the-coverage-you-d-like-included-in-your-estimate",
+    "home.quote.your-quote",
+    "home.quote.review-your-coverage-options-and-estimated-rates-then-continue-when-you-re-ready",
+    "home.quote.coverage-details",
+    "home.quote.select-at-least-one-coverage-category",
+    "home.quote.step",
+    "home.quote.of-3",
+    "home.quote.coverage-details-description",
+    "coverage.needsCalculator.title",
+    "coverage.needsCalculator.income-label",
+    "coverage.needsCalculator.debts-label",
+    "coverage.needsCalculator.existing-label",
+    "coverage.needsCalculator.disclaimer"
+  ],
+  "contentSlots": {
+    "home.hero.title": {
+      "name": "Hero text"
+    },
+    "home.hero.description": {
+      "name": "Hero subtext"
+    },
+    "home.client-section": {
+      "name": "About client section",
+      "optional": true
+    },
+    "home.hero.image": {
+      "name": "Hero image",
+      "kind": "image",
+      "assetDirectory": "/images/heroes/"
+    },
+    "home.landing-notice": {
+      "name": "Entry notice content",
+      "kind": "notice",
+      "optional": true,
+      "requiredWhen": {
+        "configuration": "home-landing-notice",
+        "properties": [
+          "title",
+          "text"
+        ]
+      }
+    },
+    "home.how-applying-works.title": {
+      "name": "How applying works heading"
+    },
+    "home.how-applying-works.description": {
+      "name": "How applying works introduction"
+    },
+    "home.coverage-options.title": {
+      "name": "Coverage options heading"
+    },
+    "home.coverage-options.description": {
+      "name": "Coverage options introduction"
+    },
+    "home.quote-section.title": {
+      "name": "Quote introduction heading"
+    },
+    "home.quote-section.description": {
+      "name": "Quote introduction description"
+    }
+  }
+}

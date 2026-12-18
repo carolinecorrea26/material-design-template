@@ -1,0 +1,51 @@
+{
+  "page": "health-qd",
+  "components": [
+    {
+      "type": "PrototypeHandoffPage",
+      "purpose": "shared full-screen prototype sequence; delegates saving and transition lifecycle to FormRoutePage",
+      "components": [
+        {
+          "type": "FormRoutePage",
+          "mapping": "form-route-page"
+        }
+      ],
+      "mapping": "health-qd"
+    }
+  ],
+  "definition": {
+    "id": "health-qd",
+    "path": "/health-qd",
+    "type": "form",
+    "groupId": "health",
+    "flow": "application",
+    "healthGate": true,
+    "displayName": "Health QD"
+  },
+  "position": 10,
+  "layout": {
+    "sections": {}
+  },
+  "content": {
+    "wording": [
+      "page.health-qd.title",
+      "page.health-qd.subhead",
+      "page.health-qd.nav-title"
+    ],
+    "runtime": [
+      "handoff.continue",
+      "handoff.image-unavailable"
+    ]
+  },
+  "retiredDecisionKeys": [
+    "business-decision.rules-review.external-qd-questionnaire"
+  ],
+  "contentSlots": {
+    "page.health-qd.title": {
+      "name": "Page title (underlying image-handoff page)"
+    },
+    "page.health-qd.subhead": {
+      "name": "Page introduction (underlying image-handoff page)"
+    }
+  }
+}

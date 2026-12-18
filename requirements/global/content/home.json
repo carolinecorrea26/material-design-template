@@ -1,0 +1,89 @@
+{
+  "home.startup-messages": [
+    "Coverage underwritten by New York Life...",
+    "Application for {{clientAcronym}}-sponsored insurance...",
+    "Getting your application ready..."
+  ],
+  "home.hero.tagline": "Simple • Secure • Member-only rates",
+  "home.hero.title": "Coverage for what matters most.",
+  "home.hero.description": "Discover insurance options available exclusively to {{clientAcronym}} members. Compare coverage, see your estimated rate, and apply online with ease.",
+  "home.hero.cta-label": "Start application here",
+  "home.hero.secondary-cta-label": "Continue here.",
+  "home.how-applying-works.title": "How does this process work?",
+  "home.how-applying-works.description": "Applying online for insurance has gotten easier!",
+  "home.applying-steps": [
+    {
+      "title": "Apply online",
+      "body": "Get an instant quote and submit your application online. It’s never been easier."
+    },
+    {
+      "title": "Answer health questions",
+      "body": "Many types of insurance require health information to provide a decision on your application. We may ask health questions on your application, or a representative of New York Life or their medical service provider may contact you to collect your health history. If needed, we will schedule a medical exam at no cost to you and at a time and place convenient to you."
+    },
+    {
+      "title": "Get your decision",
+      "body": "Decisions are made after all information is received and reviewed by New York Life. If your application is approved, you will receive a certificate of insurance and have a 30-day no-obligation free look."
+    }
+  ],
+  "home.coverage-options.title": "Learn more about this coverage.",
+  "home.coverage-options.description": "See eligibility details, coverage options, and more regarding your {{clientAcronym}}-sponsored insurance.",
+  "home.coverage-options.applicant-labels.spouse": "Spouse",
+  "home.coverage-options.applicant-labels.child": "Child(ren)",
+  "home.nyl-credentials.tagline": "A trusted name for over 180 years",
+  "home.nyl-credentials.description": "At the heart of New York Life is a commitment to be there for our customers when they need us, whether today or decades into the future. As of today, New York Life has received the highest financial strength ratings currently awarded to any U.S. life insurer. For our customers, that means promises kept, and peace of mind for the millions of families and businesses who rely on us.",
+  "home.quote-section.title": "Get an instant quote.",
+  "home.quote-section.description": "See what your cost for insurance coverage could be.",
+  "home.quote-section.action": "Get my quote",
+  "home.review-process-link-label": "Learn more about the review process.",
+  "home.quick-decision-available-suffix": " is available, you can get a faster decision on your application, typically with no medical exam.",
+  "home.no-coverage-categories-message": "No coverage categories are currently available for this site.",
+  "home.title": "Home",
+  "home.quote-first.title": "Find the right coverage for your needs.",
+  "home.quote-first.description": "Answer a few questions to get an instant estimate. No obligation. {{clientAcronym}} member rates.",
+  "home.landing-notice.view": "View {{title}}",
+  "home.applying-steps.when": "Plus, when",
+  "home.applying-illustrations": [
+    {
+      "image": "apply",
+      "alt": "Apply online"
+    },
+    {
+      "image": "health",
+      "alt": "Answer health questions"
+    },
+    {
+      "image": "decision",
+      "alt": "Receive your decision"
+    }
+  ],
+  "home.quote.how-much-does-it-cost": "How much does it cost?",
+  "home.quote.please-correct-the-quote-answers-before-applying": "Please correct the quote answers before applying.",
+  "home.quote.please-complete-the-coverage-eligibility-information-before-applying": "Please complete the coverage eligibility information before applying.",
+  "home.quote.your-estimated-cost-will-appear-here": "Your estimated cost will appear here",
+  "home.quote.select-a-coverage-category-to-see-your-estimated-cost": "Select a coverage category to see your estimated cost.",
+  "home.quote.we-re-sorry-but-products-in-this-category-require-working-at-least": "We're sorry, but products in this category require working at least ",
+  "home.quote.hours-per-week": " hours per week.",
+  "home.quote.based-on-your-answers-you-are-not-eligible-for-coverage-in-this-category-at-this": "Based on your answers, you are not eligible for coverage in this category at this time.",
+  "home.quote.rider-benefit-amount": "Rider Benefit Amount",
+  "home.quote.apply-for-coverage": "Apply for coverage",
+  "home.quote.invalid-field": "Choose an available {{field}}.",
+  "home.client-section": {
+    "tagline": "",
+    "paragraphs": []
+  },
+  "home.hero.image": {
+    "src": "/images/heroes/family-at-home.png",
+    "alt": "Two parents reading with their child at home"
+  },
+  "home.landing-notice": {
+    "title": "",
+    "text": ""
+  },
+  "home.tools.quote-title": "Quote calculator",
+  "home.tools.needs-title": "Coverage needs calculator",
+  "home.hero.resume-prefix": "Already started an application?",
+  "home.hero.start-prefix": "Want to start a new application?",
+  "home.hero.continue-label": "Continue application",
+  "home.hero.welcome-title": "Welcome!",
+  "home.hero.welcome-description": "Continue your saved application or begin a new one below."
+}

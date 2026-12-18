@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "id": "shared-page-help",
+      "name": "Show contextual help in the Virtual Application Assistant",
+      "status": "confirmed",
+      "statement": "Use the active route or single-page application section to show the page’s authored topics as filled buttons in the Virtual Application Assistant. Keep contextual help in the assistant. Selecting a topic opens its shared content inside the assistant, and Back returns to its current options. Pages without authored topics show the general assistant choices. Health pages and supplied source-form previews have no contextual topics. Menu tools and task drawers keep their shared AppDrawer shell and content.",
+      "source": "User request November 26, 2026; requirements/parked/{membership,beneficiary,payment}.json; src/components/layout/InactivityHelpChat.tsx"
+    }
+  ]
+}

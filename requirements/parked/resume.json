@@ -1,0 +1,123 @@
+{
+  "page": "resume",
+  "components": [
+    {
+      "type": "StandaloneFormPage",
+      "components": [
+        {
+          "type": "PageShell",
+          "components": [
+            {
+              "type": "FormShell",
+              "components": [
+                {
+                  "type": "PageHeader"
+                },
+                {
+                  "type": "PageAlert",
+                  "purpose": "expired or invalid magic-link page error; link request remains available"
+                },
+                {
+                  "type": "FieldRenderer",
+                  "section": "email"
+                },
+                {
+                  "type": "ExpiringCodeAlert",
+                  "purpose": "successful link request and expiry feedback"
+                },
+                {
+                  "type": "ResendCountdownRow"
+                },
+                {
+                  "type": "Button"
+                }
+              ]
+            }
+          ],
+          "mapping": "resume"
+        }
+      ]
+    }
+  ],
+  "definition": {
+    "shellVariant": "resumeEmailCode",
+    "id": "resume",
+    "path": "/resume",
+    "type": "resume",
+    "flow": "resume",
+    "healthGate": false,
+    "displayName": "Resume"
+  },
+  "position": 17,
+  "layout": {
+    "sections": {
+      "email": {
+        "id": "resumeEmail",
+        "for": "self",
+        "fields": [
+          "resume-email"
+        ]
+      },
+      "advisor-identity": {
+        "id": "resumeAdvisorIdentity",
+        "for": "self",
+        "fields": [
+          "resume-phone"
+        ],
+        "when": {
+          "field": "advisor-flow-type",
+          "equals": "saved"
+        }
+      }
+    }
+  },
+  "content": {
+    "wording": [
+      "page.resume.title",
+      "page.resume.subhead",
+      "page.resume.nav-title"
+    ],
+    "runtime": [
+      "application.ui.a-secure-link-has-been-sent-to",
+      "application.ui.application-recovery-is-unavailable-please-try-again-later",
+      "application.ui.has-expired",
+      "application.ui.open-your-email-and-click-the-link-to-continue",
+      "application.ui.secure-link",
+      "application.ui.sending-secure-link",
+      "application.ui.verification-code",
+      "application.ui.your",
+      "navigation.next",
+      "recovery.link-expired.message",
+      "resume.error.attempts-locked",
+      "resume.error.code-limit",
+      "resume.error.code-replaced",
+      "resume.error.invalid-code",
+      "resume.error.link-limit",
+      "resume.error.technical",
+      "resume.feedback.code",
+      "resume.feedback.expired",
+      "resume.feedback.expires-in",
+      "resume.feedback.link",
+      "resume.feedback.resend-code",
+      "resume.feedback.resend-link",
+      "resume.mfa.remaining",
+      "resume.mfa.warning-message",
+      "resume.mfa.warning-title",
+      "resume.advisor.identity",
+      "resume.advisor.continue",
+      "resume.advisor.retry-guidance"
+    ],
+    "linkExpiry": [
+      "recovery.link-expired.title",
+      "recovery.link-expired.message",
+      "recovery.link-expired.guidance"
+    ]
+  },
+  "fieldMapping": {
+    "page": "resume"
+  },
+  "retiredContentKeys": [
+    "resume.error.mfa-expired",
+    "resume.error.mfaExpired"
+  ]
+}

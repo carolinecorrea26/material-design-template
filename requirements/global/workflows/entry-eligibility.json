@@ -1,0 +1,41 @@
+{
+  "workflows": [
+    {
+      "id": "membership-entry-and-submit",
+      "name": "Complete Membership",
+      "status": "confirmed",
+      "statement": "Use the same Membership decisions in Multi-page, Single-page and Express.",
+      "steps": [
+        "Resolve the effective membership question and association. If the Site requires an association in the link, an unresolved link shows its error and disables Next.",
+        { "reference": "membership-attestation-inline-stop" },
+        { "reference": "membership-follow-up-fields" },
+        { "reference": "membership-core-configuration-constraints" },
+        { "reference": "form-submit-validation" },
+        { "reference": "membership-submit-disqualification" },
+        { "reference": "form-next-save" },
+        { "reference": "membership-starts-autosave" },
+        "Continue to Eligibility through the shared form transition."
+      ],
+      "source": "src/pages/Membership.tsx; src/config/clientFields/getClientPageFields.ts; src/app/RoutePage.tsx; src/pages/Membership.attestation.test.tsx"
+    },
+    {
+      "id": "eligibility-participation-and-submit",
+      "name": "Complete Eligibility",
+      "status": "confirmed",
+      "statement": "Collect facts for the member and participating dependents, then run the same ordered checks in Multi-page, Single-page and Express.",
+      "steps": [
+        { "reference": "eligibility-configuration-boundary" },
+        { "reference": "state-province-from-postal-code" },
+        { "reference": "dependents-from-site-people" },
+        { "reference": "form-submit-validation" },
+        { "reference": "applicant-disqualifying-answer" },
+        "If the Site restricts states or provinces, check the selected value against its effective options.",
+        { "reference": "eligibility-dependent-collection" },
+        { "reference": "applicant-product-eligibility" },
+        { "reference": "form-next-save" },
+        { "reference": "tpa-member-lookup" }
+      ],
+      "source": "src/pages/Eligibility.tsx; src/app/RoutePage.tsx; src/pages/Eligibility.validation.test.tsx; src/pages/Eligibility.tpa.test.tsx"
+    }
+  ]
+}

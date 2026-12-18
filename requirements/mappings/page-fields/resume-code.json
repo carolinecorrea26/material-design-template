@@ -1,0 +1,25 @@
+{
+  "page": "resume-code",
+  "fields": [
+    {
+      "field": "resume-security-code",
+      "people": [
+        "self"
+      ]
+    }
+  ],
+  "constraints": {
+    "resume-security-code": {
+      "included": true,
+      "required": true,
+      "fixedProperties": [
+        "label",
+        "options",
+        "format",
+        "inputMode",
+        "minLength",
+        "maxLength"
+      ]
+    }
+  }
+}

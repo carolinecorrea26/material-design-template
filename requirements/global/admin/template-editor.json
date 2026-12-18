@@ -1,0 +1,44 @@
+{
+  "properties": [
+    {
+      "id": "continue",
+      "label": "Continue label",
+      "source": "requirements/global/content/common.json",
+      "key": "action.continue",
+      "projection": "home.landing-notice.continue",
+      "siteOverride": false,
+      "pages": ["home", "eligibility", "coverage"],
+      "usage": "Home entry notice, Eligibility verification and Coverage dependent dialog"
+    },
+    {
+      "id": "contact-title",
+      "label": "Contact page title",
+      "source": "requirements/global/content/contact.json",
+      "key": "contact.title",
+      "projection": "pages.contact.title",
+      "siteOverride": true,
+      "sitePage": "contact",
+      "pages": ["contact"],
+      "usage": "Contact page header"
+    },
+    {
+      "id": "beneficiary-dialog",
+      "label": "Add Beneficiary dialog title",
+      "source": "requirements/global/content/beneficiary.json",
+      "key": "beneficiary.dialog.add-title",
+      "projection": "dialogs.beneficiary.addTitle",
+      "siteOverride": false,
+      "pages": ["beneficiary"],
+      "usage": "Beneficiary add dialog"
+    },
+    {
+      "id": "term-life-adult-maximum",
+      "label": "Maximum for members and spouses",
+      "source": "requirements/global/products.json",
+      "productAmount": { "product": "li-term", "group": "adult" },
+      "siteOverride": false,
+      "pages": ["coverage"],
+      "usage": "Term Life coverage options for members and spouses"
+    }
+  ]
+}

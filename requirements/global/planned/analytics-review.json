@@ -1,0 +1,34 @@
+{
+  "status": "planned",
+  "description": "Library-only tracking review prompts, separate from implemented analytics inventory.",
+  "areas": [
+    [
+      "Pages and journey steps",
+      "Review page and embedded section views, continuation, validation failure, back navigation, edit-step actions, and skipped steps across Multi-page, Single-page and Express."
+    ],
+    [
+      "Fields and selections",
+      "Every configured field, including conditional and repeated-list fields, radio groups, checkboxes, selects, date pickers, consent controls, sliders, and rate toggles. Review focus / blur and validation events where useful."
+    ],
+    [
+      "Buttons, links and navigation",
+      "Primary and secondary actions, icon buttons, logos, menus, tabs, support contacts, external links, anchor links, and disabled actions. Separate an action attempt from its successful outcome."
+    ],
+    [
+      "Drawers and modals",
+      "Opening, closing, confirmation, cancellation, and nested overlays. Review close buttons, Escape, backdrop clicks, and browser navigation as dismissal paths; preserve the opening context."
+    ],
+    [
+      "Tools and content",
+      "Quote and needs calculators, coverage cards, cart / portfolio, result panels, help content, notices, and document previews. Review impressions, expansion, meaningful scroll milestones, and download completion."
+    ],
+    [
+      "Application and service outcomes",
+      "Review success, failure, retry and abandonment for Start, save, Resume, verification, payment authorization, signing, submission and Receipt. Verify Express post-approval Payment and Beneficiary outcomes and agree the abandonment window."
+    ],
+    [
+      "Consent and delivery verification",
+      "Review consent requirements, vendor mappings, and duplicate prevention across navigation, rerenders, and templates. Verify delivery for each approved event; exclude applicant values, health answers, credentials, and document contents."
+    ]
+  ]
+}
