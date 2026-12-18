@@ -69,8 +69,8 @@
       "sourceReference": "prototype:sites/asce"
     },
     {
-      "id": "avma",
-      "key": "avma",
+      "id": "avmalifetrust",
+      "key": "avmalifetrust",
       "name": "AVMA Site",
       "displayName": "AVMA Site",
       "status": "active",
@@ -196,9 +196,9 @@
       "sourceReference": "prototype:siteAssociations/asce--american-society-of-civil-engineers"
     },
     {
-      "id": "avma--american-veterinary-medical-association",
-      "key": "avma--american-veterinary-medical-association",
-      "siteKey": "avma",
+      "id": "avmalifetrust--american-veterinary-medical-association",
+      "key": "avmalifetrust--american-veterinary-medical-association",
+      "siteKey": "avmalifetrust",
       "associationKey": "american-veterinary-medical-association",
       "enabled": true,
       "position": 2,
@@ -535,10 +535,10 @@
       "createdAt": "2026-09-01T12:00:00.000Z"
     },
     {
-      "id": "association-context.avma--american-veterinary-medical-association",
-      "siteId": "avma",
+      "id": "association-context.avmalifetrust--american-veterinary-medical-association",
+      "siteId": "avmalifetrust",
       "associationId": "avma",
-      "sourceLinkId": "avma--american-veterinary-medical-association",
+      "sourceLinkId": "avmalifetrust--american-veterinary-medical-association",
       "contextMode": "automatic",
       "enabled": true,
       "createdAt": "2026-09-01T12:00:00.000Z"

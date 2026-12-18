@@ -177566,7 +177566,7 @@
           "step3.avma.li-group-term.cir"
         ],
         "scope": "site",
-        "siteKey": "avma",
+        "siteKey": "avmalifetrust",
         "clientKey": null
       }
     },
@@ -177587,7 +177587,7 @@
           "step3.avma.di-ltd.fpo"
         ],
         "scope": "site",
-        "siteKey": "avma",
+        "siteKey": "avmalifetrust",
         "clientKey": null
       }
     },
@@ -249639,9 +249639,9 @@
         ],
         "previousAssignments": [
           {
-            "id": "avma.home",
-            "key": "avma.home",
-            "siteKey": "avma",
+            "id": "avmalifetrust.home",
+            "key": "avmalifetrust.home",
+            "siteKey": "avmalifetrust",
             "pageKey": "home",
             "requirement": "required",
             "position": 0,
@@ -249650,9 +249650,9 @@
             "sourceReference": "prototype:sitePages/avma.home"
           },
           {
-            "id": "avma.membership",
-            "key": "avma.membership",
-            "siteKey": "avma",
+            "id": "avmalifetrust.membership",
+            "key": "avmalifetrust.membership",
+            "siteKey": "avmalifetrust",
             "pageKey": "membership",
             "requirement": "required",
             "position": 1,
@@ -249661,9 +249661,9 @@
             "sourceReference": "prototype:sitePages/avma.membership"
           },
           {
-            "id": "avma.eligibility",
-            "key": "avma.eligibility",
-            "siteKey": "avma",
+            "id": "avmalifetrust.eligibility",
+            "key": "avmalifetrust.eligibility",
+            "siteKey": "avmalifetrust",
             "pageKey": "eligibility",
             "requirement": "required",
             "position": 2,
@@ -249672,9 +249672,9 @@
             "sourceReference": "prototype:sitePages/avma.eligibility"
           },
           {
-            "id": "avma.coverage",
-            "key": "avma.coverage",
-            "siteKey": "avma",
+            "id": "avmalifetrust.coverage",
+            "key": "avmalifetrust.coverage",
+            "siteKey": "avmalifetrust",
             "pageKey": "coverage",
             "requirement": "required",
             "position": 3,
@@ -249683,9 +249683,9 @@
             "sourceReference": "prototype:sitePages/avma.coverage"
           },
           {
-            "id": "avma.beneficiary",
-            "key": "avma.beneficiary",
-            "siteKey": "avma",
+            "id": "avmalifetrust.beneficiary",
+            "key": "avmalifetrust.beneficiary",
+            "siteKey": "avmalifetrust",
             "pageKey": "beneficiary",
             "requirement": "required",
             "position": 4,
@@ -249694,9 +249694,9 @@
             "sourceReference": "prototype:sitePages/avma.beneficiary"
           },
           {
-            "id": "avma.contact",
-            "key": "avma.contact",
-            "siteKey": "avma",
+            "id": "avmalifetrust.contact",
+            "key": "avmalifetrust.contact",
+            "siteKey": "avmalifetrust",
             "pageKey": "contact",
             "requirement": "required",
             "position": 5,
@@ -249705,9 +249705,9 @@
             "sourceReference": "prototype:sitePages/avma.contact"
           },
           {
-            "id": "avma.profile",
-            "key": "avma.profile",
-            "siteKey": "avma",
+            "id": "avmalifetrust.profile",
+            "key": "avmalifetrust.profile",
+            "siteKey": "avmalifetrust",
             "pageKey": "profile",
             "requirement": "required",
             "position": 6,
@@ -249716,9 +249716,9 @@
             "sourceReference": "prototype:sitePages/avma.profile"
           },
           {
-            "id": "avma.review",
-            "key": "avma.review",
-            "siteKey": "avma",
+            "id": "avmalifetrust.review",
+            "key": "avmalifetrust.review",
+            "siteKey": "avmalifetrust",
             "pageKey": "review",
             "requirement": "required",
             "position": 7,
@@ -249727,9 +249727,9 @@
             "sourceReference": "prototype:sitePages/avma.review"
           },
           {
-            "id": "avma.health-si",
-            "key": "avma.health-si",
-            "siteKey": "avma",
+            "id": "avmalifetrust.health-si",
+            "key": "avmalifetrust.health-si",
+            "siteKey": "avmalifetrust",
             "pageKey": "health-si",
             "requirement": "required",
             "position": 8,
@@ -249738,9 +249738,9 @@
             "sourceReference": "prototype:sitePages/avma.health-si"
           },
           {
-            "id": "avma.health-li",
-            "key": "avma.health-li",
-            "siteKey": "avma",
+            "id": "avmalifetrust.health-li",
+            "key": "avmalifetrust.health-li",
+            "siteKey": "avmalifetrust",
             "pageKey": "health-li",
             "requirement": "required",
             "position": 9,
@@ -249749,9 +249749,9 @@
             "sourceReference": "prototype:sitePages/avma.health-li"
           },
           {
-            "id": "avma.health-qd",
-            "key": "avma.health-qd",
-            "siteKey": "avma",
+            "id": "avmalifetrust.health-qd",
+            "key": "avmalifetrust.health-qd",
+            "siteKey": "avmalifetrust",
             "pageKey": "health-qd",
             "requirement": "required",
             "position": 10,
@@ -249760,9 +249760,9 @@
             "sourceReference": "prototype:sitePages/avma.health-qd"
           },
           {
-            "id": "avma.health-di",
-            "key": "avma.health-di",
-            "siteKey": "avma",
+            "id": "avmalifetrust.health-di",
+            "key": "avmalifetrust.health-di",
+            "siteKey": "avmalifetrust",
             "pageKey": "health-di",
             "requirement": "required",
             "position": 11,
@@ -249771,9 +249771,9 @@
             "sourceReference": "prototype:sitePages/avma.health-di"
           },
           {
-            "id": "avma.health-ci",
-            "key": "avma.health-ci",
-            "siteKey": "avma",
+            "id": "avmalifetrust.health-ci",
+            "key": "avmalifetrust.health-ci",
+            "siteKey": "avmalifetrust",
             "pageKey": "health-ci",
             "requirement": "none",
             "position": 12,
@@ -249782,9 +249782,9 @@
             "sourceReference": "prototype:sitePages/avma.health-ci"
           },
           {
-            "id": "avma.health-cir",
-            "key": "avma.health-cir",
-            "siteKey": "avma",
+            "id": "avmalifetrust.health-cir",
+            "key": "avmalifetrust.health-cir",
+            "siteKey": "avmalifetrust",
             "pageKey": "health-cir",
             "requirement": "required",
             "position": 13,
@@ -249793,9 +249793,9 @@
             "sourceReference": "prototype:sitePages/avma.health-cir"
           },
           {
-            "id": "avma.payment",
-            "key": "avma.payment",
-            "siteKey": "avma",
+            "id": "avmalifetrust.payment",
+            "key": "avmalifetrust.payment",
+            "siteKey": "avmalifetrust",
             "pageKey": "payment",
             "requirement": "required",
             "position": 14,
@@ -249804,9 +249804,9 @@
             "sourceReference": "prototype:sitePages/avma.payment"
           },
           {
-            "id": "avma.docusign",
-            "key": "avma.docusign",
-            "siteKey": "avma",
+            "id": "avmalifetrust.docusign",
+            "key": "avmalifetrust.docusign",
+            "siteKey": "avmalifetrust",
             "pageKey": "docusign",
             "requirement": "required",
             "position": 15,
@@ -249815,9 +249815,9 @@
             "sourceReference": "prototype:sitePages/avma.docusign"
           },
           {
-            "id": "avma.receipt",
-            "key": "avma.receipt",
-            "siteKey": "avma",
+            "id": "avmalifetrust.receipt",
+            "key": "avmalifetrust.receipt",
+            "siteKey": "avmalifetrust",
             "pageKey": "receipt",
             "requirement": "required",
             "position": 16,
@@ -249826,9 +249826,9 @@
             "sourceReference": "prototype:sitePages/avma.receipt"
           },
           {
-            "id": "avma.resume",
-            "key": "avma.resume",
-            "siteKey": "avma",
+            "id": "avmalifetrust.resume",
+            "key": "avmalifetrust.resume",
+            "siteKey": "avmalifetrust",
             "pageKey": "resume",
             "requirement": "required",
             "position": 17,
@@ -249837,9 +249837,9 @@
             "sourceReference": "prototype:sitePages/avma.resume"
           },
           {
-            "id": "avma.resume-method",
-            "key": "avma.resume-method",
-            "siteKey": "avma",
+            "id": "avmalifetrust.resume-method",
+            "key": "avmalifetrust.resume-method",
+            "siteKey": "avmalifetrust",
             "pageKey": "resume-method",
             "requirement": "required",
             "position": 18,
@@ -249848,9 +249848,9 @@
             "sourceReference": "prototype:sitePages/avma.resume-method"
           },
           {
-            "id": "avma.resume-code",
-            "key": "avma.resume-code",
-            "siteKey": "avma",
+            "id": "avmalifetrust.resume-code",
+            "key": "avmalifetrust.resume-code",
+            "siteKey": "avmalifetrust",
             "pageKey": "resume-code",
             "requirement": "required",
             "position": 19,
@@ -249859,9 +249859,9 @@
             "sourceReference": "prototype:sitePages/avma.resume-code"
           },
           {
-            "id": "avma.advisor-login",
-            "key": "avma.advisor-login",
-            "siteKey": "avma",
+            "id": "avmalifetrust.advisor-login",
+            "key": "avmalifetrust.advisor-login",
+            "siteKey": "avmalifetrust",
             "pageKey": "advisor-login",
             "requirement": "required",
             "position": 20,
@@ -249870,9 +249870,9 @@
             "sourceReference": "prototype:sitePages/avma.advisor-login"
           },
           {
-            "id": "avma.advisor-send-confirmation",
-            "key": "avma.advisor-send-confirmation",
-            "siteKey": "avma",
+            "id": "avmalifetrust.advisor-send-confirmation",
+            "key": "avmalifetrust.advisor-send-confirmation",
+            "siteKey": "avmalifetrust",
             "pageKey": "advisor-send-confirmation",
             "requirement": "required",
             "position": 21,
@@ -249881,9 +249881,9 @@
             "sourceReference": "prototype:sitePages/avma.advisor-send-confirmation"
           },
           {
-            "id": "avma.application-edit-confirmation",
-            "key": "avma.application-edit-confirmation",
-            "siteKey": "avma",
+            "id": "avmalifetrust.application-edit-confirmation",
+            "key": "avmalifetrust.application-edit-confirmation",
+            "siteKey": "avmalifetrust",
             "pageKey": "application-edit-confirmation",
             "requirement": "required",
             "position": 22,
@@ -249892,9 +249892,9 @@
             "sourceReference": "prototype:sitePages/avma.application-edit-confirmation"
           },
           {
-            "id": "avma.mock-email-preview",
-            "key": "avma.mock-email-preview",
-            "siteKey": "avma",
+            "id": "avmalifetrust.mock-email-preview",
+            "key": "avmalifetrust.mock-email-preview",
+            "siteKey": "avmalifetrust",
             "pageKey": "mock-email-preview",
             "requirement": "required",
             "position": 23,
@@ -249903,9 +249903,9 @@
             "sourceReference": "prototype:sitePages/avma.mock-email-preview"
           },
           {
-            "id": "avma.site-features",
-            "key": "avma.site-features",
-            "siteKey": "avma",
+            "id": "avmalifetrust.site-features",
+            "key": "avmalifetrust.site-features",
+            "siteKey": "avmalifetrust",
             "pageKey": "site-features",
             "requirement": "required",
             "position": 24,
@@ -249914,9 +249914,9 @@
             "sourceReference": "prototype:sitePages/avma.site-features"
           },
           {
-            "id": "avma.site-details",
-            "key": "avma.site-details",
-            "siteKey": "avma",
+            "id": "avmalifetrust.site-details",
+            "key": "avmalifetrust.site-details",
+            "siteKey": "avmalifetrust",
             "pageKey": "site-details",
             "requirement": "required",
             "position": 25,
@@ -249925,9 +249925,9 @@
             "sourceReference": "prototype:sitePages/avma.site-details"
           },
           {
-            "id": "avma.design-system",
-            "key": "avma.design-system",
-            "siteKey": "avma",
+            "id": "avmalifetrust.design-system",
+            "key": "avmalifetrust.design-system",
+            "siteKey": "avmalifetrust",
             "pageKey": "design-system",
             "requirement": "required",
             "position": 26,
@@ -249936,9 +249936,9 @@
             "sourceReference": "prototype:sitePages/avma.design-system"
           },
           {
-            "id": "avma.portal-admin",
-            "key": "avma.portal-admin",
-            "siteKey": "avma",
+            "id": "avmalifetrust.portal-admin",
+            "key": "avmalifetrust.portal-admin",
+            "siteKey": "avmalifetrust",
             "pageKey": "portal-admin",
             "requirement": "required",
             "position": 27,
@@ -249947,9 +249947,9 @@
             "sourceReference": "prototype:sitePages/avma.portal-admin"
           },
           {
-            "id": "avma.cms",
-            "key": "avma.cms",
-            "siteKey": "avma",
+            "id": "avmalifetrust.cms",
+            "key": "avmalifetrust.cms",
+            "siteKey": "avmalifetrust",
             "pageKey": "cms",
             "requirement": "required",
             "position": 28,
@@ -249958,9 +249958,9 @@
             "sourceReference": "prototype:sitePages/avma.cms"
           },
           {
-            "id": "avma.portal-template-project",
-            "key": "avma.portal-template-project",
-            "siteKey": "avma",
+            "id": "avmalifetrust.portal-template-project",
+            "key": "avmalifetrust.portal-template-project",
+            "siteKey": "avmalifetrust",
             "pageKey": "portal-template-project",
             "requirement": "required",
             "position": 29,
@@ -249969,9 +249969,9 @@
             "sourceReference": "prototype:sitePages/avma.portal-template-project"
           },
           {
-            "id": "avma.portal-requirements-project",
-            "key": "avma.portal-requirements-project",
-            "siteKey": "avma",
+            "id": "avmalifetrust.portal-requirements-project",
+            "key": "avmalifetrust.portal-requirements-project",
+            "siteKey": "avmalifetrust",
             "pageKey": "portal-requirements-project",
             "requirement": "required",
             "position": 30,
@@ -257206,241 +257206,241 @@
         ],
         "compatibilityAssignments": [
           {
-            "id": "avma--li-term",
-            "siteId": "avma",
+            "id": "avmalifetrust--li-term",
+            "siteId": "avmalifetrust",
             "coverageKey": "li-term",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.li-term",
+            "key": "avmalifetrust.li-term",
             "displayId": 207098897610398,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.li-term"
           },
           {
-            "id": "avma--li-10yr",
-            "siteId": "avma",
+            "id": "avmalifetrust--li-10yr",
+            "siteId": "avmalifetrust",
             "coverageKey": "li-10yr",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.li-10yr",
+            "key": "avmalifetrust.li-10yr",
             "displayId": 4881393524106,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.li-10yr"
           },
           {
-            "id": "avma--li-15yr",
-            "siteId": "avma",
+            "id": "avmalifetrust--li-15yr",
+            "siteId": "avmalifetrust",
             "coverageKey": "li-15yr",
             "enabled": false,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.li-15yr",
+            "key": "avmalifetrust.li-15yr",
             "displayId": 45562912538053,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.li-15yr"
           },
           {
-            "id": "avma--li-20yr",
-            "siteId": "avma",
+            "id": "avmalifetrust--li-20yr",
+            "siteId": "avmalifetrust",
             "coverageKey": "li-20yr",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.li-20yr",
+            "key": "avmalifetrust.li-20yr",
             "displayId": 101674208081629,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.li-20yr"
           },
           {
-            "id": "avma--li-50plus",
-            "siteId": "avma",
+            "id": "avmalifetrust--li-50plus",
+            "siteId": "avmalifetrust",
             "coverageKey": "li-50plus",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.li-50plus",
+            "key": "avmalifetrust.li-50plus",
             "displayId": 264091546357673,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.li-50plus"
           },
           {
-            "id": "avma--li-add",
-            "siteId": "avma",
+            "id": "avmalifetrust--li-add",
+            "siteId": "avmalifetrust",
             "coverageKey": "li-add",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.li-add",
+            "key": "avmalifetrust.li-add",
             "displayId": 268470423406911,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.li-add"
           },
           {
-            "id": "avma--li-preferred",
-            "siteId": "avma",
+            "id": "avmalifetrust--li-preferred",
+            "siteId": "avmalifetrust",
             "coverageKey": "li-preferred",
             "enabled": false,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.li-preferred",
+            "key": "avmalifetrust.li-preferred",
             "displayId": 148190614724249,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.li-preferred"
           },
           {
-            "id": "avma--li-premier-accident",
-            "siteId": "avma",
+            "id": "avmalifetrust--li-premier-accident",
+            "siteId": "avmalifetrust",
             "coverageKey": "li-premier-accident",
             "enabled": false,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.li-premier-accident",
+            "key": "avmalifetrust.li-premier-accident",
             "displayId": 92463290657754,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.li-premier-accident"
           },
           {
-            "id": "avma--li-group-term",
-            "siteId": "avma",
+            "id": "avmalifetrust--li-group-term",
+            "siteId": "avmalifetrust",
             "coverageKey": "li-group-term",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.li-group-term",
+            "key": "avmalifetrust.li-group-term",
             "displayId": 269332459725404,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.li-group-term"
           },
           {
-            "id": "avma--di-ltd-plus",
-            "siteId": "avma",
+            "id": "avmalifetrust--di-ltd-plus",
+            "siteId": "avmalifetrust",
             "coverageKey": "di-ltd-plus",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.di-ltd-plus",
+            "key": "avmalifetrust.di-ltd-plus",
             "displayId": 151119016433587,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.di-ltd-plus"
           },
           {
-            "id": "avma--di-ltd",
-            "siteId": "avma",
+            "id": "avmalifetrust--di-ltd",
+            "siteId": "avmalifetrust",
             "coverageKey": "di-ltd",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.di-ltd",
+            "key": "avmalifetrust.di-ltd",
             "displayId": 223688928909240,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.di-ltd"
           },
           {
-            "id": "avma--di-mtd",
-            "siteId": "avma",
+            "id": "avmalifetrust--di-mtd",
+            "siteId": "avmalifetrust",
             "coverageKey": "di-mtd",
             "enabled": false,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.di-mtd",
+            "key": "avmalifetrust.di-mtd",
             "displayId": 7085202384643,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.di-mtd"
           },
           {
-            "id": "avma--di-step-rated",
-            "siteId": "avma",
+            "id": "avmalifetrust--di-step-rated",
+            "siteId": "avmalifetrust",
             "coverageKey": "di-step-rated",
             "enabled": false,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.di-step-rated",
+            "key": "avmalifetrust.di-step-rated",
             "displayId": 280938147434013,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.di-step-rated"
           },
           {
-            "id": "avma--di-level-rated",
-            "siteId": "avma",
+            "id": "avmalifetrust--di-level-rated",
+            "siteId": "avmalifetrust",
             "coverageKey": "di-level-rated",
             "enabled": false,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.di-level-rated",
+            "key": "avmalifetrust.di-level-rated",
             "displayId": 137544598116065,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.di-level-rated"
           },
           {
-            "id": "avma--di-short-term",
-            "siteId": "avma",
+            "id": "avmalifetrust--di-short-term",
+            "siteId": "avmalifetrust",
             "coverageKey": "di-short-term",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.di-short-term",
+            "key": "avmalifetrust.di-short-term",
             "displayId": 170467760568795,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.di-short-term"
           },
           {
-            "id": "avma--oo-professional",
-            "siteId": "avma",
+            "id": "avmalifetrust--oo-professional",
+            "siteId": "avmalifetrust",
             "coverageKey": "oo-professional",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.oo-professional",
+            "key": "avmalifetrust.oo-professional",
             "displayId": 77087822739376,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.oo-professional"
           },
           {
-            "id": "avma--oo-office-overhead",
-            "siteId": "avma",
+            "id": "avmalifetrust--oo-office-overhead",
+            "siteId": "avmalifetrust",
             "coverageKey": "oo-office-overhead",
             "enabled": false,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.oo-office-overhead",
+            "key": "avmalifetrust.oo-office-overhead",
             "displayId": 34875121591906,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.oo-office-overhead"
           },
           {
-            "id": "avma--sh-critical-illness",
-            "siteId": "avma",
+            "id": "avmalifetrust--sh-critical-illness",
+            "siteId": "avmalifetrust",
             "coverageKey": "sh-critical-illness",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.sh-critical-illness",
+            "key": "avmalifetrust.sh-critical-illness",
             "displayId": 258538711038652,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.sh-critical-illness"
           },
           {
-            "id": "avma--sh-hospital-money",
-            "siteId": "avma",
+            "id": "avmalifetrust--sh-hospital-money",
+            "siteId": "avmalifetrust",
             "coverageKey": "sh-hospital-money",
             "enabled": false,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.sh-hospital-money",
+            "key": "avmalifetrust.sh-hospital-money",
             "displayId": 11377187378639,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.sh-hospital-money"
           },
           {
-            "id": "avma--sh-hospital-income",
-            "siteId": "avma",
+            "id": "avmalifetrust--sh-hospital-income",
+            "siteId": "avmalifetrust",
             "coverageKey": "sh-hospital-income",
             "enabled": true,
             "createdAt": "2026-09-01T12:00:00.000Z",
             "updatedAt": "2026-09-01T12:00:00.000Z",
-            "key": "avma.sh-hospital-income",
+            "key": "avmalifetrust.sh-hospital-income",
             "displayId": 52609461524158,
             "providedBy": null,
             "sourceReference": "prototype:siteCoverages/avma.sh-hospital-income"
@@ -261052,7 +261052,7 @@
       "value": {
         "id": "coverage-review.avma.di-ltd.work-hours",
         "area": "Eligibility",
-        "siteKey": "avma",
+        "siteKey": "avmalifetrust",
         "productKey": "di-ltd",
         "applicantKey": "member",
         "title": "Minimum work requirement of 20 hours per week",
@@ -261097,7 +261097,7 @@
       "value": {
         "id": "coverage-review.avma.di-ltd-plus.work-hours",
         "area": "Eligibility",
-        "siteKey": "avma",
+        "siteKey": "avmalifetrust",
         "productKey": "di-ltd-plus",
         "applicantKey": "member",
         "title": "No full-time-work threshold",
@@ -261142,7 +261142,7 @@
       "value": {
         "id": "coverage-review.avma.di-short-term.work-hours",
         "area": "Eligibility",
-        "siteKey": "avma",
+        "siteKey": "avmalifetrust",
         "productKey": "di-short-term",
         "applicantKey": "member",
         "title": "Minimum work requirement of 20 hours per week",
@@ -261187,7 +261187,7 @@
       "value": {
         "id": "coverage-review.avma.oo-professional.work-hours",
         "area": "Eligibility",
-        "siteKey": "avma",
+        "siteKey": "avmalifetrust",
         "productKey": "oo-professional",
         "applicantKey": "member",
         "title": "Minimum work requirement of 20 hours per week",
@@ -310592,8 +310592,8 @@
             "statement": "PLEASE READ CAREFULLY THE STATEMENTS BELOW\n\nI understand that payment of a premium contribution for insurance does not mean that there is any coverage in force before the effective date as specified by New York Life."
           },
           {
-            "siteKey": "avma",
-            "key": "avma.review-policy",
+            "siteKey": "avmalifetrust",
+            "key": "avmalifetrust.review-policy",
             "statement": "PLEASE READ CAREFULLY THE STATEMENTS BELOW\n\nI understand that payment of a premium contribution for insurance does not mean that there is any coverage in force before the effective date as specified by New York Life."
           },
           {
@@ -315685,8 +315685,8 @@
             ]
           },
           {
-            "siteKey": "avma",
-            "key": "avma.review-policy",
+            "siteKey": "avmalifetrust",
+            "key": "avmalifetrust.review-policy",
             "processingVariants": [
               {
                 "when": "qd-disability-or-qd-life-with-disability",

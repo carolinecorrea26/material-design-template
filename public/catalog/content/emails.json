@@ -222,9 +222,9 @@
       "sourceReference": "prototype:siteEmailTemplates/abe.advisor-application-complete"
     },
     {
-      "id": "avma.autosave",
-      "key": "avma.autosave",
-      "siteKey": "avma",
+      "id": "avmalifetrust.autosave",
+      "key": "avmalifetrust.autosave",
+      "siteKey": "avmalifetrust",
       "emailTemplateKey": "autosave",
       "enabled": true,
       "position": 0,
@@ -233,9 +233,9 @@
       "sourceReference": "prototype:siteEmailTemplates/avma.autosave"
     },
     {
-      "id": "avma.receipt",
-      "key": "avma.receipt",
-      "siteKey": "avma",
+      "id": "avmalifetrust.receipt",
+      "key": "avmalifetrust.receipt",
+      "siteKey": "avmalifetrust",
       "emailTemplateKey": "receipt",
       "enabled": true,
       "position": 1,
@@ -244,9 +244,9 @@
       "sourceReference": "prototype:siteEmailTemplates/avma.receipt"
     },
     {
-      "id": "avma.resume-magic-link",
-      "key": "avma.resume-magic-link",
-      "siteKey": "avma",
+      "id": "avmalifetrust.resume-magic-link",
+      "key": "avmalifetrust.resume-magic-link",
+      "siteKey": "avmalifetrust",
       "emailTemplateKey": "resume-magic-link",
       "enabled": true,
       "position": 2,
@@ -255,9 +255,9 @@
       "sourceReference": "prototype:siteEmailTemplates/avma.resume-magic-link"
     },
     {
-      "id": "avma.pending-reminder",
-      "key": "avma.pending-reminder",
-      "siteKey": "avma",
+      "id": "avmalifetrust.pending-reminder",
+      "key": "avmalifetrust.pending-reminder",
+      "siteKey": "avmalifetrust",
       "emailTemplateKey": "pending-reminder",
       "enabled": true,
       "position": 3,
@@ -266,9 +266,9 @@
       "sourceReference": "prototype:siteEmailTemplates/avma.pending-reminder"
     },
     {
-      "id": "avma.purge-reminder",
-      "key": "avma.purge-reminder",
-      "siteKey": "avma",
+      "id": "avmalifetrust.purge-reminder",
+      "key": "avmalifetrust.purge-reminder",
+      "siteKey": "avmalifetrust",
       "emailTemplateKey": "purge-reminder",
       "enabled": true,
       "position": 4,
@@ -277,9 +277,9 @@
       "sourceReference": "prototype:siteEmailTemplates/avma.purge-reminder"
     },
     {
-      "id": "avma.advisor-sent-for-signature",
-      "key": "avma.advisor-sent-for-signature",
-      "siteKey": "avma",
+      "id": "avmalifetrust.advisor-sent-for-signature",
+      "key": "avmalifetrust.advisor-sent-for-signature",
+      "siteKey": "avmalifetrust",
       "emailTemplateKey": "advisor-sent-for-signature",
       "enabled": true,
       "position": 5,
@@ -288,9 +288,9 @@
       "sourceReference": "prototype:siteEmailTemplates/avma.advisor-sent-for-signature"
     },
     {
-      "id": "avma.advisor-sent-to-applicant",
-      "key": "avma.advisor-sent-to-applicant",
-      "siteKey": "avma",
+      "id": "avmalifetrust.advisor-sent-to-applicant",
+      "key": "avmalifetrust.advisor-sent-to-applicant",
+      "siteKey": "avmalifetrust",
       "emailTemplateKey": "advisor-sent-to-applicant",
       "enabled": true,
       "position": 6,
@@ -299,9 +299,9 @@
       "sourceReference": "prototype:siteEmailTemplates/avma.advisor-sent-to-applicant"
     },
     {
-      "id": "avma.advisor-pending-reminder",
-      "key": "avma.advisor-pending-reminder",
-      "siteKey": "avma",
+      "id": "avmalifetrust.advisor-pending-reminder",
+      "key": "avmalifetrust.advisor-pending-reminder",
+      "siteKey": "avmalifetrust",
       "emailTemplateKey": "advisor-pending-reminder",
       "enabled": true,
       "position": 7,
@@ -310,9 +310,9 @@
       "sourceReference": "prototype:siteEmailTemplates/avma.advisor-pending-reminder"
     },
     {
-      "id": "avma.advisor-edit-request",
-      "key": "avma.advisor-edit-request",
-      "siteKey": "avma",
+      "id": "avmalifetrust.advisor-edit-request",
+      "key": "avmalifetrust.advisor-edit-request",
+      "siteKey": "avmalifetrust",
       "emailTemplateKey": "advisor-edit-request",
       "enabled": true,
       "position": 8,
@@ -321,9 +321,9 @@
       "sourceReference": "prototype:siteEmailTemplates/avma.advisor-edit-request"
     },
     {
-      "id": "avma.advisor-application-complete",
-      "key": "avma.advisor-application-complete",
-      "siteKey": "avma",
+      "id": "avmalifetrust.advisor-application-complete",
+      "key": "avmalifetrust.advisor-application-complete",
+      "siteKey": "avmalifetrust",
       "emailTemplateKey": "advisor-application-complete",
       "enabled": true,
       "position": 9,

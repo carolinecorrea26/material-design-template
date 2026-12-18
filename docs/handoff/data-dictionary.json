@@ -8906,7 +8906,7 @@
     {
       "table": "productConfigurationValues",
       "file": "public/catalog/configurations/products.json",
-      "rowCount": 5204,
+      "rowCount": 0,
       "rowType": "ProductConfigurationValues",
       "properties": [
         {

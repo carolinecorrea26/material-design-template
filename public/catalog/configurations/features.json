@@ -354,9 +354,9 @@
       "sourceReference": "prototype:siteFeatures/abe.feature-online-beneficiary"
     },
     {
-      "id": "avma.feature-health-flows",
-      "key": "avma.feature-health-flows",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-health-flows",
+      "key": "avmalifetrust.feature-health-flows",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-health-flows",
       "enabled": true,
       "position": 0,
@@ -365,9 +365,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-health-flows"
     },
     {
-      "id": "avma.feature-instant-quote",
-      "key": "avma.feature-instant-quote",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-instant-quote",
+      "key": "avmalifetrust.feature-instant-quote",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-instant-quote",
       "enabled": true,
       "position": 1,
@@ -376,9 +376,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-instant-quote"
     },
     {
-      "id": "avma.feature-ecart",
-      "key": "avma.feature-ecart",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-ecart",
+      "key": "avmalifetrust.feature-ecart",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-ecart",
       "enabled": true,
       "position": 2,
@@ -387,9 +387,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-ecart"
     },
     {
-      "id": "avma.feature-rate-toggle",
-      "key": "avma.feature-rate-toggle",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-rate-toggle",
+      "key": "avmalifetrust.feature-rate-toggle",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-rate-toggle",
       "enabled": true,
       "position": 3,
@@ -398,9 +398,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-rate-toggle"
     },
     {
-      "id": "avma.feature-coverage-brochure",
-      "key": "avma.feature-coverage-brochure",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-coverage-brochure",
+      "key": "avmalifetrust.feature-coverage-brochure",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-coverage-brochure",
       "enabled": true,
       "position": 4,
@@ -409,9 +409,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-coverage-brochure"
     },
     {
-      "id": "avma.feature-coverage-portfolio",
-      "key": "avma.feature-coverage-portfolio",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-coverage-portfolio",
+      "key": "avmalifetrust.feature-coverage-portfolio",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-coverage-portfolio",
       "enabled": true,
       "position": 5,
@@ -420,9 +420,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-coverage-portfolio"
     },
     {
-      "id": "avma.feature-page-helpers",
-      "key": "avma.feature-page-helpers",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-page-helpers",
+      "key": "avmalifetrust.feature-page-helpers",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-page-helpers",
       "enabled": true,
       "position": 6,
@@ -431,9 +431,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-page-helpers"
     },
     {
-      "id": "avma.feature-advisor-flow",
-      "key": "avma.feature-advisor-flow",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-advisor-flow",
+      "key": "avmalifetrust.feature-advisor-flow",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-advisor-flow",
       "enabled": true,
       "position": 7,
@@ -442,9 +442,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-advisor-flow"
     },
     {
-      "id": "avma.feature-abandoned-leads",
-      "key": "avma.feature-abandoned-leads",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-abandoned-leads",
+      "key": "avmalifetrust.feature-abandoned-leads",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-abandoned-leads",
       "enabled": true,
       "position": 8,
@@ -453,9 +453,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-abandoned-leads"
     },
     {
-      "id": "avma.feature-autosave",
-      "key": "avma.feature-autosave",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-autosave",
+      "key": "avmalifetrust.feature-autosave",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-autosave",
       "enabled": true,
       "position": 9,
@@ -464,9 +464,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-autosave"
     },
     {
-      "id": "avma.feature-reminder-emails",
-      "key": "avma.feature-reminder-emails",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-reminder-emails",
+      "key": "avmalifetrust.feature-reminder-emails",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-reminder-emails",
       "enabled": true,
       "position": 10,
@@ -475,9 +475,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-reminder-emails"
     },
     {
-      "id": "avma.feature-resume",
-      "key": "avma.feature-resume",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-resume",
+      "key": "avmalifetrust.feature-resume",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-resume",
       "enabled": true,
       "position": 11,
@@ -486,9 +486,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-resume"
     },
     {
-      "id": "avma.feature-tpa-integration",
-      "key": "avma.feature-tpa-integration",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-tpa-integration",
+      "key": "avmalifetrust.feature-tpa-integration",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-tpa-integration",
       "enabled": true,
       "position": 12,
@@ -497,9 +497,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-tpa-integration"
     },
     {
-      "id": "avma.feature-financial-questionnaire",
-      "key": "avma.feature-financial-questionnaire",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-financial-questionnaire",
+      "key": "avmalifetrust.feature-financial-questionnaire",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-financial-questionnaire",
       "enabled": true,
       "position": 13,
@@ -508,9 +508,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-financial-questionnaire"
     },
     {
-      "id": "avma.feature-online-payment",
-      "key": "avma.feature-online-payment",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-online-payment",
+      "key": "avmalifetrust.feature-online-payment",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-online-payment",
       "enabled": true,
       "position": 14,
@@ -519,9 +519,9 @@
       "sourceReference": "prototype:siteFeatures/avma.feature-online-payment"
     },
     {
-      "id": "avma.feature-online-beneficiary",
-      "key": "avma.feature-online-beneficiary",
-      "siteKey": "avma",
+      "id": "avmalifetrust.feature-online-beneficiary",
+      "key": "avmalifetrust.feature-online-beneficiary",
+      "siteKey": "avmalifetrust",
       "featureKey": "feature-online-beneficiary",
       "enabled": true,
       "position": 15,
