@@ -46,3 +46,6 @@ migration-artifacts/
 
 # Local Netlify folder
 .netlify
+
+# Claude Code session lock
+.claude/scheduled_tasks.lock
