@@ -12,6 +12,7 @@ import configurationBindings from "../../requirements/global/configuration-bindi
 import prototypeHandoffs from '../../requirements/global/prototype-fixtures/handoffs.json';
 import application from '../../requirements/global/application.json';
 import recovery from '../../requirements/global/recovery.json';
+import decisions from '../../requirements/global/decisions.json';
 
 const document = <T,>(module: unknown): T => ((module as { default?: T }).default ?? module) as T;
 export function freshStartSource(): RequirementCatalogSource {
@@ -34,6 +35,8 @@ export function freshStartSource(): RequirementCatalogSource {
     siteCoveragePolicies: Object.fromEntries(Object.entries(import.meta.glob("../../requirements/parked/sites/*/coverage-policies.json", { eager: true })).map(([path, module]) => [path.split('/').at(-2)!, document(module)])),
     siteCoverage: Object.fromEntries(Object.entries(import.meta.glob("../../requirements/parked/sites/*/coverage.json", { eager: true })).map(([path, module]) => [path.split('/').at(-2)!, document(module)])),
     siteProducts: Object.fromEntries(Object.entries(import.meta.glob("../../requirements/parked/sites/*/products.json", { eager: true })).map(([path, module]) => [path.split('/').at(-2)!, document<RequirementCatalogSource['siteProducts'][string]>(module)])),
+    decisions: document<RequirementCatalogSource['decisions']>(decisions),
+    siteDecisions: Object.fromEntries(Object.entries(import.meta.glob("../../requirements/parked/sites/*/decisions.json", { eager: true })).map(([path, module]) => [path.split('/').at(-2)!, document<NonNullable<RequirementCatalogSource['decisions']>>(module)])),
   };
 }
 /** One entry boundary for all reviewed page consumers, including saved snapshots. */

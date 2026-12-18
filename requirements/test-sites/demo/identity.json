@@ -1,0 +1,60 @@
+{
+  "note": "Synthetic Association and TPA identity for the test-only Demo Site. Tests add these rows to catalog data; they are never in the deployment bundle.",
+  "associationEntities": [
+    {
+      "id": "demo",
+      "organizationId": "tpa-demo",
+      "key": "demo",
+      "name": "Demo Client",
+      "acronym": "DEMO",
+      "status": "active",
+      "createdAt": "2026-09-01T12:00:00.000Z",
+      "updatedAt": "2026-09-01T12:00:00.000Z",
+      "displayId": 145341625029740,
+      "providedBy": null,
+      "sourceReference": "prototype:clients/demo",
+      "kind": "hosting",
+      "deletedAt": null
+    }
+  ],
+  "organizations": [
+    {
+      "id": "tpa-demo",
+      "key": "tpa-demo",
+      "name": "Demo administrator",
+      "type": "tpa",
+      "status": "active",
+      "createdAt": "2026-09-01T12:00:00.000Z",
+      "updatedAt": "2026-09-01T12:00:00.000Z",
+      "displayId": 137379436643094,
+      "providedBy": null,
+      "sourceReference": "prototype:organizations/tpa-demo"
+    }
+  ],
+  "organizationProfiles": [
+    {
+      "id": "tpa-demo",
+      "key": "tpa-demo",
+      "definition": {
+        "name": "Compatibility TPA for demo",
+        "provisional": true
+      },
+      "position": 0,
+      "organizationKey": "tpa-demo",
+      "displayId": 250397622783359,
+      "providedBy": null,
+      "sourceReference": "prototype:organizationProfiles/tpa-demo"
+    }
+  ],
+  "siteAssociationContexts": [
+    {
+      "id": "association-context.demo.automatic",
+      "siteId": "demo",
+      "associationId": "demo",
+      "sourceLinkId": null,
+      "contextMode": "automatic",
+      "enabled": true,
+      "createdAt": "2026-09-01T12:00:00.000Z"
+    }
+  ]
+}

@@ -33,9 +33,5 @@ export function freshStartLibraryData(data: CatalogData, source: RequirementCata
   const variants = new Set(input.coveragePlanVariants.map(row => row.key));
   input.planAmountRules = input.planAmountRules.filter(row => variants.has(row.variantKey));
   input.planBenefitPeriods = input.planBenefitPeriods.filter(row => variants.has(row.variantKey));
-  input.semanticRequirements = input.semanticRequirements.filter(row => {
-    const value = row.value as Record<string, unknown> | null;
-    return !!value && siteKeys.has(String(value.siteKey)) && (!value.productKey || products.has(String(value.productKey)));
-  });
   return compileRequirementCatalog(input, source, undefined, siteScope);
 }

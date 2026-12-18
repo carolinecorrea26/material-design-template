@@ -1,0 +1,3815 @@
+{
+  "site": "asce",
+  "approved": [
+    {
+      "key": "business-decision.step1.asce-program-contact",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "clients",
+      "subjectKey": "asce",
+      "predicate": "program-contact-source",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "Accepted MCR-first program-contact reconciliation, October 19, 2026",
+        "sourceReference": "Associations!D16",
+        "previousSupport": {
+          "phone": "8885547255",
+          "phoneDisplay": "888.554.7255",
+          "phoneHours": "M-F 8:00am-5:00pm CST",
+          "email": "customerservice@asceinsurance.com",
+          "website": "asceinsurance.com",
+          "address": {
+            "organization": "Pearl Insurance",
+            "street": "1200 E. Glen Avenue",
+            "city": "Peoria Heights",
+            "state": "Illinois",
+            "zip": "61616"
+          }
+        },
+        "destination": {
+          "table": "supportProfiles",
+          "key": "client:asce"
+        },
+        "purpose": "Program administrator; separate sales/help purposes retained"
+      }
+    },
+    {
+      "key": "business-decision.asce.li-10yr.base-eligibility-ages",
+      "sourceReference": "docs/asce-business-decisions.md#asce.li-10yr.base-eligibility-ages",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "approved-canonical-site-rule",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User approval in the ASCE business-decisions conversation",
+        "approvalReference": "docs/asce-business-decisions.md#approval-evidence",
+        "runtimeActivation": "pending-phase-6",
+        "readinessKey": "asce.li-10yr.base-eligibility-ages",
+        "answer": "Member and spouse eligibility ages 18–69, inclusive.",
+        "targets": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "asce.li-10yr.approved-eligibility.member",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-10yr",
+              "applicantTypeKey": "member",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 18,
+              "maximumAgeYears": 69,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "asce.li-10yr.approved-eligibility.spouse",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-10yr",
+              "applicantTypeKey": "spouse",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 18,
+              "maximumAgeYears": 69,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.asce.li-20yr.base-eligibility-ages",
+      "sourceReference": "docs/asce-business-decisions.md#asce.li-20yr.base-eligibility-ages",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "approved-canonical-site-rule",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User approval in the ASCE business-decisions conversation",
+        "approvalReference": "docs/asce-business-decisions.md#approval-evidence",
+        "runtimeActivation": "pending-phase-6",
+        "readinessKey": "asce.li-20yr.base-eligibility-ages",
+        "answer": "Member and spouse eligibility ages 18–59, inclusive.",
+        "targets": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "asce.li-20yr.approved-eligibility.member",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-20yr",
+              "applicantTypeKey": "member",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 18,
+              "maximumAgeYears": 59,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "asce.li-20yr.approved-eligibility.spouse",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-20yr",
+              "applicantTypeKey": "spouse",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 18,
+              "maximumAgeYears": 59,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.asce.li-10yr.underwriting.3",
+      "sourceReference": "docs/asce-business-decisions.md#asce.li-10yr.underwriting.3",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "approved-canonical-site-rule",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User approval in the ASCE business-decisions conversation",
+        "approvalReference": "docs/asce-business-decisions.md#approval-evidence",
+        "runtimeActivation": "pending-phase-6",
+        "readinessKey": "asce.li-10yr.underwriting.3",
+        "answer": "member ages 65–69: FUW = Fully Underwritten / normal underwriting process.",
+        "targets": [
+          {
+            "table": "underwritingBands",
+            "key": "asce.li-10yr.3",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-10yr",
+              "applicantTypeKey": "member",
+              "pathway": "FUW",
+              "minimumAge": 65,
+              "maximumAge": 69,
+              "minimumAmount": 100000,
+              "maximumAmount": 2000000,
+              "minimumAmountExclusive": false,
+              "applicantClass": null,
+              "mortalityMorbidity": null,
+              "conditionKey": null,
+              "status": "documented"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.asce.li-10yr.underwriting.7",
+      "sourceReference": "docs/asce-business-decisions.md#asce.li-10yr.underwriting.7",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "approved-canonical-site-rule",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User approval in the ASCE business-decisions conversation",
+        "approvalReference": "docs/asce-business-decisions.md#approval-evidence",
+        "runtimeActivation": "pending-phase-6",
+        "readinessKey": "asce.li-10yr.underwriting.7",
+        "answer": "spouse ages 65–69: FUW = Fully Underwritten / normal underwriting process.",
+        "targets": [
+          {
+            "table": "underwritingBands",
+            "key": "asce.li-10yr.7",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-10yr",
+              "applicantTypeKey": "spouse",
+              "pathway": "FUW",
+              "minimumAge": 65,
+              "maximumAge": 69,
+              "minimumAmount": 100000,
+              "maximumAmount": 2000000,
+              "minimumAmountExclusive": false,
+              "applicantClass": null,
+              "mortalityMorbidity": null,
+              "conditionKey": null,
+              "status": "documented"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.asce.li-20yr.underwriting.2",
+      "sourceReference": "docs/asce-business-decisions.md#asce.li-20yr.underwriting.2",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "approved-canonical-site-rule",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User approval in the ASCE business-decisions conversation",
+        "approvalReference": "docs/asce-business-decisions.md#approval-evidence",
+        "runtimeActivation": "pending-phase-6",
+        "readinessKey": "asce.li-20yr.underwriting.2",
+        "answer": "member ages 55–59: FUW = Fully Underwritten / normal underwriting process.",
+        "targets": [
+          {
+            "table": "underwritingBands",
+            "key": "asce.li-20yr.2",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-20yr",
+              "applicantTypeKey": "member",
+              "pathway": "FUW",
+              "minimumAge": 55,
+              "maximumAge": 59,
+              "minimumAmount": 100000,
+              "maximumAmount": 2000000,
+              "minimumAmountExclusive": false,
+              "applicantClass": null,
+              "mortalityMorbidity": null,
+              "conditionKey": null,
+              "status": "documented"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.asce.li-20yr.underwriting.5",
+      "sourceReference": "docs/asce-business-decisions.md#asce.li-20yr.underwriting.5",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "approved-canonical-site-rule",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User approval in the ASCE business-decisions conversation",
+        "approvalReference": "docs/asce-business-decisions.md#approval-evidence",
+        "runtimeActivation": "pending-phase-6",
+        "readinessKey": "asce.li-20yr.underwriting.5",
+        "answer": "spouse ages 55–59: FUW = Fully Underwritten / normal underwriting process.",
+        "targets": [
+          {
+            "table": "underwritingBands",
+            "key": "asce.li-20yr.5",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-20yr",
+              "applicantTypeKey": "spouse",
+              "pathway": "FUW",
+              "minimumAge": 55,
+              "maximumAge": 59,
+              "minimumAmount": 100000,
+              "maximumAmount": 2000000,
+              "minimumAmountExclusive": false,
+              "applicantClass": null,
+              "mortalityMorbidity": null,
+              "conditionKey": null,
+              "status": "documented"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.beneficiary-notes.asce",
+      "sourceReference": "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "beneficiary-designation-notes",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "selected": {
+          "version": 1,
+          "notes": [
+            {
+              "productKeys": [
+                "li-term"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to all life insurance under this insurance plan and, if I am already covered under the plan, I hereby revoke any prior beneficiary designation.",
+              "sourceReferences": [
+                "Beneficiary Note!C3",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            },
+            {
+              "productKeys": [
+                "li-10yr"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to new insurance issued on the basis of this application. If you currently have insurance and wish to change your beneficiary, contact the Plan Administrator for the proper form",
+              "sourceReferences": [
+                "Beneficiary Note!C2",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            },
+            {
+              "productKeys": [
+                "li-20yr"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to new insurance issued on the basis of this application. If you currently have insurance and wish to change your beneficiary, contact the Plan Administrator for the proper form",
+              "sourceReferences": [
+                "Beneficiary Note!C2",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            },
+            {
+              "productKeys": [
+                "li-add"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to all life insurance under this insurance plan and, if I am already covered under the plan, I hereby revoke any prior beneficiary designation.",
+              "sourceReferences": [
+                "Beneficiary Note!C3",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            }
+          ]
+        },
+        "sourceReferences": [
+          "Beneficiary Note!A2:C3"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.beneficiary-notes",
+            "column": "value"
+          }
+        ],
+        "preserved": "Automatic child beneficiaries, collection/percentage validation, existing CSEA provisional product identity and deferred PDF work; ABE Review is unchanged"
+      }
+    }
+  ],
+  "provisional": [
+    {
+      "key": "provisional-decision.asce.base-premiums",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "base-premiums",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Base premiums are missing or unverified. Return an unavailable rate with no price; preserve source rate material for later integration.",
+        "selected": {
+          "status": "unavailable",
+          "displayPrice": null,
+          "prototypePriceFallback": false
+        },
+        "sourceReferences": [],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-term.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "asce.li-10yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "asce.li-20yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "asce.li-add.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "asce.di-ltd.provisional-rate-outcome",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-term.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase",
+            "rider-only"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [
+            "member",
+            "spouse"
+          ],
+          "riders": [
+            {
+              "key": "rider.li-term.cir.191310427463680",
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "included": false,
+              "minimumBase": 25000,
+              "maximumAge": 64,
+              "requires": [],
+              "incompatible": [],
+              "amount": {
+                "kind": "choices",
+                "values": [
+                  50000,
+                  100000,
+                  150000,
+                  200000,
+                  250000,
+                  300000,
+                  350000,
+                  400000,
+                  450000,
+                  500000,
+                  550000,
+                  600000,
+                  650000,
+                  700000,
+                  750000,
+                  800000,
+                  850000,
+                  900000,
+                  950000,
+                  1000000
+                ],
+                "default": 50000
+              },
+              "excludedJurisdictions": [
+                "US-CT",
+                "US-ID",
+                "US-LA",
+                "US-MA",
+                "US-MN",
+                "US-MT",
+                "US-NC",
+                "US-OH",
+                "US-SD",
+                "US-UT",
+                "US-WA"
+              ],
+              "minimumAge": 17,
+              "amountByApplicant": {
+                "spouse": {
+                  "kind": "choices",
+                  "values": [
+                    25000,
+                    50000,
+                    75000,
+                    100000,
+                    125000,
+                    150000,
+                    175000,
+                    200000,
+                    225000,
+                    250000,
+                    275000,
+                    300000,
+                    325000,
+                    350000,
+                    375000,
+                    400000,
+                    425000,
+                    450000,
+                    475000,
+                    500000,
+                    525000,
+                    550000,
+                    575000,
+                    600000,
+                    625000,
+                    650000,
+                    675000,
+                    700000,
+                    725000,
+                    750000,
+                    775000,
+                    800000,
+                    825000,
+                    850000,
+                    875000,
+                    900000,
+                    925000,
+                    950000,
+                    975000,
+                    1000000
+                  ],
+                  "default": 25000
+                }
+              },
+              "amountCap": {
+                "baseFraction": 1
+              }
+            }
+          ],
+          "childSchedule": null,
+          "skipPaymentForExisting": true,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": true,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E167",
+          "Main!G167",
+          "Main!L167",
+          "Main!M167",
+          "Main!N167",
+          "Main!R167",
+          "Main!S167",
+          "Main!T167",
+          "Main!AE167",
+          "Main!AF167",
+          "Main!AG167",
+          "Main!AH167",
+          "Main!AI167"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-term.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-term.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {
+            "child": "NA"
+          },
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "QD",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "asce.li-term.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "asce.li-term.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "rider-only"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "asce.li-term.member.rider-only.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "asce.li-term.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "asce.li-term.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "rider-only"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "asce.li-term.spouse.rider-only.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-term.child.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-term.child.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "rider-only"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-term.child.rider-only.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-10500-1",
+                  "rating": "G-10500-1",
+                  "issue": "G-10500-1",
+                  "xml": "G-10500-1",
+                  "pdf": "G-10500-1",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "rider.li-term.cir.191310427463680": "R37"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-10500-1",
+                  "rating": "G-10500-1",
+                  "issue": "G-10500-1",
+                  "xml": "G-10500-1",
+                  "pdf": "G-10500-1",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "rider.li-term.cir.191310427463680": "R37"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "rider-only"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-10500-1",
+                  "rating": "G-10500-1",
+                  "issue": "G-10500-1",
+                  "xml": "G-10500-1",
+                  "pdf": "G-10500-1",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "rider.li-term.cir.191310427463680": "R37"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-10500-1",
+                  "rating": "G-10500-1",
+                  "issue": "G-10500-1",
+                  "xml": "G-10500-1",
+                  "pdf": "G-10500-1",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "rider.li-term.cir.191310427463680": "R37"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-10500-1",
+                  "rating": "G-10500-1",
+                  "issue": "G-10500-1",
+                  "xml": "G-10500-1",
+                  "pdf": "G-10500-1",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "rider.li-term.cir.191310427463680": "R37"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "rider-only"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-10500-1",
+                  "rating": "G-10500-1",
+                  "issue": "G-10500-1",
+                  "xml": "G-10500-1",
+                  "pdf": "G-10500-1",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "rider.li-term.cir.191310427463680": "R37"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-10500-1",
+                  "rating": "G-10500-1",
+                  "issue": "G-10500-1",
+                  "xml": "G-10500-1",
+                  "pdf": "G-10500-1",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "rider.li-term.cir.191310427463680": "R37"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-10500-1",
+                  "rating": "G-10500-1",
+                  "issue": "G-10500-1",
+                  "xml": "G-10500-1",
+                  "pdf": "G-10500-1",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "rider.li-term.cir.191310427463680": "R37"
+              }
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E167",
+          "Main!G167",
+          "Main!L167",
+          "Main!M167",
+          "Main!N167",
+          "Main!R167",
+          "Main!S167",
+          "Main!T167",
+          "Main!AE167",
+          "Main!AF167",
+          "Main!AG167",
+          "Main!AH167",
+          "Main!AI167"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-term.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-term.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E167",
+          "Main!G167",
+          "Main!L167",
+          "Main!M167",
+          "Main!N167",
+          "Main!R167",
+          "Main!S167",
+          "Main!T167",
+          "Main!AE167",
+          "Main!AF167",
+          "Main!AG167",
+          "Main!AH167",
+          "Main!AI167"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-term.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-10yr.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E165",
+          "Main!G165",
+          "Main!L165",
+          "Main!M165",
+          "Main!N165",
+          "Main!R165",
+          "Main!S165",
+          "Main!T165",
+          "Main!AE165",
+          "Main!AF165",
+          "Main!AG165",
+          "Main!AH165",
+          "Main!AI165"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-10yr.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-10yr.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {
+            "child": "NA"
+          },
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "QD",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "asce.li-10yr.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "asce.li-10yr.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "asce.li-10yr.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "asce.li-10yr.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-10yr.child.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-10yr.child.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29137-0",
+                  "rating": "G-29137-0",
+                  "issue": "G-29137-0",
+                  "xml": "G-29137-0",
+                  "pdf": "G-29137-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29137-0",
+                  "rating": "G-29137-0",
+                  "issue": "G-29137-0",
+                  "xml": "G-29137-0",
+                  "pdf": "G-29137-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29137-0",
+                  "rating": "G-29137-0",
+                  "issue": "G-29137-0",
+                  "xml": "G-29137-0",
+                  "pdf": "G-29137-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29137-0",
+                  "rating": "G-29137-0",
+                  "issue": "G-29137-0",
+                  "xml": "G-29137-0",
+                  "pdf": "G-29137-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29137-0",
+                  "rating": "G-29137-0",
+                  "issue": "G-29137-0",
+                  "xml": "G-29137-0",
+                  "pdf": "G-29137-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29137-0",
+                  "rating": "G-29137-0",
+                  "issue": "G-29137-0",
+                  "xml": "G-29137-0",
+                  "pdf": "G-29137-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E165",
+          "Main!G165",
+          "Main!L165",
+          "Main!M165",
+          "Main!N165",
+          "Main!R165",
+          "Main!S165",
+          "Main!T165",
+          "Main!AE165",
+          "Main!AF165",
+          "Main!AG165",
+          "Main!AH165",
+          "Main!AI165"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-10yr.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-10yr.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E165",
+          "Main!G165",
+          "Main!L165",
+          "Main!M165",
+          "Main!N165",
+          "Main!R165",
+          "Main!S165",
+          "Main!T165",
+          "Main!AE165",
+          "Main!AF165",
+          "Main!AG165",
+          "Main!AH165",
+          "Main!AI165"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-10yr.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-20yr.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E166",
+          "Main!G166",
+          "Main!L166",
+          "Main!M166",
+          "Main!N166",
+          "Main!R166",
+          "Main!S166",
+          "Main!T166",
+          "Main!AE166",
+          "Main!AF166",
+          "Main!AG166",
+          "Main!AH166",
+          "Main!AI166"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-20yr.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-20yr.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {
+            "child": "NA"
+          },
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "QD",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "asce.li-20yr.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "asce.li-20yr.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "asce.li-20yr.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "asce.li-20yr.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-20yr.child.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-20yr.child.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29253-0",
+                  "rating": "G-29253-0",
+                  "issue": "G-29253-0",
+                  "xml": "G-29253-0",
+                  "pdf": "G-29253-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29253-0",
+                  "rating": "G-29253-0",
+                  "issue": "G-29253-0",
+                  "xml": "G-29253-0",
+                  "pdf": "G-29253-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29253-0",
+                  "rating": "G-29253-0",
+                  "issue": "G-29253-0",
+                  "xml": "G-29253-0",
+                  "pdf": "G-29253-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29253-0",
+                  "rating": "G-29253-0",
+                  "issue": "G-29253-0",
+                  "xml": "G-29253-0",
+                  "pdf": "G-29253-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29253-0",
+                  "rating": "G-29253-0",
+                  "issue": "G-29253-0",
+                  "xml": "G-29253-0",
+                  "pdf": "G-29253-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29253-0",
+                  "rating": "G-29253-0",
+                  "issue": "G-29253-0",
+                  "xml": "G-29253-0",
+                  "pdf": "G-29253-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E166",
+          "Main!G166",
+          "Main!L166",
+          "Main!M166",
+          "Main!N166",
+          "Main!R166",
+          "Main!S166",
+          "Main!T166",
+          "Main!AE166",
+          "Main!AF166",
+          "Main!AG166",
+          "Main!AH166",
+          "Main!AI166"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-20yr.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-20yr.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E166",
+          "Main!G166",
+          "Main!L166",
+          "Main!M166",
+          "Main!N166",
+          "Main!R166",
+          "Main!S166",
+          "Main!T166",
+          "Main!AE166",
+          "Main!AF166",
+          "Main!AG166",
+          "Main!AH166",
+          "Main!AI166"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-20yr.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-add.journey-eligibility",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "eligibility-fallback",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "selected": {
+          "missingAdultMinimum": 18,
+          "missingAdultMaximum": 64,
+          "missingChildMinimum": 0,
+          "missingChildMaximum": 25,
+          "preserveAdoptedConstraints": true
+        },
+        "destinations": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "asce.li-add.child.journey-eligibility",
+            "column": "minimumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "asce.li-add.child.journey-eligibility",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending"
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-add.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E168",
+          "Main!G168",
+          "Main!L168",
+          "Main!M168",
+          "Main!N168",
+          "Main!R168",
+          "Main!S168",
+          "Main!T168",
+          "Main!AE168",
+          "Main!AF168",
+          "Main!AG168",
+          "Main!AH168",
+          "Main!AI168"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-add.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-add.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {
+            "member": "NA",
+            "spouse": "NA",
+            "child": "NA"
+          },
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "NA",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-add.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-add.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-add.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-add.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-add.child.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "asce.li-add.child.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-18701-0",
+                  "rating": "G-18701-0",
+                  "issue": "G-18701-0",
+                  "xml": "G-18701-0",
+                  "pdf": "G-18701-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-18701-0",
+                  "rating": "G-18701-0",
+                  "issue": "G-18701-0",
+                  "xml": "G-18701-0",
+                  "pdf": "G-18701-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-18701-0",
+                  "rating": "G-18701-0",
+                  "issue": "G-18701-0",
+                  "xml": "G-18701-0",
+                  "pdf": "G-18701-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-18701-0",
+                  "rating": "G-18701-0",
+                  "issue": "G-18701-0",
+                  "xml": "G-18701-0",
+                  "pdf": "G-18701-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-18701-0",
+                  "rating": "G-18701-0",
+                  "issue": "G-18701-0",
+                  "xml": "G-18701-0",
+                  "pdf": "G-18701-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-18701-0",
+                  "rating": "G-18701-0",
+                  "issue": "G-18701-0",
+                  "xml": "G-18701-0",
+                  "pdf": "G-18701-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E168",
+          "Main!G168",
+          "Main!L168",
+          "Main!M168",
+          "Main!N168",
+          "Main!R168",
+          "Main!S168",
+          "Main!T168",
+          "Main!AE168",
+          "Main!AF168",
+          "Main!AG168",
+          "Main!AH168",
+          "Main!AI168"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-add.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-add.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E168",
+          "Main!G168",
+          "Main!L168",
+          "Main!M168",
+          "Main!N168",
+          "Main!R168",
+          "Main!S168",
+          "Main!T168",
+          "Main!AE168",
+          "Main!AF168",
+          "Main!AG168",
+          "Main!AH168",
+          "Main!AI168"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-add.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.di-ltd.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E169",
+          "Main!G169",
+          "Main!L169",
+          "Main!M169",
+          "Main!N169",
+          "Main!R169",
+          "Main!S169",
+          "Main!T169",
+          "Main!AE169",
+          "Main!AF169",
+          "Main!AG169",
+          "Main!AH169",
+          "Main!AI169"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.di-ltd.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.di-ltd.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {},
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "FUW",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "asce.di-ltd.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "asce.di-ltd.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "spouse-average-monthly-income",
+                "spouse-hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "asce.di-ltd.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "spouse-average-monthly-income",
+                "spouse-hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "asce.di-ltd.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "career"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "career"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "career"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "365-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "365-days",
+                "benefitPeriod": "career"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "career"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "career"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "career"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "365-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "365-days",
+                "benefitPeriod": "career"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-12601-0",
+                  "rating": "G-12601-0",
+                  "issue": "G-12601-0",
+                  "xml": "G-12601-0",
+                  "pdf": "G-12601-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E169",
+          "Main!G169",
+          "Main!L169",
+          "Main!M169",
+          "Main!N169",
+          "Main!R169",
+          "Main!S169",
+          "Main!T169",
+          "Main!AE169",
+          "Main!AF169",
+          "Main!AG169",
+          "Main!AH169",
+          "Main!AI169"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.di-ltd.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.di-ltd.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "applicantExcludedJurisdictions": {
+            "spouse": [
+              "US-NH"
+            ]
+          },
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E169",
+          "Main!G169",
+          "Main!L169",
+          "Main!M169",
+          "Main!N169",
+          "Main!R169",
+          "Main!S169",
+          "Main!T169",
+          "Main!AE169",
+          "Main!AF169",
+          "Main!AG169",
+          "Main!AH169",
+          "Main!AI169"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.di-ltd.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-term.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO167",
+              "Main!AP167",
+              "Main!AR167"
+            ],
+            "sourceText": "1 Risk Class\nUnismoke\nage and amount",
+            "classes": [
+              "Single class"
+            ],
+            "selection": "single"
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "required",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "ignored",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO167",
+            "Main!AP167",
+            "Main!AR167"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO167",
+          "Main!AP167",
+          "Main!AR167"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-term.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-10yr.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO165",
+              "Main!AP165",
+              "Main!AR165"
+            ],
+            "sourceText": "Preferred, Select, Standard\nNon-tobacco user = quote Preferred\nOther Non-smokers may qualify for Select or Standard\nTobacco user = quote Standard\nGender, Volume, Tobacco Use and State (MT - use MT unisex rates)",
+            "classes": [
+              "Preferred",
+              "Select",
+              "Standard"
+            ],
+            "selection": "tobacco",
+            "byTobacco": {
+              "yes": "Standard",
+              "no": "Preferred"
+            },
+            "provisional": false,
+            "revisit": "Full underwriting quote mapping; QD, age/amount exceptions and tobacco lookback must be reconciled separately."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "required",
+            "gender": "required",
+            "tobacco": "required",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO165",
+            "Main!AP165",
+            "Main!AR165"
+          ],
+          "authority": "provisional",
+          "overrides": [
+            {
+              "jurisdictions": [
+                "MT"
+              ],
+              "dimensions": {
+                "gender": "ignored"
+              },
+              "sourceReferences": [
+                "Main!AO165",
+                "Main!AP165",
+                "Main!AR165"
+              ]
+            }
+          ]
+        },
+        "sourceReferences": [
+          "Main!AO165",
+          "Main!AP165",
+          "Main!AR165"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-10yr.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-20yr.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO166",
+              "Main!AP166",
+              "Main!AR166"
+            ],
+            "sourceText": "Preferred, Select, Standard\nNon-tobacco user = quote Preferred\nOther Non-smokers may qualify for Select or Standard\nTobacco user = quote Standard\nGender, Volume, Tobacco Use and State (MT - use MT unisex rates)",
+            "classes": [
+              "Preferred",
+              "Select",
+              "Standard"
+            ],
+            "selection": "tobacco",
+            "byTobacco": {
+              "yes": "Standard",
+              "no": "Preferred"
+            },
+            "provisional": false,
+            "revisit": "Full underwriting quote mapping; QD, age/amount exceptions and tobacco lookback must be reconciled separately."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "required",
+            "gender": "required",
+            "tobacco": "required",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO166",
+            "Main!AP166",
+            "Main!AR166"
+          ],
+          "authority": "provisional",
+          "overrides": [
+            {
+              "jurisdictions": [
+                "MT"
+              ],
+              "dimensions": {
+                "gender": "ignored"
+              },
+              "sourceReferences": [
+                "Main!AO166",
+                "Main!AP166",
+                "Main!AR166"
+              ]
+            }
+          ]
+        },
+        "sourceReferences": [
+          "Main!AO166",
+          "Main!AP166",
+          "Main!AR166"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-20yr.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.li-add.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO168",
+              "Main!AP168",
+              "Main!AR168"
+            ],
+            "sourceText": "n/a\nn/a\nn/a",
+            "classes": [
+              "Prototype default"
+            ],
+            "selection": "single",
+            "provisional": true,
+            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "ignored",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO168",
+            "Main!AP168",
+            "Main!AR168"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO168",
+          "Main!AP168",
+          "Main!AR168"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-add.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.asce.di-ltd.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO169",
+              "Main!AP169",
+              "Main!AR169"
+            ],
+            "sourceText": "\n\n",
+            "classes": [
+              "Prototype default"
+            ],
+            "selection": "single",
+            "provisional": true,
+            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "ignored",
+            "waitingPeriod": "provisional",
+            "benefitPeriod": "provisional",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO169",
+            "Main!AP169",
+            "Main!AR169"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO169",
+          "Main!AP169",
+          "Main!AR169"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.di-ltd.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ],
+  "coverageReviews": [
+    {
+      "key": "coverage-review.asce.di-ltd.work-hours",
+      "sourceReference": "Main!R169",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "asce.di-ltd.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.asce.di-ltd.work-hours",
+        "area": "Eligibility",
+        "siteKey": "asce",
+        "productKey": "di-ltd",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 30 hours per week",
+        "expectedBehavior": "Below 30 hours is ineligible; 30 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Existing threshold matches the source; boundary and missing-answer checks cover both runtime paths.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R169"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "asce.di-ltd.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 30
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    }
+  ]
+}

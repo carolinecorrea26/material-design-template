@@ -132,347 +132,6 @@
   ],
   "sitePages": [
     {
-      "id": "demo.home",
-      "key": "demo.home",
-      "siteKey": "demo",
-      "pageKey": "home",
-      "requirement": "required",
-      "position": 0,
-      "displayId": 103728941314928,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.home"
-    },
-    {
-      "id": "demo.membership",
-      "key": "demo.membership",
-      "siteKey": "demo",
-      "pageKey": "membership",
-      "requirement": "required",
-      "position": 1,
-      "displayId": 120980697349371,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.membership"
-    },
-    {
-      "id": "demo.eligibility",
-      "key": "demo.eligibility",
-      "siteKey": "demo",
-      "pageKey": "eligibility",
-      "requirement": "required",
-      "position": 2,
-      "displayId": 193488612821800,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.eligibility"
-    },
-    {
-      "id": "demo.coverage",
-      "key": "demo.coverage",
-      "siteKey": "demo",
-      "pageKey": "coverage",
-      "requirement": "required",
-      "position": 3,
-      "displayId": 252806729850181,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.coverage"
-    },
-    {
-      "id": "demo.beneficiary",
-      "key": "demo.beneficiary",
-      "siteKey": "demo",
-      "pageKey": "beneficiary",
-      "requirement": "required",
-      "position": 4,
-      "displayId": 74841392889564,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.beneficiary"
-    },
-    {
-      "id": "demo.contact",
-      "key": "demo.contact",
-      "siteKey": "demo",
-      "pageKey": "contact",
-      "requirement": "required",
-      "position": 5,
-      "displayId": 140639229781013,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.contact"
-    },
-    {
-      "id": "demo.profile",
-      "key": "demo.profile",
-      "siteKey": "demo",
-      "pageKey": "profile",
-      "requirement": "required",
-      "position": 6,
-      "displayId": 235172381679244,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.profile"
-    },
-    {
-      "id": "demo.review",
-      "key": "demo.review",
-      "siteKey": "demo",
-      "pageKey": "review",
-      "requirement": "required",
-      "position": 7,
-      "displayId": 180308964611515,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.review"
-    },
-    {
-      "id": "demo.health-si",
-      "key": "demo.health-si",
-      "siteKey": "demo",
-      "pageKey": "health-si",
-      "requirement": "required",
-      "position": 8,
-      "displayId": 262842919119384,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.health-si"
-    },
-    {
-      "id": "demo.health-li",
-      "key": "demo.health-li",
-      "siteKey": "demo",
-      "pageKey": "health-li",
-      "requirement": "required",
-      "position": 9,
-      "displayId": 271639007811167,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.health-li"
-    },
-    {
-      "id": "demo.health-qd",
-      "key": "demo.health-qd",
-      "siteKey": "demo",
-      "pageKey": "health-qd",
-      "requirement": "required",
-      "position": 10,
-      "displayId": 35244011789997,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.health-qd"
-    },
-    {
-      "id": "demo.health-di",
-      "key": "demo.health-di",
-      "siteKey": "demo",
-      "pageKey": "health-di",
-      "requirement": "required",
-      "position": 11,
-      "displayId": 271639009304087,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.health-di"
-    },
-    {
-      "id": "demo.health-ci",
-      "key": "demo.health-ci",
-      "siteKey": "demo",
-      "pageKey": "health-ci",
-      "requirement": "none",
-      "position": 12,
-      "displayId": 16552311525640,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.health-ci"
-    },
-    {
-      "id": "demo.health-cir",
-      "key": "demo.health-cir",
-      "siteKey": "demo",
-      "pageKey": "health-cir",
-      "requirement": "required",
-      "position": 13,
-      "displayId": 16046537814606,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.health-cir"
-    },
-    {
-      "id": "demo.payment",
-      "key": "demo.payment",
-      "siteKey": "demo",
-      "pageKey": "payment",
-      "requirement": "required",
-      "position": 14,
-      "displayId": 42664824116887,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.payment"
-    },
-    {
-      "id": "demo.docusign",
-      "key": "demo.docusign",
-      "siteKey": "demo",
-      "pageKey": "docusign",
-      "requirement": "required",
-      "position": 15,
-      "displayId": 660173185219,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.docusign"
-    },
-    {
-      "id": "demo.receipt",
-      "key": "demo.receipt",
-      "siteKey": "demo",
-      "pageKey": "receipt",
-      "requirement": "required",
-      "position": 16,
-      "displayId": 165380402464629,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.receipt"
-    },
-    {
-      "id": "demo.resume",
-      "key": "demo.resume",
-      "siteKey": "demo",
-      "pageKey": "resume",
-      "requirement": "required",
-      "position": 17,
-      "displayId": 239579988058744,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.resume"
-    },
-    {
-      "id": "demo.resume-method",
-      "key": "demo.resume-method",
-      "siteKey": "demo",
-      "pageKey": "resume-method",
-      "requirement": "required",
-      "position": 18,
-      "displayId": 61306447617126,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.resume-method"
-    },
-    {
-      "id": "demo.resume-code",
-      "key": "demo.resume-code",
-      "siteKey": "demo",
-      "pageKey": "resume-code",
-      "requirement": "required",
-      "position": 19,
-      "displayId": 108591288617342,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.resume-code"
-    },
-    {
-      "id": "demo.advisor-login",
-      "key": "demo.advisor-login",
-      "siteKey": "demo",
-      "pageKey": "advisor-login",
-      "requirement": "required",
-      "position": 20,
-      "displayId": 175785989414197,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.advisor-login"
-    },
-    {
-      "id": "demo.advisor-send-confirmation",
-      "key": "demo.advisor-send-confirmation",
-      "siteKey": "demo",
-      "pageKey": "advisor-send-confirmation",
-      "requirement": "required",
-      "position": 21,
-      "displayId": 234075777944488,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.advisor-send-confirmation"
-    },
-    {
-      "id": "demo.application-edit-confirmation",
-      "key": "demo.application-edit-confirmation",
-      "siteKey": "demo",
-      "pageKey": "application-edit-confirmation",
-      "requirement": "required",
-      "position": 22,
-      "displayId": 73876796705432,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.application-edit-confirmation"
-    },
-    {
-      "id": "demo.mock-email-preview",
-      "key": "demo.mock-email-preview",
-      "siteKey": "demo",
-      "pageKey": "mock-email-preview",
-      "requirement": "required",
-      "position": 23,
-      "displayId": 181010091343625,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.mock-email-preview"
-    },
-    {
-      "id": "demo.site-features",
-      "key": "demo.site-features",
-      "siteKey": "demo",
-      "pageKey": "site-features",
-      "requirement": "required",
-      "position": 24,
-      "displayId": 238753965952528,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.site-features"
-    },
-    {
-      "id": "demo.site-details",
-      "key": "demo.site-details",
-      "siteKey": "demo",
-      "pageKey": "site-details",
-      "requirement": "required",
-      "position": 25,
-      "displayId": 122205449707255,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.site-details"
-    },
-    {
-      "id": "demo.design-system",
-      "key": "demo.design-system",
-      "siteKey": "demo",
-      "pageKey": "design-system",
-      "requirement": "required",
-      "position": 26,
-      "displayId": 110387851356333,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.design-system"
-    },
-    {
-      "id": "demo.portal-admin",
-      "key": "demo.portal-admin",
-      "siteKey": "demo",
-      "pageKey": "portal-admin",
-      "requirement": "required",
-      "position": 27,
-      "displayId": 156761567152363,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.portal-admin"
-    },
-    {
-      "id": "demo.cms",
-      "key": "demo.cms",
-      "siteKey": "demo",
-      "pageKey": "cms",
-      "requirement": "required",
-      "position": 28,
-      "displayId": 55534103788396,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.cms"
-    },
-    {
-      "id": "demo.portal-template-project",
-      "key": "demo.portal-template-project",
-      "siteKey": "demo",
-      "pageKey": "portal-template-project",
-      "requirement": "required",
-      "position": 29,
-      "displayId": 265678764477442,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.portal-template-project"
-    },
-    {
-      "id": "demo.portal-requirements-project",
-      "key": "demo.portal-requirements-project",
-      "siteKey": "demo",
-      "pageKey": "portal-requirements-project",
-      "requirement": "required",
-      "position": 30,
-      "displayId": 213436810854344,
-      "providedBy": null,
-      "sourceReference": "prototype:sitePages/demo.portal-requirements-project"
-    },
-    {
       "id": "abe.home",
       "key": "abe.home",
       "siteKey": "abe",
@@ -2266,17 +1925,6 @@
       "sourceReference": "prototype:sitePages/isitrust.portal-requirements-project"
     },
     {
-      "id": "demo.error-404",
-      "key": "demo.error-404",
-      "siteKey": "demo",
-      "pageKey": "error-404",
-      "requirement": "required",
-      "position": 31,
-      "displayId": 190229688298838,
-      "providedBy": null,
-      "sourceReference": "src/config/pageCatalog.ts"
-    },
-    {
       "id": "abe.error-404",
       "key": "abe.error-404",
       "siteKey": "abe",
@@ -2328,17 +1976,6 @@
       "requirement": "required",
       "position": 31,
       "displayId": 107438314989302,
-      "providedBy": null,
-      "sourceReference": "src/config/pageCatalog.ts"
-    },
-    {
-      "id": "demo.error-500",
-      "key": "demo.error-500",
-      "siteKey": "demo",
-      "pageKey": "error-500",
-      "requirement": "required",
-      "position": 32,
-      "displayId": 259499009218541,
       "providedBy": null,
       "sourceReference": "src/config/pageCatalog.ts"
     },
@@ -2398,17 +2035,6 @@
       "sourceReference": "src/config/pageCatalog.ts"
     },
     {
-      "id": "demo.session-expired",
-      "key": "demo.session-expired",
-      "siteKey": "demo",
-      "pageKey": "session-expired",
-      "requirement": "required",
-      "position": 33,
-      "displayId": 164252540801505,
-      "providedBy": null,
-      "sourceReference": "src/config/pageCatalog.ts"
-    },
-    {
       "id": "abe.session-expired",
       "key": "abe.session-expired",
       "siteKey": "abe",
@@ -2460,17 +2086,6 @@
       "requirement": "required",
       "position": 33,
       "displayId": 126984718384897,
-      "providedBy": null,
-      "sourceReference": "src/config/pageCatalog.ts"
-    },
-    {
-      "id": "demo.technical-error",
-      "key": "demo.technical-error",
-      "siteKey": "demo",
-      "pageKey": "technical-error",
-      "requirement": "required",
-      "position": 34,
-      "displayId": 196773356001637,
       "providedBy": null,
       "sourceReference": "src/config/pageCatalog.ts"
     },
@@ -2530,17 +2145,6 @@
       "sourceReference": "src/config/pageCatalog.ts"
     },
     {
-      "id": "demo.maintenance",
-      "key": "demo.maintenance",
-      "siteKey": "demo",
-      "pageKey": "maintenance",
-      "requirement": "required",
-      "position": 35,
-      "displayId": 15520311309738,
-      "providedBy": null,
-      "sourceReference": "src/config/pageCatalog.ts"
-    },
-    {
       "id": "abe.maintenance",
       "key": "abe.maintenance",
       "siteKey": "abe",
@@ -2596,17 +2200,6 @@
       "sourceReference": "src/config/pageCatalog.ts"
     },
     {
-      "id": "demo.application-unavailable",
-      "key": "demo.application-unavailable",
-      "siteKey": "demo",
-      "pageKey": "application-unavailable",
-      "requirement": "required",
-      "position": 36,
-      "displayId": 24409195591236,
-      "providedBy": null,
-      "sourceReference": "src/config/pageCatalog.ts"
-    },
-    {
       "id": "abe.application-unavailable",
       "key": "abe.application-unavailable",
       "siteKey": "abe",
@@ -2658,17 +2251,6 @@
       "requirement": "required",
       "position": 36,
       "displayId": 41707276963812,
-      "providedBy": null,
-      "sourceReference": "src/config/pageCatalog.ts"
-    },
-    {
-      "id": "demo.outcome-unknown",
-      "key": "demo.outcome-unknown",
-      "siteKey": "demo",
-      "pageKey": "outcome-unknown",
-      "requirement": "required",
-      "position": 37,
-      "displayId": 239900965966134,
       "providedBy": null,
       "sourceReference": "src/config/pageCatalog.ts"
     },

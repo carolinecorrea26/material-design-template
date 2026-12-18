@@ -86,6 +86,11 @@ export type RequirementCatalogSource = {
   products: { catalog: Record<string, Array<Record<string, unknown>>>; products: Array<{ id: string; category: string; content: Partial<Record<string, string>>; amounts?: Record<string, { applicants: string[]; minimum: number; maximum: number | string; increment: number | null }> }> };
   siteProducts: Record<string, { catalog?: Record<string, Array<Record<string, unknown>>>; plannedRequirements?: Array<{ id: string; name: string; productKey?: string; status: 'planned'; source: string; statement: string }>; categories?: Record<string, { name?: string; description?: string }>; products: Record<string, { name?: string; description?: string; descriptionNotice?: string; applicantNotes?: Partial<Record<'member' | 'spouse' | 'child', string>>; brochureUrl?: string; groupPolicySitus?: string; productWarning?: import("./configuration").CoverageProductWarning }> }>;
   configurationBindings: Record<string, string>;
+  /** Approved and provisional decisions and rule-coverage reviews; Site files carry `site`. */
+  decisions?: RequirementDecisions;
+  siteDecisions?: Record<string, RequirementDecisions>;
 };
+export type RequirementDecision = { key: string; sourceReference: string | null; subjectTable: string; subjectKey: string; predicate: string; status: string; value: unknown };
+export type RequirementDecisions = { site?: string; approved?: RequirementDecision[]; provisional?: RequirementDecision[]; coverageReviews?: RequirementDecision[] };
 export function compileRequirementCatalog<T>(data: T, source: RequirementCatalogSource, selectedSite?: string, siteScope?: readonly string[]): T & Pick<import('../persistence/types').DatabaseSchema, 'components'>;
 export function globalOnlyContentKeys(source: RequirementCatalogSource): Set<string>;

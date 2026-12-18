@@ -1,0 +1,35 @@
+{
+  "products": {},
+  "catalog": {
+    "configurationValues": [],
+    "siteProducts": [],
+    "siteProductApplicants": [],
+    "productApplicantEligibility": [],
+    "underwritingBands": [],
+    "coverageDependencies": [],
+    "maximumPlanRules": [],
+    "aggregateLimits": [],
+    "benefitCaps": [],
+    "benefitPeriodOptions": [],
+    "productAmountRules": [],
+    "productIdentifiers": [],
+    "productRiders": [],
+    "siteRiders": [],
+    "riderAmountRules": [],
+    "coverageAmountPatterns": [],
+    "amountBands": [],
+    "amountOptions": [],
+    "siteUrlParameters": [],
+    "siteFeatures": [],
+    "sitePolicies": [
+      {
+        "id": "{{site}}",
+        "key": "{{site}}",
+        "sourceReference": "Synthetic test-only Site policy",
+        "siteKey": "{{site}}",
+        "position": 0,
+        "definition": {}
+      }
+    ]
+  }
+}

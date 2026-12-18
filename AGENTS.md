@@ -22,8 +22,10 @@ This is an established architecture, not an open design question.
 - ASCE is the first effective Site being reviewed and rolled out. Shared
   behavior belongs to the global template. The other enrolled business Sites
   are AAFP Insurance, ABE, AMA, AMA-GI, ASCE GI, AVMA Life Trust, AVMA Life Trust Graduate, CSEA, NSO,
-  ISI Trust, WAEPA and WAEPA GI. Demo is a synthetic fixture excluded from
-  business enrollment. Synthetic Sites are appropriate for inheritance checks.
+  ISI Trust, WAEPA and WAEPA GI. Demo is a test-only synthetic Site in
+  `requirements/test-sites/demo/`, excluded from business enrollment and the
+  deployment bundle. Synthetic Sites are appropriate for inheritance checks;
+  tests compile them through `src/test/testSites.ts`.
 - For each change, identify its owner: global definition/default or effective-Site
   assignment/override. Source references to ASCE or its MCR are provenance, not scope.
 - Library, prototype and Storybook must use the same fresh-start source/projection.

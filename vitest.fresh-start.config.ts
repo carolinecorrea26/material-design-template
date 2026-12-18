@@ -10,6 +10,7 @@ export default defineConfig({
       'src/domain/freshStartCatalog.test.ts',
       'src/domain/restoredSites.test.ts',
       'src/domain/amaGiSite.test.ts',
+      'src/domain/testSites.test.ts',
     ],
   },
 });

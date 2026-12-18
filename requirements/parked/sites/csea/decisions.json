@@ -1,0 +1,1873 @@
+{
+  "site": "csea",
+  "approved": [
+    {
+      "key": "business-decision.step1.csea-program-contact",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "clients",
+      "subjectKey": "csea",
+      "predicate": "program-contact-source",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "Accepted MCR-first program-contact reconciliation, October 19, 2026",
+        "sourceReference": "Associations!D60",
+        "previousSupport": {
+          "phone": "8778472732",
+          "phoneDisplay": "(877) 847-2732",
+          "email": "cseainsurance@pearlinsurance.com",
+          "website": "cseainsurance.com",
+          "address": {
+            "street": "13 Airline Drive",
+            "city": "Albany",
+            "state": "New York",
+            "zip": "12205"
+          }
+        },
+        "destination": {
+          "table": "supportProfiles",
+          "key": "client:csea"
+        },
+        "purpose": "Program administrator; separate sales/help purposes retained"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.medical-authorization.csea",
+      "sourceReference": "User decision October 20, 2026; Read & Sign!B3:B4/B40: medical authorization and introductory medical statement follow actual health-question participation, including CI; adopt standard, Minnesota and Virginia QD source authorization versions; preserve ABE's accepted Review behavior. User clarification October 21, 2026: externally hosted QD questionnaires count as health participation while the prototype retains its loading state",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "medical-authorization-applicability",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026; Read & Sign!B3:B4/B40: medical authorization and introductory medical statement follow actual health-question participation, including CI; adopt standard, Minnesota and Virginia QD source authorization versions; preserve ABE's accepted Review behavior. User clarification October 21, 2026: externally hosted QD questionnaires count as health participation while the prototype retains its loading state",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "scope": [
+          "csea"
+        ],
+        "selected": {
+          "when": "participating-health-questions",
+          "pageIds": [
+            "health-li",
+            "health-si",
+            "health-di",
+            "health-qd"
+          ],
+          "introductoryStatement": "I understand that New York Life has the right to require additional information and, if necessary, an examination by a physician. I ask New York Life to rely on all such statements made on this form, and any supplements to it, while considering this request. I also understand that the coverage afforded will be in consideration of the answers and statements set forth above.",
+          "wording": {
+            "defaultText": "AUTHORIZATION:  \nI authorize any licensed physician, medical practitioner, hospital, pharmacy, clinic or other medical or medically related facility, laboratory, insurance company, MIB, LLC. (\"MIB\"), or other organization, institution or person, that has any records or knowledge of me or my health to release information, including prescription drug records, maintained by physicians, pharmacy benefit managers, and other sources of information to New York Life Insurance Company, its reinsurers, its subsidiaries or the plan administrator about the physical and mental health of any persons proposed for insurance, including significant history, findings, diagnosis and treatment, but excluding psychotherapy notes for the purpose of evaluating my application for insurance. Health information obtained will not be re-disclosed without my authorization unless permitted by law, in which case it may not be protected under federal privacy rules. For example, New York Life may be required to provide it to insurance, regulatory, or other government agencies. In this case, the information may no longer be protected by the rules governing your AUTHORIZATION.\n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original. In all circumstances, my authorized agent, representative, or I may request a copy of this AUTHORIZATION. This AUTHORIZATION may be used for a period of 24 months from the date signed, unless sooner revoked.  The AUTHORIZATION may be revoked at any time by sending written notice to New York Life Insurance Company. My revocation will not be effective to the extent that New York Life or any other person already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life has a legal right to contest a claim under an insurance certificate or the certificate itself.",
+            "variants": [
+              {
+                "jurisdictions": [
+                  "MN"
+                ],
+                "text": "AUTHORIZATION:    I  authorize  any  licensed  physician,  medical  practitioner,  hospital,  clinic  or  other  medical  or  medically  related facility,  laboratory,  insurance  company,  [MIB, LLC  (“MIB”)],  or  other  organization,  institution  or  person,  that  has  any  records  or  knowledge of me or my health to release information, including prescription drug records, maintained by physicians, pharmacy benefit managers,  and  other  sources  of  information  to  New  York  Life  Insurance  Company,  its  reinsurers,  its  subsidiaries  or  the  plan  administrator  about  the  physical  and  mental  health  of  any  persons  proposed  for  insurance,  including  significant  history,  findings, diagnosis  and  treatment,  but  excluding  psychotherapy  notes  for  the  purpose  of  evaluating  my  application  for  insurance/  Health  information obtained will not be re-disclosed without my authorization unless permitted by law, in which case it may not be protected under federal privacy rules. For example, New York Life may be required to provide it to insurance, regulatory, or other government agencies. In this case, the information may no longer be protected by the rules governing your authorization.\n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original.  In all circumstances, my authorized agent  or  representative,  or  I  may  request  a  copy  of  this  AUTHORIZATION.  This  AUTHORIZATION  may  be  used  for  as  long  as  the  [Member] or any person proposed for insurance remains continually insured with New York Life Insurance Company, unless sooner revoked  as  stated  in  the  IMPORTANT  NOTICE.    The  authorization  may  be  revoked  at  any  time  by  sending  written  notice  to  New  York Life Insurance Company. My revocation will not be effective to the extent that New York Life or any other person already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life has a legal right to contest a claim under an insurance certificate or the certificate itself. \n\nAs used in the Statement of Health the medical questions above:\n\n “Bloodborne pathogen” means pathogenic microorganisms that are present in human blood and can cause disease in humans. These pathogens  include,  but  are  not  limited  to,  hepatitis  B  virus  (HBV),  hepatitis  C  virus  (HCV),  and  human  immunodeficiency  virus  (HIV).  \n\n“Emergency medical services person” means an individual employed or receiving compensation to provide out-of-hospital emergencymedical  services  such  as  a  firefighter,  paramedic,  emergency  medical  technician,  licensed  nurse,  rescue  squad  person,  or  other  individual who serves as an employee or volunteer of an ambulance service or a member of an organized first responder squad that is formally  recognized  by  a  political  subdivision  in  the  state,  who  provides  out-of-hospital  emergency  medical  services  during  theperformance of the individual’s duties, an individual employed as a licensed peace officer, a crime laboratory worker while working outside the laboratory and involved in criminal investigation, an individual who renders emergency care or assistance at the scene of an emergency, or while an injured person is being transported to receive medical care and who is acting as a good Samaritan, and any individual who, in the process of executing a citizens’ arrest, may have experienced a significant exposure to a source individual.\n\n “Source individual” means an individual, living or dead, whose blood, tissue, or potentially infectious body fluids may be a source of bloodborne  pathogen  exposure  to  an  emergency  medical  service  person.  Examples  include,  but  are  not  limited  to,  a  victim  of  an  accident, injury, or illness, or a deceased person.\n\n\"Significant exposure” means contact likely to transmit a bloodborne pathogen, in a manner supported by the most current guidelines and recommendations of the United States Public Health Service at the time an evaluation takes place, that includes: (1) percutaneous injury,  contact  of  mucous  membrane  or  nonintact  skin,  or  prolonged  contact  of  intact  skin;  and  (2)  contact,  in  a  manner  that  may transmit a bloodborne pathogen, with blood, tissue, or potentially infectious body fluids.",
+                "afterConsentText": "This  AUTHORIZATION  excludes  the  release  of  information  about  HIV  (AIDS  Virus)  tests  to  disclose  the  presence  of  a  bloodborne  pathogen which were administered: to a: (1) a crime victim or criminal offender as a result of a crime that was   reported to the police; (2) a patient  who  received  the  services  of  an  emergency  medical  services  person  at  a  hospital  or  medical  care  facility;  or  (3)  an  emergency medical person who was tested as a result of performing emergency medical services."
+              },
+              {
+                "jurisdictions": [
+                  "VA"
+                ],
+                "underwritingTypes": [
+                  "QD"
+                ],
+                "text": "AUTHORIZATION: I authorize any licensed physician, medical practitioner, hospital, pharmacy, clinic or other medical or medically related facility, laboratory, insurance company, MIB, LLC (\"MIB\") or electronic health record company, health care information technology company, that have any records or knowledge of me (including non-medical information such as driving records, past convictions, hazardous sport or aviation activity, use of alcohol or drugs, residency and other applications for insurance) or my health to release information, including electronic medical files, prescription drug records, maintained by physicians, and pharmacy benefit managers to New York Life Insurance Company, its reinsurers, its subsidiaries or the plan administrator about the physical and mental health of any persons proposed for insurance, including significant history, findings, diagnosis and treatment, but excluding psychotherapy notes for the purpose of evaluating my application for insurance. Health information obtained will not be re-disclosed without my authorization unless permitted by law, in which case it may not be protected under federal privacy rules. For example, New York Life Insurance Company may be required to provide it to insurance, regulatory, or other government agencies. In this case, the information may no longer be protected by the rules governing your authorization.\n\nI also authorize New York Life Insurance Company to obtain from consumer reporting agencies driving records (if any) about myself or any other person proposed for insurance for the purpose of evaluating this application for insurance.\n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original. In all circumstances, my authorized agent or representative, or I may request a copy of this AUTHORIZATION. This AUTHORIZATION may be used for a period of 24 months from the date signed, unless sooner revoked as stated in the IMPORTANT NOTICE. The authorization may be revoked at any time by sending written notice to New York Life Insurance Company. My revocation will not be effective to the extent that New York Life Insurance Company or any licensed physician, medical practitioner, hospital, clinic or other medical or medically related facility, laboratory, insurance company, MIB, Inc. (\"MIB\") that already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life Insurance Company has a legal right to contest the insurance certificate or the certificate itself."
+              }
+            ]
+          },
+          "sourceReferences": [
+            "Read & Sign!B3:B4",
+            "Read & Sign!B35:B36",
+            "Read & Sign!B40:B43",
+            "Read & Sign!C43",
+            "Read & Sign!B48:C48",
+            "User decisions October 20, 2026"
+          ]
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.review-policy",
+            "column": "value.authorization"
+          }
+        ],
+        "preserved": "Existing consent wording, fraud notices and ABE Review remain preserved. Assigned external QD questionnaire participation triggers the approved Review guards; the unrelated health-cir placeholder does not. The prototype intentionally does not host QD questions."
+      }
+    },
+    {
+      "key": "business-decision.rules-review.shared-consent.csea",
+      "sourceReference": "User decision October 20, 2026: shared B78/B93 consent follows actual health-question participation; preserve AMA, ABE and dedicated WAEPA wording",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "shared-conditional-consent",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026: shared B78/B93 consent follows actual health-question participation; preserve AMA, ABE and dedicated WAEPA wording",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "selected": {
+          "underwrittenWhen": [],
+          "underwrittenWhenHealthQuestions": true,
+          "underwrittenText": "CONSENT:\nBy signing and dating this application, I request the insurance applied for (for myself and/or my dependents); I attest that the information provided in my application is true and complete to the best of my knowledge and belief and that I, and any other person proposed for insurance, has read the Fraud Notice (if any) above and the IMPORTANT NOTICE.  including how my/our information is exchanged with MIB; and I, and any other person proposed for insurance, consents to authorize the disclosure of information, to and from the providers noted in the IMPORTANT NOTICE, including making a brief report of my/our protected health information to MIB.",
+          "otherText": "CONSENT:\nBy signing and dating this application, I request the insurance applied for (for myself and/or my dependents); and I attest that the information provided in my application is true and complete to the best of my knowledge and belief and that I, and any other person proposed for insurance, has read the Fraud Notice (if any).",
+          "sourceReferences": [
+            "Read & Sign!B77:B78",
+            "Read & Sign!B92:B93",
+            "User decision October 20, 2026: shared B78/B93 consent follows actual health-question participation; preserve AMA, ABE and dedicated WAEPA wording"
+          ]
+        },
+        "sourceReferences": [
+          "Read & Sign!B77:B78",
+          "Read & Sign!B92:B93",
+          "User decision October 20, 2026: shared B78/B93 consent follows actual health-question participation; preserve AMA, ABE and dedicated WAEPA wording"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.review-policy",
+            "column": "value.consent"
+          }
+        ],
+        "interpretation": "Use the configured actual-health-question participation result; missing participation cannot select consent. WAEPA retains dedicated C86 and WAEPA GI uses its dedicated C114. The source Important Notice link placeholder is presented as the notice label; detailed PDF routing remains deferred."
+      }
+    },
+    {
+      "key": "business-decision.rules-review.beneficiary-notes.csea",
+      "sourceReference": "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "beneficiary-designation-notes",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "selected": {
+          "version": 1,
+          "notes": [
+            {
+              "productKeys": [
+                "li-add"
+              ],
+              "applicants": [
+                "member"
+              ],
+              "text": "I make the following beneficiary designation with respect to this AD&D insurance coverage and, if I am already covered under the plan, I hereby revoke any prior beneficiary designation.",
+              "sourceReferences": [
+                "Beneficiary Note!C6",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            }
+          ]
+        },
+        "sourceReferences": [
+          "Beneficiary Note!A2:C3",
+          "Beneficiary Note!A6:C6"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.beneficiary-notes",
+            "column": "value"
+          }
+        ],
+        "preserved": "Automatic child beneficiaries, collection/percentage validation, existing CSEA provisional product identity and deferred PDF work; ABE Review is unchanged"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.jurisdiction-notices.csea",
+      "sourceReference": "User decisions October 20, 2026: CT source notice with actual-health guard, preserve ABE; Standard WAEPA Life/NY C75 notices",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "jurisdiction-review-notices",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decisions October 20, 2026: CT source notice with actual-health guard, preserve ABE; Standard WAEPA Life/NY C75 notices",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "selected": [
+          {
+            "key": "connecticut-underwritten-notice",
+            "title": "Connecticut notice",
+            "paragraphs": [
+              "REVIEW THE ANSWERS ON THIS APPLICATION CAREFULLY. IF ANY OF YOUR ANSWERS ARE INCORRECT OR UNTRUE, EVEN IF UNINTENTIONAL, THE COMPANY MAY HAVE THE RIGHT TO DENY BENEFITS OR RESCIND YOUR COVERAGE IF THE MISREPRESENTATION IS DEEMED TO BE MATERIAL."
+            ],
+            "fields": [],
+            "placement": "before-member-signature",
+            "when": {
+              "jurisdictions": [
+                "CT"
+              ],
+              "healthQuestions": true
+            },
+            "sourceReferences": [
+              "Read & Sign!B118",
+              "Read & Sign!B119"
+            ]
+          }
+        ],
+        "sourceReferences": [
+          "Read & Sign!B118",
+          "Read & Sign!B119"
+        ],
+        "interpretation": "CT notice appears immediately before member signature when actual health questions participate. Standard WAEPA Life notices follow Fraud Notice and precede Consent; NY war restriction is bold uppercase and NY-only. STD-only and WAEPA GI do not inherit C75. ABE Review remains preserved.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.review-policy",
+            "column": "value.blocks"
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.csea-optional-dependent-benefits",
+      "sourceReference": "User decisions October 21, 2026: keep CSEA spouse/child benefits optional; retain displayed under-19 note as a provisional exception to explicit child age confirmation",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "optional-dependent-benefits",
+      "status": "documented",
+      "value": {
+        "authority": "User decisions October 21, 2026: keep CSEA spouse/child benefits optional; retain displayed under-19 note as a provisional exception to explicit child age confirmation",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "scope": [
+          "csea"
+        ],
+        "productKeys": [
+          "di-ltd"
+        ],
+        "sourceReferences": [
+          "Main!I246",
+          "Main!J246",
+          "Attestation Online and PDF!C69"
+        ],
+        "selected": {
+          "spouseOptional": true,
+          "spouseAmounts": [
+            500,
+            1000
+          ],
+          "childOptional": true,
+          "childFixedBenefit": 50,
+          "childMaximumAgeYears": 18,
+          "visitsPerYear": 2,
+          "individualChildRecords": false,
+          "defaults": "preserve-current",
+          "childAgeCollection": "notice-only-provisional",
+          "explicitAgeConfirmation": false
+        },
+        "completionBlocking": false,
+        "acceptedProvisionalException": {
+          "requirementId": "atomic.csea.di-ltd.child-age-attestation",
+          "currentBehavior": "Displayed under-19 note without an explicit confirmation checkbox",
+          "revisitTrigger": "User requests explicit age confirmation or provides corrected CSEA requirements",
+          "completionBlocking": false
+        },
+        "owners": [
+          {
+            "table": "riders",
+            "key": "csea.spouse-accident",
+            "reviewedValue": {
+              "id": "csea.spouse-accident",
+              "key": "csea.spouse-accident",
+              "displayId": 70866063215399,
+              "providedBy": null,
+              "sourceReference": "docs/step3-provisional-decisions.md",
+              "position": 0,
+              "definition": {
+                "id": "csea.spouse-accident",
+                "name": "Accident Disability",
+                "dependentApplicant": "spouse",
+                "description": "Optional spouse Accident Disability coverage.",
+                "hasAmount": true,
+                "defaultAmount": 500,
+                "amountLabel": "Spouse Monthly Benefit",
+                "coverageAmounts": [
+                  {
+                    "scope": {
+                      "applicantType": "member"
+                    },
+                    "selections": [
+                      {
+                        "type": "amountList",
+                        "values": [
+                          500,
+                          1000
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "applicants": [
+                  "member"
+                ],
+                "defaultSelected": true,
+                "premiumFactor": null
+              }
+            }
+          },
+          {
+            "table": "riders",
+            "key": "csea.child-outpatient",
+            "reviewedValue": {
+              "id": "csea.child-outpatient",
+              "key": "csea.child-outpatient",
+              "displayId": 123806959202776,
+              "providedBy": null,
+              "sourceReference": "docs/step3-provisional-decisions.md",
+              "position": 0,
+              "definition": {
+                "id": "csea.child-outpatient",
+                "name": "Outpatient Emergency Room Benefit",
+                "dependentApplicant": "child",
+                "description": "Optional Dependent Child(ren) Emergency Accident Benefit pays $50 for a covered outpatient accident visit for children under age 19. Limited to two visits per calendar year; includes hospital, ambulatory surgical center, urgent care or private licensed physician's office.",
+                "hasAmount": false,
+                "applicants": [
+                  "member"
+                ],
+                "defaultSelected": true,
+                "premiumFactor": null
+              }
+            }
+          },
+          {
+            "table": "productRiders",
+            "key": "ownership.csea.di-ltd.csea.spouse-accident",
+            "reviewedValue": {
+              "id": "ownership.csea.di-ltd.csea.spouse-accident",
+              "key": "ownership.csea.di-ltd.csea.spouse-accident",
+              "displayId": 123095958241751,
+              "providedBy": null,
+              "sourceReference": "Main!L246",
+              "scope": "site",
+              "siteKey": "csea",
+              "clientKey": null,
+              "productKey": "di-ltd",
+              "riderKey": "csea.spouse-accident",
+              "position": 0
+            }
+          },
+          {
+            "table": "productRiders",
+            "key": "ownership.csea.di-ltd.csea.child-outpatient",
+            "reviewedValue": {
+              "id": "ownership.csea.di-ltd.csea.child-outpatient",
+              "key": "ownership.csea.di-ltd.csea.child-outpatient",
+              "displayId": 250930076027752,
+              "providedBy": null,
+              "sourceReference": "Main!L246",
+              "scope": "site",
+              "siteKey": "csea",
+              "clientKey": null,
+              "productKey": "di-ltd",
+              "riderKey": "csea.child-outpatient",
+              "position": 1
+            }
+          }
+        ],
+        "destinations": [
+          {
+            "table": "riders",
+            "key": "csea.spouse-accident"
+          },
+          {
+            "table": "riders",
+            "key": "csea.child-outpatient"
+          },
+          {
+            "table": "productRiders",
+            "key": "ownership.csea.di-ltd.csea.spouse-accident"
+          },
+          {
+            "table": "productRiders",
+            "key": "ownership.csea.di-ltd.csea.child-outpatient"
+          }
+        ],
+        "supersededRequirementIds": [
+          "atomic.csea.di-ltd.spouse-selected-locked"
+        ],
+        "interpretation": "Keep both attached benefit checkboxes editable, preserve current defaults, and permit independent opt-outs. Spouse offers $500/$1,000; child has a fixed $50 benefit with no amount control, under-19 eligibility and two visits per year. Preserve spouse details when selected and no individual child records. User explicitly accepts the displayed under-19 note without a collected confirmation as a provisional exception. Do not report the source checkbox as implemented or synthesize an attested answer. CSEA identity remains separately flagged."
+      }
+    },
+    {
+      "key": "business-decision.rules-review.csea-standard-dependent-collection",
+      "sourceReference": "Attestation Online and PDF!C69; user decision October 21, 2026: keep standard spouse name/DOB fields; earlier approved no individual child records and provisional age note remain separate",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "standard-dependent-eligibility-collection",
+      "status": "documented",
+      "value": {
+        "authority": "Attestation Online and PDF!C69; user decision October 21, 2026: keep standard spouse name/DOB fields; earlier approved no individual child records and provisional age note remain separate",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "existing-template",
+        "scope": [
+          "csea"
+        ],
+        "sourceReferences": [
+          "Attestation Online and PDF!C69"
+        ],
+        "selected": {
+          "spouseFields": [
+            "spouse-first-name",
+            "spouse-last-name",
+            "spouse-birth-date"
+          ],
+          "pageKey": "eligibility",
+          "omittedLegacyNameParts": [
+            "title",
+            "middle-initial",
+            "suffix"
+          ],
+          "individualChildRecords": false
+        },
+        "retainedDecision": "business-decision.rules-review.csea-optional-dependent-benefits",
+        "owners": [
+          {
+            "table": "fields",
+            "key": "spouse-first-name",
+            "reviewedValue": {
+              "id": "spouse-first-name",
+              "key": "spouse-first-name",
+              "definition": {
+                "id": "spouse-first-name",
+                "label": "First Name",
+                "inputType": "text",
+                "required": true,
+                "autoComplete": "given-name"
+              },
+              "position": 28,
+              "displayId": 144886154025242,
+              "providedBy": null,
+              "sourceReference": "prototype:fields/spouse-first-name"
+            }
+          },
+          {
+            "table": "fields",
+            "key": "spouse-last-name",
+            "reviewedValue": {
+              "id": "spouse-last-name",
+              "key": "spouse-last-name",
+              "definition": {
+                "id": "spouse-last-name",
+                "label": "Last Name",
+                "inputType": "text",
+                "required": true,
+                "autoComplete": "family-name"
+              },
+              "position": 29,
+              "displayId": 272828324111900,
+              "providedBy": null,
+              "sourceReference": "prototype:fields/spouse-last-name"
+            }
+          },
+          {
+            "table": "fields",
+            "key": "spouse-birth-date",
+            "reviewedValue": {
+              "id": "spouse-birth-date",
+              "key": "spouse-birth-date",
+              "definition": {
+                "id": "spouse-birth-date",
+                "label": "Date of Birth",
+                "inputType": "date",
+                "required": true
+              },
+              "position": 30,
+              "displayId": 201854339633200,
+              "providedBy": null,
+              "sourceReference": "prototype:fields/spouse-birth-date"
+            }
+          },
+          {
+            "table": "pageFields",
+            "key": "eligibility.spouse-first-name",
+            "reviewedValue": {
+              "id": "eligibility.spouse-first-name",
+              "key": "eligibility.spouse-first-name",
+              "pageKey": "eligibility",
+              "fieldKey": "spouse-first-name",
+              "position": 5,
+              "displayId": 135154757510834,
+              "providedBy": null,
+              "sourceReference": "prototype:pageFields/eligibility.spouse-first-name"
+            }
+          },
+          {
+            "table": "pageFields",
+            "key": "eligibility.spouse-last-name",
+            "reviewedValue": {
+              "id": "eligibility.spouse-last-name",
+              "key": "eligibility.spouse-last-name",
+              "pageKey": "eligibility",
+              "fieldKey": "spouse-last-name",
+              "position": 6,
+              "displayId": 218058517440996,
+              "providedBy": null,
+              "sourceReference": "prototype:pageFields/eligibility.spouse-last-name"
+            }
+          },
+          {
+            "table": "pageFields",
+            "key": "eligibility.spouse-birth-date",
+            "reviewedValue": {
+              "id": "eligibility.spouse-birth-date",
+              "key": "eligibility.spouse-birth-date",
+              "pageKey": "eligibility",
+              "fieldKey": "spouse-birth-date",
+              "position": 7,
+              "displayId": 114081889970360,
+              "providedBy": null,
+              "sourceReference": "prototype:pageFields/eligibility.spouse-birth-date"
+            }
+          },
+          {
+            "table": "pageSectionFields",
+            "key": "eligibility.spouseSection.spouse-first-name",
+            "reviewedValue": {
+              "id": "eligibility.spouseSection.spouse-first-name",
+              "key": "eligibility.spouseSection.spouse-first-name",
+              "displayId": 27784482032365,
+              "providedBy": null,
+              "sourceReference": "prototype:pageSections/eligibility.spouseSection",
+              "sectionKey": "eligibility.spouseSection",
+              "fieldKey": "spouse-first-name",
+              "position": 1
+            }
+          },
+          {
+            "table": "pageSectionFields",
+            "key": "eligibility.spouseSection.spouse-last-name",
+            "reviewedValue": {
+              "id": "eligibility.spouseSection.spouse-last-name",
+              "key": "eligibility.spouseSection.spouse-last-name",
+              "displayId": 38155014485649,
+              "providedBy": null,
+              "sourceReference": "prototype:pageSections/eligibility.spouseSection",
+              "sectionKey": "eligibility.spouseSection",
+              "fieldKey": "spouse-last-name",
+              "position": 2
+            }
+          },
+          {
+            "table": "pageSectionFields",
+            "key": "eligibility.spouseSection.spouse-birth-date",
+            "reviewedValue": {
+              "id": "eligibility.spouseSection.spouse-birth-date",
+              "key": "eligibility.spouseSection.spouse-birth-date",
+              "displayId": 42699281658603,
+              "providedBy": null,
+              "sourceReference": "prototype:pageSections/eligibility.spouseSection",
+              "sectionKey": "eligibility.spouseSection",
+              "fieldKey": "spouse-birth-date",
+              "position": 3
+            }
+          },
+          {
+            "table": "pageSections",
+            "key": "eligibility.spouseSection",
+            "reviewedValue": {
+              "id": "eligibility.spouseSection",
+              "key": "eligibility.spouseSection",
+              "definition": {
+                "id": "spouseSection",
+                "pageId": "eligibility",
+                "title": "Your Spouse",
+                "applicant": "spouse",
+                "fieldIds": [
+                  "spouse-membership",
+                  "spouse-first-name",
+                  "spouse-last-name",
+                  "spouse-birth-date"
+                ],
+                "visibilityConditionId": "condition-spouse-selected"
+              },
+              "position": 2,
+              "pageKey": "eligibility",
+              "displayId": 80194860739249,
+              "providedBy": null,
+              "sourceReference": "prototype:pageSections/eligibility.spouseSection"
+            }
+          },
+          {
+            "table": "pageSections",
+            "key": "eligibility.childSection",
+            "reviewedValue": {
+              "id": "eligibility.childSection",
+              "key": "eligibility.childSection",
+              "definition": {
+                "id": "childSection",
+                "collectionName": "children",
+                "pageId": "eligibility",
+                "title": "Your Child(ren)",
+                "applicant": "child",
+                "fieldIds": [],
+                "visibilityConditionId": "condition-child-selected"
+              },
+              "position": 3,
+              "pageKey": "eligibility",
+              "displayId": 105248009158512,
+              "providedBy": null,
+              "sourceReference": "prototype:pageSections/eligibility.childSection"
+            }
+          },
+          {
+            "table": "conditions",
+            "key": "condition-spouse-selected",
+            "reviewedValue": {
+              "id": "condition-spouse-selected",
+              "key": "condition-spouse-selected",
+              "definition": {
+                "id": "condition-spouse-selected",
+                "conditions": [
+                  {
+                    "fieldId": "dependents",
+                    "operator": "includes",
+                    "value": "spouse"
+                  }
+                ],
+                "match": "all"
+              },
+              "position": 1,
+              "displayId": 266676419074910,
+              "providedBy": null,
+              "sourceReference": "prototype:conditions/condition-spouse-selected"
+            }
+          },
+          {
+            "table": "conditions",
+            "key": "condition-child-selected",
+            "reviewedValue": {
+              "id": "condition-child-selected",
+              "key": "condition-child-selected",
+              "definition": {
+                "id": "condition-child-selected",
+                "conditions": [
+                  {
+                    "fieldId": "dependents",
+                    "operator": "includes",
+                    "value": "child"
+                  }
+                ],
+                "match": "all"
+              },
+              "position": 2,
+              "displayId": 104539325451031,
+              "providedBy": null,
+              "sourceReference": "prototype:conditions/condition-child-selected"
+            }
+          },
+          {
+            "table": "configurationValues",
+            "key": "csea.applicant-experience",
+            "reviewedValue": {
+              "id": "csea.applicant-experience",
+              "key": "csea.applicant-experience",
+              "displayId": 123424184402694,
+              "providedBy": null,
+              "sourceReference": "docs/step3-provisional-decisions.md",
+              "position": 0,
+              "scope": "site",
+              "siteKey": "csea",
+              "clientKey": null,
+              "configurationKey": "csea.applicant-experience",
+              "value": {
+                "factMappings": {
+                  "applicantClass": {
+                    "field": "csea-occupation-group",
+                    "values": {
+                      "group-1-clerical": "clerical",
+                      "group-2-non-clerical": "non-clerical"
+                    }
+                  }
+                },
+                "eligibleStatesOnly": true,
+                "eligibleStates": [
+                  "NY",
+                  "NJ",
+                  "VT",
+                  "PA",
+                  "CT"
+                ],
+                "childEligibility": {
+                  "mode": "notice-only",
+                  "note": "Child must be under age 19 as of the date of this application."
+                }
+              }
+            }
+          }
+        ],
+        "interpretation": "Keep the standardized required spouse First Name, Last Name and Date of Birth in the visible spouse Eligibility section. The user supersedes legacy title/middle-initial/suffix collection for current CSEA. No individual child records are collected for its attached outpatient benefit. The displayed under-19 note remains the separately approved provisional exception; do not fabricate a collected age attestation. Optional benefit elections, defaults and amounts retain their own owners."
+      }
+    }
+  ],
+  "provisional": [
+    {
+      "key": "provisional-decision.csea.li-add.mock-identity",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "standalone-ad-identity",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "identifiers": "Explicit mock-only placeholders; exact standalone AD&D identifiers are unresolved",
+          "productScope": "User-confirmed October 5 member-only optional AD&D"
+        },
+        "sourceReferences": [],
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "productIdentifiers",
+            "key": "csea.li-add.mock-gNumber",
+            "column": "definition"
+          },
+          {
+            "table": "productIdentifiers",
+            "key": "csea.li-add.mock-planCode",
+            "column": "definition"
+          }
+        ],
+        "runtimeActivation": "pending"
+      }
+    },
+    {
+      "key": "provisional-decision.csea.di-ltd.reviewed-benefit-policy",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "occupation-benefits",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "applicants": [
+            {
+              "applicantKey": "member",
+              "applicantClass": "clerical",
+              "minimum": 1000,
+              "maximum": 2000,
+              "increment": 100,
+              "amountChoices": [
+                1000,
+                1200,
+                1300,
+                1400,
+                1600,
+                1700,
+                1800,
+                1900,
+                2000
+              ],
+              "income": {
+                "fraction": 0.6,
+                "subtractExisting": false
+              },
+              "waitingPeriods": [
+                {
+                  "key": "0-day-accident-7-day-sickness",
+                  "accidentDays": 0,
+                  "sicknessDays": 7
+                }
+              ],
+              "benefitPeriods": [
+                "12-months"
+              ]
+            },
+            {
+              "applicantKey": "member",
+              "applicantClass": "non-clerical",
+              "minimum": 1100,
+              "maximum": 3400,
+              "increment": 100,
+              "income": {
+                "fraction": 0.6,
+                "subtractExisting": false
+              },
+              "waitingPeriods": [
+                {
+                  "key": "180-days",
+                  "accidentDays": 180,
+                  "sicknessDays": 180
+                }
+              ],
+              "benefitPeriods": [
+                "2-years",
+                "5-years"
+              ]
+            }
+          ],
+          "exclusiveProducts": [],
+          "provisional": true,
+          "revisit": [
+            "Office-work yes maps to clerical, no to non-clerical (Main R246). Clerical uses the supplied October 5 table schedule and 0-day Accident/7-day Sickness, 12-month period. Non-clerical retains the Disability D45 working schedule pending its table; reconcile program identity before publication.",
+            "Income cap 60% remains provisional; no existing-disability subtraction or invented collection question is applied. Occupation-specific differences await authoritative benefit table.",
+            "User supplied clerical DI and AD&D reference assets October 5, 2026; rates remain reference-only. Reconcile the provisional benefit schedule against the supplied 12-month plan before production pricing.",
+            "Spouse Accident Disability and child Outpatient Emergency Room Benefit are attached elections; document identifiers remain subject to reconciliation."
+          ]
+        },
+        "sourceReferences": [
+          "Main!R246",
+          "Disability!D45",
+          "Disability!F45",
+          "Disability!G45"
+        ],
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.reviewed-benefit-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.identity",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "identity",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Main row 246 is labeled CSEA GI although its dependent benefits match standard CSEA cross-sheet evidence.",
+        "selected": {
+          "sourceRow": 246,
+          "productKey": "di-ltd",
+          "gNumber": "G-11628-0",
+          "planCode": "601",
+          "siteVariant": "standard"
+        },
+        "sourceReferences": [
+          "Main!B246",
+          "Main!E246",
+          "Main!G246",
+          "Main!O246"
+        ],
+        "destinations": [
+          {
+            "table": "productIdentifiers",
+            "key": "csea.di-ltd.provisional-identity.gNumber",
+            "column": "definition"
+          },
+          {
+            "table": "productIdentifiers",
+            "key": "csea.di-ltd.provisional-identity.planCode",
+            "column": "definition"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "csea.di-ltd.0",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.csea.base-premiums",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "base-premiums",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Base premiums are missing or unverified. Return an unavailable rate with no price; preserve source rate material for later integration.",
+        "selected": {
+          "status": "unavailable",
+          "displayPrice": null,
+          "prototypePriceFallback": false
+        },
+        "sourceReferences": [],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.li-add.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.provisional-rate-outcome",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.csea.di-ltd.reviewed-residency",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "residency",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-NY",
+            "US-NJ",
+            "US-VT",
+            "US-PA",
+            "US-CT"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "MainM246 explicitly allows NY/NJ/VT/PA/CT; MainN246 repeats these states under exclusions. Prefer the explicit allowlist provisionally and reconcile the standard/GI row label."
+          ]
+        },
+        "sourceReferences": [
+          "Main!M246",
+          "Main!N246"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.reviewed-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending"
+      }
+    },
+    {
+      "key": "provisional-decision.csea.di-ltd.provisional-reference-table",
+      "sourceReference": "docs/archive/step3-major-outstanding-items.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "reference-table",
+      "status": "documented",
+      "value": {
+        "authority": "User supplied reference table, October 5, 2026",
+        "selected": {
+          "version": 1,
+          "kind": "html-table",
+          "title": "CSEA Disability Income — Office / Clerical rates",
+          "columns": [
+            "Annual salary",
+            "Monthly benefit",
+            "Age <30",
+            "Age 30–39",
+            "Age 40–49",
+            "Age 50–59",
+            "Age 60–64**"
+          ],
+          "rows": [
+            [
+              "$22,000–$25,999",
+              "$1,000",
+              "$15.49",
+              "$19.34",
+              "$24.56",
+              "$34.23",
+              "$39.41"
+            ],
+            [
+              "$26,000–$27,499",
+              "$1,200",
+              "$18.53",
+              "$23.15",
+              "$29.42",
+              "$40.99",
+              "$47.21"
+            ],
+            [
+              "$27,500–$29,999",
+              "$1,300",
+              "$20.06",
+              "$25.06",
+              "$31.85",
+              "$44.38",
+              "$51.11"
+            ],
+            [
+              "$30,000–$32,499",
+              "$1,400",
+              "$21.58",
+              "$26.96",
+              "$34.28",
+              "$47.76",
+              "$55.01"
+            ],
+            [
+              "$35,000–$37,499",
+              "$1,600",
+              "$24.63",
+              "$30.78",
+              "$39.14",
+              "$54.53",
+              "$62.81"
+            ],
+            [
+              "$35,000–$37,499",
+              "$1,700",
+              "$26.15",
+              "$32.68",
+              "$41.57",
+              "$57.91",
+              "$66.71"
+            ],
+            [
+              "$37,500–$39,999",
+              "$1,800",
+              "$27.68",
+              "$34.59",
+              "$44.00",
+              "$61.30",
+              "$70.61"
+            ],
+            [
+              "$40,000–$42,499",
+              "$1,900",
+              "$29.20",
+              "$36.50",
+              "$46.43",
+              "$64.68",
+              "$74.51"
+            ],
+            [
+              "$42,500–$44,999",
+              "$2,000",
+              "$30.73",
+              "$38.41",
+              "$48.86",
+              "$68.07",
+              "$78.42"
+            ]
+          ],
+          "notes": [
+            "Rates current as of April 2025. All rates include $5,000 Basic AD&D Coverage.",
+            "Office or clerical work: 0-day Accident / 7-day Sickness waiting period; benefits payable up to 12 months. Pregnancy has a 7-day waiting period.",
+            "Rates are based on attained age on the first day of an insurance period and increase at a new age bracket. Notify Pearl Insurance of a job classification change immediately, within 90 days.",
+            "The supplied table repeats the $35,000–$37,499 salary band for $1,600 and $1,700 benefits; retained as supplied pending clarification. The source does not explain the ** marker or the collection frequency of the DI rate columns. No premium is calculated from this reference table.",
+            "Rates and benefits may change for an entire class. Refer to the policy brochure for eligibility, benefits, exclusions, limitations and termination provisions. Underwritten by New York Life, Policy Form GMR."
+          ],
+          "sources": [
+            {
+              "kind": "pdf",
+              "url": "/client/csea/rates/DI-Clerical.pdf",
+              "label": "Supplied DI PDF"
+            },
+            {
+              "kind": "image",
+              "url": "/client/csea/rates/DI-Clerical.png",
+              "label": "Supplied DI image"
+            }
+          ]
+        },
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "rateAsset": "User supplied PDF and image, October 5, 2026",
+        "runtimeActivation": "pending",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.provisional-reference-table",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.li-add.journey-eligibility",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "eligibility-fallback",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "selected": {
+          "missingAdultMinimum": 18,
+          "missingAdultMaximum": 64,
+          "missingChildMinimum": 0,
+          "missingChildMaximum": 25,
+          "preserveAdoptedConstraints": true
+        },
+        "destinations": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "csea.li-add.member.journey-eligibility",
+            "column": "minimumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "csea.li-add.member.journey-eligibility",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending"
+      }
+    },
+    {
+      "key": "provisional-decision.csea.li-add.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": true,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.li-add.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.li-add.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {},
+          "version": 1,
+          "applicants": [
+            "member"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "NA",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": []
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "csea.li-add.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "csea.li-add.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "mock:csea:li-add:gNumber",
+                  "rating": "mock:csea:li-add:gNumber",
+                  "issue": "mock:csea:li-add:gNumber",
+                  "xml": "mock:csea:li-add:gNumber",
+                  "pdf": "mock:csea:li-add:gNumber",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "mock:csea:li-add:planCode",
+                  "rating": "mock:csea:li-add:planCode",
+                  "issue": "mock:csea:li-add:planCode",
+                  "xml": "mock:csea:li-add:planCode",
+                  "pdf": "mock:csea:li-add:planCode",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "mock:csea:li-add:gNumber",
+                  "rating": "mock:csea:li-add:gNumber",
+                  "issue": "mock:csea:li-add:gNumber",
+                  "xml": "mock:csea:li-add:gNumber",
+                  "pdf": "mock:csea:li-add:gNumber",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "mock:csea:li-add:planCode",
+                  "rating": "mock:csea:li-add:planCode",
+                  "issue": "mock:csea:li-add:planCode",
+                  "xml": "mock:csea:li-add:planCode",
+                  "pdf": "mock:csea:li-add:planCode",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.li-add.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.di-ltd.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [
+            {
+              "key": "csea.spouse-accident",
+              "applicants": [
+                "member"
+              ],
+              "included": false,
+              "minimumBase": 0,
+              "maximumAge": null,
+              "requires": [],
+              "incompatible": [],
+              "amount": {
+                "kind": "choices",
+                "values": [
+                  500,
+                  1000
+                ],
+                "default": 500
+              },
+              "excludedJurisdictions": []
+            },
+            {
+              "key": "csea.child-outpatient",
+              "applicants": [
+                "member"
+              ],
+              "included": false,
+              "minimumBase": 0,
+              "maximumAge": null,
+              "requires": [],
+              "incompatible": [],
+              "amount": {
+                "kind": "none"
+              },
+              "excludedJurisdictions": []
+            }
+          ],
+          "childSchedule": null,
+          "skipPaymentForExisting": true,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E246",
+          "Main!G246",
+          "Main!L246",
+          "Main!M246",
+          "Main!N246",
+          "Main!R246",
+          "Main!S246",
+          "Main!T246",
+          "Main!AE246",
+          "Main!AF246",
+          "Main!AG246",
+          "Main!AH246",
+          "Main!AI246"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.di-ltd.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {
+            "member": "NA"
+          },
+          "version": 1,
+          "applicants": [
+            "member"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "FUW",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": []
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [
+            {
+              "key": "spouse-accident-disability",
+              "applicantKey": "spouse",
+              "defaultSelected": true,
+              "amountChoices": [
+                500,
+                1000
+              ],
+              "fixedAmount": null,
+              "maximumAgeYears": null,
+              "attestation": "I elect accident disability coverage for my spouse.",
+              "signatureRequired": false,
+              "visitsPerYear": null
+            },
+            {
+              "key": "child-outpatient-accident",
+              "applicantKey": "child",
+              "defaultSelected": true,
+              "amountChoices": [],
+              "fixedAmount": 50,
+              "maximumAgeYears": 18,
+              "attestation": "My child(ren) is/are under age 19 as of the date of this application.",
+              "signatureRequired": false,
+              "visitsPerYear": 2
+            }
+          ],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "csea.di-ltd.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "csea.di-ltd.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "applicantClass": "clerical",
+                "waitingPeriod": "0-day-accident-7-day-sickness",
+                "benefitPeriod": "12-months"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "applicantClass": "non-clerical",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "applicantClass": "non-clerical",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "applicantClass": "clerical",
+                "waitingPeriod": "0-day-accident-7-day-sickness",
+                "benefitPeriod": "12-months"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "applicantClass": "non-clerical",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "applicantClass": "non-clerical",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E246",
+          "Main!G246",
+          "Main!L246",
+          "Main!M246",
+          "Main!N246",
+          "Main!R246",
+          "Main!S246",
+          "Main!T246",
+          "Main!AE246",
+          "Main!AF246",
+          "Main!AG246",
+          "Main!AH246",
+          "Main!AI246"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.life-aggregate-participation",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "life-aggregate-participation",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "mode": "individual-only",
+          "provisional": true,
+          "reason": "No joint life cap established in candidate: retain individual product limits provisionally; source reconciliation required before publication",
+          "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\""
+        },
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.life-aggregate-participation",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.li-add.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "prototype:rate-class-assumption"
+            ],
+            "sourceText": "",
+            "classes": [
+              "Prototype default"
+            ],
+            "selection": "single",
+            "provisional": true,
+            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "ignored",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "prototype:rating-input-assumption"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "prototype:rating-input-assumption"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.li-add.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.di-ltd.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "prototype:rate-class-assumption"
+            ],
+            "sourceText": "",
+            "classes": [
+              "Prototype default"
+            ],
+            "selection": "single",
+            "provisional": true,
+            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "ignored",
+            "waitingPeriod": "provisional",
+            "benefitPeriod": "provisional",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "prototype:rating-input-assumption"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "prototype:rating-input-assumption"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

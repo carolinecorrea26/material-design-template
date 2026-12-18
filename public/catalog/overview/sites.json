@@ -1,23 +1,6 @@
 {
   "sites": [
     {
-      "id": "demo",
-      "key": "demo",
-      "name": "DEMO Site",
-      "displayName": "DEMO Site",
-      "status": "active",
-      "environment": "demo",
-      "templateType": "multi",
-      "legacyClientId": "demo",
-      "createdAt": "2026-09-01T12:00:00.000Z",
-      "updatedAt": "2026-09-01T12:00:00.000Z",
-      "deletedAt": null,
-      "hostingAssociationId": "demo",
-      "displayId": 238916805238652,
-      "providedBy": null,
-      "sourceReference": "prototype:sites/demo"
-    },
-    {
       "id": "abe",
       "key": "abe",
       "name": "ABE Site",
@@ -792,15 +775,6 @@
       "associationId": "association-member.association-of-texas-professional-educators",
       "sourceLinkId": "isitrust--association-of-texas-professional-educators",
       "contextMode": "membership",
-      "enabled": true,
-      "createdAt": "2026-09-01T12:00:00.000Z"
-    },
-    {
-      "id": "association-context.demo.automatic",
-      "siteId": "demo",
-      "associationId": "demo",
-      "sourceLinkId": null,
-      "contextMode": "automatic",
       "enabled": true,
       "createdAt": "2026-09-01T12:00:00.000Z"
     },

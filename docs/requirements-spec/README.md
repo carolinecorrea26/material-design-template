@@ -440,6 +440,7 @@ requirements/
     validations/forms.json         field-definition and page callback checks
     validations/quoting.json        quote Apply product check
     formulas/pricing.json          mock base, rider and payment-frequency pricing
+    decisions.json                 approved business decisions about shared pages, fields and settings
     flows/ analytics/              (later)
   mappings/
     components/<component>.json    component fields and related components
@@ -455,6 +456,7 @@ requirements/
       products.json                product/applicant/rider assignments, identifiers and policies
       coverage.json                coverage assignments
       eligibility.json             TPA and eligibility configuration values (where the Site has them)
+      decisions.json               approved and provisional Site decisions and rule-coverage reviews
       ...                          Site-specific evidence such as ASCE's coverage-policies.json
 ```
 

@@ -95,7 +95,12 @@ export function compileRequirementCatalog(data, source, selectedSite, siteScope)
     if (!Array.isArray(keys) || keys.some(key => typeof key !== 'string' || !key.trim()) || new Set(keys).size !== keys.length) throw new Error(`Invalid retired page decisions: ${page.page}`);
     return keys;
   }));
-  output.semanticRequirements = output.semanticRequirements.filter(record => !retiredDecisions.has(record.key));
+  // Decisions and rule-coverage reviews are authored requirements; saved rows are superseded.
+  const decisionDomains = { approved: 'approved-business-decision', provisional: 'provisional-source-decision', coverageReviews: 'application-rule-coverage' };
+  const decisionRows = document => Object.entries(decisionDomains).flatMap(([group, domain]) => (document?.[group] ?? [])
+    .map(({ key, sourceReference, ...record }) => row('semanticRequirements', key, sourceReference, { domain, ...structuredClone(record) })));
+  output.semanticRequirements = [...decisionRows(source.decisions), ...sites.flatMap(site => decisionRows(source.siteDecisions?.[site.key]))]
+    .filter(record => !retiredDecisions.has(record.key));
   const retiredFields = new Set(pages.flatMap(page => {
     const keys = page.retiredFieldKeys ?? [];
     if (!Array.isArray(keys) || keys.some(key => typeof key !== 'string' || !/^[a-z][a-z0-9-]*$/.test(key) || source.fields.fieldIds.fields.some(field => field.id === key)) || new Set(keys).size !== keys.length) throw new Error(`Invalid retired page fields: ${page.page}`);

@@ -34,6 +34,8 @@ export function readRequirementSource() {
     contentReferences: read(`${root}/global/content-references.json`),
     contentBindings: read(`${root}/global/content-bindings.json`), coverageQuestions: read(`${root}/global/coverage-questions.json`),
     siteEligibility: Object.fromEntries(sites.filter(site => fs.existsSync(`${root}/parked/sites/${site}/eligibility.json`)).map(site => [site, read(`${root}/parked/sites/${site}/eligibility.json`)])),
+    decisions: read(`${root}/global/decisions.json`),
+    siteDecisions: Object.fromEntries(sites.filter(site => fs.existsSync(`${root}/parked/sites/${site}/decisions.json`)).map(site => [site, read(`${root}/parked/sites/${site}/decisions.json`)])),
   };
 }
 export const compileReviewedRequirements = data => compileRequirementCatalog(data, readRequirementSource());

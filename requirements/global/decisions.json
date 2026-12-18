@@ -1,0 +1,1579 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.current-workbook",
+      "sourceReference": "User clarification October 20, 2026; docs/project-review/rules-coverage-plan.md",
+      "subjectTable": "configurationDefinitions",
+      "subjectKey": "ownership.shared-field-definitions",
+      "predicate": "current-mcr-review-authority",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 20, 2026",
+        "approvalStatus": "approved",
+        "selected": {
+          "name": "Master Client Requirements_09_28_2026_v78 (1).xlsx",
+          "snapshotPath": "src/migration/sources/mcr-v78.json",
+          "snapshotSha256": "a93cb29e6ed20aa05b67e3bf22bb4554baf3a58ebf5d1df7b539a5466a49471a",
+          "sha256": "70071168a401dc3b7182f3769f6631cdae5178878495315f58ee920e2b9651ce",
+          "authority": "Latest MCR supplied and confirmed by the user October 20, 2026. Review current Library Sites only; user decisions and reviewed new-template interpretations take precedence over legacy workarounds.",
+          "currency": "Confirmed current by the user, October 20, 2026."
+        },
+        "sourceReferences": [
+          "Master Client Requirements_09_28_2026_v78 (1).xlsx"
+        ],
+        "scope": [
+          "abe",
+          "ama",
+          "asce",
+          "avma",
+          "csea",
+          "nso",
+          "isitrust",
+          "waepa",
+          "waepa-gi"
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.waepa-qualifications",
+      "sourceReference": "User clarification October 20, 2026; docs/project-review/rules-coverage-plan.md",
+      "subjectTable": "fields",
+      "subjectKey": "waepa-attestation",
+      "predicate": "membership-qualification-options",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 20, 2026",
+        "approvalStatus": "approved",
+        "selected": {
+          "options": [
+            {
+              "value": "federal-active",
+              "label": "I am a civilian federal employee of the U.S. government actively at work"
+            },
+            {
+              "value": "former-federal",
+              "label": "I am a former federal employee"
+            },
+            {
+              "value": "spouse-associate",
+              "label": "I am a spouse of a WAEPA member and want to apply as an Associate member"
+            },
+            {
+              "value": "child-associate",
+              "label": "I am an Adult Child/Step-Child of a WAEPA member and want to apply as an Associate member"
+            },
+            {
+              "value": "parent-associate",
+              "label": "I am a parent/parent-in-law of a WAEPA member and want to apply as an Associate Member"
+            },
+            {
+              "value": "sibling-associate",
+              "label": "I am a sibling of a WAEPA member and want to apply as an Associate Member"
+            }
+          ],
+          "independentAdultChildLifeEntry": true,
+          "productEligibilityRemainsSeparate": true
+        },
+        "sourceReferences": [
+          "Attestation Online and PDF!C122",
+          "Main!Q379",
+          "User six-option list October 20, 2026"
+        ],
+        "destination": {
+          "table": "fields",
+          "key": "waepa-attestation",
+          "column": "definition"
+        },
+        "scope": [
+          "waepa"
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.new-template-interpretation",
+      "sourceReference": "User clarification October 20, 2026; docs/project-review/rules-coverage-plan.md",
+      "subjectTable": "configurationDefinitions",
+      "subjectKey": "ownership.shared-field-definitions",
+      "predicate": "requirement-interpretation",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 20, 2026",
+        "approvalStatus": "approved",
+        "selected": {
+          "sourceIsNotOneToOneMigration": true,
+          "reviewLegacyWorkaroundsWithUser": true,
+          "documentActualNewTemplateFunctionality": true,
+          "globalDefinitionsWithScopedAssignments": true,
+          "ruleHierarchyAndTraceabilityRequired": true
+        },
+        "sourceReferences": [
+          "User clarification October 20, 2026"
+        ],
+        "scope": [
+          "abe",
+          "ama",
+          "asce",
+          "avma",
+          "csea",
+          "nso",
+          "isitrust",
+          "waepa",
+          "waepa-gi"
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-atpe-restrictions",
+      "sourceReference": "User clarification October 20, 2026; docs/project-review/rules-coverage-plan.md",
+      "subjectTable": "configurationDefinitions",
+      "subjectKey": "ownership.shared-field-definitions",
+      "predicate": "association-residency-exception",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 20, 2026",
+        "approvalStatus": "approved",
+        "selected": {
+          "sourceAssociationKey": "mcr.association.atpe.388",
+          "associationKey": "association-of-texas-professional-educators",
+          "gNumber": "G-31139-0",
+          "excludedJurisdictions": [
+            "US-FL",
+            "US-MT",
+            "US-NV",
+            "US-VT"
+          ],
+          "historicalExcludedJurisdictions": [
+            "US-FL",
+            "US-KS",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NV",
+            "US-NH",
+            "US-TN",
+            "US-UT",
+            "US-VT"
+          ],
+          "historicalListDisposition": "superseded-by-current-ATPE-N179",
+          "separateFromGeneralList": true,
+          "requestedSiteKey": "isitrust",
+          "activationRequested": true,
+          "activation": "reviewed-seed",
+          "portfolio": "All seven ATPE products at Main!179:185"
+        },
+        "sourceReferences": [
+          "Historical Main!N278",
+          "Main!N179",
+          "Main!N288",
+          "Associations!A388:C388",
+          "User approval October 20, 2026: retain separate restrictions for ATPE and add ATPE to the current ISITRUST application"
+        ],
+        "scope": [
+          "isitrust"
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.custom-consent-deferral",
+      "sourceReference": "User clarification October 20, 2026; docs/project-review/rules-coverage-plan.md",
+      "subjectTable": "configurationDefinitions",
+      "subjectKey": "ownership.shared-field-definitions",
+      "predicate": "custom-consent-deferral",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 20, 2026",
+        "approvalStatus": "approved",
+        "selected": {
+          "disposition": "deferred-by-user",
+          "completionBlocking": false,
+          "missing": [
+            "Custom Consent source text",
+            "Applicable Site assignments"
+          ],
+          "revisitTrigger": "User supplies the missing information",
+          "preserveExistingReviewBehavior": true
+        },
+        "sourceReferences": [
+          "Legal Disclosures!A6",
+          "Legal Disclosures!B6",
+          "Legal Disclosures!D6",
+          "User approval October 20, 2026: defer as a flagged requirement; does not block task completion"
+        ],
+        "scope": []
+      }
+    },
+    {
+      "key": "business-decision.rules-review.standardized-shared-field-placement",
+      "sourceReference": "User clarification October 20, 2026: shared field placement/pages standardized across clients; only unique fields need placement decisions",
+      "subjectTable": "pages",
+      "subjectKey": "membership",
+      "predicate": "standardized-shared-field-placement",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User clarification October 20, 2026",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "existing-template",
+        "selected": {
+          "abeEmailPage": "membership",
+          "sharedPlacement": "Current new-template shared fields and pages",
+          "uniqueFields": "Define explicit placement for client-specific collection"
+        },
+        "sourceReferences": [
+          "Main!R39:R49",
+          "User clarification October 20, 2026"
+        ],
+        "interpretation": "Required ABE email stays on Membership and its answer carries through the application. Do not duplicate shared fields on legacy pages merely because the workbook names a former location. Preserve each field's substantive collection/eligibility requirement and evaluate unique client fields separately.",
+        "destinations": [
+          {
+            "table": "pageFields",
+            "key": "membership.first-name"
+          },
+          {
+            "table": "pageFields",
+            "key": "membership.last-name"
+          },
+          {
+            "table": "pageFields",
+            "key": "membership.email"
+          },
+          {
+            "table": "pageFields",
+            "key": "membership.phone"
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.qd-state-variation-document-deferral",
+      "sourceReference": "User decision October 20, 2026: flag unavailable QD variation document as nonblocking; retain current behavior",
+      "subjectTable": "questionSets",
+      "subjectKey": "mcr.health-questions",
+      "predicate": "qd-source-document-deferral",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026",
+        "sourceReconciliation": "deferred-by-user",
+        "completionBlocking": false,
+        "sourceReferences": [
+          "Health Questions!A4",
+          "Health Questions!B4"
+        ],
+        "selected": "Retain current state-specific behavior; do not infer unavailable document content",
+        "terminology": {
+          "formCode": "GMA-JI-L",
+          "meaning": "Quick Decision health questionnaire",
+          "authority": "User clarification October 21, 2026",
+          "scope": "Form identity only; no missing-full-Life-form deferral or new questionnaire routing is approved by this clarification"
+        },
+        "missingArtifact": "Jet Issue State Variations Updated Sep,2018.docx",
+        "revisitTrigger": "User provides the linked QD state variation document or a replacement authoritative source"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.entry-url-scope",
+      "sourceReference": "User decision October 20, 2026: keep AMA's separate Coverage choices; implement category and prods; defer remaining unimplemented URL behavior",
+      "subjectTable": "urlParameters",
+      "subjectKey": "prods",
+      "predicate": "entry-url-interpretation",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 20, 2026: keep AMA's separate Coverage choices; implement category and prods; defer remaining unimplemented URL behavior",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "selected": {
+          "category": "Comma-separated categories narrow the current Site portfolio; category=all resets the category restriction",
+          "prods": "Comma-separated captured G-numbers narrow products within the category filter; a prods entry requires category. Unknown/incompatible IDs produce no available products, never a broader fallback",
+          "featured_prod": "An available requested product and its category precede configured presentation order; preserve the remaining order and each saved application's own context. It never enables unavailable products",
+          "amaPremiumStyle": "Separate Step Rated and Level Rated Coverage cards; do not add the duplicate Membership selector",
+          "persistence": "Site-scoped context persists across routes and is captured/restored with each application. Opening another campaign does not overwrite saved answers. Unavailable previous selections require explicit removal"
+        },
+        "deferredOtherUrlBehavior": {
+          "completionBlocking": false,
+          "status": "deferred-by-user",
+          "parameterNames": [
+            "form",
+            "apply",
+            "applicant",
+            "categories",
+            "dprods",
+            "preselect (TBD)",
+            "qt",
+            "pmt",
+            "amt",
+            "mrate",
+            "association",
+            "campaign",
+            "ctg",
+            "nc",
+            "URLClickedFrom",
+            "app"
+          ],
+          "scope": "Unimplemented behavior only; existing Site/Association navigation, ordering and other working behavior remain intact",
+          "revisitTrigger": "Separate URL-parameter implementation work"
+        },
+        "sourceReferences": [
+          "Attestation Online and PDF!C3",
+          "URLs",
+          "src/content/docs/urlParameters.ts",
+          "User decision October 20, 2026"
+        ],
+        "implementationReferences": [
+          "src/config/client/coverageCategoryScope.ts",
+          "src/config/client/coverageProductScope.ts",
+          "src/config/client/getActiveClientCoverages.ts",
+          "src/app/ApplicationFormContext.tsx"
+        ],
+        "verificationReferences": [
+          "src/config/client/coverageProductScope.test.ts",
+          "src/app/ApplicationFormContext.entryScope.test.tsx"
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.ny-life-replacement-notice",
+      "sourceReference": "User decision October 20, 2026; Legal Disclosures!A14:D14: Profile Other Coverage, NY Life replacement Yes only",
+      "subjectTable": "pages",
+      "subjectKey": "profile",
+      "predicate": "ny-life-replacement-notice",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 20, 2026; Legal Disclosures!A14:D14: Profile Other Coverage, NY Life replacement Yes only",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "Legal Disclosures!A14",
+          "Legal Disclosures!B14",
+          "Legal Disclosures!C14",
+          "Legal Disclosures!D14"
+        ],
+        "selected": "Show the 12-point bold source notice within each active adult's Profile Other Coverage section only for NY, selected positive Life coverage, other-Life Yes and replacement Yes. Hidden or stale answers do not activate it. ABE Review is unchanged.",
+        "owners": [
+          {
+            "table": "configurationValues",
+            "key": "global:shared.profile.lifeReplacementNotice",
+            "column": "value",
+            "reviewedValue": {
+              "jurisdictions": [
+                "NY"
+              ],
+              "text": "It may not be in your best interest to replace existing life insurance policies or annuity contracts in connection with the purchase of a new life insurance policy, whether issued by the same or different insurance company. A replacement will occur if, as part of your purchase of a new life insurance policy, existing coverage has been, or is likely to be, lapsed, surrendered, forfeited, assigned, terminated, changed or modified into paid-up insurance or other forms of benefits, loaned against or withdrawn from, reduced in value, by use of cash values or other policy values, changed in the length of time or in the amount of insurance that would continue or continued with a stoppage or reduction in the amount of premium paid. Prior to completing a replacement transaction, you may want to contact the insurance company or agent who sold you the life insurance or annuity contract that will be replaced to help you decide whether the replacement is in your best interest.",
+              "fontSizePt": 12,
+              "bold": true
+            }
+          }
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "global:shared.profile.lifeReplacementNotice",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.combined-source-supplemental-di",
+      "sourceReference": "User decision October 21, 2026; Health Questions!A101:B104; SUP DI Health questions!A1:A4: source supplemental DI for WAEPA/NSO QD Life + FUW Disability",
+      "subjectTable": "pages",
+      "subjectKey": "health-di",
+      "predicate": "combined-source-supplemental-di",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 21, 2026; Health Questions!A101:B104; SUP DI Health questions!A1:A4: source supplemental DI for WAEPA/NSO QD Life + FUW Disability",
+        "approvalStatus": "approved",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "sourceReferences": [
+          "Health Questions!A101:B104",
+          "SUP DI Health questions!A1:A4"
+        ],
+        "selected": [
+          {
+            "siteKey": "waepa",
+            "key": "waepa.combined.supplemental-di-questionnaires",
+            "policy": {
+              "version": 1,
+              "applicability": "site",
+              "associationKeys": [],
+              "pageId": "health-di",
+              "whenProcessing": "qd-life-with-fuw-disability",
+              "variants": [
+                {
+                  "key": "combined-supplemental-di",
+                  "when": {
+                    "any": [
+                      "di-short-term"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "key": "health-source-supp-di-contemplated-treatment",
+                      "questionFieldKey": "health-source-supp-di-contemplated-treatment",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-treatment",
+                        "health-source-detail-condition",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B101"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-current-treatment",
+                      "questionFieldKey": "health-source-supp-di-current-treatment",
+                      "fieldKeys": [
+                        "health-source-supp-di-detail-medication-treatment",
+                        "health-source-detail-dosage",
+                        "health-source-detail-frequency",
+                        "health-source-detail-reason-for-use",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B101"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-1",
+                      "questionFieldKey": "health-source-supp-di-condition-1",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-2",
+                      "questionFieldKey": "health-source-supp-di-condition-2",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-3",
+                      "questionFieldKey": "health-source-supp-di-condition-3",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-4",
+                      "questionFieldKey": "health-source-supp-di-condition-4",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-drugs",
+                      "questionFieldKey": "health-source-supp-di-drugs",
+                      "fieldKeys": [
+                        "health-source-supp-di-detail-last-use",
+                        "health-source-detail-frequency",
+                        "health-source-detail-drug",
+                        "health-source-detail-drug-details"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B103"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-benefits",
+                      "questionFieldKey": "health-source-supp-di-benefits",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "repeated": false,
+                      "sourceReferences": [
+                        "Health Questions!B104"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "siteKey": "nso",
+            "key": "nso.combined.supplemental-di-questionnaires",
+            "policy": {
+              "version": 1,
+              "applicability": "site",
+              "associationKeys": [],
+              "pageId": "health-di",
+              "whenProcessing": "qd-life-with-fuw-disability",
+              "variants": [
+                {
+                  "key": "combined-supplemental-di",
+                  "when": {
+                    "any": [
+                      "di-ltd"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "key": "health-source-supp-di-contemplated-treatment",
+                      "questionFieldKey": "health-source-supp-di-contemplated-treatment",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-treatment",
+                        "health-source-detail-condition",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B101"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-current-treatment",
+                      "questionFieldKey": "health-source-supp-di-current-treatment",
+                      "fieldKeys": [
+                        "health-source-supp-di-detail-medication-treatment",
+                        "health-source-detail-dosage",
+                        "health-source-detail-frequency",
+                        "health-source-detail-reason-for-use",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B101"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-1",
+                      "questionFieldKey": "health-source-supp-di-condition-1",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-2",
+                      "questionFieldKey": "health-source-supp-di-condition-2",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-3",
+                      "questionFieldKey": "health-source-supp-di-condition-3",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-4",
+                      "questionFieldKey": "health-source-supp-di-condition-4",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-drugs",
+                      "questionFieldKey": "health-source-supp-di-drugs",
+                      "fieldKeys": [
+                        "health-source-supp-di-detail-last-use",
+                        "health-source-detail-frequency",
+                        "health-source-detail-drug",
+                        "health-source-detail-drug-details"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B103"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-benefits",
+                      "questionFieldKey": "health-source-supp-di-benefits",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "repeated": false,
+                      "sourceReferences": [
+                        "Health Questions!B104"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "fields": [
+          {
+            "key": "health-source-supp-di-contemplated-treatment",
+            "definition": {
+              "id": "health-source-supp-di-contemplated-treatment",
+              "label": "Do you contemplate any medical or surgical treatment?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-detail-month",
+            "definition": {
+              "id": "health-source-detail-month",
+              "label": "Date (MM/YYYY)",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "format": "month-year"
+            }
+          },
+          {
+            "key": "health-source-detail-treatment",
+            "definition": {
+              "id": "health-source-detail-treatment",
+              "label": "Treatment",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-condition",
+            "definition": {
+              "id": "health-source-detail-condition",
+              "label": "Condition",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard"
+            }
+          },
+          {
+            "key": "health-source-detail-physician-hospital",
+            "definition": {
+              "id": "health-source-detail-physician-hospital",
+              "label": "Name and address of physician and hospital",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-supp-di-current-treatment",
+            "definition": {
+              "id": "health-source-supp-di-current-treatment",
+              "label": "Are you receiving any treatment or taking any medication at the present time?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-supp-di-detail-medication-treatment",
+            "definition": {
+              "id": "health-source-supp-di-detail-medication-treatment",
+              "label": "Medication/Treatment",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-dosage",
+            "definition": {
+              "id": "health-source-detail-dosage",
+              "label": "Dosage",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-frequency",
+            "definition": {
+              "id": "health-source-detail-frequency",
+              "label": "Frequency",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-reason-for-use",
+            "definition": {
+              "id": "health-source-detail-reason-for-use",
+              "label": "Reason for use of medication",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard"
+            }
+          },
+          {
+            "key": "health-source-supp-di-condition-1",
+            "definition": {
+              "id": "health-source-supp-di-condition-1",
+              "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for abnormal urine, venereal disease, or any disease/disorder of the kidneys, bladder, prostate, breast or reproductive organs?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-detail-onset",
+            "definition": {
+              "id": "health-source-detail-onset",
+              "label": "Date of onset (MM/YYYY)",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "format": "month-year"
+            }
+          },
+          {
+            "key": "health-source-detail-illness",
+            "definition": {
+              "id": "health-source-detail-illness",
+              "label": "Illness or injury",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-symptoms",
+            "definition": {
+              "id": "health-source-detail-symptoms",
+              "label": "Symptoms",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-last-treatment",
+            "definition": {
+              "id": "health-source-detail-last-treatment",
+              "label": "Last date of treatment (MM/YYYY)",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "format": "month-year"
+            }
+          },
+          {
+            "key": "health-source-supp-di-detail-episodes",
+            "definition": {
+              "id": "health-source-supp-di-detail-episodes",
+              "label": "Number of episodes",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-treatment-results",
+            "definition": {
+              "id": "health-source-detail-treatment-results",
+              "label": "Treatment and results",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-supp-di-condition-2",
+            "definition": {
+              "id": "health-source-supp-di-condition-2",
+              "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for ulcer, jaundice, chronic diarrhea, gallbladder or liver disease/disorder, or any other disease/disorder of the stomach, intestines, rectum, colon, or digestive system?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-supp-di-condition-3",
+            "definition": {
+              "id": "health-source-supp-di-condition-3",
+              "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for rheumatic/arthritic disease, fibrositis, ruptured disc, back or neck pain, knee problems, whiplash, amputation or any other disease/disorder, injury or deformity of the spine, joints, bones or muscles?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-supp-di-condition-4",
+            "definition": {
+              "id": "health-source-supp-di-condition-4",
+              "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for abnormal blood pressure, chest pain, phlebitis, or any other disease/disorder of the heart or blood vessels?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-supp-di-drugs",
+            "definition": {
+              "id": "health-source-supp-di-drugs",
+              "label": "During the past five years have you ever used marijuana, hashish, cocaine, narcotics, hallucinogens or any other drugs not prescribed by a physician or obtained over the counter?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-supp-di-detail-last-use",
+            "definition": {
+              "id": "health-source-supp-di-detail-last-use",
+              "label": "Date of last use",
+              "inputType": "date",
+              "required": true,
+              "labelVariant": "standard"
+            }
+          },
+          {
+            "key": "health-source-detail-drug",
+            "definition": {
+              "id": "health-source-detail-drug",
+              "label": "Drug",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-drug-details",
+            "definition": {
+              "id": "health-source-detail-drug-details",
+              "label": "Details",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-supp-di-benefits",
+            "definition": {
+              "id": "health-source-supp-di-benefits",
+              "label": "Have you ever received or claimed benefits or a pension for sickness, injury or impairment or are you satisfying an elimination period?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-detail-details",
+            "definition": {
+              "id": "health-source-detail-details",
+              "label": "Details",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 500,
+              "multiline": true,
+              "minRows": 2
+            }
+          }
+        ],
+        "interpretation": "For each adult on WAEPA or NSO, require the source supplemental DI questions on Health DI only when that adult has QD Life plus FUW Disability. Use native processing, independent answers and complete conditional detail records. Replace the generic DI questions for that combined applicant; Life questions keep their own approved scope. DI-only retains its existing provisional questionnaire. Unknown combined processing fails closed. PDF splitting and output remain deferred.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa.combined.supplemental-di-questionnaires",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.combined.supplemental-di-questionnaires",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.coverage-hi-ci-notice-deferral",
+      "sourceReference": "User decision October 21, 2026: flag missing Coverage HI/CI notice copy and Site/product assignments as nonblocking",
+      "subjectTable": "pages",
+      "subjectKey": "coverage",
+      "predicate": "coverage-notice-deferral",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 21, 2026: flag missing Coverage HI/CI notice copy and Site/product assignments as nonblocking",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "deferred-by-user",
+        "completionBlocking": false,
+        "sourceReferences": [
+          "Legal Disclosures!A16",
+          "Legal Disclosures!B16",
+          "Legal Disclosures!C16",
+          "Legal Disclosures!D16"
+        ],
+        "selected": "Retain current Coverage and separately adopted source-backed Review attestation. Flag the missing Coverage HI/CI notice wording and its applicable Site/product assignments; source specifies 14-point display but supplies no copy.",
+        "revisitTrigger": "User provides approved notice wording and applicable Site/product assignments",
+        "preserved": "Current Review attestation and ABE accepted Review"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.qd-disability-authorization",
+      "sourceReference": "User decision October 20, 2026; Read & Sign!B52:C52: QD DI and QD Life + DI authorization, actual health-question guard, MN/VA priority and ABE preserved",
+      "subjectTable": "pages",
+      "subjectKey": "review",
+      "predicate": "qd-disability-authorization",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 20, 2026; Read & Sign!B52:C52: QD DI and QD Life + DI authorization, actual health-question guard, MN/VA priority and ABE preserved",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "Read & Sign!B52",
+          "Read & Sign!C52"
+        ],
+        "selected": [
+          {
+            "siteKey": "ama",
+            "key": "ama.review-policy",
+            "processingVariants": [
+              {
+                "when": "qd-disability-or-qd-life-with-disability",
+                "text": "AUTHORIZATION:  I authorize physicians, practitioners, hospitals, clinics or medically related facilities, pharmacies, pharmacy benefit managers, laboratories, insurance companies, MIB, LLC (“MIB”), medical information retrieval services, electronic health record companies or health care information technology companies to  release to New York Life Insurance Company or New York Life Insurance and Annuity Corporation (collectively “New York Life”), its reinsurers, or the plan administrator at New York Life’s expense, whether in electronic or paper form, information they may have about my physical or mental health, my prescription drug history, diagnostic testing  and copies of my drug and alcohol records, including my records relating to substance abuse education, prevention, training, treatment, rehabilitation or research. This also may include information on the diagnosis, treatment, and testing results related to HIV, AIDS, and sexually transmitted diseases, unless otherwise restricted by state law. Mental health professionals may provide their records, excluding psychotherapy notes, of my diagnosis, functional status, treatment plan, symptoms, prognosis, progress to date, medication prescription and monitoring, and clinical test results for the purpose of evaluating my application for insurance. This includes protected health information and any health information I have previously requested be withheld from further disclosure, and including my history, their findings, diagnoses and treatment.\n\nMIB, other insurance companies, any employers, financial institutions, and consumer reporting agencies may provide to New York Life at New York Life’s expense data about: my driving record; my financial information; any criminal activity; hazardous sport or aviation activity; use of alcohol or drugs; any claim of eligibility for disability income benefits; other applications for insurance; and other policies of insurance. New York Life may obtain an investigative consumer report about me. \n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original.  My authorized agent or representative, or I may request a copy of this AUTHORIZATION. This AUTHORIZATION may be used for a period of 24 months from the date signed, unless sooner revoked as stated in the Important Notice.  The AUTHORIZATION may be revoked at any time by sending written notice to New York Life. My revocation will not be effective to the extent that New York Life or any other person already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life has a legal right to contest a claim under an insurance certificate or the certificate itself.\n\nI understand and agree that:\n•\tNew York Life may use the information obtained by this AUTHORIZATION to determine my eligibility for insurance, to evaluate a claim for benefits, to contest coverage, or for reinsurance or other insurance purposes, including development of new products and services.\n•\tTo obtain the data described above, New York Life may give my personal information to the above persons or organizations. \n•\tNew York Life may give data collected about me to: its subsidiaries; affiliates; parent company; agents and their staffs; organizations that perform business functions for it; reinsurers, and others as permitted or required by law. \n•\tThe medical information New York Life obtains through this AUTHORIZATION may no longer be subject to federal laws and regulations that apply to an individual’s protected health information (the Health Insurance Portability and Accountability Act (HIPAA) Privacy Rule). The information New York Life obtains through this AUTHORIZATION may become subject to further disclosure.\n•\tAuthorizing the disclosure of this health information is voluntary. \n•\tI can refuse to sign this AUTHORIZATION. However, failure to execute this AUTHORIZATION may result in New York Life being unable to collect information relating to me and result in denial of my application for insurance.",
+                "sourceReferences": [
+                  "Read & Sign!B52",
+                  "Read & Sign!C52"
+                ]
+              }
+            ]
+          },
+          {
+            "siteKey": "asce",
+            "key": "asce.review-policy",
+            "processingVariants": [
+              {
+                "when": "qd-disability-or-qd-life-with-disability",
+                "text": "AUTHORIZATION:  I authorize physicians, practitioners, hospitals, clinics or medically related facilities, pharmacies, pharmacy benefit managers, laboratories, insurance companies, MIB, LLC (“MIB”), medical information retrieval services, electronic health record companies or health care information technology companies to  release to New York Life Insurance Company or New York Life Insurance and Annuity Corporation (collectively “New York Life”), its reinsurers, or the plan administrator at New York Life’s expense, whether in electronic or paper form, information they may have about my physical or mental health, my prescription drug history, diagnostic testing  and copies of my drug and alcohol records, including my records relating to substance abuse education, prevention, training, treatment, rehabilitation or research. This also may include information on the diagnosis, treatment, and testing results related to HIV, AIDS, and sexually transmitted diseases, unless otherwise restricted by state law. Mental health professionals may provide their records, excluding psychotherapy notes, of my diagnosis, functional status, treatment plan, symptoms, prognosis, progress to date, medication prescription and monitoring, and clinical test results for the purpose of evaluating my application for insurance. This includes protected health information and any health information I have previously requested be withheld from further disclosure, and including my history, their findings, diagnoses and treatment.\n\nMIB, other insurance companies, any employers, financial institutions, and consumer reporting agencies may provide to New York Life at New York Life’s expense data about: my driving record; my financial information; any criminal activity; hazardous sport or aviation activity; use of alcohol or drugs; any claim of eligibility for disability income benefits; other applications for insurance; and other policies of insurance. New York Life may obtain an investigative consumer report about me. \n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original.  My authorized agent or representative, or I may request a copy of this AUTHORIZATION. This AUTHORIZATION may be used for a period of 24 months from the date signed, unless sooner revoked as stated in the Important Notice.  The AUTHORIZATION may be revoked at any time by sending written notice to New York Life. My revocation will not be effective to the extent that New York Life or any other person already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life has a legal right to contest a claim under an insurance certificate or the certificate itself.\n\nI understand and agree that:\n•\tNew York Life may use the information obtained by this AUTHORIZATION to determine my eligibility for insurance, to evaluate a claim for benefits, to contest coverage, or for reinsurance or other insurance purposes, including development of new products and services.\n•\tTo obtain the data described above, New York Life may give my personal information to the above persons or organizations. \n•\tNew York Life may give data collected about me to: its subsidiaries; affiliates; parent company; agents and their staffs; organizations that perform business functions for it; reinsurers, and others as permitted or required by law. \n•\tThe medical information New York Life obtains through this AUTHORIZATION may no longer be subject to federal laws and regulations that apply to an individual’s protected health information (the Health Insurance Portability and Accountability Act (HIPAA) Privacy Rule). The information New York Life obtains through this AUTHORIZATION may become subject to further disclosure.\n•\tAuthorizing the disclosure of this health information is voluntary. \n•\tI can refuse to sign this AUTHORIZATION. However, failure to execute this AUTHORIZATION may result in New York Life being unable to collect information relating to me and result in denial of my application for insurance.",
+                "sourceReferences": [
+                  "Read & Sign!B52",
+                  "Read & Sign!C52"
+                ]
+              }
+            ]
+          },
+          {
+            "siteKey": "avmalifetrust",
+            "key": "avmalifetrust.review-policy",
+            "processingVariants": [
+              {
+                "when": "qd-disability-or-qd-life-with-disability",
+                "text": "AUTHORIZATION:  I authorize physicians, practitioners, hospitals, clinics or medically related facilities, pharmacies, pharmacy benefit managers, laboratories, insurance companies, MIB, LLC (“MIB”), medical information retrieval services, electronic health record companies or health care information technology companies to  release to New York Life Insurance Company or New York Life Insurance and Annuity Corporation (collectively “New York Life”), its reinsurers, or the plan administrator at New York Life’s expense, whether in electronic or paper form, information they may have about my physical or mental health, my prescription drug history, diagnostic testing  and copies of my drug and alcohol records, including my records relating to substance abuse education, prevention, training, treatment, rehabilitation or research. This also may include information on the diagnosis, treatment, and testing results related to HIV, AIDS, and sexually transmitted diseases, unless otherwise restricted by state law. Mental health professionals may provide their records, excluding psychotherapy notes, of my diagnosis, functional status, treatment plan, symptoms, prognosis, progress to date, medication prescription and monitoring, and clinical test results for the purpose of evaluating my application for insurance. This includes protected health information and any health information I have previously requested be withheld from further disclosure, and including my history, their findings, diagnoses and treatment.\n\nMIB, other insurance companies, any employers, financial institutions, and consumer reporting agencies may provide to New York Life at New York Life’s expense data about: my driving record; my financial information; any criminal activity; hazardous sport or aviation activity; use of alcohol or drugs; any claim of eligibility for disability income benefits; other applications for insurance; and other policies of insurance. New York Life may obtain an investigative consumer report about me. \n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original.  My authorized agent or representative, or I may request a copy of this AUTHORIZATION. This AUTHORIZATION may be used for a period of 24 months from the date signed, unless sooner revoked as stated in the Important Notice.  The AUTHORIZATION may be revoked at any time by sending written notice to New York Life. My revocation will not be effective to the extent that New York Life or any other person already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life has a legal right to contest a claim under an insurance certificate or the certificate itself.\n\nI understand and agree that:\n•\tNew York Life may use the information obtained by this AUTHORIZATION to determine my eligibility for insurance, to evaluate a claim for benefits, to contest coverage, or for reinsurance or other insurance purposes, including development of new products and services.\n•\tTo obtain the data described above, New York Life may give my personal information to the above persons or organizations. \n•\tNew York Life may give data collected about me to: its subsidiaries; affiliates; parent company; agents and their staffs; organizations that perform business functions for it; reinsurers, and others as permitted or required by law. \n•\tThe medical information New York Life obtains through this AUTHORIZATION may no longer be subject to federal laws and regulations that apply to an individual’s protected health information (the Health Insurance Portability and Accountability Act (HIPAA) Privacy Rule). The information New York Life obtains through this AUTHORIZATION may become subject to further disclosure.\n•\tAuthorizing the disclosure of this health information is voluntary. \n•\tI can refuse to sign this AUTHORIZATION. However, failure to execute this AUTHORIZATION may result in New York Life being unable to collect information relating to me and result in denial of my application for insurance.",
+                "sourceReferences": [
+                  "Read & Sign!B52",
+                  "Read & Sign!C52"
+                ]
+              }
+            ]
+          },
+          {
+            "siteKey": "csea",
+            "key": "csea.review-policy",
+            "processingVariants": [
+              {
+                "when": "qd-disability-or-qd-life-with-disability",
+                "text": "AUTHORIZATION:  I authorize physicians, practitioners, hospitals, clinics or medically related facilities, pharmacies, pharmacy benefit managers, laboratories, insurance companies, MIB, LLC (“MIB”), medical information retrieval services, electronic health record companies or health care information technology companies to  release to New York Life Insurance Company or New York Life Insurance and Annuity Corporation (collectively “New York Life”), its reinsurers, or the plan administrator at New York Life’s expense, whether in electronic or paper form, information they may have about my physical or mental health, my prescription drug history, diagnostic testing  and copies of my drug and alcohol records, including my records relating to substance abuse education, prevention, training, treatment, rehabilitation or research. This also may include information on the diagnosis, treatment, and testing results related to HIV, AIDS, and sexually transmitted diseases, unless otherwise restricted by state law. Mental health professionals may provide their records, excluding psychotherapy notes, of my diagnosis, functional status, treatment plan, symptoms, prognosis, progress to date, medication prescription and monitoring, and clinical test results for the purpose of evaluating my application for insurance. This includes protected health information and any health information I have previously requested be withheld from further disclosure, and including my history, their findings, diagnoses and treatment.\n\nMIB, other insurance companies, any employers, financial institutions, and consumer reporting agencies may provide to New York Life at New York Life’s expense data about: my driving record; my financial information; any criminal activity; hazardous sport or aviation activity; use of alcohol or drugs; any claim of eligibility for disability income benefits; other applications for insurance; and other policies of insurance. New York Life may obtain an investigative consumer report about me. \n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original.  My authorized agent or representative, or I may request a copy of this AUTHORIZATION. This AUTHORIZATION may be used for a period of 24 months from the date signed, unless sooner revoked as stated in the Important Notice.  The AUTHORIZATION may be revoked at any time by sending written notice to New York Life. My revocation will not be effective to the extent that New York Life or any other person already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life has a legal right to contest a claim under an insurance certificate or the certificate itself.\n\nI understand and agree that:\n•\tNew York Life may use the information obtained by this AUTHORIZATION to determine my eligibility for insurance, to evaluate a claim for benefits, to contest coverage, or for reinsurance or other insurance purposes, including development of new products and services.\n•\tTo obtain the data described above, New York Life may give my personal information to the above persons or organizations. \n•\tNew York Life may give data collected about me to: its subsidiaries; affiliates; parent company; agents and their staffs; organizations that perform business functions for it; reinsurers, and others as permitted or required by law. \n•\tThe medical information New York Life obtains through this AUTHORIZATION may no longer be subject to federal laws and regulations that apply to an individual’s protected health information (the Health Insurance Portability and Accountability Act (HIPAA) Privacy Rule). The information New York Life obtains through this AUTHORIZATION may become subject to further disclosure.\n•\tAuthorizing the disclosure of this health information is voluntary. \n•\tI can refuse to sign this AUTHORIZATION. However, failure to execute this AUTHORIZATION may result in New York Life being unable to collect information relating to me and result in denial of my application for insurance.",
+                "sourceReferences": [
+                  "Read & Sign!B52",
+                  "Read & Sign!C52"
+                ]
+              }
+            ]
+          },
+          {
+            "siteKey": "nso",
+            "key": "nso.review-policy",
+            "processingVariants": [
+              {
+                "when": "qd-disability-or-qd-life-with-disability",
+                "text": "AUTHORIZATION:  I authorize physicians, practitioners, hospitals, clinics or medically related facilities, pharmacies, pharmacy benefit managers, laboratories, insurance companies, MIB, LLC (“MIB”), medical information retrieval services, electronic health record companies or health care information technology companies to  release to New York Life Insurance Company or New York Life Insurance and Annuity Corporation (collectively “New York Life”), its reinsurers, or the plan administrator at New York Life’s expense, whether in electronic or paper form, information they may have about my physical or mental health, my prescription drug history, diagnostic testing  and copies of my drug and alcohol records, including my records relating to substance abuse education, prevention, training, treatment, rehabilitation or research. This also may include information on the diagnosis, treatment, and testing results related to HIV, AIDS, and sexually transmitted diseases, unless otherwise restricted by state law. Mental health professionals may provide their records, excluding psychotherapy notes, of my diagnosis, functional status, treatment plan, symptoms, prognosis, progress to date, medication prescription and monitoring, and clinical test results for the purpose of evaluating my application for insurance. This includes protected health information and any health information I have previously requested be withheld from further disclosure, and including my history, their findings, diagnoses and treatment.\n\nMIB, other insurance companies, any employers, financial institutions, and consumer reporting agencies may provide to New York Life at New York Life’s expense data about: my driving record; my financial information; any criminal activity; hazardous sport or aviation activity; use of alcohol or drugs; any claim of eligibility for disability income benefits; other applications for insurance; and other policies of insurance. New York Life may obtain an investigative consumer report about me. \n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original.  My authorized agent or representative, or I may request a copy of this AUTHORIZATION. This AUTHORIZATION may be used for a period of 24 months from the date signed, unless sooner revoked as stated in the Important Notice.  The AUTHORIZATION may be revoked at any time by sending written notice to New York Life. My revocation will not be effective to the extent that New York Life or any other person already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life has a legal right to contest a claim under an insurance certificate or the certificate itself.\n\nI understand and agree that:\n•\tNew York Life may use the information obtained by this AUTHORIZATION to determine my eligibility for insurance, to evaluate a claim for benefits, to contest coverage, or for reinsurance or other insurance purposes, including development of new products and services.\n•\tTo obtain the data described above, New York Life may give my personal information to the above persons or organizations. \n•\tNew York Life may give data collected about me to: its subsidiaries; affiliates; parent company; agents and their staffs; organizations that perform business functions for it; reinsurers, and others as permitted or required by law. \n•\tThe medical information New York Life obtains through this AUTHORIZATION may no longer be subject to federal laws and regulations that apply to an individual’s protected health information (the Health Insurance Portability and Accountability Act (HIPAA) Privacy Rule). The information New York Life obtains through this AUTHORIZATION may become subject to further disclosure.\n•\tAuthorizing the disclosure of this health information is voluntary. \n•\tI can refuse to sign this AUTHORIZATION. However, failure to execute this AUTHORIZATION may result in New York Life being unable to collect information relating to me and result in denial of my application for insurance.",
+                "sourceReferences": [
+                  "Read & Sign!B52",
+                  "Read & Sign!C52"
+                ]
+              }
+            ]
+          },
+          {
+            "siteKey": "isitrust",
+            "key": "isitrust.review-policy",
+            "processingVariants": [
+              {
+                "when": "qd-disability-or-qd-life-with-disability",
+                "text": "AUTHORIZATION:  I authorize physicians, practitioners, hospitals, clinics or medically related facilities, pharmacies, pharmacy benefit managers, laboratories, insurance companies, MIB, LLC (“MIB”), medical information retrieval services, electronic health record companies or health care information technology companies to  release to New York Life Insurance Company or New York Life Insurance and Annuity Corporation (collectively “New York Life”), its reinsurers, or the plan administrator at New York Life’s expense, whether in electronic or paper form, information they may have about my physical or mental health, my prescription drug history, diagnostic testing  and copies of my drug and alcohol records, including my records relating to substance abuse education, prevention, training, treatment, rehabilitation or research. This also may include information on the diagnosis, treatment, and testing results related to HIV, AIDS, and sexually transmitted diseases, unless otherwise restricted by state law. Mental health professionals may provide their records, excluding psychotherapy notes, of my diagnosis, functional status, treatment plan, symptoms, prognosis, progress to date, medication prescription and monitoring, and clinical test results for the purpose of evaluating my application for insurance. This includes protected health information and any health information I have previously requested be withheld from further disclosure, and including my history, their findings, diagnoses and treatment.\n\nMIB, other insurance companies, any employers, financial institutions, and consumer reporting agencies may provide to New York Life at New York Life’s expense data about: my driving record; my financial information; any criminal activity; hazardous sport or aviation activity; use of alcohol or drugs; any claim of eligibility for disability income benefits; other applications for insurance; and other policies of insurance. New York Life may obtain an investigative consumer report about me. \n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original.  My authorized agent or representative, or I may request a copy of this AUTHORIZATION. This AUTHORIZATION may be used for a period of 24 months from the date signed, unless sooner revoked as stated in the Important Notice.  The AUTHORIZATION may be revoked at any time by sending written notice to New York Life. My revocation will not be effective to the extent that New York Life or any other person already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life has a legal right to contest a claim under an insurance certificate or the certificate itself.\n\nI understand and agree that:\n•\tNew York Life may use the information obtained by this AUTHORIZATION to determine my eligibility for insurance, to evaluate a claim for benefits, to contest coverage, or for reinsurance or other insurance purposes, including development of new products and services.\n•\tTo obtain the data described above, New York Life may give my personal information to the above persons or organizations. \n•\tNew York Life may give data collected about me to: its subsidiaries; affiliates; parent company; agents and their staffs; organizations that perform business functions for it; reinsurers, and others as permitted or required by law. \n•\tThe medical information New York Life obtains through this AUTHORIZATION may no longer be subject to federal laws and regulations that apply to an individual’s protected health information (the Health Insurance Portability and Accountability Act (HIPAA) Privacy Rule). The information New York Life obtains through this AUTHORIZATION may become subject to further disclosure.\n•\tAuthorizing the disclosure of this health information is voluntary. \n•\tI can refuse to sign this AUTHORIZATION. However, failure to execute this AUTHORIZATION may result in New York Life being unable to collect information relating to me and result in denial of my application for insurance.",
+                "sourceReferences": [
+                  "Read & Sign!B52",
+                  "Read & Sign!C52"
+                ]
+              }
+            ]
+          },
+          {
+            "siteKey": "waepa",
+            "key": "waepa.review-policy",
+            "processingVariants": [
+              {
+                "when": "qd-disability-or-qd-life-with-disability",
+                "text": "AUTHORIZATION:  I authorize physicians, practitioners, hospitals, clinics or medically related facilities, pharmacies, pharmacy benefit managers, laboratories, insurance companies, MIB, LLC (“MIB”), medical information retrieval services, electronic health record companies or health care information technology companies to  release to New York Life Insurance Company or New York Life Insurance and Annuity Corporation (collectively “New York Life”), its reinsurers, or the plan administrator at New York Life’s expense, whether in electronic or paper form, information they may have about my physical or mental health, my prescription drug history, diagnostic testing  and copies of my drug and alcohol records, including my records relating to substance abuse education, prevention, training, treatment, rehabilitation or research. This also may include information on the diagnosis, treatment, and testing results related to HIV, AIDS, and sexually transmitted diseases, unless otherwise restricted by state law. Mental health professionals may provide their records, excluding psychotherapy notes, of my diagnosis, functional status, treatment plan, symptoms, prognosis, progress to date, medication prescription and monitoring, and clinical test results for the purpose of evaluating my application for insurance. This includes protected health information and any health information I have previously requested be withheld from further disclosure, and including my history, their findings, diagnoses and treatment.\n\nMIB, other insurance companies, any employers, financial institutions, and consumer reporting agencies may provide to New York Life at New York Life’s expense data about: my driving record; my financial information; any criminal activity; hazardous sport or aviation activity; use of alcohol or drugs; any claim of eligibility for disability income benefits; other applications for insurance; and other policies of insurance. New York Life may obtain an investigative consumer report about me. \n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original.  My authorized agent or representative, or I may request a copy of this AUTHORIZATION. This AUTHORIZATION may be used for a period of 24 months from the date signed, unless sooner revoked as stated in the Important Notice.  The AUTHORIZATION may be revoked at any time by sending written notice to New York Life. My revocation will not be effective to the extent that New York Life or any other person already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life has a legal right to contest a claim under an insurance certificate or the certificate itself.\n\nI understand and agree that:\n•\tNew York Life may use the information obtained by this AUTHORIZATION to determine my eligibility for insurance, to evaluate a claim for benefits, to contest coverage, or for reinsurance or other insurance purposes, including development of new products and services.\n•\tTo obtain the data described above, New York Life may give my personal information to the above persons or organizations. \n•\tNew York Life may give data collected about me to: its subsidiaries; affiliates; parent company; agents and their staffs; organizations that perform business functions for it; reinsurers, and others as permitted or required by law. \n•\tThe medical information New York Life obtains through this AUTHORIZATION may no longer be subject to federal laws and regulations that apply to an individual’s protected health information (the Health Insurance Portability and Accountability Act (HIPAA) Privacy Rule). The information New York Life obtains through this AUTHORIZATION may become subject to further disclosure.\n•\tAuthorizing the disclosure of this health information is voluntary. \n•\tI can refuse to sign this AUTHORIZATION. However, failure to execute this AUTHORIZATION may result in New York Life being unable to collect information relating to me and result in denial of my application for insurance.",
+                "sourceReferences": [
+                  "Read & Sign!B52",
+                  "Read & Sign!C52"
+                ]
+              }
+            ]
+          }
+        ],
+        "interpretation": "When health questions actually participate, use C52 if an adult DI request processes as QD, or an adult QD Life request is combined with DI. Existing jurisdiction variants take priority. QD-only no-health requests do not acquire an authorization. Preserve ABE and consent wording.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "ama.review-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "asce.review-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.review-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "csea.review-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.review-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.review-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "waepa.review-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.gi-certification-and-csea-payroll",
+      "sourceReference": "User decision October 21, 2026; Read & Sign!B24:C24/B122:C122: WAEPA GI certification and current CSEA DI payroll authorization",
+      "subjectTable": "pages",
+      "subjectKey": "review",
+      "predicate": "gi-certification-and-csea-payroll",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 21, 2026; Read & Sign!B24:C24/B122:C122: WAEPA GI certification and current CSEA DI payroll authorization",
+        "approvalStatus": "approved",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "selected": [
+          {
+            "siteKey": "waepa-gi",
+            "key": "waepa-gi.review-policy",
+            "block": {
+              "key": "guaranteed-issue-certification",
+              "title": "Guaranteed issue certification",
+              "paragraphs": [
+                "I certify that I meet the following criteria:\n- Cannot exceed $100k in guaranteed issue coverage\n- Under age 40\n- Never been declined or withdrawn a WAEPA application\n\n-Offer not available to anyone whose most recent application or increase was a guaranteed issue offer (member must have undergone medical underwriting on most recent increase or their initial application).                                                                                                      ﾠ                                                                                                                                                                                                                                                                          I request the group insurance shown above. I am under age 40 and to the best of my knowledge and belief: (a) I am eligible for such insurance; and (b) the statements I have made are true and complete.\n                                                                                                                                                                                                                                                                                       I understand that insurance will become effective following receipt of my application provided (a) the application is received by the Plan Administrator within my 60 day response window (b) the initial contribution is paid in a timely manner; (c) I have never previously been declined for this coverage nor have I withdrawn a request for coverage; (d) I have never previously accepted a WAEPA guaranteed issue offer.ﾠ I understand that the beneficiary will be in accord with the group policy until such time as I name a different beneficiary.ﾠ"
+              ],
+              "fields": [],
+              "placement": "before-review",
+              "appearance": "info",
+              "when": {
+                "applicant": "member",
+                "products": [
+                  "li-group-term"
+                ]
+              },
+              "sourceReferences": [
+                "Read & Sign!B24",
+                "Read & Sign!C24"
+              ]
+            }
+          },
+          {
+            "siteKey": "csea",
+            "key": "csea.review-policy",
+            "block": {
+              "key": "csea-disability-payroll-authorization",
+              "title": "Payroll deduction authorization",
+              "paragraphs": [
+                "TO THE FISCAL OFFICER OF MY EMPLOYER: I am a member of, or have applied for membership in, CSEA and thereby authorize you to deduct from my salary each payroll period the necessary amounts for payment of CSEA Membership Dues and premiums for any CSEA member-only insurance plans and/or benefit programs that I have voluntarily elected.\n\nCoverage is only effective if you meet eligibility requirements and will become effective after your first payroll deduction is received. Payroll deductions typically begin within 2 to 4 pay periods. You will receive notification of your effective date of coverage from Pearl Insurance."
+              ],
+              "fields": [],
+              "placement": "after-electronic-consent",
+              "when": {
+                "applicant": "member",
+                "products": [
+                  "di-ltd"
+                ]
+              },
+              "sourceReferences": [
+                "Read & Sign!B122",
+                "Read & Sign!C122"
+              ]
+            }
+          }
+        ],
+        "sourceReferences": [
+          "Read & Sign!B24",
+          "Read & Sign!C24",
+          "Read & Sign!B122",
+          "Read & Sign!C122"
+        ],
+        "interpretation": "WAEPA GI uses the complete source certification in an informational blue notice above Read & Sign, covered by the existing signature consent; no separate eligibility answers are added. Current CSEA Disability uses C122 below Electronic Consent online. Retain the separate California payroll clause and ABE's accepted Review. Detailed PDF remains deferred.",
+        "flaggedRequirement": {
+          "key": "csea-standalone-add-payroll-applicability",
+          "completionBlocking": false,
+          "status": "awaiting-source-identity",
+          "revisitTrigger": "Resolve standalone CSEA AD&D source identity and payroll applicability",
+          "currentBehavior": "No unsupported AD&D assignment of C122"
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa-gi.review-policy",
+            "column": "value.blocks"
+          },
+          {
+            "table": "configurationValues",
+            "key": "csea.review-policy",
+            "column": "value.blocks"
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.shared-tobacco-product-options",
+      "sourceReference": "User decision October 21, 2026: use the exact twelve source choices, remove Other, and standardize answers across Sites rather than adding an ABE override",
+      "subjectTable": "fields",
+      "subjectKey": "tobacco-products",
+      "predicate": "standardized-tobacco-product-options",
+      "status": "documented",
+      "value": {
+        "authority": "User decisions October 21, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-shared-field-interpretation",
+        "runtimeActivation": "existing-template-and-reviewed-seed",
+        "scope": [
+          "demo",
+          "abe",
+          "ama",
+          "asce",
+          "avma",
+          "csea",
+          "nso",
+          "isitrust",
+          "waepa",
+          "waepa-gi"
+        ],
+        "sourceReferences": [
+          "Smoker Question!C5",
+          "Smoker Question!C20"
+        ],
+        "selected": {
+          "fieldKeys": [
+            "tobacco-products",
+            "spouse-tobacco-products"
+          ],
+          "options": [
+            {
+              "label": "Cigarettes",
+              "value": "Cigarettes"
+            },
+            {
+              "label": "Nicotine patch",
+              "value": "Nicotine Patch"
+            },
+            {
+              "label": "Nicotine inhaler",
+              "value": "Nicotine Inhaler"
+            },
+            {
+              "label": "Nasal spray",
+              "value": "Nasal Spray"
+            },
+            {
+              "label": "Nicotine gum",
+              "value": "Nicotine Gum"
+            },
+            {
+              "label": "Nicotine lozenge",
+              "value": "Nicotine Lozenge"
+            },
+            {
+              "label": "E-Cigarettes",
+              "value": "E-Cigarettes"
+            },
+            {
+              "label": "Cigar",
+              "value": "Cigars"
+            },
+            {
+              "label": "Pipe",
+              "value": "Pipe"
+            },
+            {
+              "label": "Chewing tobacco",
+              "value": "Chewing Tobacco"
+            },
+            {
+              "label": "Snuff",
+              "value": "Snuff"
+            },
+            {
+              "label": "Betel nut",
+              "value": "Betel Nut"
+            }
+          ],
+          "assignmentScope": "global-shared-fields",
+          "abeSpecificOverride": false,
+          "legacyOther": "Preserve saved answer; current field validation requires a supported choice before proceeding",
+          "questionWordingAndApplicability": "unchanged"
+        },
+        "owners": [
+          {
+            "table": "fields",
+            "key": "tobacco-products",
+            "reviewedValue": {
+              "id": "tobacco-products",
+              "key": "tobacco-products",
+              "definition": {
+                "id": "tobacco-products",
+                "label": "Product(s) Used",
+                "inputType": "multi-select",
+                "required": true,
+                "options": [
+                  {
+                    "label": "Cigarettes",
+                    "value": "Cigarettes"
+                  },
+                  {
+                    "label": "Nicotine patch",
+                    "value": "Nicotine Patch"
+                  },
+                  {
+                    "label": "Nicotine inhaler",
+                    "value": "Nicotine Inhaler"
+                  },
+                  {
+                    "label": "Nasal spray",
+                    "value": "Nasal Spray"
+                  },
+                  {
+                    "label": "Nicotine gum",
+                    "value": "Nicotine Gum"
+                  },
+                  {
+                    "label": "Nicotine lozenge",
+                    "value": "Nicotine Lozenge"
+                  },
+                  {
+                    "label": "E-Cigarettes",
+                    "value": "E-Cigarettes"
+                  },
+                  {
+                    "label": "Cigar",
+                    "value": "Cigars"
+                  },
+                  {
+                    "label": "Pipe",
+                    "value": "Pipe"
+                  },
+                  {
+                    "label": "Chewing tobacco",
+                    "value": "Chewing Tobacco"
+                  },
+                  {
+                    "label": "Snuff",
+                    "value": "Snuff"
+                  },
+                  {
+                    "label": "Betel nut",
+                    "value": "Betel Nut"
+                  }
+                ]
+              },
+              "position": 38,
+              "displayId": 153410403779676,
+              "providedBy": null,
+              "sourceReference": "prototype:fields/tobacco-products"
+            }
+          },
+          {
+            "table": "fields",
+            "key": "spouse-tobacco-products",
+            "reviewedValue": {
+              "id": "spouse-tobacco-products",
+              "key": "spouse-tobacco-products",
+              "definition": {
+                "id": "spouse-tobacco-products",
+                "label": "Product(s) Used",
+                "inputType": "multi-select",
+                "required": true,
+                "options": [
+                  {
+                    "label": "Cigarettes",
+                    "value": "Cigarettes"
+                  },
+                  {
+                    "label": "Nicotine patch",
+                    "value": "Nicotine Patch"
+                  },
+                  {
+                    "label": "Nicotine inhaler",
+                    "value": "Nicotine Inhaler"
+                  },
+                  {
+                    "label": "Nasal spray",
+                    "value": "Nasal Spray"
+                  },
+                  {
+                    "label": "Nicotine gum",
+                    "value": "Nicotine Gum"
+                  },
+                  {
+                    "label": "Nicotine lozenge",
+                    "value": "Nicotine Lozenge"
+                  },
+                  {
+                    "label": "E-Cigarettes",
+                    "value": "E-Cigarettes"
+                  },
+                  {
+                    "label": "Cigar",
+                    "value": "Cigars"
+                  },
+                  {
+                    "label": "Pipe",
+                    "value": "Pipe"
+                  },
+                  {
+                    "label": "Chewing tobacco",
+                    "value": "Chewing Tobacco"
+                  },
+                  {
+                    "label": "Snuff",
+                    "value": "Snuff"
+                  },
+                  {
+                    "label": "Betel nut",
+                    "value": "Betel Nut"
+                  }
+                ]
+              },
+              "position": 49,
+              "displayId": 94927172112278,
+              "providedBy": null,
+              "sourceReference": "prototype:fields/spouse-tobacco-products"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

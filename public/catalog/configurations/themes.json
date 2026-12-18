@@ -1,23 +1,6 @@
 {
   "brandingProfiles": [
     {
-      "id": "client:demo",
-      "key": "client:demo",
-      "definition": {
-        "name": "Demo Client",
-        "acronym": "DEMO",
-        "logo": "/client/demo/logo.svg",
-        "logoAlt": "Demo Client logo"
-      },
-      "position": 0,
-      "scope": "association",
-      "siteKey": null,
-      "displayId": 115642963028690,
-      "providedBy": null,
-      "sourceReference": "prototype:brandingProfiles/client:demo",
-      "hostingAssociationKey": "demo"
-    },
-    {
       "id": "client:abe",
       "key": "client:abe",
       "definition": {

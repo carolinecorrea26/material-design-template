@@ -1,0 +1,63 @@
+{
+  "site": "demo",
+  "records": {
+    "sites": [
+      {
+        "id": "demo",
+        "key": "demo",
+        "hostingAssociationId": "demo",
+        "name": "Demo",
+        "displayName": "Demo",
+        "status": "active",
+        "environment": "demo",
+        "templateType": "multi",
+        "legacyClientId": "demo",
+        "createdAt": "2026-09-01T12:00:00.000Z",
+        "updatedAt": "2026-09-01T12:00:00.000Z",
+        "deletedAt": null,
+        "sourceReference": "Synthetic test-only Site (December 18, 2026); never enrolled"
+      }
+    ],
+    "brandingProfiles": [
+      {
+        "id": "client:{{site}}",
+        "key": "client:{{site}}",
+        "definition": {
+          "name": "Demo Client",
+          "acronym": "DEMO",
+          "logo": "/client/demo/logo.svg",
+          "logoAlt": "Demo Client logo"
+        },
+        "position": 0,
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "sourceReference": "Synthetic test-only branding"
+      }
+    ],
+    "supportProfiles": [
+      {
+        "id": "client:{{site}}",
+        "key": "client:{{site}}",
+        "definition": {
+          "phone": "800-000-0000",
+          "phoneDisplay": "800-000-0000",
+          "phoneHours": "Mon–Fri, 8am–6pm ET",
+          "email": "support@demo.com",
+          "website": "www.demo.com",
+          "address": {
+            "street": "123 Demo Street",
+            "city": "Demo City",
+            "state": "Demo State",
+            "zip": "00000"
+          }
+        },
+        "position": 0,
+        "scope": "site",
+        "hostingAssociationKey": null,
+        "siteKey": "{{site}}",
+        "sourceReference": "Synthetic test-only support contact"
+      }
+    ]
+  }
+}

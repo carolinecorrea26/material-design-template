@@ -2,7 +2,10 @@
 
 The enrolled business Sites are AAFP Insurance, ABE, AMA, AMA-GI, ASCE, ASCE GI, AVMA Life Trust,
 AVMA Life Trust Graduate, CSEA, NSO, ISI Trust, WAEPA and WAEPA GI.
-The synthetic Demo fixture is excluded from deployment and Library Site selection.
+The synthetic Demo Site is test-only. Its authored files are in `requirements/test-sites/demo/`,
+including its own Association and TPA identity. Tests add it through `src/test/testSites.ts` and
+compile it with the shared compiler. It is excluded from enrollment, the deployment bundle and
+Library Site selection.
 
 A hosting Association can have several Sites. Each Site has its own key and
 references the shared Association by `hostingAssociationId`. WAEPA Standard

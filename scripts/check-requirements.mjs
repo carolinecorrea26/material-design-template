@@ -788,8 +788,37 @@ for (const file of list(`${root}/parked`).filter(f => !['pages.json', 'fields.js
 }
 
 // Sites: only what differs
+const decisionKeys = new Set();
+const retiredDecisionKeys = new Set(fs.readdirSync(`${root}/parked`).filter(name => name.endsWith('.json')).flatMap(name => read(`${root}/parked/${name}`).retiredDecisionKeys ?? []));
+// Association-level (clients) decisions are keyed by the Site's hosting Association.
+const catalogSites = JSON.parse(fs.readFileSync(`${root}/../public/catalog/overview/sites.json`, 'utf8')).sites;
+const hostingAssociation = site => {
+  const file = `${root}/parked/sites/${site}/application.json`;
+  return (fs.existsSync(file) && read(file).records.sites?.[0]?.hostingAssociationId) || catalogSites.find(row => row.key === site)?.hostingAssociationId;
+};
+const checkDecisions = (file, site) => {
+  const document = read(file);
+  const groups = ['approved', 'provisional', 'coverageReviews'];
+  for (const key of Object.keys(document)) if (key !== 'site' && !groups.includes(key) || key === 'site' && !site) fail(file, `unknown decisions property ${key}`);
+  if (site && document.site !== site) fail(file, `site must be ${site}`);
+  if (!site && document.provisional) fail(file, 'provisional decisions belong to a Site');
+  for (const group of groups) {
+    if (document[group] !== undefined && !Array.isArray(document[group])) { fail(file, `${group} must be a list`); continue; }
+    for (const record of document[group] ?? []) {
+      if (Object.keys(record).join() !== 'key,sourceReference,subjectTable,subjectKey,predicate,status,value') fail(file, `decision ${record.key} must have key, sourceReference, subjectTable, subjectKey, predicate, status and value`);
+      if (typeof record.key !== 'string' || !record.key.trim() || decisionKeys.has(record.key)) fail(file, `missing or duplicate decision key ${record.key}`);
+      if (retiredDecisionKeys.has(record.key)) fail(file, `decision ${record.key} is retired`);
+      decisionKeys.add(record.key);
+      const siteSubject = ['sites', 'clients'].includes(record.subjectTable);
+      const owner = record.subjectTable === 'clients' ? hostingAssociation(site) : site;
+      if (group === 'coverageReviews' ? record.value?.siteKey !== site || record.value?.id !== record.key : siteSubject !== !!site || site && record.subjectKey !== owner) fail(file, `decision ${record.key} is not owned by ${site ?? 'the global template'}`);
+    }
+  }
+};
+checkDecisions(`${root}/global/decisions.json`);
 for (const site of siteDirs) {
   const dir = `${root}/parked/sites/${site}`;
+  if (fs.existsSync(`${dir}/decisions.json`)) checkDecisions(`${dir}/decisions.json`, site);
   const applicationFile = `${dir}/application.json`;
   if (fs.existsSync(applicationFile)) {
     try { validateApplicationCatalog(read(applicationFile), 'site'); }

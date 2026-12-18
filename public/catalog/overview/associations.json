@@ -1650,21 +1650,6 @@
   ],
   "associationEntities": [
     {
-      "id": "demo",
-      "organizationId": "tpa-demo",
-      "key": "demo",
-      "name": "Demo Client",
-      "acronym": "DEMO",
-      "status": "active",
-      "createdAt": "2026-09-01T12:00:00.000Z",
-      "updatedAt": "2026-09-01T12:00:00.000Z",
-      "displayId": 145341625029740,
-      "providedBy": null,
-      "sourceReference": "prototype:clients/demo",
-      "kind": "hosting",
-      "deletedAt": null
-    },
-    {
       "id": "abe",
       "organizationId": "mcr.tpa.abe",
       "key": "abe",
@@ -3388,28 +3373,6 @@
     }
   ],
   "associationAliases": [
-    {
-      "id": "association-alias.clients.demo",
-      "sourceTable": "clients",
-      "sourceId": "demo",
-      "sourceKey": "demo",
-      "associationId": "demo",
-      "state": "resolved",
-      "originalRecord": {
-        "id": "demo",
-        "organizationId": "tpa-demo",
-        "key": "demo",
-        "name": "Demo Client",
-        "acronym": "DEMO",
-        "status": "active",
-        "createdAt": "2026-09-01T12:00:00.000Z",
-        "updatedAt": "2026-09-01T12:00:00.000Z",
-        "displayId": 145341625029740,
-        "providedBy": null,
-        "sourceReference": "prototype:clients/demo"
-      },
-      "createdAt": "2026-09-01T12:00:00.000Z"
-    },
     {
       "id": "association-alias.clients.abe",
       "sourceTable": "clients",
@@ -8463,30 +8426,6 @@
     }
   ],
   "supportProfiles": [
-    {
-      "id": "client:demo",
-      "key": "client:demo",
-      "definition": {
-        "phone": "800-000-0000",
-        "phoneDisplay": "800-000-0000",
-        "phoneHours": "Mon–Fri, 8am–6pm ET",
-        "email": "support@demo.com",
-        "website": "www.demo.com",
-        "address": {
-          "street": "123 Demo Street",
-          "city": "Demo City",
-          "state": "Demo State",
-          "zip": "00000"
-        }
-      },
-      "position": 0,
-      "scope": "association",
-      "siteKey": null,
-      "displayId": 177453754030404,
-      "providedBy": null,
-      "sourceReference": "prototype:supportProfiles/client:demo",
-      "hostingAssociationKey": "demo"
-    },
     {
       "id": "client:abe",
       "key": "client:abe",

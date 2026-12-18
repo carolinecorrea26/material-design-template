@@ -1,18 +1,6 @@
 {
   "organizations": [
     {
-      "id": "tpa-demo",
-      "key": "tpa-demo",
-      "name": "Demo administrator",
-      "type": "tpa",
-      "status": "active",
-      "createdAt": "2026-09-01T12:00:00.000Z",
-      "updatedAt": "2026-09-01T12:00:00.000Z",
-      "displayId": 137379436643094,
-      "providedBy": null,
-      "sourceReference": "prototype:organizations/tpa-demo"
-    },
-    {
       "id": "tpa-asce",
       "key": "tpa-asce",
       "name": "Pearl Insurance",
@@ -398,19 +386,6 @@
     }
   ],
   "organizationProfiles": [
-    {
-      "id": "tpa-demo",
-      "key": "tpa-demo",
-      "definition": {
-        "name": "Compatibility TPA for demo",
-        "provisional": true
-      },
-      "position": 0,
-      "organizationKey": "tpa-demo",
-      "displayId": 250397622783359,
-      "providedBy": null,
-      "sourceReference": "prototype:organizationProfiles/tpa-demo"
-    },
     {
       "id": "tpa-asce",
       "key": "tpa-asce",

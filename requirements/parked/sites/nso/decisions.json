@@ -1,0 +1,3800 @@
+{
+  "site": "nso",
+  "approved": [
+    {
+      "key": "business-decision.rules-review.medical-authorization.nso",
+      "sourceReference": "User decision October 20, 2026; Read & Sign!B3:B4/B40: medical authorization and introductory medical statement follow actual health-question participation, including CI; adopt standard, Minnesota and Virginia QD source authorization versions; preserve ABE's accepted Review behavior. User clarification October 21, 2026: externally hosted QD questionnaires count as health participation while the prototype retains its loading state",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "medical-authorization-applicability",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026; Read & Sign!B3:B4/B40: medical authorization and introductory medical statement follow actual health-question participation, including CI; adopt standard, Minnesota and Virginia QD source authorization versions; preserve ABE's accepted Review behavior. User clarification October 21, 2026: externally hosted QD questionnaires count as health participation while the prototype retains its loading state",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "scope": [
+          "nso"
+        ],
+        "selected": {
+          "when": "participating-health-questions",
+          "pageIds": [
+            "health-li",
+            "health-si",
+            "health-di",
+            "health-qd"
+          ],
+          "introductoryStatement": "I understand that New York Life has the right to require additional information and, if necessary, an examination by a physician. I ask New York Life to rely on all such statements made on this form, and any supplements to it, while considering this request. I also understand that the coverage afforded will be in consideration of the answers and statements set forth above.",
+          "wording": {
+            "defaultText": "AUTHORIZATION:  \nI authorize any licensed physician, medical practitioner, hospital, pharmacy, clinic or other medical or medically related facility, laboratory, insurance company, MIB, LLC. (\"MIB\"), or other organization, institution or person, that has any records or knowledge of me or my health to release information, including prescription drug records, maintained by physicians, pharmacy benefit managers, and other sources of information to New York Life Insurance Company, its reinsurers, its subsidiaries or the plan administrator about the physical and mental health of any persons proposed for insurance, including significant history, findings, diagnosis and treatment, but excluding psychotherapy notes for the purpose of evaluating my application for insurance. Health information obtained will not be re-disclosed without my authorization unless permitted by law, in which case it may not be protected under federal privacy rules. For example, New York Life may be required to provide it to insurance, regulatory, or other government agencies. In this case, the information may no longer be protected by the rules governing your AUTHORIZATION.\n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original. In all circumstances, my authorized agent, representative, or I may request a copy of this AUTHORIZATION. This AUTHORIZATION may be used for a period of 24 months from the date signed, unless sooner revoked.  The AUTHORIZATION may be revoked at any time by sending written notice to New York Life Insurance Company. My revocation will not be effective to the extent that New York Life or any other person already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life has a legal right to contest a claim under an insurance certificate or the certificate itself.",
+            "variants": [
+              {
+                "jurisdictions": [
+                  "MN"
+                ],
+                "text": "AUTHORIZATION:    I  authorize  any  licensed  physician,  medical  practitioner,  hospital,  clinic  or  other  medical  or  medically  related facility,  laboratory,  insurance  company,  [MIB, LLC  (“MIB”)],  or  other  organization,  institution  or  person,  that  has  any  records  or  knowledge of me or my health to release information, including prescription drug records, maintained by physicians, pharmacy benefit managers,  and  other  sources  of  information  to  New  York  Life  Insurance  Company,  its  reinsurers,  its  subsidiaries  or  the  plan  administrator  about  the  physical  and  mental  health  of  any  persons  proposed  for  insurance,  including  significant  history,  findings, diagnosis  and  treatment,  but  excluding  psychotherapy  notes  for  the  purpose  of  evaluating  my  application  for  insurance/  Health  information obtained will not be re-disclosed without my authorization unless permitted by law, in which case it may not be protected under federal privacy rules. For example, New York Life may be required to provide it to insurance, regulatory, or other government agencies. In this case, the information may no longer be protected by the rules governing your authorization.\n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original.  In all circumstances, my authorized agent  or  representative,  or  I  may  request  a  copy  of  this  AUTHORIZATION.  This  AUTHORIZATION  may  be  used  for  as  long  as  the  [Member] or any person proposed for insurance remains continually insured with New York Life Insurance Company, unless sooner revoked  as  stated  in  the  IMPORTANT  NOTICE.    The  authorization  may  be  revoked  at  any  time  by  sending  written  notice  to  New  York Life Insurance Company. My revocation will not be effective to the extent that New York Life or any other person already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life has a legal right to contest a claim under an insurance certificate or the certificate itself. \n\nAs used in the Statement of Health the medical questions above:\n\n “Bloodborne pathogen” means pathogenic microorganisms that are present in human blood and can cause disease in humans. These pathogens  include,  but  are  not  limited  to,  hepatitis  B  virus  (HBV),  hepatitis  C  virus  (HCV),  and  human  immunodeficiency  virus  (HIV).  \n\n“Emergency medical services person” means an individual employed or receiving compensation to provide out-of-hospital emergencymedical  services  such  as  a  firefighter,  paramedic,  emergency  medical  technician,  licensed  nurse,  rescue  squad  person,  or  other  individual who serves as an employee or volunteer of an ambulance service or a member of an organized first responder squad that is formally  recognized  by  a  political  subdivision  in  the  state,  who  provides  out-of-hospital  emergency  medical  services  during  theperformance of the individual’s duties, an individual employed as a licensed peace officer, a crime laboratory worker while working outside the laboratory and involved in criminal investigation, an individual who renders emergency care or assistance at the scene of an emergency, or while an injured person is being transported to receive medical care and who is acting as a good Samaritan, and any individual who, in the process of executing a citizens’ arrest, may have experienced a significant exposure to a source individual.\n\n “Source individual” means an individual, living or dead, whose blood, tissue, or potentially infectious body fluids may be a source of bloodborne  pathogen  exposure  to  an  emergency  medical  service  person.  Examples  include,  but  are  not  limited  to,  a  victim  of  an  accident, injury, or illness, or a deceased person.\n\n\"Significant exposure” means contact likely to transmit a bloodborne pathogen, in a manner supported by the most current guidelines and recommendations of the United States Public Health Service at the time an evaluation takes place, that includes: (1) percutaneous injury,  contact  of  mucous  membrane  or  nonintact  skin,  or  prolonged  contact  of  intact  skin;  and  (2)  contact,  in  a  manner  that  may transmit a bloodborne pathogen, with blood, tissue, or potentially infectious body fluids.",
+                "afterConsentText": "This  AUTHORIZATION  excludes  the  release  of  information  about  HIV  (AIDS  Virus)  tests  to  disclose  the  presence  of  a  bloodborne  pathogen which were administered: to a: (1) a crime victim or criminal offender as a result of a crime that was   reported to the police; (2) a patient  who  received  the  services  of  an  emergency  medical  services  person  at  a  hospital  or  medical  care  facility;  or  (3)  an  emergency medical person who was tested as a result of performing emergency medical services."
+              },
+              {
+                "jurisdictions": [
+                  "VA"
+                ],
+                "underwritingTypes": [
+                  "QD"
+                ],
+                "text": "AUTHORIZATION: I authorize any licensed physician, medical practitioner, hospital, pharmacy, clinic or other medical or medically related facility, laboratory, insurance company, MIB, LLC (\"MIB\") or electronic health record company, health care information technology company, that have any records or knowledge of me (including non-medical information such as driving records, past convictions, hazardous sport or aviation activity, use of alcohol or drugs, residency and other applications for insurance) or my health to release information, including electronic medical files, prescription drug records, maintained by physicians, and pharmacy benefit managers to New York Life Insurance Company, its reinsurers, its subsidiaries or the plan administrator about the physical and mental health of any persons proposed for insurance, including significant history, findings, diagnosis and treatment, but excluding psychotherapy notes for the purpose of evaluating my application for insurance. Health information obtained will not be re-disclosed without my authorization unless permitted by law, in which case it may not be protected under federal privacy rules. For example, New York Life Insurance Company may be required to provide it to insurance, regulatory, or other government agencies. In this case, the information may no longer be protected by the rules governing your authorization.\n\nI also authorize New York Life Insurance Company to obtain from consumer reporting agencies driving records (if any) about myself or any other person proposed for insurance for the purpose of evaluating this application for insurance.\n\nA photocopy of this AUTHORIZATION and request form shall be as valid as the original. In all circumstances, my authorized agent or representative, or I may request a copy of this AUTHORIZATION. This AUTHORIZATION may be used for a period of 24 months from the date signed, unless sooner revoked as stated in the IMPORTANT NOTICE. The authorization may be revoked at any time by sending written notice to New York Life Insurance Company. My revocation will not be effective to the extent that New York Life Insurance Company or any licensed physician, medical practitioner, hospital, clinic or other medical or medically related facility, laboratory, insurance company, MIB, Inc. (\"MIB\") that already has disclosed or collected information or taken other action in reliance on it, or to the extent that New York Life Insurance Company has a legal right to contest the insurance certificate or the certificate itself."
+              }
+            ]
+          },
+          "sourceReferences": [
+            "Read & Sign!B3:B4",
+            "Read & Sign!B35:B36",
+            "Read & Sign!B40:B43",
+            "Read & Sign!C43",
+            "Read & Sign!B48:C48",
+            "User decisions October 20, 2026"
+          ]
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.review-policy",
+            "column": "value.authorization"
+          }
+        ],
+        "preserved": "Existing consent wording, fraud notices and ABE Review remain preserved. Assigned external QD questionnaire participation triggers the approved Review guards; the unrelated health-cir placeholder does not. The prototype intentionally does not host QD questions."
+      }
+    },
+    {
+      "key": "business-decision.rules-review.shared-consent.nso",
+      "sourceReference": "User decision October 20, 2026: shared B78/B93 consent follows actual health-question participation; preserve AMA, ABE and dedicated WAEPA wording",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "shared-conditional-consent",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026: shared B78/B93 consent follows actual health-question participation; preserve AMA, ABE and dedicated WAEPA wording",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "selected": {
+          "underwrittenWhen": [],
+          "underwrittenWhenHealthQuestions": true,
+          "underwrittenText": "CONSENT:\nBy signing and dating this application, I request the insurance applied for (for myself and/or my dependents); I attest that the information provided in my application is true and complete to the best of my knowledge and belief and that I, and any other person proposed for insurance, has read the Fraud Notice (if any) above and the IMPORTANT NOTICE.  including how my/our information is exchanged with MIB; and I, and any other person proposed for insurance, consents to authorize the disclosure of information, to and from the providers noted in the IMPORTANT NOTICE, including making a brief report of my/our protected health information to MIB.",
+          "otherText": "CONSENT:\nBy signing and dating this application, I request the insurance applied for (for myself and/or my dependents); and I attest that the information provided in my application is true and complete to the best of my knowledge and belief and that I, and any other person proposed for insurance, has read the Fraud Notice (if any).",
+          "sourceReferences": [
+            "Read & Sign!B77:B78",
+            "Read & Sign!B92:B93",
+            "User decision October 20, 2026: shared B78/B93 consent follows actual health-question participation; preserve AMA, ABE and dedicated WAEPA wording"
+          ]
+        },
+        "sourceReferences": [
+          "Read & Sign!B77:B78",
+          "Read & Sign!B92:B93",
+          "User decision October 20, 2026: shared B78/B93 consent follows actual health-question participation; preserve AMA, ABE and dedicated WAEPA wording"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.review-policy",
+            "column": "value.consent"
+          }
+        ],
+        "interpretation": "Use the configured actual-health-question participation result; missing participation cannot select consent. WAEPA retains dedicated C86 and WAEPA GI uses its dedicated C114. The source Important Notice link placeholder is presented as the notice label; detailed PDF routing remains deferred."
+      }
+    },
+    {
+      "key": "business-decision.rules-review.beneficiary-notes.nso",
+      "sourceReference": "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "beneficiary-designation-notes",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "selected": {
+          "version": 1,
+          "notes": [
+            {
+              "productKeys": [
+                "li-term"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to all life insurance under this insurance plan and, if I am already covered under the plan, I hereby revoke any prior beneficiary designation.",
+              "sourceReferences": [
+                "Beneficiary Note!C3",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            },
+            {
+              "productKeys": [
+                "li-10yr"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to new insurance issued on the basis of this application. If you currently have insurance and wish to change your beneficiary, contact the Plan Administrator for the proper form",
+              "sourceReferences": [
+                "Beneficiary Note!C2",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            },
+            {
+              "productKeys": [
+                "li-20yr"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to new insurance issued on the basis of this application. If you currently have insurance and wish to change your beneficiary, contact the Plan Administrator for the proper form",
+              "sourceReferences": [
+                "Beneficiary Note!C2",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            },
+            {
+              "productKeys": [
+                "li-50plus"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to all life insurance under this insurance plan and, if I am already covered under the plan, I hereby revoke any prior beneficiary designation.",
+              "sourceReferences": [
+                "Beneficiary Note!C3",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            },
+            {
+              "productKeys": [
+                "li-add"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to all life insurance under this insurance plan and, if I am already covered under the plan, I hereby revoke any prior beneficiary designation.",
+              "sourceReferences": [
+                "Beneficiary Note!C3",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            }
+          ]
+        },
+        "sourceReferences": [
+          "Beneficiary Note!A2:C3"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.beneficiary-notes",
+            "column": "value"
+          }
+        ],
+        "preserved": "Automatic child beneficiaries, collection/percentage validation, existing CSEA provisional product identity and deferred PDF work; ABE Review is unchanged"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.jurisdiction-notices.nso",
+      "sourceReference": "User decisions October 20, 2026: CT source notice with actual-health guard, preserve ABE; Standard WAEPA Life/NY C75 notices",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "jurisdiction-review-notices",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decisions October 20, 2026: CT source notice with actual-health guard, preserve ABE; Standard WAEPA Life/NY C75 notices",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "selected": [
+          {
+            "key": "connecticut-underwritten-notice",
+            "title": "Connecticut notice",
+            "paragraphs": [
+              "REVIEW THE ANSWERS ON THIS APPLICATION CAREFULLY. IF ANY OF YOUR ANSWERS ARE INCORRECT OR UNTRUE, EVEN IF UNINTENTIONAL, THE COMPANY MAY HAVE THE RIGHT TO DENY BENEFITS OR RESCIND YOUR COVERAGE IF THE MISREPRESENTATION IS DEEMED TO BE MATERIAL."
+            ],
+            "fields": [],
+            "placement": "before-member-signature",
+            "when": {
+              "jurisdictions": [
+                "CT"
+              ],
+              "healthQuestions": true
+            },
+            "sourceReferences": [
+              "Read & Sign!B118",
+              "Read & Sign!B119"
+            ]
+          }
+        ],
+        "sourceReferences": [
+          "Read & Sign!B118",
+          "Read & Sign!B119"
+        ],
+        "interpretation": "CT notice appears immediately before member signature when actual health questions participate. Standard WAEPA Life notices follow Fraud Notice and precede Consent; NY war restriction is bold uppercase and NY-only. STD-only and WAEPA GI do not inherit C75. ABE Review remains preserved.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.review-policy",
+            "column": "value.blocks"
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.nso-combined-life-questionnaire",
+      "sourceReference": "User decision October 21, 2026; SUP DI Health questions!A1:A4; Health Questions!A62:B75/A101:B104: NSO full source Life questions only for same-adult QD Life plus FUW Disability",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "combined-life-health",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 21, 2026; SUP DI Health questions!A1:A4; Health Questions!A62:B75/A101:B104: NSO full source Life questions only for same-adult QD Life plus FUW Disability",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "SUP DI Health questions!A1:A4",
+          "Health Questions!A62:B75",
+          "Health Questions!A101:B104"
+        ],
+        "selected": [
+          {
+            "key": "nso.li-term.journey-policy",
+            "healthPageForPortfolio": {
+              "when": "qd-life-with-fuw-disability",
+              "pageId": "health-li"
+            }
+          },
+          {
+            "key": "nso.li-10yr.journey-policy",
+            "healthPageForPortfolio": {
+              "when": "qd-life-with-fuw-disability",
+              "pageId": "health-li"
+            }
+          },
+          {
+            "key": "nso.li-20yr.journey-policy",
+            "healthPageForPortfolio": {
+              "when": "qd-life-with-fuw-disability",
+              "pageId": "health-li"
+            }
+          }
+        ],
+        "interpretation": "When the same NSO adult combines QD Life with FUW Disability, require the shared full source Life questionnaire in addition to the source supplemental DI form. Keep QD processing, native eligibility/benefit limits and the shorter Life-only QD flow. Other applicants, GI Life and other Sites do not inherit this override.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-term.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-10yr.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-20yr.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ],
+  "provisional": [
+    {
+      "key": "provisional-decision.nso.di-ltd.benefit-calculation",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "benefit-calculation",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issues": [
+          "Maximum entry age 59 follows the user-authorized provisional O321 decision."
+        ],
+        "selected": {
+          "version": 1,
+          "applicants": [
+            {
+              "applicantKey": "member",
+              "minimum": 500,
+              "maximum": 5000,
+              "increment": 100,
+              "waitingPeriods": [
+                {
+                  "key": "30-days",
+                  "accidentDays": 30,
+                  "sicknessDays": 30
+                },
+                {
+                  "key": "60-days",
+                  "accidentDays": 60,
+                  "sicknessDays": 60
+                },
+                {
+                  "key": "90-days",
+                  "accidentDays": 90,
+                  "sicknessDays": 90
+                }
+              ],
+              "benefitPeriods": [
+                "2-years",
+                "5-years"
+              ],
+              "ageBands": [
+                {
+                  "minimumAge": 17,
+                  "maximumAge": 59,
+                  "maximum": 5000
+                }
+              ],
+              "income": {
+                "fraction": 0.6,
+                "subtractExisting": false
+              }
+            }
+          ],
+          "exclusiveProducts": [],
+          "provisional": true,
+          "revisit": [
+            "Maximum entry age 59 follows the user-authorized provisional O321 decision."
+          ]
+        },
+        "sourceReferences": [
+          "Main!H321",
+          "Main!I321",
+          "Main!J321",
+          "Disability!A35",
+          "Disability!D35",
+          "Disability!F35",
+          "Disability!G35"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.reviewed-benefit-policy",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-add.family-benefits",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "family-benefits",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issues": [
+          "Main320 establishes family coverage without dependent percentage amounts. Use spouse50%/40% and child15%/10% as provisional working values; revisit the NSO coverage-detail schedule."
+        ],
+        "selected": {
+          "version": 1,
+          "rules": [
+            {
+              "applicantKey": "spouse",
+              "applicationRole": "included-benefit",
+              "requires": {
+                "applicantKeys": [
+                  "member"
+                ],
+                "mode": "selected"
+              },
+              "derived": {
+                "baseApplicantKey": "member",
+                "multiplier": 0.5,
+                "siblingApplicantKey": "child",
+                "withSiblingMultiplier": 0.4
+              }
+            },
+            {
+              "applicantKey": "child",
+              "applicationRole": "included-benefit",
+              "requires": {
+                "applicantKeys": [
+                  "member"
+                ],
+                "mode": "selected"
+              },
+              "derived": {
+                "baseApplicantKey": "member",
+                "multiplier": 0.15,
+                "siblingApplicantKey": "spouse",
+                "withSiblingMultiplier": 0.1
+              }
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Main320 establishes family coverage without dependent percentage amounts. Use spouse50%/40% and child15%/10% as provisional working values; revisit the NSO coverage-detail schedule."
+          ]
+        },
+        "sourceReferences": [
+          "Main!H320",
+          "Main!I320",
+          "Main!J320"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-add.reviewed-dependent-policy",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.nso.disability-entry-age",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "disability-entry-age",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Main O321 contains both 64 and 59; use 59 provisionally. The work requirement is 20 hours in R321.",
+        "selected": {
+          "minimumAgeYears": 17,
+          "maximumAgeYears": 59,
+          "minimumWorkHours": 20
+        },
+        "sourceReferences": [
+          "Main!O321",
+          "Main!R321"
+        ],
+        "destinations": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "nso.di-ltd.0",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.nso.billing-fee",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "billing-fee",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "The Direct Bill fee awaits source confirmation; apply a zero fee provisionally.",
+        "selected": {
+          "billMeFee": 0
+        },
+        "sourceReferences": [
+          "Main!AH318",
+          "Main!AI318"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-term.provisional-billing-fee",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-50plus.provisional-billing-fee",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-add.provisional-billing-fee",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.provisional-billing-fee",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-10yr.provisional-billing-fee",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-20yr.provisional-billing-fee",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.nso.base-premiums",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "base-premiums",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Base premiums are missing or unverified. Return an unavailable rate with no price; preserve source rate material for later integration.",
+        "selected": {
+          "status": "unavailable",
+          "displayPrice": null,
+          "prototypePriceFallback": false
+        },
+        "sourceReferences": [],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-term.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-10yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-20yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-50plus.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-add.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.provisional-rate-outcome",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-term.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E318",
+          "Main!G318",
+          "Main!L318",
+          "Main!M318",
+          "Main!N318",
+          "Main!R318",
+          "Main!S318",
+          "Main!T318",
+          "Main!AE318",
+          "Main!AF318",
+          "Main!AG318",
+          "Main!AH318",
+          "Main!AI318"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-term.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-term.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {},
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "QD",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "nso.li-term.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "nso.li-term.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "nso.li-term.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "nso.li-term.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30330-0",
+                  "rating": "G-30330-0",
+                  "issue": "G-30330-0",
+                  "xml": "G-30330-0",
+                  "pdf": "G-30330-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30330-0",
+                  "rating": "G-30330-0",
+                  "issue": "G-30330-0",
+                  "xml": "G-30330-0",
+                  "pdf": "G-30330-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30330-0",
+                  "rating": "G-30330-0",
+                  "issue": "G-30330-0",
+                  "xml": "G-30330-0",
+                  "pdf": "G-30330-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30330-0",
+                  "rating": "G-30330-0",
+                  "issue": "G-30330-0",
+                  "xml": "G-30330-0",
+                  "pdf": "G-30330-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E318",
+          "Main!G318",
+          "Main!L318",
+          "Main!M318",
+          "Main!N318",
+          "Main!R318",
+          "Main!S318",
+          "Main!T318",
+          "Main!AE318",
+          "Main!AF318",
+          "Main!AG318",
+          "Main!AH318",
+          "Main!AI318"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-term.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-term.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AZ",
+            "US-CA",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-MI",
+            "US-NE",
+            "US-NV",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TN"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E318",
+          "Main!G318",
+          "Main!L318",
+          "Main!M318",
+          "Main!N318",
+          "Main!R318",
+          "Main!S318",
+          "Main!T318",
+          "Main!AE318",
+          "Main!AF318",
+          "Main!AG318",
+          "Main!AH318",
+          "Main!AI318"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-term.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-10yr.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E322",
+          "Main!G322",
+          "Main!L322",
+          "Main!M322",
+          "Main!N322",
+          "Main!R322",
+          "Main!S322",
+          "Main!T322",
+          "Main!AE322",
+          "Main!AF322",
+          "Main!AG322",
+          "Main!AH322",
+          "Main!AI322"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-10yr.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-10yr.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {
+            "child": "NA"
+          },
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "QD",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "nso.li-10yr.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "nso.li-10yr.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "nso.li-10yr.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "nso.li-10yr.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "nso.li-10yr.child.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "nso.li-10yr.child.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30332-0",
+                  "rating": "G-30332-0",
+                  "issue": "G-30332-0",
+                  "xml": "G-30332-0",
+                  "pdf": "G-30332-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30332-0",
+                  "rating": "G-30332-0",
+                  "issue": "G-30332-0",
+                  "xml": "G-30332-0",
+                  "pdf": "G-30332-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30332-0",
+                  "rating": "G-30332-0",
+                  "issue": "G-30332-0",
+                  "xml": "G-30332-0",
+                  "pdf": "G-30332-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30332-0",
+                  "rating": "G-30332-0",
+                  "issue": "G-30332-0",
+                  "xml": "G-30332-0",
+                  "pdf": "G-30332-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30332-0",
+                  "rating": "G-30332-0",
+                  "issue": "G-30332-0",
+                  "xml": "G-30332-0",
+                  "pdf": "G-30332-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30332-0",
+                  "rating": "G-30332-0",
+                  "issue": "G-30332-0",
+                  "xml": "G-30332-0",
+                  "pdf": "G-30332-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "102",
+                  "rating": "102",
+                  "issue": "102",
+                  "xml": "102",
+                  "pdf": "102",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E322",
+          "Main!G322",
+          "Main!L322",
+          "Main!M322",
+          "Main!N322",
+          "Main!R322",
+          "Main!S322",
+          "Main!T322",
+          "Main!AE322",
+          "Main!AF322",
+          "Main!AG322",
+          "Main!AH322",
+          "Main!AI322"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-10yr.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-10yr.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AZ",
+            "US-CA",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-MI",
+            "US-NE",
+            "US-NV",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TN"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E322",
+          "Main!G322",
+          "Main!L322",
+          "Main!M322",
+          "Main!N322",
+          "Main!R322",
+          "Main!S322",
+          "Main!T322",
+          "Main!AE322",
+          "Main!AF322",
+          "Main!AG322",
+          "Main!AH322",
+          "Main!AI322"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-10yr.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-20yr.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E323",
+          "Main!G323",
+          "Main!L323",
+          "Main!M323",
+          "Main!N323",
+          "Main!R323",
+          "Main!S323",
+          "Main!T323",
+          "Main!AE323",
+          "Main!AF323",
+          "Main!AG323",
+          "Main!AH323",
+          "Main!AI323"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-20yr.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-20yr.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {
+            "child": "NA"
+          },
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "QD",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "nso.li-20yr.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "nso.li-20yr.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "nso.li-20yr.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "nso.li-20yr.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "nso.li-20yr.child.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "nso.li-20yr.child.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30333-0",
+                  "rating": "G-30333-0",
+                  "issue": "G-30333-0",
+                  "xml": "G-30333-0",
+                  "pdf": "G-30333-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30333-0",
+                  "rating": "G-30333-0",
+                  "issue": "G-30333-0",
+                  "xml": "G-30333-0",
+                  "pdf": "G-30333-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30333-0",
+                  "rating": "G-30333-0",
+                  "issue": "G-30333-0",
+                  "xml": "G-30333-0",
+                  "pdf": "G-30333-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30333-0",
+                  "rating": "G-30333-0",
+                  "issue": "G-30333-0",
+                  "xml": "G-30333-0",
+                  "pdf": "G-30333-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30333-0",
+                  "rating": "G-30333-0",
+                  "issue": "G-30333-0",
+                  "xml": "G-30333-0",
+                  "pdf": "G-30333-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30333-0",
+                  "rating": "G-30333-0",
+                  "issue": "G-30333-0",
+                  "xml": "G-30333-0",
+                  "pdf": "G-30333-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "121",
+                  "rating": "121",
+                  "issue": "121",
+                  "xml": "121",
+                  "pdf": "121",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E323",
+          "Main!G323",
+          "Main!L323",
+          "Main!M323",
+          "Main!N323",
+          "Main!R323",
+          "Main!S323",
+          "Main!T323",
+          "Main!AE323",
+          "Main!AF323",
+          "Main!AG323",
+          "Main!AH323",
+          "Main!AI323"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-20yr.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-20yr.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AZ",
+            "US-CA",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-MI",
+            "US-NE",
+            "US-NV",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TN"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E323",
+          "Main!G323",
+          "Main!L323",
+          "Main!M323",
+          "Main!N323",
+          "Main!R323",
+          "Main!S323",
+          "Main!T323",
+          "Main!AE323",
+          "Main!AF323",
+          "Main!AG323",
+          "Main!AH323",
+          "Main!AI323"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-20yr.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-50plus.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E319",
+          "Main!G319",
+          "Main!L319",
+          "Main!M319",
+          "Main!N319",
+          "Main!R319",
+          "Main!S319",
+          "Main!T319",
+          "Main!AE319",
+          "Main!AF319",
+          "Main!AG319",
+          "Main!AH319",
+          "Main!AI319"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-50plus.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-50plus.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {},
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "GI",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "nso.li-50plus.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "nso.li-50plus.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "nso.li-50plus.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "nso.li-50plus.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30334-0",
+                  "rating": "G-30334-0",
+                  "issue": "G-30334-0",
+                  "xml": "G-30334-0",
+                  "pdf": "G-30334-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "153",
+                  "rating": "153",
+                  "issue": "153",
+                  "xml": "153",
+                  "pdf": "153",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30334-0",
+                  "rating": "G-30334-0",
+                  "issue": "G-30334-0",
+                  "xml": "G-30334-0",
+                  "pdf": "G-30334-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "153",
+                  "rating": "153",
+                  "issue": "153",
+                  "xml": "153",
+                  "pdf": "153",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30334-0",
+                  "rating": "G-30334-0",
+                  "issue": "G-30334-0",
+                  "xml": "G-30334-0",
+                  "pdf": "G-30334-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "153",
+                  "rating": "153",
+                  "issue": "153",
+                  "xml": "153",
+                  "pdf": "153",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30334-0",
+                  "rating": "G-30334-0",
+                  "issue": "G-30334-0",
+                  "xml": "G-30334-0",
+                  "pdf": "G-30334-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "153",
+                  "rating": "153",
+                  "issue": "153",
+                  "xml": "153",
+                  "pdf": "153",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E319",
+          "Main!G319",
+          "Main!L319",
+          "Main!M319",
+          "Main!N319",
+          "Main!R319",
+          "Main!S319",
+          "Main!T319",
+          "Main!AE319",
+          "Main!AF319",
+          "Main!AG319",
+          "Main!AH319",
+          "Main!AI319"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-50plus.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-50plus.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AZ",
+            "US-CA",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-MI",
+            "US-NE",
+            "US-NV",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TN"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E319",
+          "Main!G319",
+          "Main!L319",
+          "Main!M319",
+          "Main!N319",
+          "Main!R319",
+          "Main!S319",
+          "Main!T319",
+          "Main!AE319",
+          "Main!AF319",
+          "Main!AG319",
+          "Main!AH319",
+          "Main!AI319"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-50plus.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-add.journey-eligibility",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "eligibility-fallback",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "selected": {
+          "missingAdultMinimum": 18,
+          "missingAdultMaximum": 64,
+          "missingChildMinimum": 0,
+          "missingChildMaximum": 25,
+          "preserveAdoptedConstraints": true
+        },
+        "destinations": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "nso.li-add.member.journey-eligibility",
+            "column": "minimumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "nso.li-add.member.journey-eligibility",
+            "column": "maximumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "nso.li-add.spouse.journey-eligibility",
+            "column": "minimumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "nso.li-add.spouse.journey-eligibility",
+            "column": "maximumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "nso.li-add.child.journey-eligibility",
+            "column": "minimumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "nso.li-add.child.journey-eligibility",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending"
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-add.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E320",
+          "Main!G320",
+          "Main!L320",
+          "Main!M320",
+          "Main!N320",
+          "Main!R320",
+          "Main!S320",
+          "Main!T320",
+          "Main!AE320",
+          "Main!AF320",
+          "Main!AG320",
+          "Main!AH320",
+          "Main!AI320"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-add.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-add.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {
+            "member": "NA",
+            "spouse": "NA",
+            "child": "NA"
+          },
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "NA",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "nso.li-add.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "nso.li-add.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "nso.li-add.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "nso.li-add.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "nso.li-add.child.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "nso.li-add.child.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30331-0",
+                  "rating": "G-30331-0",
+                  "issue": "G-30331-0",
+                  "xml": "G-30331-0",
+                  "pdf": "G-30331-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30331-0",
+                  "rating": "G-30331-0",
+                  "issue": "G-30331-0",
+                  "xml": "G-30331-0",
+                  "pdf": "G-30331-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30331-0",
+                  "rating": "G-30331-0",
+                  "issue": "G-30331-0",
+                  "xml": "G-30331-0",
+                  "pdf": "G-30331-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30331-0",
+                  "rating": "G-30331-0",
+                  "issue": "G-30331-0",
+                  "xml": "G-30331-0",
+                  "pdf": "G-30331-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30331-0",
+                  "rating": "G-30331-0",
+                  "issue": "G-30331-0",
+                  "xml": "G-30331-0",
+                  "pdf": "G-30331-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30331-0",
+                  "rating": "G-30331-0",
+                  "issue": "G-30331-0",
+                  "xml": "G-30331-0",
+                  "pdf": "G-30331-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "999",
+                  "rating": "999",
+                  "issue": "999",
+                  "xml": "999",
+                  "pdf": "999",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E320",
+          "Main!G320",
+          "Main!L320",
+          "Main!M320",
+          "Main!N320",
+          "Main!R320",
+          "Main!S320",
+          "Main!T320",
+          "Main!AE320",
+          "Main!AF320",
+          "Main!AG320",
+          "Main!AH320",
+          "Main!AI320"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-add.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-add.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AZ",
+            "US-CA",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-MI",
+            "US-NE",
+            "US-NV",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TN"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E320",
+          "Main!G320",
+          "Main!L320",
+          "Main!M320",
+          "Main!N320",
+          "Main!R320",
+          "Main!S320",
+          "Main!T320",
+          "Main!AE320",
+          "Main!AF320",
+          "Main!AG320",
+          "Main!AH320",
+          "Main!AI320"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-add.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.di-ltd.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E321",
+          "Main!G321",
+          "Main!L321",
+          "Main!M321",
+          "Main!N321",
+          "Main!R321",
+          "Main!S321",
+          "Main!T321",
+          "Main!AE321",
+          "Main!AF321",
+          "Main!AG321",
+          "Main!AH321",
+          "Main!AI321"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.di-ltd.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {},
+          "version": 1,
+          "applicants": [
+            "member"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "FUW",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "nso.di-ltd.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "nso.di-ltd.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "60-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "60-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "60-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "60-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E321",
+          "Main!G321",
+          "Main!L321",
+          "Main!M321",
+          "Main!N321",
+          "Main!R321",
+          "Main!S321",
+          "Main!T321",
+          "Main!AE321",
+          "Main!AF321",
+          "Main!AG321",
+          "Main!AH321",
+          "Main!AI321"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.di-ltd.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AZ",
+            "US-CA",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IN",
+            "US-IA",
+            "US-MA",
+            "US-MI",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TN"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E321",
+          "Main!G321",
+          "Main!L321",
+          "Main!M321",
+          "Main!N321",
+          "Main!R321",
+          "Main!S321",
+          "Main!T321",
+          "Main!AE321",
+          "Main!AF321",
+          "Main!AG321",
+          "Main!AH321",
+          "Main!AI321"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-term.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO318",
+              "Main!AP318",
+              "Main!AR318"
+            ],
+            "sourceText": "Preferred/Smoker\nIf \"No\" to Smoker Question - Preferred Rate;\nIf \"Yes\" to Smoker Question - Smoker Rate\nMale/Female and Tobacco\nMontanta residents get Female Rates",
+            "classes": [
+              "Smoker",
+              "Preferred"
+            ],
+            "selection": "tobacco",
+            "byTobacco": {
+              "yes": "Smoker",
+              "no": "Preferred"
+            },
+            "provisional": false,
+            "revisit": "Full underwriting quote mapping; QD, age/amount exceptions and tobacco lookback must be reconciled separately."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "required",
+            "tobacco": "required",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO318",
+            "Main!AP318",
+            "Main!AR318"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO318",
+          "Main!AP318",
+          "Main!AR318"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-term.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-10yr.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO322",
+              "Main!AP322",
+              "Main!AR322"
+            ],
+            "sourceText": "Preferred/Select/Standard\nIf \"No\" to Smoker Question - Preferred Rate;\nIf \"Yes\" to Smoker Question - Standard Rate\nMale/Female\nMontanta residents get Female Rates",
+            "classes": [
+              "Preferred",
+              "Select",
+              "Standard"
+            ],
+            "selection": "tobacco",
+            "byTobacco": {
+              "yes": "Standard",
+              "no": "Preferred"
+            },
+            "provisional": false,
+            "revisit": "Full underwriting quote mapping; QD, age/amount exceptions and tobacco lookback must be reconciled separately."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "required",
+            "tobacco": "required",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO322",
+            "Main!AP322",
+            "Main!AR322"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO322",
+          "Main!AP322",
+          "Main!AR322"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-10yr.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-20yr.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO323",
+              "Main!AP323",
+              "Main!AR323"
+            ],
+            "sourceText": "Preferred/Select/Standard\nIf \"No\" to Smoker Question - Preferred Rate;\nIf \"Yes\" to Smoker Question - Standard Rate\nMale/Female\nMontanta residents get Female Rates",
+            "classes": [
+              "Preferred",
+              "Select",
+              "Standard"
+            ],
+            "selection": "tobacco",
+            "byTobacco": {
+              "yes": "Standard",
+              "no": "Preferred"
+            },
+            "provisional": false,
+            "revisit": "Full underwriting quote mapping; QD, age/amount exceptions and tobacco lookback must be reconciled separately."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "required",
+            "tobacco": "required",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO323",
+            "Main!AP323",
+            "Main!AR323"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO323",
+          "Main!AP323",
+          "Main!AR323"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-20yr.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-50plus.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO319",
+              "Main!AP319",
+              "Main!AR319"
+            ],
+            "sourceText": "N/A\nN/A\nMale/Female\nMontanta residents get Female Rates",
+            "classes": [
+              "Prototype default"
+            ],
+            "selection": "single",
+            "provisional": true,
+            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "required",
+            "tobacco": "ignored",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO319",
+            "Main!AP319",
+            "Main!AR319"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO319",
+          "Main!AP319",
+          "Main!AR319"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-50plus.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.li-add.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO320",
+              "Main!AP320",
+              "Main!AR320"
+            ],
+            "sourceText": "N/A\nN/A\nMember Only\nFamily Coverage",
+            "classes": [
+              "Prototype default"
+            ],
+            "selection": "single",
+            "provisional": true,
+            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "ignored",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO320",
+            "Main!AP320",
+            "Main!AR320"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO320",
+          "Main!AP320",
+          "Main!AR320"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-add.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.di-ltd.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO321",
+              "Main!AP321",
+              "Main!AR321"
+            ],
+            "sourceText": "N/A\nN/A\nWaiting Period and Benefit Period",
+            "classes": [
+              "Prototype default"
+            ],
+            "selection": "single",
+            "provisional": true,
+            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "ignored",
+            "waitingPeriod": "provisional",
+            "benefitPeriod": "provisional",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO321",
+            "Main!AP321",
+            "Main!AR321"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO321",
+          "Main!AP321",
+          "Main!AR321"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ],
+  "coverageReviews": [
+    {
+      "key": "coverage-review.nso.di-ltd.work-hours",
+      "sourceReference": "Main!R321",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "nso.di-ltd.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.nso.di-ltd.work-hours",
+        "area": "Eligibility",
+        "siteKey": "nso",
+        "productKey": "di-ltd",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 20 hours per week",
+        "expectedBehavior": "Below 20 hours is ineligible; 20 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Existing threshold matches the source; boundary and missing-answer checks cover both runtime paths.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R321"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "nso.di-ltd.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 20
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    }
+  ]
+}

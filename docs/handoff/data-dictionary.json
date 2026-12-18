@@ -145,7 +145,7 @@
     {
       "table": "amountBands",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 519,
+      "rowCount": 481,
       "rowType": "AmountBands",
       "properties": [
         {
@@ -756,7 +756,7 @@
     {
       "table": "associationAliases",
       "file": "public/catalog/overview/associations.json",
-      "rowCount": 223,
+      "rowCount": 222,
       "rowType": "AssociationAlias",
       "properties": [
         {
@@ -852,7 +852,7 @@
     {
       "table": "associationEntities",
       "file": "public/catalog/overview/associations.json",
-      "rowCount": 121,
+      "rowCount": 120,
       "rowType": "AssociationEntity",
       "properties": [
         {
@@ -1459,7 +1459,7 @@
     {
       "table": "brandingProfiles",
       "file": "public/catalog/configurations/themes.json",
-      "rowCount": 18,
+      "rowCount": 17,
       "rowType": "BrandingProfileRow",
       "properties": [
         {
@@ -2259,7 +2259,7 @@
     {
       "table": "configurationDefinitions",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 605,
+      "rowCount": 604,
       "rowType": "ConfigurationDefinitionRow",
       "properties": [
         {
@@ -2429,7 +2429,7 @@
     {
       "table": "configurationValues",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 1252,
+      "rowCount": 1229,
       "rowType": "ConfigurationValueRow",
       "properties": [
         {
@@ -2851,7 +2851,7 @@
     {
       "table": "coverageAmountPatterns",
       "file": "public/catalog/rules/rules.json",
-      "rowCount": 1133,
+      "rowCount": 1095,
       "rowType": "CoverageAmountPatterns",
       "properties": [
         {
@@ -6139,7 +6139,7 @@
     {
       "table": "organizationProfiles",
       "file": "public/catalog/overview/tpas.json",
-      "rowCount": 33,
+      "rowCount": 32,
       "rowType": "LibraryRow<Omit<Tpa, \"id\">> & { organizationKey: string; }",
       "properties": [
         {
@@ -6353,7 +6353,7 @@
     {
       "table": "organizations",
       "file": "public/catalog/overview/tpas.json",
-      "rowCount": 33,
+      "rowCount": 32,
       "rowType": "Organization",
       "properties": [
         {
@@ -12683,7 +12683,7 @@
     {
       "table": "semanticRequirements",
       "file": "public/catalog/evidence/evidence.json",
-      "rowCount": 7560,
+      "rowCount": 426,
       "rowType": "SemanticRequirements",
       "properties": [
         {
@@ -14766,7 +14766,7 @@
     {
       "table": "supportProfiles",
       "file": "public/catalog/overview/associations.json",
-      "rowCount": 18,
+      "rowCount": 17,
       "rowType": "SupportProfileRow",
       "properties": [
         {
