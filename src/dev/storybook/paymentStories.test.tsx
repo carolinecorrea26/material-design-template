@@ -7,8 +7,9 @@ import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import * as stories from '../../components/payment/PaymentPage.stories';
 import * as sharedStories from '../../components/forms/SharedPaymentControls.stories';
 import * as sectionStories from '../../components/payment/PaymentSections.stories';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 vi.mock('../../app/usePrototypeRates', () => ({ usePrototypeRates: () => ({ premium: () => NaN, display: () => ({ status: 'needs-information' }) }) }));
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => vi.unstubAllGlobals());
 it.each(Object.entries(stories).filter(([key]) => key !== 'default'))('renders Payment %s using the real frame and cleans up its fixture', async (name, story) => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);

@@ -5,8 +5,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import * as stories from '../../components/feedback/ResumePage.stories';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
 it.each(Object.entries(stories).filter(([key]) => key !== 'default'))('renders Resume %s with real fields and cleans up its fixture', async (name, story) => {

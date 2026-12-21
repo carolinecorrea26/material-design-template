@@ -98,7 +98,9 @@ Global component registrations, canonical Storybook bindings, roles, dependency 
 `requirementCatalog.mjs` compiles these sources for both the Node catalog build and
 the browser. Library, prototype and Storybook resolve the same projection, including
 when loading an older saved snapshot. `public/catalog/portal.json` is a generated
-deployment bundle. Superseded authored records for the transferred pages and their
+deployment bundle of uncompiled catalog data, with the cross-Site identity tables
+resolved. Consumers compile it once where they load it (`compileSharedCatalog` in
+the browser, `compiledCatalog` in Node scripts) and resolve Sites from that. Superseded authored records for the transferred pages and their
 `parked/legacy` files have been removed. Historical migration inspectors use
 an explicit snapshot resolver so they can still compare captured evidence.
 

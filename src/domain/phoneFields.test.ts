@@ -6,7 +6,8 @@ import { validateSharedCatalog } from '../persistence/sharedCatalog';
 import { resolvePrototypeLibrary } from './prototypeLibrary';
 import { withFreshStartCatalog } from './freshStartCatalog';
 import { pageCatalogRows } from '../pages/admin/library/pageCatalogRows';
-const saved = () => JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
+const saved = () => readSharedCatalogFile();
 it('defaults companion IDs to the individual number field and rejects reused bindings', () => {
   expect(getPhoneTypeFieldId({ id: 'custom-phone' })).toBe('custom-phone-type');
   const fields = Object.values(fieldCatalog);

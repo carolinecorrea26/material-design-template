@@ -8,11 +8,12 @@ import { freshStartSource } from '../domain/freshStartCatalog';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { resolveFlowGate, applicantParticipatesInPage } from '../config/flowGates';
 import type { ApplicationFormValues } from '../app/ApplicationFormContext';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 const form = vi.hoisted(() => ({ values: {} as Record<string, unknown>, setPageValues: vi.fn(), saveApplication: vi.fn(async () => null) }));
 vi.mock('../app/ApplicationFormContext', () => ({ useApplicationForm: () => form }));
 vi.mock('../app/ApplicationSessionContext', () => ({ useApplicationSession: () => ({ reviewSubmitted: false, markReviewSubmitted: vi.fn() }) }));
 vi.mock('../app/SinglePageFlowContext', () => ({ useSinglePageFlow: () => null }));
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 let root: Root | undefined, host: HTMLDivElement;
 afterEach(async () => { if (root) await act(async () => root!.unmount()); root = undefined; host?.remove(); installPrototypeLibrary(null); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.clearAllMocks(); window.sessionStorage.clear(); });
 

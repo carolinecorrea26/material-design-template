@@ -12,8 +12,9 @@ import { getPageCollectionDefaults } from '../app/RoutePage';
 import { ApplicationFormContext } from '../app/ApplicationFormContext';
 import { ApplicationSessionContext } from '../app/ApplicationSessionContext';
 import HealthTele from './HealthTele';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 const fixture = (page: 'li' | 'ci') => {
   const scenario = healthPageScenario(page, true);
   const health = { ...scenario.health!, ...(page === 'li' ? { questionnaire: 'life' as const } : {}) };

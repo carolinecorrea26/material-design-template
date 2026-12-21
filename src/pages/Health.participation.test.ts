@@ -6,7 +6,8 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prot
 import { validateSharedCatalog } from '../persistence/sharedCatalog';
 import { applicantParticipatesInPage, resolvePageParticipation } from '../config/flowGates';
 import { validateHealthPage } from '../config/healthFollowUps';
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 afterEach(() => installPrototypeLibrary(null));
 it.each(['si', 'li', 'di', 'ci', 'cir'] as const)('%s uses only current adult elections and ignores retained answers for inactive people', kind => {
   const scenario = healthPageScenario(kind, true), page = scenario.health!.page;

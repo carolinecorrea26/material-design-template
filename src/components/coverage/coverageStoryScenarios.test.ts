@@ -4,7 +4,8 @@ import { installPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { resolveApplicationCoverage } from '../../domain/coverageRuntime';
 import { coverageStoryBaseValues, coverageStoryScenarios, type CoverageStoryScenario } from './coverageStoryScenarios';
 import { buildGlobalTemplate } from '../../dev/storybook/globalTemplate';
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')); 
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
+const catalog = readSharedCatalogFile(); 
 afterEach(() => installPrototypeLibrary(null));
 function fixture(scenario: CoverageStoryScenario) {
   const library = buildGlobalTemplate(catalog, scenario.capability, undefined, undefined, scenario.coverage);

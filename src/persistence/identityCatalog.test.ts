@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { validateSharedCatalog } from './sharedCatalog';
 import type { SharedCatalog } from './sharedCatalog';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const saved = (): SharedCatalog => JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const saved = (): SharedCatalog => readSharedCatalogFile();
 
 describe('identity authoring files and contracts', () => {
 

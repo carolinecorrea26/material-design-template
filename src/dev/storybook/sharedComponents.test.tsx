@@ -18,11 +18,12 @@ import { getPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/proto
 import { getFormTemplate } from '../../config/template/resolveTemplate';
 import { Embedded } from '../../app/SinglePageApplication.stories';
 import { ConfiguredArtwork, BrokenArtwork } from '../../components/content/ClientCategoryIcon.stories';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 afterEach(() => vi.unstubAllGlobals());
 it('mounts real embedded application sections through the supported template contract and restores preview state', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   const original = JSON.stringify(catalog), previous = getPrototypeLibrary(), url = window.location.href;
   const stored = sessionStorage.getItem('activeFormTemplate');
   const host = document.createElement('div'), root = createRoot(host); document.body.append(host);
@@ -57,7 +58,7 @@ it('uses configured artwork and the existing factory fallback after an image err
 it('isolates whole-page runtimes and safely restores nested preview owners', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   expect(preview.parameters?.docs).toMatchObject({ story: { inline: false } });
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   const previous = getPrototypeLibrary();
   const first = resolvePrototypeLibrary(catalog.data, 'asce', 'preview-isolation');
   const second = resolvePrototypeLibrary(catalog.data, 'waepa-gi', 'preview-isolation');
@@ -79,7 +80,7 @@ it('isolates whole-page runtimes and safely restores nested preview owners', asy
 
 it('keeps preview session flags in memory across nested fixtures and resets them for a new example', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   const library = resolvePrototypeLibrary(catalog.data, 'asce', 'preview-session');
   const scope = { siteKey: library.site.siteKey };
   const key = `applicationSession:${JSON.stringify([scope.siteKey, 'draft'])}`;
@@ -113,7 +114,7 @@ it('keeps preview session flags in memory across nested fixtures and resets them
 
 it('uses the common runtime and matching presentation contexts for Coverage examples', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   const previous = getPrototypeLibrary();
   const library = resolvePrototypeLibrary(catalog.data, 'asce', 'coverage-owner');
   function Probe() {

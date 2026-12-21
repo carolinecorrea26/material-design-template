@@ -5,8 +5,9 @@ import { resolveMappedFields } from './requirementFieldDefinitions.mjs';
 import { compileRequirementCatalog } from './requirementCatalog.mjs';
 import { resolveEffectiveSite } from './effectiveSite';
 import { installPrototypeLibrary } from './prototypeLibrary';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const fields = () => structuredClone(freshStartSource().fields);
 afterEach(() => installPrototypeLibrary(null));
 it.each(['first-name', 'last-name', 'beneficiary-information-opt-in', 'beneficiary-relationship', 'beneficiary-share', 'beneficiary-trust-name', 'beneficiary-trust-date'])('keeps %s included and required in the Beneficiary placement', id => {

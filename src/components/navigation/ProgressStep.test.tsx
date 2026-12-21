@@ -11,8 +11,9 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/p
 import { prototypeCatalogData, type SharedCatalog } from '../../persistence/sharedCatalog';
 import { withApplicantsApplying } from '../../utils/applicantsApplying';
 import type { PageId } from '../../types';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as SharedCatalog;
+const catalog = readSharedCatalogFile() as SharedCatalog;
 const values = withApplicantsApplying({ membership: 'yes', 'birth-date': '1990-01-01', 'state-province': 'VA', 'zip-postal-code': '22101', dependents: [], coverageSelections: ['li-10yr'], productApplicants: { 'li-10yr': ['member'] }, coverageAmounts: { 'li-10yr:member': 100000 } });
 let root: Root;
 let container: HTMLDivElement;

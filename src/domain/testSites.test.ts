@@ -4,8 +4,9 @@ import { freshStartSource } from './freshStartCatalog';
 import { resolvePrototypeLibrary } from './prototypeLibrary';
 import { testSiteKeys, testSiteSource, withTestSiteIdentities } from '../test/testSites';
 import type { LibraryCatalog } from '../services/libraryCatalogService';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
+const catalog = readSharedCatalogFile() as LibraryCatalog;
 const identityFields = ['id', 'key', 'siteKey', 'siteId', 'hostingAssociationKey', 'hostingAssociationId', 'associationId', 'organizationKey'];
 const testIdentity = new RegExp(`^(?:client:|site:|association-context\\.|tpa-)?(?:${testSiteKeys.join('|')})(?:[.:]|--|$)`);
 

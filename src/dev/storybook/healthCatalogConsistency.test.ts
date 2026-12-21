@@ -4,9 +4,10 @@ import { resolveCompiledPrototypeLibrary } from '../../domain/prototypeLibrary';
 import type { SharedCatalog } from '../../persistence/sharedCatalog';
 import fieldDetails from '../../../requirements/parked/field-details.json';
 import abeProducts from '../../../requirements/parked/sites/abe/products.json';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 it('preserves the authored Critical Illness wording and ABE questionnaire assignment in the published catalog', () => {
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as SharedCatalog;
+  const catalog = readSharedCatalogFile() as SharedCatalog;
   const abe = resolveCompiledPrototypeLibrary(catalog.data, 'abe', 'storybook:health-catalog');
   const californiaQuestion = fieldDetails.fields.find(field => field.id === 'health-ci-q11-ca')!;
   expect(abe.fields.find(field => field.id === californiaQuestion.id)?.label).toBe(californiaQuestion.label);

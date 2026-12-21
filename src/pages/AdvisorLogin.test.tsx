@@ -5,8 +5,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import meta from '../components/layout/AdvisorPages.stories';
 import { getPrototypeLibrary } from '../domain/prototypeLibrary';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 let container: HTMLDivElement, root: Root;
 const scrollIntoView = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollIntoView');
 beforeEach(() => {

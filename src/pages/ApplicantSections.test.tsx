@@ -10,8 +10,9 @@ import Eligibility from './Eligibility';
 import Profile from './Profile';
 import Review from './Review';
 import Receipt from './Receipt';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const form = vi.hoisted(() => ({ values: {} as Record<string, unknown>, setPageValues: vi.fn() }));
 vi.mock('../app/ApplicationFormContext', () => ({ useApplicationForm: () => form }));
 vi.mock('../app/ApplicationSessionContext', () => ({ useApplicationSession: () => ({ reviewSubmitted: false, advisorApplicantFlow: false, setAdvisorApplicantFlow: vi.fn(), markReviewSubmitted: vi.fn() }) }));

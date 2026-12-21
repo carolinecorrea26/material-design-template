@@ -7,6 +7,7 @@ import { ComponentContentContext } from './ComponentContentContext';
 import QuickDecisionInfoBox from './QuickDecisionInfoBox';
 import ApplicationReviewDrawerContent from './ApplicationReviewDrawerContent';
 import AppDrawer from '../layout/AppDrawer';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 afterEach(() => vi.unstubAllGlobals());
 
 it.each([false, true])('animates the icon once when revealed and respects reduced motion (%s)', async reducedMotion => {
@@ -36,7 +37,7 @@ it.each([false, true])('animates the icon once when revealed and respects reduce
 
 it('uses supplied shared copy for availability and both expansion controls', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   const { content } = resolvePrototypeLibrary(catalog.data, 'asce', 'quick-decision-content');
   Object.assign(content.help.quickDecision, { availability: 'Configured availability.', showMore: 'Read details', showLess: 'Hide details' });
   const container = document.createElement('div'), root = createRoot(container); document.body.append(container);

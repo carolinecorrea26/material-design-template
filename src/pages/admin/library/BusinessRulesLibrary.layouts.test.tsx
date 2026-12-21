@@ -6,8 +6,9 @@ import { projectLibraryCatalog } from '../../../services/libraryCatalogService';
 import { LibraryProjectContext, type ProjectScope } from '../../../domain/libraryProjectState';
 vi.mock('./LibraryCatalogContext', () => ({ useLibraryCatalog: () => catalog }));
 import BusinessRulesLibrary from './BusinessRulesLibrary';
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
-const catalog = projectLibraryCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = projectLibraryCatalog(readSharedCatalogFile());
 function table(layout: string | undefined, query: string, siteKey = 'asce', applicant?: string, scope: ProjectScope | null = null, filters: Record<string, string> = {}) {
   const search = new URLSearchParams({ ...filters, q: query, ...(layout ? { templates: layout } : {}), ...(applicant ? { applicant } : {}) });
   const html = renderToStaticMarkup(<MemoryRouter initialEntries={[`/library?${search}`]}><LibraryProjectContext.Provider value={scope}><BusinessRulesLibrary siteKey={siteKey} /></LibraryProjectContext.Provider></MemoryRouter>);

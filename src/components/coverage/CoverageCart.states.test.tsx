@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { MemoryRouter } from 'react-router-dom';
 import { ApplicationFormContext } from '../../app/ApplicationFormContext';
 import { withFreshStartCatalog } from '../../domain/freshStartCatalog';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 vi.mock('../../app/usePrototypeRates', () => ({ usePrototypeRates: () => ({ enabled: false }) }));
 let root: Root, container: HTMLDivElement;
 beforeEach(() => {
@@ -20,7 +21,7 @@ afterEach(async () => { await act(async () => root.unmount()); container.remove(
 
 it('keeps the WAEPA cart a summary even when application eligibility facts are incomplete', async () => {
   window.history.replaceState(null, '', '/coverage?site=waepa');
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   const library = resolvePrototypeLibrary(catalog.data, 'waepa', 'cart-summary');
   installPrototypeLibrary(library);
   await act(async () => root.render(<ApplicationFormContext.Provider value={{

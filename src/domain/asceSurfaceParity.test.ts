@@ -22,9 +22,10 @@ import { resolveQuestionParticipation } from "./coverageJourney";
 import { applicationRiderOptions, reconcileApplicationRiders } from "./applicationRiders";
 import { getActiveFormFlow } from "../config/formFlow";
 import type { ApplicationFormValues } from "../app/ApplicationFormContext";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const catalog = {
-  ...validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8"))),
+  ...validateSharedCatalog(readSharedCatalogFile()),
   revision: "test:asce-current-catalog",
 };
 const library = resolvePrototypeLibrary(catalog.data, "asce", catalog.revision);

@@ -7,22 +7,12 @@
       "references": [
         {
           "table": "pages",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pages"
-          ],
           "keys": [
             "membership"
           ]
         },
         {
           "table": "sitePages",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "sitePages"
-          ],
           "keys": [
             "aafpins.membership",
             "abe.membership",
@@ -41,11 +31,6 @@
         },
         {
           "table": "pageSections",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pageSections"
-          ],
           "keys": [
             "membership.default",
             "membership.membershipInformation"
@@ -53,11 +38,6 @@
         },
         {
           "table": "pageFields",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pageFields"
-          ],
           "keys": [
             "membership.membership",
             "membership.title",
@@ -96,11 +76,6 @@
         },
         {
           "table": "pageSectionFields",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pageSectionFields"
-          ],
           "keys": [
             "membership.default.membership",
             "membership.default.title",
@@ -138,11 +113,6 @@
         },
         {
           "table": "siteFieldConfigurations",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "siteFieldConfigurations"
-          ],
           "keys": [
             "requirements.global.membership.title",
             "requirements.global.membership.first-name",
@@ -583,11 +553,6 @@
         },
         {
           "table": "fields",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "fields"
-          ],
           "keys": [
             "membership",
             "title",
@@ -626,20 +591,10 @@
         },
         {
           "table": "validationRules",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "validationRules"
-          ],
           "keys": []
         },
         {
           "table": "components",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "components"
-          ],
           "keys": [
             "component-app-shell",
             "component-app-header",
@@ -699,11 +654,6 @@
         },
         {
           "table": "flowSteps",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "flowSteps"
-          ],
           "keys": [
             "client:waepa.tpaVerification.waepa-attestation",
             "global:*.advisor.advisor-membership",
@@ -712,11 +662,6 @@
         },
         {
           "table": "flowTransitions",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "flowTransitions"
-          ],
           "keys": [
             "client:waepa.tpaVerification.waepa-attestation-lookup",
             "global:*.advisor.advisor-1",
@@ -728,11 +673,6 @@
         },
         {
           "table": "contentEntries",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "contentEntries"
-          ],
           "keys": [
             "membership.title",
             "membership.subhead",
@@ -767,22 +707,12 @@
       "references": [
         {
           "table": "pages",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pages"
-          ],
           "keys": [
             "eligibility"
           ]
         },
         {
           "table": "sitePages",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "sitePages"
-          ],
           "keys": [
             "aafpins.eligibility",
             "abe.eligibility",
@@ -801,11 +731,6 @@
         },
         {
           "table": "pageSections",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pageSections"
-          ],
           "keys": [
             "eligibility.selfEligibility",
             "eligibility.spouseSection",
@@ -814,11 +739,6 @@
         },
         {
           "table": "pageFields",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pageFields"
-          ],
           "keys": [
             "eligibility.birth-date",
             "eligibility.zip-postal-code",
@@ -832,11 +752,6 @@
         },
         {
           "table": "pageSectionFields",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pageSectionFields"
-          ],
           "keys": [
             "eligibility.selfEligibility.birth-date",
             "eligibility.selfEligibility.zip-postal-code",
@@ -858,11 +773,6 @@
         },
         {
           "table": "siteFieldConfigurations",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "siteFieldConfigurations"
-          ],
           "keys": [
             "requirements.aafpins.eligibility.birth-date",
             "requirements.aafpins.eligibility.zip-postal-code",
@@ -1154,11 +1064,6 @@
         },
         {
           "table": "fields",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "fields"
-          ],
           "keys": [
             "dependents",
             "spouse-membership",
@@ -1186,20 +1091,10 @@
         },
         {
           "table": "validationRules",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "validationRules"
-          ],
           "keys": []
         },
         {
           "table": "components",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "components"
-          ],
           "keys": [
             "component-app-shell",
             "component-app-header",
@@ -1265,11 +1160,6 @@
         },
         {
           "table": "flowSteps",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "flowSteps"
-          ],
           "keys": [
             "global:*.advisor.advisor-eligibility",
             "global:*.consumer.consumer-eligibility",
@@ -1278,11 +1168,6 @@
         },
         {
           "table": "flowTransitions",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "flowTransitions"
-          ],
           "keys": [
             "global:*.advisor.advisor-6",
             "global:*.advisor.advisor-7",
@@ -1295,11 +1180,6 @@
         },
         {
           "table": "contentEntries",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "contentEntries"
-          ],
           "keys": [
             "eligibility.title",
             "eligibility.subhead",
@@ -1343,22 +1223,12 @@
       "references": [
         {
           "table": "pages",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pages"
-          ],
           "keys": [
             "coverage"
           ]
         },
         {
           "table": "sitePages",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "sitePages"
-          ],
           "keys": [
             "aafpins.coverage",
             "abe.coverage",
@@ -1377,11 +1247,6 @@
         },
         {
           "table": "pageSections",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pageSections"
-          ],
           "keys": [
             "coverage.coveragePortfolio",
             "coverage.coverageCategories",
@@ -1399,11 +1264,6 @@
         },
         {
           "table": "pageFields",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pageFields"
-          ],
           "keys": [
             "coverage.gender",
             "coverage.smoker",
@@ -1432,11 +1292,6 @@
         },
         {
           "table": "pageSectionFields",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "pageSectionFields"
-          ],
           "keys": [
             "coverage.selfCoverageQuestions.gender",
             "coverage.selfCoverageQuestions.smoker",
@@ -1465,11 +1320,6 @@
         },
         {
           "table": "siteFieldConfigurations",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "siteFieldConfigurations"
-          ],
           "keys": [
             "requirements.aafpins.coverage.gender",
             "requirements.aafpins.coverage.smoker",
@@ -1995,11 +1845,6 @@
         },
         {
           "table": "fields",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "fields"
-          ],
           "keys": [
             "disability-membership-class",
             "disability-hazardous-duty-pay",
@@ -2045,20 +1890,10 @@
         },
         {
           "table": "validationRules",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "validationRules"
-          ],
           "keys": []
         },
         {
           "table": "components",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "components"
-          ],
           "keys": [
             "component-app-shell",
             "component-app-header",
@@ -2129,11 +1964,6 @@
         },
         {
           "table": "flowSteps",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "flowSteps"
-          ],
           "keys": [
             "global:*.advisor.advisor-coverage",
             "global:*.consumer.consumer-coverage"
@@ -2141,11 +1971,6 @@
         },
         {
           "table": "flowTransitions",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "flowTransitions"
-          ],
           "keys": [
             "global:*.advisor.advisor-8",
             "global:*.advisor.advisor-9",
@@ -2158,11 +1983,6 @@
         },
         {
           "table": "contentEntries",
-          "file": "public/catalog/portal.json",
-          "path": [
-            "data",
-            "contentEntries"
-          ],
           "keys": [
             "coverage.alert.joint-spouse-benefit",
             "coverage.note.cir-minimum-base",

@@ -6,8 +6,9 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { ApplicationSessionContext } from '../../app/ApplicationSessionContext';
 import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import * as stories from '../../components/contact/ContactPage.stories';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => vi.unstubAllGlobals());
 it.each(Object.entries(stories).filter(([key]) => key !== 'default'))('renders Contact %s using real fresh-start products and configuration', async (name, story) => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);

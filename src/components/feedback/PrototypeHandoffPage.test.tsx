@@ -7,12 +7,13 @@ import PrototypeHandoffPage, { prototypeHandoffScreens } from './PrototypeHandof
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
 import { validateSharedCatalog } from '../../persistence/sharedCatalog';
 import { validatePrototypeHandoffs } from '../../domain/prototypeHandoffs.mjs';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 const state = vi.hoisted(() => ({ pending: false, showingPageLoader: false, error: '', submitted: vi.fn() }));
 // Exercise the handoff's submit contract; RoutePage.persistence tests separately
 // verify the shared save/error/transition implementation behind that contract.
 vi.mock('../../app/RoutePage', () => ({ default: ({ pageId, children }: any) => <form id={`${pageId}-form`} onSubmit={event => { event.preventDefault(); state.submitted(); }}>{children({ pageError: state.error, navigationPending: state.pending, showingPageLoader: state.showingPageLoader })}</form> }));
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 let root: Root, host: HTMLDivElement;
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);

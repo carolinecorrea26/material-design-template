@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 import { createComponentAnalyzer, unwrap } from './storybook-component-analysis.mjs';
 import { readStoryInventory, walkFiles } from './storybook-inventory.mjs';
+import { bundlePath, compiledCatalog } from './catalog-parts.mjs';
 
 const analyzer = createComponentAnalyzer();
 const allFiles = walkFiles('src').filter(file => /\.tsx$/.test(file) && !/\.(stories|test)\./.test(file));
@@ -28,7 +29,7 @@ function reachable(roots) {
  return result;
 }
 const storyReach = new Map(stories.map(story => [story.id, reachable(story.components.map(component => component.source))]));
-const catalog = JSON.parse(fs.readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = compiledCatalog(JSON.parse(fs.readFileSync(bundlePath, 'utf8')));
 const special = {
  'src/components/layout/InternalPageShell.tsx': { disposition: 'internal-reference-shell', reason: 'Shell for internal reference/documentation routes; accounted separately from applicant UI.' },
  'src/components/home/HeroClouds.tsx': { disposition: 'page-only-decoration', reason: 'Real Home decoration. No Home-page composition story mounts it.' },

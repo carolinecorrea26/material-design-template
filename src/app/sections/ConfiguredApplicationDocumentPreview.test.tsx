@@ -7,6 +7,7 @@ import ConfiguredApplicationDocumentPreview from "./ConfiguredApplicationDocumen
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "../../domain/prototypeLibrary";
 import { validateSharedCatalog } from "../../persistence/sharedCatalog";
 import type { RateDisplayState } from "../../domain/rateDisplay";
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 const rates = vi.hoisted(() => ({ member: { status: "available", amount: 21.23 } as RateDisplayState }));
 vi.mock("../usePrototypeRates", () => ({
@@ -23,7 +24,7 @@ afterEach(async () => {
 it("shows applicant-specific coverage amounts and mock rates without a bottom estimate bar or download", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   window.history.replaceState(null, "", "/review?site=asce");
-  const catalog = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+  const catalog = validateSharedCatalog(readSharedCatalogFile());
   installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, "asce", "test:preview"));
   const values = {
     membership: "yes", dependents: ["spouse"], "first-name": "Taylor", "spouse-first-name": "Sam",
@@ -48,7 +49,7 @@ it("shows applicant-specific coverage amounts and mock rates without a bottom es
 it("ignores a saved billing cadence when the product has no payment collection", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   window.history.replaceState(null, "", "/review?site=ama-gi");
-  const catalog = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+  const catalog = validateSharedCatalog(readSharedCatalogFile());
   installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, "ama-gi", "test:preview"));
   rates.member = { status: "available", amount: 21.23 };
   const values = { membership: "student", coverageSelections: ["li-term"], productApplicants: { "li-term": ["member"] }, coverageAmounts: { "li-term:member": 50000 }, "payment-frequency:li-term": "annually" };

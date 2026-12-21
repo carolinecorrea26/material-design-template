@@ -8,8 +8,9 @@ import { getTpaForAssociation } from "../../repositories/sites";
 import { readMockEmailPreviews } from "../../utils/mockEmail";
 import AppFooter from "./AppFooter";
 import ClientHelpBanner from "./ClientHelpBanner";
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const database = JSON.parse(readFileSync("public/catalog/portal.json", "utf8")).data as DatabaseSchema;
+const database = readSharedCatalogFile().data as DatabaseSchema;
 afterEach(() => { installPrototypeLibrary(null); window.history.replaceState(null, "", "/"); window.sessionStorage.clear(); window.localStorage.clear(); });
 
 function install(siteKey: string) {

@@ -8,13 +8,14 @@ import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { Member, MemberAndSpouse, MemberAndChild, NoticeOnlyChildren, ApplicantOnly, MatchedMemberVerification } from '../../components/eligibility/EligibilityPage.stories';
 import { AllowedResidencyOptions } from '../../components/eligibility/EligibilitySections.stories';
 import { Empty, WithoutStudentQuestion, AdditionalChildQuestions } from '../../components/eligibility/EligibilityChildren.stories';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock('../../persistence/sharedCatalog', async original => {
   const source = await original<typeof import('../../persistence/sharedCatalog')>();
   const { readFileSync } = await import('node:fs');
-  return { ...source, readSharedCatalog: async () => JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) };
+  return { ...source, readSharedCatalog: async () => readSharedCatalogFile() };
 });
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => vi.unstubAllGlobals());
 it.each([
   ['Member', Member, false, false, true],

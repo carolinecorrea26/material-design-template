@@ -10,8 +10,9 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prot
 import { candidateMockRatingService } from '../mock/client';
 import EstimatedRate from '../components/coverage/EstimatedRate';
 import { coverageStoryBaseValues } from '../components/coverage/coverageStoryScenarios';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const data = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data;
+const data = readSharedCatalogFile().data;
 let root: Root, container: HTMLDivElement;
 const quote = vi.spyOn(candidateMockRatingService, 'quote');
 let rates: ReturnType<typeof usePrototypeRates>;

@@ -11,8 +11,9 @@ import { resolveApplicationCoverage, validateApplicationCoverages } from "./cove
 import { coverageLifeMaximumError } from "./coverageSubmitValidation";
 import { verifiedPortfolioAmount } from "./tpaPortfolioAmounts";
 import { resolveNormalizedBenefit } from "./benefitPolicy";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = { ...validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8"))), revision: "test:asce-tpa-portfolio" };
+const catalog = { ...validateSharedCatalog(readSharedCatalogFile()), revision: "test:asce-tpa-portfolio" };
 const library = resolvePrototypeLibrary(catalog.data, "asce", catalog.revision);
 const client = library.client;
 const verified = tpaOutcomeValues({ existingMember: true, activeCoverage: true }, resolveTpaOutcome(client, { existingMember: true, activeCoverage: true }, true));

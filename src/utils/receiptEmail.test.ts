@@ -9,11 +9,12 @@ import { getMockEmailSamples, readMockEmailPreviews, sendReceiptMockEmail } from
 import { emailTemplateRows } from '../components/docs/emailTemplateRows';
 import ReceiptCoverageDecision from '../components/receipt/ReceiptCoverageDecision';
 import { getDecisionStatus, type QdDecisionResult } from './coverageDecisions';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 beforeEach(() => {
   const entries = new Map<string, string>();
   vi.stubGlobal('localStorage', { getItem: (key: string) => entries.get(key) ?? null, setItem: (key: string, value: string) => entries.set(key, value), removeItem: (key: string) => entries.delete(key), clear: () => entries.clear() });
   window.history.replaceState(null, '', '/?site=asce');
-  installPrototypeLibrary(resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'receipt-email'));
+  installPrototypeLibrary(resolvePrototypeLibrary(readSharedCatalogFile().data, 'asce', 'receipt-email'));
 });
 afterEach(() => { installPrototypeLibrary(null); sessionStorage.clear(); vi.unstubAllGlobals(); });
 it('uses the requested applicant salutation, copy, selected product decisions and administrator signature', async () => {

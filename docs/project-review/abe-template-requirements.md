@@ -783,6 +783,7 @@ This first-pass Components inventory comes from the same saved catalog as Portal
 | `component-offline-banner` | OfflineBanner | Connection notice shown above the header. | Components / Feedback and overlays / Banners | `feedback-technical-error--offline` |
 | `component-progress-step` | ProgressStep | The steps (Getting started, Choose your coverage, and so on) and the breadcrumbs within the current step. | Components / Navigation | `navigation-progressstep--collapsed-steps` |
 | `component-form-route-page` | FormRoutePage | Wraps each consumer form page: title, steps, breadcrumbs, back, help, validation, saving and Next. | Components / Layout | `application-patterns-application-page-template--standard-form-page` |
+| `component-single-page-sections` | SinglePageSections | Hosts participating forms inside Home, keeps the current section and saved answers, and lets applicants reopen completed sections when editing is allowed. | Components / Layout | `layout-single-page-application--embedded` |
 | `component-form-shell` | FormShell | The visual surface a form sits on. | Components / Layout / Containers | `layout-formshell--default` |
 | `component-page-shell` | PageShell | Shared page container and layout. | Components / Layout / Containers | `layout-pageshell--default` |
 | `component-page-header` | PageHeader | Page title, supporting copy, back action and contextual help. | Components / Layout / Headings and dividers | `layout-pageheader--default` |

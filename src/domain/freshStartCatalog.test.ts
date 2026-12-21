@@ -49,8 +49,9 @@ import { coveragePolicyConfigurationDefinitions } from './requirementCoveragePol
 import { urlParameters as referenceUrlParameters } from '../content/docs/urlParameters';
 import { resolveApplicationCoverage } from './coverageRuntime';
 import { resolveActiveAssociationFromApplication } from '../data/activeAssociation';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const deployed = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+const deployed = validateSharedCatalog(readSharedCatalogFile());
 // Keep the established page-review fixture scoped to ASCE. Synthetic Sites in
 // this suite exercise inheritance; restoredSites.test.ts covers all enrollments.
 const baseline = Object.fromEntries(Object.entries(deployed.data).map(([table, rows]) => [table,

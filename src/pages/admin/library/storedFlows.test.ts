@@ -8,7 +8,8 @@ import { flowStageDetail, flowStages } from '../../../domain/flowStages.mjs';
 import { effectiveFlow } from './effectiveFlow';
 import { resolveIntakeFormFlow } from '../../../config/formFlow';
 import type { FormTemplate } from '../../../config/template/resolveTemplate';
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
+const catalog = readSharedCatalogFile() as LibraryCatalog;
 const projectedCatalog = projectLibraryCatalog(catalog);
 
 it.each(['all', 'asce'])('reconstructs all shared graphs after removing saved topology (%s)', site => {

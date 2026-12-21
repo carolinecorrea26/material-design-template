@@ -7,8 +7,9 @@ import { resolvePrototypeLibrary } from './prototypeLibrary';
 import { projectLibraryCatalog } from '../services/libraryCatalogService';
 import { libraryRequirementRows } from '../pages/admin/library/libraryRequirementRows';
 import model from '../../requirements/global/rules/model.json';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const id = model.rules[0].id;
 
 it('defines configuration resolution once and records placements separately from its identity', () => {

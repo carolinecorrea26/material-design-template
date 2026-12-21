@@ -9,8 +9,9 @@ import { resolveIntakeFormFlow } from '../../../config/formFlow';
 import { matchesLibraryProject } from '../../../domain/libraryProjectState';
 import { applicationFormRows } from '../../../domain/applicationForms';
 import { resolvePageCatalog } from '../../../domain/pageCatalog';
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
-const catalog: LibraryCatalog = { ...JSON.parse(readFileSync("public/catalog/portal.json", "utf8")), revision: "test" };
+const catalog: LibraryCatalog = { ...readSharedCatalogFile(), revision: "test" };
 
 describe("page table requirements and field references", () => {
   it("includes each page's available modal and drawer fields with explicit container labels", () => {

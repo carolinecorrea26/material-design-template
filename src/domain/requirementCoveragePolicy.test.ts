@@ -14,8 +14,9 @@ import { freshStartSource } from './freshStartCatalog';
 import { libraryRequirementRows } from "../pages/admin/library/libraryRequirementRows";
 import { fieldSurfaceRows } from "../pages/admin/library/fieldSurfaceRows";
 import { storedLibraryRows } from "../pages/admin/library/storedLibraryModel";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = { ...validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8"))), revision: "test:coverage-json" };
+const catalog = { ...validateSharedCatalog(readSharedCatalogFile()), revision: "test:coverage-json" };
 const library = resolvePrototypeLibrary(catalog.data, "asce", catalog.revision);
 const base = {
   membership: "yes", "birth-date": "1990-01-01", "spouse-birth-date": "1990-01-01", "state-province": "NY", dependents: ["spouse"],

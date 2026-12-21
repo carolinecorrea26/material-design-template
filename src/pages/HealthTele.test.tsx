@@ -10,12 +10,13 @@ import { validateHealthPage } from '../config/healthFollowUps';
 import { getPageCollectionDefaults } from '../app/RoutePage';
 import { validateSharedCatalog } from '../persistence/sharedCatalog';
 import { installPrototypeLibrary, resolvePrototypeLibrary, type PrototypeLibrary } from '../domain/prototypeLibrary';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const form = vi.hoisted(() => ({ values: {} as Record<string, unknown>, setPageValues: vi.fn() }));
 vi.mock('../app/ApplicationFormContext', () => ({ useApplicationForm: () => form }));
 vi.mock('../app/ApplicationSessionContext', () => ({ useApplicationSession: () => ({ reviewSubmitted: false, advisorApplicantFlow: false, setAdvisorApplicantFlow: vi.fn() }) }));
 vi.mock('../app/SinglePageFlowContext', () => ({ useSinglePageFlow: () => null }));
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 let baseline: PrototypeLibrary;
 beforeAll(() => {
   baseline = resolvePrototypeLibrary(catalog.data, 'asce', 'health-life-test');

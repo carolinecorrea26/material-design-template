@@ -7,6 +7,7 @@ import Payment from './Payment';
 import { paymentDefaultSections } from '../config/fields/paymentFields';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { mockRequest } from '../mock/client';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 const continueNavigation = vi.fn();
 vi.mock('../mock/client', () => ({ mockRequest: vi.fn() }));
 vi.mock('../components/forms/FieldRenderer', () => ({ default: () => null }));
@@ -18,7 +19,7 @@ vi.mock('../app/RoutePage', () => ({ default: ({ children, onBeforeNext }: { chi
 it.each(['true', 'false'])('does not add payment authorization/submission to normal Next when mock platform=%s', async enabled => {
   vi.stubEnv('VITE_MOCK_PLATFORM_ENABLED', enabled); vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true); vi.clearAllMocks();
   window.history.replaceState(null, '', '/payment?site=asce');
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'asce', 'payment-collection-only'));
   const host = document.createElement('div'), root = createRoot(host); document.body.append(host);
   try {

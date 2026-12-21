@@ -12,13 +12,14 @@ import ErrorPage from './ErrorPage';
 import { applicantRecovery, rememberResumeSession, resumeSessionQuery } from '../services/applicantSaveService';
 import { advisorRecoveryFlow } from '../domain/resumeLinkContext.mjs';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const form = vi.hoisted(() => ({ values: {} as Record<string, unknown>, savedApplicationExpiresAt: undefined as number | undefined, setPageValues: vi.fn(), resetValues: vi.fn(), restoreApplication: vi.fn(), saveApplication: vi.fn(), getApplicationGeneration: vi.fn(() => 0) }));
 const session = vi.hoisted(() => ({ reviewSubmitted: false, advisorApplicantFlow: false, resetApplicationSession: vi.fn(), setAdvisorApplicantFlow: vi.fn(), markReviewSubmitted: vi.fn() }));
 vi.mock('../app/ApplicationFormContext', () => ({ useApplicationForm: () => form }));
 vi.mock('../app/ApplicationSessionContext', () => ({ useApplicationSession: () => session }));
 vi.mock('../services/applicantSaveService', async original => ({ ...await original<typeof import('../services/applicantSaveService')>(), readSavedApplication: () => null, applicantRecovery: { request: vi.fn(), challenge: vi.fn(), verify: vi.fn(), outbox: vi.fn() } }));
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const library = resolvePrototypeLibrary(catalog.data, 'asce', 'advisor-resume-final');
 const query = '?site=asce&applicationId=fixture&recipient=member@example.invalid&recoveryId=fixture&token=fictional';
 const advisor = { 'advisor-email': 'advisor@example.invalid', 'advisor-phone': '2125550100', 'advisor-code': 'EXAMPLE' };

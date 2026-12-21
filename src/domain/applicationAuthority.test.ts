@@ -12,8 +12,9 @@ import { coverageLifeMaximumError } from './coverageSubmitValidation';
 import { freshStartSource } from './freshStartCatalog';
 import { selectedApplicationApplicants } from './applicantParticipation';
 import { requirementText } from './requirementContent';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const data = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data;
+const data = readSharedCatalogFile().data;
 const base = { membership: 'yes', 'birth-date': '1990-01-01', 'spouse-birth-date': '1940-01-01', 'state-province': 'NY', gender: 'male', smoker: 'no' };
 afterEach(() => installPrototypeLibrary(null));
 const load = () => { const library = resolvePrototypeLibrary(data, 'asce', 'authority-regression'); installPrototypeLibrary(library); return library; };

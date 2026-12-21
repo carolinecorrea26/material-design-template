@@ -5,13 +5,14 @@ import MemberVerification from "./MemberVerification";
 import { readFileSync } from 'node:fs';
 import { installPrototypeLibrary, resolvePrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
 import { validateSharedCatalog } from '../../persistence/sharedCatalog';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 let root: Root;
 let container: HTMLDivElement;
 const onClose = vi.fn();
 let library: PrototypeLibrary;
 beforeAll(() => {
-  const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+  const catalog = validateSharedCatalog(readSharedCatalogFile());
   library = resolvePrototypeLibrary(catalog.data, 'asce', 'eligibility-content');
 });
 beforeEach(() => {

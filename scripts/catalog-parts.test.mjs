@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { activeCatalog, readCatalogParts } from './catalog-parts.mjs';
+import { activeCatalog, compiledCatalog, readCatalogParts } from './catalog-parts.mjs';
 import { validateIdentityCatalog } from '../src/persistence/identityCatalog.ts';
 import { normalizeSiteReferences } from '../src/domain/siteIdentity.mjs';
 const saved = () => JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
 it('preserves every bundled record across separate entity files', () => {
   const parts = readCatalogParts();
-  expect(activeCatalog(parts)).toEqual(saved());
+  expect(activeCatalog()).toEqual(saved());
   const groups = {
     tpas: ['organizations', 'organizationProfiles'],
     associations: ['associations', 'associationEntities', 'associationAliases', 'associationAffiliations', 'supportProfiles'],
@@ -34,7 +34,7 @@ it('separates page structure from Content and keeps supporting data explicit', (
 });
 
 it('exports portable property contracts and existing page references for handoff', () => {
-  const catalog = saved();
+  const catalog = compiledCatalog();
   const dictionaryText = readFileSync('docs/handoff/data-dictionary.json', 'utf8');
   expect(dictionaryText).not.toContain(process.cwd());
   const dictionary = JSON.parse(dictionaryText);
@@ -44,8 +44,7 @@ it('exports portable property contracts and existing page references for handoff
   const maps = JSON.parse(readFileSync('docs/handoff/page-maps.json', 'utf8'));
   expect(maps.pages.map(page => page.pageKey)).toEqual(['membership', 'eligibility', 'coverage']);
   for (const page of maps.pages) for (const reference of page.references) {
-    const part = JSON.parse(readFileSync(reference.file, 'utf8'));
-    const keys = new Set((reference.path ? reference.path.reduce((value, key) => value[key], part) : part[reference.table]).map(row => row.key ?? row.id));
+    const keys = new Set(catalog.data[reference.table].map(row => row.key ?? row.id));
     expect(reference.keys.every(key => keys.has(key))).toBe(true);
   }
 });

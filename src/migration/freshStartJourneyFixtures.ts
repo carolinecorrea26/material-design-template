@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { freshStartSource } from '../domain/freshStartCatalog';
+import { compileSharedCatalog } from '../persistence/sharedCatalog';
 import { resolvePrototypeLibrary, type PrototypeLibrary } from '../domain/prototypeLibrary';
 import type { RequirementCatalogSource } from '../domain/requirementCatalog.mjs';
 import type { CoverageJourneyPolicy } from '../domain/coverageJourneyPolicy';
 import type { SelectionPolicy } from '../domain/coverageSelectionPolicy';
-import type { LibraryCatalog } from '../services/libraryCatalogService';
 
 // Test infrastructure only. Enrollment and all policy values come from authored
 // requirements, through the same compiler as Library and the applicant runtime.
-export const journeyCatalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
+export const journeyCatalog = compileSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
 export const journeySiteKeys = Object.keys(freshStartSource().fields.sites).sort();
 const libraries = new Map<string, PrototypeLibrary>();
 export function journeyLibrary(key: string, source?: RequirementCatalogSource) {

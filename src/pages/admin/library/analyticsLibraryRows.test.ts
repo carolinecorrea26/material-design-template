@@ -6,6 +6,7 @@ import { analyticsLibraryRows } from "./analyticsLibraryRows";
 import { analyticsEventRows } from "./analyticsEventRows";
 import { resolveCompiledPrototypeLibrary } from "../../../domain/prototypeLibrary";
 import { renderedControlRows } from "./renderedControlRows";
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
 vi.mock("../../../../requirements/parked/sites/ama-gi/products.json", async original => {
   const module = await original<{ default: { catalog: { configurationValues: Array<{ value: unknown }> } } }>();
@@ -14,7 +15,7 @@ vi.mock("../../../../requirements/parked/sites/ama-gi/products.json", async orig
   return { default: document };
 });
 
-const catalog = projectLibraryCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")) as LibraryCatalog);
+const catalog = projectLibraryCatalog(readSharedCatalogFile() as LibraryCatalog);
 type Row = ReturnType<typeof analyticsLibraryRows>[number];
 const forComponent = (rows: Row[], label: string, type: string, appearance?: string) =>
   rows.find(row => row.label === label && row.type === type && (!appearance || row.appearances.includes(appearance)));

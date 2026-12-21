@@ -7,12 +7,13 @@ import AdvisorLogin from './AdvisorLogin';
 import Receipt from './Receipt';
 import { freshStartSource } from '../domain/freshStartCatalog';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const form = vi.hoisted(() => ({ values: {} as Record<string, unknown>, setPageValues: vi.fn(), resetValues: vi.fn(), saveApplication: vi.fn(async () => null) }));
 vi.mock('../app/ApplicationFormContext', () => ({ useApplicationForm: () => form }));
 vi.mock('../app/ApplicationSessionContext', () => ({ useApplicationSession: () => ({ reviewSubmitted: false, markReviewSubmitted: vi.fn(), resetApplicationSession: vi.fn() }) }));
 vi.mock('../app/SinglePageFlowContext', () => ({ useSinglePageFlow: () => null }));
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const originalScroll = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollIntoView');
 let root: Root | undefined, host: HTMLDivElement;
 afterEach(async () => {

@@ -5,8 +5,9 @@ import { resolvePrototypeLibrary } from './prototypeLibrary';
 import { freshStartSource } from './freshStartCatalog';
 import { withFreshStartCatalog } from './freshStartCatalog';
 import { portalLibraryData } from './portalLibraryScope';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = () => JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
+const catalog = () => readSharedCatalogFile() as LibraryCatalog;
 
 it('reconstructs the Library from authored records without parked imports and preserves effective ASCE behavior', () => {
   const original = catalog(), before = JSON.stringify(original);

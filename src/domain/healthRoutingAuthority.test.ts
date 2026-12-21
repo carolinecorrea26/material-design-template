@@ -20,8 +20,9 @@ import { getMockEmailSamples } from '../utils/mockEmail';
 import { journeyAssignment } from '../migration/freshStartJourneyFixtures';
 import { applicablePrototypePages } from './buildReviewPages';
 import { configuredHealthQuestionnaire } from './configuredHealthQuestionnaire';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const data = (JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as SharedCatalog).data;
+const data = (readSharedCatalogFile() as SharedCatalog).data;
 afterEach(() => { installPrototypeLibrary(null); sessionStorage.clear(); });
 
 it('keeps ABE’s CIR rider and native Life route without exposing a separate questionnaire', () => {

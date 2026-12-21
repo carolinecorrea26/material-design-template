@@ -11,8 +11,9 @@ import { mockRequest } from "../mock/client";
 import { usePrototypeRates } from "../app/usePrototypeRates";
 import type { LibraryCatalog } from "../services/libraryCatalogService";
 import type { FieldDefinition } from "../config/fields/types";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const db = (JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog).data;
+const db = (readSharedCatalogFile() as LibraryCatalog).data;
 let values: Record<string, unknown>, root: Root, container: HTMLDivElement;
 const capture: { validate?: (values: Record<string, unknown>) => string | undefined; fields?: (values: Record<string, unknown>) => FieldDefinition[]; beforeNext?: (props: { values: Record<string, unknown>; continueNavigation: () => void }) => boolean } = {};
 vi.mock("../mock/client", () => ({ mockRequest: vi.fn() }));

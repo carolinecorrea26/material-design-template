@@ -6,13 +6,14 @@ import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import Beneficiary from "./Beneficiary";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prototypeLibrary";
 import type { DatabaseSchema } from "../persistence/types";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const form = vi.hoisted(() => ({ values: {} as Record<string, unknown>, setPageValues: vi.fn(), saveApplication: vi.fn() }));
 vi.mock("../app/ApplicationFormContext", () => ({ useApplicationForm: () => form }));
 vi.mock("../app/ApplicationSessionContext", () => ({ useApplicationSession: () => ({ reviewSubmitted: false, markReviewSubmitted: vi.fn() }) }));
 vi.mock("../app/SinglePageFlowContext", () => ({ useSinglePageFlow: () => null }));
 let db: DatabaseSchema, root: Root | undefined, container: HTMLDivElement;
-beforeAll(() => { db = JSON.parse(readFileSync("public/catalog/portal.json", "utf8")).data; });
+beforeAll(() => { db = readSharedCatalogFile().data; });
 afterEach(async () => { if (root) await act(async () => root!.unmount()); container?.remove(); root = undefined; installPrototypeLibrary(null); vi.unstubAllGlobals(); window.sessionStorage.clear(); });
 const person = (id: string, share = 50) => ({ id, designation: "primary", beneficiaryType: "individual", firstName: "Existing", lastName: "Beneficiary", relationship: "Sibling", share });
 function prepare() {

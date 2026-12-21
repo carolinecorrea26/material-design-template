@@ -15,15 +15,17 @@ try {
     { tutorialNotifications },
     { default: troubleshooting },
     { resolvePrototypeLibrary },
+    { compileSharedCatalog },
     catalogText,
   ] = await Promise.all([
     server.ssrLoadModule('/src/domain/tutorials.ts'),
     server.ssrLoadModule('/src/domain/tutorialNotifications.ts'),
     server.ssrLoadModule('/requirements/global/tutorials/troubleshooting.json'),
     server.ssrLoadModule('/src/domain/prototypeLibrary.ts'),
+    server.ssrLoadModule('/src/persistence/sharedCatalog.ts'),
     readFile(new URL('../public/catalog/portal.json', import.meta.url), 'utf8'),
   ]);
-  const catalog = JSON.parse(catalogText);
+  const catalog = compileSharedCatalog(JSON.parse(catalogText));
   const sites = catalog.data.sites.filter(site => site.status === 'active' && !site.deletedAt
     && (!catalog.siteScope || catalog.siteScope.includes(site.key)));
   function exportTutorial(tutorial, site, library) {

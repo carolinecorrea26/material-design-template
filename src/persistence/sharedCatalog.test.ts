@@ -10,8 +10,11 @@ import { createPortalDataRepository } from '../repositories/portalDataRepository
 import { readLibraryCatalog, readLibraryIdentities } from '../services/libraryCatalogService';
 import { freshStartSource, withFreshStartCatalog } from '../domain/freshStartCatalog';
 import { getFieldValidationRules } from '../utils/fieldValidation';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const saved = () => JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const saved = () => readSharedCatalogFile();
+// The uncompiled file the server returns; the shared reader compiles it.
+const deployed = () => JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
 describe('shared JSON catalog', () => {
@@ -75,9 +78,10 @@ describe('shared JSON catalog', () => {
   });
 
   it('shares edited definitions across the prototype, Library and repository with one fetch', async () => {
-    const file = saved();
-    const email = file.data.fields.find((row: { key: string }) => row.key === 'resume-email');
-    email.definition.label = 'Shared catalog recovery email';
+    const file = deployed();
+    // A stored row the compiler passes through; reviewed fields come from requirements.
+    const stored = file.data.fields.find((row: { key: string }) => row.key === 'disability-carrier');
+    stored.definition.label = 'Shared catalog disability carrier';
     const network = vi.fn<typeof fetch>().mockResolvedValue(Response.json(file));
     const read = createSharedCatalogReader(network, '/preview/');
     const base = new LocalStorageAdapter(createSeedDatabase());
@@ -88,18 +92,18 @@ describe('shared JSON catalog', () => {
     const fields = fieldCatalogRows(catalog, 'asce');
     expect(prototype.site.configuration.pages.find(row => row.key === 'resume')?.fields.find(field => field.key === 'resume-email')?.definition.label).toBe((freshStartSource().fields.fieldDetails as { fields: { id: string; label: string }[] }).fields.find(row => row.id === 'resume-email')!.label);
     expect(fields.find(row => row.key === 'resume-email')?.field.label).toBe(prototype.site.configuration.pages.find(row => row.key === 'resume')?.fields.find(field => field.key === 'resume-email')?.definition.label);
-    expect((await adapter.get('fields', email.id))?.definition.label).toBe(email.definition.label);
+    expect((await adapter.get('fields', stored.id))?.definition.label).toBe(stored.definition.label);
     const revision = await createPortalDataRepository(adapter).open(['fields']);
-    expect(revision.get('fields', email.id)?.definition.label).toBe(email.definition.label);
+    expect(revision.get('fields', stored.id)?.definition.label).toBe(stored.definition.label);
     expect(revision.revision).toBe(catalog.revision);
     expect(fallback).not.toHaveBeenCalled();
     expect(network).toHaveBeenCalledTimes(1);
     expect(network).toHaveBeenCalledWith('/preview/catalog/portal.json', { cache: 'no-cache' });
-    await expect(adapter.update('fields', email.id, { definition: email.definition })).rejects.toThrow('shared JSON catalog');
+    await expect(adapter.update('fields', stored.id, { definition: stored.definition })).rejects.toThrow('shared JSON catalog');
   });
 
   it('uses the static catalog in the deployed Library without a mock API or database', async () => {
-    const network = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json(saved()));
+    const network = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json(deployed()));
     const catalog = await readLibraryCatalog('asce');
     expect(catalog.data.pages.some(page => page.key === 'health-tele')).toBe(true);
     expect(catalog.revision).toMatch(/^local:v1:sha256:/);
@@ -128,7 +132,7 @@ describe('shared JSON catalog', () => {
   it('shares requests, retries a failed fetch and reuses the successful revision', async () => {
     const network = vi.fn<typeof fetch>()
       .mockResolvedValueOnce(new Response('', { status: 503 }))
-      .mockResolvedValueOnce(Response.json(saved()));
+      .mockResolvedValueOnce(Response.json(deployed()));
     const read = createSharedCatalogReader(network, '/');
     const first = read();
     expect(read()).toBe(first);

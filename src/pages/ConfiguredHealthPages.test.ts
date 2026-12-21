@@ -8,8 +8,9 @@ import { validateSharedCatalog } from '../persistence/sharedCatalog';
 import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
 import { validateHealthPage } from '../config/healthFollowUps';
 import { requirementValidationMessage } from '../domain/requirementValidations';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 let baseline: PrototypeLibrary;
 beforeAll(() => { baseline = resolvePrototypeLibrary(catalog.data, 'asce', 'configured-health-test'); });
 afterEach(() => installPrototypeLibrary(null));

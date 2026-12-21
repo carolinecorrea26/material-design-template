@@ -8,7 +8,8 @@ import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import meta, { MultipleScreens, SingleScreen } from '../../components/feedback/PrototypeHandoffPage.stories';
 import PrototypeHandoffPage from '../../components/feedback/PrototypeHandoffPage';
 import defaults from '../../../requirements/global/prototype-fixtures/handoffs.json';
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
+const catalog = readSharedCatalogFile();
 afterEach(() => vi.unstubAllGlobals());
 
 it.each([

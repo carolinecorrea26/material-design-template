@@ -10,7 +10,7 @@ vi.mock("../app/ApplicationFormContext", async original => ({ ...await original<
 vi.mock("../app/ApplicationSessionContext", () => ({ useApplicationSession: () => ({ reviewSubmitted: false, markReviewSubmitted: vi.fn() }) }));
 vi.mock("../app/SinglePageFlowContext", () => ({ useSinglePageFlow: () => null }));
 vi.mock("../app/usePrototypeRates", () => ({ usePrototypeRates: () => ({ enabled: true, premium: () => NaN, display: () => ({ status: "needs-information" }) }) }));
-const { data: db } = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+const { data: db } = validateSharedCatalog(readSharedCatalogFile());
 let root: Root | undefined, container: HTMLDivElement;
 afterEach(async () => { if (root) await act(async () => root!.unmount()); container?.remove(); root = undefined; installPrototypeLibrary(null); vi.unstubAllGlobals(); window.sessionStorage.clear(); vi.useRealTimers(); });
 it("shows the narrowed portfolio and offers explicit removal without silently deleting saved choices", async () => {
@@ -56,3 +56,4 @@ it("disables other ASCE child Life selections but keeps the selected plan remova
   expect(child("li-20yr").disabled).toBe(true);
 });
 import { readFileSync } from "node:fs";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';

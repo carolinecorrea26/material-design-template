@@ -77,7 +77,8 @@ export function projectPrototypeLibrary(data: EffectiveSiteData & Pick<DatabaseS
   }
   const library = {
     fields, components: data.components,
-    pages, pageData: { pages: data.pages, sitePages: data.sitePages }, fieldSurfaces, fieldCollections, clientIdentity, sourceSiteKey,
+    // A Site's projection holds its own and global page assignments only.
+    pages, pageData: { pages: data.pages, sitePages: data.sitePages.filter(row => !row.siteKey || row.siteKey === siteKey) }, fieldSurfaces, fieldCollections, clientIdentity, sourceSiteKey,
     site, client, products, settings, content, revision, associationContext,
   };
   catalogSources.set(library, { data, requirements, related: new Map() });

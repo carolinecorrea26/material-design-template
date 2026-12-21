@@ -17,12 +17,13 @@ import { supportPhoneHref } from "../data/siteSupport";
 import { applicantSupportPhone } from "../domain/configuration";
 import { readSavedApplication, rememberSavedApplication, resumeSessionStorageKey } from "../services/applicantSaveService";
 import { receiptConfirmationStorageKey } from "../domain/receiptConfirmation";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 let App: ComponentType;
 let router: typeof import("./router")["router"];
 let root: Root | undefined;
 let container: HTMLDivElement;
-const catalog = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 const library = resolvePrototypeLibrary(catalog.data, "asce", "test:entry-flow");
 function browserStorage(): Storage {
   const values = new Map<string, string>();

@@ -19,11 +19,12 @@ import * as conditionalStories from '../../components/forms/ConditionalGroup.sto
 import * as addressStories from '../../components/forms/AddressFields.stories';
 import * as dividerStories from '../../components/layout/SectionDivider.stories';
 import memberMeta, { Default as member } from '../../components/membership/MemberInformation.stories';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock('../../persistence/sharedCatalog', async original => {
   const source = await original<typeof import('../../persistence/sharedCatalog')>();
   const { readFileSync } = await import('node:fs');
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   return { ...source, readSharedCatalog: async () => catalog };
 });
 beforeEach(() => vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true));

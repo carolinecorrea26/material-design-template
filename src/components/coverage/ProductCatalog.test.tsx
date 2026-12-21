@@ -20,6 +20,7 @@ import { createCoverageJourneyFixture } from "../../migration/coverageJourneyExc
 import { resolveCoverageJourneyPolicy } from "../../domain/coverageJourneyPolicy";
 import { validateNormalizedCoverageAmount } from "../../domain/normalizedCoverageAmounts";
 import { formatUSD } from "../../utils/formatUSD";
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 const catalog = vi.hoisted(() => ({ products: [] as CoverageDefinition[] }));
 vi.mock("../../config/client/getActiveClientCoverages", async original => ({ ...await original<object>(), getActiveClientCoverages: () => catalog.products }));
@@ -77,7 +78,7 @@ async function choose(label: string, value: string) {
 }
 
 it("renders WAEPA age-capped choices without a CIR-only election", async () => {
-  const saved = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const saved = readSharedCatalogFile();
   const library = resolvePrototypeLibrary(saved.data, "waepa", "test:age-cap-menu");
   installPrototypeLibrary(library);
   window.history.replaceState(null, "", "/?site=waepa");
@@ -431,7 +432,7 @@ it("preserves saved benefit amounts during a normalized exclusivity conflict and
 });
 
 it('renders ASCE rider helper wording for only the control applicant', async () => {
-  const saved = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const saved = readSharedCatalogFile();
   const library = resolvePrototypeLibrary(saved.data, 'asce', 'rider-copy-scope');
   installPrototypeLibrary(library); window.history.replaceState(null, '', '/?site=asce');
   catalog.products = library.products.filter(product => product.id === 'li-term');

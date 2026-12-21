@@ -6,6 +6,7 @@ import { emailExampleTimeline } from '../domain/emailExampleTimeline';
 import { getResumePolicy } from '../config/resumePolicy';
 import { getMockEmailSamples, readMockEmailPreviews, sendAutosaveMockEmail } from './mockEmail';
 import fixture from '../../requirements/global/prototype-fixtures/receipt-email.json';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const dayMs = 86400000;
 beforeEach(() => {
@@ -13,7 +14,7 @@ beforeEach(() => {
   vi.stubGlobal('localStorage', { getItem: (key: string) => entries.get(key) ?? null, setItem: (key: string, value: string) => entries.set(key, value), removeItem: (key: string) => entries.delete(key), clear: () => entries.clear() });
   sessionStorage.clear();
   window.history.replaceState(null, '', '/?site=asce');
-  installPrototypeLibrary(resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'email-messages'));
+  installPrototypeLibrary(resolvePrototypeLibrary(readSharedCatalogFile().data, 'asce', 'email-messages'));
 });
 afterEach(() => { installPrototypeLibrary(null); sessionStorage.clear(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 const parse = (html: string) => new DOMParser().parseFromString(html, 'text/html');

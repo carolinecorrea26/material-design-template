@@ -4,8 +4,9 @@ import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
 import { activeReviewBlocks, isReviewPolicy, resolveReviewConsent, reviewUnderwritingFlag } from '../domain/reviewPolicy';
 import { installPrototypeLibrary, resolvePrototypeLibrary, type PrototypeLibrary } from '../domain/prototypeLibrary';
 import { composeReadAndSign, resolveReviewExperience } from './reviewExperience';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const workbook = JSON.parse(readFileSync('src/migration/sources/mcr-v78.json', 'utf8')) as { cells: Array<{ sheet: string; cell: string; value: unknown }> };
 const mcr = (cell: string) => String(workbook.cells.find(row => row.sheet === 'Read & Sign' && row.cell === cell)!.value).trim();
 const base = { membership: 'yes', 'birth-date': '1990-01-01', 'spouse-birth-date': '1991-01-01', 'state-province': 'PA', dependents: ['spouse', 'child'], coverageSelections: ['li-term'], productApplicants: { 'li-term': ['member'] }, coverageAmounts: { 'li-term:member': 100000 } };

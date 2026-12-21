@@ -11,12 +11,13 @@ import { ApplicationFormContext } from '../app/ApplicationFormContext';
 import { ApplicationSessionContext } from '../app/ApplicationSessionContext';
 import { validateHealthPage } from '../config/healthFollowUps';
 import HealthTele from './HealthTele';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 afterEach(() => { installPrototypeLibrary(null); vi.unstubAllGlobals(); });
 it('renders spouse-only CI questions inside TELE without adding member answers or another tobacco control', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   window.history.replaceState(null, '', '/health-tele?site=storybook-template');
-  const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+  const catalog = validateSharedCatalog(readSharedCatalogFile());
   const scenario = healthPageScenario('ci', true);
   installPrototypeLibrary(buildGlobalTemplate(catalog, scenario.capability, undefined, undefined, undefined, undefined, undefined, undefined, undefined, scenario.health));
   const values = { ...scenario.values, productApplicants: { 'li-term': ['spouse'] } };

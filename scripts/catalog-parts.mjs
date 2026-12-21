@@ -42,7 +42,8 @@ export function writeCatalogParts(catalog) {
   fs.writeFileSync(`${directory}/manifest.json`, JSON.stringify({ formatVersion: 1, parts: [...parts.keys()].sort() }, null, 2) + '\n');
 }
 
-export function readCatalogParts() {
+/** The validated, normalized part data before the fresh-start compiler runs. */
+function readSourceParts() {
   const manifest = JSON.parse(fs.readFileSync(`${directory}/manifest.json`, 'utf8'));
   if (manifest.formatVersion !== 1 || !Array.isArray(manifest.parts)) throw new Error('Invalid catalog manifest');
   if (new Set(manifest.parts).size !== manifest.parts.length) throw new Error('Duplicate catalog part');
@@ -63,22 +64,33 @@ export function readCatalogParts() {
   if (unexpected) throw new Error(`Unexpected catalog table: ${unexpected}`);
   const normalized = normalizeSiteReferences(tables);
   validateIdentityCatalog(normalized);
-  return { formatVersion: 1, data: compileReviewedRequirements(normalized), analyticsTags: normalizeSiteReferences(analyticsTags) };
+  return { formatVersion: 1, data: normalized, analyticsTags: normalizeSiteReferences(analyticsTags) };
+}
+
+/** The part files compiled for every Site, for authoring scripts. */
+export function readCatalogParts() {
+  const catalog = readSourceParts();
+  return { ...catalog, data: compileReviewedRequirements(catalog.data) };
 }
 
 // Deployment enrollment follows the authored effective-Site sources. Other
 // captured sites remain parked in the part files until explicitly migrated.
 export const activeSites = Object.keys(readRequirementSource().fields.sites);
 
-/** The part files filtered to the active sites: the bundle the prototype, Library and Storybook load. */
-export function activeCatalog(catalog = readCatalogParts()) {
+/** The part files filtered to the active sites: the uncompiled bundle the
+ * prototype, Library and Storybook load. Each consumer compiles it with the
+ * fresh-start source it already bundles, often for one Site, so the bundle
+ * carries the cross-Site identity tables already resolved from requirements. */
+export function activeCatalog(catalog = readSourceParts()) {
   const inactive = catalog.data.sites.filter(site => !activeSites.includes(site.key));
   const keys = new Set(inactive.map(site => site.key)), ids = new Set(inactive.map(site => site.id));
-  const data = Object.fromEntries(Object.entries(catalog.data).map(([table, rows]) => [table, table === 'sites'
+  const filtered = Object.fromEntries(Object.entries(catalog.data).map(([table, rows]) => [table, table === 'sites'
     ? rows.filter(site => activeSites.includes(site.key))
     : rows.filter(row => !(keys.has(row?.siteKey) || ids.has(row?.siteId)))]));
+  validateIdentityCatalog(filtered);
+  const compiled = compileReviewedRequirements(filtered);
+  const data = { ...filtered, ...Object.fromEntries(Object.keys(identityParts).map(table => [table, compiled[table]])) };
   validateIdentityCatalog(data);
-  const compiled = compileReviewedRequirements(data);
   const ruleKeys = new Set(compiled.rules.map(row => row.key));
   for (const action of compiled.ruleActions) {
     if (!ruleKeys.has(action.ruleKey)) throw new Error(`Catalog rule action ${action.key} references unknown rule ${action.ruleKey}`);
@@ -87,8 +99,11 @@ export function activeCatalog(catalog = readCatalogParts()) {
     const invalid = compiled[table].find(row => !Number.isSafeInteger(row.position) || row.position < 0);
     if (invalid) throw new Error(`Invalid catalog position: ${table}/${invalid.key}`);
   }
-  return { ...catalog, data: compiled, analyticsTags: catalog.analyticsTags.filter(tag => !keys.has(tag?.siteKey)) };
+  return { ...catalog, data, analyticsTags: catalog.analyticsTags.filter(tag => !keys.has(tag?.siteKey)) };
 }
+
+/** The bundle compiled for every active Site, for build-time documents. */
+export const compiledCatalog = (catalog = activeCatalog()) => ({ ...catalog, data: compileReviewedRequirements(catalog.data) });
 
 export function writeCatalogBundle() {
   const catalog = activeCatalog();

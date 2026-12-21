@@ -12,8 +12,9 @@ import { getPrototypeLibrary, installPrototypeLibrary, resolvePrototypeLibrary }
 import { coverageLinkUnavailableMessage } from '../content/interactionLabels';
 import { requirementText } from '../domain/requirementContent';
 import { coverageStoryBaseValues } from '../components/coverage/coverageStoryScenarios';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as SharedCatalog;
+const catalog = readSharedCatalogFile() as SharedCatalog;
 let root: Root;
 let container: HTMLDivElement;
 beforeEach(() => {

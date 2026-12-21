@@ -7,8 +7,9 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prototypeLibrary";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import Review from "./Review";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const { data: db } = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+const { data: db } = validateSharedCatalog(readSharedCatalogFile());
 let values: Record<string, unknown>, root: Root, container: HTMLDivElement;
 vi.mock("../app/RoutePage", () => ({ default: ({ children }: { children: (props: unknown) => unknown }) => children({ watchedValues: values, allFields: [], errors: {}, control: undefined }) }));
 vi.mock("../app/ApplicationFormContext", () => ({ useApplicationForm: () => ({ getApplicationGeneration: () => 0 }) }));

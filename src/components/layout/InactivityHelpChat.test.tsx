@@ -8,8 +8,9 @@ import { applicantSupportPhone } from '../../domain/configuration';
 import { supportPhoneHref, supportWebsiteHref } from '../../data/siteSupport';
 import { pageHelpItems } from '../../content/helpContent';
 import InactivityHelpChat from './InactivityHelpChat';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const data = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data;
+const data = readSharedCatalogFile().data;
 
 it.each(['asce', 'ama', 'nso', 'isitrust'])('offers the effective support options and guided views for %s', async site => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);

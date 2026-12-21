@@ -34,9 +34,10 @@ import TotalCostSummary from './coverage/TotalCostSummary';
 import BeneficiaryProductRecords from './beneficiary/BeneficiaryProductRecords';
 import { resolveReviewLegalSections } from '../config/reviewExperience';
 import type { CoverageDefinition } from '../domain/coverage';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 // Compile fixture data before blocking ambient Site reads in the view tests.
-const fixture = library.resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'standalone:fresh-source');
+const fixture = library.resolvePrototypeLibrary(readSharedCatalogFile().data, 'asce', 'standalone:fresh-source');
 const fieldCatalog = Object.fromEntries(fixture.fields.map(field => [field.id, field]));
 const pageSections = Object.fromEntries(fixture.site.configuration.pages.map(page => [page.key, page.sections.map(section => section.definition.value)]));
 

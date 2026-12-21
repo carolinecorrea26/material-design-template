@@ -5,8 +5,9 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/p
 import { buildDocumentSections } from './applicationDocumentSections';
 import { getClientPageFields } from '../../config/clientFields/getClientPageFields';
 import { getActiveClientCoverages } from '../../config/client/getActiveClientCoverages';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 let library: ReturnType<typeof resolvePrototypeLibrary>;
 const base = { membership: 'yes', 'birth-date': '1990-01-01', 'state-province': 'NY', 'zip-postal-code': '10001', coverageSelections: ['li-term'], productApplicants: { 'li-term': ['member'] }, coverageAmounts: { 'li-term:member': 100000 } };
 beforeEach(() => { window.history.replaceState(null, '', '/review?site=asce'); library = resolvePrototypeLibrary(catalog.data, 'asce', 'review-rules'); installPrototypeLibrary(library); });

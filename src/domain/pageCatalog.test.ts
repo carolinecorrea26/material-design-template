@@ -14,8 +14,9 @@ import { getGlobalPages, getSiteDetailsPageOrder } from "../config/resolvers/res
 import { resolveSitePages } from "../data/resolvers";
 import { getLibraryPages, getOrderedLibraryPages } from "../pages/admin/library/libraryInspection";
 import { libraryRepository } from "../repositories/libraryRepository";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const { data: baseline } = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+const { data: baseline } = validateSharedCatalog(readSharedCatalogFile());
 afterEach(() => {
   installPrototypeLibrary(null);
   sessionStorage.removeItem('activeFormTemplate');

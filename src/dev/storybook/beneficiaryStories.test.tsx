@@ -13,7 +13,8 @@ import { buildGlobalTemplate } from './globalTemplate';
 import { freshStartSource } from '../../domain/freshStartCatalog';
 import { beneficiaryStoredValues, beneficiarySemanticValues } from '../../config/fields/storedSurfaces';
 import { resolvePrototypeLibrary, installPrototypeLibrary } from '../../domain/prototypeLibrary';
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
+const catalog = readSharedCatalogFile();
 let root: Root, container: HTMLDivElement;
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);

@@ -15,8 +15,9 @@ import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
 import { libraryRequirementRows } from '../pages/admin/library/libraryRequirementRows';
 import { getFlowGateDefinition } from '../config/flowGates';
 import { confirmedRequirementBehaviors } from './requirementBehaviors';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => { installPrototypeLibrary(null); sessionStorage.removeItem('activeFormTemplate'); window.history.replaceState(null, '', '/'); });
 
 it('defaults shared rules to both layouts and makes the Library filter include shared rules', () => {

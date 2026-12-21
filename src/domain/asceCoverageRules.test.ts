@@ -9,8 +9,9 @@ import { freshStartSource } from "./freshStartCatalog";
 import { compileRequirementCatalog } from "./requirementCatalog.mjs";
 import { buildGlobalTemplate } from "../dev/storybook/globalTemplate";
 import { getCoverageAmountChoices } from "../utils/coverageAmounts";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = { ...validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8"))), revision: "test:asce-next-rules" };
+const catalog = { ...validateSharedCatalog(readSharedCatalogFile()), revision: "test:asce-next-rules" };
 const library = resolvePrototypeLibrary(catalog.data, "asce", catalog.revision);
 const base = { membership: "yes", "birth-date": "1990-01-01", "spouse-birth-date": "1990-01-01", "state-province": "NY", dependents: ["spouse"], gender: "male", smoker: "no", "spouse-gender": "female", "spouse-smoker": "no" };
 const life = (a: number, b: number) => ({ ...base, coverageSelections: ["li-10yr", "li-20yr"], productApplicants: { "li-10yr": ["member"], "li-20yr": ["member"] }, coverageAmounts: { "li-10yr:member": a, "li-20yr:member": b } });

@@ -6,12 +6,13 @@ import AppFooter from './AppFooter';
 import { getActiveClient } from '../../config/client/getActiveClient';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
 import { validateSharedCatalog } from '../../persistence/sharedCatalog';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 let root: Root | undefined, container: HTMLDivElement;
 afterEach(async () => { if (root) await act(async () => root!.unmount()); root = undefined; container?.remove(); installPrototypeLibrary(null); vi.unstubAllGlobals(); });
 it('renders legal disclosures and offers shared Print actions in both legal modals', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   window.history.replaceState(null, '', '/?site=asce');
-  const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+  const catalog = validateSharedCatalog(readSharedCatalogFile());
   installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'asce', 'footer-print'));
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
   await act(async () => root!.render(<AppFooter client={getActiveClient()} />));

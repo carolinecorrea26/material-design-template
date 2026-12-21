@@ -7,8 +7,9 @@ import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import * as stories from '../../components/layout/AdvisorPages.stories';
 import * as dialogs from '../../components/layout/SendApplicationDialog.stories';
 import { requirementText } from '../../domain/requirementContent';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const originalScroll = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
 Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: () => {} });
 afterAll(() => {

@@ -10,8 +10,9 @@ import AppFooter from '../components/layout/AppFooter';
 import { readMockEmailPreviews, sendAutosaveMockEmail } from '../utils/mockEmail';
 import { rememberSavedApplication } from '../services/applicantSaveService';
 import { emailTemplateRows } from '../components/docs/emailTemplateRows';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 beforeEach(() => {
   const storage = new Map<string, string>();
   vi.stubGlobal('localStorage', { getItem: (key: string) => storage.get(key) ?? null, setItem: (key: string, value: string) => storage.set(key, value), removeItem: (key: string) => storage.delete(key), clear: () => storage.clear() });

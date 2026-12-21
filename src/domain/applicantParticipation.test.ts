@@ -14,8 +14,9 @@ import { getActiveClientCoverages } from '../config/client/getActiveClientCovera
 import { getClientPageFields } from '../config/clientFields/getClientPageFields';
 import { buildSelectedCoverageEntries } from '../utils/coverageDecisions';
 import CoverageOptionsPanel from '../components/coverage/CoverageOptionsPanel';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const library = resolvePrototypeLibrary(catalog.data, 'asce', 'shared-applicants');
 const term = library.products.find(product => product.id === 'li-term')!;
 const base = { membership: 'yes', 'birth-date': '1990-01-01', 'state-province': 'PA', coverageSelections: ['li-term'], productApplicants: { 'li-term': ['member'] }, coverageAmounts: { 'li-term:member': 100000 } };

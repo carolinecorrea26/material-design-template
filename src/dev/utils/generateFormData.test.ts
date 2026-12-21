@@ -14,8 +14,9 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/p
 import { buildGlobalTemplate } from '../storybook/globalTemplate';
 import { paymentSelectionAllowed } from '../../domain/paymentPolicy';
 import { resolveCoverageJourneyPolicy } from '../../domain/coverageJourneyPolicy';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => { installPrototypeLibrary(null); vi.useRealTimers(); sessionStorage.clear(); window.history.replaceState(null, '', '/'); });
 
 it('propagates JSON preview answers through the actual page generator', () => {

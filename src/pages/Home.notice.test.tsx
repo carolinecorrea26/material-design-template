@@ -10,11 +10,12 @@ import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { getSurfaceField } from '../config/fields/storedSurfaces';
 import type { PageId } from "../types";
 import { getApplyingWorksPresentation } from '../config/homepagePresentation';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 const resetValues = vi.hoisted(() => vi.fn());
 vi.mock("../app/ApplicationFormContext", () => ({ useApplicationForm: () => ({ values: {}, activeAssociationId: undefined, resetValues }) }));
 vi.mock("../app/workflows/QuoteCalculator", () => ({ default: ({ open, initialEligibility }: { open: boolean; initialEligibility?: unknown }) => open ? <output data-home-quote>{JSON.stringify(initialEligibility)}</output> : null }));
 vi.mock("../app/SinglePageApplication", () => ({ default: () => <div>Inline application</div> }));
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 let root: Root | undefined, container: HTMLDivElement;
 afterEach(async () => { if (root) await act(async () => root!.unmount()); root = undefined; container?.remove(); installPrototypeLibrary(null); resetValues.mockClear(); vi.unstubAllGlobals(); window.sessionStorage.clear(); });
 function Location() { return <output data-testid="location">{useLocation().pathname}</output>; }

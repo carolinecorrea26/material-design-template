@@ -10,6 +10,7 @@ import { resolveSiteSupportContact } from '../../data/siteSupport';
 import { LibraryProjectContext } from '../../domain/libraryProjectState';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
 import EmailTemplatesTable from './EmailTemplatesTable';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 afterEach(() => { installPrototypeLibrary(null); vi.unstubAllGlobals(); });
 
@@ -17,7 +18,7 @@ it('previews the current template even when a previously generated receipt is st
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const stored = JSON.stringify([{ id: 'old-receipt', siteId: 'asce', type: 'receipt', subject: 'Old receipt subject', html: '<p>Superseded confirmation-only copy</p>' }]);
   vi.stubGlobal('localStorage', { getItem: (key: string) => key === 'mockEmail:previews' ? stored : null, setItem: vi.fn(), removeItem: vi.fn() });
-  installPrototypeLibrary(resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'current-email-template'));
+  installPrototypeLibrary(resolvePrototypeLibrary(readSharedCatalogFile().data, 'asce', 'current-email-template'));
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
@@ -42,7 +43,7 @@ it('previews the current template even when a previously generated receipt is st
 });
 
 it('renders global contact definitions and selected effective Site values from the supplied projection', () => {
-  const raw = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const raw = readSharedCatalogFile();
   const catalog = { ...raw, revision: 'contacts' };
   const global = renderToStaticMarkup(<GlobalEmailConfigurationTable catalog={catalog} />);
   expect(global).toContain('Hide contact box');
@@ -56,7 +57,7 @@ it('renders global contact definitions and selected effective Site values from t
 });
 
 it('inherits contact defaults and applies an explicit Site override through the shared resolver', () => {
-  const raw = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const raw = readSharedCatalogFile();
   const rows = freshStartSource().siteApplication.asce.records.configurationValues;
   const length = rows.length;
   try {
@@ -73,7 +74,7 @@ it('inherits contact defaults and applies an explicit Site override through the 
 
 it('opens the shared Advisor Resume preview from a Future Express bookmark with the selected Site', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const raw = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const raw = readSharedCatalogFile();
   const library = resolvePrototypeLibrary(raw.data, 'asce-gi', 'resume-email-link');
   const host = document.createElement('div'); document.body.append(host);
   const root = createRoot(host);

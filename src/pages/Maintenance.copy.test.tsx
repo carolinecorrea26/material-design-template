@@ -7,10 +7,11 @@ import ApplicationErrorState from '../components/feedback/ApplicationErrorState'
 import { ComponentContentContext } from '../components/content/ComponentContentContext';
 import { freshStartSource } from '../domain/freshStartCatalog';
 import { getPrototypeLibrary, installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 vi.mock('../app/ApplicationFormContext', () => ({ useApplicationForm: () => ({ resetValues: vi.fn() }) }));
 vi.mock('../app/ApplicationSessionContext', () => ({ useApplicationSession: () => ({ resetApplicationSession: vi.fn() }) }));
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 let root: Root | undefined, host: HTMLDivElement;
 afterEach(async () => {
   if (root) await act(async () => root!.unmount());

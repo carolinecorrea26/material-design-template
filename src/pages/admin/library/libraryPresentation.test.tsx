@@ -20,8 +20,9 @@ import StoredFlowsLibrary from './StoredFlowsLibrary';
 import { configurationRows } from './configurationRows';
 import { libraryRequirementRows } from './libraryRequirementRows';
 import { libraryImplementation } from './libraryRecordColumns';
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
-const catalog = projectLibraryCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = projectLibraryCatalog(readSharedCatalogFile());
 vi.mock('./LibraryCatalogContext', () => ({ useLibraryCatalog: () => catalog }));
 
 it('keeps workbook citations out of all functional row text, including collapsed rows', () => {

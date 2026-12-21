@@ -3,8 +3,9 @@ import { describe, expect, it } from "vitest";
 import type { LibraryCatalog } from "../../../services/libraryCatalogService";
 import { fieldSurfaceRows } from "./fieldSurfaceRows";
 import { fieldCatalogRows, fieldCatalogMarkdown, fieldUsageMarkdown, fieldKeyboard, fieldDefaultOption } from "./fieldCatalogRows";
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
-const catalog: LibraryCatalog = { ...JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')), revision: "test" };
+const catalog: LibraryCatalog = { ...readSharedCatalogFile(), revision: "test" };
 
 describe("global field catalog and separate effective usage", () => {
   it("retains authored helper text and keyboard metadata and documents only explicit defaults", () => {

@@ -14,12 +14,13 @@ import { getActiveFormFlow } from '../../config/formFlow';
 import DevTools from '../DevTools';
 import { router } from '../../app/router';
 import { buildPrototypeScenario, scenarioProducts } from './prototypeScenarios';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock('../../app/router', () => ({ router: { navigate: vi.fn() } }));
 vi.mock('../../utils/mockEmail', () => ({ sendAutosaveMockEmail: vi.fn(async () => {}) }));
 vi.mock('../../analytics/runtime', () => ({ attachPageAnalytics: () => () => {}, emitPageAnalytics() {} }));
 vi.mock('../../services/applicantSaveService', async original => ({ ...await original<object>(), advanceApplicationWorkflow: vi.fn(async () => {}) }));
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 let renderedLibraries: PrototypeLibrary[] | undefined;
 function journeyLibraries() {
   if (renderedLibraries) return renderedLibraries;

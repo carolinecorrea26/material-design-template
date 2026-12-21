@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import ts from 'typescript';
 import { createHash } from 'node:crypto';
+import { bundlePath, compiledCatalog } from './catalog-parts.mjs';
 const roots=['src/components','src/pages','src/app/sections','src/app/workflows'];
 const excluded=/\/(admin|docs|demo|dev)\/|\.(test|stories)\./;
 const files=roots.flatMap(root=>fs.readdirSync(root,{recursive:true}).map(file=>`${root}/${file}`).filter(file=>file.endsWith('.tsx')&&!excluded.test(file)&&fs.statSync(file).isFile())).filter(file=>!/^src\/pages\/(Cms|DesignSystem|MockEmailPreview|PortalAdmin|PortalRequirementsProject|PortalTemplateProject|SiteDetails|SiteFeatures)\.tsx$/.test(file));
@@ -10,8 +11,8 @@ const groups=new Map();const inventory=[];
 function signature(node){let tokens=[];function visit(n){let value=String(n.kind);if(ts.isIdentifier(n)){const p=n.parent;value=(ts.isJsxOpeningElement(p)||ts.isJsxClosingElement(p)||ts.isJsxSelfClosingElement(p)||ts.isJsxAttribute(p)||ts.isPropertyAssignment(p)&&p.name===n||ts.isPropertyAccessExpression(p)&&p.name===n)?`I:${n.text}`:'I';}else if(ts.isStringLiteralLike(n)||ts.isNumericLiteral(n)||ts.isJsxText(n))value='L';tokens.push(value);ts.forEachChild(n,visit);}visit(node);return tokens;}
 for(const file of files){const code=fs.readFileSync(file,'utf8'),ast=ts.createSourceFile(file,code,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let calls=[];function visit(n){if(ts.isJsxElement(n)||ts.isJsxSelfClosingElement(n)||ts.isJsxFragment(n)){const tokens=signature(n);if(tokens.length>=45){const key=tokens.join('|'),row={file,line:ast.getLineAndCharacterOfPosition(n.getStart(ast)).line+1,size:tokens.length,tag:ts.isJsxElement(n)?n.openingElement.tagName.getText(ast):ts.isJsxSelfClosingElement(n)?n.tagName.getText(ast):'Fragment'};groups.set(key,[...(groups.get(key)||[]),row]);}}if(ts.isJsxOpeningElement(n)||ts.isJsxSelfClosingElement(n))calls.push(n.tagName.getText(ast));ts.forEachChild(n,visit);}visit(ast);inventory.push({file,sha256:createHash('sha256').update(code).digest('hex'),lines:code.split('\n').length,jsx:[...new Set(calls)]});}
 let duplicates=[...groups.values()].filter(rows=>rows.length>1).sort((a,b)=>b[0].size-a[0].size);const picked=[];const covered=new Map();for(const group of duplicates){const identity=[...new Set(group.map(r=>r.file))].sort().join('|');const limit = new Set(group.map(row => row.file)).size === 1 ? 3 : 1; if((covered.get(identity) ?? 0)>=limit)continue; covered.set(identity,(covered.get(identity) ?? 0)+1);picked.push(group);}
-const catalogBytes = fs.readFileSync('public/catalog/portal.json');
-const catalog = JSON.parse(catalogBytes).data;
+const catalogBytes = fs.readFileSync(bundlePath);
+const catalog = compiledCatalog(JSON.parse(catalogBytes)).data;
 const sources = new Set(inventory.map(row => row.file));
 const components = catalog.components.map(({key,definition}) => ({ key, name: definition.name, role: definition.role, source: definition.source, placements: definition.usages?.length ?? 0, directConsumerFiles: [...new Set((definition.usages ?? []).map(row => row.source))].sort() }));
 const uncovered = components.filter(row => !row.source.startsWith('@mui/') && !sources.has(row.source));

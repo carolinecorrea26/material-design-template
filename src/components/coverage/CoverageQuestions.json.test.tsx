@@ -4,11 +4,12 @@ import { afterEach, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import { DisabilitySelected, WithSpouse } from "./CoverageQuestions.stories";
 import { getPrototypeLibrary, installPrototypeLibrary } from "../../domain/prototypeLibrary";
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock("../../persistence/sharedCatalog", async original => {
   const source = await original<typeof import("../../persistence/sharedCatalog")>();
   const { readFileSync } = await import("node:fs");
-  const catalog = JSON.parse(readFileSync("public/catalog/portal.json", "utf8"));
+  const catalog = readSharedCatalogFile();
   return { ...source, readSharedCatalog: async () => catalog };
 });
 afterEach(() => vi.unstubAllGlobals());

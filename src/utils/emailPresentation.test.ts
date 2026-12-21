@@ -6,10 +6,11 @@ import { rememberSavedApplication } from '../services/applicantSaveService';
 import { getMockEmailSamples } from './mockEmail';
 import presentation from '../../requirements/global/presentation-tokens.json';
 import { emailTemplateRows } from '../components/docs/emailTemplateRows';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/?site=asce');
-  installPrototypeLibrary(resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'email-presentation'));
+  installPrototypeLibrary(resolvePrototypeLibrary(readSharedCatalogFile().data, 'asce', 'email-presentation'));
 });
 afterEach(() => { installPrototypeLibrary(null); sessionStorage.clear(); vi.unstubAllEnvs(); });
 
@@ -102,7 +103,7 @@ it('keeps portal addresses on the production domain and opens prototype routes',
 });
 
 it('uses distinct production subdomains for Sites that share an Association', () => {
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   for (const [siteId, subdomain] of [
     ['ama', 'ama'], ['ama-gi', 'amagi'], ['waepa', 'waepa'], ['waepa-gi', 'waepagi'],
     ['avmalifetrust', 'avmalifetrust'], ['avmalifetrustgrad', 'avmalifetrustgrad'],
@@ -136,7 +137,7 @@ it('keeps Advisor Continue and invitation context in the standalone route', () =
 });
 
 it('uses the Association and advisor copy from the selected Library revision', () => {
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   const library = resolvePrototypeLibrary(catalog.data, 'asce', 'email-preview-revision');
   const association = library.associationContext.associations[0];
   association.name = 'Preview Association <draft>';
@@ -149,7 +150,7 @@ it('uses the Association and advisor copy from the selected Library revision', (
 });
 
 it('uses one detached effective revision for subjects, wording, contact and footer', () => {
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   const library = resolveCompiledPrototypeLibrary(catalog.data, 'asce', 'detached-email-wording');
   library.content.receipt.email.subject = 'Effective Site receipt subject';
   library.content.receipt.email.intro = 'Effective Site receipt body for {{associationName}}.';
@@ -176,7 +177,7 @@ it('verifies template coverage, wording and email link scope across all enrolled
   vi.stubEnv('VITE_MOCK_PLATFORM_ENABLED', 'true');
   rememberSavedApplication({ mode: 'mock', applicationId: 'existing-application', siteKey: 'asce', recipient: 'saved@example.test',
     revision: 'email-presentation', expiresAt: Date.now() + 10000, writeCapability: 'example', requiresRevalidation: false });
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   expect(catalog.data.sites).toHaveLength(13);
   for (const { key } of catalog.data.sites as Array<{ key: string }>) {
     const library = resolveCompiledPrototypeLibrary(catalog.data, key, 'email-layout-matrix');

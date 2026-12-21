@@ -7,6 +7,7 @@ import tutorial from '../../requirements/global/tutorials/advisor.json';
 import { advisorFlow } from '../content/docs/flows/advisorFlow';
 import { storedFlowRows } from '../pages/admin/library/storedFlows';
 import { withFreshStartCatalog } from './freshStartCatalog';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 it('links the tutorial to defined flow nodes while keeping the canonical graph independent of the tutorial', () => {
   const nodes = advisorFlow.nodes;
@@ -31,7 +32,7 @@ it('links the tutorial to defined flow nodes while keeping the canonical graph i
 });
 
 it('reconstructs the same global/ASCE graph without saved topology or superseded MFA-bypass nodes', () => {
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   const key = 'global:*.advisor';
   catalog.data.flowSteps = catalog.data.flowSteps.filter((row: { flowKey: string }) => row.flowKey !== key);
   catalog.data.flowTransitions = catalog.data.flowTransitions.filter((row: { flowKey: string }) => row.flowKey !== key);

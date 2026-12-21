@@ -14,8 +14,9 @@ import { useInterfaceText } from '../components/content/useInterfaceText';
 import SessionExpiryAlert from '../components/feedback/SessionExpiryAlert';
 import ClientHelpBanner from '../components/layout/ClientHelpBanner';
 import StepEditButton from '../components/navigation/StepEditButton';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = { ...JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')), siteScope: ['asce'] };
+const catalog = { ...readSharedCatalogFile(), siteScope: ['asce'] };
 afterEach(() => { installPrototypeLibrary(null); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 function CopyProbe() { const text = useInterfaceText(); return <p>{text('session-title')}</p>; }
 

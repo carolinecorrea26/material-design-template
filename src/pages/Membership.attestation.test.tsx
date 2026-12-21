@@ -10,6 +10,7 @@ import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { applicationRecovery } from "../content/applicationRecovery";
 import membershipContent from "../../requirements/global/content/membership.json";
 import { freshStartSource } from '../domain/freshStartCatalog';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const form = vi.hoisted(() => ({ values: {} as Record<string, unknown>, setPageValues: vi.fn(), saveApplication: vi.fn(async () => null) }));
 vi.mock("../app/ApplicationFormContext", () => ({ useApplicationForm: () => form }));
@@ -37,7 +38,7 @@ async function renderPage(page: "membership" | "eligibility", values: Record<str
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
   window.history.replaceState(null, "", `/${page}?site=asce`);
-  const catalog = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+  const catalog = validateSharedCatalog(readSharedCatalogFile());
   const source = membership || copy ? structuredClone(freshStartSource()) : undefined;
   if (source && membership) (source.fields.sites.asce as { fields: Record<string, unknown> }).fields.membership = membership!;
   if (source && copy) source.fields.sitePages!.asce.membership = { ...source.fields.sitePages!.asce.membership as object, content: copy };

@@ -5,8 +5,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import { EligibilityAlreadyKnown } from '../../components/coverage/QuoteCalculator.stories';
 import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => vi.unstubAllGlobals());
 
 it('runs the shared election check and continues from Quote to Membership', async () => {

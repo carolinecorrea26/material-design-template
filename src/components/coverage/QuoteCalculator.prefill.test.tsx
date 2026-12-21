@@ -16,8 +16,9 @@ import { prototypeCatalogData, validateSharedCatalog } from "../../persistence/s
 import { installPrototypeLibrary, resolvePrototypeLibrary, getPrototypeLibrary } from "../../domain/prototypeLibrary";
 import { getSurfaceField } from "../../config/fields/storedSurfaces";
 import { resolveMappedFields } from "../../domain/requirementFields";
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalogData = prototypeCatalogData(validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'))));
+const catalogData = prototypeCatalogData(validateSharedCatalog(readSharedCatalogFile()));
 let root: Root | undefined;
 let container: HTMLDivElement;
 afterEach(async () => {

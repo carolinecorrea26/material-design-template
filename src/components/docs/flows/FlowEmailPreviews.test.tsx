@@ -10,11 +10,12 @@ import { getMockEmailSamples } from '../../../utils/mockEmail';
 import { emailTemplateRows } from '../emailTemplateRows';
 import FlowEmailPreviews from './FlowEmailPreviews';
 import advisorFixture from '../../../../requirements/global/prototype-fixtures/advisor.json';
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
 const advisor = allFlows.find(flow => flow.id === 'advisor')!;
 beforeEach(() => {
   window.history.replaceState(null, '', '/?site=asce');
-  installPrototypeLibrary(resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'flow-email-preview'));
+  installPrototypeLibrary(resolvePrototypeLibrary(readSharedCatalogFile().data, 'asce', 'flow-email-preview'));
 });
 afterEach(() => installPrototypeLibrary(null));
 const cases = [

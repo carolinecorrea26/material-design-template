@@ -5,8 +5,9 @@ import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
 import { configurationRows } from '../pages/admin/library/configurationRows';
 import { projectLibraryCatalog } from '../services/libraryCatalogService';
 import { confirmedRequirementBehaviors } from './requirementBehaviors';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = { ...JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')), siteScope: ['asce'] };
+const catalog = { ...readSharedCatalogFile(), siteScope: ['asce'] };
 it('exposes the shared support and shell contracts in the Library', () => {
   const rules = confirmedRequirementBehaviors(['receipt']);
   expect(rules.find(rule => rule.id === 'support-and-tpa-phone-profiles')?.pages).toEqual(['receipt']);

@@ -10,10 +10,11 @@ import PageHelpChips from '../content/PageHelpChips';
 import HealthDetailSummary from '../forms/HealthDetailSummary';
 import RateFrequencyToggle from '../coverage/RateFrequencyToggle';
 import ClientHelpBanner from '../layout/ClientHelpBanner';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 afterEach(() => installPrototypeLibrary(null));
 it('uses the active theme for edit controls, help, health summaries and rate icons across brands', () => {
-  const library = resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'theme-controls'); installPrototypeLibrary(library);
+  const library = resolvePrototypeLibrary(readSharedCatalogFile().data, 'asce', 'theme-controls'); installPrototypeLibrary(library);
   for (const primary of ['#943c8c', '#297a53']) {
     const theme = createTheme(createAppTheme({ type: 'custom', primary }), { palette: { common: { white: '#fefefe' }, text: { secondary: '#234567' }, action: { hover: 'rgba(80, 20, 90, 0.05)', selected: 'rgba(80, 20, 90, 0.15)' } } });
     const html = renderToStaticMarkup(<ThemeProvider theme={theme}><StepEditButton label="Profile" onClick={() => {}} /><PageHelpChips items={[{ id: 'help', label: 'Configured help' }]} onSelect={() => {}} /><HealthDetailSummary values={{ assistanceType: 'Assistance example', onset: '2020', conditionsDetails: 'Saved detail' }} kind="assistance" /><RateFrequencyToggle /><ClientHelpBanner client={library.client} /></ThemeProvider>);

@@ -6,13 +6,14 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { createAppTheme } from '../../app/theme';
 import { Colors } from './Colors';
 import { readSharedCatalog } from '../../persistence/sharedCatalog';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock('../../persistence/sharedCatalog', () => ({ readSharedCatalog: vi.fn() }));
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 it('keeps the global palette separate from saved client colors and shows every Site in the table', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const catalog = { ...JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')), revision: 'color-test' };
+  const catalog = { ...readSharedCatalogFile(), revision: 'color-test' };
   vi.mocked(readSharedCatalog).mockResolvedValue(catalog);
   const container = document.createElement('div'); document.body.append(container);
   const root = createRoot(container);

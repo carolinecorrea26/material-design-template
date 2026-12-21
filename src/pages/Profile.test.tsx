@@ -13,7 +13,7 @@ const form = vi.hoisted(() => ({ values: {} as Record<string, unknown>, setPageV
 vi.mock("../app/ApplicationFormContext", () => ({ useApplicationForm: () => form }));
 vi.mock("../app/ApplicationSessionContext", () => ({ useApplicationSession: () => ({ reviewSubmitted: false, markReviewSubmitted: vi.fn() }) }));
 vi.mock("../app/SinglePageFlowContext", () => ({ useSinglePageFlow: () => ({ pageId: "profile", navigationPending: false, setNavigationPending: vi.fn(), completeSection: vi.fn(), goToSection: vi.fn() }) }));
-const { data: db } = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+const { data: db } = validateSharedCatalog(readSharedCatalogFile());
 let root: Root | undefined, container: HTMLDivElement;
 afterEach(async () => { if (root) await act(async () => root!.unmount()); container?.remove(); root = undefined; installPrototypeLibrary(null); vi.unstubAllGlobals(); window.sessionStorage.clear(); });
 function prepare() {
@@ -212,3 +212,4 @@ it('shares financial follow-up visibility, zero defaults and calculated totals w
   expect(field('work-from-home')).not.toBeNull();
 });
 import { readFileSync } from "node:fs";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';

@@ -5,8 +5,9 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prot
 import { isReviewPolicy, type ReviewPolicy } from '../domain/reviewPolicy';
 import { composeReadAndSign, isAdvisorReviewQuery, resolveReviewExperience } from './reviewExperience';
 import { getActiveClientCoverages } from './client/getActiveClientCoverages';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const base = { membership: 'yes', 'birth-date': '1990-01-01', 'state-province': 'PA', coverageSelections: ['li-term'], productApplicants: { 'li-term': ['member'] }, coverageAmounts: { 'li-term:member': 100000 } };
 afterEach(() => { installPrototypeLibrary(null); window.history.replaceState(null, '', '/'); window.sessionStorage.clear(); });
 function setup(values: Record<string, unknown>, source = freshStartSource()) {

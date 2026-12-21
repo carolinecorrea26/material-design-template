@@ -39,8 +39,9 @@ import * as defaults from '../content/defaults';
 import { canonicalContentKey } from './contentReferences.mjs';
 import homeExamples from '../../requirements/global/prototype-fixtures/home-examples.json';
 import { getMockEmailSamples } from '../utils/mockEmail';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
+const catalog = readSharedCatalogFile() as LibraryCatalog;
 afterEach(() => installPrototypeLibrary(null));
 function NavigationProbe() {
   const content = useComponentContent();

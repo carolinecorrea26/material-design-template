@@ -9,7 +9,8 @@ import { homeStartupMessages } from '../../../app/homeStartupMessages';
 import { buildGlobalTemplate } from '../../../dev/storybook/globalTemplate';
 import { projectLibraryCatalog, type LibraryCatalog } from '../../../services/libraryCatalogService';
 import { orderedContentLinks } from './orderedContentLinks';
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
+const catalog = readSharedCatalogFile() as LibraryCatalog;
 
 it.each(['all', 'asce'])('shows one content item for shared copy with every binding and documents in the same inventory (%s)', site => {
   const rows = contentRows(catalog, site);

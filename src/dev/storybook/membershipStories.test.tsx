@@ -11,12 +11,13 @@ import { StandardMembership, MemberConfirmed, NotAMember, NewOrCurrentMembership
 import { AssociateMembershipFollowUp } from '../../components/membership/MembershipPage.stories';
 import { MemberId } from '../../components/membership/AdditionalMembershipInformation.stories';
 import { Default as MemberInformation } from '../../components/membership/MemberInformation.stories';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock('../../persistence/sharedCatalog', async original => {
   const source = await original<typeof import('../../persistence/sharedCatalog')>();
   return { ...source, readSharedCatalog: async () => catalog };
 });
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const originalCatalog = JSON.stringify(catalog);
 afterEach(() => vi.unstubAllGlobals());
 it.each([

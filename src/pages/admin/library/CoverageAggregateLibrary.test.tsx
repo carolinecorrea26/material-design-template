@@ -12,8 +12,9 @@ import { publishedCatalogRepository } from "../../../test/publishedCatalogReposi
 import { validateNormalizedLifeAggregate } from "../../../domain/normalizedCoverageAmounts";
 import { inspectSiteAggregates } from "../../../domain/aggregateInspection";
 import { readLibraryCatalog, type LibraryCatalog } from "../../../services/libraryCatalogService";
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 vi.mock("../../../services/libraryCatalogService", () => ({ readLibraryCatalog: vi.fn() }));
-const catalog = JSON.parse(readFileSync("public/catalog/portal.json", "utf8")) as LibraryCatalog;
+const catalog = readSharedCatalogFile() as LibraryCatalog;
 const db = catalog.data;
 const repository = publishedCatalogRepository();
 beforeAll(() => { vi.stubGlobal("crypto", webcrypto); vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true); });

@@ -11,8 +11,9 @@ import { resolveApplicationCoverage, resolveQuoteBenefitPeriods, validateApplica
 import { applicationRiderOptions } from '../../domain/applicationRiders';
 import { resolveCoverageQuestionSections } from '../../config/resolvers/resolveCoverageQuestionSections';
 import { ClientIconContext } from '../content/ClientIconContext';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => { installPrototypeLibrary(null); vi.useRealTimers(); vi.unstubAllGlobals(); sessionStorage.clear(); });
 
 it.each(['waepa', 'waepa-gi', 'ama'])('keeps %s quote selections available without application-only eligibility facts', site => {

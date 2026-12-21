@@ -5,12 +5,14 @@ import { createServer as createViteServer } from 'vite';
 import { createMockPlatform } from './mock-platform.mjs';
 import { effectiveSiteSnapshotTables, normalizedSnapshotTables } from '../src/persistence/catalogTables.ts';
 import { validateIdentityCatalog } from '../src/persistence/identityCatalog.ts';
+import { bundlePath, compiledCatalog } from './catalog-parts.mjs';
 
 const portalPort = Number(process.env.PORTAL_PROTOTYPE_PORT ?? 5180);
 const mockPort = Number(process.env.PORTAL_PROTOTYPE_MOCK_PORT ?? 8787);
 const statePath = resolve('.mock-platform/server-state.json');
 
-const catalog = JSON.parse(readFileSync(resolve('public/catalog/portal.json'), 'utf8'));
+// portal.json stores uncompiled data; the mock services hold it compiled, as every consumer loads it.
+const catalog = compiledCatalog(JSON.parse(readFileSync(resolve(bundlePath), 'utf8')));
 validateIdentityCatalog(catalog.data);
 const database = catalog.data;
 const analyticsTags = catalog.analyticsTags;

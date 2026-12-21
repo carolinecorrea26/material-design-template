@@ -7,6 +7,7 @@ import AdminCenterShell from '../../components/admin/AdminCenterShell';
 import { readLibraryIdentities } from '../../services/libraryCatalogService';
 import AdminHome from './AdminHome';
 import { libraryTabs } from './library/libraryDomains';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock('../../services/libraryCatalogService', async importOriginal => ({
   ...await importOriginal<typeof import('../../services/libraryCatalogService')>(),
@@ -15,7 +16,7 @@ vi.mock('../../services/libraryCatalogService', async importOriginal => ({
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   vi.stubEnv('VITE_MOCK_PLATFORM_ENABLED', '');
-  vi.mocked(readLibraryIdentities).mockResolvedValue(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data);
+  vi.mocked(readLibraryIdentities).mockResolvedValue(readSharedCatalogFile().data);
 });
 afterEach(() => { vi.clearAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 

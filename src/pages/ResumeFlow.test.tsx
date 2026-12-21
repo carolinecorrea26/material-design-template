@@ -10,6 +10,7 @@ import { applicantRecovery, rememberResumeSession, resumeSessionQuery } from '..
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { fieldCatalogRows } from './admin/library/fieldCatalogRows';
 import { readFileSync } from 'node:fs';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const restore = vi.fn();
 vi.mock('../services/applicantSaveService', async original => ({ ...await original<typeof import('../services/applicantSaveService')>(), applicantRecovery: { request: vi.fn(), verify: vi.fn(), challenge: vi.fn(), outbox: vi.fn() }, readSavedApplication: () => null, recoveryFromSearch: () => ({ siteKey: 'asce', applicationId: 'saved', recipient: 'member@example.invalid', recoveryId: 'recovery', token: 'token' }) }));
@@ -17,7 +18,7 @@ vi.mock('../app/ApplicationFormContext', () => ({ useApplicationForm: () => ({ r
 vi.mock('../app/ApplicationSessionContext', () => ({ useApplicationSession: () => ({ resetApplicationSession: vi.fn() }) }));
 vi.mock('../data/activeSite', async importOriginal => ({ ...await importOriginal<typeof import('../data/activeSite')>(), resolveSiteId: () => 'asce' }));
 let container: HTMLDivElement, root: Root;
-const canonicalResume = resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'resume-fresh-start');
+const canonicalResume = resolvePrototypeLibrary(readSharedCatalogFile().data, 'asce', 'resume-fresh-start');
 beforeEach(() => {
   installPrototypeLibrary(structuredClone(canonicalResume));
   vi.stubEnv('VITE_MOCK_PLATFORM_ENABLED', 'true');
@@ -61,7 +62,7 @@ describe('restored resume flow', () => {
     expect(applicantRecovery.verify).not.toHaveBeenCalled();
   });
   it('uses fresh Resume fields in both the page and Library despite stale saved records', async () => {
-    const data = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data;
+    const data = readSharedCatalogFile().data;
     const email = data.fields.find(field => field.key === 'resume-email')!;
     const method = data.fields.find(field => field.key === 'resume-delivery-method')!;
     const code = data.fields.find(field => field.key === 'resume-security-code')!;

@@ -7,6 +7,7 @@ import { createReviewedMigrationDatabase } from "./fixtures";
 import { recordedFilesMatch } from "./sourceEvidence";
 import { abeFinalReviewNativeHash } from "./requirementCrosswalkSites";
 import type { DatabaseSchema } from "../persistence/types";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 it("records every reviewed source item and all seven implemented decisions with no unanswered questions", () => {
   expect(assessment.status).toBe("approved-changes-implemented");
   expect(assessment.prototypeChangedByThisReview).toBe(true);
@@ -29,7 +30,7 @@ it("records every reviewed source item and all seven implemented decisions with 
 
 it("invalidates the historical ABE sign-off after owner and catalog changes", () => {
   const reviewed = createReviewedMigrationDatabase();
-  const saved = JSON.parse(readFileSync("public/catalog/portal.json", "utf8")) as { data: DatabaseSchema };
+  const saved = readSharedCatalogFile() as { data: DatabaseSchema };
   expect(abeFinalReviewNativeHash(reviewed)).not.toBe(assessment.nativeFingerprint);
   expect(abeFinalReviewNativeHash(saved.data)).not.toBe(assessment.nativeFingerprint);
 }, 120000);

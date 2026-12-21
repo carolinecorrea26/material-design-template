@@ -7,6 +7,7 @@ import Eligibility from "./Eligibility";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prototypeLibrary";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import asceEligibility from '../../requirements/parked/sites/asce/eligibility.json';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const form = vi.hoisted(() => ({ values: {} as Record<string, unknown>, setPageValues: vi.fn(), saveApplication: vi.fn(async () => null) }));
 vi.mock("../app/ApplicationFormContext", () => ({ useApplicationForm: () => form }));
@@ -26,7 +27,7 @@ it("collects a validated residential address before ASCE member verification", a
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   window.history.replaceState(null, "", "/eligibility?site=asce");
-  const catalog = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+  const catalog = validateSharedCatalog(readSharedCatalogFile());
   installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, "asce", "test:tpa-address"));
   form.values = {
     ...asceEligibility.tpa.prototypeRecords[0].facts,

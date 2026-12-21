@@ -7,12 +7,13 @@ import { formatUSD } from '../../utils/formatUSD';
 import { requirementText } from '../../domain/requirementContent';
 import { calculateCoverageNeed } from '../../domain/coverageNeeds';
 import CoverageNeedsCalculator from '../../app/sections/ConfiguredCoverageNeedsCalculator';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 afterEach(() => { installPrototypeLibrary(null); vi.unstubAllGlobals(); });
 
 it('calculates both estimates with effective Site fields and keeps separate tab results', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   const library = resolvePrototypeLibrary(catalog.data, 'asce', 'needs-copy');
   library.content.coverage.needsCalculator.intro = 'Configured calculator introduction.';
   library.fieldSurfaces.needsCalculator.mapping.fields[0].label = 'Configured income field';

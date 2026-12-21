@@ -212,14 +212,37 @@ export function compileRequirementCatalog(data, source, selectedSite, siteScope)
   };
   const contentOwners = new Map(Object.entries(source.content).map(([key]) => [key, canonicalContentKey(key, source.contentReferences)]));
   for (const [key, targets] of Object.entries(source.contentBindings)) for (const target of [targets].flat()) contentOwners.set(target, canonicalContentKey(key, source.contentReferences));
+  // setContent replaces one key at a time. Index the content tables by key so
+  // an all-Site compile stays linear; flushContent() restores the plain arrays
+  // before any code reads output.contentEntries or output.contentValues.
+  let contentStore;
+  const indexContent = (rows, keyOf) => {
+    const index = new Map();
+    rows.forEach((row, position) => index.set(keyOf(row), [...index.get(keyOf(row)) ?? [], position]));
+    return { rows: [...rows], index, live: rows.length };
+  };
+  const replaceContent = (table, key, matches, record) => {
+    const positions = table.index.get(key) ?? [];
+    const kept = positions.filter(position => !matches(table.rows[position]));
+    for (const position of positions) if (!kept.includes(position)) table.rows[position] = null;
+    table.live -= positions.length - kept.length;
+    table.index.set(key, [...kept, table.rows.length]);
+    table.rows.push(record(table.live++));
+  };
+  const flushContent = () => {
+    if (!contentStore) return;
+    output.contentEntries = contentStore.entries.rows.filter(Boolean);
+    output.contentValues = contentStore.values.rows.filter(Boolean);
+    contentStore = undefined;
+  };
   const setContent = (site, key, value, reference, owner = contentOwners.get(key), authoredOverride = false) => {
     if (globalOnlyContent.has(key)) return;
     if (owner) contentOwners.set(key, canonicalContentKey(owner, source.contentReferences));
-    output.contentEntries = output.contentEntries.filter(entry => entry.key !== key);
-    output.contentEntries.push(row('contentEntries', key, reference, { position: output.contentEntries.length, definition: { path: key.split('.') } }));
-    output.contentValues = output.contentValues.filter(entry => entry.contentKey !== key || !(entry.scope === 'global' || entry.siteKey === site.key || entry.scope === 'association' && entry.hostingAssociationKey === hostingAssociationKey(site)));
+    contentStore ??= { entries: indexContent(output.contentEntries, entry => entry.key), values: indexContent(output.contentValues, entry => entry.contentKey) };
+    replaceContent(contentStore.entries, key, () => true, position => row('contentEntries', key, reference, { position, definition: { path: key.split('.') } }));
     const identity = `requirements.${site.key}.${key}`;
-    output.contentValues.push(row('contentValues', identity, reference, scoped(site.key, { contentKey: key, value, ...(authoredOverride && { authoringScope: 'site' }), position: output.contentValues.length })));
+    replaceContent(contentStore.values, key, entry => entry.scope === 'global' || entry.siteKey === site.key || entry.scope === 'association' && entry.hostingAssociationKey === hostingAssociationKey(site),
+      position => row('contentValues', identity, reference, scoped(site.key, { contentKey: key, value, ...(authoredOverride && { authoringScope: 'site' }), position })));
   };
   const globalContent = new Map();
   const setGlobalContent = (key, value, reference) => { globalContent.delete(key); globalContent.set(key, { value, reference }); };
@@ -344,6 +367,7 @@ export function compileRequirementCatalog(data, source, selectedSite, siteScope)
         targets.add(field.targetFieldId);
       }
     }
+    flushContent();
     for (const root of page.contentRoots ?? []) {
       output.contentValues = output.contentValues.filter(value => !value.contentKey.startsWith(`${root}.`) || !(value.scope === 'global' || sites.some(site => value.siteKey === site.key || value.scope === 'association' && value.hostingAssociationKey === hostingAssociationKey(site))));
       output.contentEntries = output.contentEntries.filter(value => !value.key.startsWith(`${root}.`));
@@ -715,6 +739,7 @@ export function compileRequirementCatalog(data, source, selectedSite, siteScope)
   }
   for (const page of pages) for (const key of Object.keys(source.content).filter(key => key.startsWith(`${page.page}.`))) setGlobalContent(key, source.content[key], `requirements/parked/${page.page}.json`);
   for (const [key, targets] of Object.entries(source.contentBindings)) for (const target of [targets].flat()) setGlobalContent(target, source.content[key], 'requirements/global/content-bindings.json');
+  flushContent();
   output.contentEntries = output.contentEntries.filter(entry => !globalContent.has(entry.key));
   output.contentValues = output.contentValues.filter(entry => entry.scope === 'global'
     ? !globalContent.has(entry.contentKey)

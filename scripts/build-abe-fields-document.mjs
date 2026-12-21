@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { JSDOM } from 'jsdom';
+import { bundlePath } from './catalog-parts.mjs';
 
 // Read the saved catalog and reuse the Library projection. No seed or runtime
 // values are written by this document-only export.
@@ -13,8 +14,8 @@ const server = await createServer({ server: { middlewareMode: true, hmr: false, 
 try {
   const { fieldSurfaceRows } = await server.ssrLoadModule('/src/pages/admin/library/fieldSurfaceRows.ts');
   const { fieldCatalogRows, fieldCatalogMarkdown, fieldUsageMarkdown } = await server.ssrLoadModule('/src/pages/admin/library/fieldCatalogRows.ts');
-  const { validateSharedCatalog } = await server.ssrLoadModule('/src/persistence/sharedCatalog.ts');
-  const catalog = { ...validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'))), revision: 'document-export' };
+  const { compileSharedCatalog } = await server.ssrLoadModule('/src/persistence/sharedCatalog.ts');
+  const catalog = { ...compileSharedCatalog(JSON.parse(readFileSync(bundlePath, 'utf8'))), revision: 'document-export' };
   const { resolvePrototypeLibrary } = await server.ssrLoadModule('/src/domain/prototypeLibrary.ts');
   for (const site of catalog.data.sites) resolvePrototypeLibrary(catalog.data, site.key, catalog.revision);
   const { storedApplicationPageRows } = await server.ssrLoadModule('/src/pages/admin/library/storedLibraryModel.ts');

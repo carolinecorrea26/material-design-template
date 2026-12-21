@@ -10,12 +10,13 @@ import { getClientPageFields } from '../config/clientFields/getClientPageFields'
 import { buildDocumentSections } from '../components/content/applicationDocumentSections';
 import { validateProfile } from '../domain/profileValidation';
 import type { ApplicationFormValues } from '../app/ApplicationFormContext';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const form = vi.hoisted(() => ({ values: {} as ApplicationFormValues, setPageValues: vi.fn(), saveApplication: vi.fn() }));
 vi.mock('../app/ApplicationFormContext', () => ({ useApplicationForm: () => form }));
 vi.mock('../app/ApplicationSessionContext', () => ({ useApplicationSession: () => ({ reviewSubmitted: false, markReviewSubmitted: vi.fn() }) }));
 vi.mock('../app/SinglePageFlowContext', () => ({ useSinglePageFlow: () => null }));
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const answers = (): ApplicationFormValues => ({
   membership: 'yes', 'birth-date': '1990-01-01', 'spouse-birth-date': '1991-01-01', 'state-province': 'NY', dependents: ['spouse'],
   coverageSelections: ['li-term', 'di-ltd'], productApplicants: { 'li-term': ['member', 'spouse'], 'di-ltd': ['member', 'spouse'] },

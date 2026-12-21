@@ -8,8 +8,9 @@ import { createPortalDataRepository } from '../../repositories/portalDataReposit
 import { validateSharedCatalog } from '../../persistence/sharedCatalog';
 import { createLibraryDraft, editDraftPageRequirement, editDraftParticipation, sitePageRequirementOptions, type LibraryDraft } from '../../domain/libraryDraft';
 import LibraryCompositionEditor from './LibraryCompositionEditor';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 const draft = (): LibraryDraft => ({ formatVersion: 1, siteKey: 'asce', baseRevision: `local:v1:sha256:${'0'.repeat(64)}`, editVersion: 0, data: structuredClone(catalog.data) });
 afterEach(() => vi.unstubAllGlobals());
 

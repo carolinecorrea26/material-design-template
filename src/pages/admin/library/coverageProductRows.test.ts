@@ -9,8 +9,9 @@ import { requirementCoverageMinimumAmounts } from "../../../domain/requirementCo
 import type { LibraryCatalog } from "../../../services/libraryCatalogService";
 import { getCoverageAmountChoices } from "../../../utils/coverageAmounts";
 import { coverageProductRows, coverageRiderRows } from "./coverageProductRows";
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
-const saved = () => (JSON.parse(readFileSync("public/catalog/portal.json", "utf8")) as LibraryCatalog).data;
+const saved = () => (readSharedCatalogFile() as LibraryCatalog).data;
 
 it("projects the same ASCE product schedules and riders as the prototype and effective-Site stories", () => {
   const input = saved();

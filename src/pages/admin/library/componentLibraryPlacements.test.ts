@@ -4,9 +4,10 @@ import { projectLibraryCatalog, type LibraryCatalog } from '../../../services/li
 import { resolveCompiledPrototypeLibrary } from '../../../domain/prototypeLibrary';
 import { matchesLibraryProject } from '../../../domain/libraryProjectState';
 import { componentPagePlacements, componentPlacementContext, componentsForPage } from './componentLibraryPlacements';
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
 it('projects canonical component placements across every enrolled Site and layout', () => {
-  const catalog = projectLibraryCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog);
+  const catalog = projectLibraryCatalog(readSharedCatalogFile() as LibraryCatalog);
   const { data } = catalog;
   const component = (name: string) => data.components.find(row => row.definition.name === name)!;
   const layouts = ['multi', 'single', 'express'] as const;

@@ -6,6 +6,7 @@ import type { DatabaseSchema } from './types';
 import { validateIdentityCatalog } from './identityCatalog';
 import { validateComponentStructure } from '../domain/componentCatalog';
 import { portalDatabaseEnabled } from '../services/portalClient';
+import { withFreshStartCatalog } from '../domain/freshStartCatalog';
 
 export type CatalogScope = { siteScope?: readonly string[] };
 export type SharedCatalog = CatalogScope & {
@@ -47,6 +48,14 @@ export function validateSharedCatalog(value: unknown): SharedCatalog {
   return catalog;
 }
 
+/** portal.json stores uncompiled catalog data. Compile it once where it is
+ * loaded, so every consumer reads the same fresh-start tables. */
+export function compileSharedCatalog(value: unknown): SharedCatalog {
+  const catalog = value as SharedCatalog;
+  if (!catalog || typeof catalog !== 'object' || !catalog.data) throw new Error('Invalid shared JSON catalog');
+  return validateSharedCatalog({ ...catalog, data: withFreshStartCatalog(catalog.data, undefined, catalog.siteScope) });
+}
+
 export function prototypeCatalogData(catalog: SharedCatalog) {
   return Object.fromEntries([...new Set([...effectiveSiteSnapshotTables, 'components'] as const)].map(table => [table, catalog.data[table]])) as Pick<DatabaseSchema, typeof effectiveSiteSnapshotTables[number] | 'components'>;
 }
@@ -69,9 +78,9 @@ export function createSharedCatalogReader(fetcher: typeof fetch, baseUrl: string
       if (Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('') !== databaseCatalogHash) {
         throw new PublishedCatalogMismatchError();
       }
-      return { ...validateSharedCatalog(JSON.parse(new TextDecoder().decode(bytes))), revision };
+      return { ...compileSharedCatalog(JSON.parse(new TextDecoder().decode(bytes))), revision };
     }
-    const catalog = validateSharedCatalog(await response.json());
+    const catalog = compileSharedCatalog(await response.json());
     return { ...catalog, revision: await localSnapshotRevision({ ...catalog.data, analyticsTags: catalog.analyticsTags }) };
   })().catch(error => {
     pending = undefined;

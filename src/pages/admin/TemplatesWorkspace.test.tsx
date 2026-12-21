@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { projectLibraryCatalog, readLibraryCatalog, readLibraryIdentities, type LibraryCatalog } from '../../services/libraryCatalogService';
 import TemplatesWorkspace from './TemplatesWorkspace';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock('../../services/libraryCatalogService', async importOriginal => ({
   ...await importOriginal<typeof import('../../services/libraryCatalogService')>(),
@@ -12,7 +13,7 @@ vi.mock('../../services/libraryCatalogService', async importOriginal => ({
   readLibraryIdentities: vi.fn(),
 }));
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
+const catalog = readSharedCatalogFile() as LibraryCatalog;
 let host: HTMLDivElement;
 let root: ReturnType<typeof createRoot>;
 

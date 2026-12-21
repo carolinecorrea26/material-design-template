@@ -8,7 +8,8 @@ import { receiptDefaults } from '../../content/defaults/receipt';
 import { ExpressNextSteps, Referred, MemberAndSpouseMixedProducts, MissingResult, NoPaymentInformation, Received, ServiceUnavailable, StandardReview, UnableToOffer } from '../../components/receipt/ReceiptPage.stories';
 import { requirementText } from '../../domain/requirementContent';
 import { Pending, SiteAssignedScreen } from '../../components/feedback/SigningPage.stories';
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
+const catalog = readSharedCatalogFile();
 beforeEach(() => { vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true); vi.spyOn(window, 'scrollTo').mockImplementation(() => {}); });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 it.each([

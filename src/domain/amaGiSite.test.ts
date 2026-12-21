@@ -19,8 +19,9 @@ import { resolvePageCatalog } from './pageCatalog';
 import { isLibraryDraft } from './libraryDraft';
 import { resolveSiteId } from '../data/activeSite';
 import { prototypeRateDisplay, prototypeRateFrequency } from '../app/usePrototypeRates';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
+const catalog = readSharedCatalogFile() as LibraryCatalog;
 afterEach(() => { installPrototypeLibrary(null); sessionStorage.clear(); });
 function library(data = catalog.data) {
   window.history.replaceState(null, '', '/?site=ama-gi');

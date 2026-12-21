@@ -8,14 +8,15 @@ import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { Default, EntryNotice } from '../../components/home/HomePage.stories';
 import { LandingNotice } from '../../components/home/HomeDialogs.stories';
 import { StandardQuote } from '../../components/home/HomeHero.stories';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock('../../persistence/sharedCatalog', async original => {
   const source = await original<typeof import('../../persistence/sharedCatalog')>();
   const { readFileSync } = await import('node:fs');
-  return { ...source, readSharedCatalog: async () => JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) };
+  return { ...source, readSharedCatalog: async () => readSharedCatalogFile() };
 });
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => vi.unstubAllGlobals());
 it.each([['Default', Default, false], ['Entry notice', EntryNotice, true], ['Landing notice overlay', LandingNotice, true]] as const)('renders Home %s with the configured entry behavior', async (name, story, hasNotice) => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);

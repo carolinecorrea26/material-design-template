@@ -16,7 +16,8 @@ const cacheDir = await mkdtemp(resolve(tmpdir(), 'portal-email-export-'));
 const server = await createServer({ cacheDir, server: { middlewareMode: true, ws: false }, optimizeDeps: { noDiscovery: true }, appType: 'custom', define: { 'import.meta.env.VITE_MOCK_PLATFORM_ENABLED': 'false' } });
 try {
   const { installPrototypeLibrary, resolvePrototypeLibrary } = await server.ssrLoadModule('/src/domain/prototypeLibrary.ts');
-  const catalog = JSON.parse(await readFile('public/catalog/portal.json', 'utf8'));
+  const { compileSharedCatalog } = await server.ssrLoadModule('/src/persistence/sharedCatalog.ts');
+  const catalog = compileSharedCatalog(JSON.parse(await readFile('public/catalog/portal.json', 'utf8')));
   const library = resolvePrototypeLibrary(catalog.data, siteId, 'email-html-export');
   installPrototypeLibrary(library);
   const { emailTemplateRows } = await server.ssrLoadModule('/src/components/docs/emailTemplateRows.ts');

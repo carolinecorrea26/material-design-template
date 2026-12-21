@@ -6,7 +6,8 @@ import { lookupPrototypeTpa, resolveTpaOutcome } from './tpaIntegration';
 import { validateSharedCatalog } from '../persistence/sharedCatalog';
 import { validateFieldCollection } from './fieldCollections';
 import { eligibilityIneligibilityMessage } from './applicantExperience';
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 let library: ReturnType<typeof resolvePrototypeLibrary>;
 beforeAll(() => { library = resolvePrototypeLibrary(catalog.data, 'asce', 'eligibility-policy'); });
 it('matches exactly the configured lookup fields and ignores extra prototype record facts', () => {

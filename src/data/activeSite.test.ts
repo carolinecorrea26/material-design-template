@@ -3,8 +3,9 @@ import { afterEach, beforeEach, expect, it } from 'vitest';
 import { resolveSiteId } from './activeSite';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { prototypeCatalogData, validateSharedCatalog } from '../persistence/sharedCatalog';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 const available = catalog.data.sites.filter(site => site.status === 'active' && !site.deletedAt).map(site => site.key);
 
 beforeEach(() => { installPrototypeLibrary(null); sessionStorage.clear(); window.history.replaceState(null, '', '/'); });

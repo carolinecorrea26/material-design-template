@@ -5,6 +5,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import Review from './Review';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const form = vi.hoisted(() => ({ values: {}, setPageValues: vi.fn(), saveApplication: vi.fn(async () => null) }));
 const session = vi.hoisted(() => ({ reviewSubmitted: false, advisorApplicantFlow: false, setAdvisorApplicantFlow: vi.fn(), markReviewSubmitted: vi.fn() }));
@@ -13,7 +14,7 @@ vi.mock('../app/ApplicationSessionContext', () => ({ useApplicationSession: () =
 vi.mock('../app/SinglePageFlowContext', () => ({ useSinglePageFlow: () => null }));
 // Exercise actual Review actions and form routing; coverage policy validation has its own matrix.
 vi.mock('../domain/coverageRuntime', async original => ({ ...await original<typeof import('../domain/coverageRuntime')>(), validateApplicationCoverages: () => undefined }));
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 let root: Root | undefined, host: HTMLDivElement;
 function Location() { return <output data-location>{useLocation().pathname}</output>; }
 afterEach(async () => {

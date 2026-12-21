@@ -2,7 +2,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { buildGlobalTemplate, globalTemplateKey, templateCapabilities, templateSourceLibraries, type TemplateCapability } from './globalTemplate';
 import type { SharedCatalog } from '../../persistence/sharedCatalog';
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json','utf8')) as SharedCatalog;
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
+const catalog = readSharedCatalogFile() as SharedCatalog;
 const pages = ['home', 'membership', 'eligibility', 'coverage', 'beneficiary', 'contact'];
 // Reference shared structural examples; differences in Site values do not
 // require separate copies of the same field or membership composition.

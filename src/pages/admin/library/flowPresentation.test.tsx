@@ -7,8 +7,9 @@ import { projectLibraryCatalog } from '../../../services/libraryCatalogService';
 import { storedFlowRows } from './storedFlows';
 import { flowComponentExample } from './flowPresentation';
 import StoredFlowsLibrary from './StoredFlowsLibrary';
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
-const catalog = projectLibraryCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = projectLibraryCatalog(readSharedCatalogFile());
 vi.mock('./LibraryCatalogContext', () => ({ useLibraryCatalog: () => catalog }));
 it('selects the existing component and advisor-edit variant from Components records', () => {
   const flow = storedFlowRows(catalog, 'asce').find(row => row.definition.id === 'advisor')!.definition;

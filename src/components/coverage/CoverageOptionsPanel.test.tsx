@@ -9,8 +9,9 @@ import { getCoverageCategories } from '../../config/coverageCategories';
 import { groupCoveragesByCategory } from '../../utils/groupCoveragesByCategory';
 import { getCoverageOfferingRanges } from '../../domain/coveragePresentation';
 import { ClientIconContext } from '../content/ClientIconContext';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 const library = resolvePrototypeLibrary(catalog.data, 'asce', 'coverage-summary-test');
 const term = library.products.find(product => product.id === 'li-term')!;
 afterEach(() => installPrototypeLibrary(null));

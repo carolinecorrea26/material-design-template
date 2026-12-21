@@ -4,8 +4,9 @@ import { normalizeInitialApplicationEntry, normalizeInitialCoverageEntry } from 
 import { getEntryScopedCoverages } from '../config/client/getActiveClientCoverages';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { buildSiteParameterUrl, initialUrlParameterSelection, urlHomeVariants, urlParameterChoices } from './urlParameterBuilder';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const library = resolvePrototypeLibrary(catalog.data, 'asce', 'test:url-builder');
 const termProduct = library.products.find(product => product.id === 'li-term')!;
 const termNumber = termProduct.gNumber!.primary!;

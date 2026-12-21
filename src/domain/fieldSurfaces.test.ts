@@ -12,8 +12,9 @@ import { libraryMetadata } from './provenance';
 import { freshStartSource } from './freshStartCatalog';
 import type { FieldDefinition } from './fields';
 import type { DatabaseSchema } from '../persistence/types';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const baseline = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'))).data;
+const baseline = validateSharedCatalog(readSharedCatalogFile()).data;
 afterEach(() => installPrototypeLibrary(null));
 const policies = (data: Pick<DatabaseSchema, 'configurationValues'>) => data.configurationValues.find(row => row.configurationKey === 'field-surfaces')!.value as unknown as Record<string, FieldSurfaceDefinition>;
 

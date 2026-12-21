@@ -7,11 +7,12 @@ import { advisorFlow } from '../content/docs/flows/advisorFlow';
 import { tutorialNotifications } from '../domain/tutorialNotifications';
 import applicant from '../../requirements/global/prototype-fixtures/receipt-email.json';
 import advisor from '../../requirements/global/prototype-fixtures/advisor.json';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 beforeEach(() => {
   sessionStorage.clear();
   window.history.replaceState(null, '', '/?site=asce');
-  installPrototypeLibrary(resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'purge-email'));
+  installPrototypeLibrary(resolvePrototypeLibrary(readSharedCatalogFile().data, 'asce', 'purge-email'));
 });
 afterEach(() => { installPrototypeLibrary(null); sessionStorage.clear(); });
 const parse = (html: string) => new DOMParser().parseFromString(html, 'text/html');

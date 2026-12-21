@@ -12,8 +12,9 @@ import { fieldSurfaceRows } from '../pages/admin/library/fieldSurfaceRows';
 import { getPagePath } from '../config/pages';
 import FieldRenderer from '../components/forms/FieldRenderer';
 import type { FieldSurfaceDefinition } from '../domain/fieldSurfaces';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const saved = () => ({ ...validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'))), revision: 'abe-verification' });
+const saved = () => ({ ...validateSharedCatalog(readSharedCatalogFile()), revision: 'abe-verification' });
 afterEach(() => { installPrototypeLibrary(null); vi.unstubAllGlobals(); });
 
 describe('Effective Pages and Fields single source verification', () => {

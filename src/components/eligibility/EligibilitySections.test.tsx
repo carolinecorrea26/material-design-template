@@ -7,9 +7,10 @@ import EligibilitySections from "./EligibilitySections";
 import { getClientPageFields } from "../../config/clientFields/getClientPageFields";
 import { getPageSections } from "../../config/pageSections/getPageSections";
 import { installPrototypeLibrary, resolvePrototypeLibrary, type PrototypeLibrary } from "../../domain/prototypeLibrary";
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 let library: PrototypeLibrary;
-beforeAll(() => { const catalog = JSON.parse(readFileSync("public/catalog/portal.json", "utf8")); library = resolvePrototypeLibrary(catalog.data, "asce", "eligibility-sections"); });
+beforeAll(() => { const catalog = readSharedCatalogFile(); library = resolvePrototypeLibrary(catalog.data, "asce", "eligibility-sections"); });
 let root: Root;
 let container: HTMLDivElement;
 

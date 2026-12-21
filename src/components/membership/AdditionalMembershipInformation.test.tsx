@@ -9,11 +9,12 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/p
 import { getClientPageFields } from '../../config/clientFields/getClientPageFields';
 import { getResolvedFieldsForSite } from '../../config/fields/resolvedFieldRegistry';
 import { resolveMappedFields } from '../../domain/requirementFields';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 it('uses person-specific military wording and renders the selected declaration last', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   window.history.replaceState(null, '', '/membership?site=waepa');
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const catalog = readSharedCatalogFile();
   const library = resolvePrototypeLibrary(catalog.data, 'waepa', 'membership-order');
   installPrototypeLibrary(library);
   const values = { membership: 'new', 'waepa-attestation': 'federal-active' };

@@ -9,8 +9,9 @@ import { getCoverageAmountControl, orderCoveragePresentation } from '../../domai
 import { coveragePreselection } from '../../domain/coveragePreselection';
 import { coverageEntryRedirect, normalizeInitialApplicationEntry, normalizeInitialCoverageEntry } from '../../app/coverageEntryNavigation';
 import { resolveCoverageJourneyPolicy, resolveSubmissionMapping } from '../../domain/coverageJourneyPolicy';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 const library = resolvePrototypeLibrary(catalog.data, 'asce', 'test:url-contract');
 const term = library.products.find(product => product.id === 'li-term')!;
 const di = library.products.find(product => product.id === 'di-ltd')!;

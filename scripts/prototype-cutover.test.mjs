@@ -13,10 +13,10 @@ import pricingDocument from '../requirements/global/formulas/pricing.json';
 
 const liTermAnnual = monthlyPremium(pricingFormulas(pricingDocument), 'LI', 10000) * 12;
 import { effectiveSiteSnapshotTables, normalizedSnapshotTables } from '../src/persistence/catalogTables';
-import { activeSites } from './catalog-parts.mjs';
+import { activeSites, bundlePath, compiledCatalog } from './catalog-parts.mjs';
 
 it.each(['abe', 'asce'].filter(site => activeSites.includes(site)))('%s keeps saved draft edits detached from the fresh applicant projection after restart', async siteKey => {
-  const database = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data;
+  const database = compiledCatalog(JSON.parse(readFileSync(bundlePath, 'utf8'))).data;
   const directory = mkdtempSync(join(tmpdir(), 'prototype-cutover-'));
   const statePath = join(directory, 'state.json');
   let server;

@@ -7,7 +7,8 @@ import { configuredHealthQuestionnaire, type HealthQuestionnairePolicy } from '.
 import { resolveJourneyUnderwriting } from '../domain/coverageJourneyUnderwriting';
 import { resolvePageParticipation } from '../config/flowGates';
 import { healthPageScenario } from '../../.storybook/healthPageScenario';
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 afterEach(() => installPrototypeLibrary(null));
 it('selects independent and combined TELE variants per adult from one source-compiled policy', () => {
   const source = structuredClone(freshStartSource());

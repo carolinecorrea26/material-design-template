@@ -8,6 +8,7 @@ import { PortalUserContext } from '../../admin/AccountContext';
 import { openTemplateEditor, type TemplateEditorData } from '../../services/templateEditor';
 import { readLibraryCatalog, type LibraryCatalog } from '../../services/libraryCatalogService';
 import TemplateEditorWorkspace from './TemplateEditorWorkspace';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock('../../services/templateEditor', () => ({
   openTemplateEditor: vi.fn(),
@@ -16,7 +17,7 @@ vi.mock('../../services/templateEditor', () => ({
 vi.mock('../../services/libraryCatalogService', () => ({ readLibraryCatalog: vi.fn() }));
 
 const catalog: LibraryCatalog = {
-  ...JSON.parse(readFileSync(fileURLToPath(new FileURL('../../../public/catalog/portal.json', import.meta.url)), 'utf8')),
+  ...readSharedCatalogFile(),
   revision: 'revision',
 };
 

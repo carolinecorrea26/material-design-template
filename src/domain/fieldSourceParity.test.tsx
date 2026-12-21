@@ -25,8 +25,9 @@ import { showSinglePageArtwork } from '../config/homepagePresentation';
 import CompanyRecordExample from '../../.storybook/CompanyRecordExample';
 import { renderDisabilityCompanySummary } from '../components/profile/ProfileSections';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => { installPrototypeLibrary(null); vi.unstubAllGlobals(); window.history.replaceState(null, '', '/'); });
 
 it('propagates authored field labels, option labels and inherited configuration through all three consumers', () => {

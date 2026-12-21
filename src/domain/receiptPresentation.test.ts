@@ -4,7 +4,8 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from './prototypeLib
 import { receiptHasTechnicalIssue, receiptNeedsUnderwritingNote } from './receiptPresentation';
 import { getDecisionStatus, readQdDecisionResult, type QdDecisionResult, type SelectedCoverageEntry } from '../utils/coverageDecisions';
 import type { CoverageUnderwritingType } from './coverage';
-const library = resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'receipt-presentation');
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
+const library = resolvePrototypeLibrary(readSharedCatalogFile().data, 'asce', 'receipt-presentation');
 const policy = library.client.reviewPolicy!;
 beforeEach(() => installPrototypeLibrary(library));
 afterEach(() => installPrototypeLibrary(null));

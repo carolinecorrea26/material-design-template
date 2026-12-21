@@ -15,13 +15,14 @@ import receiptExample from '../../requirements/global/prototype-fixtures/receipt
 import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
 import { applicantParticipatesInPage } from './flowGates';
 import { configuredHealthQuestionnaire } from '../domain/configuredHealthQuestionnaire';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 afterEach(() => { installPrototypeLibrary(null); window.history.replaceState({}, '', '/'); window.sessionStorage.clear(); vi.unstubAllEnvs(); });
 
 describe('Library page previews', () => {
   it('prefills a supported global Health DI example with coverage that activates its questions', () => {
     window.history.replaceState({}, '', '/health-di-supp?site=asce');
-    const library = buildGlobalTemplate(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')), 'standard', undefined, undefined, undefined, undefined, undefined, undefined, undefined, { page: 'health-di-supp', product: 'di-ltd', questionnaire: 'disability' });
+    const library = buildGlobalTemplate(readSharedCatalogFile(), 'standard', undefined, undefined, undefined, undefined, undefined, undefined, undefined, { page: 'health-di-supp', product: 'di-ltd', questionnaire: 'disability' });
     installPrototypeLibrary(library);
     const values = generateFormDataUpToPage('health-di-supp');
     expect(applicantParticipatesInPage('health-di-supp', 'self', values), JSON.stringify({ selections: values.coverageSelections, amounts: values.coverageAmounts, applicants: values.productApplicants })).toBe(true);
@@ -31,7 +32,7 @@ describe('Library page previews', () => {
   });
   it('opens Receipt from the Library URL using the shared JSON example and explicit results', () => {
     window.sessionStorage.clear();
-    const library = resolvePrototypeLibrary(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data, 'asce', 'receipt-preview');
+    const library = resolvePrototypeLibrary(readSharedCatalogFile().data, 'asce', 'receipt-preview');
     installPrototypeLibrary(library);
     const url = getSitePagePrototypeUrl('asce', 'receipt');
     expect(new URL(url).searchParams.get('autofill')).toBe('receipt');

@@ -7,7 +7,8 @@ import { readFileSync } from 'node:fs';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../../domain/prototypeLibrary';
 import { tutorials, tutorialSectionSteps } from '../../../domain/tutorials';
 import TutorialsWorkspace from '../TutorialsWorkspace';
-const fixture = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
+const fixture = readSharedCatalogFile();
 vi.mock('../../../data/activeSite', async importOriginal => ({ ...await importOriginal<typeof import('../../../data/activeSite')>(), resolveSiteId: () => 'asce' }));
 vi.mock('../../../services/libraryCatalogService', async importOriginal => ({
   ...await importOriginal<typeof import('../../../services/libraryCatalogService')>(),

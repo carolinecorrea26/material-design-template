@@ -14,12 +14,13 @@ import { getClientPageFields } from "../config/clientFields/getClientPageFields"
 import { applyWaepaContactAdoption } from "../migration/waepaContactAdoption";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { fieldSurfaceRows } from './admin/library/fieldSurfaceRows';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const form = vi.hoisted(() => ({ values: { coverageSelections: ["di-short-term"], productApplicants: { "di-short-term": ["member"] }, "correspondence-to": "business", "business-address-same-as-home": true }, setPageValues: vi.fn(), saveApplication: vi.fn() }));
 vi.mock("../app/ApplicationFormContext", () => ({ useApplicationForm: () => form }));
 vi.mock("../app/ApplicationSessionContext", () => ({ useApplicationSession: () => ({ reviewSubmitted: false, markReviewSubmitted: vi.fn() }) }));
 vi.mock("../app/SinglePageFlowContext", () => ({ useSinglePageFlow: () => ({ pageId: "contact", navigationPending: false, setNavigationPending: vi.fn(), completeSection: vi.fn(), goToSection: vi.fn() }) }));
-const { data: db } = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+const { data: db } = validateSharedCatalog(readSharedCatalogFile());
 let root: Root | undefined;
 let container: HTMLDivElement | undefined;
 const scrollIntoViewDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');

@@ -10,8 +10,9 @@ import * as qd from '../../components/health/HealthQdPage.stories';
 import * as li from '../../components/health/HealthTelePage.stories';
 import * as di from '../../components/health/HealthDiSuppPage.stories';
 import * as cir from '../../components/health/HealthCirPage.stories';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => vi.unstubAllGlobals());
 const cases = [
   ['SI', si, 5], ['TELE', li, 15], ['DI SUPP', di, 7],

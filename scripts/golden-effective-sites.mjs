@@ -14,7 +14,10 @@ const vite = await createServer({ server: { middlewareMode: true, ws: false }, a
 try {
   const { resolvePrototypeLibrary } = await vite.ssrLoadModule('/src/domain/prototypeLibrary.ts');
   const { effectiveSiteSnapshotTables } = await vite.ssrLoadModule('/src/persistence/catalogTables.ts');
-  const data = Object.fromEntries([...new Set(effectiveSiteSnapshotTables)].map(table => [table, catalog.data[table]]));
+  const { compileSharedCatalog } = await vite.ssrLoadModule('/src/persistence/sharedCatalog.ts');
+  // Resolve each Site from the catalog as consumers load it: compiled once at the shared loader.
+  const loaded = compileSharedCatalog(catalog);
+  const data = Object.fromEntries([...new Set(effectiveSiteSnapshotTables)].map(table => [table, loaded.data[table]]));
   // The catalog hash is a build detail, not part of the resolved behavior.
   const revision = 'golden';
   const stable = value => JSON.stringify(value, (_, item) => item && typeof item === 'object' && !Array.isArray(item)

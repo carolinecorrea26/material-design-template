@@ -12,8 +12,9 @@ const quoteInputFieldIds = ["birth-date", "zip-postal-code", "state-province", "
 import { getSiteFieldInventory } from "../../../config/fields/inspectionInventory";
 import { getQuoteQuestionFieldIds } from "../../../config/fields/homeQuoteFields";
 import { fieldValidationChecks } from "../../../utils/fieldValidation";
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
-const catalog: LibraryCatalog = { ...JSON.parse(readFileSync("public/catalog/portal.json", "utf8")), revision: "test" };
+const catalog: LibraryCatalog = { ...readSharedCatalogFile(), revision: "test" };
 
 describe("field component placements", () => {
   it.each(["all", "asce"])("uses fresh reviewed page order in %s despite stale saved positions", (siteKey) => {

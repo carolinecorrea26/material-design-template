@@ -14,6 +14,7 @@ import { downloadApplicationPdf } from "../utils/applicationPdf";
 import { sendReceiptMockEmail } from "../utils/mockEmail";
 import Receipt from "./Receipt";
 import type { RateDisplayState } from '../domain/rateDisplay';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 let content = { receipt: structuredClone(receiptDefaults), shared: structuredClone(sharedDefaults) };
 let products: CoverageDefinition[];
@@ -46,7 +47,7 @@ beforeEach(() => {
   vi.mocked(sendReceiptMockEmail).mockResolvedValue(undefined);
   content = { receipt: structuredClone(receiptDefaults), shared: structuredClone(sharedDefaults) };
   for (const key of Object.keys(values)) if (key !== 'mock-submission-id') delete values[key];
-  installPrototypeLibrary(resolvePrototypeLibrary(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")).data, "asce", "receipt-unit"));
+  installPrototypeLibrary(resolvePrototypeLibrary(readSharedCatalogFile().data, "asce", "receipt-unit"));
   vi.mocked(sendReceiptMockEmail).mockClear();
   products = [{ ...getPrototypeLibrary()!.products.find(product => product.id === "li-term")!, name: "Current site coverage", underwritingType: "FUW", riders: [] }];
   estimateItems.length = 0;

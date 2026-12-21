@@ -13,7 +13,8 @@ import HealthSi from './HealthSi';
 import HealthTele from './HealthTele';
 import HealthDiSupp from './HealthDiSupp';
 import HealthCir from './HealthCir';
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 afterEach(() => { installPrototypeLibrary(null); vi.unstubAllGlobals(); });
 it.each([
   ['si', HealthSi, 5], ['li', HealthTele, 15], ['di', HealthDiSupp, 7],

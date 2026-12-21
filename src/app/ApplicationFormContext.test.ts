@@ -8,6 +8,7 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prot
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { readSavedApplication, type SavedApplication } from "../services/applicantSaveService";
 import { mockRequest } from "../mock/client";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 vi.mock("../mock/client", () => ({ mockRequest: vi.fn() }));
 let root: Root | undefined;
@@ -29,7 +30,7 @@ it("migrates legacy child answers without overwriting newer answers", () => {
 it("keeps cached email drafts local until Membership submission, then saves only submitted pages", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.stubEnv("VITE_MOCK_PLATFORM_ENABLED", "true");
-  const catalog = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+  const catalog = validateSharedCatalog(readSharedCatalogFile());
   installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, "asce", "test:autosave-start"));
   const saved: SavedApplication = { mode: "mock", applicationId: "application-1", siteKey: "asce", recipient: "member@example.invalid", revision: "test:autosave-start", expiresAt: Date.now() + 60000, writeCapability: "write-1", requiresRevalidation: false };
   vi.mocked(mockRequest).mockResolvedValue(saved);

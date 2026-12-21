@@ -11,13 +11,14 @@ import { createSeedDatabase } from "../persistence/seed";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { localSnapshotRevision } from "../persistence/snapshot";
 import { freshStartLibraryData } from "../domain/freshStartLibraryData";
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 let revision: PortalRevision;
 beforeAll(async () => {
   vi.stubGlobal("crypto", webcrypto);
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   // The shared catalog supplies retained identities; fresh-start sources own
   // definitions and assignments. Migration extraction rows are not live inputs.
-  const catalog = validateSharedCatalog(JSON.parse(readFileSync("public/catalog/portal.json", "utf8")));
+  const catalog = validateSharedCatalog(readSharedCatalogFile());
   const data = freshStartLibraryData(catalog.data);
   const captured = { ...catalog, data, revision: await localSnapshotRevision({ ...data, analyticsTags: catalog.analyticsTags }) };
   const adapter = new JsonCatalogAdapter(new LocalStorageAdapter(createSeedDatabase()), async () => captured);

@@ -4,8 +4,9 @@ import { resolveEffectiveSite } from './effectiveSite';
 import { evaluateCoverageHousehold } from './coverageHousehold';
 import { createMockPolicyVerificationService, type VerifiedPolicy } from './policyVerification';
 import { createCoverageJourneyFixture } from '../migration/coverageJourneyExceptionAcceptance';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const data = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data;
+const data = readSharedCatalogFile().data;
 it.each(['li-term', 'li-10yr', 'li-20yr'])('reconciles verified and new household amounts for the %s spouse cap', async productKey => {
   const site = resolveEffectiveSite(data, 'asce');
   const member = { ...createCoverageJourneyFixture(site, productKey, { applicantKey: 'member', mode: 'new' }).input, amount: 100000 };

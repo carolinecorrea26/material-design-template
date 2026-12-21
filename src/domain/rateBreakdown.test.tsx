@@ -10,8 +10,9 @@ import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
 import { quoteCandidateWithMock } from './mockRating';
 import { rateDisplayFromQuote } from './rateDisplay';
 import CostBreakdownExample from '../../.storybook/costBreakdownExample';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 const library = resolvePrototypeLibrary(catalog.data, 'asce', 'test:breakdown');
 afterEach(() => installPrototypeLibrary(null));
 const components = [{ key: 'base', kind: 'base' as const, amount: 120 }, { key: 'rider:0', kind: 'rider' as const, riderIndex: 0, amount: 24 }];

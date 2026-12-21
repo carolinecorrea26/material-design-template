@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { Readable } from 'node:stream';
 import { createMockPlatform, totp } from './mock-platform.mjs';
+import { bundlePath, compiledCatalog } from './catalog-parts.mjs';
 import { editDraftPageCopy, editDraftRates, isLibraryDraft } from '../src/domain/libraryDraft';
 import { createSiteBuild } from '../src/domain/siteBuild';
 import { withFreshStartCatalog } from '../src/domain/freshStartCatalog';
@@ -15,7 +16,7 @@ import { effectiveSiteSnapshotTables, normalizedSnapshotTables } from '../src/pe
 let dir;
 afterEach(() => { if (dir) rmSync(dir, { recursive: true, force: true }); });
 it('reopens the JSON Builder draft after restart and projects it for the applicant and Coverage previews', async () => {
-  const { data: database, analyticsTags } = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+  const { data: database, analyticsTags } = compiledCatalog(JSON.parse(readFileSync(bundlePath, 'utf8')));
   const prototypeData = Object.fromEntries([...new Set(effectiveSiteSnapshotTables)].map(table => [table, database[table]]));
   dir = mkdtempSync(join(tmpdir(), 'builder-acceptance-'));
   const otherDraft = { formatVersion: 1, siteKey: 'ama', baseRevision: 'local:v1:sha256:' + '0'.repeat(64), editVersion: 0, data: prototypeData };

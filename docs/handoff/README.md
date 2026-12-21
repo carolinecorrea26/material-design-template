@@ -7,7 +7,7 @@ Begin with the [catalog layout](../../public/catalog/README.md), then use the [t
 | Artifact | Purpose | Edit directly? |
 | --- | --- | --- |
 | `public/catalog/manifest.json` and listed section files | Authoring definitions, scoped values and assignments | Yes; preserve table ownership and stable identities |
-| `public/catalog/portal.json` | Single atomic deployment bundle | No; `npm run catalog:build` |
+| `public/catalog/portal.json` | Single atomic deployment bundle of uncompiled catalog data; every consumer compiles it with `requirements/` | No; `npm run catalog:build` |
 | `src/persistence/types`, domain types and resolvers | Property contracts and interpretation of stored values | Implementation changes require appropriate validation |
 | Dictionary, table index and page maps in this folder | Generated contract index and direct page relationships | No; `npm run docs:handoff` |
 | Page guides and linked component reviews | Behavior, implementation entry points and acceptance examples | Yes; update when behavior changes |

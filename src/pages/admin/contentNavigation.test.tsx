@@ -6,8 +6,9 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { expect, it, vi } from 'vitest';
 import PortalLibrary from './PortalLibrary';
 import { projectLibraryCatalog } from '../../services/libraryCatalogService';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = projectLibraryCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = projectLibraryCatalog(readSharedCatalogFile());
 vi.mock('./library/LibraryCatalogContext', () => ({ useLibraryCatalog: () => catalog, LibraryCatalogProvider: ({ children }: { children: ReactNode }) => children }));
 vi.mock('../../services/libraryCatalogService', async importOriginal => ({
   ...await importOriginal<typeof import('../../services/libraryCatalogService')>(),

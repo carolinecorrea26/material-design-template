@@ -9,8 +9,9 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/p
 import { freshStartSource } from '../../domain/freshStartCatalog';
 import { getFieldSurface } from '../../config/fields/storedSurfaces';
 import { validateSharedCatalog } from '../../persistence/sharedCatalog';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const baseline = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'))).data;
+const baseline = validateSharedCatalog(readSharedCatalogFile()).data;
 afterEach(() => { installPrototypeLibrary(null); vi.unstubAllGlobals(); });
 it('renders and edits health rows from saved bindings and enforces authored limits', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);

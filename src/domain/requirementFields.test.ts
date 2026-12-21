@@ -18,10 +18,12 @@ import advisorMapping from "../../requirements/mappings/page-fields/advisor-logi
 import resumeMapping from "../../requirements/mappings/page-fields/resume.json";
 import resumeMethodMapping from "../../requirements/mappings/page-fields/resume-method.json";
 import resumeCodeMapping from "../../requirements/mappings/page-fields/resume-code.json";
-import catalog from "../../public/catalog/portal.json";
+import { readSharedCatalogFile } from "../test/sharedCatalogFile";
 import type { FieldDefinition } from "./fields";
 import { resolveEffectiveSite } from "./effectiveSite";
 import { defaultRequirementFieldSource, requirementAnswerKey, parseRequirementAnswerKey, requirementPageNote, requirementSectionNotes, resolveMappedFields, siteUsesRequirementFields, withRequirementFields, type RequirementFieldSource } from "./requirementFields";
+
+const catalog = readSharedCatalogFile();
 
 const quote = { component: "quote-calculator" } as const;
 const quoteInputIds = ["birth-date", "zip-postal-code", "state-province", "gender", "smoker", "tobacco-last-used", "tobacco-products", "average-monthly-income", "hours-worked-per-week", "actively-at-work", "monthly-business-expenses", "business-expense-responsibility"];

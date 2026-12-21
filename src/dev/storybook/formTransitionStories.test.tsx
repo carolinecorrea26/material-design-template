@@ -5,8 +5,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import { InitialTransition } from '../../app/RoutePage.stories';
 import { applicationRecovery } from '../../content/applicationRecovery';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 it('retries the same form after the simulated save fails', async () => {

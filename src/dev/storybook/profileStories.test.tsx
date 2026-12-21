@@ -6,7 +6,8 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { ApplicationSessionContext } from '../../app/ApplicationSessionContext';
 import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { Empty, WithoutPhysicianInformation, FinancialThreshold, BelowFinancialThreshold, DisabilityRecords, SpouseOnlyDisability, RestoredFollowups } from '../../components/profile/ProfilePage.stories';
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
+const catalog = readSharedCatalogFile();
 afterEach(() => vi.unstubAllGlobals());
 it.each([
   ['Default effective policy', Empty, false],

@@ -32,8 +32,9 @@ import { urlParameterRows } from './UrlParametersLibrary';
 import { coverageProductRows } from './coverageProductRows';
 import { libraryTemplateNames, matchesLibraryProject, templateLabels } from '../../../domain/libraryProjectState';
 import express from '../../../../requirements/global/express.json';
+import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
-const catalog: LibraryCatalog = { ...JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')), revision: 'test' };
+const catalog: LibraryCatalog = { ...readSharedCatalogFile(), revision: 'test' };
 
 describe('Library requirements ownership and relationships', () => {
   it('publishes every confirmed authored rule and workflow once and resolves ordered references', () => {

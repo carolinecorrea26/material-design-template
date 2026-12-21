@@ -11,6 +11,7 @@ import SourceHealthFormPage, { sourceFormPreviewArgs, type SourceHealthFormPageP
 import source from '../../migration/sources/health-forms-questions.json';
 import { Processing } from '../../components/health/HealthQdPage.stories';
 import type { SharedCatalog } from '../../persistence/sharedCatalog';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 type FormStories = { default: { args: SourceHealthFormPageProps; parameters: { standalone: boolean }; render: (args: SourceHealthFormPageProps, context: { id: string }) => ReactNode }; MemberOnly: object; MemberAndSpouse: { args: { includeSpouse: boolean } } };
 const stories = Object.values(import.meta.glob<FormStories>('../../components/health/forms/*.stories.tsx', { eager: true }));
@@ -80,7 +81,7 @@ it('reveals source TELE-SUPP details only for the answering adult', async () => 
 
 it('keeps the actual QD image handoff stable beyond the old loader timeout without fabricated answers', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true); vi.useFakeTimers();
-  const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as SharedCatalog;
+  const catalog = readSharedCatalogFile() as SharedCatalog;
   const previous = getPrototypeLibrary();
   const container = document.createElement('div'), root = createRoot(container); document.body.append(container);
   const render = Processing.render as unknown as (args: object, context: object) => ReactNode;

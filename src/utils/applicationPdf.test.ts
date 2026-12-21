@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { applicationPdfLines, jpegPagesToPdf } from './applicationPdf';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+const catalog = readSharedCatalogFile();
 beforeEach(() => installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'asce', 'pdf:fresh-source')));
 afterEach(() => installPrototypeLibrary(null));
 

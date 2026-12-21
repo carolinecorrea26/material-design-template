@@ -5,8 +5,9 @@ import type { ComponentRow } from '../persistence/types/library';
 import { componentCatalog } from '../content/docs/components';
 import type { FieldDefinition } from './fields';
 import { getFieldStorybookReference } from '../content/docs/fieldStorybook';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const saved: ComponentRow[] = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data.components;
+const saved: ComponentRow[] = readSharedCatalogFile().data.components;
 it('separates ownership from browsing category and reuse, with one identity per source owner', () => {
   expect(() => validateComponentStructure(saved)).not.toThrow();
   for (const row of saved) expect(componentRoles).toContain(row.definition.role);
@@ -61,7 +62,7 @@ it('keeps generated and saved definitions identical with stable identities and c
 });
 
 it('registers each field reference under its canonical component and keeps contextual examples distinct', () => {
-  const fields = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')).data.fields as { definition: FieldDefinition }[];
+  const fields = readSharedCatalogFile().data.fields as { definition: FieldDefinition }[];
   for (const { definition } of fields) {
     const example = getFieldStorybookReference(definition);
     if (!example) continue;

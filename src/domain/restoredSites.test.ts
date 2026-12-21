@@ -35,8 +35,9 @@ import { resolveRatePresentation } from './ratePresentation';
 import { resolveNormalizedResidency } from './residencyPolicy';
 import { resolveReviewExperience } from '../config/reviewExperience';
 import { contentRows } from '../pages/admin/library/contentRows';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')) as LibraryCatalog;
+const catalog = readSharedCatalogFile() as LibraryCatalog;
 let projected: LibraryCatalog | undefined;
 const publishedLibrary = () => projected ??= projectLibraryCatalog(catalog);
 const expected = {

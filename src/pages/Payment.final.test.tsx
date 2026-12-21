@@ -9,8 +9,9 @@ import ApplicationPageExample, { type ApplicationPageScenario } from '../dev/pre
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { validateSharedCatalog } from '../persistence/sharedCatalog';
 import Payment from './Payment';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 vi.mock('../app/usePrototypeRates', () => ({ usePrototypeRates: () => ({ premium: () => 10, display: () => ({ status: 'available', amount: 10 }) }) }));
-const catalog = validateSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const catalog = validateSharedCatalog(readSharedCatalogFile());
 const ascePayment: ApplicationPageScenario = {
   siteKey: 'asce',
   capability: 'standard',

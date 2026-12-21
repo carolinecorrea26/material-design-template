@@ -11,6 +11,7 @@ import { siteBuilderService } from "../../services/siteBuilderService";
 import { siteService } from "../../services/siteService";
 import SiteBuilderWorkspace from "./SiteBuilderWorkspace";
 import SitesWorkspace from "./SitesWorkspace";
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 const mocks = vi.hoisted(() => ({ database: false, readPortalSites: vi.fn(), readLibraryCatalog: vi.fn(), readLibraryIdentities: vi.fn() }));
 vi.mock("../../services/libraryCatalogService", async importOriginal => ({
@@ -24,7 +25,7 @@ vi.mock("../../services/portalClient", async importOriginal => ({
   readPortalSites: mocks.readPortalSites,
 }));
 
-const catalog = JSON.parse(readFileSync("public/catalog/portal.json", "utf8")) as LibraryCatalog;
+const catalog = readSharedCatalogFile() as LibraryCatalog;
 const projection = projectLibraryCatalog({ ...catalog, data: { ...catalog.data, siteEnvironmentLinks: [] } });
 
 async function withWorkspace(check: (container: HTMLDivElement) => void | Promise<void>, children: ReactNode = <SitesWorkspace />) {

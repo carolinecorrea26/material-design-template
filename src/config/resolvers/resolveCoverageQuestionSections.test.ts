@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildGlobalTemplate } from '../../dev/storybook/globalTemplate';
 import { resolveCoverageQuestionSections } from './resolveCoverageQuestionSections';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const library = buildGlobalTemplate(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
+const library = buildGlobalTemplate(readSharedCatalogFile());
 const sections = library.site.configuration.pages.find(page => page.key === 'coverage')!.sections.map(section => section.definition.value);
 function fieldsFor(selectedCategories: Parameters<typeof resolveCoverageQuestionSections>[0]['selectedCategories']) {
   return resolveCoverageQuestionSections({ sections, selectedCategories }, library).flatMap(section => section.fieldIds);
