@@ -1478,7 +1478,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -1882,8 +1882,8 @@
             "position": 0
           },
           {
-            "label": "DocuSign · Inherited signing placeholder",
-            "storyId": "pages-esign-whole-page--pending",
+            "label": "DocuSign · Prototype stand-in image",
+            "storyId": "pages-esign-whole-page--site-assigned-screen",
             "section": "Components / Pages / DocuSign / Whole page",
             "pageKey": "docusign",
             "position": 0
@@ -1903,7 +1903,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -2144,8 +2144,8 @@
             "position": 0
           },
           {
-            "label": "DocuSign · Inherited signing placeholder",
-            "storyId": "pages-esign-whole-page--pending",
+            "label": "DocuSign · Prototype stand-in image",
+            "storyId": "pages-esign-whole-page--site-assigned-screen",
             "section": "Components / Pages / DocuSign / Whole page",
             "pageKey": "docusign",
             "position": 0
@@ -2165,7 +2165,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -2583,8 +2583,8 @@
             "position": 0
           },
           {
-            "label": "DocuSign · Inherited signing placeholder",
-            "storyId": "pages-esign-whole-page--pending",
+            "label": "DocuSign · Prototype stand-in image",
+            "storyId": "pages-esign-whole-page--site-assigned-screen",
             "section": "Components / Pages / DocuSign / Whole page",
             "pageKey": "docusign",
             "position": 0
@@ -2604,7 +2604,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -2979,8 +2979,8 @@
             "position": 0
           },
           {
-            "label": "DocuSign · Inherited signing placeholder",
-            "storyId": "pages-esign-whole-page--pending",
+            "label": "DocuSign · Prototype stand-in image",
+            "storyId": "pages-esign-whole-page--site-assigned-screen",
             "section": "Components / Pages / DocuSign / Whole page",
             "pageKey": "docusign",
             "position": 0
@@ -3000,7 +3000,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -3488,8 +3488,8 @@
             "position": 0
           },
           {
-            "label": "DocuSign · Inherited signing placeholder",
-            "storyId": "pages-esign-whole-page--pending",
+            "label": "DocuSign · Prototype stand-in image",
+            "storyId": "pages-esign-whole-page--site-assigned-screen",
             "section": "Components / Pages / DocuSign / Whole page",
             "pageKey": "docusign",
             "position": 0
@@ -3509,7 +3509,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -4218,8 +4218,8 @@
             "position": 0
           },
           {
-            "label": "DocuSign · Inherited signing placeholder",
-            "storyId": "pages-esign-whole-page--pending",
+            "label": "DocuSign · Prototype stand-in image",
+            "storyId": "pages-esign-whole-page--site-assigned-screen",
             "section": "Components / Pages / DocuSign / Whole page",
             "pageKey": "docusign",
             "position": 0
@@ -4239,7 +4239,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -4491,8 +4491,8 @@
             "position": 0
           },
           {
-            "label": "DocuSign · Inherited signing placeholder",
-            "storyId": "pages-esign-whole-page--pending",
+            "label": "DocuSign · Prototype stand-in image",
+            "storyId": "pages-esign-whole-page--site-assigned-screen",
             "section": "Components / Pages / DocuSign / Whole page",
             "pageKey": "docusign",
             "position": 0
@@ -4512,7 +4512,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -4644,14 +4644,14 @@
             "section": "Components / Feedback and overlays"
           },
           {
-            "label": "DocuSign · Inherited signing placeholder",
-            "storyId": "pages-esign-whole-page--pending",
+            "label": "DocuSign · Prototype stand-in image",
+            "storyId": "pages-esign-whole-page--site-assigned-screen",
             "section": "Components / Pages / DocuSign / Whole page",
             "pageKey": "docusign",
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -9598,8 +9598,8 @@
             "position": 0
           },
           {
-            "label": "DocuSign · Inherited signing placeholder",
-            "storyId": "pages-esign-whole-page--pending",
+            "label": "DocuSign · Prototype stand-in image",
+            "storyId": "pages-esign-whole-page--site-assigned-screen",
             "section": "Components / Pages / DocuSign / Whole page",
             "pageKey": "docusign",
             "position": 0
@@ -9619,7 +9619,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -10663,7 +10663,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -13773,8 +13773,8 @@
             "position": 0
           },
           {
-            "label": "DocuSign · Inherited signing placeholder",
-            "storyId": "pages-esign-whole-page--pending",
+            "label": "DocuSign · Prototype stand-in image",
+            "storyId": "pages-esign-whole-page--site-assigned-screen",
             "section": "Components / Pages / DocuSign / Whole page",
             "pageKey": "docusign",
             "position": 0
@@ -13794,7 +13794,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -14310,8 +14310,8 @@
             "position": 0
           },
           {
-            "label": "DocuSign · Inherited signing placeholder",
-            "storyId": "pages-esign-whole-page--pending",
+            "label": "DocuSign · Prototype stand-in image",
+            "storyId": "pages-esign-whole-page--site-assigned-screen",
             "section": "Components / Pages / DocuSign / Whole page",
             "pageKey": "docusign",
             "position": 0
@@ -14331,7 +14331,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",
@@ -19400,7 +19400,7 @@
             "position": 0
           },
           {
-            "label": "Health QD · QuickDecision handoff and continuation",
+            "label": "Health QD · Prototype stand-in images",
             "storyId": "pages-health-quickdecision--processing",
             "section": "Components / Pages / Health QD / Whole page",
             "pageKey": "health-qd",

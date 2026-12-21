@@ -8,7 +8,7 @@ export function healthPageScenario(page: 'si' | 'qd' | 'li' | 'di' | 'ci' | 'cir
   return {
     capability: page === 'ci' || page === 'cir' ? 'optionalBeneficiaries' : 'standard',
     description: page === 'qd'
-      ? 'Open each local QuickDecision preview screen in order. The last screen runs the shared save and continues to the next applicable page in the preview.'
+      ? 'Click through the stand-in QuickDecision images. The last click saves and continues with the standard page load.'
       : `${spouse ? 'Member and spouse answer independently under each question.' : 'Member-only questionnaire.'} Answer Yes to inspect applicable follow-ups; Next runs the page’s required-answer and detail validation. This detached configuration enables the global capability with fictional answers; saved Site settings are unchanged.`,
     values: {
       membership: 'yes',

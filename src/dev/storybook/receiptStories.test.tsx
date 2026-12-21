@@ -6,7 +6,7 @@ import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { receiptDefaults } from '../../content/defaults/receipt';
 import { ExpressNextSteps, Referred, MemberAndSpouseMixedProducts, MissingResult, NoPaymentInformation, Received, ServiceUnavailable, StandardReview, UnableToOffer } from '../../components/receipt/ReceiptPage.stories';
 import { requirementText } from '../../domain/requirementContent';
-import { Pending, SiteAssignedScreen } from '../../components/feedback/SigningPage.stories';
+import { SiteAssignedScreen } from '../../components/feedback/SigningPage.stories';
 import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 const catalog = readSharedCatalogFile();
 beforeEach(() => { vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true); vi.spyOn(window, 'scrollTo').mockImplementation(() => {}); });
@@ -52,7 +52,8 @@ it.each([
   expect(sessionStorage.getItem('activeFormTemplate')).toBe(previousTemplate);
 });
 
-it.each([[Pending, false], [SiteAssignedScreen, true]] as const)('uses the effective signing screen and continues to Receipt', async (story, hasImage) => {
+it('shows the stand-in signing image and continues to Receipt', async () => {
+  const story = SiteAssignedScreen;
   const previous = getPrototypeLibrary();
   const host = document.createElement('div'), root = createRoot(host);
   document.body.append(host);
@@ -60,8 +61,7 @@ it.each([[Pending, false], [SiteAssignedScreen, true]] as const)('uses the effec
   try {
     await act(async () => root.render(<MemoryRouter initialEntries={['/docusign']}>{render({}, { id: story.name, loaded: { catalog } })}</MemoryRouter>));
     const dialog = document.querySelector('[role="dialog"]')!;
-    expect(!!dialog.querySelector('img')).toBe(hasImage);
-    if (!hasImage) expect(dialog.textContent).toContain('Image TBD');
+    expect(dialog.querySelector('img')).not.toBeNull();
     await act(async () => dialog.querySelector('button')!.click());
     expect(host.textContent).toContain('The application would now open /receipt');
   } finally {

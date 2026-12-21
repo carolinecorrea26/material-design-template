@@ -48,7 +48,7 @@ const storyExamples: Record<string, readonly StoryExampleLink[]> = {
   ],
   'health-di-supp': [['pages-health-di-supp--supplemental-questionnaire', 'Assigned Disability supplement']],
   'health-cir': [['pages-health-chronic-illness-rider--member-and-spouse', 'Assigned Chronic Illness Rider questions']],
-  'health-qd': [['pages-health-quickdecision--processing', 'QuickDecision prototype handoff']],
+  'health-qd': [['pages-health-quickdecision--processing', 'Prototype stand-in images']],
 };
 const sharedExamples: readonly StoryExampleLink[] = [
   ['forms-health-question-list--member-and-spouse', 'Shared Member and Spouse layout'],

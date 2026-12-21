@@ -12,16 +12,16 @@ import { pageHelpItems } from '../../content/helpContent';
 import type { PageId } from '../../types';
 import { installAnalyticsSpecifications } from '../../analytics/effectiveTags';
 
-import { buildGlobalTemplate, type TemplateCapability, type MembershipExampleConfiguration, type EligibilityExampleConfiguration, type BeneficiaryExampleConfiguration, type ContactExampleConfiguration, type HandoffExampleConfiguration, type ProfileExampleConfiguration, type ReviewExampleConfiguration, type HealthExampleConfiguration, type PaymentExampleConfiguration, type HomeExampleConfiguration } from '../storybook/globalTemplate';
+import { buildGlobalTemplate, type TemplateCapability, type MembershipExampleConfiguration, type EligibilityExampleConfiguration, type BeneficiaryExampleConfiguration, type ContactExampleConfiguration, type ProfileExampleConfiguration, type ReviewExampleConfiguration, type HealthExampleConfiguration, type PaymentExampleConfiguration, type HomeExampleConfiguration } from '../storybook/globalTemplate';
 
-export type ApplicationPageScenario = { siteKey?: string; capability: TemplateCapability; membership?: MembershipExampleConfiguration; eligibility?: EligibilityExampleConfiguration; beneficiary?: BeneficiaryExampleConfiguration; contact?: ContactExampleConfiguration; profile?: ProfileExampleConfiguration; review?: ReviewExampleConfiguration; health?: HealthExampleConfiguration; payment?: PaymentExampleConfiguration; home?: HomeExampleConfiguration; handoff?: HandoffExampleConfiguration; savedApplicationAgeDays?: number; description: string; values: ApplicationFormValues; estimatedRates?: boolean };
+export type ApplicationPageScenario = { siteKey?: string; capability: TemplateCapability; membership?: MembershipExampleConfiguration; eligibility?: EligibilityExampleConfiguration; beneficiary?: BeneficiaryExampleConfiguration; contact?: ContactExampleConfiguration; profile?: ProfileExampleConfiguration; review?: ReviewExampleConfiguration; health?: HealthExampleConfiguration; payment?: PaymentExampleConfiguration; home?: HomeExampleConfiguration; savedApplicationAgeDays?: number; description: string; values: ApplicationFormValues; estimatedRates?: boolean };
 
 /** Real page and saved Site rules, with fictional answers held only in React state. */
 export default function ApplicationPageExample({ catalog, scenario, children, library: suppliedLibrary, onSave, pageId, quote }: { catalog?: SharedCatalog; library?: PrototypeLibrary; onSave?: (values: ApplicationFormValues) => void; scenario: ApplicationPageScenario; children: ReactNode; pageId?: PageId; quote?: ComponentProps<typeof PreviewRuntime>['quote'] }) {
   const fixture = useMemo(() => {
     if (suppliedLibrary) return suppliedLibrary;
     if (!catalog) throw new Error('A resolved preview Library or shared catalog is required');
-    const library = scenario.siteKey ? resolvePrototypeLibrary(catalog.data, scenario.siteKey, 'storybook:effective-site') : buildGlobalTemplate(catalog, scenario.capability, scenario.membership, scenario.eligibility, undefined, scenario.beneficiary, scenario.contact, scenario.profile, scenario.review, scenario.health, scenario.payment, scenario.home, scenario.handoff);
+    const library = scenario.siteKey ? resolvePrototypeLibrary(catalog.data, scenario.siteKey, 'storybook:effective-site') : buildGlobalTemplate(catalog, scenario.capability, scenario.membership, scenario.eligibility, undefined, scenario.beneficiary, scenario.contact, scenario.profile, scenario.review, scenario.health, scenario.payment, scenario.home);
     installAnalyticsSpecifications(library, catalog.analyticsTags);
     return library;
   }, [catalog, scenario, suppliedLibrary]);

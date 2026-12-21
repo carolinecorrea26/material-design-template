@@ -50,8 +50,7 @@ const examples: Record<string, readonly StoryExampleLink[]> = {
     ['pages-review-whole-page--locked-after-review', 'Review after the save'],
   ],
   [signingPath]: [
-    ['pages-esign-whole-page--pending', 'Inherited signing placeholder'],
-    ['pages-esign-whole-page--site-assigned-screen', 'Site signing screen and Receipt handoff'],
+    ['pages-esign-whole-page--site-assigned-screen', 'Prototype stand-in image'],
   ],
   [receiptPath]: [
     ['pages-receipt-whole-page--received', 'Conditionally approved'],

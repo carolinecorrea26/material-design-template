@@ -10,8 +10,8 @@
   },
   "summary": {
     "nonAdminStoryModules": 161,
-    "exportedStories": 560,
-    "actualComponentExamples": 560,
+    "exportedStories": 559,
+    "actualComponentExamples": 559,
     "commentaryOnlyExamples": 0,
     "componentModules": 127,
     "directStoryModules": 106,
@@ -35,7 +35,7 @@
     "status": "Shared createAppTheme, ThemeProvider and CssBaseline are used; preset switching changes theme only, not the selected Site or production integration data."
   },
   "fixtures": "Story-local form values, callbacks, provider values and sample content are test fixtures. They are not replacement component implementations and do not certify production service integration or every Site policy.",
-  "savedCatalogComponentsSha256": "b1df129a487e9d903b6a3ac998de7bfee6d7cdad0b1e08ec1b748cb9daa84f4f",
+  "savedCatalogComponentsSha256": "d676de277f66cdd0df32fcef75b6abf130abfb7874604e74bb94b5c0b6f7bc4a",
   "built": {
     "status": "not-checked"
   },
@@ -280,7 +280,6 @@
         "pages-eligibility-whole-page--matched-member-verification",
         "feedback-prototype-handoff--multiple-screens",
         "feedback-prototype-handoff--single-screen",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-chronic-illness-rider--member-only",
         "pages-health-chronic-illness-rider--member-and-spouse",
@@ -2114,7 +2113,6 @@
         "feedback-appsnackbar--progress-saved-preset",
         "feedback-prototype-handoff--multiple-screens",
         "feedback-prototype-handoff--single-screen",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-chronic-illness-rider--member-only",
         "pages-health-chronic-illness-rider--member-and-spouse",
@@ -2578,7 +2576,6 @@
         "pages-resume-whole-page--code-request-limit",
         "pages-resume-whole-page--phone-attempt-lock",
         "pages-resume-whole-page--advisor-identity",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-forms-chr--member-only",
         "pages-health-forms-chr--member-and-spouse",
@@ -2786,7 +2783,6 @@
         "pages-eligibility-whole-page--matched-member-verification",
         "feedback-prototype-handoff--multiple-screens",
         "feedback-prototype-handoff--single-screen",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-chronic-illness-rider--member-only",
         "pages-health-chronic-illness-rider--member-and-spouse",
@@ -2885,7 +2881,6 @@
         "feedback-prototype-handoff--single-screen"
       ],
       "composedStories": [
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-quickdecision--processing"
       ],
@@ -3920,7 +3915,6 @@
         "pages-eligibility-whole-page--matched-member-verification",
         "feedback-prototype-handoff--multiple-screens",
         "feedback-prototype-handoff--single-screen",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-chronic-illness-rider--member-only",
         "pages-health-chronic-illness-rider--member-and-spouse",
@@ -7845,7 +7839,6 @@
         "pages-resume-whole-page--code-request-limit",
         "pages-resume-whole-page--phone-attempt-lock",
         "pages-resume-whole-page--advisor-identity",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-chronic-illness-rider--member-only",
         "pages-health-chronic-illness-rider--member-and-spouse",
@@ -8163,7 +8156,6 @@
         "pages-resume-whole-page--code-request-limit",
         "pages-resume-whole-page--phone-attempt-lock",
         "pages-resume-whole-page--advisor-identity",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-forms-chr--member-only",
         "pages-health-forms-chr--member-and-spouse",
@@ -8429,7 +8421,6 @@
         "pages-resume-whole-page--code-request-limit",
         "pages-resume-whole-page--phone-attempt-lock",
         "pages-resume-whole-page--advisor-identity",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-chronic-illness-rider--member-only",
         "pages-health-chronic-illness-rider--member-and-spouse",
@@ -8660,7 +8651,6 @@
         "pages-resume-whole-page--code-request-limit",
         "pages-resume-whole-page--phone-attempt-lock",
         "pages-resume-whole-page--advisor-identity",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-forms-chr--member-only",
         "pages-health-forms-chr--member-and-spouse",
@@ -9264,7 +9254,6 @@
         "feedback-technical-error--offline",
         "feedback-prototype-handoff--multiple-screens",
         "feedback-prototype-handoff--single-screen",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "forms-health-question-list--member-and-spouse",
         "forms-health-question-list--spouse-only",
@@ -9870,7 +9859,6 @@
         "pages-eligibility-whole-page--matched-member-verification",
         "feedback-prototype-handoff--multiple-screens",
         "feedback-prototype-handoff--single-screen",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-chronic-illness-rider--member-only",
         "pages-health-chronic-illness-rider--member-and-spouse",
@@ -10024,7 +10012,6 @@
         "pages-eligibility-whole-page--matched-member-verification",
         "feedback-prototype-handoff--multiple-screens",
         "feedback-prototype-handoff--single-screen",
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen",
         "pages-health-chronic-illness-rider--member-only",
         "pages-health-chronic-illness-rider--member-and-spouse",
@@ -12068,7 +12055,6 @@
       "path": "/docusign",
       "type": "form",
       "directStories": [
-        "pages-esign-whole-page--pending",
         "pages-esign-whole-page--site-assigned-screen"
       ],
       "missingComponentExamples": [],
@@ -22366,28 +22352,9 @@
       "status": "real-source-render"
     },
     {
-      "id": "pages-esign-whole-page--pending",
-      "export": "Pending",
-      "label": "Inherited signing placeholder",
-      "title": "Components/Pages/E-sign/Whole page",
-      "file": "src/components/feedback/SigningPage.stories.tsx",
-      "renderKind": "CSF default component renderer",
-      "components": [
-        {
-          "source": "src/pages/DocuSign.tsx",
-          "symbol": "default",
-          "binding": "DocuSign"
-        }
-      ],
-      "elements": [],
-      "unresolved": [],
-      "argsOnly": true,
-      "status": "real-source-render"
-    },
-    {
       "id": "pages-esign-whole-page--site-assigned-screen",
       "export": "SiteAssignedScreen",
-      "label": "Site signing screen and Receipt handoff",
+      "label": "Prototype stand-in image",
       "title": "Components/Pages/E-sign/Whole page",
       "file": "src/components/feedback/SigningPage.stories.tsx",
       "renderKind": "CSF default component renderer",
@@ -28434,7 +28401,7 @@
     {
       "id": "pages-health-quickdecision--processing",
       "export": "Processing",
-      "label": "QuickDecision handoff and continuation",
+      "label": "Prototype stand-in images",
       "title": "Components/Pages/Health/Whole page/QuickDecision℠",
       "file": "src/components/health/HealthQdPage.stories.tsx",
       "renderKind": "explicit render",
@@ -50244,7 +50211,7 @@
     ".storybook/healthForms/SourceHealthFormPage.tsx": "af6f49f9161f77add59a4819cf17b63e106bdc8396c6f3e1918bdd0b48df23d8",
     ".storybook/healthForms/catalog.ts": "312899bf0684122820fa8614ef2516eed66dc41af3a8c1cd52155e12cc54071b",
     ".storybook/healthForms/validation.ts": "4abf1e82a95b949fc9deda2591aead44d7a6ccbb634bda5c6c18b2837f325b6a",
-    ".storybook/healthPageScenario.ts": "bd6bbdde2342e37e586ed6ba4fce99b3c569f3cafe1d2a317af394f7104b3790",
+    ".storybook/healthPageScenario.ts": "e2a0e46cce3b2f4b58037cacabf6dee244ff772cd464755b41e5bb54bd1b1d8f",
     ".storybook/healthQuestionExample.tsx": "97ba2ea13d1c889143fa118c174df4b5efecf51b0caff6a77071c1756935e6f4",
     ".storybook/homeSectionDecorator.tsx": "3027a5f885d09e8b20dd20ba900514a1950dc9cb9236811b5fb18a0363ddfc92",
     ".storybook/main.ts": "2e8c3a813c72ab6d8faa10ebae0da63631ad399ba731e55c144a947f7dc74278",
@@ -50386,7 +50353,7 @@
     "src/components/feedback/ResumeSessionWarning.tsx": "e1078cbb13858423f2efdb428bdf0190a6d97950717ee2a52d4770e96f3d7270",
     "src/components/feedback/SessionExpiryAlert.stories.tsx": "f0bdf2945c838bf14ee154858df96a7f2af651420cdcc2e9080b86b714815f0c",
     "src/components/feedback/SessionExpiryAlert.tsx": "76671a1c77a909bc8867ca319d939971612ef3283a2f9f56ebc8f2bfe556c7fe",
-    "src/components/feedback/SigningPage.stories.tsx": "069dde431e6092a25193631f1d5bf8ddbf356152375476e6b25a46d3ba7f4c9c",
+    "src/components/feedback/SigningPage.stories.tsx": "3677b2df1b5bd992d3b7499bc85abb4f3149a0be367a66082cb04ad3ffc47590",
     "src/components/forms/AddressFields.stories.tsx": "479915f77b11f9e7e651b18fc58d458a8f679683df40efd35b82b5199160a419",
     "src/components/forms/AddressFields.tsx": "8a5936f6b883965be4607c91d597cfcc89d656502e7a6af171eaf6ace50b4465",
     "src/components/forms/Button.stories.tsx": "5b5fb3ba3f6cb5efe4f3ba921ebcc648a822512078b4544989168f03a85794b2",
@@ -50428,7 +50395,7 @@
     "src/components/forms/fieldInputPresentation.tsx": "c50efb0f6ab311bd9d1c512a750a9d40f3ff915495cd1cb9e65ef025cfb9c3f4",
     "src/components/health/HealthCirPage.stories.tsx": "e571352b54279811e00ac9f61f8197690d9e44c521ef379d0b54672a98aaa51b",
     "src/components/health/HealthDiSuppPage.stories.tsx": "68cbfcc780964720816a182b8a2665c6a46175bf57ed29bca0398f8028aa926a",
-    "src/components/health/HealthQdPage.stories.tsx": "cb7d4fe031767ed7f470f06f2c8afd2e33c727fc7ba0e129cab17610d57916f7",
+    "src/components/health/HealthQdPage.stories.tsx": "88485dcd881eebde7953c9f9cbd04b56e24bfb019cb7a09a7a067eb6266f4d08",
     "src/components/health/HealthSiPage.stories.tsx": "6dd32fac88359fed10bf03da684131f0a6f486c9d7f47830c1cf19fe0b6ade89",
     "src/components/health/HealthTelePage.stories.tsx": "f31578f80670f582559c724f74036d571be816d2901f1b93340a4445577e3f04",
     "src/components/health/forms/CHR.stories.tsx": "c6f68773ccc4dd317efd32d28b6f2c4eb0ef3849b85e0bb213663bba87de5feb",
