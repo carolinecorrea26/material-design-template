@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
 import { healthPageScenario } from '../../.storybook/healthPageScenario';
 import { validateSharedCatalog } from '../persistence/sharedCatalog';

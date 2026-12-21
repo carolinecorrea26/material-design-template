@@ -1,6 +1,5 @@
 import { completePrototypeQdOutcomes } from './prototypeQdOutcomes';
 import { noEligibleProductsMessage, applicationProductEligibility } from './coverageRuntime';
-import { readFileSync } from 'node:fs';
 import { afterEach, expect, it } from 'vitest';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from './prototypeLibrary';
 import { validateApplicationCoverages, validateCoverageSubmission } from './coverageRuntime';

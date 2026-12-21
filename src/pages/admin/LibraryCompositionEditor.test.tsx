@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { webcrypto } from 'node:crypto';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';

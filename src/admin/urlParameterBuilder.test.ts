@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { afterEach, expect, it } from 'vitest';
 import { normalizeInitialApplicationEntry, normalizeInitialCoverageEntry } from '../app/coverageEntryNavigation';
 import { getEntryScopedCoverages } from '../config/client/getActiveClientCoverages';

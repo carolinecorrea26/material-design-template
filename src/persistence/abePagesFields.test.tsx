@@ -1,5 +1,4 @@
 import { FieldDefinitionsContext } from "../components/forms/FieldDefinitionsContext";
-import { readFileSync } from 'node:fs';
 import { act, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useForm } from 'react-hook-form';

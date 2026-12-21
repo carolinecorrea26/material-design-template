@@ -1,6 +1,5 @@
 import * as categoryPresentation from '../config/coverageCategories';
 import { ClientIconContext } from './content/ClientIconContext';
-import { readFileSync } from 'node:fs';
 import { ComponentContentContext } from './content/ComponentContentContext';
 import { requirementCoverageControl } from '../domain/requirementFields';
 import { renderToStaticMarkup } from 'react-dom/server';

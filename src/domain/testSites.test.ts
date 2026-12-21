@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { freshStartSource } from './freshStartCatalog';
 import { resolvePrototypeLibrary } from './prototypeLibrary';

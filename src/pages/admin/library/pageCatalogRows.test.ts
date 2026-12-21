@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { projectLibraryCatalog, type LibraryCatalog } from "../../../services/libraryCatalogService";
 import { orderFieldsByPages, pageCatalogRows } from "./pageCatalogRows";

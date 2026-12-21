@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { expect, it, vi } from "vitest";
 import { analyticsTagId } from "../../../domain/analytics";
 import { projectLibraryCatalog, type LibraryCatalog } from "../../../services/libraryCatalogService";

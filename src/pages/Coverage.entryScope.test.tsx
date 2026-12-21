@@ -55,5 +55,4 @@ it("disables other ASCE child Life selections but keeps the selected plan remova
   expect(child("li-term").disabled).toBe(true);
   expect(child("li-20yr").disabled).toBe(true);
 });
-import { readFileSync } from "node:fs";
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';

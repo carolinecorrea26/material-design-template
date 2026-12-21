@@ -1,6 +1,4 @@
 import { act } from 'react';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath, URL as FileURL } from 'node:url';
 import { MemoryRouter } from 'react-router-dom';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';

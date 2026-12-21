@@ -21,7 +21,7 @@ export function healthPageScenario(page: 'si' | 'qd' | 'li' | 'di' | 'ci' | 'cir
       coverageAmounts: Object.fromEntries(applicants.map(applicant => [`${product}:${applicant}`, page === 'di' && applicant === 'spouse' ? 1000 : amount])),
       ...(page === 'cir' ? { coverageRiders: Object.fromEntries(applicants.map(applicant => [`${product}:cir:${applicant}`, true])) } : {}),
     },
-    ...(page === 'qd' ? { siteKey: 'asce' } : { health: {
+    ...(page === 'qd' ? {} : { health: {
       page: page === 'li' || page === 'ci' ? 'health-tele' : page === 'di' ? 'health-di-supp' : page === 'si' ? 'health-si' : 'health-cir', product,
       ...(page === 'ci' || page === 'cir' ? { questionnaire: page } : {}),
     } }),

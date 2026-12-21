@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { act, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
@@ -12,7 +11,6 @@ import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock('../../persistence/sharedCatalog', async original => {
   const source = await original<typeof import('../../persistence/sharedCatalog')>();
-  const { readFileSync } = await import('node:fs');
   return { ...source, readSharedCatalog: async () => readSharedCatalogFile() };
 });
 

@@ -211,5 +211,4 @@ it('shares financial follow-up visibility, zero defaults and calculated totals w
   expect(field('years-self-employed')).not.toBeNull();
   expect(field('work-from-home')).not.toBeNull();
 });
-import { readFileSync } from "node:fs";
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';

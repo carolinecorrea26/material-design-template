@@ -20,6 +20,8 @@ export type ReviewExampleConfiguration = { blocks?: ReviewBlock[]; applicantType
 export type HealthExampleConfiguration = { page: 'health-si' | 'health-tele' | 'health-di-supp' | 'health-cir'; product: 'li-term' | 'di-ltd'; questionnaire?: keyof typeof questionnaireExamples };
 export type PaymentExampleConfiguration = { requirement?: 'required' | 'optional' | 'none'; sharedMethod?: boolean; sharedFrequency?: boolean; notes?: PageNote[]; products?: Record<string, PaymentPolicy> };
 export type ProfileExampleConfiguration = { physicianInformation?: boolean; otherCoverageInformation?: boolean; financialQuestionnaire?: { minimumAmount: number; inclusive: boolean; productKeys: string[] } };
+/** Drops the source Site screen assignment so the global placeholders apply. */
+export type HandoffExampleConfiguration = { siteScreens: false };
 export type ContactExampleConfiguration = { hideBusinessAddress?: boolean; hideCorrespondence?: boolean; businessAddressProducts?: string[] };
 
 export const globalTemplateKey = 'storybook-template';
@@ -70,18 +72,19 @@ function genericPresentation<T>(value: T, names: string[]): T {
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, (['id', 'key', 'fieldId', 'fieldKey', 'productKey', 'conditionId', 'visibilityConditionId'].includes(key) || key === 'value' && (typeof item !== 'object' || Array.isArray(item))) ? structuredClone(item) : genericPresentation(item, names)])) as T;
   return value;
 }
-export function buildGlobalTemplate(catalog: SharedCatalog, capability: TemplateCapability = 'standard', membership?: MembershipExampleConfiguration, eligibility?: EligibilityExampleConfiguration, coverage?: CoverageExampleConfiguration, beneficiary?: BeneficiaryExampleConfiguration, contact?: ContactExampleConfiguration, profile?: ProfileExampleConfiguration, review?: ReviewExampleConfiguration, health?: HealthExampleConfiguration, payment?: PaymentExampleConfiguration, home?: HomeExampleConfiguration): PrototypeLibrary {
+export function buildGlobalTemplate(catalog: SharedCatalog, capability: TemplateCapability = 'standard', membership?: MembershipExampleConfiguration, eligibility?: EligibilityExampleConfiguration, coverage?: CoverageExampleConfiguration, beneficiary?: BeneficiaryExampleConfiguration, contact?: ContactExampleConfiguration, profile?: ProfileExampleConfiguration, review?: ReviewExampleConfiguration, health?: HealthExampleConfiguration, payment?: PaymentExampleConfiguration, home?: HomeExampleConfiguration, handoff?: HandoffExampleConfiguration): PrototypeLibrary {
   const sources = templateSourceLibraries(catalog);
   // Optional examples inherit the common multi-product template when their
   // additional fields are unassigned. Enrollment must not change that base.
   let source = sources.find(templateCapabilities[capability]) ?? sources.find(templateCapabilities.standard);
   if (!source) throw new Error(`Missing global template capability: ${capability}`);
-  if (membership || eligibility || coverage || beneficiary || contact || profile || review || health || payment || home) {
+  if (membership || eligibility || coverage || beneficiary || contact || profile || review || health || payment || home || handoff) {
     // Compile an isolated effective assignment through the real source pipeline;
     // examples never patch generated fields or change an enrolled Site.
     const requirements = structuredClone(freshStartSource());
     const key = source.site.siteKey;
     const siteFields = requirements.fields.sites[key] as { fields: Record<string, unknown> };
+    if (handoff) delete requirements.sitePrototypeHandoffs[key];
     if (home) {
       const page = (requirements.fields.sitePages![key].home ??= { page: 'home' }) as { content?: Record<string, unknown>; configurations?: Record<string, unknown> };
       page.content = { ...page.content, ...(home.clientSection ? { 'home.client-section': home.clientSection } : {}), ...(home.landingNotice ? { 'home.landing-notice': home.landingNotice } : {}) };

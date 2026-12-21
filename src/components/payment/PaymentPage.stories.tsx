@@ -75,7 +75,7 @@ function ApprovedPaymentExample({ catalog }: { catalog: SharedCatalog }) {
   return saved ? <Alert severity="success">Payment details saved in this approved application example.</Alert>
     : <ApprovedCollectionForm pageId="payment" catalog={catalog} approvedValues={scenarios.bill.values}
       scenario={{ ...scenarios.bill, estimatedRates: true, description: 'Approved coverage with Payment set to Bill me. Next validates the same form and saves details locally.' }}
-      onSave={() => setSaved(true)} />;
+      onSave={() => setSaved(true)}><Payment /></ApprovedCollectionForm>;
 }
 
 export const AfterApproval: Story = {

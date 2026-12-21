@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { resolveCompiledPrototypeLibrary } from '../../domain/prototypeLibrary';
 import type { SharedCatalog } from '../../persistence/sharedCatalog';

@@ -1,5 +1,4 @@
 // Effective-Site consent variations; shared dividend/payroll/placement rendering is covered by reviewStories.test.tsx.
-import { readFileSync } from "node:fs";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";

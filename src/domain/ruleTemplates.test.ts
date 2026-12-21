@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 // A changed authored rule must reach every consumer despite a stale saved definition.
 vi.mock('../../requirements/global/application.json', async original => {

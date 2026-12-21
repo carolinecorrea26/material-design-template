@@ -2,7 +2,6 @@ import { coverageLifeMaximumError } from './coverageSubmitValidation';
 import { resolveEffectiveAmount } from './effectiveConfiguration';
 import { validateNormalizedCoverageAmount } from './normalizedCoverageAmounts';
 import { verifiedPortfolioAmount } from './tpaPortfolioAmounts';
-import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from './prototypeLibrary';

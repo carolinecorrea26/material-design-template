@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { RATE_CALCULATION_DELAY_MS } from "../config/coverageConstants";
 import { act, type ComponentType } from "react";
 import { createRoot, type Root } from "react-dom/client";

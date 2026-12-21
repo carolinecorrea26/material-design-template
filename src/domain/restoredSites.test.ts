@@ -1,6 +1,5 @@
 import { templateSourceLibraries } from '../dev/storybook/globalTemplate';
 import configurationBindings from '../../requirements/global/configuration-bindings.json';
-import { readFileSync } from 'node:fs';
 import { afterEach, expect, it } from 'vitest';
 import dayjs from 'dayjs';
 import { freshStartSource } from './freshStartCatalog';

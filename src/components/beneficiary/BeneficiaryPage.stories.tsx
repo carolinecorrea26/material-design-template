@@ -29,7 +29,7 @@ function ApprovedBeneficiaryExample({ catalog }: { catalog: SharedCatalog }) {
   return saved ? <Alert severity="success">Beneficiaries saved in this approved application example.</Alert>
     : <ApprovedCollectionForm pageId="beneficiary" catalog={catalog} approvedValues={scenarios.completed.values}
       scenario={{ ...scenarios.completed, description: 'Approved coverage with saved beneficiaries. Next checks the same records and saves them locally.' }}
-      onSave={() => setSaved(true)} />;
+      onSave={() => setSaved(true)}><Beneficiary /></ApprovedCollectionForm>;
 }
 
 export const AfterApproval: StoryObj<typeof meta> = {

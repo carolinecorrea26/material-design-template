@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { resolvePrototypeLibrary } from './prototypeLibrary';
 import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';

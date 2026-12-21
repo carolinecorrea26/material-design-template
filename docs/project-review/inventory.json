@@ -14,7 +14,7 @@
     "jsonCandidatePaths": 327,
     "contractDrift": 0,
     "seedIssueGroups": 95,
-    "reviewedProjectFiles": 1099
+    "reviewedProjectFiles": 953
   },
   "sources": [
     {
@@ -43544,18 +43544,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "docs.zip",
-      "bytes": 1373308,
-      "disposition": "archive-review",
-      "reason": "Backup package; establish provenance and unique contents before removal"
-    },
-    {
-      "file": "docs/.DS_Store",
-      "bytes": 6148,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "docs/archive/active-site-coverage-audit.json",
       "bytes": 1768447,
       "disposition": "documentation-review",
@@ -43598,12 +43586,6 @@
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
     {
-      "file": "docs/asce-database-setup.md",
-      "bytes": 6095,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "docs/archive/asce-follow-up-backlog.md",
       "bytes": 752,
       "disposition": "documentation-review",
@@ -43622,20 +43604,8 @@
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
     {
-      "file": "docs/archive/asce-handoff-evidence/build.log",
-      "bytes": 1279,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "docs/archive/asce-handoff-evidence/build.txt",
       "bytes": 1279,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/archive/asce-handoff-evidence/cutover-final.log",
-      "bytes": 769,
       "disposition": "documentation-review",
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
@@ -43652,32 +43622,14 @@
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
     {
-      "file": "docs/archive/asce-handoff-evidence/focused-suite.log",
-      "bytes": 4826,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "docs/archive/asce-handoff-evidence/focused-suite.txt",
       "bytes": 4826,
       "disposition": "documentation-review",
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
     {
-      "file": "docs/archive/asce-handoff-evidence/full-suite.log",
-      "bytes": 28346,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "docs/archive/asce-handoff-evidence/full-suite.txt",
       "bytes": 28346,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/archive/asce-handoff-evidence/lint.log",
-      "bytes": 54,
       "disposition": "documentation-review",
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
@@ -43714,12 +43666,6 @@
     {
       "file": "docs/archive/asce-handoff-evidence/resumed-di.txt",
       "bytes": 5499,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/archive/asce-handoff-evidence/services-final.log",
-      "bytes": 460,
       "disposition": "documentation-review",
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
@@ -43784,12 +43730,6 @@
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
     {
-      "file": "docs/field-collections-postgres-validation.json",
-      "bytes": 656,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "docs/archive/field-inventory-audit.md",
       "bytes": 4948,
       "disposition": "documentation-review",
@@ -43798,12 +43738,6 @@
     {
       "file": "docs/archive/field-placement-model.md",
       "bytes": 1683,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/field-surfaces-postgres-validation.json",
-      "bytes": 812,
       "disposition": "documentation-review",
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
@@ -43846,18 +43780,6 @@
     {
       "file": "docs/archive/migration-phases-1-4.md",
       "bytes": 9516,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/page-catalog-migration.md",
-      "bytes": 4035,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/page-catalog-postgres-validation.json",
-      "bytes": 506,
       "disposition": "documentation-review",
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
@@ -43916,12 +43838,6 @@
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
     {
-      "file": "docs/portal-library-schema-audit.json",
-      "bytes": 547680,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "docs/archive/portal-operational-tables.md",
       "bytes": 6564,
       "disposition": "documentation-review",
@@ -43940,20 +43856,8 @@
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
     {
-      "file": "docs/publication-postgres-validation.json",
-      "bytes": 526,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "docs/schema-step1/association-site-model.md",
       "bytes": 13232,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/schema-step1/audit.md",
-      "bytes": 27468,
       "disposition": "documentation-review",
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
@@ -43976,62 +43880,8 @@
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
     {
-      "file": "docs/schema-step1/inventory.json",
-      "bytes": 1237275,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/schema-step1/json-references.md",
-      "bytes": 71288,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/schema-step1/relationships.md",
-      "bytes": 33499,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/schema-step1/relationships.mmd",
-      "bytes": 30261,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "docs/schema-step1/resolution-register.md",
       "bytes": 12018,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/schema-step1/scalar-references.md",
-      "bytes": 53312,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/schema-step1/table-dictionary.md",
-      "bytes": 405820,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/schema-step1/validation.json",
-      "bytes": 597,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/schema-validation/postgres.json",
-      "bytes": 7083,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/schema-validation/table-dictionary.json",
-      "bytes": 378822,
       "disposition": "documentation-review",
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
@@ -44084,12 +43934,6 @@
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
     {
-      "file": "docs/step3-exception-postgres-validation.json",
-      "bytes": 319,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "docs/archive/step3-identity-crosswalk.md",
       "bytes": 11208,
       "disposition": "documentation-review",
@@ -44102,20 +43946,8 @@
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
     {
-      "file": "docs/step3-journey-postgres-validation.json",
-      "bytes": 319,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "docs/archive/step3-major-outstanding-items.md",
       "bytes": 8430,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "docs/step3-postgres-validation.json",
-      "bytes": 319,
       "disposition": "documentation-review",
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
@@ -44222,26 +44054,8 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "public/.DS_Store",
-      "bytes": 6148,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "public/_redirects",
       "bytes": 23,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "public/client/.DS_Store",
-      "bytes": 8196,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "public/client/abe/hero.png",
-      "bytes": 756038,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -44270,12 +44084,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "public/client/avma/hero.png",
-      "bytes": 968985,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "public/client/avma/logo.png",
       "bytes": 5544,
       "disposition": "keep",
@@ -44290,12 +44098,6 @@
     {
       "file": "public/client/csea/di-clerical.png",
       "bytes": 194298,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "public/client/csea/hero.png",
-      "bytes": 667203,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -44342,12 +44144,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "public/client/demo/hero.png",
-      "bytes": 935470,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "public/client/demo/logo.svg",
       "bytes": 7915,
       "disposition": "keep",
@@ -44360,32 +44156,14 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "public/client/isitrust/hero.png",
-      "bytes": 667203,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "public/client/isitrust/logo.png",
       "bytes": 17503,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "public/client/nso/hero.png",
-      "bytes": 527769,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "public/client/nso/logo.png",
       "bytes": 73681,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "public/client/waepa/.DS_Store",
-      "bytes": 6148,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -44414,12 +44192,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "public/client/waepagi/hero.png",
-      "bytes": 951991,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "public/client/waepagi/logo.png",
       "bytes": 5161,
       "disposition": "keep",
@@ -44438,56 +44210,8 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "public/hero.svg",
-      "bytes": 16190,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "public/icons.svg",
       "bytes": 5031,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "public/images-old/.DS_Store",
-      "bytes": 6148,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "public/images-old/1-apply copy 2.svg",
-      "bytes": 1802,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "public/images-old/1-apply copy.svg",
-      "bytes": 2576,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "public/images-old/2-medical.svg",
-      "bytes": 4103,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "public/images-old/3-decision copy.svg",
-      "bytes": 2635,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "public/images-old/hero.jpg",
-      "bytes": 493399,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "public/images-old/hero.svg",
-      "bytes": 15479,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -44518,24 +44242,6 @@
     {
       "file": "scripts/applicant-saves.test.mjs",
       "bytes": 8994,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/audit-active-sites.mjs",
-      "bytes": 6676,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/audit-portal-library.mjs",
-      "bytes": 6536,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/audit-schema-step1.mjs",
-      "bytes": 38079,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -44582,26 +44288,8 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "scripts/generate-canonical-schema.py",
-      "bytes": 17469,
-      "disposition": "move-candidate",
-      "reason": "Import/review tooling or source evidence; isolate from runtime after tracing imports"
-    },
-    {
       "file": "scripts/generate-component-catalog.mjs",
       "bytes": 5362,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/generate-configuration-snapshot.mjs",
-      "bytes": 2284,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/generate-field-reference-bootstrap.mjs",
-      "bytes": 2358,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -44660,18 +44348,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "scripts/review-active-site-adoption.mjs",
-      "bytes": 15559,
-      "disposition": "move-candidate",
-      "reason": "Import/review tooling or source evidence; isolate from runtime after tracing imports"
-    },
-    {
-      "file": "scripts/review-project-structure.mjs",
-      "bytes": 52154,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "scripts/start-mock-dev.mjs",
       "bytes": 2477,
       "disposition": "split-candidate",
@@ -44684,82 +44360,10 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "scripts/validate-application-relationships-postgres.mjs",
-      "bytes": 2077,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/validate-migration-postgres.mjs",
-      "bytes": 12984,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/validate-publication-postgres.mjs",
-      "bytes": 5741,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/validate-schema-postgres.mjs",
-      "bytes": 9282,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/verify-application-relationships-postgres.mjs",
-      "bytes": 4517,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/verify-asce-storage-postgres.mjs",
-      "bytes": 8375,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/verify-field-collections-postgres.mjs",
-      "bytes": 1710,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/verify-field-surfaces-postgres.mjs",
-      "bytes": 1628,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/verify-page-catalog-postgres.mjs",
-      "bytes": 3488,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "scripts/webauthn.mjs",
       "bytes": 5346,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "scripts/write-canonical-report.py",
-      "bytes": 5288,
-      "disposition": "move-candidate",
-      "reason": "Import/review tooling or source evidence; isolate from runtime after tracing imports"
-    },
-    {
-      "file": "src 2.zip",
-      "bytes": 2709329,
-      "disposition": "archive-review",
-      "reason": "Backup package; establish provenance and unique contents before removal"
-    },
-    {
-      "file": "src.zip",
-      "bytes": 2577681,
-      "disposition": "archive-review",
-      "reason": "Backup package; establish provenance and unique contents before removal"
     },
     {
       "file": "src/admin/AccountContext.tsx",
@@ -44942,12 +44546,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/app/useReviewSubmitted.tsx",
-      "bytes": 456,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/assets/applying/apply.svg",
       "bytes": 697,
       "disposition": "keep",
@@ -45014,18 +44612,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/components/content/HelpChips.stories.tsx",
-      "bytes": 2671,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/content/HelpChips.tsx",
-      "bytes": 3528,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/components/content/LegalDocList.stories.tsx",
       "bytes": 1400,
       "disposition": "keep",
@@ -45074,12 +44660,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/components/docs/CapabilityList.tsx",
-      "bytes": 2435,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/components/docs/ChangeLogList.tsx",
       "bytes": 3008,
       "disposition": "keep",
@@ -45088,12 +44668,6 @@
     {
       "file": "src/components/docs/ClientCmsPanel.tsx",
       "bytes": 6345,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/docs/ClientEmailTemplatesPanel.tsx",
-      "bytes": 6076,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -45112,12 +44686,6 @@
     {
       "file": "src/components/docs/CmsContentTable.tsx",
       "bytes": 8319,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/docs/ComponentInventorySection.tsx",
-      "bytes": 6411,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -45160,12 +44728,6 @@
     {
       "file": "src/components/docs/GlobalCmsPanel.tsx",
       "bytes": 1981,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/docs/GlobalEmailTemplatesPanel.tsx",
-      "bytes": 1982,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -45284,12 +44846,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/components/docs/SectionAccordion.tsx",
-      "bytes": 2405,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/components/docs/SectionTabs.tsx",
       "bytes": 2519,
       "disposition": "keep",
@@ -45310,12 +44866,6 @@
     {
       "file": "src/components/docs/ThemeConfigurationPreview.tsx",
       "bytes": 7914,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/docs/ThemePaletteEditor.tsx",
-      "bytes": 3530,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -45470,18 +45020,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/components/feedback/LoadingOverlay.stories.tsx",
-      "bytes": 1850,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/feedback/LoadingOverlay.tsx",
-      "bytes": 2083,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/components/feedback/PageAlert.stories.tsx",
       "bytes": 2246,
       "disposition": "keep",
@@ -45490,36 +45028,6 @@
     {
       "file": "src/components/feedback/PageAlert.tsx",
       "bytes": 1431,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/feedback/PageErrorAlert.tsx",
-      "bytes": 148,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/feedback/PageTransitionSkeleton.stories.tsx",
-      "bytes": 897,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/feedback/PageTransitionSkeleton.tsx",
-      "bytes": 1055,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/feedback/ProcessingStatusPage.stories.tsx",
-      "bytes": 613,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/feedback/ProcessingStatusPage.tsx",
-      "bytes": 1285,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -45686,12 +45194,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/components/coverage/QuoteCalculator.tsx",
-      "bytes": 32373,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/components/forms/RadioSelectionGroup.stories.tsx",
       "bytes": 1406,
       "disposition": "keep",
@@ -45724,18 +45226,6 @@
     {
       "file": "src/components/forms/SharedPaymentControls.tsx",
       "bytes": 1968,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/forms/YesNoDetailList.stories.tsx",
-      "bytes": 1696,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/forms/YesNoDetailList.tsx",
-      "bytes": 2221,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -45964,12 +45454,6 @@
     {
       "file": "src/components/layout/FormShell.tsx",
       "bytes": 712,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/components/layout/IconListItem.tsx",
-      "bytes": 513,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -46586,12 +46070,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/config/fields/field-types.ts",
-      "bytes": 5972,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/config/fields/fieldOverrides.ts",
       "bytes": 7415,
       "disposition": "keep",
@@ -46928,12 +46406,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/config/transitionMessages.ts",
-      "bytes": 621,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/content/clients/abe.ts",
       "bytes": 377,
       "disposition": "keep",
@@ -47072,12 +46544,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/content/defaults/statusMessages.ts",
-      "bytes": 1267,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/content/docs/accessibility.ts",
       "bytes": 6315,
       "disposition": "keep",
@@ -47128,12 +46594,6 @@
     {
       "file": "src/content/docs/configurations.ts",
       "bytes": 47466,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/content/docs/contentRows.ts",
-      "bytes": 5548,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -47486,12 +46946,6 @@
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
     {
-      "file": "src/docs/foundations/Branding.tsx",
-      "bytes": 123,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
       "file": "src/docs/foundations/Breakpoints.tsx",
       "bytes": 5983,
       "disposition": "documentation-review",
@@ -47506,30 +46960,6 @@
     {
       "file": "src/docs/foundations/Elevation.tsx",
       "bytes": 2717,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "src/docs/foundations/Icons.tsx",
-      "bytes": 111,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "src/docs/foundations/Overview.tsx",
-      "bytes": 2715,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "src/docs/foundations/Shape.tsx",
-      "bytes": 3015,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "src/docs/foundations/Spacing.tsx",
-      "bytes": 2507,
       "disposition": "documentation-review",
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
@@ -47554,18 +46984,6 @@
     {
       "file": "src/docs/guidelines/DynamicFeedbackAndStatus.tsx",
       "bytes": 6194,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "src/docs/overview/DesignSystemOverview.tsx",
-      "bytes": 3148,
-      "disposition": "documentation-review",
-      "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
-    },
-    {
-      "file": "src/docs/overview/HowToUseStorybook.tsx",
-      "bytes": 4584,
       "disposition": "documentation-review",
       "reason": "Classify current reference, generated inventory and historical evidence; preserve imported evidence"
     },
@@ -48170,12 +47588,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/features/.gitkeep",
-      "bytes": 0,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/hooks/useCountdown.ts",
       "bytes": 1286,
       "disposition": "keep",
@@ -48398,12 +47810,6 @@
       "reason": "Import/review tooling or source evidence; isolate from runtime after tracing imports"
     },
     {
-      "file": "src/migration/export.ts",
-      "bytes": 4171,
-      "disposition": "move-candidate",
-      "reason": "Import/review tooling or source evidence; isolate from runtime after tracing imports"
-    },
-    {
       "file": "src/migration/fieldCollectionDefaults.ts",
       "bytes": 2904,
       "disposition": "move-candidate",
@@ -48466,12 +47872,6 @@
     {
       "file": "src/migration/nsoAdoption.ts",
       "bytes": 11598,
-      "disposition": "move-candidate",
-      "reason": "Import/review tooling or source evidence; isolate from runtime after tracing imports"
-    },
-    {
-      "file": "src/migration/postgres.test.ts",
-      "bytes": 10831,
       "disposition": "move-candidate",
       "reason": "Import/review tooling or source evidence; isolate from runtime after tracing imports"
     },
@@ -48730,18 +48130,6 @@
     {
       "file": "src/pages/HealthCir.tsx",
       "bytes": 437,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/pages/HealthDi.tsx",
-      "bytes": 8835,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/pages/HealthLi.tsx",
-      "bytes": 4072,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -49028,26 +48416,8 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/pages/admin/library/CanonicalReview.tsx",
-      "bytes": 4875,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/pages/admin/library/ClientInformationLibrary.tsx",
-      "bytes": 3995,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/pages/admin/library/CommunicationsLibrary.tsx",
       "bytes": 244,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/pages/admin/library/ComponentsLibrary.tsx",
-      "bytes": 1475,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -49082,18 +48452,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/pages/admin/library/DocumentsLibrary.tsx",
-      "bytes": 2259,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/pages/admin/library/FeaturesLibrary.tsx",
-      "bytes": 1456,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/pages/admin/library/FieldsLibrary.tsx",
       "bytes": 10027,
       "disposition": "keep",
@@ -49124,32 +48482,14 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/pages/admin/library/PagesLibrary.tsx",
-      "bytes": 4685,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/pages/admin/library/PatternsFlagsLibrary.tsx",
       "bytes": 2337,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/pages/admin/library/ProductsLibrary.tsx",
-      "bytes": 4082,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/pages/admin/library/RulesLibrary.tsx",
       "bytes": 1662,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/pages/admin/library/SiteDetailsLibrary.tsx",
-      "bytes": 1903,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -49174,18 +48514,6 @@
     {
       "file": "src/pages/admin/library/StoredPagesLibrary.tsx",
       "bytes": 2285,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/pages/admin/library/TemplateStandardsLibrary.tsx",
-      "bytes": 2529,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/pages/admin/library/TemplatesLibrary.tsx",
-      "bytes": 3817,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -49394,20 +48722,8 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/persistence/snapshotSchema.ts",
-      "bytes": 2508,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/persistence/snapshotStructure.test.ts",
       "bytes": 1525,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/persistence/supabaseAdapter.ts",
-      "bytes": 5592,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -49688,18 +49004,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/services/libraryExport.ts",
-      "bytes": 1953,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/services/libraryPublicationService.ts",
-      "bytes": 2429,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/services/migrationScheduleService.test.ts",
       "bytes": 3245,
       "disposition": "keep",
@@ -49850,12 +49154,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "src/utils/estimateMonthlyPremium.ts",
-      "bytes": 585,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "src/utils/fieldValidation.test.ts",
       "bytes": 2943,
       "disposition": "keep",
@@ -49876,18 +49174,6 @@
     {
       "file": "src/utils/formatUSD.ts",
       "bytes": 294,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/utils/formatting/currency.ts",
-      "bytes": 375,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "src/utils/generateAmountChoices.ts",
-      "bytes": 1343,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
@@ -49922,162 +49208,6 @@
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },
     {
-      "file": "supabase.zip",
-      "bytes": 20566,
-      "disposition": "archive-review",
-      "reason": "Backup package; establish provenance and unique contents before removal"
-    },
-    {
-      "file": "supabase/.DS_Store",
-      "bytes": 6148,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202609240001_initial_portal_schema.sql",
-      "bytes": 10330,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202609240002_analytics_domain.sql",
-      "bytes": 2403,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202609240003_portal_library.sql",
-      "bytes": 17852,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202609250001_site_environment_links.sql",
-      "bytes": 869,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202609280001_canonical_normalization.sql",
-      "bytes": 47948,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202609280002_source_promotion.sql",
-      "bytes": 656,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610010001_normalized_snapshot.sql",
-      "bytes": 3809,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610020001_library_publication.sql",
-      "bytes": 10489,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610050001_migration_schedule.sql",
-      "bytes": 909,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610050002_analytics_tags.sql",
-      "bytes": 1027,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610090001_page_catalog_contract.sql",
-      "bytes": 2921,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610090002_field_collections.sql",
-      "bytes": 4627,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610090003_field_surfaces.sql",
-      "bytes": 42322,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610120001_portal_components.sql",
-      "bytes": 84724,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610120002_application_relationships.sql",
-      "bytes": 3001,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610120003_relationship_integrity.sql",
-      "bytes": 12863,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610120004_association_identity.sql",
-      "bytes": 12328,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610120005_application_storage.sql",
-      "bytes": 18325,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610120006_configuration_boundary.sql",
-      "bytes": 7382,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610120007_field_reference_bootstrap.sql",
-      "bytes": 38021,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610120008_reference_validation.sql",
-      "bytes": 16686,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610120009_application_context_history.sql",
-      "bytes": 9833,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/migrations/202610130001_application_selection_integrity.sql",
-      "bytes": 5711,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "supabase/seed.sql",
-      "bytes": 10494,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
       "file": "tsconfig.app.json",
       "bytes": 732,
       "disposition": "keep",
@@ -50092,12 +49222,6 @@
     {
       "file": "tsconfig.node.json",
       "bytes": 653,
-      "disposition": "keep",
-      "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
-    },
-    {
-      "file": "update-emails.mjs",
-      "bytes": 12241,
       "disposition": "keep",
       "reason": "Maintained project source, tests, configuration or asset; no deletion authorized"
     },

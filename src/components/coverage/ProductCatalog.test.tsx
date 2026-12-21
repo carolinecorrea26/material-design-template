@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { act, useEffect, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";

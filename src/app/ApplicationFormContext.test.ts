@@ -1,5 +1,4 @@
 import { receiptConfirmationStorageKey } from '../domain/receiptConfirmation';
-import { readFileSync } from "node:fs";
 import { act, createElement, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";

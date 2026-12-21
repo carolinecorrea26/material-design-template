@@ -1,5 +1,4 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { afterEach, expect, it } from 'vitest';

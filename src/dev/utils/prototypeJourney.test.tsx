@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { act, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom';

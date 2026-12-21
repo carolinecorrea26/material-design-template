@@ -3,7 +3,6 @@ import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../../domain/prototypeLibrary';
 import { tutorials, tutorialSectionSteps } from '../../../domain/tutorials';
 import TutorialsWorkspace from '../TutorialsWorkspace';

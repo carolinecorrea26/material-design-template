@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { afterEach, expect, it } from 'vitest';
 import { freshStartSource } from './freshStartCatalog';
 import { resolveMappedFields } from './requirementFieldDefinitions.mjs';

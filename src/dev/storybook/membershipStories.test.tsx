@@ -1,6 +1,5 @@
 import { NotAMember as StandaloneNotAMember } from '../../components/membership/MembershipStatus.stories';
 import membershipCopy from '../../../requirements/global/content/membership.json';
-import { readFileSync } from 'node:fs';
 import { act, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
@@ -47,7 +46,7 @@ it.each([
     }
     if (name === 'Associate') {
       expect(container.querySelector('[name="waepa-member-id"]')).not.toBeNull();
-      expect(container.textContent).toContain("spouse's current WAEPA membership information");
+      expect(container.textContent).toContain("spouse's current Example membership information");
     }
     if (name === 'Category') expect(container.textContent).toContain('Professional member');
     if (name === 'Association') {

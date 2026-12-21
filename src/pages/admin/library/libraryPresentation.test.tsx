@@ -1,5 +1,4 @@
 import CommunicationsLibrary from './CommunicationsLibrary';
-import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';

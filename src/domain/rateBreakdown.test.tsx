@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { afterEach, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { billedRateBreakdown, validRateBreakdown } from './rateBreakdown';

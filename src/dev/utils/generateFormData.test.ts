@@ -3,7 +3,6 @@ import { getIsDevMode } from '../devMode';
 import { freshStartSource } from '../../domain/freshStartCatalog';
 import { noEligibleProductsMessage, validateCoverageSubmission } from '../../domain/coverageRuntime';
 import { readQdDecisionResult } from '../../utils/coverageDecisions';
-import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 vi.mock('../../../requirements/global/prototype-fixtures/autofill.json', async original => {
   const module = await original<{ default: { fieldValues: Record<string, unknown> } }>();

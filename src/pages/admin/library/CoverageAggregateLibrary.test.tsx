@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { resolveCompiledEffectiveSite, resolveEffectiveSite } from "../../../domain/effectiveSite";
 import { act } from "react";
 import { createRoot } from "react-dom/client";

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { afterEach, expect, it } from 'vitest';
 import { installPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { resolveApplicationCoverage } from '../../domain/coverageRuntime';

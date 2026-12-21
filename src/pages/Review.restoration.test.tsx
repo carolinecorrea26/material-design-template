@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { freshStartSource } from '../domain/freshStartCatalog';
 import type { ReviewPolicy } from '../domain/reviewPolicy';
 import { act } from 'react';

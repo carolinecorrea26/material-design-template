@@ -2,7 +2,6 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import MemberVerification from "./MemberVerification";
-import { readFileSync } from 'node:fs';
 import { installPrototypeLibrary, resolvePrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
 import { validateSharedCatalog } from '../../persistence/sharedCatalog';
 import { readSharedCatalogFile } from '../../test/sharedCatalogFile';

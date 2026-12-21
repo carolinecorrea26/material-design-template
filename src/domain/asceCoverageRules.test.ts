@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { resolvePrototypeLibrary, installPrototypeLibrary } from "./prototypeLibrary";

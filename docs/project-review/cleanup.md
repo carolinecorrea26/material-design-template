@@ -37,4 +37,4 @@ Migration/source evidence should have its own tooling area and dated archive. Ge
 
 ## Complete file register
 
-1099 files in maintained source, scripts, schema, assets, documentation, Storybook configuration and selected root files are classified in [inventory.json](inventory.json). Candidate classifications are not deletion orders and do not assert a file is unused. node_modules, generated output trees, saved state, credentials and Git internals are excluded from this source register. Generated folders/backups appear separately in the prioritized review above.
+953 files in maintained source, scripts, schema, assets, documentation, Storybook configuration and selected root files are classified in [inventory.json](inventory.json). Candidate classifications are not deletion orders and do not assert a file is unused. node_modules, generated output trees, saved state, credentials and Git internals are excluded from this source register. Generated folders/backups appear separately in the prioritized review above.

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import dayjs from 'dayjs';
 import { afterEach, expect, it } from 'vitest';
 import { installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolvePrototypeLibrary, getRelatedPrototypeLibrary, getPrototypeLibrary } from './prototypeLibrary';

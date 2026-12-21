@@ -8,7 +8,6 @@ import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 vi.mock("../../persistence/sharedCatalog", async original => {
   const source = await original<typeof import("../../persistence/sharedCatalog")>();
-  const { readFileSync } = await import("node:fs");
   const catalog = readSharedCatalogFile();
   return { ...source, readSharedCatalog: async () => catalog };
 });

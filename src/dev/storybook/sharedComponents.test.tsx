@@ -1,7 +1,6 @@
 import ApplicationPageExample from '../preview/ApplicationPageExample';
 import PreviewRuntime from '../preview/PreviewRuntime';
 import preview from '../../../.storybook/preview';
-import { readFileSync } from 'node:fs';
 import { act, useContext, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';

@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prototypeLibrary";
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";

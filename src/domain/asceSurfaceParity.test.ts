@@ -1,5 +1,4 @@
 import asceMembershipPage from '../../requirements/parked/sites/asce/pages/membership.json';
-import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { applicationUnderwriting, resolveApplicationCoverage } from "./coverageRuntime";

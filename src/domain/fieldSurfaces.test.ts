@@ -2,7 +2,7 @@ import { migratePageCatalogSnapshot } from './pageCatalogMigration';
 import { effectiveSiteSnapshotTables } from '../repositories/portalDataRepository';
 import type { LibraryDraft } from './libraryDraft';
 import { afterEach, expect, it } from 'vitest';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { validateSharedCatalog } from '../persistence/sharedCatalog';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "./prototypeLibrary";
 import { migrateFieldSurfaceData, type FieldSurfaceDefinition } from '../migration/fieldSurfaceDefaults';

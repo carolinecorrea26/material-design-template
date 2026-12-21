@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { afterEach, beforeAll, expect, it } from 'vitest';
 import { healthPageScenario } from '../../.storybook/healthPageScenario';
 import examples from '../../requirements/global/prototype-fixtures/health-questionnaires.json';

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Alert } from '@mui/material';
 import { MemoryRouter } from 'react-router-dom';
 import ApplicationPageExample, { type ApplicationPageScenario } from './ApplicationPageExample';
@@ -70,21 +70,24 @@ function approvedPageAnswers(pageId: SetupPage, library: PrototypeLibrary, value
   };
 }
 
-function ApprovedCollectionPage({ pageId, approvedValues }: { pageId: SetupPage; approvedValues: ApplicationFormValues }) {
+function ApprovedCollectionPage({ pageId, approvedValues, children }: { pageId: SetupPage; approvedValues: ApplicationFormValues; children?: ReactNode }) {
   if (!resolvePageParticipation(pageId, approvedValues)) return <Alert severity="info">
     {requirementText(pageId === 'payment' ? 'application.ui.approved-payment-unavailable' : 'application.ui.approved-beneficiary-unavailable')}
   </Alert>;
+  if (children) return children;
   const Page = applicationPageComponents[pageId]!;
   return <Page />;
 }
 
-export function ApprovedCollectionForm({ pageId, library, catalog, scenario, approvedValues, onSave }: {
+/** Stories pass the page statically so the Storybook audit can trace it; the
+ *  Admin Center preview resolves it from the shared page registry. */
+export function ApprovedCollectionForm({ pageId, library, catalog, scenario, approvedValues, onSave, children }: {
   pageId: SetupPage; library?: PrototypeLibrary; catalog?: SharedCatalog; scenario: ApplicationPageScenario;
-  approvedValues: ApplicationFormValues; onSave: (answers: ApplicationFormValues) => void;
+  approvedValues: ApplicationFormValues; onSave: (answers: ApplicationFormValues) => void; children?: ReactNode;
 }) {
   usePreviewTemplate('express');
   return <ApplicationPageExample library={library} catalog={catalog} scenario={scenario}
     onSave={values => onSave(approvedPageAnswers(pageId, getPrototypeLibrary()!, values))}>
-    <ApprovedCollectionPage pageId={pageId} approvedValues={approvedValues} />
+    <ApprovedCollectionPage pageId={pageId} approvedValues={approvedValues}>{children}</ApprovedCollectionPage>
   </ApplicationPageExample>;
 }

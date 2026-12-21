@@ -1,6 +1,5 @@
 import { withFreshStartCatalog } from "../../../domain/freshStartCatalog";
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
 import type { LibraryCatalog } from "../../../services/libraryCatalogService";
 import { fieldSurfaceLabel } from "./fieldSurfaceLabel";
 import { fieldSurfaceRows } from "./fieldSurfaceRows";

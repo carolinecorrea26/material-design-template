@@ -9,7 +9,6 @@ import ResumeMethod from './ResumeMethod';
 import { applicantRecovery, rememberResumeSession, resumeSessionQuery } from '../services/applicantSaveService';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { fieldCatalogRows } from './admin/library/fieldCatalogRows';
-import { readFileSync } from 'node:fs';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const restore = vi.fn();

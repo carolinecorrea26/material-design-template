@@ -1,7 +1,6 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
-import { readFileSync } from "node:fs";
 import { webcrypto } from "node:crypto";
 import { PortalDataProvider, usePortalData, usePortalSite } from "./PortalDataProvider";
 import { createPortalDataRepository, type PortalDataRepository, type PortalRevision } from "../repositories/portalDataRepository";

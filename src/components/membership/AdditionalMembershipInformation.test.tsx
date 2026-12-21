@@ -1,5 +1,4 @@
 import { membershipFollowUpLayout } from '../../domain/membershipFollowUpPresentation';
-import { readFileSync } from 'node:fs';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useForm } from 'react-hook-form';

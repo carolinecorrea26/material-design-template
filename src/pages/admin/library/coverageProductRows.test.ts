@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { isCoverageJourneyPolicy } from "../../../domain/coverageJourneyPolicy";
 import { freshStartSource } from "../../../domain/freshStartCatalog";

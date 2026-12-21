@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { applicationPdfLines, jpegPagesToPdf } from './applicationPdf';

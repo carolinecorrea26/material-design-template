@@ -50,7 +50,7 @@ export function requirementFieldValidationTriggers(component: string, field: str
   return [...new Set(bindings.filter(binding => binding.fields?.includes(field)).map(binding => binding.trigger))];
 }
 
-function boundDefinitions(bindings: ValidationBinding[], order: 'definition' | 'binding', include = (_definition: Definition) => true) {
+function boundDefinitions(bindings: ValidationBinding[], order: 'definition' | 'binding', include: (definition: Definition) => boolean = () => true) {
   const pageDefinitions = definitions.filter(definition => include(definition) && bindings.some(binding => binding.validation === definition.id));
   if (order === 'binding') {
     const ids = [...new Set(bindings.map(binding => binding.validation))];

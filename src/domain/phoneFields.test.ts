@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { getPhoneTypeFieldId, validatePhoneFieldBindings } from './phoneFields';
 import { fieldCatalog } from '../config/fields';

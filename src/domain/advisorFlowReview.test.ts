@@ -1,6 +1,5 @@
 import { freshStartSource } from './freshStartCatalog';
 import { emailTemplateRows } from '../components/docs/emailTemplateRows';
-import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import application from '../../requirements/global/application.json';
 import tutorial from '../../requirements/global/tutorials/advisor.json';

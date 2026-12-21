@@ -13,14 +13,14 @@ const example = (scenario: ApplicationPageScenario): StoryObj<typeof meta> => ({
 export const Pending = {
   name: 'Inherited signing placeholder',
   ...example({
-    capability: 'standard', siteKey: 'ama-gi', values: {},
-    description: 'The Site inherits the default placeholder. Continue opens the next step in the local preview.',
+    capability: 'standard', handoff: { siteScreens: false }, values: {},
+    description: 'Without a Site screen assignment, the global placeholder is shown. Continue opens the next step in the local preview.',
   }),
 };
 export const SiteAssignedScreen = {
   name: 'Site signing screen and Receipt handoff',
   ...example({
-    capability: 'standard', siteKey: 'asce', values: {},
+    capability: 'standard', values: {},
     description: 'The Site supplies a signing image. Click the last screen to run the application transition to Receipt in this local example.',
   }),
 };

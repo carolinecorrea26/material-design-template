@@ -5,7 +5,6 @@ import CoverageCart from "../../app/sections/ConfiguredCoverageCart";
 import CoverageCartView from './CoverageCart';
 import { getActiveClientCoverages } from '../../config/client/getActiveClientCoverages';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
-import { readFileSync } from 'node:fs';
 import { MemoryRouter } from 'react-router-dom';
 import { ApplicationFormContext } from '../../app/ApplicationFormContext';
 import { withFreshStartCatalog } from '../../domain/freshStartCatalog';

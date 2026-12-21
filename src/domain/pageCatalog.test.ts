@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { afterEach, expect, it } from "vitest";
 import { resolvePageCatalog } from "./pageCatalog";
 import { installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolvePrototypeLibrary } from "./prototypeLibrary";

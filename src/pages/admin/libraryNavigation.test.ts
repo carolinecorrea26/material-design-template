@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { Blob as NodeBlob } from "node:buffer";
 import { ApplicationFormProvider } from "../../app/ApplicationFormContext";
 import { act, createElement as h, type ReactNode } from "react";

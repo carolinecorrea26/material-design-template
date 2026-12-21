@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { afterEach, expect, it } from 'vitest';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from './prototypeLibrary';
 import { getOrderedDecisionEntries } from '../utils/coverageDecisions';

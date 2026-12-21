@@ -1,6 +1,5 @@
 import { urlParameters } from '../content/docs/urlParameters';
 import productsSource from '../../requirements/global/products.json';
-import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';

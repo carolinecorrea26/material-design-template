@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import asceEligibility from '../../../requirements/parked/sites/asce/eligibility.json';
 import Eligibility from '../../pages/Eligibility';
 import ApplicationPageExample, { type ApplicationPageScenario } from '../../../.storybook/applicationPageExample';
 import { readSharedCatalog, type SharedCatalog } from '../../persistence/sharedCatalog';
+import { buildGlobalTemplate } from '../../dev/storybook/globalTemplate';
 
 const meta = { id: 'pages-eligibility-whole-page', title: 'Components/Pages/Eligibility/Whole page', component: Eligibility,
   loaders: [async () => ({ catalog: await readSharedCatalog() })], parameters: { layout: 'fullscreen', catalog: { pages: { Member: 'eligibility' } } },
@@ -22,12 +22,15 @@ export const MemberAndChild = { name: 'Dependent collection · Child records', r
 export const NoticeOnlyChildren = { name: 'Dependent collection · Child notice only', render: renderExample(['child'], { childMode: 'notice-only' }) };
 export const ApplicantOnly = { name: 'Covered people · Applicant-only setting', render: renderExample(['spouse', 'child'], { coveredPeople: ['self'] }) };
 
+// The fictional lookup record comes from the same global template the example renders.
+const matchedMember = (catalog: SharedCatalog) => buildGlobalTemplate(catalog, 'standard').client.tpaIntegration!.prototypeRecords!.find(record => record.activeCoverage)!.facts;
+
 export const MatchedMemberVerification: StoryObj<typeof meta> = {
   name: 'TPA lookup · Matched member with active coverage',
   render: (_args, context) => <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog}
     scenario={{
-      capability: 'standard', siteKey: 'asce',
-      values: { ...asceEligibility.tpa.prototypeRecords[0].facts, membership: 'yes', 'zip-postal-code': '10001', dependents: [] },
+      capability: 'standard',
+      values: { ...matchedMember(context.loaded.catalog as SharedCatalog), membership: 'yes', 'zip-postal-code': '10001', dependents: [] },
       description: 'Select Next to run the simulated lookup for the fictional member. The Site requires a residential address before choosing a simulated verification method.',
     }}><Eligibility /></ApplicationPageExample>,
 };

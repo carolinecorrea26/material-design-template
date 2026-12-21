@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { componentCategory, componentRoles, componentSections, componentUsages, reusableComponents, validateComponentStructure } from './componentCatalog';
 import type { ComponentRow } from '../persistence/types/library';

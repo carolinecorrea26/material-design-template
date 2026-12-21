@@ -20,7 +20,7 @@ export const AssociateMembershipFollowUp: StoryObj = {
   name: 'Associate membership · Existing member details',
   render: (_args, context) => <ApplicationPageExample pageId="membership" key={context.id}
     catalog={context.loaded.catalog as SharedCatalog} scenario={{
-      capability: 'standard', siteKey: 'waepa', values: { membership: 'new', 'waepa-attestation': 'spouse-associate' },
-      description: 'The effective Site supplies the member-reference fields and guidance for this membership choice.',
+      capability: 'employmentMembership', values: { membership: 'new', 'waepa-attestation': 'spouse-associate' },
+      description: 'The employment membership configuration supplies the member-reference fields and guidance for this choice.',
     }}><Membership /></ApplicationPageExample>,
 };

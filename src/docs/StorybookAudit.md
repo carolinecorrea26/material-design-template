@@ -146,7 +146,7 @@ Content
 
 Feedback
   Alerts & Banners                 (PageAlert, AppSnackbar, severity→role mapping; flag the ~13-page inline-Alert bypass pattern as a known deviation)
-  Loading & Skeletons               (LoadingOverlay, PageTransitionSkeleton, ProcessingStatusPage after extraction)
+  Loading                           (LoadingOverlay, ProcessingStatusPage after extraction; form transitions use in-button loading on Next/submit)
   Save/Resume Feedback               (ProgressSavedSnackbar, useCountdown/ExpiringCodeAlert after extraction)
   Empty States                       (EmptyState)
 
@@ -186,7 +186,7 @@ Following the priority order requested (foundations → shared primitives → fo
 3. Document the 4 hardcoded-NYL-logo locations as a flagged gap, not a hidden fact.
 
 **P1 — Primitives / shared components used across many pages**
-4. `FieldRenderer`-adjacent primitives: `SelectionGroup`, `ConditionalGroup`, `DynamicList`/`DynamicListItem` (full state matrix), `PageShell`/`FormShell`/`PageHeader`/`PageTitle`, `SectionDivider` (fix-then-document the inverted prop), `ApplicantSectionDivider`, `CategoryCard`/`CategoryHeader`, `ProductCard`, `HelpChips`, `PageAlert`, `AppSnackbar`, `EmptyState`, `LoadingOverlay`, `PageTransitionSkeleton`.
+4. `FieldRenderer`-adjacent primitives: `SelectionGroup`, `ConditionalGroup`, `DynamicList`/`DynamicListItem` (full state matrix), `PageShell`/`FormShell`/`PageHeader`/`PageTitle`, `SectionDivider` (fix-then-document the inverted prop), `ApplicantSectionDivider`, `CategoryCard`/`CategoryHeader`, `ProductCard`, `HelpChips`, `PageAlert`, `AppSnackbar`, `EmptyState`, `LoadingOverlay`, `PageTransitionSkeleton` (since removed in CHG-164; form transitions use in-button loading on Next/submit).
 5. Fix the dead `noContainer` prop on `PageShell` before documenting its API surface.
 
 **P2 — Form controls**
@@ -291,7 +291,7 @@ Only the sections actually in scope for this phase were evaluated. Pages, Fields
 
 ### 10.6 Recommended Phase 2B scope
 
-Build the stable shared primitives listed in the master spec's §10, in the priority order from §8 of this document: `FieldRenderer` (all field types + the field-error states, migrating `DesignSystem.tsx`'s sections 4 and 5) and `SelectionGroup`/`ConditionalGroup`/`DynamicList`/`DynamicListItem` first (Forms), then `PageShell`/`FormShell`/`PageHeader`/`PageTitle`/`SectionDivider`/`ApplicantSectionDivider`/`CategoryCard`/`CategoryHeader`/`ProductCard` (Layout — and resolve the `SectionDivider`/`PageShell` fixes from §10.4 while building those specific stories), `HelpChips` (Content), and `PageAlert`/`AppSnackbar`/`EmptyState`/`LoadingOverlay`/`PageTransitionSkeleton` (Feedback, migrating `DesignSystem.tsx`'s sections 6 and its `alertRules`/`Guidelines / Dynamic Feedback & Status`). Update `componentInventory.ts` and `ComponentInventory.md` with real Storybook links only for components that get a story in that pass, per §18 of the master spec.
+Build the stable shared primitives listed in the master spec's §10, in the priority order from §8 of this document: `FieldRenderer` (all field types + the field-error states, migrating `DesignSystem.tsx`'s sections 4 and 5) and `SelectionGroup`/`ConditionalGroup`/`DynamicList`/`DynamicListItem` first (Forms), then `PageShell`/`FormShell`/`PageHeader`/`PageTitle`/`SectionDivider`/`ApplicantSectionDivider`/`CategoryCard`/`CategoryHeader`/`ProductCard` (Layout — and resolve the `SectionDivider`/`PageShell` fixes from §10.4 while building those specific stories), `HelpChips` (Content), and `PageAlert`/`AppSnackbar`/`EmptyState`/`LoadingOverlay`/`PageTransitionSkeleton` (since removed in CHG-164; form transitions use in-button loading on Next/submit) (Feedback, migrating `DesignSystem.tsx`'s sections 6 and its `alertRules`/`Guidelines / Dynamic Feedback & Status`). Update `componentInventory.ts` and `ComponentInventory.md` with real Storybook links only for components that get a story in that pass, per §18 of the master spec.
 
 **Status: complete — see §11.**
 
@@ -308,7 +308,7 @@ Scope: exactly the §10.6 recommendation above — no Navigation, Overlays, or C
 - **Forms** (5 components, `src/components/forms/*.stories.tsx`): `FieldRenderer` (26 stories — a controls-driven `Playground` plus one story per supported input pattern, 4 forced-error states, a `Disabled` state that didn't exist anywhere in the app's own docs before, and the `?inputChecks` completion-icon debug mode exposed as a toggle for the first time), `SelectionGroup` (6 stories covering both selected-state mechanisms — `data-checked` attribute vs. CSS `:has(:checked)` — plus focus-visible), `ConditionalGroup` (3 stories, including an honest note that the component adds no announcement of its own), `DynamicList` (4 stories: Empty/Populated/Maximum-items-reached/2-column-grid-fields, all real interactions — click Add/Edit/Remove rather than looking at a screenshot), `DynamicListItem` (3 stories, including a "without itemLabel" story showing why that prop matters for a11y).
 - **Layout** (9 components, `src/components/layout/*.stories.tsx`): `PageShell`, `FormShell`, `PageHeader`, `PageTitle`, `SectionDivider`, `ApplicantSectionDivider`, `CategoryCard`, `CategoryHeader`, `ProductCard`.
 - **Content** (1 component, `src/components/content/HelpChips.stories.tsx`): `FormHelpChips`, including the narrow-container overflow-fade behavior and the hidden-scrollbar a11y flag from Phase 1.
-- **Feedback** (5 components, `src/components/feedback/*.stories.tsx`): `PageAlert`, `AppSnackbar` (including the `ProgressSavedSnackbar` preset as a story within the same file), `EmptyState`, `LoadingOverlay`, `PageTransitionSkeleton`.
+- **Feedback** (5 components, `src/components/feedback/*.stories.tsx`): `PageAlert`, `AppSnackbar` (including the `ProgressSavedSnackbar` preset as a story within the same file), `EmptyState`, `LoadingOverlay`, `PageTransitionSkeleton` (since removed in CHG-164; form transitions use in-button loading on Next/submit).
 - **Guidelines** (1 new page, `src/docs/guidelines/DynamicFeedbackAndStatus.stories.tsx`): migrates `DesignSystem.tsx`'s "Design rules → Alerts" `alertRules` matrix (the one Phase 2A deferral explicitly left for this phase) and documents the polite/assertive live-region split shared by every feedback component above.
 
 Total: 119 stories registered across the whole Storybook instance (up from 14 after Phase 2A), verified via `tsc -b --noEmit`, `eslint`, `npx storybook build`, and `npm run build` (the real app), all clean.
@@ -506,7 +506,7 @@ Scope: audit every route currently registered in `app/router.tsx`; verify each r
 Added `Application Patterns / Application Page Template`, mounting the real `FormRoutePage` rather than a static facsimile:
 
 - **Standard form page:** live client field config, react-hook-form validation, progress navigation/breadcrumbs, PageHeader, PageNav, and the composed shells.
-- **Initial transition state:** the real timed `PageTransitionSkeleton` branch.
+- **Saving progress:** the current page stays in place and inert while Next/submit shows its inline loading indicator.
 - **Standalone variant:** the no-stepper/no-shared-actions configuration used by advisor and confirmation routes.
 
 This completes the last item from the original §7 Storybook information architecture that was neither a component story nor an explicit exclusion.
