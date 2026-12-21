@@ -88,6 +88,12 @@ This is an established architecture, not an open design question.
   to check authored contracts and bundle parity without analyzing every story or
   building artifacts. The full `catalog:check` includes both checks. For edits to
   handwritten documentation alone, review the changed text and links.
+- Before calling a code, story, script or catalog change complete, run
+  `npm run check` once (about a minute). It runs `catalog:check`, the Storybook
+  and component-reuse audits, the global-template check, lint and the typecheck.
+  If it reports stale generated evidence, run `npm run catalog:refresh` and
+  include the regenerated files in the same change. Builds and `init` do not run
+  the audits, the global-template check or lint.
 - Run `npm run test:focus -- <test-file> [<test-file>...]` for changed behavior.
   Run `npm run test:fresh-start` when changing ownership, inheritance, shared
   configuration, Library scope or the fresh-start compiler. Run each applicable
@@ -106,7 +112,7 @@ This is an established architecture, not an open design question.
   that component reuse and any justified page-specific boundaries are accounted for.
 - Report ownership, implementation status and relevant verification briefly.
   Do not reopen settled architecture or restart the page review.
-- End the final reply for every completed project change with a clickable local
+- Close the final reply for every completed project change with a clickable local
   test link, including changes to scripts, data or documentation. Link to the most
   relevant route or story. Use the prototype home when the change has no route.
   Reuse a server for this checkout or start `npm run dev` for the prototype
@@ -114,6 +120,9 @@ This is an established architecture, not an open design question.
   or `npm run storybook` for stories (`http://localhost:6006/`). Verify the link
   responds and leave the server running. If startup is blocked, report the blocker
   and give the local URL with its startup command.
+- After the test link, end the final reply for every completed task with
+  `# THIS TASK IS COMPLETE.` as the last line. Omit it while anything is still
+  pending, such as an open question, a failing check or work awaiting approval.
 
 Ownership reference: `docs/requirements-spec/README.md`.
 Coverage definitions and effective-site evidence: `docs/requirements-spec/coverage.md`.

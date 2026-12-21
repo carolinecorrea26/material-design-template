@@ -50219,7 +50219,7 @@
     ".storybook/preview.tsx": "7c4a6fc707321c016db2ae2206da9b646d00756f22ec04becba7fff2019cf3cf",
     ".storybook/previewInteractions.ts": "d0a1fd3671a64087b4769c30282c7d7520b0a31fc5a7b10af83342d0ab94f46d",
     ".storybook/recoveryPageExample.tsx": "c66362118460418cf429b4e6684e5ece2fc887d65600c77956bc7954fefb573a",
-    "scripts/audit-storybook-components.mjs": "c9799c7dfef0075406e874b5d55c84483b3bdd5d49d198c0fc8ab22e26cd27b9",
+    "scripts/audit-storybook-components.mjs": "a68ec199964fbe474a24dd380995305f975a1815e5fda43168c1e7b797c79324",
     "scripts/generate-component-catalog.mjs": "ea7a0b4c5771c7e26993c05fdabaf9c8f089528bf865fb95caaeed6d46228b37",
     "scripts/storybook-component-analysis.mjs": "5830c7fdc5e191c92c9d0d5a0f7f84e2fdc4e6bd99a0603f72effebee093a7df",
     "scripts/storybook-component-analysis.test.mjs": "01160b545c33d32c4eea12e5474bab522ab178bb07a8519d83724cfc17cefa1d",

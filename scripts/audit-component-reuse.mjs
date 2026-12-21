@@ -34,6 +34,6 @@ const report = {
 };
 const output = JSON.stringify(report,null,2)+'\n';
 const destination = 'docs/project-review/component-reuse-evidence.json';
-if (process.argv.includes('--check')) { if (fs.readFileSync(destination,'utf8') !== output) throw new Error('Stale component reuse evidence'); }
+if (process.argv.includes('--check')) { if (fs.readFileSync(destination,'utf8') !== output) throw new Error('Stale component reuse evidence. Regenerate with npm run catalog:refresh.'); }
 else fs.writeFileSync(destination,output);
 console.log(JSON.stringify(report.summary));

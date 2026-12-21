@@ -124,6 +124,6 @@ const report = {
 };
 const destination = 'docs/project-review/storybook-component-audit.json';
 if (process.argv.includes('--write')) fs.writeFileSync(destination, JSON.stringify(report,null,2)+'\n');
-if (process.argv.includes('--check') && fs.readFileSync(destination,'utf8') !== JSON.stringify(report,null,2)+'\n') throw new Error('Storybook audit changed. Reverify and regenerate with --write.');
+if (process.argv.includes('--check') && fs.readFileSync(destination,'utf8') !== JSON.stringify(report,null,2)+'\n') throw new Error('Storybook audit changed. Reverify and regenerate with npm run catalog:refresh.');
 console.log(JSON.stringify({ verdict:report.verdict, summary:report.summary, missingExamples:components.filter(row => row.disposition === 'missing-story').map(row => row.source), errors },null,2));
 if (errors.length) process.exitCode = 1;
