@@ -51,8 +51,8 @@
       "id": "form-transition-loading",
       "name": "Show shared form transition feedback",
       "status": "confirmed",
-      "statement": "Show the Next spinner from submission through the configured save and forward load when the shared Next control is visible. After validation, show the form skeleton while saving or loading the destination. Use the same skeleton for form Back and for browser Back between routed form pages. Reserve the outgoing form height during loading, including fast transitions. On routed pages, reset scroll while the skeleton is visible and keep the header and progress on the outgoing page until the destination is ready. Reveal the destination and ease to its height when motion is enabled. Single-page uses the same loading feedback for embedded section transitions.",
-      "source": "User form transition review December 16, 2026; src/app/RoutePage.tsx; src/app/formPageTransition.ts; src/components/layout/AppBody.tsx; src/components/layout/SinglePageSections.tsx; src/app/RoutePage.navigation.test.tsx"
+      "statement": "Keep the current form visible and inert until the destination is ready, then show the destination without a placeholder or loading message. From submission through the configured save and forward load, disable the shared Next or submit control and show the inline circular indicator in place of its label, keeping its size and styling. Re-enable it when saving or navigation fails. Form Back and browser Back between routed form pages also keep the current form until the destination is ready. Reveal the destination at the top of the page and ease to its height when motion is enabled. Single-page uses the same feedback for embedded section transitions. The New York Life logo loader and startup messages apply only to the initial application load.",
+      "source": "User form transition review December 21, 2026, superseding the December 16, 2026 skeleton; src/app/RoutePage.tsx; src/components/navigation/PageNav.tsx; src/app/formPageTransition.ts; src/components/layout/AppBody.tsx; src/components/layout/SinglePageSections.tsx; src/app/RoutePage.navigation.test.tsx"
     }
   ]
 }

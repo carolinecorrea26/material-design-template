@@ -38,7 +38,7 @@ overrides, page wrappers or duplicate component stories are introduced.
 | PageTitle | Page heading, subtitle and supporting actions. |
 | PageNav | The page's Next or Submit action. |
 
-The [form transition workflow](../../requirements/global/workflows/navigation.json) owns the Next and Back loading sequence. Admin Center Library shows it under Rules, and the Storybook Page transition example displays the same workflow beside the shared skeleton.
+The [form transition workflow](../../requirements/global/workflows/navigation.json) owns the Next and Back loading sequence. Admin Center Library shows it under Rules, and links the Storybook Page navigation transitioning example and the Saving progress page example.
 
 ## 2. Pages and their sections
 

@@ -4155,7 +4155,6 @@
           "label": "I am a sibling of a WAEPA member and want to apply as an Associate Member"
         }
       ],
-      "helperText": "Applying for coverage will make you a WAEPA member. Please provide the following information to complete your membership.",
       "type": "dropdown",
       "visibilityConditionId": "condition-membership-waepa-new",
       "name": "Waepa attestation"

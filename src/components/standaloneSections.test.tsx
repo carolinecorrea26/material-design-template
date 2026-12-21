@@ -56,7 +56,7 @@ afterEach(() => vi.restoreAllMocks());
 const product: CoverageDefinition & { featured: boolean } = { id: 'example-life', name: 'Example Term Life', code: 'LI', planCode: { primary: 'LI' }, definition: 'Example benefit', underwritingType: 'FUW', options: [], categoryId: 'LI', applicants: ['member'], coverageAmounts: [{ scope: { applicantType: 'member' }, selections: [{ type: 'amountList', values: [100000, 200000] }] }], featured: false };
 function Form({ children }: { children: (props: FormRouteRenderProps) => React.ReactNode }) {
   const form = useForm<Record<string, string | boolean | string[]>>({ defaultValues: {} });
-  return children({ navigationPending: false, showingPageLoader: false, control: form.control, errors: form.formState.errors, setValue: form.setValue, trigger: form.trigger,
+  return children({ navigationPending: false, control: form.control, errors: form.formState.errors, setValue: form.setValue, trigger: form.trigger,
     watchedValues: form.watch(), allFields: Object.values(fieldCatalog), pageSections: [] });
 }
 const render = (node: React.ReactNode) => renderToStaticMarkup(<MemoryRouter><ComponentContentContext value={fixture.content}><ClientIconContext value={fixture.client.branding}>{node}</ClientIconContext></ComponentContentContext></MemoryRouter>);

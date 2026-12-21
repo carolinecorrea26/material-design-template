@@ -8,7 +8,6 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prot
 import { applicationStorageKey, type ApplicationFormValues } from "./ApplicationFormContext";
 import { applicationSessionStorage } from "./applicationSessionStorage";
 import { applicationTimeoutKey, timeoutMilliseconds } from "./applicationTimeout";
-import { FORM_PAGE_TRANSITION_MS } from "./formPageTransition";
 import asceEligibility from "../../requirements/parked/sites/asce/eligibility.json";
 import verificationFixture from "../../requirements/global/prototype-fixtures/verification.json";
 import { requirementText } from "../domain/requirementContent";
@@ -52,13 +51,13 @@ afterAll(() => { router?.dispose(); installPrototypeLibrary(null); });
 async function navigate(path: string, options?: Parameters<typeof router.navigate>[1]) {
   await act(async () => {
     const navigation = router.navigate(path, options);
-    await vi.advanceTimersByTimeAsync(FORM_PAGE_TRANSITION_MS);
+    await vi.advanceTimersByTimeAsync(0);
     await navigation;
   });
 }
 
 async function finishFormTransition() {
-  await act(async () => vi.advanceTimersByTimeAsync(FORM_PAGE_TRANSITION_MS));
+  await act(async () => vi.advanceTimersByTimeAsync(0));
 }
 
 async function open(path = "/?site=asce", expired = false, cookieAccepted = true, seedDraft?: () => void) {
@@ -173,7 +172,7 @@ it.each([360, 1280])('reserves space for the fixed cookie notice and keeps suppo
   expect(launcher.getAttribute('aria-expanded')).toBe('true');
 });
 
-it("keeps the application shell on the outgoing form until Back finishes loading", async () => {
+it("keeps the application shell and replaces the form on Back without a placeholder", async () => {
   await open("/eligibility?site=asce");
   const main = container.querySelector("main")!;
   const progress = () => container.querySelector('[aria-label="Overall application progress"]')?.getAttribute("aria-valuenow");
@@ -183,16 +182,14 @@ it("keeps the application shell on the outgoing form until Back finishes loading
     animate,
     getBoundingClientRect: () => ({ height: main.querySelector("#eligibility-form") ? 1800 : 620 }),
   });
+  const placeholders: Element[] = [];
+  const observer = new MutationObserver(() => placeholders.push(...main.querySelectorAll('[aria-label="Loading page"], .MuiSkeleton-root')));
+  observer.observe(main, { childList: true, subtree: true });
 
   await act(async () => container.querySelector<HTMLButtonElement>('button[aria-label="Go back"]')!.click());
-  expect(main.querySelector('[aria-label="Loading page"]')).not.toBeNull();
-  expect(main.querySelector("#eligibility-form")?.closest("[inert]")).not.toBeNull();
-  expect(main.querySelector("#membership-form")).toBeNull();
-  expect(main.querySelector('[data-analytics-navigation="next"]')).toBeNull();
-  expect(progress()).toBe(before);
-  expect(animate).not.toHaveBeenCalled();
-
   await finishFormTransition();
+  observer.disconnect();
+  expect(placeholders).toEqual([]);
   expect(container.querySelector("main")).toBe(main);
   expect(main.querySelector("#membership-form")).not.toBeNull();
   expect(progress()).not.toBe(before);

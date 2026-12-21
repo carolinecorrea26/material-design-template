@@ -1646,7 +1646,7 @@
     {
       "table": "components",
       "file": "public/catalog/components/components.json",
-      "rowCount": 111,
+      "rowCount": 110,
       "rowType": "ComponentRow",
       "properties": [
         {
@@ -2558,7 +2558,7 @@
     {
       "table": "contentEntries",
       "file": "public/catalog/content/content.json",
-      "rowCount": 932,
+      "rowCount": 933,
       "rowType": "ContentEntryRow",
       "properties": [
         {
@@ -2711,7 +2711,7 @@
     {
       "table": "contentValues",
       "file": "public/catalog/content/content.json",
-      "rowCount": 13017,
+      "rowCount": 13031,
       "rowType": "ContentValueRow",
       "properties": [
         {

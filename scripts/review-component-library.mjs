@@ -16,7 +16,7 @@ const families = [
   { name: 'QuickDecision content and marks', members: ['QuickDecisionExplainer', 'QuickDecisionIndicator', 'QuickDecisionInfoBox'], assessment: 'Keep', next: 'Shared explainer/brand mark with distinct compact indicator, expandable panel and full explanation.' },
   { name: 'Content and documents', members: ['InactivityHelpChat', 'ApplicationReviewDrawerContent', 'ApplicationDocumentPreview', 'PageHelpChips', 'PrintAction', 'LegalDocList', 'ReferenceRateTableLink'], assessment: 'Keep', next: 'Distinct preview, contextual-help and disclosure-list tasks.' },
   { name: 'Feedback and recovery', members: ['ApplicationErrorState', 'ApplicationRecoveryActions', 'SiteSupport', 'SessionExpiryAlert', 'PageAlert', 'InformationAlert', 'AppSnackbar', 'ProgressSavedSnackbar', 'EmptyState', 'ExpiringCodeAlert', 'ResendCountdownRow', 'ResumeSessionWarning', 'CoverageSelectionFeedback'], assessment: 'Keep', next: 'Use the common recovery vocabulary, actions and Site support; preserve feedback timing and scope.' },
-  { name: 'Transitions', members: ['LoadingSpinner', 'PageTransitionSkeleton', 'PrototypeHandoffPage'], assessment: 'Keep', next: 'Use the shared loading indicator for pending page and workspace operations.' },
+  { name: 'Transitions', members: ['LoadingSpinner', 'PrototypeHandoffPage'], assessment: 'Keep', next: 'Use the shared loading indicator for pending page and workspace operations.' },
   { name: 'Dialogs and drawers', members: ['AppDrawer', 'AppModal', 'ConfirmationDialog', 'CookieDialog', 'SendApplicationDialog', 'CoveragePortfolioDrawer', 'MemberVerification', 'VerificationAddress'], assessment: 'Keep', next: 'Keep one modal/drawer foundation; domain workflows compose it rather than become shell variants.' },
   { name: 'Reviewed Home sections', members: ['HomeHero', 'HomeCoverageSection', 'AssociationIntroduction', 'UnderwriterCredentials', 'HowApplyingWorksPanel', 'ApplicationPreview', 'MobilePreviewFrame'], assessment: 'Keep', next: 'Match actual Home composition and clearly identify illustrative content.' },
   { name: 'Reviewed Membership sections', members: ['MembershipStatus', 'MemberInformation', 'AdditionalMembershipInformation'], assessment: 'Keep', next: 'These are sections of one page, not competing form libraries.' },
@@ -29,7 +29,6 @@ const families = [
 
 const decisions = {
   SinglePageSections: ['Keep; embedded layout', 'Owns the Single-page checkpoints and the Edit action. Reuses the same application pages, field bindings and save rules as routed intake.'],
-  PageTransitionSkeleton: ['Keep; routed transition', 'Shows the form shell and loading state while the shared routed transition settles. The embedded section frame owns its own checkpoint transition.'],
   StandaloneFormPage: ["Shared; R2 complete", "Pure PageShell/FormShell/PageHeader layout. Resume request/method/code controllers keep independent state, callbacks and security policies."],
 
   InformationAlert: ["Shared; R5 complete", "Generic supplied heading, description and content; ReceiptConfirmation owns receipt rules and text selection."],

@@ -26,7 +26,6 @@ import { expressIntakeRedirect } from '../config/template/express';
 import { getResolvedFormFlow } from "../config/formFlow";
 import { portalDatabaseEnabled } from '../services/portalClient';
 import { acceptsCoverageEntry, coverageEntryRedirect } from './coverageEntryNavigation';
-import { waitForFormPageTransition } from './formPageTransition';
 
 /**
  * Maps each page ID to its React component.
@@ -65,11 +64,6 @@ const embeddedShell = homePage ? pageShellVariant(homePage) : undefined;
 
 const createRouter = import.meta.env.VITE_STANDALONE_HTML ? createHashRouter : createBrowserRouter;
 const basename = import.meta.env.VITE_STANDALONE_HTML ? '/' : import.meta.env.BASE_URL;
-const routePath = (path: string) => path.replace(/\/+$/, '').toLowerCase();
-const applicationFormPaths = new Set(configuredPages
-  .filter(page => page.flow === 'application' && page.type === 'form')
-  .map(page => routePath(`${basename.replace(/\/$/, '')}${getPagePath(page.id)}`)));
-let currentRoutePath: () => string | undefined = () => undefined;
 const validateCoverageEntry = ({ request }: LoaderFunctionArgs) => {
   const destination = coverageEntryRedirect(new URL(request.url).searchParams);
   return destination ? replace(destination) : null;
@@ -90,16 +84,10 @@ export const router = createRouter(
       path: getPagePath(pageId),
       ...(hasFormTransition && { hydrateFallbackElement: <LoadingSpinner fullPage variant="logo" /> }),
       ...((checksCoverageEntry || hasFormTransition) && {
-        loader: async (args: LoaderFunctionArgs) => {
+        loader: (args: LoaderFunctionArgs) => {
           const afterApproval = isExpressTemplate() ? expressIntakeRedirect(pageId) : undefined;
           if (afterApproval) return replace(getPagePath(afterApproval));
-          const redirect = checksCoverageEntry ? validateCoverageEntry(args) : null;
-          if (redirect) return redirect;
-          const currentPath = currentRoutePath();
-          if (hasFormTransition && currentPath && applicationFormPaths.has(currentPath) && currentPath !== routePath(new URL(args.request.url).pathname)) {
-            await waitForFormPageTransition(args.request.signal);
-          }
-          return null;
+          return checksCoverageEntry ? validateCoverageEntry(args) : null;
         },
       }),
       errorElement: <AppShell variant={pageShellVariant({ type: 'error' })}><ErrorPage status="technical-error" /></AppShell>,
@@ -153,4 +141,3 @@ export const router = createRouter(
   ],
   { basename },
 );
-currentRoutePath = () => router.state.initialized ? routePath(router.state.location.pathname) : undefined;

@@ -31,7 +31,7 @@ export default function PrototypeHandoffPage({ pageId, screens = prototypeHandof
   const currentIndex = Math.min(index, screens.length - 1);
   const screen = screens[currentIndex];
   return <FormRoutePage pageId={pageId} hideActions>
-    {({ pageError, navigationPending, showingPageLoader }) => showingPageLoader ? null : <Dialog open fullScreen aria-label={screen.alt} PaperProps={{ 'aria-label': screen.alt, sx: { m: 0, bgcolor: 'background.paper' } }}>
+    {({ pageError, navigationPending }) => <Dialog open fullScreen aria-label={screen.alt} PaperProps={{ 'aria-label': screen.alt, sx: { m: 0, bgcolor: 'background.paper' } }}>
       {(pageError || entryFailed) && <Alert severity="error" sx={{ position: 'sticky', top: 0, zIndex: 1 }}>{pageError || requirementText('resume.error.technical')}</Alert>}
       <Box component="button" type="button" disabled={navigationPending || !entryReady && !entryFailed} aria-busy={navigationPending || !entryReady && !entryFailed} aria-label={requirementText('handoff.continue')} onClick={() => {
         if (entryFailed) { setEntryFailed(false); setAttempt(value => value + 1); return; }

@@ -57,6 +57,8 @@ it("renders the source membership explanation for new members and validates the 
     form.values.membership = "new";
     await act(async () => root.render(<MemoryRouter><Membership /></MemoryRouter>));
     expect(container.textContent).toContain(note); expect(container.textContent).toContain("Additional Membership Information");
+    expect([...container.querySelectorAll(".MuiAlert-standardInfo")].some(alert => alert.textContent === note)).toBe(true);
+    expect([...container.querySelectorAll(".MuiFormHelperText-root")].some(helper => helper.textContent?.includes(note))).toBe(false);
     const label = [...container.querySelectorAll(".SelectionGroup-label")].find(node => node.textContent?.startsWith("By submitting this application"));
     expect(label?.parentElement?.querySelector('input[type="checkbox"]')).not.toBeNull();
     await act(async () => container.querySelector<HTMLButtonElement>('button[type="submit"]')!.click());

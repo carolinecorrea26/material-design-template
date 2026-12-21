@@ -7,7 +7,6 @@ import { ApplicationFormContext } from "./ApplicationFormContext";
 import FieldRenderer from "../components/forms/FieldRenderer";
 import AppBody from "../components/layout/AppBody";
 import type { PageId } from "../types";
-import { FORM_PAGE_TRANSITION_MS, waitForFormPageTransition } from "./formPageTransition";
 
 const session = vi.hoisted(() => ({ reviewSubmitted: false, advisorApplicantFlow: false, markReviewSubmitted: vi.fn() }));
 vi.mock("./ApplicationSessionContext", () => ({ useApplicationSession: () => session }));
@@ -65,25 +64,48 @@ it("holds the completed page until the intermediate-step callback continues", as
   expect(container.querySelector("[data-location]")?.textContent).toBe("/eligibility");
 });
 
-it("shows shared placeholders while the current page saves before navigation", async () => {
+it("keeps the current page and shows the Next indicator while saving before navigation", async () => {
   let finish: (value: null) => void = () => {};
   save.mockReturnValueOnce(new Promise(resolve => { finish = resolve; }));
   await render();
   await submit();
-  const status = container.querySelector('[role="status"][aria-label="Loading page"]');
-  expect(status?.querySelectorAll('.MuiSkeleton-root')).toHaveLength(3);
-  expect(status?.querySelector('img')).toBeNull();
-  await act(async () => finish(null));
+  expect(container.querySelector('[aria-label="Loading page"]')).toBeNull();
   expect(container.querySelector('.MuiSkeleton-root')).toBeNull();
+  const form = container.querySelector('form')!;
+  expect(form.closest('[inert]')).not.toBeNull();
+  expect(form.closest('[style*="hidden"]')).toBeNull();
+  const next = container.querySelector<HTMLButtonElement>('button[form]');
+  expect(next?.disabled).toBe(true);
+  expect(next?.querySelector('[role="progressbar"]')).not.toBeNull();
+  await act(async () => finish(null));
   expect(container.querySelector('[data-location]')?.textContent).toBe('/eligibility');
 });
 
-it.each(["next", "back"] as const)("holds the skeleton for a fast %s route transition", async direction => {
+it("re-enables Next when saving fails", async () => {
+  save.mockRejectedValueOnce(new Error("offline"));
+  await render();
+  await submit();
+  const next = container.querySelector<HTMLButtonElement>('button[form]');
+  expect(next?.disabled).toBe(false);
+  expect(next?.querySelector('[role="progressbar"]')).toBeNull();
+  expect(container.querySelector('form')?.closest('[inert]')).toBeNull();
+  expect(container.querySelector('[data-location]')?.textContent).toBe('/');
+});
+
+/** A destination whose route load finishes only when the test releases it. */
+function slowDestination() {
+  let ready!: () => void;
+  const loaded = new Promise<null>(resolve => { ready = () => resolve(null); });
+  return { loader: () => loaded, ready: () => ready() };
+}
+
+it.each(["next", "back"] as const)("keeps the current form until a slow %s destination is ready", async direction => {
   const current = direction === "next" ? "/membership" : "/payment";
   const destination = direction === "next" ? "/eligibility" : "/review";
+  const slow = slowDestination();
   const router = createMemoryRouter([
     { path: current, element: <FormRoutePage pageId={direction === "next" ? "membership" : "payment"}>Current form</FormRoutePage> },
-    { path: destination, loader: ({ request }) => waitForFormPageTransition(request.signal), element: <h1>Next form</h1> },
+    { path: destination, loader: slow.loader, element: <h1>Next form</h1> },
   ], { initialEntries: [current] });
   await act(async () => root.render(
     <ApplicationFormContext.Provider value={{ values: {}, setPageValues: setValues, resetValues: () => {}, saveApplication: save }}>
@@ -93,32 +115,27 @@ it.each(["next", "back"] as const)("holds the skeleton for a fast %s route trans
   if (direction === "next") await submit();
   else await act(async () => container.querySelector<HTMLButtonElement>('[aria-label="Go back"]')!.click());
 
-  const skeleton = () => container.querySelector('[role="status"][aria-label="Loading page"]');
-  expect(skeleton()).not.toBeNull();
+  expect(container.querySelector('[aria-label="Loading page"]')).toBeNull();
+  expect(container.textContent).toContain("Current form");
   expect(container.querySelector('form')?.closest('[inert]')).not.toBeNull();
   const nextButton = container.querySelector<HTMLButtonElement>('button[form]');
-  if (direction === "next") {
-    expect(nextButton?.disabled).toBe(true);
-    expect(nextButton?.closest('[inert]')).toBeNull();
-    expect(nextButton?.querySelector('[role="progressbar"]')).not.toBeNull();
-  } else {
-    expect(nextButton).toBeNull();
-  }
+  expect(nextButton?.disabled).toBe(true);
+  expect(nextButton?.closest('[inert]')).toBeNull();
+  expect(Boolean(nextButton?.querySelector('[role="progressbar"]'))).toBe(direction === "next");
   expect(router.state.location.pathname).toBe(current);
-  await act(async () => vi.advanceTimersByTimeAsync(FORM_PAGE_TRANSITION_MS - 1));
-  expect(skeleton()).not.toBeNull();
-  await act(async () => vi.advanceTimersByTimeAsync(1));
+  await act(async () => slow.ready());
   expect(container.querySelector('h1')?.textContent).toBe('Next form');
-  expect(skeleton()).toBeNull();
+  expect(container.textContent).not.toContain("Current form");
   router.dispose();
 });
 
 it("keeps one loading state across the save and route load", async () => {
   let finishSave!: (value: null) => void;
   save.mockReturnValueOnce(new Promise(resolve => { finishSave = resolve; }));
+  const slow = slowDestination();
   const router = createMemoryRouter([
     { path: "/membership", element: <FormRoutePage pageId="membership">Membership fields</FormRoutePage> },
-    { path: "/eligibility", loader: ({ request }) => waitForFormPageTransition(request.signal), element: <h1>Eligibility fields</h1> },
+    { path: "/eligibility", loader: slow.loader, element: <h1>Eligibility fields</h1> },
   ], { initialEntries: ["/membership"] });
   await act(async () => root.render(
     <ApplicationFormContext.Provider value={{ values: {}, setPageValues: setValues, resetValues: () => {}, saveApplication: save }}>
@@ -127,41 +144,41 @@ it("keeps one loading state across the save and route load", async () => {
   ));
   await submit();
 
-  const status = container.querySelector('[role="status"][aria-label="Loading page"]');
   const next = container.querySelector<HTMLButtonElement>('button[form]');
-  expect(status).not.toBeNull();
   expect(next?.querySelector('[role="progressbar"]')).not.toBeNull();
   expect(router.state.navigation.state).toBe("idle");
 
   await act(async () => finishSave(null));
   expect(router.state.navigation.state).toBe("loading");
-  expect(container.querySelector('[role="status"][aria-label="Loading page"]')).toBe(status);
   expect(container.querySelector('button[form]')).toBe(next);
   expect(next?.disabled).toBe(true);
   expect(next?.querySelector('[role="progressbar"]')).not.toBeNull();
+  expect(container.textContent).toContain("Membership fields");
   expect(container.querySelector('form')?.closest('[inert]')).not.toBeNull();
   expect(container.textContent).not.toContain("Eligibility fields");
 
-  await act(async () => vi.advanceTimersByTimeAsync(FORM_PAGE_TRANSITION_MS));
+  await act(async () => slow.ready());
   expect(container.textContent).toContain("Eligibility fields");
-  expect(status?.isConnected).toBe(false);
+  expect(next?.isConnected).toBe(false);
   router.dispose();
 });
 
-it("holds the tall page through browser Back and resizes only when the short page commits", async () => {
+it("keeps the tall page through browser Back and resizes only when the short page commits", async () => {
   const originalPath = window.location.href;
   window.history.replaceState(null, "", "/membership");
+  const slow = slowDestination();
+  let firstLoad = true;
   const router = createBrowserRouter([{
     element: <AppBody animateFormTransition><Location /><Outlet /></AppBody>,
     children: [
-      { path: "/membership", loader: ({ request }) => waitForFormPageTransition(request.signal), element: <FormRoutePage pageId="membership">Short form</FormRoutePage> },
+      { path: "/membership", loader: () => firstLoad ? null : slow.loader(), element: <FormRoutePage pageId="membership">Short form</FormRoutePage> },
       { path: "/eligibility", element: <FormRoutePage pageId="eligibility">Tall form</FormRoutePage> },
     ],
   }]);
   try {
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(FORM_PAGE_TRANSITION_MS);
       await router.navigate("/eligibility");
+      firstLoad = false;
       root.render(<ApplicationFormContext.Provider value={{ values: {}, setPageValues: setValues, resetValues: () => {} }}>
         <RouterProvider router={router} useTransitions />
       </ApplicationFormContext.Provider>);
@@ -184,16 +201,16 @@ it("holds the tall page through browser Back and resizes only when the short pag
     });
 
     expect(main.querySelector("[data-location]")?.textContent).toBe("/eligibility");
-    expect(main.querySelector('[aria-label="Loading page"]')).not.toBeNull();
+    expect(main.querySelector('[aria-label="Loading page"]')).toBeNull();
+    expect(main.querySelector("#eligibility-form")?.closest("[inert]")).not.toBeNull();
     expect(main.querySelector("#membership-form")).toBeNull();
-    expect(scrolledWith.mock.calls).toEqual([["eligibility-form", true]]);
+    expect(scrolledWith).not.toHaveBeenCalled();
     expect(animate).not.toHaveBeenCalled();
 
-    await act(async () => vi.advanceTimersByTimeAsync(FORM_PAGE_TRANSITION_MS));
+    await act(async () => slow.ready());
     expect(main.querySelector("#eligibility-form")).toBeNull();
-    expect(main.querySelector('[aria-label="Loading page"]')).toBeNull();
     expect(main.querySelector("#membership-form")).not.toBeNull();
-    expect(scrolledWith.mock.calls).toEqual([["eligibility-form", true], ["membership-form", false]]);
+    expect(scrolledWith.mock.calls).toEqual([["membership-form", false]]);
     expect(animate).toHaveBeenCalledWith(
       [expect.objectContaining({ height: "1800px" }), expect.objectContaining({ height: "620px" })],
       expect.objectContaining({ duration: 220 }),

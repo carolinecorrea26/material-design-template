@@ -1,5 +1,5 @@
 {
-  "componentCount": 111,
+  "componentCount": 110,
   "reviewType": "source-and-composition",
   "rows": [
     {
@@ -1006,7 +1006,6 @@
         "component-page-header",
         "component-page-nav",
         "component-page-shell",
-        "component-page-transition-skeleton",
         "component-progress-saved-snackbar",
         "component-progress-step"
       ],
@@ -1059,7 +1058,7 @@
         "src/pages/Review.tsx"
       ],
       "sourcePlacements": 17,
-      "sourceHash": "382f6bfc1c5a3fa13c9881d81d65a509d7e9ece1f62fe6620153bd51f69a0a78"
+      "sourceHash": "a101a4a5b9bf4aaebae1b5aca3287579cf001a71970c296f42860edcc5224737"
     },
     {
       "key": "component-form-shell",
@@ -1239,7 +1238,7 @@
         "src/app/SinglePageApplication.tsx"
       ],
       "sourcePlacements": 1,
-      "sourceHash": "dca0e9df1e73fb32c1b65e561a86ac0eecec590308bfdc360935fa6343d5b8ad"
+      "sourceHash": "ef77de0f3179b575673cc3aed7fb177012d50b9298942c15765abd32a5e94227"
     },
     {
       "key": "component-standalone-form-page",
@@ -2819,25 +2818,6 @@
       "sourceHash": "46577ebf2244a52aebbc03d44e7ce5699034117e5a518fda9de99bb700b18a65"
     },
     {
-      "key": "component-page-transition-skeleton",
-      "name": "PageTransitionSkeleton",
-      "section": "Components / Feedback and overlays / Loading and processing",
-      "role": "shared-piece",
-      "contains": [],
-      "parts": [],
-      "source": "src/components/feedback/PageTransitionSkeleton.tsx",
-      "storyId": "feedback-pagetransitionskeleton--default",
-      "purpose": "Replaces the outgoing form with accessible placeholders during a save or while an application page or section loads in either direction.",
-      "family": "Transitions",
-      "assessment": "Keep; routed transition",
-      "next": "Shows the form shell and loading state while the shared routed transition settles. The embedded section frame owns its own checkpoint transition.",
-      "sourceConsumers": [
-        "src/app/RoutePage.tsx"
-      ],
-      "sourcePlacements": 17,
-      "sourceHash": "91ed3b61ada0d0bb569703b2f61f91b748836beea1e7ccbd3ef009def2511557"
-    },
-    {
       "key": "component-prototype-handoff-page",
       "name": "PrototypeHandoffPage",
       "section": "Components / Feedback and overlays",
@@ -2876,7 +2856,7 @@
         "src/pages/HealthQd.tsx"
       ],
       "sourcePlacements": 2,
-      "sourceHash": "48b00c9f91a997d59b3da564976cd490ddfd7fdca4fa213c7b15c8fd82c2c8d4"
+      "sourceHash": "b2c30a273d47e04547ebb570c985b2b2b7675e1b6c0ee64cc35669884afb411e"
     }
   ]
 }

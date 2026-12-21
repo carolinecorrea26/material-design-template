@@ -44,7 +44,7 @@ export const Transitioning: Story = {
     docs: {
       description: {
         story:
-          "Shows a spinner in place of the label and disables the button. The accessible name switches to `\"{label} — submitting\"` (via `aria-label`) so assistive tech still announces what's happening instead of losing the button's name entirely.",
+          "Used while the page saves or the next page loads. Disables the button and shows the inline circular indicator in place of the label at the same size and brand styling. The accessible name switches to `\"{label} — submitting\"` (via `aria-label`) so assistive tech still announces what's happening instead of losing the button's name entirely.",
       },
     },
   },

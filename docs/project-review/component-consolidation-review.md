@@ -1,6 +1,6 @@
 # Component representation and consolidation review
 
-Reviewed 111 canonical component records from public/catalog/components/components.json against their source modules and generated production placement references. Every component has an explicit family and review decision. This is a source review; source paths include conditional variants and do not prove that every variant has been visually reviewed or mounted. Review source hashes and regenerate with npm run components:review after changes.
+Reviewed 110 canonical component records from public/catalog/components/components.json against their source modules and generated production placement references. Every component has an explicit family and review decision. This is a source review; source paths include conditional variants and do not prove that every variant has been visually reviewed or mounted. Review source hashes and regenerate with npm run components:review after changes.
 
 Current implementation findings and scope are recorded in [the component-reuse audit](component-reuse-audit.md). A Keep decision preserves a meaningful boundary; it does not certify a complete state, policy or integration review.
 
@@ -12,7 +12,7 @@ Application frame → page sections → shared pieces describes primary ownershi
 | --- | --- |
 | Application frame | 16 |
 | Page sections | 20 |
-| Shared pieces | 75 |
+| Shared pieces | 74 |
 
 | Component | Role | Contains components | Internal parts |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Application frame → page sections → shared pieces describes primary ownershi
 | PhoneField | Shared pieces | — | — |
 | RadioSelectionGroup | Shared pieces | SelectionGroup | — |
 | SelectionGroup | Shared pieces | — | — |
-| FormRoutePage | Application frame | FormShell, PageAlert, PageHeader, PageNav, PageShell, PageTransitionSkeleton, ProgressSavedSnackbar, ProgressStep | Surface header (slot): Optional full-width header within FormShell, above the padded form body. Advisor login supplies its themed title banner.<br>Form (native-element): Owns form state, validation and submit handling; FormShell supplies the visual surface.<br>Page content (slot): The page supplies its sections and shared pieces. This slot is not a fixed list of sections.<br>Contextual help (slot): The page supplies help chips and their content; PageHeader places the help below the heading. |
+| FormRoutePage | Application frame | FormShell, PageAlert, PageHeader, PageNav, PageShell, ProgressSavedSnackbar, ProgressStep | Surface header (slot): Optional full-width header within FormShell, above the padded form body. Advisor login supplies its themed title banner.<br>Form (native-element): Owns form state, validation and submit handling; FormShell supplies the visual surface.<br>Page content (slot): The page supplies its sections and shared pieces. This slot is not a fixed list of sections.<br>Contextual help (slot): The page supplies help chips and their content; PageHeader places the help below the heading. |
 | FormShell | Application frame | — | — |
 | PageHeader | Application frame | PageTitle | — |
 | PageNav | Application frame | Button | Next button (action): Submits the associated form with shared disabled and transition states. |
@@ -125,7 +125,6 @@ Application frame → page sections → shared pieces describes primary ownershi
 | ClientHelpBanner | Application frame | Button | — |
 | OfflineBanner | Application frame | — | — |
 | LoadingSpinner | Shared pieces | — | — |
-| PageTransitionSkeleton | Shared pieces | — | — |
 | PrototypeHandoffPage | Shared pieces | FormRoutePage | Prototype screens (slot): Validated global defaults or effective-Site image assignments, with accessible alternative text and optional placeholder content.<br>Continue (action): Intermediate clicks advance the supplied sequence. The final click submits the shared form; pending navigation disables repeat activation.<br>Full-screen surface (native-element): Intentional full-screen image viewport, distinct from compact AppModal workflows. It retains save errors and image-load fallback. |
 
 ## Findings
@@ -259,7 +258,6 @@ Consumers counts distinct production source compositions, not rendered instances
 | [ClientHelpBanner](../../src/components/layout/ClientHelpBanner.tsx) | Site chrome | 1 | Shared; R3 complete | Scheduling composes AppModal with supplied iframe content; sales/help contact behavior remains independent. |
 | [OfflineBanner](../../src/components/feedback/OfflineBanner.tsx) | Site chrome | 1 | Keep distinct | AppShell owns the full-width connection bar above the header. Initial browser connectivity, online/offline events and reported OFFLINE incidents control visibility; no support reference or navigation actions. |
 | [LoadingSpinner](../../src/components/feedback/LoadingSpinner.tsx) | Transitions | 1 | Shared | Uses the insurer logo during page, form and workspace loading. Compact spinners remain available for inline progress. |
-| [PageTransitionSkeleton](../../src/components/feedback/PageTransitionSkeleton.tsx) | Transitions | 1 | Keep; routed transition | Shows the form shell and loading state while the shared routed transition settles. The embedded section frame owns its own checkpoint transition. |
 | [PrototypeHandoffPage](../../src/components/feedback/PrototypeHandoffPage.tsx) | Transitions | 2 | Keep | Use the shared loading indicator for pending page and workspace operations. |
 
 ## Next review sequence

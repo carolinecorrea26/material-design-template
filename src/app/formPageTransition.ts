@@ -1,8 +1,6 @@
 import { useContext, useLayoutEffect, useRef } from "react";
 import { useLocation, UNSAFE_DataRouterStateContext } from "react-router-dom";
 
-export const FORM_PAGE_TRANSITION_MS = 400;
-
 export function usePendingFormLocation() {
   const { pathname } = useLocation();
   const state = useContext(UNSAFE_DataRouterStateContext);
@@ -11,7 +9,7 @@ export function usePendingFormLocation() {
   return pending && pending.pathname !== committedPath ? pending : undefined;
 }
 
-/** Ease the resize of the persistent form container when a loaded page replaces the skeleton. */
+/** Ease the resize of the persistent form container when the destination replaces the outgoing page. */
 export function useFormPageHeight(page: string, pending: boolean, enabled = true) {
   const ref = useRef<HTMLDivElement>(null);
   const outgoing = useRef<{ page: string; height: number } | null>(null);
@@ -42,21 +40,4 @@ export function useFormPageHeight(page: string, pending: boolean, enabled = true
 
   useLayoutEffect(() => () => animation.current?.cancel(), []);
   return ref;
-}
-
-/** Keep the shared skeleton visible on fast route changes, and release superseded loads. */
-export function waitForFormPageTransition(signal: AbortSignal) {
-  return new Promise<void>(resolve => {
-    if (signal.aborted) {
-      resolve();
-      return;
-    }
-    const finish = () => {
-      window.clearTimeout(timer);
-      signal.removeEventListener("abort", finish);
-      resolve();
-    };
-    const timer = window.setTimeout(finish, FORM_PAGE_TRANSITION_MS);
-    signal.addEventListener("abort", finish, { once: true });
-  });
 }

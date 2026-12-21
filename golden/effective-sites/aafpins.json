@@ -6343,7 +6343,6 @@
           },
           "waepa-attestation": {
             "displayName": "Waepa attestation",
-            "helperText": "Applying for coverage will make you a WAEPA member. Please provide the following information to complete your membership.",
             "id": "waepa-attestation",
             "inputType": "dropdown",
             "label": "I hereby attest that I am a U.S. citizen and meet one of the following qualifications:",
@@ -14524,7 +14523,6 @@
           "component-page-header",
           "component-page-nav",
           "component-page-shell",
-          "component-page-transition-skeleton",
           "component-progress-saved-snackbar",
           "component-progress-step"
         ],
@@ -16392,28 +16390,6 @@
     },
     {
       "definition": {
-        "contains": [],
-        "description": "Replaces the outgoing form with accessible placeholders during a save or while an application page or section loads in either direction.",
-        "displayName": "Page transition",
-        "examples": [],
-        "name": "PageTransitionSkeleton",
-        "parts": [],
-        "role": "shared-piece",
-        "section": "Components / Feedback and overlays / Loading and processing",
-        "source": "src/components/feedback/PageTransitionSkeleton.tsx",
-        "storyId": "feedback-pagetransitionskeleton--default",
-        "storybookPath": "?path=/story/feedback-pagetransitionskeleton--default",
-        "usages": []
-      },
-      "displayId": 234608256183496,
-      "id": "component-page-transition-skeleton",
-      "key": "component-page-transition-skeleton",
-      "position": 76,
-      "providedBy": null,
-      "sourceReference": "src/components/feedback/PageTransitionSkeleton.tsx"
-    },
-    {
-      "definition": {
         "contains": [
           "component-app-snackbar"
         ],
@@ -16432,7 +16408,7 @@
       "displayId": 265009249736998,
       "id": "component-progress-saved-snackbar",
       "key": "component-progress-saved-snackbar",
-      "position": 77,
+      "position": 76,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ProgressSavedSnackbar.tsx"
     },
@@ -16454,7 +16430,7 @@
       "displayId": 72762340614535,
       "id": "component-conditional-group",
       "key": "component-conditional-group",
-      "position": 78,
+      "position": 77,
       "providedBy": null,
       "sourceReference": "src/components/forms/ConditionalGroup.tsx"
     },
@@ -16478,7 +16454,7 @@
       "displayId": 257327809594965,
       "id": "component-dynamic-list-item",
       "key": "component-dynamic-list-item",
-      "position": 79,
+      "position": 78,
       "providedBy": null,
       "sourceReference": "src/components/forms/DynamicListItem.tsx"
     },
@@ -16505,7 +16481,7 @@
       "displayId": 81534912325279,
       "id": "component-field-renderer",
       "key": "component-field-renderer",
-      "position": 80,
+      "position": 79,
       "providedBy": null,
       "sourceReference": "src/components/forms/FieldRenderer.tsx"
     },
@@ -16529,7 +16505,7 @@
       "displayId": 174155028818487,
       "id": "component-radio-selection-group",
       "key": "component-radio-selection-group",
-      "position": 81,
+      "position": 80,
       "providedBy": null,
       "sourceReference": "src/components/forms/RadioSelectionGroup.tsx"
     },
@@ -16551,7 +16527,7 @@
       "displayId": 22346990775817,
       "id": "component-selection-group",
       "key": "component-selection-group",
-      "position": 82,
+      "position": 81,
       "providedBy": null,
       "sourceReference": "src/components/forms/SelectionGroup.tsx"
     },
@@ -16575,7 +16551,7 @@
       "displayId": 22636187977518,
       "id": "component-application-preview",
       "key": "component-application-preview",
-      "position": 83,
+      "position": 82,
       "providedBy": null,
       "sourceReference": "src/components/home/ApplicationPreview.tsx"
     },
@@ -16597,7 +16573,7 @@
       "displayId": 36688433949233,
       "id": "component-applicant-section-divider",
       "key": "component-applicant-section-divider",
-      "position": 84,
+      "position": 83,
       "providedBy": null,
       "sourceReference": "src/components/layout/ApplicantSectionDivider.tsx"
     },
@@ -16621,7 +16597,7 @@
       "displayId": 14174639299828,
       "id": "component-category-card",
       "key": "component-category-card",
-      "position": 85,
+      "position": 84,
       "providedBy": null,
       "sourceReference": "src/components/layout/CategoryCard.tsx"
     },
@@ -16643,7 +16619,7 @@
       "displayId": 54109515873287,
       "id": "component-category-header",
       "key": "component-category-header",
-      "position": 86,
+      "position": 85,
       "providedBy": null,
       "sourceReference": "src/components/layout/CategoryHeader.tsx"
     },
@@ -16665,7 +16641,7 @@
       "displayId": 147632514038504,
       "id": "component-field-grid",
       "key": "component-field-grid",
-      "position": 87,
+      "position": 86,
       "providedBy": null,
       "sourceReference": "src/components/layout/FieldGrid.tsx"
     },
@@ -16687,7 +16663,7 @@
       "displayId": 276554757923264,
       "id": "component-mobile-preview-frame",
       "key": "component-mobile-preview-frame",
-      "position": 88,
+      "position": 87,
       "providedBy": null,
       "sourceReference": "src/components/layout/MobilePreviewFrame.tsx"
     },
@@ -16725,7 +16701,7 @@
       "displayId": 165946055643319,
       "id": "component-product-card",
       "key": "component-product-card",
-      "position": 89,
+      "position": 88,
       "providedBy": null,
       "sourceReference": "src/components/layout/ProductCard.tsx"
     },
@@ -16754,7 +16730,7 @@
       "displayId": 274818826791042,
       "id": "component-section-divider",
       "key": "component-section-divider",
-      "position": 90,
+      "position": 89,
       "providedBy": null,
       "sourceReference": "src/components/layout/SectionDivider.tsx"
     },
@@ -16778,7 +16754,7 @@
       "displayId": 69774179816092,
       "id": "component-app-drawer",
       "key": "component-app-drawer",
-      "position": 91,
+      "position": 90,
       "providedBy": null,
       "sourceReference": "src/components/layout/AppDrawer.tsx"
     },
@@ -16821,7 +16797,7 @@
       "displayId": 140152494254474,
       "id": "component-app-modal",
       "key": "component-app-modal",
-      "position": 92,
+      "position": 91,
       "providedBy": null,
       "sourceReference": "src/components/layout/AppModal.tsx"
     },
@@ -16845,7 +16821,7 @@
       "displayId": 16560898014136,
       "id": "component-cookie-dialog",
       "key": "component-cookie-dialog",
-      "position": 93,
+      "position": 92,
       "providedBy": null,
       "sourceReference": "src/components/layout/CookieDialog.tsx"
     },
@@ -16877,7 +16853,7 @@
       "displayId": 7086285589645,
       "id": "component-send-application-dialog",
       "key": "component-send-application-dialog",
-      "position": 94,
+      "position": 93,
       "providedBy": null,
       "sourceReference": "src/components/layout/SendApplicationDialog.tsx"
     },
@@ -16901,7 +16877,7 @@
       "displayId": 65872322319952,
       "id": "component-controlled-field-renderer",
       "key": "component-controlled-field-renderer",
-      "position": 95,
+      "position": 94,
       "providedBy": null,
       "sourceReference": "src/components/forms/ControlledFieldRenderer.tsx"
     },
@@ -16926,7 +16902,7 @@
       "displayId": 254206907265611,
       "id": "component-application-recovery-actions",
       "key": "component-application-recovery-actions",
-      "position": 96,
+      "position": 95,
       "providedBy": null,
       "sourceReference": "src/components/feedback/ApplicationRecoveryActions.tsx"
     },
@@ -16950,7 +16926,7 @@
       "displayId": 133404832193640,
       "id": "component-session-expiry-alert",
       "key": "component-session-expiry-alert",
-      "position": 97,
+      "position": 96,
       "providedBy": null,
       "sourceReference": "src/components/feedback/SessionExpiryAlert.tsx"
     },
@@ -16974,7 +16950,7 @@
       "displayId": 232359696677970,
       "id": "component-site-support",
       "key": "component-site-support",
-      "position": 98,
+      "position": 97,
       "providedBy": null,
       "sourceReference": "src/components/layout/SiteSupport.tsx"
     },
@@ -16999,7 +16975,7 @@
       "displayId": 263465544157711,
       "id": "component-reference-rate-table-link",
       "key": "component-reference-rate-table-link",
-      "position": 99,
+      "position": 98,
       "providedBy": null,
       "sourceReference": "src/components/coverage/ReferenceRateTableLink.tsx"
     },
@@ -17024,7 +17000,7 @@
       "displayId": 43577109598393,
       "id": "component-address-fields",
       "key": "component-address-fields",
-      "position": 100,
+      "position": 99,
       "providedBy": null,
       "sourceReference": "src/components/forms/AddressFields.tsx"
     },
@@ -17048,7 +17024,7 @@
       "displayId": 45570726306608,
       "id": "component-application-review-drawer-content",
       "key": "component-application-review-drawer-content",
-      "position": 101,
+      "position": 100,
       "providedBy": null,
       "sourceReference": "src/components/content/ApplicationReviewDrawerContent.tsx"
     },
@@ -17070,7 +17046,7 @@
       "displayId": 128975612629696,
       "id": "component-phone-field",
       "key": "component-phone-field",
-      "position": 102,
+      "position": 101,
       "providedBy": null,
       "sourceReference": "src/components/forms/PhoneField.tsx"
     },
@@ -17096,7 +17072,7 @@
       "displayId": 189269981480948,
       "id": "component-profile-personal-information",
       "key": "component-profile-personal-information",
-      "position": 103,
+      "position": 102,
       "providedBy": null,
       "sourceReference": "src/components/profile/ProfilePersonalInformation.tsx"
     },
@@ -17133,7 +17109,7 @@
       "displayId": 50451237895049,
       "id": "component-legal-review-section",
       "key": "component-legal-review-section",
-      "position": 104,
+      "position": 103,
       "providedBy": null,
       "sourceReference": "src/components/content/LegalReviewSection.tsx"
     },
@@ -17155,7 +17131,7 @@
       "displayId": 232510330536339,
       "id": "component-review-statement",
       "key": "component-review-statement",
-      "position": 105,
+      "position": 104,
       "providedBy": null,
       "sourceReference": "src/components/forms/ReviewStatement.tsx"
     },
@@ -17200,7 +17176,7 @@
       "displayId": 105538893014620,
       "id": "component-health-question",
       "key": "component-health-question",
-      "position": 106,
+      "position": 105,
       "providedBy": null,
       "sourceReference": "src/components/forms/HealthQuestion.tsx"
     },
@@ -17232,7 +17208,7 @@
       "displayId": 231632626208790,
       "id": "component-shared-payment-controls",
       "key": "component-shared-payment-controls",
-      "position": 107,
+      "position": 106,
       "providedBy": null,
       "sourceReference": "src/components/forms/SharedPaymentControls.tsx"
     },
@@ -17257,7 +17233,7 @@
       "displayId": 51252550946339,
       "id": "component-receipt-coverage-decision",
       "key": "component-receipt-coverage-decision",
-      "position": 108,
+      "position": 107,
       "providedBy": null,
       "sourceReference": "src/components/receipt/ReceiptCoverageDecision.tsx"
     },
@@ -17283,7 +17259,7 @@
       "displayId": 82583574790895,
       "id": "component-link",
       "key": "component-link",
-      "position": 109,
+      "position": 108,
       "providedBy": null,
       "sourceReference": "@mui/material/Link"
     },
@@ -17312,7 +17288,7 @@
       "displayId": 190676956567188,
       "id": "component-information-alert",
       "key": "component-information-alert",
-      "position": 110,
+      "position": 109,
       "providedBy": null,
       "sourceReference": "src/components/feedback/InformationAlert.tsx"
     }
@@ -18376,6 +18352,7 @@
         "how-applying-works": "How does applying work?"
       },
       "loading": "Loading your membership application...",
+      "new-member-note": "Applying for coverage will make you a {{associationName}} member. Please provide the following information to complete your membership.",
       "not-member": {
         "body": "You can apply for membership with your association to become eligible for coverage. Contact {{clientName}} or visit your association's website to learn about membership options and how to join.",
         "heading": "Not yet a member?",
@@ -32631,7 +32608,6 @@
     },
     {
       "displayName": "Waepa attestation",
-      "helperText": "Applying for coverage will make you a WAEPA member. Please provide the following information to complete your membership.",
       "id": "waepa-attestation",
       "inputType": "dropdown",
       "label": "I hereby attest that I am a U.S. citizen and meet one of the following qualifications:",
@@ -40806,7 +40782,13 @@
                     ],
                     "fields": [
                       "waepa-attestation"
-                    ]
+                    ],
+                    "notice": {
+                      "content": {
+                        "new": "membership.new-member-note"
+                      },
+                      "field": "membership"
+                    }
                   },
                   {
                     "fields": [
@@ -41506,7 +41488,13 @@
                   ],
                   "fields": [
                     "waepa-attestation"
-                  ]
+                  ],
+                  "notice": {
+                    "content": {
+                      "new": "membership.new-member-note"
+                    },
+                    "field": "membership"
+                  }
                 },
                 {
                   "fields": [
@@ -49469,7 +49457,6 @@
           },
           "waepa-attestation": {
             "displayName": "Waepa attestation",
-            "helperText": "Applying for coverage will make you a WAEPA member. Please provide the following information to complete your membership.",
             "id": "waepa-attestation",
             "inputType": "dropdown",
             "label": "I hereby attest that I am a U.S. citizen and meet one of the following qualifications:",
@@ -76422,6 +76409,26 @@
           "value": "Loading your membership application..."
         },
         {
+          "key": "membership.new-member-note",
+          "provenance": [
+            {
+              "displayId": 191015271007999,
+              "key": "requirements.global.membership.new-member-note",
+              "providedBy": null,
+              "sourceReference": "requirements/parked/membership.json",
+              "table": "contentValues"
+            },
+            {
+              "displayId": 143980499848878,
+              "key": "requirements.aafpins.membership.new-member-note",
+              "providedBy": null,
+              "sourceReference": "requirements/parked/membership.json",
+              "table": "contentValues"
+            }
+          ],
+          "value": "Applying for coverage will make you a {{associationName}} member. Please provide the following information to complete your membership."
+        },
+        {
           "key": "membership.not-member.body",
           "provenance": [
             {
@@ -93836,7 +93843,13 @@
                         ],
                         "fields": [
                           "waepa-attestation"
-                        ]
+                        ],
+                        "notice": {
+                          "content": {
+                            "new": "membership.new-member-note"
+                          },
+                          "field": "membership"
+                        }
                       },
                       {
                         "fields": [
@@ -94508,7 +94521,6 @@
             {
               "definition": {
                 "displayName": "Waepa attestation",
-                "helperText": "Applying for coverage will make you a WAEPA member. Please provide the following information to complete your membership.",
                 "id": "waepa-attestation",
                 "inputType": "dropdown",
                 "label": "I hereby attest that I am a U.S. citizen and meet one of the following qualifications:",
@@ -97780,7 +97792,6 @@
                     ],
                     "value": {
                       "displayName": "Waepa attestation",
-                      "helperText": "Applying for coverage will make you a WAEPA member. Please provide the following information to complete your membership.",
                       "id": "waepa-attestation",
                       "inputType": "dropdown",
                       "label": "I hereby attest that I am a U.S. citizen and meet one of the following qualifications:",

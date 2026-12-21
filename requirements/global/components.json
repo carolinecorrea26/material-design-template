@@ -178,7 +178,6 @@
         "PageHeader",
         "PageNav",
         "PageShell",
-        "PageTransitionSkeleton",
         "ProgressSavedSnackbar",
         "ProgressStep"
       ],
@@ -1376,18 +1375,6 @@
             "storyId": "feedback-loadingspinner--coverage"
           }
         ]
-      },
-      "contains": []
-    },
-    {
-      "name": "PageTransitionSkeleton",
-      "description": "Replaces the outgoing form with accessible placeholders during a save or while an application page or section loads in either direction.",
-      "displayName": "Page transition",
-      "registration": {
-        "source": "src/components/feedback/PageTransitionSkeleton.tsx",
-        "role": "shared-piece",
-        "section": "Components / Feedback and overlays / Loading and processing",
-        "storyId": "feedback-pagetransitionskeleton--default"
       },
       "contains": []
     },

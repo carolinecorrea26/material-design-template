@@ -814,6 +814,11 @@
       "id": "CHG-163",
       "description": "Improve Admin Center wayfinding without adding Library filters. Library tabs keep the template and state scope under the same rules as other Library links, and a removable chip shows the active scope. Breadcrumbs show the Library area and the record a link narrowed it to. A notice explains tables hidden because the Future scope leaves them empty. The Admin Center home is reachable from /admin-center and the header, lists Library areas for the global template or a chosen Site, and shows operational sections only when their workspaces open in the build.",
       "reason": "User approved the Admin Center quick wins on December 18, 2026. This supersedes clearing the template and state scope when switching Library tabs. Site remains the Library's sole filter (CHG-161, CHG-162)."
+    },
+    {
+      "id": "CHG-164",
+      "description": "Remove the skeleton between application form pages and sections. The current form stays visible until the destination is ready, while Next or submit is disabled and shows its inline circular indicator at the same size and styling. The button re-enables if saving or navigation fails. The New York Life logo loader and startup messages remain for the initial application load. Show WAEPA's new-member membership explanation as an info alert above the qualification instead of helper text.",
+      "reason": "User requested both changes on December 21, 2026. The form transition supersedes the shared skeleton in CHG-153."
     }
   ]
 }

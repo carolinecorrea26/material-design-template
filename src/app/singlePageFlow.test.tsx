@@ -11,7 +11,6 @@ import { ApplicationFormContext, type ApplicationFormValues } from "./Applicatio
 import { ApplicationSessionProvider } from "./ApplicationSessionContext";
 import { useSinglePageFlow } from "./SinglePageFlowContext";
 import { sendAutosaveMockEmail } from "../utils/mockEmail";
-import { FORM_PAGE_TRANSITION_MS } from "./formPageTransition";
 
 vi.mock("../config/clientFields/getClientPageFields", () => ({ getClientPageFields: (id: string) =>
   (id === "membership" ? ["membership", "first-name", "email", "phone"] : id === "eligibility" ? ["birth-date", "state-province"] : ["answer"])
@@ -43,7 +42,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-async function mountFlow() {
+async function mountFlow(saveApplication?: () => Promise<null>) {
   function LocationProbe() { return <output data-location>{useLocation().pathname}</output>; }
   function JumpAhead() {
     const flow = useSinglePageFlow();
@@ -51,7 +50,7 @@ async function mountFlow() {
   }
   function Harness() {
     const [values, setValues] = useState<ApplicationFormValues>({ membership: "yes", "first-name": "Jane", email: "old@example.test", phone: "2125550100", "birth-date": "1990-01-01", "state-province": "NY" });
-    return <ApplicationFormContext value={{ values, setPageValues: patch => setValues(current => ({ ...current, ...patch })), resetValues: () => setValues({}) }}>
+    return <ApplicationFormContext value={{ values, setPageValues: patch => setValues(current => ({ ...current, ...patch })), resetValues: () => setValues({}), saveApplication }}>
       <ApplicationSessionProvider><MemoryRouter initialEntries={["/"]}><AppBody>
         <h1>Persistent landing hero</h1><LocationProbe />
         <SinglePageSections renderPage={pageId => <FormRoutePage key={pageId} pageId={pageId}>
@@ -72,11 +71,11 @@ async function click(node: HTMLElement, selector: string) {
   const button = node.querySelector<HTMLButtonElement>(selector)!;
   expect(button).not.toBeNull();
   await act(async () => button.click());
-  await act(async () => vi.advanceTimersByTimeAsync(FORM_PAGE_TRANSITION_MS));
+  await act(async () => vi.advanceTimersByTimeAsync(0));
 }
 async function next(node: HTMLElement) {
   await act(async () => node.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
-  await act(async () => vi.advanceTimersByTimeAsync(FORM_PAGE_TRANSITION_MS));
+  await act(async () => vi.advanceTimersByTimeAsync(0));
 }
 
 describe("single-page transitions and breadcrumb navigation", () => {
@@ -99,20 +98,23 @@ describe("single-page transitions and breadcrumb navigation", () => {
       expect(node.querySelector("#coverage-form")).not.toBeNull();
     } finally { await close(); }
   });
-  it("shows the skeleton before revealing the next section and keeps one card per main step", async () => {
-    const { node, close } = await mountFlow();
+  it("keeps the current section until the next is ready and keeps one card per main step", async () => {
+    let finishSave!: (value: null) => void;
+    const save = vi.fn(() => Promise.resolve(null)).mockImplementationOnce(() => new Promise(resolve => { finishSave = resolve; }));
+    const { node, close } = await mountFlow(save);
     try {
       const hero = node.querySelector("h1");
       await act(async () => node.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
-      expect(node.querySelector('[role="status"][aria-label="Loading page"]')).not.toBeNull();
+      expect(node.querySelector('[aria-label="Loading page"]')).toBeNull();
       expect(node.querySelector("#membership-form")?.closest("[inert]")).not.toBeNull();
       const nextButton = node.querySelector<HTMLButtonElement>('button[form="membership-form"]');
       expect(nextButton?.disabled).toBe(true);
       expect(nextButton?.closest("[inert]")).toBeNull();
       expect(nextButton?.querySelector('[role="progressbar"]')).not.toBeNull();
       expect(node.querySelector("#eligibility-form")).toBeNull();
-      await act(async () => vi.advanceTimersByTimeAsync(FORM_PAGE_TRANSITION_MS));
-      expect(node.querySelector('[role="status"][aria-label="Loading page"]')).toBeNull();
+      await act(async () => finishSave(null));
+      expect(node.querySelector("#membership-form")).toBeNull();
+      expect(node.querySelector("#eligibility-form")).not.toBeNull();
       expect(node.querySelector("h1")).toBe(hero);
       expect(node.querySelectorAll("h1")).toHaveLength(1);
       expect(node.querySelector("[data-single-page-step] h2")).not.toBeNull();

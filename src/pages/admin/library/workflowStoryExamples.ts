@@ -52,5 +52,8 @@ export const formTransitionExamples: Record<string, readonly StoryExampleLink[]>
     ['application-patterns-application-page-template--initial-transition', 'Save, fail, and retry the shared form'],
     ['feedback-appsnackbar--progress-saved-preset', 'Progress saved notice'],
   ],
-  'form-transition-loading': [['feedback-pagetransitionskeleton--default', 'Page transition loading state']],
+  'form-transition-loading': [
+    ['navigation-pagenav--transitioning', 'Next while the page is saving or loading'],
+    ['application-patterns-application-page-template--initial-transition', 'Keep the form until the next page is ready'],
+  ],
 };

@@ -134,6 +134,18 @@ export function createAppTheme(
                 "&:hover": { backgroundColor: darken(primaryAction.main, 0.2) },
               },
             }),
+            // A busy primary action keeps its enabled appearance; the spinner replaces only the label.
+            ...(ownerState.loading && ownerState.variant === "contained" && ownerState.color === "primary" && {
+              "&.MuiButton-loading": {
+                backgroundColor: primaryAction?.main ?? theme.palette.primary.main,
+                boxShadow: theme.shadows[2],
+                "& .MuiButton-loadingIndicator": {
+                  color: primaryAction
+                    ? primaryAction.tone === "light" ? theme.palette.text.primary : theme.palette.common.white
+                    : theme.palette.primary.contrastText,
+                },
+              },
+            }),
           }),
         },
       },

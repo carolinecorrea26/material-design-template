@@ -14,7 +14,6 @@ import { getFormTemplate } from "../config/template/resolveTemplate";
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
@@ -54,7 +53,6 @@ import { useApplicationSession } from "./ApplicationSessionContext";
 import { useSinglePageFlow } from "./SinglePageFlowContext";
 import { usePendingFormLocation } from "./formPageTransition";
 
-import PageTransitionSkeleton from "../components/feedback/PageTransitionSkeleton";
 import ProgressSavedSnackbar from "../components/feedback/ProgressSavedSnackbar";
 import PageAlert from "../components/feedback/PageAlert";
 import { applicationRecovery } from '../content/applicationRecovery';
@@ -72,7 +70,6 @@ export type FormRoutePageValues = ApplicationFormValues;
 
 export type FormRouteRenderProps = {
   navigationPending: boolean;
-  showingPageLoader: boolean;
   pageError?: string;
   control: ReturnType<typeof useForm<FormRoutePageFormValues>>["control"];
   errors: ReturnType<
@@ -289,26 +286,9 @@ export default function FormRoutePage({
   const singlePageFlow = useSinglePageFlow();
   const isSinglePage = Boolean(singlePageFlow);
   const [isSaving, setIsSaving] = useState(false);
-  const formSurface = useRef<HTMLDivElement>(null);
   const routePending = !isSinglePage && !!pendingLocation;
-  const showSkeleton = isSaving || !!singlePageFlow?.navigationPending || routePending;
-
-  useLayoutEffect(() => {
-    if (showSkeleton && !isSinglePage) window.scrollTo({ top: 0, behavior: "instant" });
-  }, [isSinglePage, showSkeleton]);
-
-  useLayoutEffect(() => {
-    const surface = formSurface.current;
-    if (!surface || showSkeleton) return;
-
-    // Keep the outgoing layout while fields and saved values update behind the loader.
-    const rememberHeight = () => surface.style.setProperty("--form-page-height", `${surface.getBoundingClientRect().height}px`);
-    rememberHeight();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(rememberHeight);
-    observer.observe(surface);
-    return () => observer.disconnect();
-  }, [showSkeleton]);
+  // The current page stays in place, inert, until the destination is ready.
+  const transitionPending = isSaving || !!singlePageFlow?.navigationPending || routePending;
 
   const [showProgressSaved, setShowProgressSaved] = useState(false);
 
@@ -515,7 +495,7 @@ export default function FormRoutePage({
   async function onSubmit(formValues: FormRoutePageValues) {
     const isCurrentApplication = () => applicationGeneration === getApplicationGeneration?.();
     const canContinue = () => mountedRef.current && isCurrentApplication();
-    if (showSkeleton || !canContinue()) return;
+    if (transitionPending || !canContinue()) return;
     const submittedValues = { ...values, ...formValues };
     const nextNavigationValues = completePrototypeQdOutcomes(prepareSubmitValues?.(submittedValues) ?? submittedValues, undefined, pageId);
 
@@ -582,7 +562,7 @@ export default function FormRoutePage({
   }
 
   function handleBack() {
-    if (isSubmitting || showSkeleton) return;
+    if (isSubmitting || transitionPending) return;
     const previousPageId = getPreviousFormPageId(pageId, watchedValues);
 
     if (previousPageId) {
@@ -604,8 +584,7 @@ export default function FormRoutePage({
   }
 
   const renderProps: FormRouteRenderProps = {
-    navigationPending: isSubmitting || showSkeleton,
-    showingPageLoader: showSkeleton,
+    navigationPending: isSubmitting || transitionPending,
     pageError,
     control,
     errors,
@@ -647,16 +626,12 @@ export default function FormRoutePage({
             mb: hasMainSteps ? 1 : 0,
           }}
         >
-          <Box ref={formSurface} sx={{
+          <Box sx={{
             display: "flow-root",
             position: "relative",
-            ...(showSkeleton
-              ? { minHeight: "var(--form-page-height, 0px)", overflow: "clip" }
-              : { "@media (prefers-reduced-motion: no-preference)": { animation: `${revealForm} 180ms ease-out` } }),
+            "@media (prefers-reduced-motion: no-preference)": { animation: `${revealForm} 180ms ease-out` },
           }}>
-            <Box inert={showSkeleton} sx={showSkeleton
-              ? { position: "absolute", inset: "0 0 auto", visibility: "hidden", opacity: 0 }
-              : undefined}>
+            <Box inert={transitionPending}>
               {formHeader}
               <Box sx={formHeader ? { p: { xs: 2, sm: 3 } } : undefined}>
                 {(hasMainSteps || isSinglePage) && (
@@ -697,17 +672,16 @@ export default function FormRoutePage({
                 </form>
               </Box>
             </Box>
-            {showSkeleton && <PageTransitionSkeleton />}
-            {(!showSkeleton || showNextSpinner) && !hideActions &&
+            {!hideActions &&
               !(typeof hideNextButton === "function"
                 ? hideNextButton(watchedValues)
                 : hideNextButton) && (
                 <PageNav
                   formId={`${pageId}-form`}
                   isTransitioning={showNextSpinner}
-                  disabled={typeof disableNextButton === "function"
+                  disabled={transitionPending || (typeof disableNextButton === "function"
                     ? disableNextButton(watchedValues)
-                    : Boolean(disableNextButton)}
+                    : Boolean(disableNextButton))}
                 />
               )}
           </Box>

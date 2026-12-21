@@ -9,15 +9,15 @@ import { validateSharedCatalog } from '../../persistence/sharedCatalog';
 import { validatePrototypeHandoffs } from '../../domain/prototypeHandoffs.mjs';
 import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const state = vi.hoisted(() => ({ pending: false, showingPageLoader: false, error: '', submitted: vi.fn() }));
+const state = vi.hoisted(() => ({ pending: false, error: '', submitted: vi.fn() }));
 // Exercise the handoff's submit contract; RoutePage.persistence tests separately
 // verify the shared save/error/transition implementation behind that contract.
-vi.mock('../../app/RoutePage', () => ({ default: ({ pageId, children }: any) => <form id={`${pageId}-form`} onSubmit={event => { event.preventDefault(); state.submitted(); }}>{children({ pageError: state.error, navigationPending: state.pending, showingPageLoader: state.showingPageLoader })}</form> }));
+vi.mock('../../app/RoutePage', () => ({ default: ({ pageId, children }: any) => <form id={`${pageId}-form`} onSubmit={event => { event.preventDefault(); state.submitted(); }}>{children({ pageError: state.error, navigationPending: state.pending })}</form> }));
 const catalog = validateSharedCatalog(readSharedCatalogFile());
 let root: Root, host: HTMLDivElement;
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  state.pending = false; state.showingPageLoader = false; state.error = ''; state.submitted.mockClear();
+  state.pending = false; state.error = ''; state.submitted.mockClear();
   installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'asce', 'handoff-final'));
   host = document.createElement('div'); document.body.append(host); root = createRoot(host);
 });
@@ -36,9 +36,6 @@ it('uses effective ASCE images, advances in order and submits only after the fin
   expect(next().disabled).toBe(true);
   await act(async () => next().click());
   expect(state.submitted).toHaveBeenCalledTimes(1);
-  state.showingPageLoader = true; await render();
-  expect(document.querySelector('[role="dialog"]')).toBeNull();
-  state.showingPageLoader = false;
   state.pending = false; state.error = 'There was a technical issue'; await render();
   expect(document.querySelector('[role="alert"]')?.textContent).toContain(state.error);
   expect(document.querySelector('img')?.getAttribute('src')).toBe('/prototype/qd-page-2.png');

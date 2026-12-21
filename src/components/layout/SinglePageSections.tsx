@@ -8,7 +8,7 @@ import { useApplicationForm } from "../../app/ApplicationFormContext";
 import { useApplicationSession } from "../../app/ApplicationSessionContext";
 import { SinglePageFlowContext } from "../../app/SinglePageFlowContext";
 import { AssistantPageContext } from "../../app/AssistantPageContext";
-import { FORM_PAGE_TRANSITION_MS, useFormPageHeight } from "../../app/formPageTransition";
+import { useFormPageHeight } from "../../app/formPageTransition";
 import type { PageId } from "../../types";
 import { requirementText } from '../../domain/requirementContent';
 
@@ -43,26 +43,22 @@ export default function SinglePageSections({ initialPageId = "membership", rende
   const furthestIndex = Math.max(flow.indexOf(pageId), flow.indexOf(furthestPageId));
   const steps = getActiveProgressSteps(values, pageId);
   const activeStepIndex = steps.findIndex(step => step.pageIds.includes(pageId));
-  const activeStepId = steps[activeStepIndex]?.id;
   useEffect(() => {
     if (!sectionTransition) return;
-    const timer = window.setTimeout(() => {
-      const { page, target, completed } = sectionTransition;
-      setPageId(page);
-      setScrollTarget(target);
-      setFurthestPageId(page);
-      if (completed) {
-        setLastCompleted(previous => ({ ...previous, [completed]: true }));
-        setShowProgressSaved(true);
-      } else {
-        // Editing reopens this checkpoint and its successors.
-        const sectionFlow = getResolvedFormFlow();
-        const index = sectionFlow.indexOf(page);
-        setLastCompleted(previous => Object.fromEntries(Object.entries(previous).filter(([id]) => sectionFlow.indexOf(id as PageId) < index)));
-      }
-      setSectionTransition(null);
-    }, FORM_PAGE_TRANSITION_MS);
-    return () => window.clearTimeout(timer);
+    const { page, target, completed } = sectionTransition;
+    setPageId(page);
+    setScrollTarget(target);
+    setFurthestPageId(page);
+    if (completed) {
+      setLastCompleted(previous => ({ ...previous, [completed]: true }));
+      setShowProgressSaved(true);
+    } else {
+      // Editing reopens this checkpoint and its successors.
+      const sectionFlow = getResolvedFormFlow();
+      const index = sectionFlow.indexOf(page);
+      setLastCompleted(previous => Object.fromEntries(Object.entries(previous).filter(([id]) => sectionFlow.indexOf(id as PageId) < index)));
+    }
+    setSectionTransition(null);
   }, [sectionTransition]);
   const goToSection = useCallback((next: PageId, target: PageId = next) => {
     const index = flow.indexOf(next);
@@ -71,12 +67,6 @@ export default function SinglePageSections({ initialPageId = "membership", rende
   }, [flow, furthestPageId, navigationPending]);
 
   const scrollTargetStepId = steps.find(step => step.pageIds.includes(scrollTarget ?? pageId))?.id ?? "receipt";
-
-  useLayoutEffect(() => {
-    if (navigationPending && activeStepId) {
-      sectionRefs.current.get(activeStepId)?.scrollIntoView?.({ behavior: "instant", block: "start" });
-    }
-  }, [activeStepId, navigationPending]);
 
   useLayoutEffect(() => {
     if (!scrollTarget) return;

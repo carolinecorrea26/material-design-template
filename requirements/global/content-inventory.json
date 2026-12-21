@@ -900,13 +900,14 @@
       "id": "membership-follow-ups",
       "location": "Membership additional information",
       "component": "AdditionalMembershipInformation",
-      "when": "When the selected membership category or qualification requires physician or associated-member details",
+      "when": "When the selected membership category or qualification requires physician, associated-member or new-member details",
       "keys": [
         "membership.physician.title",
         "membership.physician.note",
         "membership.associate-notices.spouse",
         "membership.associate-notices.child",
-        "membership.associate-notices.other"
+        "membership.associate-notices.other",
+        "membership.new-member-note"
       ],
       "pages": [
         "membership"

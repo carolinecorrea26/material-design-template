@@ -17,5 +17,6 @@
   "membership.physician.note": "To apply as a spouse of a physician, please include the physician's information below.",
   "membership.associate-notices.spouse": "To apply as an Associate Member, please include your spouse's current {{associationName}} membership information.",
   "membership.associate-notices.child": "To apply as an Associate Member, please include your parent's current {{associationName}} membership information.",
-  "membership.associate-notices.other": "To apply as an Associate Member, please include the current {{associationName}} member's membership information."
+  "membership.associate-notices.other": "To apply as an Associate Member, please include the current {{associationName}} member's membership information.",
+  "membership.new-member-note": "Applying for coverage will make you a {{associationName}} member. Please provide the following information to complete your membership."
 }

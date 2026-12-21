@@ -76,7 +76,7 @@
       "statement": "Browser Back follows browser history. Single-page section transitions occur within the current route.",
       "steps": [
         "Select browser Back to open the preceding history entry.",
-        "Between routed application forms in Multi-page and Express, show the shared page skeleton while loading that history entry.",
+        "Between routed application forms in Multi-page and Express, keep the current form visible until that history entry is ready.",
         "When the form unmounts, apply the local draft rule to outstanding form values."
       ],
       "source": "src/app/router.tsx; src/app/RoutePage.tsx; src/app/RoutePage.navigation.test.tsx; src/components/layout/SinglePageSections.tsx"

@@ -50,7 +50,8 @@
     "follow-up": [
       "membership.associate-notices.spouse",
       "membership.associate-notices.child",
-      "membership.associate-notices.other"
+      "membership.associate-notices.other",
+      "membership.new-member-note"
     ]
   },
   "help": [
@@ -192,6 +193,12 @@
               "fields": [
                 "waepa-attestation"
               ],
+              "notice": {
+                "field": "membership",
+                "content": {
+                  "new": "membership.new-member-note"
+                }
+              },
               "clearOnChange": [
                 "waepa-employer",
                 "waepa-start-date",

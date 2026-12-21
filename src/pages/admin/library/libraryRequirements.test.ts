@@ -14,7 +14,9 @@ import { resolveCompiledPrototypeLibrary } from '../../../domain/prototypeLibrar
 import library from '../../../../requirements/global/admin/library.json';
 import navigation from '../../../../requirements/global/workflows/navigation.json';
 import formRules from '../../../../requirements/global/rules/forms.json';
-import { Default as PageTransitionStory } from '../../../components/feedback/PageTransitionSkeleton.stories';
+import PageNav from '../../../components/navigation/PageNav';
+import { Transitioning as PageNavTransitioningStory } from '../../../components/navigation/PageNav.stories';
+import { formTransitionExamples } from './workflowStoryExamples';
 import { ruleAppliesToTemplate, supportedRuleTemplates } from '../../../domain/ruleTemplates.mjs';
 import { libraryRequirementRows } from './libraryRequirementRows';
 import resumeSettings from '../../../../requirements/global/configurations/resume.json';
@@ -110,11 +112,16 @@ describe('Library requirements ownership and relationships', () => {
     expect(supportedRuleTemplates.every(template => ruleAppliesToTemplate(global[0], template))).toBe(true);
 
     const story = document.createElement('div');
-    story.innerHTML = renderToStaticMarkup(createElement(PageTransitionStory.render as () => React.ReactNode));
-    expect(story.querySelector('h1')?.textContent).toBe(transition.name);
-    expect(story.textContent).toContain(transition.statement);
-    expect(story.textContent).toContain(formRules.rules.find(rule => rule.id === 'form-transition-loading')!.statement);
-    expect(story.querySelector('[role="status"] .MuiSkeleton-root')).not.toBeNull();
+    story.innerHTML = renderToStaticMarkup(createElement(PageNav, PageNavTransitioningStory.args));
+    const button = story.querySelector('button[type="submit"]');
+    expect(button?.hasAttribute('disabled')).toBe(true);
+    expect(button?.querySelector('[role="progressbar"]')).not.toBeNull();
+    expect(story.querySelector('.MuiSkeleton-root')).toBeNull();
+    expect(formTransitionExamples['form-transition-loading'].map(([id]) => id)).toEqual([
+      'navigation-pagenav--transitioning',
+      'application-patterns-application-page-template--initial-transition',
+    ]);
+    expect(formRules.rules.find(rule => rule.id === 'form-transition-loading')!.statement).not.toMatch(/skeleton/i);
   });
   it('inherits message show/hide conditions from one global rule under Site filters', () => {
     const recovery = JSON.parse(readFileSync('requirements/global/rules/recovery.json', 'utf8')).rules as Array<{ id: string; statement: string }>;

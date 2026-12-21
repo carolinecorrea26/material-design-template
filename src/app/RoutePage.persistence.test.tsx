@@ -8,7 +8,6 @@ import { ApplicationFormContext, type ApplicationFormValues } from "./Applicatio
 import type { PageId } from "../types";
 import { sendAutosaveMockEmail } from "../utils/mockEmail";
 import SinglePageSections from "../components/layout/SinglePageSections";
-import { FORM_PAGE_TRANSITION_MS } from "./formPageTransition";
 
 vi.mock("../config/clientFields/getClientPageFields", () => ({ getClientPageFields: () => [{ id: "first-name", label: "First name", inputType: "text" }] }));
 vi.mock("../config/pageSections", async original => ({ ...await original<typeof import("../config/pageSections")>(), getPageSections: () => [] }));
@@ -77,6 +76,7 @@ it("keeps ordinary page feedback for a simulated save failure without wiring rec
   expect(container.textContent).toContain(applicationRecovery['technical-error'].message);
   expect(container.textContent).not.toContain("Test storage unavailable");
   expect(container.querySelector("[data-path]")?.textContent).toBe("/membership");
+  expect(container.querySelector('button[form="membership-form"]')?.hasAttribute("disabled")).toBe(false);
   expect(container.textContent).not.toContain("Progress saved");
   expect(sendAutosaveMockEmail).not.toHaveBeenCalled();
   expect(write).not.toHaveBeenCalled();
@@ -105,10 +105,12 @@ it("discards a deferred confirmation after starting new", async () => {
 });
 
 it("cancels an in-progress Single-page section transition after starting new", async () => {
+  let completeSave!: () => void;
+  save.mockImplementation(() => new Promise<null>(resolve => { completeSave = () => resolve(null); }));
   await render("membership", true); await change(); await submit();
-  expect(container.querySelector('[role="status"][aria-label="Loading page"]')).not.toBeNull();
+  expect(container.querySelector('button[form="membership-form"] [role="progressbar"]')).not.toBeNull();
   await startNew();
-  await act(async () => vi.advanceTimersByTimeAsync(FORM_PAGE_TRANSITION_MS));
+  await act(async () => completeSave());
   expect(container.querySelector("#membership-form")).not.toBeNull();
   expect(container.querySelector("#eligibility-form")).toBeNull();
   expect(observed).toEqual({});
@@ -133,8 +135,7 @@ it.each(["coverage", "review"])("marks only an explicit %s completion as revalid
 it("saves before expanding the next single-page section and shows success without changing the URL", async () => {
   await render("membership", true); await change(); await submit();
   expect(save).toHaveBeenCalledWith(expect.objectContaining({ "first-name": "Changed" }), "membership");
-  expect(container.querySelector('[role="status"][aria-label="Loading page"]')).not.toBeNull();
-  await act(async () => vi.advanceTimersByTimeAsync(FORM_PAGE_TRANSITION_MS));
+  expect(container.querySelector('[aria-label="Loading page"]')).toBeNull();
   expect(container.querySelector("#eligibility-form")).not.toBeNull();
   expect(container.querySelector("[data-path]")?.textContent).toBe("/membership");
   expect(observed["first-name"]).toBe("Changed");
@@ -145,6 +146,7 @@ it("keeps ordinary page feedback for a simulated single-page save failure", asyn
   save.mockRejectedValue(new Error("Test storage unavailable"));
   await render("membership", true); await change(); await submit();
   expect(container.querySelector("#membership-form")).not.toBeNull();
+  expect(container.querySelector('button[form="membership-form"]')?.hasAttribute("disabled")).toBe(false);
   expect(container.querySelector("#eligibility-form")).toBeNull();
   expect(container.querySelector("[data-path]")?.textContent).toBe("/membership");
   expect(container.textContent).toContain(applicationRecovery['technical-error'].message);
