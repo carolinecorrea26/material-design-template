@@ -15,9 +15,9 @@ Current ownership found by the audit:
 | TPA | `tpas.ts`, `registry.ts` | Portal Admin and Site Details selectors/tables |
 | Client/Site | `registry.ts`; explicit WAEPA records in `waepa.ts` | legacy `config/clients/*` remains the effective runtime adapter |
 | Association/SiteAssociation | `associations.ts` | Membership selection and effective branding resolvers |
-| Global Rules table | all 86 pre-existing rows in `content/docs/siteRules.ts`, plus additive conditional rows | `GlobalSiteDetailsPanel` through `RuleReferenceList` |
-| Site Rules table | `getApplicableSiteRules` (global + matching Client/Site scope) | `ClientSiteDetailsPanel` |
-| Overrides | `summarizeClientOverrides`, derived from page/field/coverage/flow/config resolvers | separate Overrides view in Client Site Details; never converted to Rules |
+| Global Rules table | all 86 pre-existing rows in `content/docs/siteRules.ts`, plus additive conditional rows | none; the Site Details panels were removed on December 21, 2026 |
+| Site Rules table | `getApplicableSiteRules` (global + matching Client/Site scope) | none; the Site Details panels were removed on December 21, 2026 |
+| Overrides | `summarizeClientOverrides`, derived from page/field/coverage/flow/config resolvers | no current view (the Client Site Details panel was removed on December 21, 2026); never converted to Rules |
 | Executable conditions | `config/conditions/conditions.ts` | PageSection/Field visibility and readable Rules condition details |
 | Fields | `fieldCatalog` definitions + `pageFieldOrder` placement | `resolvedFieldRegistry` applies Client/Site configuration for runtime, rules, and documentation |
 

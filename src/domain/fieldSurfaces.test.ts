@@ -5,7 +5,7 @@ import { afterEach, expect, it } from 'vitest';
 import { writeFileSync } from 'node:fs';
 import { validateSharedCatalog } from '../persistence/sharedCatalog';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "./prototypeLibrary";
-import { migrateFieldSurfaceData, type FieldSurfaceDefinition } from '../migration/fieldSurfaceDefaults';
+import { migrateFieldSurfaceData, type FieldSurfaceDefinition } from '../config/fields/fieldSurfaceDefaults';
 import { getFieldSurface, getSurfaceFields, paymentControlField, surfaceSemanticValues } from '../config/fields/storedSurfaces';
 import { validateHealthFollowUps } from './healthQuestionnaire';
 import { libraryMetadata } from './provenance';

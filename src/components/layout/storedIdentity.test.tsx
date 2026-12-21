@@ -64,6 +64,6 @@ it("uses captured administrator identity in applicant emails without substitutin
 it("retains original contact evidence separately from the executable saved support profile", () => {
   const decision = database.semanticRequirements.find(row => row.key === "business-decision.step1.waepa-program-contact");
   expect(decision?.value).toMatchObject({ sourceReference: "Associations!D346", previousSupport: { email: "support@waepa.org", address: { city: "Richmond" } } });
-  const { cells } = JSON.parse(readFileSync("src/migration/sources/mcr-v78.json", "utf8")) as { cells: Array<{ sheet: string; cell: string; value: unknown }> };
+  const { cells } = JSON.parse(readFileSync("docs/mcr/mcr-v78.json", "utf8")) as { cells: Array<{ sheet: string; cell: string; value: unknown }> };
   expect(cells.find(row => row.sheet === "Associations" && row.cell === "D346")?.value).toContain("433 Park Ave");
 });

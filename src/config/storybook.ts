@@ -22,10 +22,6 @@ export function getStorybookUrl(route = ""): string {
   return `${storybookBaseUrl}/${route.replace(/^\/+/, "")}`;
 }
 
-export function getStorybookDocsUrl(storybookId: string): string {
-  return getStorybookUrl(`?path=/docs/${storybookId}--docs`);
-}
-
 export function getStorybookStoryUrl(storybookStoryId: string): string {
   return getStorybookUrl(`?path=/story/${storybookStoryId}`);
 }

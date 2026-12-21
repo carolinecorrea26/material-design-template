@@ -1,14 +1,15 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { webcrypto } from "node:crypto";
 import { LocalStorageAdapter } from "./localAdapter";
-import { createReviewedMigrationDatabase } from "../migration/fixtures";
+import { createSeedDatabase } from "./seed";
+import { readSharedCatalogFile } from "../test/sharedCatalogFile";
 import { createPortalDataRepository } from "../repositories/portalDataRepository";
 import { localSnapshotRevision, validateSnapshotRequest, type SnapshotTable } from "./snapshot";
 import { queryRows } from "./query";
 import type { DatabaseSchema } from "./types";
 
 let db: DatabaseSchema;
-beforeAll(() => { vi.stubGlobal("crypto", webcrypto); db = createReviewedMigrationDatabase(); });
+beforeAll(() => { vi.stubGlobal("crypto", webcrypto); db = { ...createSeedDatabase(), ...readSharedCatalogFile().data }; });
 describe("normalized revision boundary", () => {
   it("captures storage once before awaiting hashing and detaches rows", async () => {
     let stored = JSON.stringify(db);
@@ -38,11 +39,6 @@ describe("normalized revision boundary", () => {
     expect(fresh.get("sites", id)!.name).toBe("Persisted edit");
     expect(fresh.resolveSite("asce").site.name.value).toBe(original.site.name.value);
     expect(old.get("sites", id)!.name).not.toBe("Caller edit");
-    await adapter.remove("semanticRequirements", db.semanticRequirements.find(row => row.domain === "approved-business-decision" && row.subjectKey === "asce" && row.predicate === "approved-canonical-site-rule")!.id);
-    expect(() => old.resolveSite("asce")).not.toThrow();
-    expect(() => fresh.resolveSite("asce")).not.toThrow();
-    const changed = await repository.open();
-    expect(() => changed.resolveSite("asce")).not.toThrow(); // Historical approval receipts do not own fresh-start behavior.
   });
   it("hashes content independently of table, row and object key order", async () => {
     const first = await localSnapshotRevision({ sites: db.sites, associationEntities: db.associationEntities });

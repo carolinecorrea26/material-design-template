@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { createReviewedMigrationDatabase } from "../../../migration/fixtures";
 import { childCollection, storedApplicationPageRows, storedFieldRows, storedLibraryRows, storedPageFieldGroups, storedFieldVisibility } from "./storedLibraryModel";
 import { resolveEffectiveSite } from "../../../domain/effectiveSite";
 import type { LibraryCatalog } from "../../../services/libraryCatalogService";
 import { projectLibraryCatalog } from "../../../services/libraryCatalogService";
-import { withFreshStartCatalog } from "../../../domain/freshStartCatalog";
-const data = JSON.parse(JSON.stringify(createReviewedMigrationDatabase()));
-const catalog: LibraryCatalog = projectLibraryCatalog({ data, revision: "test", analyticsTags: [] });
+import { freshStartSource, withFreshStartCatalog } from "../../../domain/freshStartCatalog";
+import { readSharedCatalogFile } from "../../../test/sharedCatalogFile";
+const catalog: LibraryCatalog = projectLibraryCatalog({ data: readSharedCatalogFile().data, revision: "test", analyticsTags: [] });
 describe("stored Library collection and scope", () => {
   it("lists current application pages without admin or legacy reference pages", () => {
     const rows = storedApplicationPageRows(catalog, "all");
@@ -28,8 +27,11 @@ describe("stored Library collection and scope", () => {
     }
   });
   it("lists the enrolled Sites and excludes retired Sites from the active Library", () => {
-    expect(catalog.data.sites.map(site => site.key).sort()).toEqual(["ama", "ama-gi", "asce", "waepa", "waepa-gi"]);
-    expect(storedApplicationPageRows(catalog, "abe")).toEqual([]);
+    const enrolled = ["aafpins", "abe", "ama", "ama-gi", "asce", "asce-gi", "avmalifetrust", "avmalifetrustgrad", "csea", "isitrust", "nso", "waepa", "waepa-gi"];
+    expect(Object.keys(freshStartSource().fields.sites).sort()).toEqual(enrolled);
+    expect(catalog.data.sites.map(site => site.key).sort()).toEqual(enrolled);
+    expect(storedApplicationPageRows(catalog, "avma")).toEqual([]);
+    expect(storedApplicationPageRows(catalog, "demo")).toEqual([]);
     for (const site of catalog.data.sites) {
       const rows = storedApplicationPageRows(catalog, site.key);
       expect(new Set(rows.map(page => page.key)).size).toBe(rows.length);
@@ -108,8 +110,9 @@ describe("stored Library collection and scope", () => {
     for (const site of catalog.data.sites) {
       const collection = childCollection(catalog, site.key);
       expect(collection.collects).toBe(collection.mode === "details");
-      if (!collection.collects) expect(collection.fields).toEqual([]);
+      expect(storedFieldRows(catalog, site.key).some(row => row.placements.some(placement => placement.collection === "children")), site.key).toBe(collection.collects);
     }
+    expect(childCollection(catalog, "csea").mode).toBe("notice-only");
   });
   it("does not let superseded saved settings bypass authored inheritance", () => {
     const changed = structuredClone(catalog);

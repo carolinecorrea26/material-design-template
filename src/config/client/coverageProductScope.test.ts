@@ -1,32 +1,13 @@
-import { afterEach, beforeAll, expect, it } from "vitest";
-import { activeCoverageProductRestriction, capturedCoverageEntryScope, restoreCoverageEntryScope, restrictCoverageProducts, withCapturedCoverageEntryScope } from "./coverageProductScope";
+import { afterEach, expect, it } from "vitest";
+import { activeCoverageProductRestriction, capturedCoverageEntryScope, restoreCoverageEntryScope, withCapturedCoverageEntryScope } from "./coverageProductScope";
 import { activeCoverageCategoryRestriction } from "./coverageCategoryScope";
 import { getActiveClientCoverages } from "./getActiveClientCoverages";
-import { createReviewedMigrationDatabase } from "../../migration/fixtures";
-import { resolveSnapshotTestLibrary } from "../../migration/snapshotTestLibrary";
-import { installPrototypeLibrary, resolvePrototypeLibrary } from "../../domain/prototypeLibrary";
-import type { DatabaseSchema } from "../../persistence/types";
-let db: DatabaseSchema;
-beforeAll(() => { db = createReviewedMigrationDatabase(); }, 120000);
+import { installPrototypeLibrary } from "../../domain/prototypeLibrary";
+import { journeyLibrary } from "../../test/journeyFixtures";
 afterEach(() => { installPrototypeLibrary(null); window.sessionStorage.clear(); });
-function entry(site: string, query: string) { window.history.replaceState(null, "", `/?site=${site}&${query}`); installPrototypeLibrary(resolvePrototypeLibrary(db, site, "campaign-filter")); return getActiveClientCoverages(); }
-it("intersects categories and current native G-numbers, including Association mappings", () => {
-  const library = resolveSnapshotTestLibrary(db, "isitrust", "all-identifiers");
-  expect(restrictCoverageProducts(library.products, "G-31139-0", library.site).map(product => product.id)).toEqual(["li-group-term"]);
-  for (const [site, category] of [["ama", "di"], ["asce", "li"]]) {
-    const products = entry(site, `category=${category}`), product = products[0], identifier = product.gNumber!.primary!;
-    expect(products.length).toBeGreaterThan(1);
-    const filtered = entry(site, `category=${category}&prods=${encodeURIComponent(identifier.toLowerCase())}`);
-    expect(filtered.map(product => product.id)).toContain(product.id);
-    expect(filtered.every(product => product.categoryId === category.toUpperCase())).toBe(true);
-    expect(filtered.length).toBeLessThan(products.length);
-    expect(entry(site, `category=sh&prods=${identifier}`)).toEqual([]);
-    expect(entry(site, `category=${category}&prods=G-999999-0`)).toEqual([]);
-    expect(entry(site, `category=${category}&prods=${product.id}`)).toEqual([]);
-  }
-});
+function entry(site: string, query: string) { window.history.replaceState(null, "", `/?site=${site}&${query}`); installPrototypeLibrary(journeyLibrary(site)); return getActiveClientCoverages(); }
 it("supports comma-separated category/G-number lists without expanding the Site portfolio", () => {
-  const library = resolvePrototypeLibrary(db, "ama", "multiple-products");
+  const library = journeyLibrary("ama");
   const products = [library.products.find(product => product.categoryId === "LI")!, library.products.find(product => product.categoryId === "DI")!];
   const prods = [...products.map(product => product.gNumber!.primary!), "G-31139-0"];
   const result = entry("ama", `category=li,di&prods=${encodeURIComponent(prods.join(", "))}`);
@@ -42,7 +23,7 @@ it("preserves a campaign across routes, resets on a new category entry and isola
   expect(activeCoverageProductRestriction("abe")).toBeNull();
   expect(entry("ama", "category=di").length).toBeGreaterThan(expected.length);
   expect(entry("ama", `prods=${identifier}`)).toEqual([]);
-  expect(entry("ama", "category=all")).toHaveLength(resolvePrototypeLibrary(db, "ama", "original").products.length);
+  expect(entry("ama", "category=all")).toHaveLength(journeyLibrary("ama").products.length);
 });
 it("captures and restores each application's scope without altering its saved answers", () => {
   window.history.replaceState(null, "", "/?category=li&prods=G-31139-0");

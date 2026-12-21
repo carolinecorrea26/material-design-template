@@ -1,5 +1,5 @@
-import source from '../../src/migration/sources/health-forms-questions.json';
-import legacy from '../../src/migration/sources/legacy-health-catalog.json';
+import source from './health-forms-questions.json';
+import legacy from './legacy-health-catalog.json';
 import type { FieldDefinition } from '../../src/domain/fields';
 
 export const sourceHealthForms = legacy.forms.map((form, index) => ({

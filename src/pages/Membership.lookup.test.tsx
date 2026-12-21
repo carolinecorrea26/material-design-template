@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import Membership from "./Membership";
-import { journeyLibrary } from "../migration/freshStartJourneyFixtures";
+import { journeyLibrary } from "../test/journeyFixtures";
 import { installPrototypeLibrary } from "../domain/prototypeLibrary";
 
 const form = vi.hoisted(() => ({ values: {} as Record<string, unknown>, setPageValues: vi.fn(), saveApplication: vi.fn(async () => null), setActiveAssociationId: vi.fn() }));

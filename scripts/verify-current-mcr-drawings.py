@@ -22,7 +22,7 @@ def digest(data):
 
 def verify(workbook):
     review = json.loads((ROOT / "docs/project-review/step1-workbook-drawings.json").read_text())
-    snapshot = json.loads((ROOT / "src/migration/sources/mcr-v78.json").read_text())
+    snapshot = json.loads((ROOT / "docs/mcr/mcr-v78.json").read_text())
     assert digest(workbook.read_bytes()) == review["workbookSha256"] == snapshot["sha256"], "Workbook differs from reviewed v78"
     with ZipFile(workbook) as archive:
         def relationships(part):

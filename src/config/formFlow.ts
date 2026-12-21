@@ -4,8 +4,6 @@ import { defaultApplicationOrder } from "./pageCatalog";
 import { getPrototypeLibrary } from "../domain/prototypeLibrary";
 import type { PageId } from "../types";
 import type { ApplicationFormValues } from "../app/ApplicationFormContext";
-import type { CoverageCategoryId } from "./coverages/types";
-import { coverageQuestionRequirements } from "./coverageQuestionRequirements";
 import { resolvePageParticipation } from "./flowGates";
 import type { resolvePageCatalog } from "../domain/pageCatalog";
 
@@ -23,14 +21,6 @@ export function resolveIntakeFormFlow(template: FormTemplate, pages?: ReturnType
 export function getResolvedFormFlow(template: FormTemplate = getFormTemplate()): PageId[] {
   return resolveIntakeFormFlow(template, getPrototypeLibrary()?.pages);
 }
-
-/** Coverage-category IDs that require follow-up questions. */
-export const categoriesRequiringQuestions: CoverageCategoryId[] =
-  (Object.keys(coverageQuestionRequirements) as CoverageCategoryId[]).filter(
-    (categoryId) =>
-      (coverageQuestionRequirements[categoryId].self?.length ?? 0) > 0 ||
-      (coverageQuestionRequirements[categoryId].spouse?.length ?? 0) > 0,
-  );
 
 /** True when a page should be skipped given the current form values. */
 export function shouldSkipPage(
@@ -87,11 +77,6 @@ export function getPreviousFormPageId(
   }
 
   return prevIndex >= 0 ? flow[prevIndex] : null;
-}
-
-export function getFormPageIndex(pageId: PageId) {
-  const flow = getResolvedFormFlow();
-  return flow.indexOf(pageId);
 }
 
 export function getActiveFormFlow(values?: ApplicationFormValues): PageId[] {

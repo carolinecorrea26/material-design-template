@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { riderDescription } from './riderDescription';
 import { validateProductCatalog } from './requirementProductCatalog.mjs';
-import { journeyLibrary } from '../migration/freshStartJourneyFixtures';
+import { journeyLibrary } from '../test/journeyFixtures';
 import products from '../../requirements/global/products.json';
 
 it('uses the effective CIR threshold for each applicant and Site', () => {

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { resolveEffectiveSite } from './effectiveSite';
 import { evaluateCoverageHousehold } from './coverageHousehold';
 import { createMockPolicyVerificationService, type VerifiedPolicy } from './policyVerification';
-import { createCoverageJourneyFixture } from '../migration/coverageJourneyExceptionAcceptance';
+import { createCoverageJourneyFixture } from '../dev/utils/coverageScenario';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const data = readSharedCatalogFile().data;

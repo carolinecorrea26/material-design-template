@@ -15,6 +15,9 @@ They do not describe current behavior. For current work see:
 Some links inside these reports point to files removed in earlier cleanups (Postgres
 validation outputs, schema audits). See the
 [pre-cleanup revision](https://github.com/carolinecorrea26/material-design-template/tree/b6276f9b262b8c03cf775778103f40a0a673bf12)
-for the files available at that point.
+for the files available at that point. The test logs and screenshots these reports
+link to (`asce-handoff-evidence/`, `step45-evidence/` and the standalone images) were
+removed on December 21, 2026; they remain in
+[revision feb8a60](https://github.com/carolinecorrea26/material-design-template/tree/feb8a60/docs/archive).
 The generator scripts for these reports (`audit-active-sites.mjs`,
 `review-active-site-adoption.mjs`, `write-canonical-report.py`) were retired.

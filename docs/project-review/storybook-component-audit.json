@@ -12563,22 +12563,6 @@
       "disposition": "internal-reference-or-documentation"
     },
     {
-      "source": "src/components/docs/ClientCmsPanel.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/ClientNote.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/ClientSiteDetailsPanel.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/CmsContentTable.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
       "source": "src/components/docs/ColorField.tsx",
       "disposition": "internal-reference-or-documentation"
     },
@@ -12588,18 +12572,6 @@
     },
     {
       "source": "src/components/docs/ComponentExamplePreview.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/ConfigReferenceList.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/ConfigurationPageLinks.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/DesignFoundations.tsx",
       "disposition": "internal-reference-or-documentation"
     },
     {
@@ -12620,14 +12592,6 @@
     },
     {
       "source": "src/components/docs/ExpandableCell.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/GlobalCmsPanel.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/GlobalSiteDetailsPanel.tsx",
       "disposition": "internal-reference-or-documentation"
     },
     {
@@ -12659,18 +12623,6 @@
       "disposition": "internal-reference-or-documentation"
     },
     {
-      "source": "src/components/docs/MobileSitePreview.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/OverridesSummary.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/PageFilterSelect.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
       "source": "src/components/docs/ProjectCompletionRing.tsx",
       "disposition": "internal-reference-or-documentation"
     },
@@ -12687,15 +12639,7 @@
       "disposition": "internal-reference-or-documentation"
     },
     {
-      "source": "src/components/docs/ResolvedConfigurationList.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
       "source": "src/components/docs/ResponsiveTableContainer.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/RuleReferenceList.tsx",
       "disposition": "internal-reference-or-documentation"
     },
     {
@@ -12703,27 +12647,11 @@
       "disposition": "internal-reference-or-documentation"
     },
     {
-      "source": "src/components/docs/SectionTabs.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
       "source": "src/components/docs/SitePreview.tsx",
       "disposition": "internal-reference-or-documentation"
     },
     {
-      "source": "src/components/docs/SubsectionHeader.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
       "source": "src/components/docs/ThemeConfigurationPreview.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/TruncatedString.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/components/docs/ValidationReferenceList.tsx",
       "disposition": "internal-reference-or-documentation"
     },
     {
@@ -12795,14 +12723,6 @@
       "disposition": "developer-tooling"
     },
     {
-      "source": "src/docs/PageCoverageAudit.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/docs/ProjectOverview.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
       "source": "src/docs/foundations/Breakpoints.tsx",
       "disposition": "internal-reference-or-documentation"
     },
@@ -12811,19 +12731,11 @@
       "disposition": "internal-reference-or-documentation"
     },
     {
-      "source": "src/docs/foundations/Elevation.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
       "source": "src/docs/foundations/ThemeOverrides.tsx",
       "disposition": "internal-reference-or-documentation"
     },
     {
       "source": "src/docs/foundations/Typography.tsx",
-      "disposition": "internal-reference-or-documentation"
-    },
-    {
-      "source": "src/docs/guidelines/Accessibility.tsx",
       "disposition": "internal-reference-or-documentation"
     },
     {
@@ -13039,10 +12951,6 @@
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/FieldsLibrary.tsx",
-      "disposition": "admin-center-excluded"
-    },
-    {
       "source": "src/pages/admin/library/FormTransitionsLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
@@ -13087,10 +12995,6 @@
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/PatternsFlagsLibrary.tsx",
-      "disposition": "admin-center-excluded"
-    },
-    {
       "source": "src/pages/admin/library/RecoveryStatesLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
@@ -13108,10 +13012,6 @@
     },
     {
       "source": "src/pages/admin/library/RulesLibrary.tsx",
-      "disposition": "admin-center-excluded"
-    },
-    {
-      "source": "src/pages/admin/library/SiteDetailsLibraryDomains.tsx",
       "disposition": "admin-center-excluded"
     },
     {

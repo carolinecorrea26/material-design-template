@@ -12,7 +12,7 @@
         "approvalStatus": "approved",
         "selected": {
           "name": "Master Client Requirements_09_28_2026_v78 (1).xlsx",
-          "snapshotPath": "src/migration/sources/mcr-v78.json",
+          "snapshotPath": "docs/mcr/mcr-v78.json",
           "snapshotSha256": "a93cb29e6ed20aa05b67e3bf22bb4554baf3a58ebf5d1df7b539a5466a49471a",
           "sha256": "70071168a401dc3b7182f3769f6631cdae5178878495315f58ee920e2b9651ce",
           "authority": "Latest MCR supplied and confirmed by the user October 20, 2026. Review current Library Sites only; user decisions and reviewed new-template interpretations take precedence over legacy workarounds.",

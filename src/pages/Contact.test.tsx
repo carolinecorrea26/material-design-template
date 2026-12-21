@@ -3,14 +3,10 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest";
 import Contact from "./Contact";
-import { createMigrationDatabase } from "../migration/fixtures";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prototypeLibrary";
 import { freshStartSource } from "../domain/freshStartCatalog";
-import { resolveSnapshotSite } from "../domain/effectiveSite";
-import { buildPrototypeClient } from "../domain/prototypeConfigurationProjection";
 import { isApplicantExperience, showContactBusinessSection } from "../domain/applicantExperience";
 import { getClientPageFields } from "../config/clientFields/getClientPageFields";
-import { applyWaepaContactAdoption } from "../migration/waepaContactAdoption";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { fieldSurfaceRows } from './admin/library/fieldSurfaceRows';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
@@ -141,22 +137,6 @@ it("uses edited saved configuration and rejects invalid contact flags", () => {
   for (const contact of [null, [], { hideBusinessAddress: "yes" }, { hideCorrespondence: 1 }, { businessAddressProducts: [1] }, { businessAddressProducts: ["di-short-term", "di-short-term"] }]) expect(isApplicantExperience({ contact })).toBe(false);
   page.configurations["contact-business-address-products"] = ["missing-product"];
   expect(() => resolvePrototypeLibrary(changed, "waepa", "invalid-product-scope", source)).toThrow(/Invalid (?:Contact business product|business-address product) scope/);
-});
-
-it("preserves earlier captures and WAEPA GI through an idempotent scoped adoption", () => {
-  const earlier = createMigrationDatabase();
-  const giBefore = resolveSnapshotSite(earlier, "waepa-gi");
-  const contact = () => buildPrototypeClient(earlier, resolveSnapshotSite(earlier, "waepa")).client.applicantExperience;
-  const captured = contact();
-  applyWaepaContactAdoption(earlier);
-  const adopted = contact();
-  expect(showContactBusinessSection(captured, true, "home", ["di-short-term"])).toBe(false);
-  expect(showContactBusinessSection(adopted, true, "home", ["di-short-term"])).toBe(true);
-  expect(resolveSnapshotSite(earlier, "waepa-gi")).toEqual(giBefore);
-  expect(adopted?.contact).toEqual(resolvePrototypeLibrary(db, "waepa", "published").client.applicantExperience?.contact);
-  const once = structuredClone(earlier);
-  applyWaepaContactAdoption(earlier);
-  expect(earlier).toEqual(once);
 });
 
 it("copies home address into a visible same-as-home business address before allowing separate edits", async () => {

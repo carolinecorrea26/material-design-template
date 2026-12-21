@@ -20,4 +20,4 @@ with ZipFile(path) as archive:
         number = row.attrib["r"]
         questions.append({"row": int(number), "form": cells.get("A" + number), "section": cells.get("B" + number), "id": cells.get("C" + number), "text": cells.get("D" + number), "notes": cells.get("E" + number), "cells": cells})
 result = {"workbook": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "sheet": "Health questions", "questions": questions}
-(root / "src/migration/sources/health-forms-questions.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+(root / ".storybook/healthForms/health-forms-questions.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")

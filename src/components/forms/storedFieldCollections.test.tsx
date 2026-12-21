@@ -1,15 +1,13 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useForm } from 'react-hook-form';
-import { beforeAll, expect, it, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import DynamicList from './DynamicList';
-import { createReviewedMigrationDatabase } from '../../migration/fixtures';
 import { resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
 import type { FieldCollectionDefinition } from '../../domain/fieldCollections';
-import type { DatabaseSchema } from '../../persistence/types';
+import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-let baseline: DatabaseSchema;
-beforeAll(() => { baseline = createReviewedMigrationDatabase(); }, 120000);
+const baseline = readSharedCatalogFile().data;
 it('renders fresh child labels and layout and restores bound values despite stale collection settings', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const data = structuredClone(baseline);

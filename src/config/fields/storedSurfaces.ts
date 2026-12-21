@@ -1,5 +1,5 @@
 import { getPrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
-import { fieldSurfaceDefaults } from '../../migration/fieldSurfaceDefaults';
+import { fieldSurfaceDefaults } from './fieldSurfaceDefaults';
 import type { ResolvedFieldSurface } from '../../domain/fieldSurfaces';
 import type { FieldDefinition } from './types';
 import { getHealthDetailSurfaceName } from './healthPageFields';

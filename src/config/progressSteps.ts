@@ -24,10 +24,6 @@ export const progressSteps: ProgressStep[] = navigation.progressSteps.map(step =
 /** Health consolidation uses the same global navigation placements. */
 export const HEALTH_PAGE_IDS = progressSteps.flatMap(step => step.pageIds).filter(page => page.startsWith('health-'));
 
-export function getProgressStepIndex(pageId: PageId) {
-  return progressSteps.findIndex((step) => step.pageIds.includes(pageId));
-}
-
 /**
  * Returns progress steps with skipped pages removed.
  * Steps that end up with no active pages are excluded entirely.

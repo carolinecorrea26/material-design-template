@@ -16,7 +16,7 @@ import { resolveSiteCoverage } from '../data/resolvers';
 import { findSiteIdUnlockingPage } from '../config/client/findClientForPage';
 import { getOrderedDecisionEntries } from '../utils/coverageDecisions';
 import { getMockEmailSamples } from '../utils/mockEmail';
-import { journeyAssignment } from '../migration/freshStartJourneyFixtures';
+import { journeyAssignment } from '../test/journeyFixtures';
 import { applicablePrototypePages } from './buildReviewPages';
 import { configuredHealthQuestionnaire } from './configuredHealthQuestionnaire';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';

@@ -16,14 +16,6 @@ const coverageMessage = quoting.configurations.find(row => row.id === 'coverage-
 export type ConfigurationScope = "Global" | "Client Configurable";
 export type ConfigurationRequirement = "Required" | "Optional";
 
-export function getConfigurationGroupAnchor(group: string): string {
-  return `configuration-group-${group
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")}`;
-}
-
 export type ConfigRow = {
   /** Stable relational identifier. `name` remains the implementation key. */
   id: `config-${string}`;
@@ -838,28 +830,3 @@ export const configurationsData: ConfigRow[] = configurationInventory
       !NON_OPTION_NAMES.has(row.name),
   )
   .map((row) => ({ ...row, id: configurationId(row.name) }));
-
-/**
- * Distinct `group` values from configurationsData, ordered to roughly follow
- * the application's flow: branding/identity and shared infrastructure first
- * (they underpin everything else), then support & contact, then the Landing
- * Page, then per-page-group configuration in the order those pages/concerns
- * appear in the app flow (page inclusion/workflow → coverage categories →
- * products & coverage options → coverage question sections → premium/cost
- * display → field configuration → page & help content), with footer/legal
- * last since it's compliance/wrap-up content rather than an application step.
- */
-export const applicationFlowGroupOrder: string[] = [
-  "Client identity & branding",
-  "Shared infrastructure",
-  "Support & contact",
-  "Landing Page",
-  "Page inclusion & workflow",
-  "Coverage categories",
-  "Products & coverage options",
-  "Coverage question sections",
-  "Premium & estimated cost",
-  "Field configuration",
-  "Page & help content",
-  "Footer, legal & compliance",
-];

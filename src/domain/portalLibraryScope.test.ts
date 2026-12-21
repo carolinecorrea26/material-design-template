@@ -1,16 +1,17 @@
 import { requirementComponentDefinitions } from './requirementComponents.mjs';
 import type { FieldId } from "./fields";
 import { beforeAll, describe, expect, it } from 'vitest';
-import { createReviewedMigrationDatabase } from '../migration/fixtures';
 import { portalLibraryData } from './portalLibraryScope';
 import { normalizedSnapshotTables } from '../persistence/snapshot';
 import type { DatabaseSchema } from '../persistence/types';
 import { LocalStorageAdapter } from '../persistence/localAdapter';
+import { createSeedDatabase } from '../persistence/seed';
+import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 import { webcrypto } from 'node:crypto';
 import { vi } from 'vitest';
 
 let db: DatabaseSchema;
-beforeAll(() => { db = createReviewedMigrationDatabase(); vi.stubGlobal('crypto', webcrypto); });
+beforeAll(() => { vi.stubGlobal('crypto', webcrypto); db = { ...createSeedDatabase(), ...readSharedCatalogFile().data }; });
 const catalog = (data: DatabaseSchema) => Object.fromEntries(normalizedSnapshotTables.map(table => [table, data[table]])) as Parameters<typeof portalLibraryData>[0];
 describe('portal catalog scope', () => {
   it('excludes internal page placements and keeps operational storage unchanged', () => {

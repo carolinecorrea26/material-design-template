@@ -7,7 +7,7 @@ import { composeReadAndSign, resolveReviewExperience } from './reviewExperience'
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const catalog = readSharedCatalogFile();
-const workbook = JSON.parse(readFileSync('src/migration/sources/mcr-v78.json', 'utf8')) as { cells: Array<{ sheet: string; cell: string; value: unknown }> };
+const workbook = JSON.parse(readFileSync('docs/mcr/mcr-v78.json', 'utf8')) as { cells: Array<{ sheet: string; cell: string; value: unknown }> };
 const mcr = (cell: string) => String(workbook.cells.find(row => row.sheet === 'Read & Sign' && row.cell === cell)!.value).trim();
 const base = { membership: 'yes', 'birth-date': '1990-01-01', 'spouse-birth-date': '1991-01-01', 'state-province': 'PA', dependents: ['spouse', 'child'], coverageSelections: ['li-term'], productApplicants: { 'li-term': ['member'] }, coverageAmounts: { 'li-term:member': 100000 } };
 let library: PrototypeLibrary;

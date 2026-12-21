@@ -66,13 +66,3 @@ const groups: [string, [string, string, "A" | "AA", string][]][] = [
   ]],
 ];
 export const accessibilityCriteria: AccessibilityCriterion[] = groups.flatMap(([principle, rows]) => rows.map(([id, name, level, anchor]) => ({ id, name, level, principle, reference: `https://www.w3.org/TR/WCAG22/#${anchor}` })));
-
-export const accessibilityReviews = [
-  { area: "Keyboard & focus", criteria: "2.1.1, 2.1.2, 2.4.1, 2.4.3, 2.4.7, 2.4.11", check: "Complete each application journey with keyboard only. Verify skip navigation, focus order, visible focus, and focus return after dialogs; sticky headers and footers must not hide focused controls." },
-  { area: "Screen readers & dynamic content", criteria: "1.3.1, 1.3.2, 4.1.2, 4.1.3", check: "Test landmarks, headings, control names, conditional fields, validation messages, progress, autosave and submission announcements with a screen reader." },
-  { area: "Forms & authentication", criteria: "1.3.5, 3.3.1–3.3.4, 3.3.7, 3.3.8", check: "Verify labels, autocomplete, required instructions, error recovery, review before submission, reused information, and paste/password-manager support in login and resume flows." },
-  { area: "Branding, contrast & images", criteria: "1.1.1, 1.4.1, 1.4.3, 1.4.5, 1.4.11", check: "Check each site's effective colors and content: text contrast 4.5:1 (large text 3:1), interface contrast 3:1, meaningful alternatives, and information conveyed beyond color." },
-  { area: "Responsive layouts & text", criteria: "1.3.4, 1.4.4, 1.4.10, 1.4.12, 1.4.13", check: "Test both templates, orientation, 200% text resize, 320 CSS-pixel reflow, custom text spacing, and dismissible hover/focus content without loss of information or controls." },
-  { area: "Touch, motion & timing", criteria: "2.2.1, 2.2.2, 2.3.1, 2.5.1–2.5.4, 2.5.7, 2.5.8", check: "Verify single-pointer alternatives, cancellation, dragging alternatives, target sizes of 24 × 24 CSS pixels or permitted exceptions, timeout controls, and pause controls for moving content." },
-  { area: "Content & complete processes", criteria: "1.2.1–1.2.5, 2.4.2, 2.4.4–2.4.6, 3.1.1, 3.1.2, 3.2.1–3.2.6", check: "Review page titles, links, language, consistent navigation/help, media alternatives and every step from eligibility through receipt, including linked documents and third-party steps. Record justification where a criterion is not applicable." },
-];

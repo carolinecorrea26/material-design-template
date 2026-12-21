@@ -8,7 +8,7 @@ import { ApplicationSessionContext } from '../../app/ApplicationSessionContext';
 import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { sourceHealthForms, sourceHealthForm, sourceFormQuestions, defaultPreviewOptions } from '../../../.storybook/healthForms/catalog';
 import SourceHealthFormPage, { sourceFormPreviewArgs, type SourceHealthFormPageProps } from '../../../.storybook/healthForms/SourceHealthFormPage';
-import source from '../../migration/sources/health-forms-questions.json';
+import source from '../../../.storybook/healthForms/health-forms-questions.json';
 import { Processing } from '../../components/health/HealthQdPage.stories';
 import type { SharedCatalog } from '../../persistence/sharedCatalog';
 import { readSharedCatalogFile } from '../../test/sharedCatalogFile';

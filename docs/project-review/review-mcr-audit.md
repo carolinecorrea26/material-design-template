@@ -2,7 +2,7 @@
 
 November 13, 2026 — CHG-061. Scope: the global Review model and ASCE effective
 Site. Evidence: normalized Master Client Requirements v78,
-`src/migration/sources/mcr-v78.json`, Read & Sign and ElectrConsent sheets.
+`docs/mcr/mcr-v78.json`, Read & Sign and ElectrConsent sheets.
 
 The user confirmed that the MCR product-based underwriting flag supersedes the
 earlier ASCE health-question-participation exception. The user also confirmed

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { journeyCatalog, journeyLibrary } from '../migration/freshStartJourneyFixtures';
+import { journeyCatalog, journeyLibrary } from '../test/journeyFixtures';
 import { categoryEligibility, readCategoryEligibilityPolicy } from './categoryEligibilityPolicy';
 import { resolveEffectiveEligibility } from './effectiveSite';
 import { requirementCoverageRows } from './requirementCoverage';

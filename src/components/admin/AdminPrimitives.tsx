@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Box, Paper, Stack, Typography } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
 import LibraryTag from "../docs/LibraryTag";
 import SectionHeading from "../layout/SectionHeading";
 import presentation from "../../../requirements/global/presentation-tokens.json";
@@ -32,8 +32,4 @@ export function Section({ title, description, action, children }: { title: strin
 
 export function StatusChip({ label }: { label: string }) {
   return <LibraryTag label={label} />;
-}
-
-export function PlaceholderPanel({ children }: { children: ReactNode }) {
-  return <Paper variant="outlined" sx={{ p: 2.5, borderStyle: "dashed", bgcolor: "background.paper" }}>{children}</Paper>;
 }

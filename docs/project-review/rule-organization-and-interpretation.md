@@ -1,6 +1,6 @@
 # Rule organization and interpretation
 
-October 20, 2026. The latest supplied MCR is `Master Client Requirements_09_28_2026_v78 (1).xlsx`. Its immutable extraction is `src/migration/sources/mcr-v78.json`; workbook and extraction hashes are pinned in `activeSiteScope.ts`. Review applies to ABE, AMA, ASCE, AVMA, CSEA, NSO, ISITRUST, Standard WAEPA and WAEPA GI. Other variants are deferred; Demo is synthetic.
+October 20, 2026. The latest supplied MCR is `Master Client Requirements_09_28_2026_v78 (1).xlsx`. Its immutable extraction is `docs/mcr/mcr-v78.json`; workbook and extraction hashes are pinned in `activeSiteScope.ts`. Review applies to ABE, AMA, ASCE, AVMA, CSEA, NSO, ISITRUST, Standard WAEPA and WAEPA GI. Other variants are deferred; Demo is synthetic.
 
 ## Interpreting source instructions
 

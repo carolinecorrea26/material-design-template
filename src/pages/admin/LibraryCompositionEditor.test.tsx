@@ -1,13 +1,12 @@
 import { webcrypto } from 'node:crypto';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';
-import { createReviewedMigrationDatabase } from '../../migration/fixtures';
-import { LocalStorageAdapter } from '../../persistence/localAdapter';
-import { createPortalDataRepository } from '../../repositories/portalDataRepository';
 import { validateSharedCatalog } from '../../persistence/sharedCatalog';
 import { createLibraryDraft, editDraftPageRequirement, editDraftParticipation, sitePageRequirementOptions, type LibraryDraft } from '../../domain/libraryDraft';
 import LibraryCompositionEditor from './LibraryCompositionEditor';
+import { freshStartSource } from '../../domain/freshStartCatalog';
 import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
+import { publishedCatalogRepository } from '../../test/publishedCatalogRepository';
 
 const catalog = validateSharedCatalog(readSharedCatalogFile());
 const draft = (): LibraryDraft => ({ formatVersion: 1, siteKey: 'asce', baseRevision: `local:v1:sha256:${'0'.repeat(64)}`, editVersion: 0, data: structuredClone(catalog.data) });
@@ -24,16 +23,19 @@ it('offers only declared Beneficiary and Payment page controls', () => {
 
 it('enforces the same page permissions at the draft mutation boundary and supports optional mode', async () => {
   vi.stubGlobal('crypto', webcrypto);
-  const original = createLibraryDraft(await createPortalDataRepository(new LocalStorageAdapter(createReviewedMigrationDatabase())).open(), 'asce');
+  const original = createLibraryDraft(await publishedCatalogRepository().open(), 'asce');
   for (const page of ['membership', 'contact', 'health-qd', 'resume']) {
     expect(sitePageRequirementOptions(page)).toEqual([]);
     expect(() => editDraftParticipation(original, 'page', page, false)).toThrow('Page participation is global');
   }
+  const authored = (page: string) => freshStartSource().fields.sitePages!.asce[page].requirement;
   for (const page of ['beneficiary', 'payment']) {
     expect(sitePageRequirementOptions(page)).toEqual(['none', 'optional', 'required']);
-    const edited = editDraftPageRequirement(original, page, 'optional');
-    expect(edited.data.sitePages.find(row => row.siteKey === 'asce' && row.pageKey === page)?.requirement).toBe('optional');
-    expect(edited.editVersion).toBe(original.editVersion + 1);
+    for (const requirement of ['none', 'optional', 'required'] as const) {
+      const edited = editDraftPageRequirement(original, page, requirement);
+      expect(edited.data.sitePages.find(row => row.siteKey === 'asce' && row.pageKey === page)?.requirement).toBe(requirement);
+      expect(edited.editVersion).toBe(original.editVersion + 1);
+    }
+    expect(original.data.sitePages.find(row => row.siteKey === 'asce' && row.pageKey === page)?.requirement).toBe(authored(page));
   }
-  expect(original.data.sitePages.find(row => row.siteKey === 'asce' && row.pageKey === 'payment')?.requirement).toBe('required');
 });

@@ -1,29 +1,30 @@
-import { afterEach, beforeAll, expect, it, vi } from "vitest";
-import { createReviewedMigrationDatabase } from "../migration/fixtures";
-import type { EffectiveSiteData } from "./effectiveSite";
+import { afterEach, expect, it, vi } from "vitest";
 import { buildPrototypeAssociationContext } from "./prototypeAssociationProjection";
-import { installPrototypeLibrary } from "./prototypeLibrary";
-import { resolveSnapshotTestLibrary as resolvePrototypeLibrary } from "../migration/snapshotTestLibrary";
+import { installPrototypeLibrary, resolvePrototypeLibrary } from "./prototypeLibrary";
+import { freshStartSource } from "./freshStartCatalog";
+import { journeyCatalog, journeyLibrary } from "../test/journeyFixtures";
 import { getAssociation, getMemberAssociationsForHost, getAssociationsForSite, getHostingAssociation, getHostingAssociationForSite, getSite, getSiteAssociations, getSitesForHostingAssociation, getTpa, getTpaForAssociation, siteRepository } from "../repositories/sites";
 import { resolveActiveAssociation } from "../data/associationSelection";
 import { resolveEffectiveBranding } from "../data/resolvers";
 import { getClientPageFields } from "../config/clientFields/getClientPageFields";
 
-let data: EffectiveSiteData;
-beforeAll(() => { data = createReviewedMigrationDatabase(); }, 120000);
+// Site identity, Association links and policies are authored per Site; edits go
+// through a copy of the fresh source so they survive the compile.
+const data = journeyCatalog.data;
 afterEach(() => { installPrototypeLibrary(null); vi.restoreAllMocks(); window.history.replaceState(null, "", "/"); window.sessionStorage.clear(); });
 
 it("uses captured membership definitions and enablement without a static read", () => {
-  const changed = structuredClone(data);
-  const links = changed.siteAssociations.filter(row => row.siteKey === "isitrust");
+  const changed = structuredClone(data), source = freshStartSource();
+  const links = source.siteApplication.isitrust.records.siteAssociations!;
+  const enabled = links.filter(row => row.enabled).length;
   const association = changed.associations.find(row => row.key === links[0].associationKey)!;
   association.definition.name = "Stored membership organization";
   links[1].enabled = false;
   const staticRead = vi.spyOn(siteRepository, "getAssociationsForSite");
-  const installed = resolvePrototypeLibrary(changed, "isitrust", "captured");
+  const installed = resolvePrototypeLibrary(changed, "isitrust", "captured", source);
   installPrototypeLibrary(installed);
   expect(getSite("isitrust")?.associationSelection?.mode).toBe("select");
-  expect(getAssociationsForSite("isitrust")).toHaveLength(25);
+  expect(getAssociationsForSite("isitrust")).toHaveLength(enabled - 1);
   expect(resolveActiveAssociation("isitrust", { selectedAssociationId: association.key }).association?.name).toBe("Stored membership organization");
   expect(resolveActiveAssociation("isitrust", { selectedAssociationId: links[1].associationKey }).status).toBe("invalid");
   window.history.replaceState(null, "", "/membership?site=isitrust");
@@ -36,27 +37,27 @@ it("uses captured membership definitions and enablement without a static read", 
 });
 
 it.each(["waepa", "waepa-gi"])("preserves fixed Association selection for %s", siteKey => {
-  installPrototypeLibrary(resolvePrototypeLibrary(data, siteKey, "fixed"));
+  installPrototypeLibrary(journeyLibrary(siteKey));
   expect(resolveActiveAssociation(siteKey)).toMatchObject({ status: "resolved", association: { id: "waepa", hostingAssociationId: "waepa" } });
   if (siteKey === "waepa") expect(resolveActiveAssociation("waepa-standard").status).toBe("resolved");
 });
 
 it("uses stored URL policy and Association branding, including missing-logo fallback", () => {
-  const changed = structuredClone(data);
-  const policy = changed.sitePolicies.find(row => row.siteKey === "asce")!;
+  const changed = structuredClone(data), source = freshStartSource();
+  const policy = source.siteProducts.asce.catalog!.sitePolicies![0];
   policy.definition.associationSelection = { mode: "url-parameter", urlParameter: "association" };
   policy.definition.associationBranding = { useAssociationLogo: true };
-  const link = changed.siteAssociations.find(row => row.siteKey === "asce")!;
+  const link = source.siteApplication.asce.records.siteAssociations![0];
   const association = changed.associations.find(row => row.key === link.associationKey)!;
   association.definition.logo = "/association/stored-logo.svg";
   association.definition.logoAlt = "Stored Association logo";
-  installPrototypeLibrary(resolvePrototypeLibrary(changed, "asce", "url"));
+  installPrototypeLibrary(resolvePrototypeLibrary(changed, "asce", "url", source));
   expect(resolveActiveAssociation("asce").status).toBe("missing");
   expect(resolveActiveAssociation("asce", { urlAssociationId: "foreign" }).status).toBe("invalid");
   expect(resolveActiveAssociation("asce", { urlAssociationId: association.key }).status).toBe("resolved");
   expect(resolveEffectiveBranding({ siteId: "asce", associationId: association.key })).toMatchObject({ logo: "/association/stored-logo.svg", logoAlt: "Stored Association logo" });
   delete association.definition.logo;
-  const installed = resolvePrototypeLibrary(changed, "asce", "no-logo");
+  const installed = resolvePrototypeLibrary(changed, "asce", "no-logo", source);
   installPrototypeLibrary(installed);
   expect(resolveEffectiveBranding({ siteId: "asce", associationId: association.key }).logo).toBe(installed.client.branding.logo);
 });
@@ -76,7 +77,7 @@ it("rejects missing tables, broken references, duplicate links and foreign owner
 });
 
 it("keeps Association context attached to the installed Site and uses catalog mode when uninstalled", () => {
-  installPrototypeLibrary(resolvePrototypeLibrary(data, "asce", "isolation"));
+  installPrototypeLibrary(journeyLibrary("asce"));
   expect(getAssociationsForSite("asce").every(row => row.hostingAssociationId === "asce")).toBe(true);
   expect(resolveActiveAssociation("asce", { selectedAssociationId: "waepa" }).association?.id).not.toBe("waepa");
   installPrototypeLibrary(null);
@@ -84,7 +85,7 @@ it("keeps Association context attached to the installed Site and uses catalog mo
 });
 
 it("uses captured TPA and Association identity for template lookups even when IDs differ from keys", () => {
-  const changed = structuredClone(data);
+  const changed = structuredClone(data), source = freshStartSource();
   const client = changed.associationEntities.find(row => row.key === "waepa")!;
   const organization = changed.organizations.find(row => row.id === client.organizationId)!;
   organization.id = "persisted-tpa-uuid";
@@ -94,6 +95,7 @@ it("uses captured TPA and Association identity for template lookups even when ID
   client.organizationId = organization.id;
   client.name = "Captured hosting Association";
   for (const site of changed.sites.filter(row => row.hostingAssociationId === oldClientId)) site.hostingAssociationId = client.id;
+  for (const site of source.siteApplication["waepa-gi"].records.sites!) site.hostingAssociationId = client.id;
   const profile = changed.organizationProfiles.find(row => row.organizationKey === organization.key)!;
   profile.definition.name = "Stale copied profile name";
   profile.definition.support = { email: "captured@example.test" };
@@ -101,7 +103,7 @@ it("uses captured TPA and Association identity for template lookups even when ID
   association.definition.name = "Captured membership Association";
   const tpaRead = vi.spyOn(siteRepository, "getTpaForAssociation");
   const associationRead = vi.spyOn(siteRepository, "getAssociation");
-  installPrototypeLibrary(resolvePrototypeLibrary(changed, "waepa-gi", "captured-identity"));
+  installPrototypeLibrary(resolvePrototypeLibrary(changed, "waepa-gi", "captured-identity", source));
   expect(getHostingAssociationForSite("waepa-gi")).toMatchObject({ id: "waepa", name: client.name, tpaId: organization.id });
   expect(getHostingAssociation("waepa")?.name).toBe(client.name);
   expect(getTpaForAssociation("waepa")).toMatchObject({ id: organization.id, name: organization.name, support: { email: "captured@example.test" } });

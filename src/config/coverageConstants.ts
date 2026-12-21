@@ -7,15 +7,6 @@ export {
 
 export const RATE_CALCULATION_DELAY_MS = 900;
 
-/**
- * Returns the appropriate benefit amount label for a coverage category.
- */
-export function getBenefitAmountLabel(categoryId: CoverageCategoryId): string {
-  return categoryId === "DI" || categoryId === "OO"
-    ? "Monthly benefit amount"
-    : "Benefit amount";
-}
-
 export const categoryMaxAggregate: Record<CoverageCategoryId, string | null> = {
   LI: "$2,000,000",
   AD: null,

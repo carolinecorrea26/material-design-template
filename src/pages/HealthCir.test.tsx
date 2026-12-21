@@ -2,7 +2,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
-import { journeyLibrary, syntheticJourneySource } from "../migration/freshStartJourneyFixtures";
+import { journeyLibrary, syntheticJourneySource } from "../test/journeyFixtures";
 import { installPrototypeLibrary } from "../domain/prototypeLibrary";
 import { ApplicationFormContext } from "../app/ApplicationFormContext";
 import { ApplicationSessionProvider } from "../app/ApplicationSessionContext";

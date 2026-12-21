@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import { afterEach, expect, it } from 'vitest';
-import { journeyLibrary, journeySiteKeys, journeyFormValues } from '../migration/freshStartJourneyFixtures';
-import { createCoverageJourneyFixture } from '../migration/coverageJourneyExceptionAcceptance';
+import { journeyLibrary, journeySiteKeys, journeyFormValues } from '../test/journeyFixtures';
+import { createCoverageJourneyFixture } from '../dev/utils/coverageScenario';
 import { installPrototypeLibrary } from './prototypeLibrary';
 import { resolveApplicationCoverage, applicationUnderwriting } from './coverageRuntime';
 import { resolveCoverageJourneyPolicy } from './coverageJourneyPolicy';
