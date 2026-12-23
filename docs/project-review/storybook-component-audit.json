@@ -39625,7 +39625,7 @@
       "elements": [
         {
           "tag": "PageShell",
-          "line": 615,
+          "line": 613,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/PageShell",
@@ -39634,7 +39634,7 @@
         },
         {
           "tag": "FormFieldDefinitions",
-          "line": 621,
+          "line": 619,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/forms/FormFieldDefinitions",
@@ -39643,7 +39643,7 @@
         },
         {
           "tag": "Box",
-          "line": 622,
+          "line": 620,
           "occurrences": 6,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -39652,7 +39652,7 @@
         },
         {
           "tag": "FormShell",
-          "line": 623,
+          "line": 621,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/FormShell",
@@ -39661,7 +39661,7 @@
         },
         {
           "tag": "Breadcrumbs",
-          "line": 639,
+          "line": 637,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/navigation/ProgressStep",
@@ -39670,7 +39670,7 @@
         },
         {
           "tag": "PageHeader",
-          "line": 643,
+          "line": 641,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/PageHeader",
@@ -39679,7 +39679,7 @@
         },
         {
           "tag": "Alert",
-          "line": 658,
+          "line": 656,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -39688,7 +39688,7 @@
         },
         {
           "tag": "InlineContentLinks",
-          "line": 659,
+          "line": 657,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/content/InlineContentLinks",
@@ -39697,7 +39697,7 @@
         },
         {
           "tag": "PageAlert",
-          "line": 663,
+          "line": 661,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/feedback/PageAlert",
@@ -39706,13 +39706,13 @@
         },
         {
           "tag": "form",
-          "line": 664,
+          "line": 662,
           "occurrences": 1,
           "kind": "native-element"
         },
         {
           "tag": "HeadingScope",
-          "line": 669,
+          "line": 667,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/SectionHeading",
@@ -39721,7 +39721,7 @@
         },
         {
           "tag": "PageNav",
-          "line": 679,
+          "line": 677,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/navigation/PageNav",
@@ -39730,7 +39730,7 @@
         },
         {
           "tag": "ProgressSavedSnackbar",
-          "line": 696,
+          "line": 694,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/feedback/ProgressSavedSnackbar",
@@ -39739,7 +39739,7 @@
         },
         {
           "tag": "ProgressStep",
-          "line": 702,
+          "line": 700,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/navigation/ProgressStep",
@@ -39796,7 +39796,7 @@
       "elements": [
         {
           "tag": "AppShell",
-          "line": 73,
+          "line": 78,
           "occurrences": 3,
           "kind": "source-component",
           "origin": "../components/layout/AppShell",
@@ -39805,7 +39805,7 @@
         },
         {
           "tag": "ErrorPage",
-          "line": 73,
+          "line": 78,
           "occurrences": 2,
           "kind": "source-component",
           "origin": "../pages/ErrorPage",
@@ -39813,8 +39813,24 @@
           "symbol": "default"
         },
         {
+          "tag": "Home",
+          "line": 90,
+          "occurrences": 1,
+          "kind": "source-component",
+          "origin": "../pages/Home",
+          "source": "src/pages/Home.tsx",
+          "symbol": "default"
+        },
+        {
+          "tag": "PageComponent",
+          "line": 90,
+          "occurrences": 2,
+          "kind": "local-composition",
+          "source": "src/app/router.tsx"
+        },
+        {
           "tag": "LoadingSpinner",
-          "line": 85,
+          "line": 96,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/feedback/LoadingSpinner",
@@ -39823,7 +39839,7 @@
         },
         {
           "tag": "InternalPageShell",
-          "line": 96,
+          "line": 107,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/InternalPageShell",
@@ -39831,24 +39847,17 @@
           "symbol": "default"
         },
         {
-          "tag": "PageComponent",
-          "line": 97,
-          "occurrences": 2,
-          "kind": "local-composition",
-          "source": "src/app/router.tsx"
-        },
-        {
-          "tag": "Home",
-          "line": 101,
+          "tag": "ThemeProvider",
+          "line": 112,
           "occurrences": 1,
-          "kind": "source-component",
-          "origin": "../pages/Home",
-          "source": "src/pages/Home.tsx",
-          "symbol": "default"
+          "kind": "package-component",
+          "origin": "@mui/material/styles",
+          "source": null,
+          "symbol": "ThemeProvider"
         },
         {
           "tag": "AdminCenterShell",
-          "line": 108,
+          "line": 119,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/admin/AdminCenterShell",
@@ -39857,154 +39866,154 @@
         },
         {
           "tag": "AdminHome",
-          "line": 110,
-          "occurrences": 1,
-          "kind": "local-composition",
-          "source": "src/app/router.tsx"
-        },
-        {
-          "tag": "AccountSettings",
-          "line": 111,
-          "occurrences": 3,
-          "kind": "local-composition",
-          "source": "src/app/router.tsx"
-        },
-        {
-          "tag": "AdminPlaceholder",
-          "line": 114,
-          "occurrences": 1,
-          "kind": "local-composition",
-          "source": "src/app/router.tsx"
-        },
-        {
-          "tag": "MigrationScheduleWorkspace",
-          "line": 115,
-          "occurrences": 1,
-          "kind": "local-composition",
-          "source": "src/app/router.tsx"
-        },
-        {
-          "tag": "SitesWorkspace",
-          "line": 116,
-          "occurrences": 1,
-          "kind": "local-composition",
-          "source": "src/app/router.tsx"
-        },
-        {
-          "tag": "TemplatesWorkspace",
-          "line": 117,
-          "occurrences": 1,
-          "kind": "local-composition",
-          "source": "src/app/router.tsx"
-        },
-        {
-          "tag": "TemplateEditorWorkspace",
-          "line": 118,
-          "occurrences": 1,
-          "kind": "local-composition",
-          "source": "src/app/router.tsx"
-        },
-        {
-          "tag": "PortalLibrary",
-          "line": 119,
-          "occurrences": 2,
-          "kind": "local-composition",
-          "source": "src/app/router.tsx"
-        },
-        {
-          "tag": "FilingWorkspace",
           "line": 121,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
         },
         {
-          "tag": "ChangesWorkspace",
+          "tag": "AccountSettings",
           "line": 122,
-          "occurrences": 2,
+          "occurrences": 3,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
         },
         {
-          "tag": "ReleasesWorkspace",
-          "line": 124,
-          "occurrences": 2,
+          "tag": "AdminPlaceholder",
+          "line": 125,
+          "occurrences": 1,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
         },
         {
-          "tag": "ApplicantAdminWorkspace",
+          "tag": "MigrationScheduleWorkspace",
           "line": 126,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
         },
         {
-          "tag": "TutorialsWorkspace",
-          "line": 128,
-          "occurrences": 2,
+          "tag": "SitesWorkspace",
+          "line": 127,
+          "occurrences": 1,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
         },
         {
-          "tag": "SiteBuilderWorkspace",
+          "tag": "TemplatesWorkspace",
+          "line": 128,
+          "occurrences": 1,
+          "kind": "local-composition",
+          "source": "src/app/router.tsx"
+        },
+        {
+          "tag": "TemplateEditorWorkspace",
+          "line": 129,
+          "occurrences": 1,
+          "kind": "local-composition",
+          "source": "src/app/router.tsx"
+        },
+        {
+          "tag": "PortalLibrary",
           "line": 130,
           "occurrences": 2,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
         },
         {
-          "tag": "PortalBuilderWorkspace",
-          "line": 131,
-          "occurrences": 1,
-          "kind": "local-composition",
-          "source": "src/app/router.tsx"
-        },
-        {
-          "tag": "UrlParameterBuilderWorkspace",
+          "tag": "FilingWorkspace",
           "line": 132,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
         },
         {
-          "tag": "ApplicationsWorkspace",
+          "tag": "ChangesWorkspace",
           "line": 133,
           "occurrences": 2,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
         },
         {
-          "tag": "AnalyticsWorkspace",
+          "tag": "ReleasesWorkspace",
           "line": 135,
-          "occurrences": 1,
+          "occurrences": 2,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
         },
         {
-          "tag": "IssueLogWorkspace",
-          "line": 136,
-          "occurrences": 1,
-          "kind": "local-composition",
-          "source": "src/app/router.tsx"
-        },
-        {
-          "tag": "AccessibilityWorkspace",
+          "tag": "ApplicantAdminWorkspace",
           "line": 137,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
         },
         {
+          "tag": "TutorialsWorkspace",
+          "line": 139,
+          "occurrences": 2,
+          "kind": "local-composition",
+          "source": "src/app/router.tsx"
+        },
+        {
+          "tag": "SiteBuilderWorkspace",
+          "line": 141,
+          "occurrences": 2,
+          "kind": "local-composition",
+          "source": "src/app/router.tsx"
+        },
+        {
+          "tag": "PortalBuilderWorkspace",
+          "line": 142,
+          "occurrences": 1,
+          "kind": "local-composition",
+          "source": "src/app/router.tsx"
+        },
+        {
+          "tag": "UrlParameterBuilderWorkspace",
+          "line": 143,
+          "occurrences": 1,
+          "kind": "local-composition",
+          "source": "src/app/router.tsx"
+        },
+        {
+          "tag": "ApplicationsWorkspace",
+          "line": 144,
+          "occurrences": 2,
+          "kind": "local-composition",
+          "source": "src/app/router.tsx"
+        },
+        {
+          "tag": "AnalyticsWorkspace",
+          "line": 146,
+          "occurrences": 1,
+          "kind": "local-composition",
+          "source": "src/app/router.tsx"
+        },
+        {
+          "tag": "IssueLogWorkspace",
+          "line": 147,
+          "occurrences": 1,
+          "kind": "local-composition",
+          "source": "src/app/router.tsx"
+        },
+        {
+          "tag": "AccessibilityWorkspace",
+          "line": 148,
+          "occurrences": 1,
+          "kind": "local-composition",
+          "source": "src/app/router.tsx"
+        },
+        {
           "tag": "PortalUsers",
-          "line": 138,
+          "line": 149,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
         },
         {
           "tag": "AdministrationWorkspace",
-          "line": 138,
+          "line": 149,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/app/router.tsx"
@@ -46689,7 +46698,7 @@
         {
           "tag": "Box",
           "line": 85,
-          "occurrences": 3,
+          "occurrences": 2,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
@@ -49537,7 +49546,7 @@
       "elements": [
         {
           "tag": "ErrorPage",
-          "line": 73,
+          "line": 71,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./ErrorPage",
@@ -49546,7 +49555,7 @@
         },
         {
           "tag": "PageShell",
-          "line": 88,
+          "line": 86,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/PageShell",
@@ -49555,7 +49564,7 @@
         },
         {
           "tag": "AppSnackbar",
-          "line": 89,
+          "line": 87,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/feedback/AppSnackbar",
@@ -49564,7 +49573,7 @@
         },
         {
           "tag": "FormShell",
-          "line": 90,
+          "line": 88,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/FormShell",
@@ -49573,7 +49582,7 @@
         },
         {
           "tag": "Stack",
-          "line": 91,
+          "line": 89,
           "occurrences": 5,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -49582,7 +49591,7 @@
         },
         {
           "tag": "ReceiptConfirmation",
-          "line": 93,
+          "line": 91,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/receipt/ReceiptConfirmation",
@@ -49591,7 +49600,7 @@
         },
         {
           "tag": "Typography",
-          "line": 105,
+          "line": 102,
           "occurrences": 4,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -49600,7 +49609,7 @@
         },
         {
           "tag": "Button",
-          "line": 106,
+          "line": 103,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -49609,7 +49618,7 @@
         },
         {
           "tag": "HeadingScope",
-          "line": 111,
+          "line": 108,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/SectionHeading",
@@ -49618,7 +49627,7 @@
         },
         {
           "tag": "ReceiptDecisions",
-          "line": 112,
+          "line": 109,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/receipt/ReceiptDecisions",
@@ -49627,7 +49636,7 @@
         },
         {
           "tag": "SiteSupport",
-          "line": 114,
+          "line": 111,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/SiteSupport",
@@ -49636,7 +49645,7 @@
         },
         {
           "tag": "Divider",
-          "line": 116,
+          "line": 113,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -49645,7 +49654,7 @@
         },
         {
           "tag": "ReceiptCoverageDecision",
-          "line": 125,
+          "line": 122,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/receipt/ReceiptCoverageDecision",
@@ -49654,7 +49663,7 @@
         },
         {
           "tag": "EstimatedRate",
-          "line": 132,
+          "line": 129,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/coverage/EstimatedRate",
@@ -49663,7 +49672,7 @@
         },
         {
           "tag": "ApplicantSectionDivider",
-          "line": 135,
+          "line": 132,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../app/sections/ConfiguredApplicantSectionDivider",
@@ -49672,7 +49681,7 @@
         },
         {
           "tag": "SectionHeading",
-          "line": 136,
+          "line": 133,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/SectionHeading",
@@ -49681,7 +49690,7 @@
         },
         {
           "tag": "ProductCard",
-          "line": 147,
+          "line": 144,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/ProductCard",
@@ -49690,7 +49699,7 @@
         },
         {
           "tag": "Alert",
-          "line": 148,
+          "line": 145,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -50109,7 +50118,7 @@
     ".storybook/forms/SectionStoryForm.tsx": "8441985174b97b596af851838ed3024cc468c5fe87222aecbdb142b00be2c8c5",
     ".storybook/globalTemplateDecorator.tsx": "4b2997d7abe6464e90619cf785c927f96d587ea2472ef4163ed9979786832f40",
     ".storybook/healthForms/SourceHealthFormPage.tsx": "af6f49f9161f77add59a4819cf17b63e106bdc8396c6f3e1918bdd0b48df23d8",
-    ".storybook/healthForms/catalog.ts": "312899bf0684122820fa8614ef2516eed66dc41af3a8c1cd52155e12cc54071b",
+    ".storybook/healthForms/catalog.ts": "170eda3dfd0aafdad78c2b35fe840474cab4d6659fc94e9472d0b28650dc522e",
     ".storybook/healthForms/validation.ts": "4abf1e82a95b949fc9deda2591aead44d7a6ccbb634bda5c6c18b2837f325b6a",
     ".storybook/healthPageScenario.ts": "e2a0e46cce3b2f4b58037cacabf6dee244ff772cd464755b41e5bb54bd1b1d8f",
     ".storybook/healthQuestionExample.tsx": "97ba2ea13d1c889143fa118c174df4b5efecf51b0caff6a77071c1756935e6f4",
@@ -50129,12 +50138,12 @@
     "src/app/ApplicationSessionGuard.tsx": "9600c8487f428ecabe7c186719945340fe56caa7d0285745f66dd32c071a522e",
     "src/app/PortalDataProvider.tsx": "e84e0d53815cf4f855b84f33ccf48f4c051424a8d31eb0343b6e07d593088519",
     "src/app/RoutePage.stories.tsx": "e0e4baf131635f85b7e4270a9bcc20d679c9db4f6b1c9ddd5658040eaef9fb46",
-    "src/app/RoutePage.tsx": "a101a4a5b9bf4aaebae1b5aca3287579cf001a71970c296f42860edcc5224737",
+    "src/app/RoutePage.tsx": "9fc2c46de2e0dc4ac243444e6a183d9389460bb87937605cd41c4715e496fa3f",
     "src/app/SinglePageApplication.stories.tsx": "392c54d86e581eb49225e2daa5c4a28126165a2346f77d493e49e32e99ce0f92",
     "src/app/SinglePageApplication.tsx": "4815c93acdff499abcb68f34f6193cd09e5777fa64da7898d5cec952bbcf0f97",
     "src/app/SinglePageFlowContext.tsx": "04c338818eae0c21299181da5c706d0ad90e4924af6e37bf90da360ade9f75d4",
     "src/app/pageComponents.tsx": "d31bc055801f3cd70b44661d7e72fe722ee71d467663ab5c008c580c702eba16",
-    "src/app/router.tsx": "d24808f6542d9895bdab5b75fa558d619858bd091ddaf36ef355b69690ebe9a9",
+    "src/app/router.tsx": "68a0bb846115a52f98953468a96d89ce3d05fa8af16dad086c691c40c03c6662",
     "src/app/sections/ConfiguredApplicantSectionDivider.tsx": "3f7d056d15de4f43d1a562bb92011bfedc8b26a5c65e7bb12b8d1f326d491c55",
     "src/app/sections/ConfiguredApplicationDocumentPreview.tsx": "fa7e5738f3473dcda097704b2be5419039ea18d3d977b4868c34f36ccac30d44",
     "src/app/sections/ConfiguredContactSections.tsx": "2c96b887b43499fb86c3cc72aaeb0c7a3a7539695a934c0252eaa29e47e4a0ec",
@@ -50393,8 +50402,8 @@
     "src/components/layout/SectionHeading.tsx": "c936a2d48b61f35b40f2117d0ef3aaeda8a551722d4589553cf093366a4e329d",
     "src/components/layout/SendApplicationDialog.stories.tsx": "d3139e2aab58d9dd0e589207edb76e7f4c9593f104fbb88fdbebdd4f36dd1c2d",
     "src/components/layout/SendApplicationDialog.tsx": "cb6bea7ad4e494a052cc40c04e52589fe37c74e38ee0bcce11782b1838aa5e1b",
-    "src/components/layout/SinglePageSections.tsx": "ef77de0f3179b575673cc3aed7fb177012d50b9298942c15765abd32a5e94227",
-    "src/components/layout/SiteSupport.stories.tsx": "3badcfb1a823f7e03a84175699076598f064389cb93204f5b01ec00051401081",
+    "src/components/layout/SinglePageSections.tsx": "03a847f6c21ef91a9dc347fa6e0316576bcf87c2c2fe5d6d5f00464df136294c",
+    "src/components/layout/SiteSupport.stories.tsx": "aa249456c97cc90f5469901e4a5d6c25dc5b8c3c2d3116cfe2a351cc6545b131",
     "src/components/layout/SiteSupport.tsx": "9224e888ab4bfb4467755ef927381b5a0951954ee51e461b7eab8c063a20da44",
     "src/components/layout/StandaloneFormPage.stories.tsx": "d662087826fd912767a308fd97b625d5ac4791c4327af3f424a928806a048516",
     "src/components/layout/StandaloneFormPage.tsx": "8c7d82894c549a47eca33cf025511e2f7b3ebe48d0a0986345250efe3db9d7ca",
@@ -50423,7 +50432,7 @@
     "src/components/receipt/ReceiptConfirmation.tsx": "c002df2f0f054eb04b96eef2d32f7235bd67b17ca0da962ff1c9b2bc6dc622ed",
     "src/components/receipt/ReceiptCoverageDecision.stories.tsx": "41e503725b75e76b7aea69757da247d5c1e513566b11e4c30b45282f0ecc198f",
     "src/components/receipt/ReceiptCoverageDecision.tsx": "9d9bdffe1d0d9e9cdb5a5896c75f94c8ab2088e3e99dbef4b0c7632db3a22e3f",
-    "src/components/receipt/ReceiptDecisions.stories.tsx": "4eea8684792cf83c5ac06d8d85cc81be5f40954ff8908981e5f5f011957cc769",
+    "src/components/receipt/ReceiptDecisions.stories.tsx": "521d9857e0512f7898f65f24c13e3c646ea97d6f13c0f5f81a8f8afdb7471b45",
     "src/components/receipt/ReceiptDecisions.tsx": "4008ac851951507a01b0616b04c366211692dbb16aef7e38d3407c5cc8132b55",
     "src/components/receipt/ReceiptPage.stories.tsx": "c794b4df72fbf3dd8886225bcaa5def454af10353740999d07e2f20817029c58",
     "src/components/review/ReviewDocumentSection.stories.tsx": "98045005facf6348ffe9fd2b3f3fe990ab1722e9f660c7aaf460402b96eb8f79",
@@ -50468,7 +50477,7 @@
     "src/pages/PortalRequirementsProject.tsx": "190688b375ff3590e810c87bc7dae2476cbd09297ac8e200cddf7e1c976d9195",
     "src/pages/PortalTemplateProject.tsx": "9a2edbbe670aeb109645b8fdf22719327f2e0e6aba508fa61d3a5f869b906d5a",
     "src/pages/Profile.tsx": "1d2909c2bcff873f96f69f9d3b058e68490417a3f6a83cb6f14970f2d4decf67",
-    "src/pages/Receipt.tsx": "412e887fbfa3dfcbce4e1e4be8307370cde8bdb41211ca6b24b34e2d254f833b",
+    "src/pages/Receipt.tsx": "a20e3d0a9e9ea9ee3eec3ece4aeabbe904ddf7d3305e859b1bd24360cbd18f3d",
     "src/pages/Resume.tsx": "2e85e5dd1e685737e6f8632675b065aa492acf654b230e00fceeee44f630bc47",
     "src/pages/ResumeCode.tsx": "de5ee86282b69fcf6df838e5a586ecd5c20654c49dc684e0fb477a3f53c535a2",
     "src/pages/ResumeMethod.tsx": "35340ea560368021351997b2fc454bb571a9392a3889f9eb0e5201c438d748e2",

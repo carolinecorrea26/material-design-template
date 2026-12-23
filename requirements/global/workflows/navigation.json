@@ -49,7 +49,7 @@
         { "reference": "coverage-dependent-only-confirmation" },
         { "reference": "profile-advisor-handoff" },
         { "reference": "form-navigation-destination" },
-        "Open the destination route in Multi-page and Express, or advance the embedded section in Single-page.",
+        "Open the destination route in Multi-page and Express. In Single-page, advance the embedded form unless the destination is Receipt, which opens on its own route after submission.",
         { "reference": "recovery-transient-notifications" }
       ],
       "source": "User form transition review December 16, 2026; src/app/RoutePage.tsx; src/app/formPageTransition.ts; src/components/layout/AppBody.tsx; src/components/layout/SinglePageSections.tsx; src/app/RoutePage.navigation.test.tsx"

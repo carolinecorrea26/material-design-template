@@ -45,7 +45,6 @@ const CONFIG_ACCESSORS: Partial<Record<string, (client: ClientConfig) => unknown
     website: c.support.website,
     address: c.support.address,
   }),
-  "ClientConfig.emailSupport.hideContactBox": (c) => c.emailSupport?.hideContactBox,
   "ClientConfig.emailSupport.supportOverride": (c) => c.emailSupport?.supportOverride,
   "ClientConfig.emailSupport.contactOverride": (c) => c.emailSupport?.contactOverride,
   "ClientConfig.licenseInfo[]": (c) => c.licenseInfo,

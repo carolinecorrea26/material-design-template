@@ -66,10 +66,10 @@ export default function SinglePageSections({ initialPageId = "membership", rende
     setSectionTransition({ page: next, target });
   }, [flow, furthestPageId, navigationPending]);
 
-  const scrollTargetStepId = steps.find(step => step.pageIds.includes(scrollTarget ?? pageId))?.id ?? "receipt";
+  const scrollTargetStepId = steps.find(step => step.pageIds.includes(scrollTarget ?? pageId))?.id;
 
   useLayoutEffect(() => {
-    if (!scrollTarget) return;
+    if (!scrollTarget || !scrollTargetStepId) return;
     const section = sectionRefs.current.get(scrollTargetStepId);
     section?.scrollIntoView({ behavior: "instant", block: "start" });
     section?.focus({ preventScroll: true });
@@ -118,9 +118,6 @@ export default function SinglePageSections({ initialPageId = "membership", rende
             );
           })}
         </Stepper>
-        {pageId === "receipt" && <Box ref={(element: HTMLElement | null) => {
-          if (element) sectionRefs.current.set("receipt", element);
-        }} tabIndex={-1} sx={{ scrollMarginTop: "120px" }}>{renderPage("receipt")}</Box>}
       </Box>
     </SinglePageFlowContext>
   );

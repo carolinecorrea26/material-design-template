@@ -1383,8 +1383,8 @@
   "modules": [
     {
       "file": "src/app/RoutePage.tsx",
-      "sha256": "a101a4a5b9bf4aaebae1b5aca3287579cf001a71970c296f42860edcc5224737",
-      "lines": 709,
+      "sha256": "9fc2c46de2e0dc4ac243444e6a183d9389460bb87937605cd41c4715e496fa3f",
+      "lines": 707,
       "jsx": [
         "PageShell",
         "FormFieldDefinitions",
@@ -2935,8 +2935,8 @@
     },
     {
       "file": "src/components/layout/SinglePageSections.tsx",
-      "sha256": "ef77de0f3179b575673cc3aed7fb177012d50b9298942c15765abd32a5e94227",
-      "lines": 128,
+      "sha256": "03a847f6c21ef91a9dc347fa6e0316576bcf87c2c2fe5d6d5f00464df136294c",
+      "lines": 125,
       "jsx": [
         "SinglePageFlowContext",
         "AppSnackbar",
@@ -3441,8 +3441,8 @@
     },
     {
       "file": "src/pages/Receipt.tsx",
-      "sha256": "412e887fbfa3dfcbce4e1e4be8307370cde8bdb41211ca6b24b34e2d254f833b",
-      "lines": 161,
+      "sha256": "a20e3d0a9e9ea9ee3eec3ece4aeabbe904ddf7d3305e859b1bd24360cbd18f3d",
+      "lines": 158,
       "jsx": [
         "ErrorPage",
         "PageShell",

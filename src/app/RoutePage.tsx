@@ -286,7 +286,7 @@ export default function FormRoutePage({
   const singlePageFlow = useSinglePageFlow();
   const isSinglePage = Boolean(singlePageFlow);
   const [isSaving, setIsSaving] = useState(false);
-  const routePending = !isSinglePage && !!pendingLocation;
+  const routePending = Boolean(pendingLocation);
   // The current page stays in place, inert, until the destination is ready.
   const transitionPending = isSaving || !!singlePageFlow?.navigationPending || routePending;
 
@@ -327,9 +327,7 @@ export default function FormRoutePage({
   } = useForm<FormRoutePageFormValues>({
     defaultValues,
   });
-  const showNextSpinner = isSubmitting || isSaving || Boolean(isSinglePage
-    ? singlePageFlow?.advancing
-    : pendingLocation?.state?.showProgressSaved);
+  const showNextSpinner = isSubmitting || isSaving || Boolean(singlePageFlow?.advancing || pendingLocation?.state?.showProgressSaved);
 
   const watchedValues = { ...values, ...watch() };
 
@@ -479,7 +477,7 @@ export default function FormRoutePage({
       if (!destination) return;
 
       emitProgressSnapshot(nextNavigationValues);
-      if (singlePageFlow) {
+      if (singlePageFlow && destination !== "receipt") {
         singlePageFlow.completeSection(pageId, destination);
       } else {
         navigate(getPagePath(destination), { flushSync: true, state: { showProgressSaved: true } });

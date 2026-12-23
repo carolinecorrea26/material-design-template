@@ -7,7 +7,6 @@ import BrowseTable, { type BrowseColumn } from './BrowseTable';
 
 const { labels } = libraryLabels;
 const display = (value: unknown): string => {
-  if (typeof value === 'boolean') return value ? labels.hide : labels.show;
   if (value && typeof value === 'object' && !Object.values(value).some(Boolean)) return labels.inherited;
   return readableValue(value);
 };
@@ -17,7 +16,6 @@ function EmailConfigurationTable({ catalog, siteId }: { catalog: LibraryCatalog;
   const library = siteId ? resolveCompiledPrototypeLibrary(data, siteId, catalog.revision) : null;
   const contact = library ? resolveSiteSupportContact(library.site.siteKey, library) : null;
   const effectiveValues = contact && {
-    hideContactBox: contact.hideInEmail,
     supportOverride: { phone: contact.phone, email: contact.email, website: contact.website },
     contactOverride: { name: contact.name, acronym: contact.acronym },
   };

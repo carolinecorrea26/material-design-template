@@ -19,12 +19,12 @@ and substitutions used when rendering.
 | Consumer `purge-reminder` | Your insurance application progress | Applicant, when an incomplete consumer application expires and is deleted at its original 10-day deadline | Confirm the application was deleted. Offer **Start my application** and a copyable new-application URL for the effective Site. | Eligible |
 | Consumer `receipt` | Thank you! We’ve received your insurance request | Applicant, after all required signatures and successful submission. Also used for advisor-prepared applications. | Confirm receipt and summarize coverage decisions. Include the administrator signature and put the submission confirmation number in the email body text. When separate application types are submitted together, send one receipt and assign one confirmation number per application type. | Eligible |
 | Resume `resume-magic-link` | Your requested link to continue your application | Eligible saved applicant or saved advisor, after an explicit Resume link request and identity matching for that flow | Provide **Verify my email**, the 10-minute link expiry, and guidance for someone who did not request the link. Use the applicant salutation for the applicant variant. | — |
-| Advisor `advisor-sent-for-signature` | Application sent for signature | Saved advisor, when the advisor confirms **Send to applicant** | Show sent-for-signature status, sent time, and scheduled deletion date. Include the Coverage requested section by applicant role and link to the Site’s **Advisor Portal**. | Eligible |
+| Advisor `advisor-sent-for-signature` | Application sent for signature | Saved advisor, when the advisor confirms **Send to applicant** | Show sent-for-signature status, sent time, and scheduled deletion date. Include the Coverage requested section by applicant role and link to the Site’s **Advisor Portal**. | — |
 | Advisor `advisor-sent-to-applicant` | Your insurance application is ready to complete and sign | Applicant, on the same confirmed **Send to applicant** event | Explain that the application is ready to complete and sign. Include the original deadline, identity-verification guidance, **Continue my application**, a copyable Resume URL, and the retention notice. | Eligible |
-| Advisor `advisor-pending-reminder` | Application still pending signature | Saved advisor only, on days 3, 5, 7, and 9 measured from when the advisor sends the application to the applicant to complete and sign, while the application remains incomplete and before its original deletion deadline | Show pending-signature status, sent time, and scheduled deletion date. Include the applicant email used for Continue and link to the Site’s **Advisor Portal**. | Eligible |
-| Advisor `advisor-edit-request` | Application edit request | Saved advisor, when the applicant confirms **Send** in the optional Request edit dialog | Show edit-request status and timestamps. Ask the advisor to contact the applicant and protect their personal information. Link to the Site’s **Advisor Portal**. | Eligible |
-| Advisor `advisor-application-complete` | Application submitted | Saved advisor, after all required signatures and successful submission of the advisor-prepared application | Show submitted status, sent time, and submission time. Link to the Site’s **Advisor Portal**. | Eligible |
-| Advisor `advisor-purge-reminder` | Application deleted | Saved advisor, when an incomplete advisor-prepared application expires and is deleted at its original 10-day deadline | Show deleted status, sent time, and actual deletion time. Explain that recovery has ended and link to the Site’s **Advisor Portal**. | Eligible |
+| Advisor `advisor-pending-reminder` | Application still pending signature | Saved advisor only, on days 3, 5, 7, and 9 measured from when the advisor sends the application to the applicant to complete and sign, while the application remains incomplete and before its original deletion deadline | Show pending-signature status, sent time, and scheduled deletion date. Include the applicant email used for Continue and link to the Site’s **Advisor Portal**. | — |
+| Advisor `advisor-edit-request` | Application edit request | Saved advisor, when the applicant confirms **Send** in the optional Request edit dialog | Show edit-request status and timestamps. Ask the advisor to contact the applicant and protect their personal information. Link to the Site’s **Advisor Portal**. | — |
+| Advisor `advisor-application-complete` | Application submitted | Saved advisor, after all required signatures and successful submission of the advisor-prepared application | Show submitted status, sent time, and submission time. Link to the Site’s **Advisor Portal**. | — |
+| Advisor `advisor-purge-reminder` | Application deleted | Saved advisor, when an incomplete advisor-prepared application expires and is deleted at its original 10-day deadline | Show deleted status, sent time, and actual deletion time. Explain that recovery has ended and link to the Site’s **Advisor Portal**. | — |
 | Advisor `advisor-applicant-purge-reminder` | Your insurance application progress | Applicant, on the same advisor-prepared deletion event | Confirm deletion and direct the applicant to their saved advisor. Show **Contact your advisor** when a saved advisor email is available. Omit Apply, Start, and Resume actions. | — |
 
 The autosave trigger is defined in the
@@ -39,8 +39,7 @@ references the same template IDs for advisor lifecycle events.
 - **Sender and footer.** Use the effective wording for the sender display name,
   which defaults to **Insurance Administrator**. Use the shared New York Life
   underwriting footer where the template calls for it. Advisor status
-  notifications use the shared automated-message notice and their configured
-  support box. They omit insurer disclosures.
+  notifications use the shared automated-message notice. They omit the Questions box and insurer disclosures.
 - **Applicant and association.** Use the available first and last names in
   `Dear {{applicant}},`, with **Applicant** as the fallback. Resolve association
   wording from the application’s association, falling back to the client name.
@@ -53,9 +52,8 @@ references the same template IDs for advisor lifecycle events.
   invitation share the saved-application layout. Their Continue action opens
   Resume to request a secure link. Use the saved application’s original expiry
   for deadline and retention copy. Omit dated copy when the expiry is unavailable.
-- **Support box.** Eligible templates show the shared administrator contact box
-  by default. The effective Site can hide it with
-  `emailSupport.hideContactBox`, override phone, email, or website with
+- **Support box.** Only applicant-facing templates marked Eligible display the shared administrator contact box.
+  The effective Site can override phone, email, or website with
   `emailSupport.supportOverride`, and override administrator name or acronym
   with `emailSupport.contactOverride`. Fall back field by field to effective
   Site support and administrator details, using the client name or acronym if
@@ -67,8 +65,7 @@ references the same template IDs for advisor lifecycle events.
   applicant as applicable. Include the product, decision, and explanation.
   Omit coverage amounts, medical answers, payment details, and application or
   payment documents. Use the effective administrator acronym in the signature.
-  Display the labeled confirmation number once in the email body text,
-  regardless of the Site’s support-box setting.
+  Display the labeled confirmation number once in the email body text.
 
 Template definitions, shared wording, and configuration defaults belong to the
 global template. Effective-Site application records supply Site assignments and
@@ -110,13 +107,13 @@ See [source ownership](README.md),
 5. **Receipt.** Successful submission produces the applicable applicant and
    advisor emails. A submission containing separate application types produces
    the required distinct applicant receipts and confirmation numbers. Verify
-   that each receipt shows its confirmation number once in the body text with
-   the support box enabled and with it hidden. Check configured product order,
+   that each receipt shows its confirmation number once in the body text
+   and displays the administrator support box. Check configured product order,
    applicant-specific decision copy, and the exclusions for private data and
    documents.
 6. **Site settings and rendering.** Verify global defaults and effective-Site
    overrides with at least two Sites. Check recipient and Site-specific link
-   routing, conditional support-box visibility, safe rendering of substituted
+   routing, support-box applicability and contact overrides, safe rendering of substituted
    values, and consistency of shared copy in Library, prototype, tutorials,
    and related Storybook examples.
 

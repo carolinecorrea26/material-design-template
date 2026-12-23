@@ -329,16 +329,6 @@
         "sourceReference": "Shared Read & Sign default, Master Client Requirements v78; existing confirmed consent/authorization decisions. Effective Sites may assign a policy override."
       },
       {
-        "id": "global.emailSupport.hideContactBox",
-        "key": "global.emailSupport.hideContactBox",
-        "configurationKey": "emailSupport.hideContactBox",
-        "scope": "global",
-        "siteKey": null,
-        "hostingAssociationKey": null,
-        "value": false,
-        "position": 0
-      },
-      {
         "id": "global.emailSupport.supportOverride",
         "key": "global.emailSupport.supportOverride",
         "configurationKey": "emailSupport.supportOverride",
@@ -822,20 +812,6 @@
             "scope": "Global template",
             "reusable": true
           }
-        }
-      },
-      {
-        "id": "emailSupport.hideContactBox",
-        "key": "emailSupport.hideContactBox",
-        "position": 0,
-        "definition": {
-          "path": [
-            "emailSupport",
-            "hideContactBox"
-          ],
-          "label": "Hide contact box",
-          "description": "Hide the email Questions contact box.",
-          "default": false
         }
       },
       {
@@ -7619,8 +7595,7 @@
             "rule": "advisor-handoff-and-return",
             "view": "application-details"
           },
-          "subjectContentKey": "email.advisor.status.sent-for-signature",
-          "supportComponent": "site-support"
+          "subjectContentKey": "email.advisor.status.sent-for-signature"
         },
         "position": 5,
         "displayId": 281150477526496,
@@ -7671,8 +7646,7 @@
             "rule": "pending-application-email-reminders",
             "view": "resume"
           },
-          "subjectContentKey": "email.advisor.status.pending-signature",
-          "supportComponent": "site-support"
+          "subjectContentKey": "email.advisor.status.pending-signature"
         },
         "position": 7,
         "displayId": 104655132547003,
@@ -7697,8 +7671,7 @@
             "rule": "review-edit-workflow",
             "view": "submission"
           },
-          "subjectContentKey": "email.advisor.edit-request-subject",
-          "supportComponent": "site-support"
+          "subjectContentKey": "email.advisor.edit-request-subject"
         },
         "position": 8,
         "displayId": 87289325162295,
@@ -7723,8 +7696,7 @@
             "rule": "receipt-confirmation-email",
             "view": "submission"
           },
-          "subjectContentKey": "email.advisor.status.submitted",
-          "supportComponent": "site-support"
+          "subjectContentKey": "email.advisor.status.submitted"
         },
         "position": 9,
         "displayId": 243327918458645,
@@ -7749,8 +7721,7 @@
             "rule": "advisor-deletion-notifications",
             "view": "resume"
           },
-          "subjectContentKey": "email.advisor.status.deleted",
-          "supportComponent": "site-support"
+          "subjectContentKey": "email.advisor.status.deleted"
         },
         "position": 10,
         "providedBy": null,
@@ -7808,6 +7779,7 @@
     "rule-persistence-membership-starts-autosave-mock-communication"
   ],
   "retiredConfigurationKeys": [
+    "emailSupport.hideContactBox",
     "coverages.allCategoriesExpanded",
     "config-coverages-categorysectionlabels-allcategoriesexpanded",
     "features.inactivityHelpMinutes"

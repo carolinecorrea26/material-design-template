@@ -89,10 +89,6 @@ const CONFIGURATION_PAGE_BY_NAME: Partial<Record<string, ConfigurationPage>> = {
   "ClientConfig.fields.membership.extra": { id: "membership", label: "Membership" },
   "ClientConfig.tpaIntegration": { id: "eligibility", label: "Eligibility" },
   setState: { id: "eligibility", label: "Eligibility" },
-  "ClientConfig.emailSupport.hideContactBox": {
-    id: "mock-email-preview",
-    label: "Mock Email Preview",
-  },
   "ClientConfig.emailSupport.supportOverride": {
     id: "mock-email-preview",
     label: "Mock Email Preview",
@@ -124,7 +120,6 @@ const CONFIGURATION_DEFAULT_DISPLAY: Partial<Record<string, string>> = {
   "ClientConfig.support.phone / phoneDisplay / phoneHours": "None",
   "ClientConfig.support.email / website / address": "None",
   "ClientConfig.licenseInfo[]": "None",
-  "ClientConfig.emailSupport.hideContactBox": "Show contact box",
   "ClientConfig.emailSupport.supportOverride": "Client support details",
   "ClientConfig.emailSupport.contactOverride": "Client name and acronym",
   "ClientConfig.features.homePageVariant": "Default",
@@ -205,7 +200,6 @@ const CONFIGURATION_AVAILABLE_OPTIONS: Partial<Record<string, string>> = {
   "ClientConfig.support.email / website / address":
     "email; website URL/domain; address: organization, street, city, state, ZIP",
   "ClientConfig.licenseInfo[]": "Zero or more disclosure strings, in display order",
-  "ClientConfig.emailSupport.hideContactBox": "Show contact box; Hide contact box",
   "ClientConfig.emailSupport.supportOverride":
     "phone; email; website — each optional and independently inherited",
   "ClientConfig.emailSupport.contactOverride":
@@ -335,16 +329,6 @@ const configurationInventory: ConfigRowSource[] = [
     sourcePath: "src/config/clients/*.ts",
     scope: "Client Configurable",
     usedIn: "AppFooter",
-  },
-  {
-    group: "Support & contact",
-    label: "Hide email contact box",
-    name: "ClientConfig.emailSupport.hideContactBox",
-    description:
-      "When true, suppresses the \"Questions? We're here to help\" contact box in this client's outbound emails (autosave, pending/deletion reminders, submission confirmation, and the advisor-sent application email).",
-    sourcePath: "src/config/clients/*.ts / src/utils/mockEmail.ts",
-    scope: "Client Configurable",
-    usedIn: "Email Templates (Global/Client tabs), outbound mock emails",
   },
   {
     group: "Support & contact",

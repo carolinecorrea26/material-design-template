@@ -9,6 +9,7 @@ import { resolveSiteSupportContact } from '../../data/siteSupport';
 import { LibraryProjectContext } from '../../domain/libraryProjectState';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
 import EmailTemplatesTable from './EmailTemplatesTable';
+import { compileLibraryCatalog } from '../../services/libraryCatalogService';
 import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 afterEach(() => { installPrototypeLibrary(null); vi.unstubAllGlobals(); });
@@ -43,9 +44,32 @@ it('previews the current template even when a previously generated receipt is st
 
 it('renders global contact definitions and selected effective Site values from the supplied projection', () => {
   const raw = readSharedCatalogFile();
+  const retiredKey = 'emailSupport.hideContactBox';
+  const retiredDefinition = { label: 'Hide contact box', path: ['emailSupport', 'hideContactBox'], metadata: null };
+  raw.data.configurationDefinitions.push({
+    ...raw.data.configurationDefinitions[0],
+    id: retiredKey,
+    key: retiredKey,
+    definition: retiredDefinition,
+  });
+  raw.data.configurationValues.push({
+    ...raw.data.configurationValues[0],
+    id: 'old-site-email-hide',
+    key: 'old-site-email-hide',
+    configurationKey: retiredKey,
+    scope: 'site',
+    siteKey: 'asce',
+    hostingAssociationKey: null,
+    value: true,
+  });
   const catalog = { ...raw, revision: 'contacts' };
+  const { data } = compileLibraryCatalog(catalog, 'asce');
+  expect(data.configurationDefinitions.some(row => row.key === retiredKey)).toBe(false);
+  expect(data.configurationValues.some(row => row.configurationKey === retiredKey)).toBe(false);
   const global = renderToStaticMarkup(<GlobalEmailConfigurationTable catalog={catalog} />);
-  expect(global).toContain('Hide contact box');
+  expect(global).toContain('Support override');
+  expect(global).toContain('Contact override');
+  expect(global).not.toContain('Hide contact box');
   expect(global).not.toContain('Technical support keeps');
   installPrototypeLibrary(resolvePrototypeLibrary(raw.data, 'waepa', 'another-site'));
   const html = renderToStaticMarkup(<ClientEmailConfigurationTable siteId="asce" catalog={catalog} />);

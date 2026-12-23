@@ -4,13 +4,13 @@ import { createBrowserRouter, createMemoryRouter, MemoryRouter, Outlet, RouterPr
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import FormRoutePage, { type BeforeNextContext } from "./RoutePage";
 import { ApplicationFormContext } from "./ApplicationFormContext";
+import { SinglePageFlowContext } from "./SinglePageFlowContext";
 import FieldRenderer from "../components/forms/FieldRenderer";
 import AppBody from "../components/layout/AppBody";
 import type { PageId } from "../types";
 
 const session = vi.hoisted(() => ({ reviewSubmitted: false, advisorApplicantFlow: false, markReviewSubmitted: vi.fn() }));
 vi.mock("./ApplicationSessionContext", () => ({ useApplicationSession: () => session }));
-vi.mock("./SinglePageFlowContext", () => ({ useSinglePageFlow: () => null }));
 vi.mock("../config/clientFields/getClientPageFields", () => ({ getClientPageFields: () => [{ id: "first-name", label: "First name", inputType: "text", required: true }] }));
 vi.mock("../config/pageSections", async original => ({ ...await original<typeof import("../config/pageSections")>(), getPageSections: () => [] }));
 vi.mock("../config/progressSteps", async original => ({ ...await original<typeof import("../config/progressSteps")>(), getActiveProgressStepIndex: () => -1, getActiveProgressSteps: () => [] }));
@@ -98,6 +98,36 @@ function slowDestination() {
   const loaded = new Promise<null>(resolve => { ready = () => resolve(null); });
   return { loader: () => loaded, ready: () => ready() };
 }
+
+it("opens a standalone Receipt after signing from an embedded application", async () => {
+  const completeSection = vi.fn();
+  const slow = slowDestination();
+  const router = createMemoryRouter([
+    { path: "/", element: (
+      <SinglePageFlowContext.Provider value={{ pageId: "docusign", completeSection, goToSection: vi.fn(), navigationPending: false, setNavigationPending: vi.fn() }}>
+        <FormRoutePage pageId="docusign">Signing</FormRoutePage>
+      </SinglePageFlowContext.Provider>
+    ) },
+    { path: "/receipt", loader: slow.loader, element: <h1>Receipt</h1> },
+  ]);
+  await act(async () => root.render(
+    <ApplicationFormContext.Provider value={{ values: {}, setPageValues: setValues, resetValues: () => {}, saveApplication: save }}>
+      <RouterProvider router={router} />
+    </ApplicationFormContext.Provider>,
+  ));
+
+  await submit();
+
+  expect(completeSection).not.toHaveBeenCalled();
+  expect(router.state.navigation.location?.pathname).toBe("/receipt");
+  expect(container.querySelector("form")?.closest("[inert]")).not.toBeNull();
+
+  await act(async () => slow.ready());
+  expect(router.state.location.pathname).toBe("/receipt");
+  expect(container.querySelector("h1")?.textContent).toBe("Receipt");
+  expect(container.textContent).not.toContain("Signing");
+  router.dispose();
+});
 
 it.each(["next", "back"] as const)("keeps the current form until a slow %s destination is ready", async direction => {
   const current = direction === "next" ? "/membership" : "/payment";

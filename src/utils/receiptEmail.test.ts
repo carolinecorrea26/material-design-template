@@ -110,13 +110,13 @@ it('reads installed email wording, administrator initials and decision wording i
   expect(preview.html).toContain('TEST-TPA Group Sponsored Insurance Program, Insurance Administrator');
 });
 
-it.each([true, false])('shows the confirmation number once in the body when support is hidden=%s', async hideContactBox => {
+it('shows the support box and one confirmation number even with an old hide setting', async () => {
   const library = getPrototypeLibrary()!;
-  library.client.emailSupport = { hideContactBox };
+  library.client.emailSupport = Object.assign({ supportOverride: { email: 'help@example.invalid' } }, { hideContactBox: true });
   await sendReceiptMockEmail({ ...fixture.application, email: 'recipient@example.test' }, 'CONF-ONCE');
   const email = readMockEmailPreviews('asce').find(item => item.type === 'receipt' && item.id !== 'sample-receipt')!;
   const document = new DOMParser().parseFromString(email.html, 'text/html');
   expect(document.body.textContent!.match(/CONF-ONCE/g)).toHaveLength(1);
   expect(document.body.textContent).toContain(library.content.receipt.confirmationNumberLabel);
-  expect(Boolean(document.querySelector('[data-component="site-support"]'))).toBe(!hideContactBox);
+  expect(document.querySelector('[data-component="site-support"] a[href^="mailto:help@example.invalid"]')).not.toBeNull();
 });

@@ -19,10 +19,9 @@ export type SiteSupportContact = {
   phone: string;
   email: string;
   website: string;
-  hideInEmail: boolean;
 };
 
-/** One contact resolution for site cards and email HTML. Email visibility stays email-specific. */
+/** One contact resolution for site cards and email HTML. */
 export function resolveSiteSupportContact(siteId: SiteId, library: PrototypeLibrary | null = getPrototypeLibrary(siteId)): SiteSupportContact {
   const client = library?.clientIdentity ?? getHostingAssociationForSite(siteId);
   if (!client) throw new Error(`Unknown support Site: ${siteId}`);
@@ -37,7 +36,6 @@ export function resolveSiteSupportContact(siteId: SiteId, library: PrototypeLibr
     phone: email?.supportOverride?.phone || phoneDisplay || phone || '',
     email: email?.supportOverride?.email || support.email || '',
     website: email?.supportOverride?.website || support.website || '',
-    hideInEmail: Boolean(email?.hideContactBox),
   };
 }
 

@@ -185,7 +185,6 @@ function getClientEmailPayload(
     tpaPhone: contact.phone,
     tpaEmail: contact.email,
     tpaWebsite: contact.website,
-    hideSupportContact: contact.hideInEmail,
     supportReference: preview ? applicationSupportReference(supportIds) : resolveApplicationSupportReference(siteId, supportIds),
     clientLogo: branding.logo,
     clientLogoAlt: branding.logoAlt,
@@ -369,7 +368,7 @@ function getSupportHtml(payload: ReturnType<typeof getClientEmailPayload>, refer
     presentation: 'email',
     copy: payload.content.shared.support,
     showReference,
-    contact: { name: payload.tpaName, acronym: payload.tpaAcronym, phone: payload.tpaPhone, email: payload.tpaEmail, website: payload.tpaWebsite, hideInEmail: payload.hideSupportContact },
+    contact: { name: payload.tpaName, acronym: payload.tpaAcronym, phone: payload.tpaPhone, email: payload.tpaEmail, website: payload.tpaWebsite },
     ...(reference?.kind === 'application' ? { applicationId: reference.id } : { confirmationId: reference?.id }),
   })));
 }
@@ -436,7 +435,7 @@ function buildSavedApplicationEmailHtml(payload: ReturnType<typeof getApplicatio
       <p style="${emailBodyCss} margin:0 0 10px; color:#374151;">${emailMessageHtml(payload, 'common.copy-address')}</p>
       <p style="${emailBodyCss} margin:0 0 28px;">${getPortalLinkHtml(payload.resumeDisplayUrl, destination)}</p>
       <p style="${emailBodyCss} margin:0;">${emailMessageHtml(payload, 'common.closing')}</p>
-      ${payload.hideSupportContact ? '' : getSupportHtml(payload)}
+      ${getSupportHtml(payload)}
       ${getRetentionNoticeHtml(payload)}
       ${getNoReplyHtml(payload)}
     `,
@@ -478,7 +477,7 @@ function buildReceiptEmailHtml(payload: ReturnType<typeof getApplicationEmailPay
       ${summary}
       <p style="margin:24px 0 16px;">${text('closing')}</p>
       <p style="${emailBodyCss} margin:0 0 24px;">${text('signature')}</p>
-      ${payload.hideSupportContact ? "" : getSupportHtml(payload, reference ?? payload.supportReference, !reference)}
+      ${getSupportHtml(payload, reference ?? payload.supportReference, !reference)}
       ${getNoReplyHtml(payload)}
     `,
   });
@@ -519,7 +518,7 @@ function buildPurgeReminderEmailHtml(siteId: SiteId, advisorPrepared: boolean, l
     <p style="${emailBodyCss} margin:0 0 28px;">${getPortalLinkHtml(payload.portalDisplayUrl, payload.startUrl)}</p>
     <p style="${emailBodyCss} margin:0 0 20px;">${text('questions')}</p>
     <p style="${emailBodyCss} margin:0;">${text('closing')}</p>
-    ${payload.hideSupportContact ? '' : getSupportHtml(payload)}
+    ${getSupportHtml(payload)}
   `;
   return getBaseEmailHtml({
     title: copy.subject,
@@ -570,7 +569,6 @@ function buildAdvisorEmailHtml(options: {
       <section aria-label="${escapeHtml(options.title)}">${details.map(detailLine).join('')}</section>
       ${coverage}
       ${getAdvisorPortalHtml(options.payload)}
-      ${options.payload.hideSupportContact ? '' : getSupportHtml(options.payload)}
       ${getNoReplyHtml(options.payload, false)}
     `,
   });

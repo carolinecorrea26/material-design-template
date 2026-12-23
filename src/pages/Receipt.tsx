@@ -25,7 +25,6 @@ import { Alert, Divider, Stack, Typography } from "@mui/material";
 import PageShell from "../components/layout/PageShell";
 import FormShell from "../components/layout/FormShell";
 import SectionHeading, { HeadingScope } from "../components/layout/SectionHeading";
-import { useSinglePageFlow } from "../app/SinglePageFlowContext";
 import ReceiptConfirmation from "../components/receipt/ReceiptConfirmation";
 import ReceiptCoverageDecision from "../components/receipt/ReceiptCoverageDecision";
 import { getActiveClientCoverages } from "../config/client/getActiveClientCoverages";
@@ -42,7 +41,6 @@ import SiteSupport from "../components/layout/SiteSupport";
 
 
 export default function Receipt() {
-  const singlePage = Boolean(useSinglePageFlow());
   const { values, getApplicationGeneration } = useApplicationForm();
   const applicationGeneration = useRef(getApplicationGeneration?.());
   const library = getPrototypeLibrary();
@@ -92,7 +90,6 @@ export default function Receipt() {
           {sections.map(section => {
             if (section.id === "receiptConfirmation") return <Stack key={section.id} spacing={2}><ReceiptConfirmation
             title={getPageTitle("receipt")}
-            headingLevel={singlePage ? 2 : 1}
             description={getPageSubhead("receipt")}
             content={receiptContent}
             confirmationNumber={confirmationNumber}
@@ -108,7 +105,7 @@ export default function Receipt() {
           </Stack>;
 
           if (section.id !== "receiptDecisions") throw new Error(`Unsupported Receipt section: ${section.id}`);
-          return <HeadingScope key={section.id} level={singlePage ? 3 : 2}>
+          return <HeadingScope key={section.id} level={2}>
           <ReceiptDecisions title={receiptContent.coverageDecisions.title} description={expressFlow
             ? requirementText('receipt.express.coverage-decisions-description') : receiptContent.coverageDecisions.description}
             support={<SiteSupport confirmationId={confirmationNumber} />}>

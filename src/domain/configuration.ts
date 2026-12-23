@@ -331,8 +331,6 @@ export type ClientEmailContactOverride = {
 };
 
 export type ClientEmailSupport = {
-  /** When true, suppresses the "Questions? We're here to help" contact box in this client's outbound emails. */
-  hideContactBox?: boolean;
   /** Overrides the client-configured phone/email/website shown in the email support box. */
   supportOverride?: ClientEmailSupportOverride;
   /** Overrides the client-configured name/acronym used for the contact shown in the email support box. */

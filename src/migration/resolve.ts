@@ -117,7 +117,7 @@ export function resolveDatabaseSite(db: DatabaseSchema, siteKey: string) {
     edges: ordered(db.flowTransitions.filter((r) => r.flowKey === key)).map((r) => ({ ...r.definition, source: requireRow(db.flowSteps, r.sourceStepKey).definition.id, target: requireRow(db.flowSteps, r.targetStepKey).definition.id })),
   }));
   const email = settings.emailSupport;
-  const emailConfiguration = { hideContactBox: Boolean(email?.hideContactBox), name: email?.contactOverride?.name || client.name, acronym: email?.contactOverride?.acronym || client.acronym,
+  const emailConfiguration = { name: email?.contactOverride?.name || client.name, acronym: email?.contactOverride?.acronym || client.acronym,
     phone: email?.supportOverride?.phone || support.phoneDisplay || support.phone || "", email: email?.supportOverride?.email || support.email || "", website: email?.supportOverride?.website || support.website || "" };
   return { site, client, branding, support, associations, policy, pages, fields, coverage, rules, flows,
     features: settings.features, coveragePolicy: settings.coveragePolicy, content: valuesTree(db, db.contentValues, siteKey, client.key), configurations: settings, emailConfiguration };

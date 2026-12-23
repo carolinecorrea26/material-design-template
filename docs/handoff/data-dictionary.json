@@ -2259,7 +2259,7 @@
     {
       "table": "configurationDefinitions",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 604,
+      "rowCount": 603,
       "rowType": "ConfigurationDefinitionRow",
       "properties": [
         {
@@ -2429,7 +2429,7 @@
     {
       "table": "configurationValues",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 1229,
+      "rowCount": 1228,
       "rowType": "ConfigurationValueRow",
       "properties": [
         {

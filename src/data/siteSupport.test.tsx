@@ -30,11 +30,9 @@ it.each(['asce'])('uses the same Site administrator and contact in %s pages and 
   expect(card.body.textContent).toContain(copy.title);
   if (contact.phone) expect(card.querySelector('a[href^="tel:"]')?.textContent).toBe(contact.phone);
   if (contact.email) expect(card.querySelector('a[href^="mailto:"]')?.textContent).toBe(contact.email);
-  if (!contact.hideInEmail) {
-    const email = readMockEmailPreviews(site).find(email => email.html.includes(copy.title));
-    expect(email).toBeDefined();
-    expect(new DOMParser().parseFromString(email!.html, 'text/html').body.textContent).toContain(contact.name);
-  }
+  const email = readMockEmailPreviews(site).find(email => email.html.includes(copy.title));
+  expect(email).toBeDefined();
+  expect(new DOMParser().parseFromString(email!.html, 'text/html').body.textContent).toContain(contact.name);
 });
 it('projects the separate ASCE applicant and administrator phone numbers', () => {
   const client = getPrototypeLibrary('asce')!.client;
@@ -50,19 +48,25 @@ it('projects the separate ASCE applicant and administrator phone numbers', () =>
   const footer = new DOMParser().parseFromString(renderToStaticMarkup(<AppFooter client={client} />), 'text/html');
   expect(footer.querySelector('a[href="tel:8006502723"]')?.textContent).toBe('(800) 650-2723');
 });
-it('keeps email-only hiding separate from required site support and respects captured overrides', () => {
+it('uses the configured contact overrides in both site support and email', () => {
   window.history.replaceState(null, '', '/?site=asce');
   const library = resolvePrototypeLibrary(catalog.data, 'asce', 'support-overrides');
-  library.client.emailSupport = { hideContactBox: true, contactOverride: { name: 'Example administrator' }, supportOverride: { phone: '800-555-0199', email: 'help@example.invalid', website: 'example.invalid' } };
+  library.client.emailSupport = { contactOverride: { name: 'Example administrator' }, supportOverride: { phone: '800-555-0199', email: 'help@example.invalid', website: 'example.invalid' } };
   installPrototypeLibrary(library);
   const card = new DOMParser().parseFromString(renderToStaticMarkup(<SiteSupport />), 'text/html');
   expect(card.body.textContent).toContain('Example administrator');
   expect(card.querySelector('a[href="tel:8005550199"]')).not.toBeNull();
   expect(card.querySelector('a[href="https://example.invalid"]')).not.toBeNull();
-  expect(readMockEmailPreviews('asce').some(email => email.html.includes(buildContent('asce').shared.support.title))).toBe(false);
+  const email = readMockEmailPreviews('asce').find(email => email.type === 'autosave')!;
+  const emailDocument = new DOMParser().parseFromString(email.html, 'text/html');
+  const support = emailDocument.querySelector('[data-component="site-support"]')!;
+  expect(support.textContent).toContain('Example administrator');
+  expect(support.querySelector('a[href="tel:8005550199"]')).not.toBeNull();
+  expect(support.querySelector('a[href="mailto:help@example.invalid"]')).not.toBeNull();
+  expect(support.querySelector('a[href="https://example.invalid"]')).not.toBeNull();
 });
 it('omits missing client channels while retaining technical support', () => {
-  const contact = { name: 'Plan administrator', acronym: '', phone: '', email: 'help@example.invalid', website: '', hideInEmail: false };
+  const contact = { name: 'Plan administrator', acronym: '', phone: '', email: 'help@example.invalid', website: '' };
   const card = new DOMParser().parseFromString(renderToStaticMarkup(<SiteSupport contact={contact} />), 'text/html');
   expect(card.querySelectorAll('a')).toHaveLength(2);
   expect(card.querySelector('a')?.getAttribute('href')).toBe('mailto:help@example.invalid');
@@ -71,7 +75,7 @@ it('omits missing client channels while retaining technical support', () => {
   expect(technicalOnly.querySelector('a')?.textContent).toBe('Send an email');
 });
 it('adds only an approved opaque reference to support contact context', () => {
-  const contact = { name: 'Administrator', acronym: '', phone: '', email: 'help@example.invalid', website: '', hideInEmail: false };
+  const contact = { name: 'Administrator', acronym: '', phone: '', email: 'help@example.invalid', website: '' };
   const valid = renderToStaticMarkup(<SiteSupport contact={contact} reference="REQ-7C2F91AB" />);
   expect(valid).toContain('REQ-7C2F91AB');
   expect(new DOMParser().parseFromString(valid, 'text/html').body.textContent).not.toContain('Support reference:');
@@ -115,14 +119,18 @@ it('omits the instruction without an identifier and never prints recovery tokens
   expect(html).not.toContain('private@example.invalid');
 });
 
-it('keeps administrator support shared and technical support confined to pages', () => {
+it('shows administrator support on eligible applicant emails and confines technical support to pages', () => {
   const copy = buildContent('asce').shared.support;
   const contact = resolveSiteSupportContact('asce');
   const page = new DOMParser().parseFromString(renderToStaticMarkup(<SiteSupport />), 'text/html');
   const previews = readMockEmailPreviews('asce').map(email => ({ ...email, document: new DOMParser().parseFromString(email.html, 'text/html') }));
   const withSupport = previews.filter(email => email.document.querySelector('[data-component="site-support"]'));
   expect(withSupport.map(email => email.type).sort()).toEqual(emailTemplateRows.filter(template => template.usesSupportBox).map(template => template.type).sort());
-  expect(withSupport).toHaveLength(10);
+  expect(withSupport).toHaveLength(5);
+  const advisorTemplates = new Set(emailTemplateRows.filter(template => template.recipients.includes('Advisor')).map(template => template.type));
+  for (const email of previews.filter(email => advisorTemplates.has(email.type))) {
+    expect(email.document.querySelector('[data-component="site-support"]'), email.type).toBeNull();
+  }
   for (const document of [page, ...withSupport.map(email => email.document)]) {
     const support = document.querySelector('[data-component="site-support"]')!;
     expect(support.textContent).not.toContain('Application or product support');

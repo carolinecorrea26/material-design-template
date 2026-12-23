@@ -1,4 +1,5 @@
 import { lazy } from "react";
+import { ThemeProvider } from "@mui/material/styles";
 import { futurePortalsEnabled } from '../../portals/paths';
 import { futurePortalRoutes } from '../../portals/routes';
 import Home from "../pages/Home";
@@ -24,6 +25,8 @@ import AdminCenterShell from "../components/admin/AdminCenterShell";
 import { getFormTemplate, isExpressTemplate } from "../config/template/resolveTemplate";
 import { expressIntakeRedirect } from '../config/template/express';
 import { getResolvedFormFlow } from "../config/formFlow";
+import { getActiveClient } from "../config/client/getActiveClient";
+import { createAppTheme } from "./theme";
 import { portalDatabaseEnabled } from '../services/portalClient';
 import { acceptsCoverageEntry, coverageEntryRedirect } from './coverageEntryNavigation';
 
@@ -59,6 +62,8 @@ const PortalBuilderWorkspace = lazy(() => import('../pages/admin/PortalBuilderWo
 const PortalUsers = lazy(() => import('../pages/admin/PortalUsers'));
 
 const configuredPages = getConfiguredPages();
+const isSingleTemplate = getFormTemplate() === "single";
+const standaloneReceiptTheme = isSingleTemplate ? createAppTheme(getActiveClient().theme) : undefined;
 const homePage = configuredPages.find(page => page.id === 'home');
 const embeddedShell = homePage ? pageShellVariant(homePage) : undefined;
 
@@ -76,9 +81,15 @@ export const router = createRouter(
     const PageComponent = pageComponents[pageId];
     if (!PageComponent) throw new Error(`No renderer registered for stored page: ${pageId}`);
     const variant = pageShellVariant(page);
-    const isSingleApplication = getFormTemplate() === "single" && getResolvedFormFlow().includes(pageId);
+    const isSingleApplication = isSingleTemplate && pageId !== "receipt" && getResolvedFormFlow().includes(pageId);
     const checksCoverageEntry = acceptsCoverageEntry(page);
     const hasFormTransition = !isSingleApplication && flow === 'application' && (type === 'form' || pageId === 'receipt');
+
+    const applicantPage = (
+      <AppShell pageId={pageId} variant={isSingleApplication ? embeddedShell : variant} sessionActive={flow === 'application' && (type === 'form' || pageId === 'home' && isSingleTemplate)}>
+        {isSingleApplication ? <Home initialFormPageId={pageId} /> : <PageComponent />}
+      </AppShell>
+    );
 
     return {
       path: getPagePath(pageId),
@@ -97,9 +108,9 @@ export const router = createRouter(
             <PageComponent />
           </InternalPageShell>
         ) : (
-          <AppShell pageId={pageId} variant={isSingleApplication ? embeddedShell : variant} sessionActive={flow === 'application' && (type === 'form' || pageId === 'home' && getFormTemplate() === 'single')}>
-            {isSingleApplication ? <Home initialFormPageId={pageId} /> : <PageComponent />}
-          </AppShell>
+          pageId === "receipt" && standaloneReceiptTheme
+            ? <ThemeProvider theme={standaloneReceiptTheme}>{applicantPage}</ThemeProvider>
+            : applicantPage
         ),
     };
     }),
