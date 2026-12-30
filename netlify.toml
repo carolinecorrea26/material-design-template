@@ -2,6 +2,9 @@
   command = "npm run build"
   publish = "dist"
 
+[context.portalnew.environment]
+  VITE_STORYBOOK_URL = "https://portalnew--material-design-template-storybook.netlify.app"
+
 [context.redesignv6.environment]
   VITE_PORTAL_DATABASE_ENABLED = "true"
   VITE_STORYBOOK_URL = "https://material-design-template-storybook.netlify.app"
