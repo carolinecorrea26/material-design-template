@@ -1,0 +1,53 @@
+{
+  "components": [
+    {
+      "position": 23,
+      "name": "MembershipStatus",
+      "description": "The membership question, with its link, eligibility and non-member feedback.",
+      "displayName": "Membership status",
+      "registration": {
+        "source": "src/components/membership/MembershipStatus.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Membership / Sections",
+        "storyId": "pages-membership-membership-status--default"
+      },
+      "contains": [
+        "FieldRenderer",
+        "Link"
+      ]
+    },
+    {
+      "position": 24,
+      "name": "MemberInformation",
+      "description": "Applicant name, email and phone, collected once membership is confirmed.",
+      "displayName": "Member information",
+      "registration": {
+        "source": "src/components/membership/MemberInformation.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Membership / Sections",
+        "storyId": "pages-membership-member-information--default"
+      },
+      "contains": [
+        "FieldGrid",
+        "FieldRenderer"
+      ]
+    },
+    {
+      "position": 25,
+      "name": "AdditionalMembershipInformation",
+      "description": "Conditional membership follow-up questions.",
+      "displayName": "Additional membership information",
+      "registration": {
+        "source": "src/components/membership/AdditionalMembershipInformation.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Membership / Sections",
+        "storyId": "pages-membership-additional-membership-information--member-id"
+      },
+      "contains": [
+        "FieldGrid",
+        "FieldRenderer",
+        "SectionDivider"
+      ]
+    }
+  ]
+}

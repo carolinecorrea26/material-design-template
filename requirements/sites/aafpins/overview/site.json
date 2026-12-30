@@ -1,0 +1,16 @@
+{
+  "id": "aafpins",
+  "key": "aafpins",
+  "sourceReference": "User request, December 11, 2026; URLs!D3",
+  "hostingAssociationId": "mcr.client.aafp",
+  "name": "American Academy of Family Physicians",
+  "displayName": "AAFP Insurance",
+  "status": "active",
+  "migrationStage": "QA",
+  "environment": "demo",
+  "templateType": "multi",
+  "legacyClientId": "aafpins",
+  "deletedAt": null,
+  "createdAt": "2026-12-11T00:00:00.000Z",
+  "updatedAt": "2026-12-11T00:00:00.000Z"
+}

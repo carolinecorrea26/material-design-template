@@ -1,0 +1,780 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.avmalifetrust.li-group-term.journey-eligibility",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "avmalifetrust",
+      "predicate": "eligibility-fallback",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "selected": {
+          "missingAdultMinimum": 18,
+          "missingAdultMaximum": 64,
+          "missingChildMinimum": 0,
+          "missingChildMaximum": 25,
+          "preserveAdoptedConstraints": true
+        },
+        "destinations": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "avma.li-group-term.child.journey-eligibility",
+            "column": "minimumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "avma.li-group-term.child.journey-eligibility",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending"
+      }
+    },
+    {
+      "key": "provisional-decision.avmalifetrust.li-group-term.journey-rider-set",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "avmalifetrust",
+      "predicate": "product-rider-set",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": [
+          "step3.avma.li-group-term.cir"
+        ],
+        "sourceReferences": [
+          "Main!E187",
+          "Main!G187",
+          "Main!L187",
+          "Main!M187",
+          "Main!N187",
+          "Main!R187",
+          "Main!S187",
+          "Main!T187",
+          "Main!AE187",
+          "Main!AF187",
+          "Main!AG187",
+          "Main!AH187",
+          "Main!AI187"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "avma.li-group-term.journey-rider-set",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.avmalifetrust.li-group-term.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "avmalifetrust",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase",
+            "rider-only"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [
+            "member",
+            "spouse"
+          ],
+          "riders": [
+            {
+              "key": "step3.avma.li-group-term.cir",
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "included": false,
+              "minimumBase": 1,
+              "maximumAge": 64,
+              "requires": [],
+              "incompatible": [],
+              "amount": {
+                "kind": "none"
+              },
+              "excludedJurisdictions": [
+                "US-CT",
+                "US-FL",
+                "US-ID",
+                "US-LA",
+                "US-MN",
+                "US-MO",
+                "US-MT",
+                "US-NC",
+                "US-OH",
+                "US-SD",
+                "US-TX",
+                "US-UT",
+                "US-WA",
+                "US-MA",
+                "US-VA"
+              ],
+              "minimumAge": 17
+            }
+          ],
+          "childSchedule": null,
+          "skipPaymentForExisting": true,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": true,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E187",
+          "Main!G187",
+          "Main!L187",
+          "Main!M187",
+          "Main!N187",
+          "Main!R187",
+          "Main!S187",
+          "Main!T187",
+          "Main!AE187",
+          "Main!AF187",
+          "Main!AG187",
+          "Main!AH187",
+          "Main!AI187"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "avma.li-group-term.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.avmalifetrust.li-group-term.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "avmalifetrust",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {
+            "child": "NA"
+          },
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "QD",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bill-me",
+            "defaultFrequency": "semiannual",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "avma.li-group-term.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "avma.li-group-term.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "rider-only"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "avma.li-group-term.member.rider-only.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "avma.li-group-term.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "avma.li-group-term.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "rider-only"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "avma.li-group-term.spouse.rider-only.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "avma.li-group-term.child.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "avma.li-group-term.child.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "rider-only"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "avma.li-group-term.child.rider-only.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "step3.avma.li-group-term.cir": "R44"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "step3.avma.li-group-term.cir": "R44"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "rider-only"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "step3.avma.li-group-term.cir": "R44"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "step3.avma.li-group-term.cir": "R44"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "step3.avma.li-group-term.cir": "R44"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "rider-only"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "step3.avma.li-group-term.cir": "R44"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "step3.avma.li-group-term.cir": "R44"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-14884-0",
+                  "rating": "G-14884-0",
+                  "issue": "G-14884-0",
+                  "xml": "G-14884-0",
+                  "pdf": "G-14884-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "101",
+                  "rating": "101",
+                  "issue": "101",
+                  "xml": "101",
+                  "pdf": "101",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "step3.avma.li-group-term.cir": "R44"
+              }
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E187",
+          "Main!G187",
+          "Main!L187",
+          "Main!M187",
+          "Main!N187",
+          "Main!R187",
+          "Main!S187",
+          "Main!T187",
+          "Main!AE187",
+          "Main!AF187",
+          "Main!AG187",
+          "Main!AH187",
+          "Main!AI187"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "avma.li-group-term.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.avmalifetrust.li-group-term.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "avmalifetrust",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E187",
+          "Main!G187",
+          "Main!L187",
+          "Main!M187",
+          "Main!N187",
+          "Main!R187",
+          "Main!S187",
+          "Main!T187",
+          "Main!AE187",
+          "Main!AF187",
+          "Main!AG187",
+          "Main!AH187",
+          "Main!AI187"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "avma.li-group-term.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.avmalifetrust.li-group-term.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "avmalifetrust",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO187",
+              "Main!AP187",
+              "Main!AR187"
+            ],
+            "sourceText": "N/A\nSmoker Rate if used tobacco within 12 months, otherwise quote Non Smoker Rate\nMEMBER\nVolume\nSmoking Status\nSpouse\n(Member Volume Rate Table unless spouse only application)\nSpouse Smoking Status",
+            "classes": [
+              "Smoker",
+              "Non Smoker"
+            ],
+            "selection": "tobacco",
+            "byTobacco": {
+              "yes": "Smoker",
+              "no": "Non Smoker"
+            },
+            "provisional": false,
+            "revisit": "Full underwriting quote mapping; QD, age/amount exceptions and tobacco lookback must be reconciled separately."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "required",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO187",
+            "Main!AP187",
+            "Main!AR187"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO187",
+          "Main!AP187",
+          "Main!AR187"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "avma.li-group-term.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

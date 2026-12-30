@@ -118,11 +118,12 @@ import { createSeedDatabase } from "../persistence/seed";
 import { applyStep1BusinessDecisions } from "./step1BusinessDecisions";
 import { deriveAssociationContexts } from '../persistence/associationStructure';
 import type { DatabaseSchema, Scope } from "../persistence/types";
-import { hostingAssociations, siteEntities, tpaEntities } from "../data/registry";
+import { formerSiteKeys } from "../domain/siteIdentity.mjs";
+import { hostingAssociations, siteEntities as currentSites, tpaEntities } from "../data/registry";
 import { associationEntities, siteAssociationEntities } from "../data/associations";
 import { pages } from "../config/pages";
 import { pageSections } from "../config/pageSections/pageSections";
-import { legacyFieldCatalog as fieldCatalog } from "../config/fields";
+import { legacyFieldCatalog as fieldCatalog } from "../config/fields/legacyFieldCatalog";
 import { pageFieldOrder } from "../config/fields/pageFieldOrder";
 import { siteFieldOverrides } from "../config/fields/fieldOverrides";
 import { categoryMaxAggregate, categoryMaxAggregateNotes, siteMaxAggregateNoteOverrides } from "../config/coverageConstants";
@@ -148,9 +149,14 @@ export const migrationSiteKeys = activeMigrationSiteKeys;
 
 export function createMigrationDatabase(): DatabaseSchema {
   const db = createSeedDatabase();
+  // Resolve renamed Sites in the captured migration scope before creating
+  // assignment keys. The runtime registry and hosting associations keep their IDs.
+  const snapshotKey = (id: string) => formerSiteKeys(id).find(key => migrationSiteKeys.some(snapshot => snapshot === key)) ?? id;
+  const siteEntities = currentSites.map(site => ({ ...site, id: snapshotKey(site.id) }));
+  db.sites = db.sites.map(site => ({ ...site, id: snapshotKey(site.id), key: snapshotKey(site.key) }));
   db.organizationProfiles = tpaEntities.map(({ id, ...definition }, position) => ({ ...row(id, definition, position), organizationKey: id }));
   db.associations = associationEntities.map(({ id, hostingAssociationId, ...definition }, position) => ({ ...row(id, definition, position), hostingAssociationKey: hostingAssociationId }));
-  db.siteAssociations = siteAssociationEntities.map(({ id, siteId, associationId, enabled }, position) => ({ ...identity(id), siteKey: siteId, associationKey: associationId, enabled, position }));
+  db.siteAssociations = siteAssociationEntities.map(({ id, siteId, associationId, enabled }, position) => ({ ...identity(id.replace(siteId, snapshotKey(siteId))), siteKey: snapshotKey(siteId), associationKey: associationId, enabled, position }));
   db.sitePolicies = siteEntities.map(({ id, associationSelection, associationBranding }) => ({ ...row(id, { associationSelection, associationBranding }), siteKey: id }));
   db.components = componentCatalog.map(({ id, ...definition }, position) => ({ ...row(id, { ...definition, storybookPath: `?path=/story/${definition.storyId}` }, position), providedBy: null, sourceReference: definition.source }));
   db.pages = pages.map((page, position) => row(page.id, { ...page, healthGate: HEALTH_PAGE_IDS.includes(page.id) }, position));

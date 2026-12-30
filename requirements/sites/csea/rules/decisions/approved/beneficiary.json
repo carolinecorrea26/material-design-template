@@ -1,0 +1,48 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.beneficiary-notes.csea",
+      "sourceReference": "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "beneficiary-designation-notes",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "selected": {
+          "version": 1,
+          "notes": [
+            {
+              "productKeys": [
+                "li-add"
+              ],
+              "applicants": [
+                "member"
+              ],
+              "text": "I make the following beneficiary designation with respect to this AD&D insurance coverage and, if I am already covered under the plan, I hereby revoke any prior beneficiary designation.",
+              "sourceReferences": [
+                "Beneficiary Note!C6",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            }
+          ]
+        },
+        "sourceReferences": [
+          "Beneficiary Note!A2:C3",
+          "Beneficiary Note!A6:C6"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.beneficiary-notes",
+            "column": "value"
+          }
+        ],
+        "preserved": "Automatic child beneficiaries, collection/percentage validation, existing CSEA provisional product identity and deferred PDF work; ABE Review is unchanged"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "brandingProfiles": [
+    {
+      "id": "site:{{site}}",
+      "key": "site:{{site}}",
+      "definition": {
+        "name": "CSEA Group Sponsored Insurance Program",
+        "acronym": "CSEA",
+        "logo": "/client/csea/logo.png",
+        "logoAlt": "CSEA Logo"
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:brandingProfiles/client:csea"
+    }
+  ]
+}

@@ -1,42 +1,24 @@
-import { lazy, Suspense, useCallback, useMemo, useState } from "react";
+import { Suspense, useCallback, useMemo, useState } from "react";
 import LoadingSpinner from "../../components/feedback/LoadingSpinner";
 import { Link as RouterLink, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Alert, Box, Breadcrumbs, Button, Chip, Link, Stack, Tab, Tabs, useMediaQuery, Typography } from "@mui/material";
 import { portalDatabaseEnabled } from '../../services/portalClient';
 import { Workspace } from "../../components/admin/AdminPrimitives";
 import SectionHeading, { HeadingScope } from "../../components/layout/SectionHeading";
-import presentation from "../../../requirements/global/presentation-tokens.json";
-import SitePreview from "../../components/docs/SitePreview";
-import LibrarySiteSelector, { useLibrarySelection, type LibrarySelection } from "./library/LibrarySiteSelector";
-import { domainDescriptions, libraryTabs } from "./library/libraryDomains";
-import { LibraryScopeContext, type LibraryScope } from "./library/LibraryScope";
-import { libraryHref } from "./library/LibraryLink";
-import { LibraryCatalogProvider, useLibraryCatalog } from "./library/LibraryCatalogContext";
-import { resolvePageCatalog } from "../../domain/pageCatalog";
-import StoredLibraryDomain from "./library/StoredLibraryDomain";
-import StoredPagesLibrary from "./library/StoredPagesLibrary";
-import StoredFieldsLibrary from "./library/StoredFieldsLibrary";
-import AnalyticsLibrary from "./library/AnalyticsLibrary";
-import ContentLibrary from "./library/ContentLibrary";
-import SiteInformationLibrary from "./library/SiteInformationLibrary";
-import RulesLibrary from "./library/RulesLibrary";
-import ConfigurationsLibrary from "./library/ConfigurationsLibrary";
-import ValidationLibrary from "./library/ValidationLibrary";
-import AccessibilityLibrary from "./library/AccessibilityLibrary";
-import FormsLibrary from "./library/FormsLibrary";
+import presentation from "../../../requirements/global/configurations/presentation-tokens.json";
+import LibrarySiteSelector, { useLibrarySelection, type LibrarySelection } from "./library/shared/LibrarySiteSelector";
+import { libraryTabs } from "./library/libraryDomains";
+import { LibraryScopeContext, type LibraryScope } from "./library/shared/LibraryScope";
+import { libraryHref } from "./library/shared/LibraryLink";
+import { LibraryCatalogProvider } from "./library/shared/LibraryCatalogContext";
 import { usePortalUser } from "../../admin/AccountContext";
 import { useServiceData } from "../../hooks/useServiceData";
 import { readSiteBuilderPreview } from "../../services/siteBuilderPreview";
-import CoverageLibrary, { CoverageTables } from "./library/CoverageLibrary";
-import { legacyCoverageLibraryHref } from "./library/coverageLibraryNavigation";
+import { CoverageTables } from "./library/coverage/CoverageLibrary";
+import { legacyCoverageLibraryHref } from "./library/coverage/coverageLibraryNavigation";
 import { LibraryProjectContext, LibraryScopeHiddenTablesContext, libraryTemplateParam, projectScopeFromSearch, projectStateParam, templateLabels, type ProjectScope } from '../../domain/libraryProjectState';
 import { canonicalLibraryDomain, isOrderedRuleView, usesSharedLibraryScope } from './library/libraryViewScope';
-import ExpressLibraryRecords, { ScopedExpressLibraryRecords } from './library/ExpressLibraryRecords';
-import StoredComponentsLibrary from "./library/StoredComponentsLibrary";
-
-const CommunicationsLibrary = lazy(() => import('./library/CommunicationsLibrary'));
-const StoredFlowsLibrary = lazy(() => import("./library/StoredFlowsLibrary"));
-const RequirementChangesLibrary = lazy(() => import("./library/RequirementChangesLibrary"));
+import ExpressLibraryRecords, { ScopedExpressLibraryRecords } from './library/shared/ExpressLibraryRecords';
 
 /** Template/state scope is set by links; tab links keep it under the same libraryHref rules as other Library links. */
 function libraryTabSearch(selection: LibrarySelection, search: URLSearchParams) {
@@ -78,24 +60,6 @@ function LibraryBreadcrumbs({ domain, domainId, selection, search }: { domain: {
   </Breadcrumbs>;
 }
 
-function StoredSitePreview({ siteKey }: { siteKey: string }) {
-  const catalog = useLibraryCatalog();
-  if (siteKey === "all") return <Typography>Select a Site to open its interactive preview.</Typography>;
-  const home = resolvePageCatalog(catalog.data, siteKey).find(page => page.enabled && page.definition.type === "home");
-  return home ? <SitePreview siteId={siteKey} clientName={siteKey} homePath={home.definition.path} /> : <Typography>No Home page is enabled for this Site.</Typography>;
-}
-
-function LibraryOverview({ siteKey, legacyPreview }: { siteKey: string; legacyPreview: boolean }) {
-  const [search, setSearch] = useSearchParams();
-  const view = search.get("view") === "site-preview" || legacyPreview && !search.has("view") ? "site-preview" : "client-information";
-  return <Stack spacing={3}>
-    <Tabs value={view} aria-label="Overview views" onChange={(_, next: string) => setSearch({ ...Object.fromEntries(search), site: siteKey, view: next })}>
-      <Tab value="client-information" label="Site information" /><Tab value="site-preview" label="Site preview" />
-    </Tabs>
-    {view === "site-preview" ? <StoredSitePreview siteKey={siteKey} /> : <SiteInformationLibrary siteKey={siteKey} />}
-  </Stack>;
-}
-
 function SavedCoveragePreview({ id, storage }: { id: string; storage: "browser" | "local" }) {
   const user = usePortalUser();
   const result = useServiceData(() => readSiteBuilderPreview(id, storage, storage === "browser" ? user?.id : undefined), [id, storage, user?.id]);
@@ -124,6 +88,7 @@ export default function PortalLibrary() {
   const domains = libraryTabs;
   const requested = domainId === "content" && search.get("view") === "emails" ? "emails" : canonicalLibraryDomain(domainId);
   const domain = domains.find(entry => entry.id === requested) ?? libraryTabs[0];
+  const View = domain.view;
   const scopedSearch = projectScopeFromSearch(usesSharedLibraryScope(domain.id, search) ? new URLSearchParams() : search);
   // Stable between renders so hidden-table reports do not recompute scoped views.
   const projectScope = useMemo<ProjectScope>(() => ({ state: scopedSearch.state, template: scopedSearch.template }), [scopedSearch.state, scopedSearch.template]);
@@ -166,7 +131,7 @@ export default function PortalLibrary() {
       <Stack spacing={presentation.headings.contentGap} sx={{ flex: 1, minWidth: 0 }}>
         <Stack component="header" aria-label="Library domain heading" spacing={presentation.headings.descriptionGap}>
           <SectionHeading variant="h5">{domain.label}</SectionHeading>
-          {!globalOverview && <Typography variant="body2" color="text.secondary">{domainDescriptions[domain.id]}</Typography>}
+          {!globalOverview && <Typography variant="body2" color="text.secondary">{domain.description}</Typography>}
         </Stack>
         {hiddenTables.length > 0 && <Alert severity="info" role="status">
           No Future {projectScope.template === "all" ? "" : `${templateLabels[projectScope.template]} `}records in {[...new Set(hiddenTables)].join(", ")}, so {new Set(hiddenTables).size === 1 ? "that table is" : "those tables are"} hidden.{" "}
@@ -186,8 +151,8 @@ export default function PortalLibrary() {
                 <Button component={RouterLink} to={libraryHref("flows", search, { flow: "express", projectState: "All", libraryTemplate: "express" })}>Explore Express</Button>
               </Stack>
               {showExpressRecords && <ExpressLibraryRecords domain={domain.id} siteKey={selection} />}
-            </Stack> : domain.id === "accessibility" ? <AccessibilityLibrary siteKey={selection} /> : domain.id === "changes" ? <RequirementChangesLibrary /> : <LibraryCatalogProvider siteKey={selection}>
-              {domain.id === "forms" ? <FormsLibrary siteKey={selection} /> : domain.id === "components" ? <StoredComponentsLibrary siteKey={selection} /> : domain.id === "pages" ? <StoredPagesLibrary siteKey={selection} /> : domain.id === "fields" ? <StoredFieldsLibrary siteKey={selection} /> : domain.id === "overview" ? <LibraryOverview siteKey={selection} legacyPreview={domainId === "site-preview"} /> : domain.id === "coverage" ? <CoverageLibrary siteKey={selection} /> : domain.id === "rules" ? <RulesLibrary siteKey={selection} /> : domain.id === "configurations" ? <ConfigurationsLibrary domain={domainId} siteKey={selection} /> : domain.id === "flows" ? <StoredFlowsLibrary siteKey={selection} /> : domain.id === "analytics" ? <AnalyticsLibrary siteKey={selection} /> : domain.id === "content" ? <ContentLibrary siteKey={selection} /> : domain.id === "emails" ? <CommunicationsLibrary siteKey={selection} /> : domain.id === "validation" ? <ValidationLibrary siteKey={selection} /> : <StoredLibraryDomain domain={domain.id} siteKey={selection} />}
+            </Stack> : domain.standalone ? <View siteKey={selection} /> : <LibraryCatalogProvider siteKey={selection}>
+              <View siteKey={selection} domain={domainId} />
               {showExpressRecords && <ScopedExpressLibraryRecords domain={domain.id} siteKey={selection} />}
             </LibraryCatalogProvider>}
           </Suspense>

@@ -1,0 +1,38 @@
+{
+  "supportProfiles": [
+    {
+      "id": "site:{{site}}",
+      "key": "site:{{site}}",
+      "definition": {
+        "phone": "8552837651",
+        "phoneDisplay": "855-283-7651",
+        "email": "assist@aisadmin.com",
+        "address": {
+          "organization": "AIS Administrators, Inc.",
+          "street": "P.O. Box 12009",
+          "city": "Cheshire",
+          "state": "Connecticut",
+          "zip": "06410"
+        },
+        "contactName": "AIS Administrators, Inc.",
+        "salesContact": {
+          "phone": "8884741959",
+          "phoneDisplay": "888-474-1959 (Sales)",
+          "email": "sales@isidirect.com",
+          "website": "www.isi1959.com",
+          "address": {
+            "street": "2964 Peachtree Road NW, Ste. 105",
+            "city": "Atlanta",
+            "state": "Georgia",
+            "zip": "30305"
+          }
+        }
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "sourceReference": "Associations!D387"
+    }
+  ]
+}

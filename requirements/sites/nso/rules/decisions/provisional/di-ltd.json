@@ -1,0 +1,723 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.nso.di-ltd.benefit-calculation",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "benefit-calculation",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issues": [
+          "Maximum entry age 59 follows the user-authorized provisional O321 decision."
+        ],
+        "selected": {
+          "version": 1,
+          "applicants": [
+            {
+              "applicantKey": "member",
+              "minimum": 500,
+              "maximum": 5000,
+              "increment": 100,
+              "waitingPeriods": [
+                {
+                  "key": "30-days",
+                  "accidentDays": 30,
+                  "sicknessDays": 30
+                },
+                {
+                  "key": "60-days",
+                  "accidentDays": 60,
+                  "sicknessDays": 60
+                },
+                {
+                  "key": "90-days",
+                  "accidentDays": 90,
+                  "sicknessDays": 90
+                }
+              ],
+              "benefitPeriods": [
+                "2-years",
+                "5-years"
+              ],
+              "ageBands": [
+                {
+                  "minimumAge": 17,
+                  "maximumAge": 59,
+                  "maximum": 5000
+                }
+              ],
+              "income": {
+                "fraction": 0.6,
+                "subtractExisting": false
+              }
+            }
+          ],
+          "exclusiveProducts": [],
+          "provisional": true,
+          "revisit": [
+            "Maximum entry age 59 follows the user-authorized provisional O321 decision."
+          ]
+        },
+        "sourceReferences": [
+          "Main!H321",
+          "Main!I321",
+          "Main!J321",
+          "Disability!A35",
+          "Disability!D35",
+          "Disability!F35",
+          "Disability!G35"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.reviewed-benefit-policy",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.nso.di-ltd.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E321",
+          "Main!G321",
+          "Main!L321",
+          "Main!M321",
+          "Main!N321",
+          "Main!R321",
+          "Main!S321",
+          "Main!T321",
+          "Main!AE321",
+          "Main!AF321",
+          "Main!AG321",
+          "Main!AH321",
+          "Main!AI321"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.di-ltd.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {},
+          "version": 1,
+          "applicants": [
+            "member"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "FUW",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly",
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "nso.di-ltd.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "nso.di-ltd.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "60-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "60-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "30-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "60-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "60-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "waitingPeriod": "90-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30336-0",
+                  "rating": "G-30336-0",
+                  "issue": "G-30336-0",
+                  "xml": "G-30336-0",
+                  "pdf": "G-30336-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E321",
+          "Main!G321",
+          "Main!L321",
+          "Main!M321",
+          "Main!N321",
+          "Main!R321",
+          "Main!S321",
+          "Main!T321",
+          "Main!AE321",
+          "Main!AF321",
+          "Main!AG321",
+          "Main!AH321",
+          "Main!AI321"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.di-ltd.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AZ",
+            "US-CA",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IN",
+            "US-IA",
+            "US-MA",
+            "US-MI",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TN"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E321",
+          "Main!G321",
+          "Main!L321",
+          "Main!M321",
+          "Main!N321",
+          "Main!R321",
+          "Main!S321",
+          "Main!T321",
+          "Main!AE321",
+          "Main!AF321",
+          "Main!AG321",
+          "Main!AH321",
+          "Main!AI321"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.nso.di-ltd.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO321",
+              "Main!AP321",
+              "Main!AR321"
+            ],
+            "sourceText": "N/A\nN/A\nWaiting Period and Benefit Period",
+            "classes": [
+              "Prototype default"
+            ],
+            "selection": "single",
+            "provisional": true,
+            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "ignored",
+            "waitingPeriod": "provisional",
+            "benefitPeriod": "provisional",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO321",
+            "Main!AP321",
+            "Main!AR321"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO321",
+          "Main!AP321",
+          "Main!AR321"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

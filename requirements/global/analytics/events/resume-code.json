@@ -1,0 +1,168 @@
+{
+  "analyticsTags": [
+    {
+      "position": 858,
+      "id": "portal.v1/resume-code/button/continue-resume",
+      "pageId": "resume-code",
+      "elementKey": "continue-resume",
+      "label": "Recover application",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track recover application interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/ResumeCode.tsx",
+      "condition": "Resume step displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 859,
+      "id": "portal.v1/resume-code/button/resend-code",
+      "pageId": "resume-code",
+      "elementKey": "resend-code",
+      "label": "Request another code",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track request another code interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/ResumeCode.tsx",
+      "condition": "Resume verification details available; mock platform enabled",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 860,
+      "id": "portal.v1/resume-code/field/resume-security-code",
+      "pageId": "resume-code",
+      "elementKey": "resume-security-code",
+      "label": "Verification Code",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Verification Code; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Page and field visibility rules apply; Page and field visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 861,
+      "id": "portal.v1/resume-code/page/page",
+      "pageId": "resume-code",
+      "elementKey": "page",
+      "label": "resume-code",
+      "kind": "page",
+      "events": [
+        "view"
+      ],
+      "trigger": "Element becomes visible",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the resume-code page view.",
+      "source": "prototype-definition",
+      "sourceFile": "src/app/App.tsx",
+      "condition": "Page availability and applicant visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

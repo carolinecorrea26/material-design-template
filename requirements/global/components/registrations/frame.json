@@ -1,0 +1,411 @@
+{
+  "components": [
+    {
+      "position": 0,
+      "name": "AppShell",
+      "description": "Chooses which header, menu and footer a page shows (application form, advisor, error).",
+      "displayName": "Application shell",
+      "registration": {
+        "source": "src/components/layout/AppShell.tsx",
+        "role": "application-frame",
+        "section": "Components / Layout",
+        "storyId": "layout-appshell--application-form-variant"
+      },
+      "contains": [
+        "AppBody",
+        "AppFooter",
+        "AppHeader",
+        "AppSnackbar",
+        "CookieDialog",
+        "InactivityHelpChat",
+        "OfflineBanner"
+      ]
+    },
+    {
+      "position": 1,
+      "name": "AppHeader",
+      "description": "Brand, help actions, application menu, cart and the step bar.",
+      "displayName": "Application header",
+      "registration": {
+        "source": "src/components/layout/AppHeader.tsx",
+        "role": "application-frame",
+        "section": "Components / Layout",
+        "storyId": "layout-appheader--homepage-variant"
+      },
+      "contains": [
+        "AppDrawer",
+        "AppMenu",
+        "ClientHelpBanner"
+      ]
+    },
+    {
+      "position": 2,
+      "name": "AppMenu",
+      "description": "Application navigation and informational drawers.",
+      "displayName": "App menu",
+      "registration": {
+        "source": "src/components/layout/AppMenu.tsx",
+        "role": "application-frame",
+        "section": "Components / Navigation",
+        "storyId": "layout-appmenu--default"
+      },
+      "contains": [
+        "AppDrawer",
+        "Button",
+        "HowApplyingWorksPanel",
+        "QuickDecisionExplainer"
+      ]
+    },
+    {
+      "position": 3,
+      "name": "AppBody",
+      "description": "Main content container with responsive spacing.",
+      "displayName": "Application body",
+      "registration": {
+        "source": "src/components/layout/AppBody.tsx",
+        "role": "application-frame",
+        "section": "Components / Layout",
+        "storyId": "layout-appbody--default"
+      },
+      "contains": []
+    },
+    {
+      "position": 4,
+      "name": "AppFooter",
+      "description": "Administrator, insurer, support and legal details.",
+      "displayName": "Footer",
+      "registration": {
+        "source": "src/components/layout/AppFooter.tsx",
+        "role": "application-frame",
+        "section": "Components / Layout",
+        "storyId": "layout-appfooter--default"
+      },
+      "contains": [
+        "AppModal",
+        "LegalDocList",
+        "Link",
+        "PrintAction"
+      ]
+    },
+    {
+      "position": 5,
+      "name": "ClientHelpBanner",
+      "description": "Client phone, chat and other support actions.",
+      "displayName": "Client help banner",
+      "registration": {
+        "source": "src/components/layout/ClientHelpBanner.tsx",
+        "role": "application-frame",
+        "section": "Components / Content and data display / Help and support",
+        "storyId": "layout-clienthelpbanner--default"
+      },
+      "contains": [
+        "Button"
+      ]
+    },
+    {
+      "position": 6,
+      "name": "InactivityHelpChat",
+      "description": "Responsive application help chat with right-aligned topic buttons and an animated circular launcher. The panel shows availability and posted hours above the association name and contact actions. The panel and launcher sit above the cookie notice while it is visible.",
+      "displayName": "Virtual Application Assistant",
+      "registration": {
+        "source": "src/components/layout/InactivityHelpChat.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content and data display / Help and support",
+        "storyId": "layout-inactivity-help-chat--representative-chat",
+        "examples": [
+          {
+            "key": "specialist-scheduling",
+            "label": "Specialist scheduling",
+            "storyId": "layout-inactivity-help-chat--specialist-scheduling"
+          }
+        ]
+      },
+      "contains": [
+        "Button",
+        "PageHelpChips",
+        "PageTitle"
+      ]
+    },
+    {
+      "position": 7,
+      "name": "OfflineBanner",
+      "description": "Connection notice shown above the header.",
+      "displayName": "Offline banner",
+      "registration": {
+        "source": "src/components/feedback/OfflineBanner.tsx",
+        "role": "application-frame",
+        "section": "Components / Feedback and overlays / Banners",
+        "storyId": "feedback-technical-error--offline"
+      },
+      "contains": []
+    },
+    {
+      "position": 8,
+      "name": "ProgressStep",
+      "description": "The steps (Getting started, Choose your coverage, and so on) and the breadcrumbs within the current step.",
+      "displayName": "Application progress",
+      "registration": {
+        "source": "src/components/navigation/ProgressStep.tsx",
+        "role": "application-frame",
+        "section": "Components / Navigation",
+        "storyId": "navigation-progressstep--collapsed-steps",
+        "templates": [
+          "multi",
+          "express"
+        ]
+      },
+      "contains": [],
+      "parts": [
+        {
+          "name": "Breadcrumbs",
+          "kind": "export",
+          "sourceSymbol": "Breadcrumbs",
+          "description": "Pages within the active main step, such as Membership, Eligibility, Beneficiary and Contact; shown when multiple applicable entries exist."
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "name": "FormRoutePage",
+      "description": "Wraps each consumer form page: title, steps, breadcrumbs, back, help, validation, saving and Next.",
+      "displayName": "Application page template",
+      "registration": {
+        "source": "src/app/RoutePage.tsx",
+        "role": "application-frame",
+        "section": "Components / Layout",
+        "storyId": "application-patterns-application-page-template--standard-form-page",
+        "examples": [
+          {
+            "key": "saving-progress",
+            "label": "Saving progress",
+            "storyId": "application-patterns-application-page-template--initial-transition"
+          }
+        ]
+      },
+      "contains": [
+        "FormShell",
+        "PageAlert",
+        "PageHeader",
+        "PageNav",
+        "PageShell",
+        "ProgressSavedSnackbar",
+        "ProgressStep"
+      ],
+      "parts": [
+        {
+          "name": "Surface header",
+          "kind": "slot",
+          "sourceSymbol": "formHeader",
+          "description": "Optional full-width header within FormShell, above the padded form body. Advisor login supplies its themed title banner."
+        },
+        {
+          "name": "Form",
+          "kind": "native-element",
+          "sourceSymbol": "form",
+          "description": "Owns form state, validation and submit handling; FormShell supplies the visual surface."
+        },
+        {
+          "name": "Page content",
+          "kind": "slot",
+          "sourceSymbol": "children",
+          "description": "The page supplies its sections and shared pieces. This slot is not a fixed list of sections."
+        },
+        {
+          "name": "Contextual help",
+          "kind": "slot",
+          "sourceSymbol": "help",
+          "description": "The page supplies help chips and their content; PageHeader places the help below the heading."
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "name": "SinglePageSections",
+      "displayName": "Embedded application sections",
+      "description": "Hosts participating forms inside Home, keeps the current section and saved answers, and lets applicants reopen completed sections when editing is allowed.",
+      "registration": {
+        "source": "src/components/layout/SinglePageSections.tsx",
+        "role": "application-frame",
+        "section": "Components / Layout",
+        "storyId": "layout-single-page-application--embedded",
+        "templates": [
+          "single"
+        ]
+      },
+      "contains": [
+        "AppSnackbar"
+      ],
+      "parts": [
+        {
+          "name": "Edit completed section",
+          "kind": "action",
+          "sourceSymbol": "StepEditButton",
+          "description": "Reopens a completed section when the current application stage permits editing."
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "name": "FormShell",
+      "description": "The visual surface a form sits on.",
+      "displayName": "Form shell",
+      "registration": {
+        "source": "src/components/layout/FormShell.tsx",
+        "role": "application-frame",
+        "section": "Components / Layout / Containers",
+        "storyId": "layout-formshell--default"
+      },
+      "contains": []
+    },
+    {
+      "position": 12,
+      "name": "PageShell",
+      "description": "Shared page container and layout.",
+      "displayName": "Page shell",
+      "registration": {
+        "source": "src/components/layout/PageShell.tsx",
+        "role": "application-frame",
+        "section": "Components / Layout / Containers",
+        "storyId": "layout-pageshell--default"
+      },
+      "contains": [
+        "PageAlert",
+        "PageHeader"
+      ]
+    },
+    {
+      "position": 13,
+      "name": "PageHeader",
+      "description": "Page title, supporting copy, back action and contextual help.",
+      "displayName": "Page header",
+      "registration": {
+        "source": "src/components/layout/PageHeader.tsx",
+        "role": "application-frame",
+        "section": "Components / Layout / Headings and dividers",
+        "storyId": "layout-pageheader--default"
+      },
+      "contains": [
+        "PageTitle"
+      ]
+    },
+    {
+      "position": 14,
+      "name": "PageTitle",
+      "description": "Stable 1.5rem application title. It is the primary heading on a standalone page and a second-level heading inside an embedded application or quote. The optional introduction and Back action stay with the title.",
+      "displayName": "Page title",
+      "registration": {
+        "source": "src/components/layout/PageTitle.tsx",
+        "role": "application-frame",
+        "section": "Components / Layout / Headings and dividers",
+        "storyId": "layout-pagetitle--title-only"
+      },
+      "contains": [],
+      "parts": [
+        {
+          "name": "Back button",
+          "kind": "action",
+          "sourceSymbol": "onBack",
+          "description": "Optional back action rendered beside the heading; the page template owns navigation."
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "name": "PageNav",
+      "description": "The page's Next or Submit action.",
+      "displayName": "Page navigation",
+      "registration": {
+        "source": "src/components/navigation/PageNav.tsx",
+        "role": "application-frame",
+        "section": "Components / Navigation",
+        "storyId": "navigation-pagenav--default"
+      },
+      "contains": [
+        "Button"
+      ],
+      "parts": [
+        {
+          "name": "Next button",
+          "kind": "action",
+          "sourceSymbol": "formId",
+          "description": "Submits the associated form with shared disabled and transition states."
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "name": "PrototypeHandoffPage",
+      "description": "Full-screen prototype image sequence with normal application saving and transitions.",
+      "displayName": "Prototype handoff page",
+      "registration": {
+        "source": "src/components/feedback/PrototypeHandoffPage.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays",
+        "storyId": "feedback-prototype-handoff--multiple-screens"
+      },
+      "contains": [
+        "FormRoutePage"
+      ],
+      "parts": [
+        {
+          "name": "Prototype screens",
+          "kind": "slot",
+          "sourceSymbol": "screens",
+          "description": "Validated global defaults or effective-Site image assignments, with accessible alternative text and optional placeholder content."
+        },
+        {
+          "name": "Continue",
+          "kind": "action",
+          "sourceSymbol": "requestSubmit",
+          "description": "Intermediate clicks advance the supplied sequence. The final click submits the shared form; pending navigation disables repeat activation."
+        },
+        {
+          "name": "Full-screen surface",
+          "kind": "native-element",
+          "sourceSymbol": "Dialog",
+          "description": "Intentional full-screen image viewport, distinct from compact AppModal workflows. It retains save errors and image-load fallback."
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "name": "PrintAction",
+      "description": "Prints one disclosure or consent section without surrounding application content.",
+      "displayName": "Print action",
+      "registration": {
+        "source": "src/components/content/PrintAction.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content",
+        "storyId": "content-print-action--disclosure"
+      },
+      "contains": [
+        "Button"
+      ]
+    },
+    {
+      "position": 18,
+      "name": "StandaloneFormPage",
+      "displayName": "Standalone form page",
+      "description": "Presentational page, form surface and header shared by standalone forms. Callers own field state, security and workflow effects.",
+      "registration": {
+        "source": "src/components/layout/StandaloneFormPage.tsx",
+        "role": "application-frame",
+        "section": "Components / Layout / Containers",
+        "storyId": "layout-standalone-form-page--default"
+      },
+      "contains": [
+        "FormShell",
+        "PageHeader",
+        "PageShell"
+      ],
+      "parts": [
+        {
+          "name": "Form content",
+          "kind": "slot",
+          "sourceSymbol": "children",
+          "description": "Explicit form fields, actions and messages. Callers own form/security state and workflow callbacks."
+        }
+      ]
+    }
+  ]
+}

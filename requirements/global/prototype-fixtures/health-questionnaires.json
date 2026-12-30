@@ -19,7 +19,7 @@
             "questionFieldKey": "health-ci-q1",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q1"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q1"
             ]
           },
           {
@@ -28,7 +28,7 @@
             "questionFieldKey": "health-ci-q2",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q2"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q2"
             ]
           },
           {
@@ -37,7 +37,7 @@
             "questionFieldKey": "health-ci-q3",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q3"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q3"
             ]
           },
           {
@@ -46,7 +46,7 @@
             "questionFieldKey": "health-ci-q4",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q4"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q4"
             ]
           },
           {
@@ -55,7 +55,7 @@
             "questionFieldKey": "health-ci-q5",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q5"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q5"
             ]
           },
           {
@@ -64,7 +64,7 @@
             "questionFieldKey": "health-ci-q6",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q6"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q6"
             ]
           },
           {
@@ -73,7 +73,7 @@
             "questionFieldKey": "health-ci-q7",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q7"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q7"
             ]
           },
           {
@@ -82,7 +82,7 @@
             "questionFieldKey": "health-ci-q8",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q8"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q8"
             ]
           },
           {
@@ -91,7 +91,7 @@
             "questionFieldKey": "health-ci-q9",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q9"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q9"
             ]
           },
           {
@@ -100,7 +100,7 @@
             "questionFieldKey": "health-ci-q10",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q10"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q10"
             ]
           },
           {
@@ -109,7 +109,7 @@
             "questionFieldKey": "health-ci-q11",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q11"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q11"
             ],
             "when": {
               "exceptJurisdictions": [
@@ -137,7 +137,7 @@
             "questionFieldKey": "health-ci-q12",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q12"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q12"
             ]
           },
           {
@@ -146,7 +146,7 @@
             "questionFieldKey": "health-ci-q13",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q13"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q13"
             ]
           },
           {
@@ -155,7 +155,7 @@
             "questionFieldKey": "health-ci-q14",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q14"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q14"
             ]
           },
           {
@@ -164,7 +164,7 @@
             "questionFieldKey": "health-ci-q15",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q15"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q15"
             ]
           },
           {
@@ -173,7 +173,7 @@
             "questionFieldKey": "health-ci-q16",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-ci-q16"
+              "requirements/global/fields/definitions/health/ci.json#health-ci-q16"
             ]
           }
         ]
@@ -205,7 +205,7 @@
               "health-cir-activities"
             ],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q1"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q1"
             ]
           },
           {
@@ -213,7 +213,7 @@
             "questionFieldKey": "health-cir-q2",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q2"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q2"
             ]
           },
           {
@@ -221,7 +221,7 @@
             "questionFieldKey": "health-cir-q3",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q3"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q3"
             ]
           },
           {
@@ -229,7 +229,7 @@
             "questionFieldKey": "health-cir-q4",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q4"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q4"
             ]
           },
           {
@@ -237,7 +237,7 @@
             "questionFieldKey": "health-cir-q5",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q5"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q5"
             ]
           },
           {
@@ -245,7 +245,7 @@
             "questionFieldKey": "health-cir-q6",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q6"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q6"
             ]
           },
           {
@@ -253,7 +253,7 @@
             "questionFieldKey": "health-cir-q7",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q7"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q7"
             ]
           },
           {
@@ -261,7 +261,7 @@
             "questionFieldKey": "health-cir-q8",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q8"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q8"
             ]
           },
           {
@@ -269,7 +269,7 @@
             "questionFieldKey": "health-cir-q9",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q9"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q9"
             ]
           },
           {
@@ -277,7 +277,7 @@
             "questionFieldKey": "health-cir-q10",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q10"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q10"
             ]
           },
           {
@@ -287,7 +287,7 @@
               "health-cir-dwelling-other"
             ],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q11"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q11"
             ],
             "detailsAnswer": "other"
           },
@@ -296,7 +296,7 @@
             "questionFieldKey": "health-cir-q12",
             "fieldKeys": [],
             "sourceReferences": [
-              "requirements/parked/field-details.json#health-cir-q12"
+              "requirements/global/fields/definitions/health/cir.json#health-cir-q12"
             ]
           }
         ]

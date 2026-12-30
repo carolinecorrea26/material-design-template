@@ -1,0 +1,414 @@
+{
+  "analyticsTags": [
+    {
+      "position": 115,
+      "id": "portal.v1/coverage/field/actively-at-work",
+      "pageId": "coverage",
+      "elementKey": "actively-at-work",
+      "label": "Are you actively at work performing the normal duties of your occupation?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "avma",
+        "csea"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Are you actively at work performing the normal duties of your occupation?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Page and field visibility rules apply; Page and field visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 116,
+      "id": "portal.v1/coverage/field/average-employees-6-months",
+      "pageId": "coverage",
+      "elementKey": "average-employees-6-months",
+      "label": "What was your average number of employees in the past 6 months?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "avma"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with What was your average number of employees in the past 6 months?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Page and field visibility rules apply; Page and field visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 117,
+      "id": "portal.v1/coverage/field/average-monthly-income",
+      "pageId": "coverage",
+      "elementKey": "average-monthly-income",
+      "label": "Average Monthly Income",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Average Monthly Income; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Page and field visibility rules apply; Page and field visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 118,
+      "id": "portal.v1/coverage/field/business-expense-responsibility",
+      "pageId": "coverage",
+      "elementKey": "business-expense-responsibility",
+      "label": "% You Are Responsible For",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "avma",
+        "isitrust"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with % You Are Responsible For; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Page and field visibility rules apply; Page and field visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 243,
+      "id": "portal.v1/coverage/field/hours-worked-per-week",
+      "pageId": "coverage",
+      "elementKey": "hours-worked-per-week",
+      "label": "# Hours You Work/Week",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with # Hours You Work/Week; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Page and field visibility rules apply; Page and field visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 244,
+      "id": "portal.v1/coverage/field/is-self-employed",
+      "pageId": "coverage",
+      "elementKey": "is-self-employed",
+      "label": "Are you self-employed?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "asce"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Are you self-employed?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Page and field visibility rules apply; Page and field visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 245,
+      "id": "portal.v1/coverage/field/monthly-business-expenses",
+      "pageId": "coverage",
+      "elementKey": "monthly-business-expenses",
+      "label": "Monthly Business Expenses",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "avma",
+        "isitrust"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Monthly Business Expenses; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Page and field visibility rules apply; Page and field visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 250,
+      "id": "portal.v1/coverage/field/selectedCategoryChips",
+      "pageId": "coverage",
+      "elementKey": "selectedCategoryChips",
+      "label": "Coverage categories",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Coverage categories; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Select coverage categories; Select coverage categories",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 252,
+      "id": "portal.v1/coverage/field/spouse-average-monthly-income",
+      "pageId": "coverage",
+      "elementKey": "spouse-average-monthly-income",
+      "label": "Average Monthly Income",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Average Monthly Income; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 254,
+      "id": "portal.v1/coverage/field/spouse-hours-worked-per-week",
+      "pageId": "coverage",
+      "elementKey": "spouse-hours-worked-per-week",
+      "label": "# Hours You Work/Week",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with # Hours You Work/Week; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 260,
+      "id": "portal.v1/coverage/field/years-self-employed",
+      "pageId": "coverage",
+      "elementKey": "years-self-employed",
+      "label": "Years self-employed",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "asce"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Years self-employed; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Page and field visibility rules apply; Page and field visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

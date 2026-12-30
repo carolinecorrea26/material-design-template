@@ -1,0 +1,66 @@
+{
+  "rules": [
+    {
+      "id": "rule-landing-page-variant-behavior",
+      "key": "rule-landing-page-variant-behavior",
+      "definition": {
+        "area": "Landing Page",
+        "rule": "Variant behavior",
+        "behavior": "Multi-page and Express Home quote variants show the same date-of-birth, state and ZIP entry card when the Site enables quoting. The entry card opens the shared quote drawer. Single-page Home and Sites without quoting use the configured hero presentation. A Site can select the hero image when quoting is available.",
+        "ref": "src/pages/Home.tsx",
+        "id": "rule-landing-page-variant-behavior",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "landing-page",
+            "landing-page"
+          ],
+          "familyKey": "rules.landing-page.landing-page",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 8073,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 73,
+      "displayId": 206555103530523,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-landing-page-variant-behavior"
+    }
+  ],
+  "ruleAssignments": [
+    {
+      "id": "rule-landing-page-variant-behavior.global:*",
+      "key": "rule-landing-page-variant-behavior.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-landing-page-variant-behavior",
+      "position": 73,
+      "displayId": 98686970668291,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-landing-page-variant-behavior.global:*"
+    }
+  ],
+  "ruleActions": [
+    {
+      "id": "rule-landing-page-variant-behavior.behavior",
+      "key": "rule-landing-page-variant-behavior.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-landing-page-variant-behavior",
+      "displayId": 247373760077311,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-landing-page-variant-behavior.behavior"
+    }
+  ]
+}

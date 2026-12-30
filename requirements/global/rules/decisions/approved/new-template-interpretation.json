@@ -1,0 +1,37 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.new-template-interpretation",
+      "sourceReference": "User clarification October 20, 2026; docs/project-review/rules-coverage-plan.md",
+      "subjectTable": "configurationDefinitions",
+      "subjectKey": "ownership.shared-field-definitions",
+      "predicate": "requirement-interpretation",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 20, 2026",
+        "approvalStatus": "approved",
+        "selected": {
+          "sourceIsNotOneToOneMigration": true,
+          "reviewLegacyWorkaroundsWithUser": true,
+          "documentActualNewTemplateFunctionality": true,
+          "globalDefinitionsWithScopedAssignments": true,
+          "ruleHierarchyAndTraceabilityRequired": true
+        },
+        "sourceReferences": [
+          "User clarification October 20, 2026"
+        ],
+        "scope": [
+          "abe",
+          "ama",
+          "asce",
+          "avma",
+          "csea",
+          "nso",
+          "isitrust",
+          "waepa",
+          "waepa-gi"
+        ]
+      }
+    }
+  ]
+}

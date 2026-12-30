@@ -1,0 +1,169 @@
+{
+  "bindings": [
+    {
+      "position": 8,
+      "key": "coverage.title",
+      "target": "pages.coverage.title"
+    },
+    {
+      "position": 9,
+      "key": "coverage.subhead",
+      "target": "pages.coverage.subhead"
+    },
+    {
+      "position": 10,
+      "key": "coverage.breadcrumb",
+      "target": "pages.coverage.navTitle"
+    },
+    {
+      "position": 11,
+      "key": "coverage.loading",
+      "target": "navigation.transitionMessages.coverage"
+    },
+    {
+      "position": 12,
+      "key": "coverage.category.li.description",
+      "target": "coverage.categoryDescriptions.LI"
+    },
+    {
+      "position": 13,
+      "key": "coverage.category.ad.description",
+      "target": "coverage.categoryDescriptions.AD"
+    },
+    {
+      "position": 14,
+      "key": "coverage.category.di.description",
+      "target": "coverage.categoryDescriptions.DI"
+    },
+    {
+      "position": 15,
+      "key": "coverage.category.oo.description",
+      "target": "coverage.categoryDescriptions.OO"
+    },
+    {
+      "position": 16,
+      "key": "coverage.category.sh.description",
+      "target": "coverage.categoryDescriptions.SH"
+    },
+    {
+      "position": 17,
+      "key": "coverage.select.member",
+      "target": "coverage.applicantCheckboxLabels.member"
+    },
+    {
+      "position": 18,
+      "key": "coverage.select.spouse",
+      "target": "coverage.applicantCheckboxLabels.spouse"
+    },
+    {
+      "position": 19,
+      "key": "coverage.select.child",
+      "target": "coverage.applicantCheckboxLabels.child"
+    },
+    {
+      "position": 20,
+      "key": "coverage.error.select-category",
+      "target": "coverage.selectAtLeastOneCategoryError"
+    },
+    {
+      "position": 21,
+      "key": "coverage.error.correct",
+      "target": "coverage.correctErrorsMessage"
+    },
+    {
+      "position": 22,
+      "key": "coverage.dialog.dependent.title",
+      "target": "dialogs.confirmation.dependentCoverage.title"
+    },
+    {
+      "position": 23,
+      "key": "coverage.dialog.dependent.message",
+      "target": "dialogs.confirmation.dependentCoverage.message"
+    },
+    {
+      "position": 370,
+      "key": "coverage.summary.variable-amount",
+      "target": "coverage.summary.variable-amount"
+    },
+    {
+      "position": 371,
+      "key": "coverage.summary.amount-range",
+      "target": "coverage.summary.amount-range"
+    },
+    {
+      "position": 372,
+      "key": "coverage.summary.starting-at",
+      "target": "coverage.summary.starting-at"
+    },
+    {
+      "position": 373,
+      "key": "coverage.summary.up-to",
+      "target": "coverage.summary.up-to"
+    },
+    {
+      "position": 482,
+      "key": "coverage.needs-calculator.intro",
+      "target": "coverage.needsCalculator.intro"
+    },
+    {
+      "position": 483,
+      "key": "coverage.needs-calculator.calculate",
+      "target": "coverage.needsCalculator.calculate"
+    },
+    {
+      "position": 484,
+      "key": "coverage.needs-calculator.no-additional-coverage",
+      "target": "coverage.needsCalculator.no-additional-coverage"
+    },
+    {
+      "position": 485,
+      "key": "coverage.needs-calculator.monthly-result",
+      "target": "coverage.needsCalculator.monthly-result"
+    },
+    {
+      "position": 486,
+      "key": "coverage.needs-calculator.life-estimate",
+      "target": "coverage.needsCalculator.life-estimate"
+    },
+    {
+      "position": 487,
+      "key": "coverage.needs-calculator.disability-estimate",
+      "target": "coverage.needsCalculator.disability-estimate"
+    },
+    {
+      "position": 488,
+      "key": "coverage.needs-calculator.life-tab",
+      "target": "coverage.needsCalculator.life-tab"
+    },
+    {
+      "position": 489,
+      "key": "coverage.needs-calculator.disability-tab",
+      "target": "coverage.needsCalculator.disability-tab"
+    },
+    {
+      "position": 490,
+      "key": "coverage.needs-calculator.income",
+      "target": "coverage.needsCalculator.income"
+    },
+    {
+      "position": 491,
+      "key": "coverage.needs-calculator.expenses",
+      "target": "coverage.needsCalculator.expenses"
+    },
+    {
+      "position": 492,
+      "key": "coverage.needs-calculator.assets",
+      "target": "coverage.needsCalculator.assets"
+    },
+    {
+      "position": 493,
+      "key": "coverage.needs-calculator.monthly-income",
+      "target": "coverage.needsCalculator.monthly-income"
+    },
+    {
+      "position": 494,
+      "key": "coverage.needs-calculator.monthly-expenses",
+      "target": "coverage.needsCalculator.monthly-expenses"
+    }
+  ]
+}

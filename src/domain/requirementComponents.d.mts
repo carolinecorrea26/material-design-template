@@ -8,7 +8,7 @@ export type RequirementComponentDefinition = {
   };
   contains: string[]; parts?: ComponentDefinition['parts'];
 };
-export function requirementComponentDefinitions(): RequirementComponentDefinition[];
+export function createComponentLookup(definitions: RequirementComponentDefinition[]): (name: string) => RequirementComponentDefinition;
 export function requirementComponentKey(name: string): string;
-export function validateRequirementComponentParts(nodes: unknown, definitions?: RequirementComponentDefinition[]): void;
+export function validateRequirementComponentParts(nodes: unknown, definitions: RequirementComponentDefinition[]): void;
 export function compileRequirementComponents(existing: DatabaseSchema['components'] | undefined, definitions: RequirementComponentDefinition[]): DatabaseSchema['components'];

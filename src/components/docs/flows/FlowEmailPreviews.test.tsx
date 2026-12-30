@@ -18,10 +18,11 @@ beforeEach(() => {
 });
 afterEach(() => installPrototypeLibrary(null));
 const cases = [
+  ['getting-started', ['Advisor']],
   ['handoff', ['Advisor', 'Applicant']],
   ['corrections', ['Advisor']],
   ['receipt', ['Applicant', 'Advisor']],
-  ['notifications', ['Advisor', 'Advisor', 'Applicant']],
+  ['notifications', ['Advisor', 'Advisor']],
   ['advisor-access', ['Advisor']],
 ] as const;
 

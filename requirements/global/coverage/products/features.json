@@ -1,0 +1,212 @@
+{
+  "features": [
+    {
+      "id": "feature-health-flows",
+      "key": "feature-health-flows",
+      "definition": {
+        "name": "Online medical questions + instant decisions",
+        "descriptionHtml": "Presents health questions on the pages that require them, based on the coverage and underwriting type selected, and returns an instant decision immediately after: Conditionally Approved, Unable to Offer, or Sent for Review. Simplified Issue and Tele-Supplemental (Life and Disability) present questions directly in the application; QuickDecision℠ hands the applicant to a separate underwriting system to answer questions; Guaranteed Issue and non-underwritten products require none. Fully underwritten and Tele-Supplemental applications are always sent for review, even after answering questions online.",
+        "impactedAreasHtml": "Health question pages (Simplified Issue, Tele-Supplemental Life/Disability, QuickDecision℠, Chronic Illness Rider) and the Receipt page — determines what health questions an applicant sees and what decision they receive immediately after submitting."
+      },
+      "position": 0,
+      "displayId": 102508563315207,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-health-flows"
+    },
+    {
+      "id": "feature-instant-quote",
+      "key": "feature-instant-quote",
+      "definition": {
+        "name": "Instant quote",
+        "descriptionHtml": "Lets a prospective or in-progress applicant estimate their premium and coverage amount using a few basic details (date of birth, gender, tobacco use, state, ZIP), without starting or committing to a full application.",
+        "impactedAreasHtml": "Landing page (primary entry point) and page-helper shortcuts during the application, which reopen the same estimate without losing progress."
+      },
+      "position": 1,
+      "displayId": 136309568731299,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-instant-quote"
+    },
+    {
+      "id": "feature-ecart",
+      "key": "feature-ecart",
+      "definition": {
+        "name": "E-cart",
+        "descriptionHtml": "Shows the applicant a running summary of every coverage product they&#x27;ve selected, with a per-product cost breakdown and running total, so they always know what they&#x27;re applying for and what it costs.",
+        "impactedAreasHtml": "Persistent header icon with a selection-count badge, shown on every application page except Home and after final submission, plus an inline summary on the Coverage page."
+      },
+      "position": 2,
+      "displayId": 201117359664938,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-ecart"
+    },
+    {
+      "id": "feature-rate-toggle",
+      "key": "feature-rate-toggle",
+      "definition": {
+        "name": "Monthly/annual rate toggle",
+        "descriptionHtml": "Lets an applicant switch a displayed estimated premium between a monthly amount and an annual amount, so they can compare cost the way that&#x27;s meaningful to them.",
+        "impactedAreasHtml": "Coverage cart and quote tools — affects how an estimated cost is displayed; does not change the actual payment frequency, which is chosen separately on the Payment page."
+      },
+      "position": 3,
+      "displayId": 80875534624090,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-rate-toggle"
+    },
+    {
+      "id": "feature-coverage-brochure",
+      "key": "feature-coverage-brochure",
+      "definition": {
+        "name": "Coverage brochure panel",
+        "descriptionHtml": "Shows a brief description, amount range, and eligibility (who it&#x27;s available for) for each coverage category and product, with access to the full brochure/certificate for more detail, plus a QuickDecision℠ callout for products eligible for an instant decision.",
+        "impactedAreasHtml": "Landing page (&quot;Your coverage options&quot;) and the application menu&#x27;s &quot;About Coverage&quot; option — lets prospective and in-progress applicants explore what&#x27;s available without starting or interrupting an application."
+      },
+      "position": 4,
+      "displayId": 82714018518586,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-coverage-brochure"
+    },
+    {
+      "id": "feature-coverage-portfolio",
+      "key": "feature-coverage-portfolio",
+      "definition": {
+        "name": "Coverage portfolio",
+        "descriptionHtml": "Shows an applicant a summary of their existing in-force coverage, grouped by covered person, once their membership has been verified — so they can see what they already have before deciding what else to apply for.",
+        "impactedAreasHtml": "Coverage page, available after eligibility/membership verification succeeds."
+      },
+      "position": 5,
+      "displayId": 190942517099806,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-coverage-portfolio"
+    },
+    {
+      "id": "feature-page-helpers",
+      "key": "feature-page-helpers",
+      "definition": {
+        "name": "Page helpers",
+        "descriptionHtml": "Gives applicants quick access to contextual help — such as cost estimates, coverage explanations, or process questions — directly from the page they&#x27;re on, without leaving the application or losing progress.",
+        "impactedAreasHtml": "Membership, Eligibility, Coverage, Beneficiary, Health, and Payment pages — reduces drop-off caused by needing outside information to answer a question."
+      },
+      "position": 6,
+      "displayId": 47685270770106,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-page-helpers"
+    },
+    {
+      "id": "feature-advisor-flow",
+      "key": "feature-advisor-flow",
+      "definition": {
+        "name": "Advisor-led application",
+        "descriptionHtml": "Lets a licensed advisor start or continue an application on behalf of an applicant, complete the portions they&#x27;re permitted to fill in, and hand the application to the applicant to review, complete any remaining sensitive information, and sign.",
+        "impactedAreasHtml": "Advisor login and hand-off pages, plus Profile and Review, which branch depending on whether an advisor or the applicant is completing them — supports an assisted sales channel alongside direct self-service applications."
+      },
+      "position": 7,
+      "displayId": 185036601029946,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-advisor-flow"
+    },
+    {
+      "id": "feature-abandoned-leads",
+      "key": "feature-abandoned-leads",
+      "definition": {
+        "name": "Abandoned leads",
+        "descriptionHtml": "Identifies applicants who start an application but don&#x27;t complete it, so they can be followed up with and given the opportunity to finish.",
+        "impactedAreasHtml": "Applies across the entire application flow — surfaces incomplete applications for outreach rather than losing them silently."
+      },
+      "position": 8,
+      "displayId": 130852517068897,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-abandoned-leads"
+    },
+    {
+      "id": "feature-autosave",
+      "key": "feature-autosave",
+      "definition": {
+        "name": "Autosaved application",
+        "descriptionHtml": "Saves an applicant&#x27;s progress automatically after they submit the first page of the application, so they don&#x27;t lose their work if they leave and come back.",
+        "impactedAreasHtml": "Applies from the first application page onward — removes the need for an applicant to complete an application in one sitting."
+      },
+      "position": 9,
+      "displayId": 97816458019407,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-autosave"
+    },
+    {
+      "id": "feature-reminder-emails",
+      "key": "feature-reminder-emails",
+      "definition": {
+        "name": "Reminder emails",
+        "descriptionHtml": "Sends the applicant email reminders throughout the application process — confirming that progress has been saved, and prompting them to return and finish if their application is left incomplete.",
+        "impactedAreasHtml": "Sent after key milestones such as progress being saved and applications left pending completion — keeps applicants engaged and reduces abandonment. See <a href=\"/mock-email-preview\" data-discover=\"true\">Mock Email Preview</a> for example email content."
+      },
+      "position": 10,
+      "displayId": 190024623030471,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-reminder-emails"
+    },
+    {
+      "id": "feature-resume",
+      "key": "feature-resume",
+      "definition": {
+        "name": "Resume with MFA",
+        "descriptionHtml": "Lets an applicant return to and continue a previously started application by verifying their identity with their email and phone number.",
+        "impactedAreasHtml": "Resume entry and verification pages — lets an applicant safely pick up an incomplete application from a new session."
+      },
+      "position": 11,
+      "displayId": 34996325697198,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-resume"
+    },
+    {
+      "id": "feature-tpa-integration",
+      "key": "feature-tpa-integration",
+      "definition": {
+        "name": "TPA integration",
+        "descriptionHtml": "Matches an applicant against their organization&#x27;s member roster to verify eligibility and membership, streamlining the application and unlocking access to their existing coverage information.",
+        "impactedAreasHtml": "Eligibility (verification step) and Coverage (unlocks the coverage portfolio) — reduces manual eligibility entry for members whose group maintains a roster."
+      },
+      "position": 12,
+      "displayId": 106627025590771,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-tpa-integration"
+    },
+    {
+      "id": "feature-financial-questionnaire",
+      "key": "feature-financial-questionnaire",
+      "definition": {
+        "name": "Online financial questionnaire",
+        "descriptionHtml": "Collects additional income and net-worth information from an applicant when their requested Disability coverage amount is large enough to require closer underwriting review.",
+        "impactedAreasHtml": "Profile page — appears only for applicants requesting higher Disability coverage amounts, with additional self-employment detail collected when applicable."
+      },
+      "position": 13,
+      "displayId": 261287703773212,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-financial-questionnaire"
+    },
+    {
+      "id": "feature-online-payment",
+      "key": "feature-online-payment",
+      "definition": {
+        "name": "Optional online payment",
+        "descriptionHtml": "Lets an applicant provide payment information as part of the application, or skip it, depending on what&#x27;s configured for their organization. When collected, payment isn&#x27;t charged unless and until the application is approved.",
+        "impactedAreasHtml": "Payment page — can be configured as required, optional, or excluded per client, changing whether and how payment is collected during the application."
+      },
+      "position": 14,
+      "displayId": 4066620384101,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-online-payment"
+    },
+    {
+      "id": "feature-online-beneficiary",
+      "key": "feature-online-beneficiary",
+      "definition": {
+        "name": "Optional online beneficiary",
+        "descriptionHtml": "Lets an applicant designate who should receive benefits for the Life/Accidental Death coverage they&#x27;ve selected, or skip it, depending on what&#x27;s configured for their organization. Supports multiple primary and contingent beneficiaries, individuals or trusts.",
+        "impactedAreasHtml": "Beneficiary page — appears only for applicable Life/AD products, and can be configured as required, optional, or excluded per client."
+      },
+      "position": 15,
+      "displayId": 154235860704554,
+      "providedBy": null,
+      "sourceReference": "prototype:features/feature-online-beneficiary"
+    }
+  ]
+}

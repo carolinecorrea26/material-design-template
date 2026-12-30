@@ -21,7 +21,7 @@ import { financialQuestionnaireForApplication } from '../../domain/financialQues
 import { buildSelectedCoverageEntries, hasElectedBenefit } from '../../utils/coverageDecisions';
 import { reconcileApplicationRiders } from '../../domain/applicationRiders';
 import { getActiveClientCoverages } from "../../config/client/getActiveClientCoverages";
-import { fieldCatalog } from "../../config/fields";
+import { getFieldDefinition } from "../../config/fields";
 import type { FieldDefinition, FieldId } from "../../config/fields/types";
 import {
   sectionLabels,
@@ -145,7 +145,7 @@ function formatFieldValue(fieldId: string, rawValue: unknown) {
     return PLACEHOLDER;
   }
 
-  const field = fieldCatalog[fieldId as keyof typeof fieldCatalog];
+  const field = getFieldDefinition(fieldId);
 
   if (typeof rawValue === "boolean") {
     return field?.options?.find(option => option.value === (rawValue ? 'yes' : 'no'))?.label ?? booleanAnswerLabel(rawValue);
@@ -240,7 +240,7 @@ function buildNameValue(
     .map((id) => {
       const raw = values[id];
       if (!raw) return "";
-      const field = fieldCatalog[id as keyof typeof fieldCatalog];
+      const field = getFieldDefinition(id);
       return resolveOptionLabel(field, String(raw)).trim();
     })
     .filter(Boolean);

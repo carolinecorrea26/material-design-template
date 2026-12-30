@@ -1,0 +1,25 @@
+{
+  "consent": {
+    "underwrittenWhen": [],
+    "underwrittenText": "CONSENT:\nBy signing and dating this application, I request the insurance applied for (for myself and/or my dependents); I attest that the information provided in my application is true and complete to the best of my knowledge and belief and that I, and any other person proposed for insurance, has read the Fraud Notice (if any) above and the IMPORTANT NOTICE.  including how my/our information is exchanged with MIB; and I, and any other person proposed for insurance, consents to authorize the disclosure of information, to and from the providers noted in the IMPORTANT NOTICE, including making a brief report of my/our protected health information to MIB.",
+    "otherText": "CONSENT:\nBy signing and dating this application, I request the insurance applied for (for myself and/or my dependents); and I attest that the information provided in my application is true and complete to the best of my knowledge and belief and that I, and any other person proposed for insurance, has read the Fraud Notice (if any).",
+    "sourceReferences": [
+      "Read & Sign!B77:B78",
+      "Read & Sign!B92:B93",
+      "Read & Sign!B90:C90",
+      "User decision November 13, 2026: use MCR B3:B4 product-based underwriting flag"
+    ],
+    "variants": [
+      {
+        "jurisdictions": [
+          "VA"
+        ],
+        "underwritingTypes": [
+          "QD"
+        ],
+        "text": "CONSENT: By signing and dating this application, I request the insurance applied for myself and/or my dependents; I attest that the information provided in my application is true and complete to the best of my knowledge and belief and that I, and any other person proposed for insurance, has read the Fraud Notice (if any) and the IMPORTANT NOTICE, including how my/our information is exchanged with MIB; and I, and any other person proposed for insurance, consents to authorize the disclosure of information, to and from the providers noted in the IMPORTANT NOTICE, including making a brief report of my/our protected health information to MIB."
+      }
+    ],
+    "underwrittenWhenUnderwritingFlag": true
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.sh-critical-illness.provisional-amount.member",
+      "key": "{{site}}.sh-critical-illness.provisional-amount.member",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "sh-critical-illness",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-critical-illness.provisional-amount.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.provisional-amount.spouse",
+      "key": "{{site}}.sh-critical-illness.provisional-amount.spouse",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "sh-critical-illness",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-critical-illness.provisional-amount.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.sh-critical-illness.provisional-amount.member.pattern",
+      "key": "{{site}}.sh-critical-illness.provisional-amount.member.pattern",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.provisional-amount.spouse.pattern",
+      "key": "{{site}}.sh-critical-illness.provisional-amount.spouse.pattern",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.sh-critical-illness.provisional-amount.member.pattern.band",
+      "key": "{{site}}.sh-critical-illness.provisional-amount.member.pattern.band",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.sh-critical-illness.provisional-amount.member.pattern",
+      "minimum": 5000,
+      "maximum": 100000,
+      "increment": 5000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.provisional-amount.spouse.pattern.band",
+      "key": "{{site}}.sh-critical-illness.provisional-amount.spouse.pattern.band",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.sh-critical-illness.provisional-amount.spouse.pattern",
+      "minimum": 5000,
+      "maximum": 100000,
+      "increment": 5000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

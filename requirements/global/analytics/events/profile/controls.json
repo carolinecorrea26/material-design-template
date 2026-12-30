@@ -1,0 +1,502 @@
+{
+  "analyticsTags": [
+    {
+      "position": 742,
+      "id": "portal.v1/profile/button/company-add",
+      "pageId": "profile",
+      "elementKey": "company-add",
+      "label": "Add Company",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track add company interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/forms/DynamicList.tsx",
+      "condition": "Existing disability coverage company list displayed; corresponding list action available",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 743,
+      "id": "portal.v1/profile/button/company-cancel",
+      "pageId": "profile",
+      "elementKey": "company-cancel",
+      "label": "Cancel",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track cancel interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/forms/DynamicList.tsx",
+      "condition": "Existing disability coverage company list displayed; corresponding list action available",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 744,
+      "id": "portal.v1/profile/button/company-cancel-remove",
+      "pageId": "profile",
+      "elementKey": "company-cancel-remove",
+      "label": "Cancel",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track cancel interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/forms/DynamicList.tsx",
+      "condition": "Existing disability coverage company list displayed; corresponding list action available",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 745,
+      "id": "portal.v1/profile/button/company-confirm-remove",
+      "pageId": "profile",
+      "elementKey": "company-confirm-remove",
+      "label": "Remove",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track remove interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/forms/DynamicList.tsx",
+      "condition": "Existing disability coverage company list displayed; corresponding list action available",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 746,
+      "id": "portal.v1/profile/button/company-edit",
+      "pageId": "profile",
+      "elementKey": "company-edit",
+      "label": "Edit",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track edit interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/forms/DynamicList.tsx",
+      "condition": "Existing disability coverage company list displayed; corresponding list action available",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 747,
+      "id": "portal.v1/profile/button/company-remove",
+      "pageId": "profile",
+      "elementKey": "company-remove",
+      "label": "Remove",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track remove interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/forms/DynamicList.tsx",
+      "condition": "Existing disability coverage company list displayed; corresponding list action available",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 748,
+      "id": "portal.v1/profile/button/company-save",
+      "pageId": "profile",
+      "elementKey": "company-save",
+      "label": "Save",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track save interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/forms/DynamicList.tsx",
+      "condition": "Existing disability coverage company list displayed; corresponding list action available",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 844,
+      "id": "portal.v1/profile/modal/company-editor",
+      "pageId": "profile",
+      "elementKey": "company-editor",
+      "label": "Add / edit company",
+      "kind": "modal",
+      "events": [
+        "open",
+        "close",
+        "submit",
+        "validation-failed"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes; Successful submission / continuation; Validation prevents continuation",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track add / edit company interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/forms/DynamicList.tsx",
+      "condition": "Existing disability coverage company list displayed; editor opened",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 845,
+      "id": "portal.v1/profile/modal/company-remove-confirmation",
+      "pageId": "profile",
+      "elementKey": "company-remove-confirmation",
+      "label": "Remove company confirmation",
+      "kind": "modal",
+      "events": [
+        "open",
+        "close"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track remove company confirmation interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/forms/DynamicList.tsx",
+      "condition": "Existing disability coverage company list displayed; removal requested",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 846,
+      "id": "portal.v1/profile/navigation/back",
+      "pageId": "profile",
+      "elementKey": "back",
+      "label": "Back",
+      "kind": "navigation",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track back interactions. Confirm placement and Site applicability before implementation.",
+      "source": "prototype-definition",
+      "sourceFile": "src/components/layout/PageTitle.tsx",
+      "condition": "Page header displayed; previous step available and before review",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 847,
+      "id": "portal.v1/profile/navigation/next",
+      "pageId": "profile",
+      "elementKey": "next",
+      "label": "Next / submit",
+      "kind": "navigation",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track next / submit interactions. Confirm placement and Site applicability before implementation.",
+      "source": "prototype-definition",
+      "sourceFile": "src/components/navigation/PageNav.tsx",
+      "condition": "Forward action displayed; enabled when validation and loading rules allow",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 848,
+      "id": "portal.v1/profile/page/page",
+      "pageId": "profile",
+      "elementKey": "page",
+      "label": "profile",
+      "kind": "page",
+      "events": [
+        "view",
+        "submit",
+        "validation-failed"
+      ],
+      "trigger": "Element becomes visible; Form passes validation and attempts to continue; Validation prevents continuation",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the profile page and its validation and continuation attempts.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/pages.ts",
+      "condition": "Page availability and applicant visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

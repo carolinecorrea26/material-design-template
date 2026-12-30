@@ -1,0 +1,15 @@
+{
+  "id": "waepa",
+  "hostingAssociationId": "waepa",
+  "key": "waepa",
+  "name": "Standard Application",
+  "displayName": "Standard Application",
+  "status": "active",
+  "environment": "demo",
+  "templateType": "multi",
+  "legacyClientId": "waepa",
+  "deletedAt": null,
+  "sourceReference": "prototype:sites/waepa",
+  "createdAt": "2026-09-01T12:00:00.000Z",
+  "updatedAt": "2026-09-01T12:00:00.000Z"
+}

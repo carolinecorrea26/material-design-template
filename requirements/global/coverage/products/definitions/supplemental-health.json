@@ -1,0 +1,208 @@
+{
+  "products": [
+    {
+      "id": "sh-critical-illness",
+      "key": "sh-critical-illness",
+      "definition": {
+        "id": "sh-critical-illness",
+        "code": "CI",
+        "categoryId": "SH",
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "underwritingType": "FUW",
+        "coverageAmounts": [
+          {
+            "scope": {
+              "applicantType": "member"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 10000,
+                "max": 100000,
+                "increment": 10000
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "spouse"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 5000,
+                "max": 50000,
+                "increment": 5000
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "child"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 5000,
+                "max": 25000,
+                "increment": 5000
+              }
+            ]
+          }
+        ],
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 17,
+      "categoryKey": "SH",
+      "displayId": 83573429655269,
+      "providedBy": null,
+      "sourceReference": "prototype:products/sh-critical-illness"
+    },
+    {
+      "id": "sh-hospital-money",
+      "key": "sh-hospital-money",
+      "definition": {
+        "id": "sh-hospital-money",
+        "code": "HI",
+        "categoryId": "SH",
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "underwritingType": "FUW",
+        "coverageAmounts": [
+          {
+            "scope": {
+              "applicantType": "member"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 500,
+                "max": 5000,
+                "increment": 500
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "spouse"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 500,
+                "max": 3000,
+                "increment": 500
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "child"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 250,
+                "max": 2000,
+                "increment": 250
+              }
+            ]
+          }
+        ],
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 18,
+      "categoryKey": "SH",
+      "displayId": 263576608847846,
+      "providedBy": null,
+      "sourceReference": "prototype:products/sh-hospital-money"
+    },
+    {
+      "id": "sh-hospital-income",
+      "key": "sh-hospital-income",
+      "definition": {
+        "id": "sh-hospital-income",
+        "code": "HI",
+        "categoryId": "SH",
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "underwritingType": "FUW",
+        "coverageAmounts": [
+          {
+            "scope": {
+              "applicantType": "member"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 500,
+                "max": 5000,
+                "increment": 500
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "spouse"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 500,
+                "max": 3000,
+                "increment": 500
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "child"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 250,
+                "max": 2000,
+                "increment": 250
+              }
+            ]
+          }
+        ],
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 19,
+      "categoryKey": "SH",
+      "displayId": 179860885147517,
+      "providedBy": null,
+      "sourceReference": "prototype:products/sh-hospital-income"
+    }
+  ]
+}

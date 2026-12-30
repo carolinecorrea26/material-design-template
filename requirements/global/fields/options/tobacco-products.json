@@ -1,0 +1,52 @@
+{
+  "tobacco-products": [
+    {
+      "value": "Cigarettes",
+      "label": "Cigarettes"
+    },
+    {
+      "value": "Nicotine Patch",
+      "label": "Nicotine patch"
+    },
+    {
+      "value": "Nicotine Inhaler",
+      "label": "Nicotine inhaler"
+    },
+    {
+      "value": "Nasal Spray",
+      "label": "Nasal spray"
+    },
+    {
+      "value": "Nicotine Gum",
+      "label": "Nicotine gum"
+    },
+    {
+      "value": "Nicotine Lozenge",
+      "label": "Nicotine lozenge"
+    },
+    {
+      "value": "E-Cigarettes",
+      "label": "E-Cigarettes"
+    },
+    {
+      "value": "Cigars",
+      "label": "Cigar"
+    },
+    {
+      "value": "Pipe",
+      "label": "Pipe"
+    },
+    {
+      "value": "Chewing Tobacco",
+      "label": "Chewing tobacco"
+    },
+    {
+      "value": "Snuff",
+      "label": "Snuff"
+    },
+    {
+      "value": "Betel Nut",
+      "label": "Betel nut"
+    }
+  ]
+}

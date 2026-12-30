@@ -25,7 +25,7 @@ function journeyLibraries() {
   if (renderedLibraries) return renderedLibraries;
   const source = freshStartSource();
   const compiled = compileRequirementCatalog(catalog.data, source);
-  renderedLibraries = Object.keys(source.fields.sites).map(key => resolveCompiledPrototypeLibrary(compiled, key, 'rendered-journey'));
+  renderedLibraries = Object.keys(source.siteApplication).map(key => resolveCompiledPrototypeLibrary(compiled, key, 'rendered-journey'));
   return renderedLibraries;
 }
 
@@ -53,7 +53,16 @@ it.each(['multi', 'single'] as const)('reaches Receipt through actual rendered f
       const [values, setValues] = useState<ApplicationFormValues>(initial);
       const [submitted, setSubmitted] = useState(false);
       return <ApplicationFormContext value={{ values, setPageValues: patch => setValues(old => ({ ...old, ...patch })), resetValues: () => setValues({}), saveApplication: async () => null }}><ApplicationSessionContext value={{ reviewSubmitted: submitted, markReviewSubmitted: () => setSubmitted(true), advisorApplicantFlow: false, setAdvisorApplicantFlow() {}, resetApplicationSession: () => setSubmitted(false) }}>
-        <MemoryRouter initialEntries={['/membership']}><Path />{single ? <SinglePageApplication /> : <Routes>{library.pages.map(page => { const Component = applicationPageComponents[page.id]; return Component ? <Route key={page.id} path={page.definition.path} element={<Component />} /> : null; })}</Routes>}</MemoryRouter>
+        <MemoryRouter initialEntries={['/membership']}>
+          <Path />
+          <Routes>
+            {single && <Route path="*" element={<SinglePageApplication />} />}
+            {library.pages.filter(page => !single || page.id === 'receipt').map(page => {
+              const Component = applicationPageComponents[page.id];
+              return Component ? <Route key={page.id} path={page.definition.path} element={<Component />} /> : null;
+            })}
+          </Routes>
+        </MemoryRouter>
       </ApplicationSessionContext></ApplicationFormContext>;
     }
     const host = document.createElement('div'), root = createRoot(host); document.body.append(host);
@@ -89,6 +98,10 @@ it('exposes scenario jumps only with dev enabled and replaces stale application 
     await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="Open Dev Tools"]')!.click());
     expect(document.body.textContent).toContain('Scenario');
     expect(document.body.textContent).toContain('Product');
+    await act(async () => document.querySelector<HTMLElement>('.MuiChip-root')!.click());
+    const options = [...document.querySelectorAll('[role="menuitem"] .MuiTypography-caption')].map(label => label.textContent);
+    expect(options.sort()).toEqual(catalog.data.sites.map(site => site.key).sort());
+    await act(async () => document.querySelector<HTMLElement>('[role="menu"]')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
     await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Submit Full Application')!.click());
     expect(resetValues).toHaveBeenCalledOnce();
     expect(resetApplicationSession).toHaveBeenCalledOnce();

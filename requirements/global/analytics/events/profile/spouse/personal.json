@@ -1,0 +1,537 @@
+{
+  "analyticsTags": [
+    {
+      "position": 805,
+      "id": "portal.v1/profile/field/spouse-drivers-license-number",
+      "pageId": "profile",
+      "elementKey": "spouse-drivers-license-number",
+      "label": "Spouse Driver's License Number",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Spouse Driver's License Number; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-has-drivers-license; condition-spouse-has-drivers-license",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 806,
+      "id": "portal.v1/profile/field/spouse-drivers-license-state",
+      "pageId": "profile",
+      "elementKey": "spouse-drivers-license-state",
+      "label": "Spouse Driver's License State",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Spouse Driver's License State; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-has-drivers-license; condition-spouse-has-drivers-license",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 809,
+      "id": "portal.v1/profile/field/spouse-has-drivers-license",
+      "pageId": "profile",
+      "elementKey": "spouse-has-drivers-license",
+      "label": "Does your spouse have a valid driver's license?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Does your spouse have a valid driver's license?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 812,
+      "id": "portal.v1/profile/field/spouse-height-feet",
+      "pageId": "profile",
+      "elementKey": "spouse-height-feet",
+      "label": "Height (Feet)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Height (Feet); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 813,
+      "id": "portal.v1/profile/field/spouse-height-inches",
+      "pageId": "profile",
+      "elementKey": "spouse-height-inches",
+      "label": "Inches",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Inches; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 814,
+      "id": "portal.v1/profile/field/spouse-intend-live-outside-us",
+      "pageId": "profile",
+      "elementKey": "spouse-intend-live-outside-us",
+      "label": "Does your spouse intend to reside outside the U.S. or Canada within the next 12 months?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Does your spouse intend to reside outside the U.S. or Canada within the next 12 months?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 823,
+      "id": "portal.v1/profile/field/spouse-outside-us-country",
+      "pageId": "profile",
+      "elementKey": "spouse-outside-us-country",
+      "label": "Country",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Country; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-lives-outside-us; condition-spouse-lives-outside-us",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 824,
+      "id": "portal.v1/profile/field/spouse-outside-us-months",
+      "pageId": "profile",
+      "elementKey": "spouse-outside-us-months",
+      "label": "How many months?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with How many months?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-lives-outside-us; condition-spouse-lives-outside-us",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 830,
+      "id": "portal.v1/profile/field/spouse-social-security-number",
+      "pageId": "profile",
+      "elementKey": "spouse-social-security-number",
+      "label": "Social Security Number",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Social Security Number; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 831,
+      "id": "portal.v1/profile/field/spouse-travel-outside-us-country",
+      "pageId": "profile",
+      "elementKey": "spouse-travel-outside-us-country",
+      "label": "Country",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Country; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-travels-outside-us; condition-spouse-travels-outside-us",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 832,
+      "id": "portal.v1/profile/field/spouse-travel-outside-us-six-months",
+      "pageId": "profile",
+      "elementKey": "spouse-travel-outside-us-six-months",
+      "label": "Does your spouse intend to travel outside the U.S. or Canada within the next 12 months?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Does your spouse intend to travel outside the U.S. or Canada within the next 12 months?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 833,
+      "id": "portal.v1/profile/field/spouse-weight-12-months-ago-lbs",
+      "pageId": "profile",
+      "elementKey": "spouse-weight-12-months-ago-lbs",
+      "label": "Weight 12 Mos. Ago",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Weight 12 Mos. Ago; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 834,
+      "id": "portal.v1/profile/field/spouse-weight-lbs",
+      "pageId": "profile",
+      "elementKey": "spouse-weight-lbs",
+      "label": "Weight (lbs.)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Weight (lbs.); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.di-ltd-plus.member.benefit",
+      "key": "{{site}}.di-ltd-plus.member.benefit",
+      "sourceReference": "Main!H210",
+      "productKey": "di-ltd-plus",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.di-ltd-plus.member.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 13
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.di-ltd-plus.member.benefit",
+      "key": "{{site}}.di-ltd-plus.member.benefit",
+      "sourceReference": "Main!H210",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": 200,
+      "maximum": 2000,
+      "increment": 100,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.di-ltd-plus.member.benefit.band",
+      "key": "{{site}}.di-ltd-plus.member.benefit.band",
+      "sourceReference": "Main!H210",
+      "amountPatternKey": "{{site}}.di-ltd-plus.member.benefit",
+      "minimum": 200,
+      "maximum": 2000,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

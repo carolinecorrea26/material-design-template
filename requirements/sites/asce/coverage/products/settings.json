@@ -1,0 +1,133 @@
+{
+  "configurationValues": [
+    {
+      "id": "client:{{site}}.applicantClassifications",
+      "key": "client:{{site}}.applicantClassifications",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "applicantClassifications",
+      "value": [
+        {
+          "id": "associate-member",
+          "label": "Associate Member",
+          "applicantType": "member"
+        },
+        {
+          "id": "retired-member",
+          "label": "Retired Member",
+          "applicantType": "member"
+        }
+      ],
+      "position": 7,
+      "displayId": 123248297661415,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.applicantClassifications"
+    },
+    {
+      "id": "client:{{site}}.coverages.categories",
+      "key": "client:{{site}}.coverages.categories",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.categories",
+      "value": [
+        "LI",
+        "AD",
+        "DI"
+      ],
+      "position": 8,
+      "displayId": 71212570096871,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.coverages.categories"
+    },
+    {
+      "id": "rates.reviewed-presentation.asce",
+      "key": "rates.reviewed-presentation.asce",
+      "displayId": 120564243999562,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-major-outstanding-items.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "rates.reviewed-presentation",
+      "value": {
+        "version": 1,
+        "praseConfigured": true,
+        "quoteToolEnabled": true,
+        "coverageQuoteEnabled": true
+      },
+      "position": 0
+    },
+    {
+      "id": "ownership.{{site}}.page-participation",
+      "key": "ownership.{{site}}.page-participation",
+      "displayId": 241368285580079,
+      "providedBy": null,
+      "sourceReference": "Site page participation ownership, October 19, 2026",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.page-participation",
+      "value": {
+        "version": 2,
+        "source": "sitePages"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.product-availability",
+      "key": "ownership.{{site}}.product-availability",
+      "displayId": 273275150483417,
+      "providedBy": null,
+      "sourceReference": "Site product availability ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.product-availability",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "siteProducts"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.site-structure",
+      "key": "ownership.{{site}}.site-structure",
+      "displayId": 171344958663435,
+      "providedBy": null,
+      "sourceReference": "Stored field placement and template mode ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.site-structure",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "stored-structure"
+      }
+    },
+    {
+      "id": "{{site}}.coverage-question-overrides",
+      "key": "{{site}}.coverage-question-overrides",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "coveragePolicy.questionOverrides",
+      "value": {
+        "DI": {
+          "self": [
+            "average-monthly-income",
+            "hours-worked-per-week",
+            "self-employed-under-one-year"
+          ],
+          "spouse": [
+            "spouse-hours-worked-per-week"
+          ]
+        }
+      },
+      "position": 0,
+      "sourceReference": "User November 19, 2026: ASCE member self-employment; user December 2, 2026: ASCE spouse Disability work hours only."
+    }
+  ]
+}

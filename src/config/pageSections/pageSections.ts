@@ -21,7 +21,7 @@ export const pageSections: Partial<Record<PageId, PageSectionConfig[]>> = {
       pageId: "coverage",
       description: sectionLabels.personalDetails,
       applicant: "self",
-      fieldIds: ["gender", "smoker"],
+      fieldIds: ["smoker"],
     },
     {
       id: "selfCoverageTobacco",
@@ -54,7 +54,7 @@ export const pageSections: Partial<Record<PageId, PageSectionConfig[]>> = {
       pageId: "coverage",
       description: sectionLabels.personalDetails,
       applicant: "spouse",
-      fieldIds: ["spouse-gender", "spouse-smoker"],
+      fieldIds: ["spouse-smoker"],
       visibilityConditionId: "condition-spouse-selected",
     },
     {
@@ -99,7 +99,7 @@ export const pageSections: Partial<Record<PageId, PageSectionConfig[]>> = {
       pageId: "eligibility",
       title: applicantSectionTitles.self,
       applicant: "self",
-      fieldIds: ["birth-date", "zip-postal-code", "state-province"],
+      fieldIds: ["birth-date", "zip-postal-code", "state-province", "gender"],
     },
     {
       id: "dependentSelection",
@@ -116,6 +116,7 @@ export const pageSections: Partial<Record<PageId, PageSectionConfig[]>> = {
         "spouse-first-name",
         "spouse-last-name",
         "spouse-birth-date",
+        "spouse-gender",
       ],
       visibilityConditionId: "condition-spouse-selected",
     },

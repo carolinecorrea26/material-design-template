@@ -1,0 +1,588 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.abe.sh-hospital-money.journey-eligibility",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "eligibility-fallback",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "selected": {
+          "missingAdultMinimum": 18,
+          "missingAdultMaximum": 64,
+          "missingChildMinimum": 0,
+          "missingChildMaximum": 25,
+          "preserveAdoptedConstraints": true
+        },
+        "destinations": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.sh-hospital-money.child.journey-eligibility",
+            "column": "minimumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.sh-hospital-money.child.journey-eligibility",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending"
+      }
+    },
+    {
+      "key": "provisional-decision.abe.sh-hospital-money.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E49",
+          "Main!G49",
+          "Main!L49",
+          "Main!M49",
+          "Main!N49",
+          "Main!R49",
+          "Main!S49",
+          "Main!T49",
+          "Main!AE49",
+          "Main!AF49",
+          "Main!AG49",
+          "Main!AH49",
+          "Main!AI49"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "abe.sh-hospital-money.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.abe.sh-hospital-money.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {
+            "member": "NA",
+            "spouse": "NA",
+            "child": "NA"
+          },
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "FUW",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "optional",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "abe.sh-hospital-money.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "abe.sh-hospital-money.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "abe.sh-hospital-money.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "abe.sh-hospital-money.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "abe.sh-hospital-money.child.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "abe.sh-hospital-money.child.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11459-0",
+                  "rating": "G-11459-0",
+                  "issue": "G-11459-0",
+                  "xml": "G-11459-0",
+                  "pdf": "G-11459-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "303",
+                  "rating": "303",
+                  "issue": "303",
+                  "xml": "303",
+                  "pdf": "303",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11459-0",
+                  "rating": "G-11459-0",
+                  "issue": "G-11459-0",
+                  "xml": "G-11459-0",
+                  "pdf": "G-11459-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "303",
+                  "rating": "303",
+                  "issue": "303",
+                  "xml": "303",
+                  "pdf": "303",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11459-0",
+                  "rating": "G-11459-0",
+                  "issue": "G-11459-0",
+                  "xml": "G-11459-0",
+                  "pdf": "G-11459-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "303",
+                  "rating": "303",
+                  "issue": "303",
+                  "xml": "303",
+                  "pdf": "303",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11459-0",
+                  "rating": "G-11459-0",
+                  "issue": "G-11459-0",
+                  "xml": "G-11459-0",
+                  "pdf": "G-11459-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "303",
+                  "rating": "303",
+                  "issue": "303",
+                  "xml": "303",
+                  "pdf": "303",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11459-0",
+                  "rating": "G-11459-0",
+                  "issue": "G-11459-0",
+                  "xml": "G-11459-0",
+                  "pdf": "G-11459-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "303",
+                  "rating": "303",
+                  "issue": "303",
+                  "xml": "303",
+                  "pdf": "303",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "child",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11459-0",
+                  "rating": "G-11459-0",
+                  "issue": "G-11459-0",
+                  "xml": "G-11459-0",
+                  "pdf": "G-11459-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "303",
+                  "rating": "303",
+                  "issue": "303",
+                  "xml": "303",
+                  "pdf": "303",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E49",
+          "Main!G49",
+          "Main!L49",
+          "Main!M49",
+          "Main!N49",
+          "Main!R49",
+          "Main!S49",
+          "Main!T49",
+          "Main!AE49",
+          "Main!AF49",
+          "Main!AG49",
+          "Main!AH49",
+          "Main!AI49"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "abe.sh-hospital-money.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.abe.sh-hospital-money.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NV",
+            "US-NH",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E49",
+          "Main!G49",
+          "Main!L49",
+          "Main!M49",
+          "Main!N49",
+          "Main!R49",
+          "Main!S49",
+          "Main!T49",
+          "Main!AE49",
+          "Main!AF49",
+          "Main!AG49",
+          "Main!AH49",
+          "Main!AI49"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "abe.sh-hospital-money.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.abe.sh-hospital-money.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO49",
+              "Main!AP49",
+              "Main!AR49"
+            ],
+            "sourceText": "N/A\nn/a\nRates Vary By:\n- Member's Attained Age (for both member and spouse)\n- Member Status - member/spouse\n- Daily Benefit",
+            "classes": [
+              "Prototype default"
+            ],
+            "selection": "single",
+            "provisional": true,
+            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "required",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "ignored",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO49",
+            "Main!AP49",
+            "Main!AR49"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO49",
+          "Main!AP49",
+          "Main!AR49"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "abe.sh-hospital-money.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

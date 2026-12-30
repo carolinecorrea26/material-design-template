@@ -1,34 +1,44 @@
 import { Box, Stack, Typography } from "@mui/material";
 import type { SiteContent } from "../../content/types";
+import { requirementText } from "../../domain/requirementContent";
+import { homeSectionTextSx, homeSectionTitleSx } from "./homeQuoteSurfaceSx";
 
-export default function UnderwriterCredentials({ content }: { content: SiteContent }) {
+type UnderwriterCredentialsProps = {
+  content: SiteContent;
+  variant?: "full" | "hero";
+};
+
+export default function UnderwriterCredentials({ content, variant = "full" }: UnderwriterCredentialsProps) {
+  const hero = variant === "hero";
+  const identity = (
+    <Stack direction="row" spacing={hero ? 1.75 : 2} alignItems="center" sx={hero ? {
+      width: "100%", borderTop: 1, borderColor: "divider", pt: "clamp(1rem, 2.3vw, 1.625rem)",
+      textAlign: "left", overflowWrap: "anywhere",
+    } : undefined}>
+      <Box
+        component="img"
+        src={content.shared.insurerLogo.src}
+        alt={content.shared.insurerLogo.alt}
+        sx={{ display: "block", height: hero ? 48 : 40, width: "auto", objectFit: "contain", flexShrink: 0 }}
+      />
+      <Stack spacing={0.25}>
+        {hero && <Typography variant="body2" color="text.secondary">{requirementText("home.hero.underwritten-by")}</Typography>}
+        <Typography component={hero ? "p" : "h2"} variant={hero ? "body1" : "h5"}
+          sx={hero ? { fontWeight: 500, lineHeight: 1.4 } : homeSectionTitleSx}>
+          {content.home.nylCredentials.name}
+        </Typography>
+        {!hero && <Typography variant="body1" color="text.secondary">{content.home.nylCredentials.tagline}</Typography>}
+      </Stack>
+    </Stack>
+  );
+  if (hero) return identity;
+
   return (
-              <Stack spacing={2}>
-                <Stack direction="row" spacing={2} alignItems="center">
-                  <Box
-                    component="img"
-                    src={content.shared.insurerLogo.src}
-                    alt={content.shared.insurerLogo.alt}
-                    sx={{
-                      display: "block",
-                      height: 40,
-                      width: "auto",
-                      objectFit: "contain",
-                      flexShrink: 0,
-                    }}
-                  />
-                  <Stack spacing={0.25}>
-                    <Typography component="h2" variant="h5">
-                      {content.home.nylCredentials.name}
-                    </Typography>
-                    <Typography variant="body1" color="text.secondary">
-                      {content.home.nylCredentials.tagline}
-                    </Typography>
-                  </Stack>
-                </Stack>
+              <Stack spacing={2} sx={homeSectionTextSx}>
+                {identity}
 
                 <Stack spacing={1.25}>
-                  <Typography variant="body2" sx={{ maxWidth: "65ch" }}>
+                  <Typography variant="body2">
                     {content.home.nylCredentials.description}
                   </Typography>
                 </Stack>

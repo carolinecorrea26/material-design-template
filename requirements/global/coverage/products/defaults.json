@@ -1,0 +1,135 @@
+{
+  "configurationValues": [
+    {
+      "id": "global:*.coveragePolicy.categoryMaxAggregate",
+      "key": "global:*.coveragePolicy.categoryMaxAggregate",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "configurationKey": "coveragePolicy.categoryMaxAggregate",
+      "value": {
+        "LI": null,
+        "AD": null,
+        "DI": null,
+        "OO": null,
+        "SH": null
+      },
+      "position": 0,
+      "displayId": 154535538301513,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/global:*.coveragePolicy.categoryMaxAggregate"
+    },
+    {
+      "id": "global:*.coveragePolicy.aggregateNotes.LI",
+      "key": "global:*.coveragePolicy.aggregateNotes.LI",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "configurationKey": "coveragePolicy.aggregateNotes.LI",
+      "value": null,
+      "position": 0,
+      "displayId": 140624042340333,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/global:*.coveragePolicy.aggregateNotes.LI"
+    },
+    {
+      "id": "global:*.coveragePolicy.aggregateNotes.AD",
+      "key": "global:*.coveragePolicy.aggregateNotes.AD",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "configurationKey": "coveragePolicy.aggregateNotes.AD",
+      "value": null,
+      "position": 0,
+      "displayId": 176907928511211,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/global:*.coveragePolicy.aggregateNotes.AD"
+    },
+    {
+      "id": "global:*.coveragePolicy.aggregateNotes.DI",
+      "key": "global:*.coveragePolicy.aggregateNotes.DI",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "configurationKey": "coveragePolicy.aggregateNotes.DI",
+      "value": null,
+      "position": 0,
+      "displayId": 175808415936005,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/global:*.coveragePolicy.aggregateNotes.DI"
+    },
+    {
+      "id": "global:*.coveragePolicy.aggregateNotes.OO",
+      "key": "global:*.coveragePolicy.aggregateNotes.OO",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "configurationKey": "coveragePolicy.aggregateNotes.OO",
+      "value": null,
+      "position": 0,
+      "displayId": 169211344417604,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/global:*.coveragePolicy.aggregateNotes.OO"
+    },
+    {
+      "id": "global:*.coveragePolicy.aggregateNotes.SH",
+      "key": "global:*.coveragePolicy.aggregateNotes.SH",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "configurationKey": "coveragePolicy.aggregateNotes.SH",
+      "value": null,
+      "position": 0,
+      "displayId": 141723553021549,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/global:*.coveragePolicy.aggregateNotes.SH"
+    },
+    {
+      "id": "global.field-collections",
+      "key": "global.field-collections",
+      "displayId": 31307061048886,
+      "providedBy": null,
+      "sourceReference": "Stored field collection upgrade",
+      "position": 0,
+      "configurationKey": "field-collections",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "value": {}
+    },
+    {
+      "id": "rates.reviewed-presentation.global",
+      "key": "rates.reviewed-presentation.global",
+      "displayId": 23706802492825,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-major-outstanding-items.md",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "configurationKey": "rates.reviewed-presentation",
+      "value": {
+        "version": 1,
+        "praseConfigured": false,
+        "quoteToolEnabled": false,
+        "coverageQuoteEnabled": false
+      },
+      "position": 0
+    },
+    {
+      "id": "ownership.shared-field-definitions",
+      "key": "ownership.shared-field-definitions",
+      "displayId": 264114993177921,
+      "providedBy": null,
+      "sourceReference": "Shared field control/format ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "ownership.shared-field-definitions",
+      "scope": "global",
+      "siteKey": null,
+      "hostingAssociationKey": null,
+      "value": {
+        "version": 3,
+        "source": "fields"
+      }
+    }
+  ]
+}

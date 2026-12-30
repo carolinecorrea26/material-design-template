@@ -7,7 +7,7 @@ import { getCategoryQuestionFieldIds } from "../coverageQuestionRequirements";
 import type { FieldId } from "../fields/types";
 import type { ApplicationTransitionDefinition } from "./types";
 import { executeApplicationTransition } from "./executeApplicationTransition";
-import contactPage from '../../../requirements/parked/contact.json';
+import contactPage from '../../../requirements/global/pages/definitions/contact.json';
 
 export type QuoteApplySource = {
   birthday: string;
@@ -48,7 +48,7 @@ export const quoteApplyTransition: ApplicationTransitionDefinition<QuoteApplySou
     { source: "birthday", targetFieldId: "birth-date" },
     { source: "zipCode", targetFieldId: "zip-postal-code" },
     { source: "state", targetFieldId: "state-province" },
-    { source: "gender", targetFieldId: "gender", include: quoteRequires("gender") },
+    { source: "gender", targetFieldId: "gender" },
     { source: "smoker", targetFieldId: "smoker", include: quoteRequires("smoker") },
     {
       source: "averageMonthlyIncome",

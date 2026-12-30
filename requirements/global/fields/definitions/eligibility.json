@@ -1,0 +1,104 @@
+{
+  "fields": [
+    {
+      "id": "full-time-student",
+      "name": "Full-time student",
+      "type": "radio",
+      "label": "Is the child a full-time student?",
+      "required": true,
+      "people": [
+        "child"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "active-military",
+      "name": "Active duty in the Armed Forces",
+      "type": "radio",
+      "label": {
+        "self": "Are you on active duty in the Armed Forces?",
+        "child": "Is the child on active duty in the Armed Forces?"
+      },
+      "required": true,
+      "people": [
+        "self",
+        "child"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "coverage-categories",
+      "name": "Coverage categories",
+      "type": "checkbox-group",
+      "label": "Which coverage are you interested in?",
+      "required": true,
+      "options": {
+        "list": "coverage-categories"
+      }
+    },
+    {
+      "id": "smoker",
+      "name": "Tobacco use",
+      "type": "radio",
+      "label": "Have you used tobacco or any nicotine substitute in any form (including nicotine patches and nicotine chewing gum)?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "tobacco-last-used",
+      "name": "Tobacco last used",
+      "type": "date",
+      "label": "Last Used",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "tobacco-products",
+      "name": "Tobacco products used",
+      "type": "multi-select",
+      "label": "Product(s) Used",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": {
+        "list": "tobacco-products"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "sitePolicies": [
+    {
+      "id": "{{site}}",
+      "key": "{{site}}",
+      "definition": {
+        "associationSelection": {
+          "mode": "fixed",
+          "fixedAssociationId": "american-veterinary-medical-association"
+        }
+      },
+      "position": 0,
+      "siteKey": "{{site}}",
+      "sourceReference": "User confirmed the AVMA association for the graduate Site"
+    }
+  ]
+}

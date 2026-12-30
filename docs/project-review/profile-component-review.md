@@ -11,22 +11,22 @@ the prototype does not send email or invoke underwriting services.
 
 ## Ownership and shared projection
 
-The global template owns `requirements/parked/profile.json`: route, placement,
+The global template owns `requirements/global/pages/definitions/profile.json`: route, placement,
 13 section definitions, 81 person-bound page fields, conditional field predicates,
 one four-field disability dialog and two independent collections. Canonical field
-properties live in `parked/field-details.json`, options in `global/option-lists.json`,
-and applicability in `mappings/page-fields/profile.json`. The four dialog fields are
+properties live in `global/fields/definitions/`, options in `global/fields/options/`,
+and applicability in `global/fields/placements/pages/profile.json`. The four dialog fields are
 validated in their dialog, not registered as page inputs.
 
-`global/content/profile.json`, the Profile rules in `global/rules/application.json`
-and `global/rules/profile.json`, and `global/validations/profile.json` own shared
-copy and requirements. `mappings/requirements/profile.json` connects them to the page.
-Global configuration definitions/defaults in `global/application.json` own the NY
+`global/content/wording/profile.json`, the Profile rules in `global/rules/application.json`
+and `global/rules/profile.json`, and `global/validations/checks/profile.json` own shared
+copy and requirements. `global/rules/applicability/profile.json` connects them to the page.
+Global configuration definitions in `global/configurations/definitions/profile.json` and defaults in `global/configurations/defaults/profile.json` own the NY
 replacement notice and financial calculation policy; this text/formula data is not
 copied into the renderer.
 
 The global application contract fixes Profile participation and order. ASCE inherits
-that contract through `parked/sites/asce/pages/profile.json`.
+that contract through `sites/asce/pages/profile.json`.
 Its products, underwriting, questionnaire feature and any policy thresholds come
 from its effective product assignments. ASCE keeps the financial questionnaire
 **disabled**. ASCE's field assignment makes spouse SSN optional when every active
@@ -136,7 +136,7 @@ presentation data; those checks pass without changing other page behavior.
 
 ## Client configuration and copy review (CHG-082)
 
-User decision November 15, 2026. Profile has exactly two Site content slots: `page.profile.title` and `page.profile.subhead`, with global defaults. Effective values belong in `parked/sites/<site>/pages/profile.json` → `content`; ASCE inherits both.
+User decision November 15, 2026. Profile has exactly two Site content slots: `page.profile.title` and `page.profile.subhead`, with global defaults. Effective values belong in `sites/<site>/pages/profile.json` → `content`; ASCE inherits both.
 
 | Profile item | Owner / configurability |
 | --- | --- |

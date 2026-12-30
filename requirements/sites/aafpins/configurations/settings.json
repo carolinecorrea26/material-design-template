@@ -1,0 +1,82 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.licenseInfo",
+      "key": "{{site}}.licenseInfo",
+      "sourceReference": "Associations!D2",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "licenseInfo",
+      "value": [
+        "Arkansas Insurance License #246260",
+        "California Insurance License #0547426"
+      ],
+      "position": 0
+    },
+    {
+      "id": "{{site}}.applicantExperience.factSources",
+      "key": "{{site}}.applicantExperience.factSources",
+      "sourceReference": "Main!H11",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "applicantExperience.factSources",
+      "value": {
+        "oo-office-overhead:member:eligibleExpenseFraction": {
+          "field": "business-expense-responsibility",
+          "divisor": 100
+        },
+        "di-ltd:member:existingMonthlyBenefit": {
+          "field": "other-monthly-disability-benefits",
+          "divisor": 1
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.applicantExperience.factMappings.applicantClass",
+      "key": "{{site}}.applicantExperience.factMappings.applicantClass",
+      "sourceReference": "Disability!B2:I4",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "applicantExperience.factMappings.applicantClass",
+      "value": {
+        "field": "disability-membership-class",
+        "values": {
+          "non-uniformed": "non-uniformed",
+          "resident": "resident",
+          "uniformed-resident": "uniformed-resident",
+          "uniformed-grade-o3": "uniformed-grade-o3",
+          "uniformed-grade-o4": "uniformed-grade-o4",
+          "uniformed-grade-o4-morb": "uniformed-grade-o4-morb"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.coveragePolicy.questionOverrides",
+      "key": "{{site}}.coveragePolicy.questionOverrides",
+      "sourceReference": "Main!AC10; Disability!B2:I4",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "coveragePolicy.questionOverrides",
+      "value": {
+        "DI": {
+          "self": [
+            "smoker",
+            "hours-worked-per-week",
+            "disability-membership-class",
+            "disability-hazardous-duty-pay",
+            "disability-hazardous-duty-details",
+            "average-monthly-income",
+            "other-monthly-disability-benefits"
+          ]
+        }
+      },
+      "position": 0
+    }
+  ]
+}

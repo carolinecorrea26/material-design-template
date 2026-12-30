@@ -1,0 +1,134 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.member.amount",
+      "key": "{{site}}.li-add.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H43",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.amount",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.amount",
+      "sourceReference": "Main!I43",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.amount",
+      "key": "{{site}}.li-add.reviewed-numeric.child.amount",
+      "sourceReference": "Main!J43",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "conditionKey": null,
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "key": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "sourceReference": "Main!H43",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "sourceReference": "Main!J43",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": 25000,
+      "maximum": 50000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "sourceReference": "Main!I43",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.member.pattern.band",
+      "key": "{{site}}.li-add.reviewed-numeric.member.pattern.band",
+      "sourceReference": "Main!H43",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "minimum": 100000,
+      "maximum": 500000,
+      "increment": 50000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.band",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.band",
+      "sourceReference": "Main!I43",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "minimum": 100000,
+      "maximum": 500000,
+      "increment": 50000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "amountOptions": [
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.0",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.0",
+      "sourceReference": "Main!J43",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "25000",
+      "label": "25000",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.1",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.1",
+      "sourceReference": "Main!J43",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "50000",
+      "label": "50000",
+      "position": 1
+    }
+  ]
+}

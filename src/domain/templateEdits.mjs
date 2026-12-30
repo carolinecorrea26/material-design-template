@@ -4,7 +4,7 @@ export const templateProperties = editor.properties;
 
 export function templateAssignmentPath(site, property) {
   if (!property?.siteOverride || !property.sitePage) throw new Error('This property has no Site assignment');
-  return `requirements/parked/sites/${site}/pages/${property.sitePage}.json`;
+  return `requirements/sites/${site}/pages/${property.sitePage}.json`;
 }
 
 export const templateTarget = ({ property, site }) => `${property}/${site ?? 'global'}`;

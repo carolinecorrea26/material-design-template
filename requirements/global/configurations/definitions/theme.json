@@ -1,0 +1,99 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "theme.type",
+      "key": "theme.type",
+      "definition": {
+        "path": [
+          "theme",
+          "type"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 6541201424732,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/theme.type"
+    },
+    {
+      "id": "theme.preset",
+      "key": "theme.preset",
+      "definition": {
+        "path": [
+          "theme",
+          "preset"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 89084666739163,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/theme.preset"
+    },
+    {
+      "id": "theme.buttonShape",
+      "key": "theme.buttonShape",
+      "position": 0,
+      "definition": {
+        "path": [
+          "theme",
+          "buttonShape"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "theme.primary",
+      "key": "theme.primary",
+      "position": 0,
+      "definition": {
+        "path": [
+          "theme",
+          "primary"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "theme.quoteBackground",
+      "key": "theme.quoteBackground",
+      "position": 0,
+      "definition": {
+        "path": [
+          "theme",
+          "quoteBackground"
+        ],
+        "metadata": {
+          "label": "Quote background",
+          "scope": "Global template with Site override",
+          "options": "Light hex color (#RGB or #RRGGBB)",
+          "description": "Background of the Home quote calculator beside or below the hero photo."
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "theme.primaryAction",
+      "key": "theme.primaryAction",
+      "position": 0,
+      "definition": {
+        "path": [
+          "theme",
+          "primaryAction"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    }
+  ]
+}

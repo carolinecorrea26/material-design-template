@@ -1,0 +1,334 @@
+{
+  "fields": [
+    {
+      "id": "health-li-q1",
+      "name": "TELE Life q1",
+      "type": "radio",
+      "label": "Are you currently confined to a hospital, nursing home, psychiatric facility, incarcerated in a prison/correctional facility, currently on parole or currently receiving home health care/assisted living care?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q2",
+      "name": "TELE Life q2",
+      "type": "radio",
+      "label": "During the last five years, have you ever been declined, postponed, or offered rated life or health insurance or been denied a reinstatement, reissue or renewal for life or health insurance, or are you currently receiving disability benefits?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q3",
+      "name": "TELE Life q3",
+      "type": "radio",
+      "label": "Are you currently undergoing a medical evaluation for any condition not yet given a diagnosis?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q4",
+      "name": "TELE Life q4",
+      "type": "radio",
+      "label": "In the last five years, have you been convicted of a felony; been charged or convicted with assault; been charged with operating a vehicle while under the influence of alcohol or drugs; been charged three or more times with a moving violation; currently have a revoked or suspended license; or currently on parole or incarcerated in a correctional institution?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q5",
+      "name": "TELE Life q5",
+      "type": "radio",
+      "label": "During the last five years, has any person to be insured been medically diagnosed by a licensed member of the medical profession with HIV or AIDS, or tested positive for Human Immunodeficiency Virus (HIV)?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q6",
+      "name": "TELE Life q6",
+      "type": "radio",
+      "label": "During the last five years have you been medically diagnosed by a licensed member of the medical profession as having or been treated for heart disease, a heart attack, chest pains, irregular heartbeat, arrhythmia, open heart surgery, defibrillator or a pacemaker?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q7",
+      "name": "TELE Life q7",
+      "type": "radio",
+      "label": "During the last five years have you been medically diagnosed by a licensed member of the medical profession as having or been treated for diabetes, a stroke (CVA), a transient ischemic attack (TIA), aneurysm or kidney disease?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q8",
+      "name": "TELE Life q8",
+      "type": "radio",
+      "label": "During the last five years have you been medically diagnosed by a licensed member of the medical profession as having or been treated for depression, anxiety, mental disorder, suicide attempt(s), drug use or treatment, or alcohol abuse or treatment?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q9",
+      "name": "TELE Life q9",
+      "type": "radio",
+      "label": "During the last five years have you been medically diagnosed by a licensed member of the medical profession as having or been treated for cirrhosis, hepatitis, Lou Gehrig’s Disease/ALS or other neuro-muscular, paralysis or seizure disorder?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q10",
+      "name": "TELE Life q10",
+      "type": "radio",
+      "label": "During the last five years have you been medically diagnosed by a licensed member of the medical profession as having or been treated for cancer (except basal cell or squamous cell skin cancer), tumors, cysts, masses or growths of any type, lymphoma, any blood disorder, except HIV, or connective tissue disorder?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q11",
+      "name": "TELE Life q11",
+      "type": "radio",
+      "label": "During the last five years have you been medically diagnosed by a licensed member of the medical profession as having or been treated for Crohn’s disease, disorder of pancreas, disorder of the immune system, except HIV?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q12",
+      "name": "TELE Life q12",
+      "type": "radio",
+      "label": "During the last five years have you been medically diagnosed by a licensed member of the medical profession as having or been treated for hypertension, elevated cholesterol, respiratory disease or disorder, or sleep apnea?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q13",
+      "name": "TELE Life q13",
+      "type": "radio",
+      "label": "During the last five years have you been medically diagnosed by a licensed member of the medical profession as having or been treated for anemia, colitis or arthritis?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q14",
+      "name": "TELE Life q14",
+      "type": "radio",
+      "label": "During the past five years, have you flown an airplane (other than scheduled commercial or corporate aviation); engaged in any of the following: sky sports, underwater sports, climbing sports, motor sports, in any type vehicle, or any extreme sport (bungee jumping, cave exploration, heliskiing, rodeo riding, etc)?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-li-q15",
+      "name": "TELE Life q15",
+      "type": "radio",
+      "label": "Have any of your siblings or either of your parents been diagnosed with or died from cancer or cardiovascular disease prior to age 60?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    }
+  ]
+}

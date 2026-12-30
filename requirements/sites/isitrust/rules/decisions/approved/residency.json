@@ -1,0 +1,649 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.isitrust-overhead-yt",
+      "sourceReference": "User clarification October 20, 2026; docs/project-review/rules-coverage-plan.md",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "residency-source-token",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 20, 2026",
+        "approvalStatus": "approved",
+        "selected": {
+          "token": "YT",
+          "jurisdiction": "Yukon",
+          "productKey": "oo-professional",
+          "policyActivation": "reviewed-seed",
+          "countryScopeUnchanged": true
+        },
+        "sourceReferences": [
+          "Main!N280",
+          "User clarification October 20, 2026: Yukon — keep YT"
+        ],
+        "productKeys": [
+          "oo-professional"
+        ],
+        "scope": [
+          "isitrust"
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-current-residency.li-group-term",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N278; User approval October 20, 2026",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "li-group-term"
+        ],
+        "sourceReferences": [
+          "Main!N278"
+        ],
+        "sourceValueHash": "362aab8b0b599675419d03e52e9ecaa242fa662dc1b3aba649d60eca2c37d85d",
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MS",
+            "US-MO",
+            "US-NE",
+            "US-NH",
+            "US-NJ",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TN",
+            "US-TX",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+          ]
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.journey-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "reviewed-seed"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-current-residency.di-ltd",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N279; User approval October 20, 2026",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "di-ltd"
+        ],
+        "sourceReferences": [
+          "Main!N279"
+        ],
+        "sourceValueHash": "c89d28b7a101d2bf4a01299af7d72b77fe8742889d6f56bc05331b247182a13c",
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MS",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TN",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+          ]
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.di-ltd.journey-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "reviewed-seed"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-current-residency.oo-professional",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N280; User approval October 20, 2026",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "oo-professional"
+        ],
+        "sourceReferences": [
+          "Main!N280"
+        ],
+        "sourceValueHash": "bebc1151faa86c13a4342ea8e9be4fa704f5dff4b8fefb287758e50e047eb320",
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-MA",
+            "US-MI",
+            "US-NE",
+            "US-NV",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TN",
+            "US-UT",
+            "US-VA",
+            "US-WV",
+            "US-WI"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+          ]
+        },
+        "excludedCanadianJurisdictions": [
+          "CA-YT"
+        ],
+        "interpretation": "YT means Yukon; do not exclude Utah by spelling repair. Country scope is unchanged.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.oo-professional.journey-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "reviewed-seed"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-current-residency.di-short-term",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N281; User approval October 20, 2026",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "di-short-term"
+        ],
+        "sourceReferences": [
+          "Main!N281"
+        ],
+        "sourceValueHash": "c6456c52e55d842649ee111b69e4ff044289c494607bddaeb9104e808c930207",
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KY",
+            "US-LA",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MS",
+            "US-MT",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TN",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+          ]
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.di-short-term.journey-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "reviewed-seed"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-current-residency.li-add",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N282; User approval October 20, 2026",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "li-add"
+        ],
+        "sourceReferences": [
+          "Main!N282"
+        ],
+        "sourceValueHash": "c7d53ffae163ab0ed41890549b2dc5d380e3a7e350d294fbfb5ae7f5f0a6178b",
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AZ",
+            "US-CA",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-LA",
+            "US-MA",
+            "US-MI",
+            "US-MS",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+          ]
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-add.journey-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "reviewed-seed"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-current-residency.li-10yr",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N283; User approval October 20, 2026",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "li-10yr"
+        ],
+        "sourceReferences": [
+          "Main!N283"
+        ],
+        "sourceValueHash": "d94e5c0c3efbeb9e78c0dab121f4517036eb6bd8e5d22161512865a517a2bfab",
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-LA",
+            "US-ME",
+            "US-MA",
+            "US-MI",
+            "US-MO",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+          ]
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-10yr.journey-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "reviewed-seed"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-current-residency.li-20yr",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N284; User approval October 20, 2026",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "li-20yr"
+        ],
+        "sourceReferences": [
+          "Main!N284"
+        ],
+        "sourceValueHash": "b928369434b6268c3333b91fa7a4116d9fd750e009abf5f6c257360eaf2eade5",
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MA",
+            "US-MI",
+            "US-MO",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+          ]
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-20yr.journey-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "reviewed-seed"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-current-residency.sh-hospital-income",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N285; User approval October 20, 2026",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "sh-hospital-income"
+        ],
+        "sourceReferences": [
+          "Main!N285"
+        ],
+        "sourceValueHash": "f50e9e5b205b313f57325c8a61e99772f374a3451241596f1c11948b3f484c8d",
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MS",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TX",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+          ]
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-hospital-income.journey-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "reviewed-seed"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-current-residency.sh-critical-illness",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N286; User approval October 20, 2026",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "sh-critical-illness"
+        ],
+        "sourceReferences": [
+          "Main!N286"
+        ],
+        "sourceValueHash": "bc07a37c1b2f3f1346cbd62daa3500d1e84b051684e39583e0171bf7bc6e002c",
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-DE",
+            "US-DC",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-MA",
+            "US-MI",
+            "US-MS",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-WV"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+          ]
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-critical-illness.journey-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "reviewed-seed"
+      }
+    }
+  ]
+}

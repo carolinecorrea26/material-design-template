@@ -1,0 +1,297 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.template.product-dependent-policy.sh-hospital-income",
+      "key": "{{site}}.template.product-dependent-policy.sh-hospital-income",
+      "sourceReference": "Main!S215:T215",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-dependent-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "applicantKey": "child",
+            "requires": {
+              "applicantKeys": [
+                "member",
+                "spouse"
+              ],
+              "mode": "selected"
+            }
+          }
+        ],
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 21
+    },
+    {
+      "id": "{{site}}.template.product-journey-policy.sh-hospital-income",
+      "key": "{{site}}.template.product-journey-policy.sh-hospital-income",
+      "sourceReference": "Main!E215:G215; Main!U215:Z215; Main!AF215:AH215",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-journey-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "GI",
+        "underwritingByApplicant": {
+          "child": "NA"
+        },
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "none",
+          "methods": [],
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "healthPageByUnderwriting": {
+          "GI": null,
+          "NA": null,
+          "FUW": "health-tele"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.sh-hospital-income.member.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.sh-hospital-income.spouse.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.sh-hospital-income.child.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-9",
+                "rating": "G-14884-0",
+                "issue": "G-14884-0",
+                "xml": "G-14884-0",
+                "pdf": "G-14884-0",
+                "portalDummy": "G-14884-9"
+              },
+              "planCode": {
+                "display": "303",
+                "rating": "303",
+                "issue": "303",
+                "xml": "303",
+                "pdf": "303",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-9",
+                "rating": "G-14884-0",
+                "issue": "G-14884-0",
+                "xml": "G-14884-0",
+                "pdf": "G-14884-0",
+                "portalDummy": "G-14884-9"
+              },
+              "planCode": {
+                "display": "303",
+                "rating": "303",
+                "issue": "303",
+                "xml": "303",
+                "pdf": "303",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "child",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-9",
+                "rating": "G-14884-0",
+                "issue": "G-14884-0",
+                "xml": "G-14884-0",
+                "pdf": "G-14884-0",
+                "portalDummy": "G-14884-9"
+              },
+              "planCode": {
+                "display": "303",
+                "rating": "303",
+                "issue": "303",
+                "xml": "303",
+                "pdf": "303",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Confirm graduate application attestation wording."
+        ]
+      },
+      "position": 22
+    },
+    {
+      "id": "{{site}}.template.product-selection-policy.sh-hospital-income",
+      "key": "{{site}}.template.product-selection-policy.sh-hospital-income",
+      "sourceReference": "Main!H215:J215",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-selection-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": false,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 23
+    },
+    {
+      "id": "{{site}}.template.product-residency-policy.sh-hospital-income",
+      "key": "{{site}}.template.product-residency-policy.sh-hospital-income",
+      "sourceReference": "Main!M205",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-residency-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY",
+          "US-PR"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 36
+    }
+  ]
+}

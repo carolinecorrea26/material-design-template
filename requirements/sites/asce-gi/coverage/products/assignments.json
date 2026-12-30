@@ -1,0 +1,23 @@
+{
+  "siteProducts": [
+    {
+      "id": "{{site}}--li-term--product",
+      "key": "{{site}}.li-term",
+      "sourceReference": "MCR v78 Main!D171; User request, December 11, 2026",
+      "siteId": "{{siteId}}",
+      "productKey": "li-term",
+      "enabled": true
+    }
+  ],
+  "siteProductApplicants": [
+    {
+      "id": "{{site}}.li-term.member",
+      "key": "{{site}}.li-term.member",
+      "sourceReference": "MCR v78 Main!H171:J171",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantKey": "member",
+      "position": 0
+    }
+  ]
+}

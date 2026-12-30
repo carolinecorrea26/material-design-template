@@ -1,0 +1,565 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.sh-hospital-income.provisional-rate-outcome",
+      "key": "{{site}}.sh-hospital-income.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-rate-outcome.sh-hospital-income",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.selection-policy",
+      "key": "{{site}}.sh-hospital-income.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-selection-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.journey-policy",
+      "key": "{{site}}.sh-hospital-income.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-journey-policy.sh-hospital-income",
+      "value": {
+        "underwritingByApplicant": {
+          "member": "NA",
+          "spouse": "NA",
+          "child": "NA"
+        },
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "associationChoices": [
+          {
+            "key": "akron-bar-association",
+            "label": "Akron Bar Association"
+          },
+          {
+            "key": "alabama-state-bar",
+            "label": "Alabama State Bar"
+          },
+          {
+            "key": "american-mountain-guides-association",
+            "label": "American Mountain Guides Association"
+          },
+          {
+            "key": "american-osteopathic-association",
+            "label": "American Osteopathic Association"
+          },
+          {
+            "key": "american-society-of-acupuncturists",
+            "label": "American Society of Acupuncturists"
+          },
+          {
+            "key": "atlanta-bar-association",
+            "label": "Atlanta Bar Association"
+          },
+          {
+            "key": "bar-association-of-metropolitan-st-louis",
+            "label": "Bar Association of Metropolitan St. Louis"
+          },
+          {
+            "key": "dekalb-bar-association",
+            "label": "DeKalb Bar Association"
+          },
+          {
+            "key": "ga-trial-lawyers-association",
+            "label": "GA Trial Lawyers Association"
+          },
+          {
+            "key": "indianapolis-bar-association",
+            "label": "Indianapolis Bar Association"
+          },
+          {
+            "key": "kansas-bar-association",
+            "label": "Kansas Bar Association"
+          },
+          {
+            "key": "los-angeles-county-bar-association",
+            "label": "Los Angeles County Bar Association"
+          },
+          {
+            "key": "louisiana-dental-association",
+            "label": "Louisiana Dental Association"
+          },
+          {
+            "key": "ma-nurses-association",
+            "label": "MA Nurses Association"
+          },
+          {
+            "key": "ms-association-for-justice",
+            "label": "MS Association for Justice"
+          },
+          {
+            "key": "ms-dental-association",
+            "label": "MS Dental Association"
+          },
+          {
+            "key": "ms-society-of-cpas",
+            "label": "MS Society of CPAs"
+          },
+          {
+            "key": "maricopa-county-bar-association",
+            "label": "Maricopa County Bar Association"
+          },
+          {
+            "key": "missouri-society-of-cpas",
+            "label": "Missouri Society of CPAs"
+          },
+          {
+            "key": "new-haven-county-bar-association",
+            "label": "New Haven County Bar Association"
+          },
+          {
+            "key": "orange-county-bar-association-of-ca",
+            "label": "Orange County Bar Association of CA"
+          },
+          {
+            "key": "us-equestrian-federation",
+            "label": "US Equestrian Federation"
+          },
+          {
+            "key": "usa-fencing",
+            "label": "USA Fencing"
+          },
+          {
+            "key": "association-of-texas-professional-educators",
+            "label": "Association of Texas Professional Educators"
+          }
+        ],
+        "defaultUnderwritingPathway": "FUW",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": null,
+          "defaultFrequency": "monthly",
+          "frequencyLocked": true,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "monthly"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "{{site}}.sh-hospital-income.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "{{site}}.sh-hospital-income.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "{{site}}.sh-hospital-income.spouse.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "{{site}}.sh-hospital-income.spouse.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.sh-hospital-income.child.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.sh-hospital-income.child.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default.",
+          "ATPE has explicit portfolio, residency, identifier, age, amount and health-flow assignments from Main!179:185 and user decisions. Detailed question wording, collection, rating and other source instructions retain their separate review dispositions. ATPE 20-Year uses approved QD processing for all permitted amounts based on QD LI row 79; its earlier provisional FUW choice is superseded. Core/Expanded QD distinctions remain source evidence."
+        ],
+        "associationUnderwriting": [
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 18,
+                "maximumAgeYears": 64,
+                "pathway": "GI",
+                "healthPage": null
+              }
+            ]
+          },
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 18,
+                "maximumAgeYears": 64,
+                "pathway": "GI",
+                "healthPage": null
+              }
+            ]
+          },
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "child",
+            "bands": [
+              {
+                "minimumAgeYears": 0,
+                "maximumAgeYears": 25,
+                "pathway": "GI",
+                "healthPage": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.journey-residency",
+      "key": "{{site}}.sh-hospital-income.journey-residency",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N285; User approval October 20, 2026; Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N183; User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-residency-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-GA",
+          "US-HI",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MS",
+          "US-NE",
+          "US-NJ",
+          "US-OK",
+          "US-PA",
+          "US-RI",
+          "US-TX",
+          "US-VA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": true,
+        "revisit": [
+          "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+        ],
+        "associationAllowedJurisdictions": {
+          "association-of-texas-professional-educators": [
+            "US-AL",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TX",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ]
+        }
+      }
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.rate-modifier-policy",
+      "key": "{{site}}.sh-hospital-income.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-modifier-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "rules": [],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.rate-input-policy",
+      "key": "{{site}}.sh-hospital-income.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-input-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO285",
+            "Main!AP285",
+            "Main!AR285"
+          ],
+          "sourceText": "N/A\nN/A\nN/A",
+          "classes": [
+            "Prototype default"
+          ],
+          "selection": "single",
+          "provisional": true,
+          "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "provisional",
+          "jurisdiction": "provisional",
+          "gender": "provisional",
+          "tobacco": "ignored",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO285",
+          "Main!AP285",
+          "Main!AR285"
+        ],
+        "authority": "provisional"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.sh-hospital-income.rider-set",
+      "key": "ownership.{{site}}.sh-hospital-income.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.product-rider-set.sh-hospital-income",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.association-eligibility",
+      "key": "{{site}}.sh-hospital-income.association-eligibility",
+      "sourceReference": "Main!O183/P183/Q183/T183; Main!J183; User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.shared.sh-hospital-income.association-eligibility",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "member",
+            "eligible": true,
+            "minimumAgeYears": 18,
+            "maximumAgeYears": 64,
+            "ageBounds": "replace"
+          },
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "spouse",
+            "eligible": true,
+            "minimumAgeYears": 18,
+            "maximumAgeYears": 64,
+            "ageBounds": "replace"
+          },
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "child",
+            "eligible": true,
+            "minimumAgeDays": 0,
+            "minimumAgeYears": 0,
+            "maximumAgeYears": 25,
+            "ageBounds": "replace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.atpe-amounts",
+      "key": "{{site}}.sh-hospital-income.atpe-amounts",
+      "sourceReference": "Main!H183/I183/J183; User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.shared.sh-hospital-income.association-amounts",
+      "value": {
+        "version": 1,
+        "associationKey": "association-of-texas-professional-educators",
+        "amounts": [
+          {
+            "applicantKey": "member",
+            "amountPatternKey": "shared.choices.100-200-300-400"
+          },
+          {
+            "applicantKey": "spouse",
+            "amountPatternKey": "shared.choices.100-200-300-400"
+          },
+          {
+            "applicantKey": "child",
+            "amountPatternKey": "shared.choices.100-200-300-400"
+          }
+        ]
+      }
+    }
+  ]
+}

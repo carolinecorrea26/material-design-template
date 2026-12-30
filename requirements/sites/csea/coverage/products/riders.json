@@ -1,0 +1,54 @@
+{
+  "siteRiders": [
+    {
+      "id": "ownership.{{site}}.{{site}}.spouse-accident",
+      "key": "ownership.{{site}}.{{site}}.spouse-accident",
+      "sourceReference": "Main!L246",
+      "siteId": "{{siteId}}",
+      "riderKey": "{{site}}.spouse-accident",
+      "enabled": true
+    },
+    {
+      "id": "ownership.{{site}}.{{site}}.child-outpatient",
+      "key": "ownership.{{site}}.{{site}}.child-outpatient",
+      "sourceReference": "Main!L246",
+      "siteId": "{{siteId}}",
+      "riderKey": "{{site}}.child-outpatient",
+      "enabled": true
+    }
+  ],
+  "productRiders": [
+    {
+      "id": "{{site}}.di-ltd.csea.spouse-accident",
+      "key": "{{site}}.di-ltd.csea.spouse-accident",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-ltd",
+      "riderKey": "csea.spouse-accident",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.csea.child-outpatient",
+      "key": "{{site}}.di-ltd.csea.child-outpatient",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-ltd",
+      "riderKey": "csea.child-outpatient",
+      "position": 1
+    }
+  ],
+  "riderAmountRules": [
+    {
+      "id": "ownership.csea.di-ltd.csea.spouse-accident.all.choices",
+      "key": "ownership.csea.di-ltd.csea.spouse-accident.all.choices",
+      "sourceReference": "Preserved provisional CSEA attached spouse accident benefit; src/migration/cseaBenefitAdoption.ts",
+      "riderKey": "csea.spouse-accident",
+      "baseProductKey": "di-ltd",
+      "applicantTypeKey": null,
+      "amountPatternKey": "ownership.csea.di-ltd.csea.spouse-accident.all.choices.pattern",
+      "conditionKey": null
+    }
+  ]
+}

@@ -22,14 +22,28 @@ const presetPrimaryColors: Record<
 };
 
 describe("createAppTheme", () => {
-  it("keeps shared page titles at 1.5rem and the text scale at or above 0.875rem", () => {
-    const theme = createAppTheme();
-    expect(theme.typography.h3.fontSize).toBe("1.5rem");
-    expect(Object.keys(theme.typography.h3).some(key => key.startsWith('@media'))).toBe(false);
-    expect(createAppTheme('default', { forceMobileLayout: true }).typography.h3.fontSize).toBe('1.5rem');
-    for (const variant of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'body1', 'body2', 'subtitle1', 'subtitle2', 'caption', 'overline', 'button'] as const) {
-      expect(parseFloat(String(theme.typography[variant].fontSize)), variant).toBeGreaterThanOrEqual(0.875);
+  it("shares four MUI sizes across both application layouts", () => {
+    const mui = createTheme().typography;
+    for (const forceMobileLayout of [false, true]) {
+      const { typography } = createAppTheme("default", { forceMobileLayout });
+      for (const role of ["h1", "h2", "h3"] as const) {
+        expect(typography[role].fontSize, role).toBe(mui.h5.fontSize);
+      }
+      for (const role of ["h4", "h5", "h6"] as const) {
+        expect(typography[role].fontSize, role).toBe(mui.h6.fontSize);
+      }
+      for (const role of ["subtitle1", "subtitle2", "body1"] as const) {
+        expect(typography[role].fontSize, role).toBe(mui.body1.fontSize);
+      }
+      for (const role of ["body2", "caption", "overline", "button"] as const) {
+        expect(typography[role].fontSize, role).toBe(mui.body2.fontSize);
+      }
     }
+  });
+
+  it("uses the shared MUI text roles in headings, form controls and supporting labels", () => {
+    const theme = createAppTheme();
+    const caption = theme.typography.caption.fontSize;
     const html = renderToStaticMarkup(createElement(ThemeProvider, { theme },
       createElement(PageTitle, { title: 'Your application' }),
       createElement(FormHelperText, null, 'Required information'),
@@ -44,10 +58,11 @@ describe("createAppTheme", () => {
       createElement(SectionDivider, { label: 'Additional information', variant: 'subsection' }),
     ));
     expect(html).toMatch(/<h1 class="[^"]*MuiTypography-h3/);
-    expect(html).toContain('font-size:0.875rem');
-    expect(html).toContain('font-size:calc(0.875rem / 0.75)');
-    expect(html).toMatch(/MuiTab-wrapped\{font-size:0.875rem;\}/);
-    expect(html).toMatch(/MuiTableCell-root\{[^}]*font-size:0.875rem;[^}]*color:#49596f;/);
+    expect(html).toContain(`font-size:${theme.typography.h3.fontSize}`);
+    expect(html).toContain(`font-size:calc(${caption} / 0.75)`);
+    expect(html).toContain(`MuiTab-wrapped{font-size:${theme.typography.button.fontSize};}`);
+    const footerRule = html.match(/MuiTableCell-root\{([^}]*color:#49596f;[^}]*)\}/)?.[1];
+    expect(footerRule).toContain(`font-size:${theme.typography.body2.fontSize};`);
     expect(html).toMatch(/MuiTypography-subtitle2[^>]*>Member information/);
     expect(html).toMatch(/<h2[^>]*MuiTypography-subtitle2[^>]*>[\s\S]*Additional information/);
     // Emotion can retain MUI's earlier declarations; the final declaration wins.
@@ -55,20 +70,10 @@ describe("createAppTheme", () => {
     expect(controlRules.length).toBeGreaterThanOrEqual(5);
     const finalSizes = controlRules.map(([, declarations]) => [...declarations.matchAll(/font-size:([^;]+);/g)].at(-1)?.[1]).filter(Boolean);
     expect(finalSizes.length).toBeGreaterThanOrEqual(5);
-    expect(new Set(finalSizes)).toEqual(new Set(['0.875rem']));
+    expect(new Set(finalSizes)).toEqual(new Set([caption]));
   });
-  it("scales display headings independently of the form layout and uses comfortable body leading", () => {
+  it("uses comfortable body leading and text contrast", () => {
     const theme = createAppTheme();
-    const stacked = createAppTheme('default', { forceMobileLayout: true });
-    const html = renderToStaticMarkup(createElement(ThemeProvider, { theme: stacked },
-      createElement(Typography, { variant: 'h1' }, 'Find your coverage'),
-      createElement(Typography, { variant: 'h2' }, 'How applying works'),
-    ));
-    expect(html).toContain('@media (min-width: 37.5rem)');
-    expect(html).toContain('@media (min-width: 56.25rem)');
-    expect(html).toContain('font-size:2.25rem');
-    expect(stacked.typography.h1).toEqual(theme.typography.h1);
-    expect(parseFloat(String(theme.typography.h2.fontSize))).toBeGreaterThan(parseFloat(String(theme.typography.h3.fontSize)));
     for (const variant of ['body1', 'body2', 'caption', 'button'] as const) {
       expect(theme.typography[variant].lineHeight).toBe(1.5);
     }
@@ -86,7 +91,7 @@ describe("createAppTheme", () => {
       ),
     ));
     expect(html).toMatch(/\[aria-current="page"\][^{]*\[data-completed="true"\]\{font-weight:500;\}/);
-    expect(html).toContain('font-size:0.875rem');
+    expect(html).toContain(`font-size:${createAppTheme().typography.caption.fontSize}`);
     expect(html).toContain('font-weight:600');
   });
   it.each(["default", "teal"] as const)("styles field groups with compact labels, a light %s surface and white inputs", preset => {
@@ -99,7 +104,7 @@ describe("createAppTheme", () => {
     expect(headingId).toBeDefined();
     expect(html).toContain(`id="${headingId}"`);
     expect(html).toMatch(/<h2[^>]*MuiTypography-subtitle2[^>]*>[\s\S]*Personal information/);
-    expect(html).toContain("font-size:1rem;line-height:1.375;font-weight:600");
+    expect(html).toContain(`font-size:${theme.typography.subtitle2.fontSize};line-height:1.375;font-weight:600`);
     const label = theme.palette.text.primary;
     expect(html).toContain(`color:${label}`);
     for (const background of [theme.palette.background.default, theme.palette.background.paper]) {
@@ -159,6 +164,18 @@ describe("createAppTheme", () => {
     const markup = renderToStaticMarkup(createElement(ThemeProvider, { theme }, createElement(Button, { variant: "contained" }, "Continue")));
     expect(markup).toContain(`--variant-containedBg:${theme.palette.primary.main}`);
     expect(markup).not.toContain("background-color:#00729f");
+  });
+  it("applies the quote color independently of primary and paper colors", () => {
+    expect(createAppTheme().palette.background.quote).toBe("#f6f6ff");
+    const inherited = createAppTheme({ quoteBackground: "#ffeecc" });
+    expect(inherited.palette.primary).toEqual(createAppTheme().palette.primary);
+    expect(inherited.palette.background.quote).toBe("#ffeecc");
+    const config = { type: "preset", preset: "teal" } as const;
+    const base = createAppTheme(config);
+    const theme = createAppTheme({ ...config, quoteBackground: "#def" });
+    expect(theme.palette.background).toEqual({ ...base.palette.background, quote: "#def" });
+    expect(theme.palette.primary).toEqual(base.palette.primary);
+    expect(() => createAppTheme({ ...config, quoteBackground: "#invalid" })).toThrow("Invalid quote background color");
   });
   it("keeps a button override separate from links and other controls", () => {
     const theme = createAppTheme({ type: "custom", primary: "#002c85", primaryAction: { main: "#f1b435", tone: "light" } });

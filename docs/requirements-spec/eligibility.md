@@ -5,27 +5,31 @@ Its route is `/eligibility`, after Membership in Getting started.
 
 | Source | Owns |
 |---|---|
-| [parked/eligibility.json](../../requirements/parked/eligibility.json) | Page definition, route/order, section placement, conditional visibility and child collection layout |
-| [Eligibility mapping](../../requirements/mappings/components/eligibility.json) | Reusable fields and applicant roles |
-| [field-details.json](../../requirements/parked/field-details.json) | Labels, types, required status and member-only browser hints |
-| [option-lists.json](../../requirements/global/option-lists.json) | Shared state/province and other option lists |
-| [Eligibility content](../../requirements/global/content/eligibility.json) | Header, notes, errors, verification copy and child labels |
-| [ASCE page](../../requirements/parked/sites/asce/pages/eligibility.json) | Includes the optional full-time student field |
-| [ASCE settings](../../requirements/parked/sites/asce/eligibility.json) | TPA verification mode, lookup fields and prototype member record |
-| [Verification address](../../requirements/mappings/components/verification-address.json) | Address modal field definitions, independent of Contact placement |
+| [global/pages/definitions/eligibility.json](../../requirements/global/pages/definitions/eligibility.json) | Page definition, route/order, section placement, conditional visibility and child collection layout |
+| [Eligibility mapping](../../requirements/global/fields/placements/components/eligibility.json) | Reusable fields and applicant roles |
+| [Field definitions](../../requirements/global/fields/definitions/) | Labels, types, required status and member-only browser hints |
+| [option-lists/](../../requirements/global/fields/options/) | Shared state/province and other option lists |
+| [Eligibility content](../../requirements/global/content/wording/eligibility.json) | Header, notes, errors, verification copy and child labels |
+| [ASCE page](../../requirements/sites/asce/pages/eligibility.json) | Includes the optional full-time student field |
+| [ASCE settings](../../requirements/sites/asce/configurations/eligibility.json) | TPA verification mode, lookup fields and prototype member record |
+| [Verification address](../../requirements/global/fields/placements/components/verification-address.json) | Address modal field definitions, independent of Contact placement |
 | [Verification fixture](../../requirements/global/prototype-fixtures/verification.json) | Simulated security questions and failure answer |
 
 ## Sections
 
 | Section | Fields | Shown when |
 |---|---|---|
-| You | Date of birth, ZIP/postal code, state/province, dependent choices | Always |
-| Your Spouse | Spouse membership, first name, last name, date of birth | Spouse selected |
+| You | Date of birth, ZIP/postal code, state/province, gender, dependent choices | Always |
+| Your Spouse | Spouse membership, first name, last name, date of birth, gender | Spouse selected |
 | Your Child(ren) | First name, last name, date of birth, gender, full-time student for each child | Child selected |
 
 Children use an add/edit dialog and the shared list maximum (10). Names appear in
 the list's grid. The mapping/site file controls optional fields; no child marital
 status question is collected. The child section keeps its unmarried-children note.
+All Sites require gender for the member and any selected spouse, regardless of
+coverage category. Quote Apply prefills member gender along with date of birth,
+ZIP and state. The applicant can review or edit those answers on Eligibility.
+
 The profession note belongs to Membership. Spouse names and birth dates and child
 inputs have browser autocomplete off; the member's date of birth uses `bday`.
 
@@ -68,7 +72,7 @@ settings such as covered people, residency options, child collection and TPA
 verification.
 **Configurations → Coverage** groups product eligibility values under
 **Eligibility by product**, with the effective Site, product, applicants and
-any age band on each assignment. The [Eligibility validations](../../requirements/global/validations/eligibility.json)
+any age band on each assignment. The [Eligibility validations](../../requirements/global/validations/checks/eligibility.json)
 reference shared error wording. Storybook's Eligibility examples distinguish
 applicant-only collection, spouse fields, child records and notice-only
 participation.

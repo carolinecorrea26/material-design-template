@@ -1,0 +1,377 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "shared.li-group-term.association-amounts",
+      "key": "shared.li-group-term.association-amounts",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "product-association-amounts",
+          "productKey": "li-group-term"
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-group-term.description",
+      "key": "products.presentation.li-group-term.description",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-group-term",
+          "description"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-group-term",
+          "property": "description"
+        },
+        "metadata": {
+          "scope": "Global template"
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-group-term.underwritingType",
+      "key": "products.presentation.li-group-term.underwritingType",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-group-term",
+          "underwritingType"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-group-term",
+          "property": "underwritingType"
+        }
+      }
+    },
+    {
+      "id": "coverages.overrides.li-group-term.productWarning.severity",
+      "key": "coverages.overrides.li-group-term.productWarning.severity",
+      "position": 0,
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-group-term",
+          "productWarning",
+          "severity"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "coverages.overrides.li-group-term.productWarning.title",
+      "key": "coverages.overrides.li-group-term.productWarning.title",
+      "position": 0,
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-group-term",
+          "productWarning",
+          "title"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "coverages.overrides.li-group-term.productWarning.message",
+      "key": "coverages.overrides.li-group-term.productWarning.message",
+      "position": 0,
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-group-term",
+          "productWarning",
+          "message"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "products.presentation.li-group-term.name",
+      "key": "products.presentation.li-group-term.name",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-group-term",
+          "name"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-group-term",
+          "property": "name"
+        },
+        "metadata": {
+          "scope": "Global template"
+        }
+      }
+    },
+    {
+      "id": "template.product-dependent-policy.li-group-term",
+      "key": "template.product-dependent-policy.li-group-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "fullPolicyAcceptance": "pending",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-dependent-policy",
+          "productKey": "li-group-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-outcome.li-group-term",
+      "key": "template.product-rate-outcome.li-group-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "li-group-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-amount-cap-policy.li-group-term",
+      "key": "template.product-amount-cap-policy.li-group-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed MCR amount authority and WAEPA Life decision, October 19, 2026",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-amount-cap-policy",
+          "productKey": "li-group-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-residency-policy.li-group-term",
+      "key": "template.product-residency-policy.li-group-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "fullPolicyAcceptance": "pending",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "li-group-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-selection-policy.li-group-term",
+      "key": "template.product-selection-policy.li-group-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "li-group-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-journey-policy.li-group-term",
+      "key": "template.product-journey-policy.li-group-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "li-group-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-modifier-policy.li-group-term",
+      "key": "template.product-rate-modifier-policy.li-group-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "li-group-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-input-policy.li-group-term",
+      "key": "template.product-rate-input-policy.li-group-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "li-group-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-rider-set.li-group-term",
+      "key": "template.product-rider-set.li-group-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "li-group-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-eligibility-facts.li-group-term.spouse",
+      "key": "template.product-eligibility-facts.li-group-term.spouse",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "target": {
+          "kind": "product-eligibility-facts",
+          "productKey": "li-group-term",
+          "applicantKey": "spouse"
+        },
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true,
+          "scope": "Global template"
+        }
+      }
+    },
+    {
+      "id": "template.product-eligibility-facts.li-group-term.member",
+      "key": "template.product-eligibility-facts.li-group-term.member",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-eligibility-facts",
+          "productKey": "li-group-term",
+          "applicantKey": "member"
+        }
+      }
+    },
+    {
+      "id": "products.riders.li-group-term.rider.waepa.r34.riderOnlyApplicants",
+      "key": "products.riders.li-group-term.rider.waepa.r34.riderOnlyApplicants",
+      "position": 0,
+      "definition": {
+        "target": {
+          "kind": "product-rider-override",
+          "productKey": "li-group-term",
+          "riderKey": "rider.waepa.r34",
+          "property": "riderOnlyApplicants"
+        },
+        "metadata": {
+          "reusable": true,
+          "label": "CIR standalone applicants",
+          "description": "Effective-Site applicant types permitted to elect CIR without base Group Term Life coverage. An empty selection disables standalone CIR.",
+          "group": "Rider policy",
+          "scope": "Global template",
+          "usedIn": "Coverage and application validation",
+          "options": "member; spouse; child; empty selection"
+        }
+      },
+      "sourceReference": "User WAEPA correction November 19, 2026"
+    },
+    {
+      "id": "template.shared.li-group-term.association-eligibility",
+      "key": "template.shared.li-group-term.association-eligibility",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "product-association-eligibility",
+          "productKey": "li-group-term"
+        }
+      }
+    },
+    {
+      "id": "template.shared.li-group-term.association-amounts",
+      "key": "template.shared.li-group-term.association-amounts",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "product-association-amounts",
+          "productKey": "li-group-term"
+        }
+      }
+    }
+  ]
+}

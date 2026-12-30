@@ -1,0 +1,88 @@
+{
+  "maximumPlanRules": [
+    {
+      "id": "{{site}}.li-term.0",
+      "key": "{{site}}.li-term.0",
+      "displayId": 178021092253173,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-term",
+      "productKey": "li-term",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": "child",
+      "categoryKey": "LI",
+      "count": 1
+    },
+    {
+      "id": "{{site}}.li-10yr.0",
+      "key": "{{site}}.li-10yr.0",
+      "displayId": 98489318778965,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-10yr",
+      "productKey": "li-10yr",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": "child",
+      "categoryKey": "LI",
+      "count": 1
+    },
+    {
+      "id": "{{site}}.li-20yr.0",
+      "key": "{{site}}.li-20yr.0",
+      "displayId": 76327009867242,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-20yr",
+      "productKey": "li-20yr",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": "child",
+      "categoryKey": "LI",
+      "count": 1
+    }
+  ],
+  "aggregateLimits": [
+    {
+      "id": "{{site}}.di-ltd.income-cap",
+      "key": "{{site}}.di-ltd.income-cap",
+      "displayId": 14553564683614,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.di-ltd",
+      "productKey": "di-ltd",
+      "categoryKey": "DI",
+      "applicantTypeKey": "member",
+      "maximum": 8550,
+      "formula": "min(monthlyIncome * 0.6, policyCap)",
+      "conditionKey": null,
+      "siteKey": "{{site}}"
+    }
+  ],
+  "benefitCaps": [
+    {
+      "id": "{{site}}.di-ltd.income-cap.0",
+      "key": "{{site}}.di-ltd.income-cap.0",
+      "displayId": 50392470720207,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.di-ltd",
+      "aggregateLimitKey": "{{site}}.di-ltd.income-cap",
+      "minimumAgeYears": null,
+      "maximumAgeYears": null,
+      "selfEmployedLessThanYears": 1,
+      "maximum": 1050,
+      "requiredWaitingPeriod": "90",
+      "requiredBenefitPeriod": "five-year",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.income-cap.1",
+      "key": "{{site}}.di-ltd.income-cap.1",
+      "displayId": 49292959091996,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.di-ltd",
+      "aggregateLimitKey": "{{site}}.di-ltd.income-cap",
+      "minimumAgeYears": 65,
+      "maximumAgeYears": 69,
+      "selfEmployedLessThanYears": null,
+      "maximum": 4200,
+      "requiredWaitingPeriod": null,
+      "requiredBenefitPeriod": null,
+      "position": 1
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.csea-optional-dependent-benefits",
+      "sourceReference": "User decisions October 21, 2026: keep CSEA spouse/child benefits optional; retain displayed under-19 note as a provisional exception to explicit child age confirmation",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "optional-dependent-benefits",
+      "status": "documented",
+      "value": {
+        "authority": "User decisions October 21, 2026: keep CSEA spouse/child benefits optional; retain displayed under-19 note as a provisional exception to explicit child age confirmation",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "scope": [
+          "csea"
+        ],
+        "productKeys": [
+          "di-ltd"
+        ],
+        "sourceReferences": [
+          "Main!I246",
+          "Main!J246",
+          "Attestation Online and PDF!C69"
+        ],
+        "selected": {
+          "spouseOptional": true,
+          "spouseAmounts": [
+            500,
+            1000
+          ],
+          "childOptional": true,
+          "childFixedBenefit": 50,
+          "childMaximumAgeYears": 18,
+          "visitsPerYear": 2,
+          "individualChildRecords": false,
+          "defaults": "preserve-current",
+          "childAgeCollection": "notice-only-provisional",
+          "explicitAgeConfirmation": false
+        },
+        "completionBlocking": false,
+        "acceptedProvisionalException": {
+          "requirementId": "atomic.csea.di-ltd.child-age-attestation",
+          "currentBehavior": "Displayed under-19 note without an explicit confirmation checkbox",
+          "revisitTrigger": "User requests explicit age confirmation or provides corrected CSEA requirements",
+          "completionBlocking": false
+        },
+        "owners": [
+          {
+            "table": "riders",
+            "key": "csea.spouse-accident",
+            "reviewedValue": {
+              "id": "csea.spouse-accident",
+              "key": "csea.spouse-accident",
+              "displayId": 70866063215399,
+              "providedBy": null,
+              "sourceReference": "docs/step3-provisional-decisions.md",
+              "position": 0,
+              "definition": {
+                "id": "csea.spouse-accident",
+                "name": "Accident Disability",
+                "dependentApplicant": "spouse",
+                "description": "Optional spouse Accident Disability coverage.",
+                "hasAmount": true,
+                "defaultAmount": 500,
+                "amountLabel": "Spouse Monthly Benefit",
+                "coverageAmounts": [
+                  {
+                    "scope": {
+                      "applicantType": "member"
+                    },
+                    "selections": [
+                      {
+                        "type": "amountList",
+                        "values": [
+                          500,
+                          1000
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "applicants": [
+                  "member"
+                ],
+                "defaultSelected": true,
+                "premiumFactor": null
+              }
+            }
+          },
+          {
+            "table": "riders",
+            "key": "csea.child-outpatient",
+            "reviewedValue": {
+              "id": "csea.child-outpatient",
+              "key": "csea.child-outpatient",
+              "displayId": 123806959202776,
+              "providedBy": null,
+              "sourceReference": "docs/step3-provisional-decisions.md",
+              "position": 0,
+              "definition": {
+                "id": "csea.child-outpatient",
+                "name": "Outpatient Emergency Room Benefit",
+                "dependentApplicant": "child",
+                "description": "Optional Dependent Child(ren) Emergency Accident Benefit pays $50 for a covered outpatient accident visit for children under age 19. Limited to two visits per calendar year; includes hospital, ambulatory surgical center, urgent care or private licensed physician's office.",
+                "hasAmount": false,
+                "applicants": [
+                  "member"
+                ],
+                "defaultSelected": true,
+                "premiumFactor": null
+              }
+            }
+          },
+          {
+            "table": "productRiders",
+            "key": "ownership.csea.di-ltd.csea.spouse-accident",
+            "reviewedValue": {
+              "id": "ownership.csea.di-ltd.csea.spouse-accident",
+              "key": "ownership.csea.di-ltd.csea.spouse-accident",
+              "displayId": 123095958241751,
+              "providedBy": null,
+              "sourceReference": "Main!L246",
+              "scope": "site",
+              "siteKey": "csea",
+              "clientKey": null,
+              "productKey": "di-ltd",
+              "riderKey": "csea.spouse-accident",
+              "position": 0
+            }
+          },
+          {
+            "table": "productRiders",
+            "key": "ownership.csea.di-ltd.csea.child-outpatient",
+            "reviewedValue": {
+              "id": "ownership.csea.di-ltd.csea.child-outpatient",
+              "key": "ownership.csea.di-ltd.csea.child-outpatient",
+              "displayId": 250930076027752,
+              "providedBy": null,
+              "sourceReference": "Main!L246",
+              "scope": "site",
+              "siteKey": "csea",
+              "clientKey": null,
+              "productKey": "di-ltd",
+              "riderKey": "csea.child-outpatient",
+              "position": 1
+            }
+          }
+        ],
+        "destinations": [
+          {
+            "table": "riders",
+            "key": "csea.spouse-accident"
+          },
+          {
+            "table": "riders",
+            "key": "csea.child-outpatient"
+          },
+          {
+            "table": "productRiders",
+            "key": "ownership.csea.di-ltd.csea.spouse-accident"
+          },
+          {
+            "table": "productRiders",
+            "key": "ownership.csea.di-ltd.csea.child-outpatient"
+          }
+        ],
+        "supersededRequirementIds": [
+          "atomic.csea.di-ltd.spouse-selected-locked"
+        ],
+        "interpretation": "Keep both attached benefit checkboxes editable, preserve current defaults, and permit independent opt-outs. Spouse offers $500/$1,000; child has a fixed $50 benefit with no amount control, under-19 eligibility and two visits per year. Preserve spouse details when selected and no individual child records. User explicitly accepts the displayed under-19 note without a collected confirmation as a provisional exception. Do not report the source checkbox as implemented or synthesize an attested answer. CSEA identity remains separately flagged."
+      }
+    }
+  ]
+}

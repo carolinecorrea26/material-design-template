@@ -22,7 +22,7 @@ import FeaturedBadge from "./FeaturedBadge";
 import CategoryCard from "../layout/CategoryCard";
 import CategoryHeader from "../layout/CategoryHeader";
 import SectionHeading, { HeadingScope } from "../layout/SectionHeading";
-import headingPresentation from "../../../requirements/global/presentation-tokens.json";
+import headingPresentation from "../../../requirements/global/configurations/presentation-tokens.json";
 import { ApplicantSectionLabel } from "../layout/ApplicantSectionDivider";
 import LoadingSpinner from "../feedback/LoadingSpinner";
 import ControlledFieldRenderer from "../forms/ControlledFieldRenderer";

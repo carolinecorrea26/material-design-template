@@ -1,0 +1,9 @@
+{
+  "bindings": [
+    {
+      "position": 317,
+      "key": "document.print",
+      "target": "document.print"
+    }
+  ]
+}

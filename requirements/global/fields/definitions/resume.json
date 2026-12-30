@@ -1,0 +1,67 @@
+{
+  "fields": [
+    {
+      "id": "resume-email",
+      "name": "Resume email",
+      "type": "text",
+      "label": "Email",
+      "required": true,
+      "format": "email",
+      "autoComplete": "email",
+      "inputMode": "email",
+      "people": [
+        "self"
+      ],
+      "maxLength": 254
+    },
+    {
+      "id": "resume-delivery-method",
+      "name": "Resume delivery method",
+      "type": "radio",
+      "label": "Choose how to get your verification code.",
+      "required": true,
+      "options": [
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "call",
+          "label": "Call"
+        }
+      ],
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "resume-security-code",
+      "name": "Resume security code",
+      "type": "text",
+      "label": "Verification Code",
+      "required": true,
+      "inputMode": "numeric",
+      "maxLength": 6,
+      "people": [
+        "self"
+      ],
+      "format": "digits",
+      "minLength": 6,
+      "autoComplete": "one-time-code"
+    },
+    {
+      "id": "resume-phone",
+      "name": "Recovery phone",
+      "type": "text",
+      "label": "Advisor phone",
+      "required": true,
+      "format": "phone",
+      "inputMode": "tel",
+      "autoComplete": "tel",
+      "people": [
+        "self"
+      ],
+      "showPhoneTypeSelector": false
+    }
+  ]
+}

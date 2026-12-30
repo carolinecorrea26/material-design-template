@@ -1,0 +1,373 @@
+{
+  "analyticsTags": [
+    {
+      "position": 817,
+      "id": "portal.v1/profile/field/spouse-medical-city",
+      "pageId": "profile",
+      "elementKey": "spouse-medical-city",
+      "label": "City",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with City; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 818,
+      "id": "portal.v1/profile/field/spouse-medical-facility-apt-suite",
+      "pageId": "profile",
+      "elementKey": "spouse-medical-facility-apt-suite",
+      "label": "Apt/Suite",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Apt/Suite; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 819,
+      "id": "portal.v1/profile/field/spouse-medical-facility-name",
+      "pageId": "profile",
+      "elementKey": "spouse-medical-facility-name",
+      "label": "Medical Facility Name",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Medical Facility Name; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 820,
+      "id": "portal.v1/profile/field/spouse-medical-facility-street-address",
+      "pageId": "profile",
+      "elementKey": "spouse-medical-facility-street-address",
+      "label": "Street Address",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Street Address; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 821,
+      "id": "portal.v1/profile/field/spouse-medical-state",
+      "pageId": "profile",
+      "elementKey": "spouse-medical-state",
+      "label": "State",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with State; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 822,
+      "id": "portal.v1/profile/field/spouse-medical-zip-code",
+      "pageId": "profile",
+      "elementKey": "spouse-medical-zip-code",
+      "label": "Zip Code",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Zip Code; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 827,
+      "id": "portal.v1/profile/field/spouse-physician-first-name",
+      "pageId": "profile",
+      "elementKey": "spouse-physician-first-name",
+      "label": "Physician First Name",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Physician First Name; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 828,
+      "id": "portal.v1/profile/field/spouse-physician-last-name",
+      "pageId": "profile",
+      "elementKey": "spouse-physician-last-name",
+      "label": "Physician Last Name",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Physician Last Name; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 829,
+      "id": "portal.v1/profile/field/spouse-physician-phone",
+      "pageId": "profile",
+      "elementKey": "spouse-physician-phone",
+      "label": "Physician Phone Number",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Physician Phone Number; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "condition-spouse-selected; condition-spouse-selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

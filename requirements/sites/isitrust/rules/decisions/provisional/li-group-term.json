@@ -1,0 +1,516 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.isitrust.li-group-term.journey-eligibility",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "eligibility-fallback",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "selected": {
+          "missingAdultMinimum": 18,
+          "missingAdultMaximum": 64,
+          "missingChildMinimum": 0,
+          "missingChildMaximum": 25,
+          "preserveAdoptedConstraints": true
+        },
+        "destinations": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "isitrust.li-group-term.child.journey-eligibility",
+            "column": "minimumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "isitrust.li-group-term.child.journey-eligibility",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending"
+      }
+    },
+    {
+      "key": "provisional-decision.isitrust.li-group-term.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E278",
+          "Main!G278",
+          "Main!L278",
+          "Main!M278",
+          "Main!N278",
+          "Main!R278",
+          "Main!S278",
+          "Main!T278",
+          "Main!AE278",
+          "Main!AF278",
+          "Main!AG278",
+          "Main!AH278",
+          "Main!AI278"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.isitrust.li-group-term.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {},
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse",
+            "child"
+          ],
+          "associationChoices": [
+            {
+              "key": "akron-bar-association",
+              "label": "Akron Bar Association"
+            },
+            {
+              "key": "alabama-state-bar",
+              "label": "Alabama State Bar"
+            },
+            {
+              "key": "american-mountain-guides-association",
+              "label": "American Mountain Guides Association"
+            },
+            {
+              "key": "american-osteopathic-association",
+              "label": "American Osteopathic Association"
+            },
+            {
+              "key": "american-society-of-acupuncturists",
+              "label": "American Society of Acupuncturists"
+            },
+            {
+              "key": "atlanta-bar-association",
+              "label": "Atlanta Bar Association"
+            },
+            {
+              "key": "bar-association-of-metropolitan-st-louis",
+              "label": "Bar Association of Metropolitan St. Louis"
+            },
+            {
+              "key": "dekalb-bar-association",
+              "label": "DeKalb Bar Association"
+            },
+            {
+              "key": "ga-trial-lawyers-association",
+              "label": "GA Trial Lawyers Association"
+            },
+            {
+              "key": "indianapolis-bar-association",
+              "label": "Indianapolis Bar Association"
+            },
+            {
+              "key": "kansas-bar-association",
+              "label": "Kansas Bar Association"
+            },
+            {
+              "key": "los-angeles-county-bar-association",
+              "label": "Los Angeles County Bar Association"
+            },
+            {
+              "key": "louisiana-dental-association",
+              "label": "Louisiana Dental Association"
+            },
+            {
+              "key": "ma-nurses-association",
+              "label": "MA Nurses Association"
+            },
+            {
+              "key": "ms-association-for-justice",
+              "label": "MS Association for Justice"
+            },
+            {
+              "key": "ms-dental-association",
+              "label": "MS Dental Association"
+            },
+            {
+              "key": "ms-society-of-cpas",
+              "label": "MS Society of CPAs"
+            },
+            {
+              "key": "maricopa-county-bar-association",
+              "label": "Maricopa County Bar Association"
+            },
+            {
+              "key": "missouri-society-of-cpas",
+              "label": "Missouri Society of CPAs"
+            },
+            {
+              "key": "national-press-club",
+              "label": "National Press Club"
+            },
+            {
+              "key": "new-haven-county-bar-association",
+              "label": "New Haven County Bar Association"
+            },
+            {
+              "key": "orange-county-bar-association-of-ca",
+              "label": "Orange County Bar Association of CA"
+            },
+            {
+              "key": "student-osteopathic-medical-association",
+              "label": "Student Osteopathic Medical Association"
+            },
+            {
+              "key": "us-equestrian-federation",
+              "label": "US Equestrian Federation"
+            },
+            {
+              "key": "usa-fencing",
+              "label": "USA Fencing"
+            }
+          ],
+          "defaultUnderwritingPathway": "FUW",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": true,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "monthly"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "isitrust.li-group-term.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "isitrust.li-group-term.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "isitrust.li-group-term.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "isitrust.li-group-term.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "isitrust.li-group-term.child.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "isitrust.li-group-term.child.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E278",
+          "Main!G278",
+          "Main!L278",
+          "Main!M278",
+          "Main!N278",
+          "Main!R278",
+          "Main!S278",
+          "Main!T278",
+          "Main!AE278",
+          "Main!AF278",
+          "Main!AG278",
+          "Main!AH278",
+          "Main!AI278"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.isitrust.li-group-term.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KY",
+            "US-ME",
+            "US-MA",
+            "US-MI",
+            "US-NE",
+            "US-NJ",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-TX",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E278",
+          "Main!G278",
+          "Main!L278",
+          "Main!M278",
+          "Main!N278",
+          "Main!R278",
+          "Main!S278",
+          "Main!T278",
+          "Main!AE278",
+          "Main!AF278",
+          "Main!AG278",
+          "Main!AH278",
+          "Main!AI278"
+        ],
+        "sourceReconciliation": "superseded",
+        "runtimeActivation": "superseded",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.journey-residency",
+            "column": "value"
+          }
+        ],
+        "supersededBy": "business-decision.rules-review.isitrust-current-residency"
+      }
+    },
+    {
+      "key": "provisional-decision.isitrust.li-group-term.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO278",
+              "Main!AP278",
+              "Main!AR278"
+            ],
+            "sourceText": "Smoker\nNon smoker\nMale\nFemale\nSmoker\nNon smoker\nMale\nFemale\nQD risk class structure -\nSmoker\nNon smoker\nMale\nFemale\n1. MALE / FEMALE 2. SMOKER / NON SMOKER",
+            "classes": [
+              "Smoker",
+              "Non smoker"
+            ],
+            "selection": "tobacco",
+            "byTobacco": {
+              "yes": "Smoker",
+              "no": "Non smoker"
+            },
+            "provisional": false,
+            "revisit": "Full underwriting quote mapping; QD and age/amount exceptions require separate production rating reconciliation. The approved mock tobacco lookback is captured in this policy."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "required",
+            "tobacco": "required",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO278",
+            "Main!AP278",
+            "Main!AR278"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO278",
+          "Main!AP278",
+          "Main!AR278"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

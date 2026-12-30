@@ -1,0 +1,126 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.avmalifetrust.20-year-entry-age",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "avmalifetrust",
+      "predicate": "20-year-entry-age",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Main O189/P189 contain both 69 and 59; use 59 provisionally.",
+        "selected": {
+          "minimumAgeYears": 17,
+          "maximumAgeYears": 59
+        },
+        "sourceReferences": [
+          "Main!O189",
+          "Main!P189"
+        ],
+        "destinations": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "avma.li-20yr.provisional-age.member",
+            "column": "maximumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "avma.li-20yr.provisional-age.spouse",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.avmalifetrust.base-premiums",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "avmalifetrust",
+      "predicate": "base-premiums",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Base premiums are missing or unverified. Return an unavailable rate with no price; preserve source rate material for later integration.",
+        "selected": {
+          "status": "unavailable",
+          "displayPrice": null,
+          "prototypePriceFallback": false
+        },
+        "sourceReferences": [],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "avma.li-term.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.li-10yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.li-20yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.li-50plus.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.li-add.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.li-group-term.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.di-ltd-plus.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.di-ltd.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.di-short-term.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.oo-professional.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.sh-critical-illness.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.sh-hospital-income.provisional-rate-outcome",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    }
+  ]
+}

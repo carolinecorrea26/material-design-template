@@ -44,7 +44,7 @@ restriction, following the existing campaign-context pattern.
 
 - `requirements/global/rules/applicants.json` owns the four confirmed rules;
   shared form/Home/menu requirement mappings expose them in the Library.
-- `requirements/global/products.json` owns the existing URL contract and supported
+- `requirements/global/coverage/products/url-parameters.json` owns the existing URL contract and supported
   values. Global people defaults remain in `configurations/people.json`.
 - Effective Site covered people and product/rider assignments retain their owners.
   URL context narrows their runtime projection without editing the Site or Library.
@@ -82,9 +82,9 @@ requirements mapping and generated catalog/component/icon/handoff checks.
 Browser inspection confirmed the member-only and member/spouse amount rows.
 Source, application and Storybook catalog bundles are byte-identical.
 
-A wider legacy-fixture probe also identified two parked ABE ProductCatalog tests
+A wider legacy-fixture probe also identified two historical ABE ProductCatalog tests
 that fail before page rendering (ambiguous Review policy and unavailable Site).
-The earlier Contact audit found a parked WAEPA phone-placement assertion. These
+The earlier Contact audit found a historical WAEPA phone-placement assertion. These
 are recorded as other-client fixture findings, outside this global/ASCE rollout;
 no other real Site was enabled or migrated. Shared/ASCE checks above pass.
 

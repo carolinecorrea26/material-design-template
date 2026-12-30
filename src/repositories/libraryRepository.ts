@@ -1,5 +1,5 @@
 import { getPageDefinitions } from "../config/pages";
-import { fieldCatalog } from "../config/fields";
+import { fieldCatalog } from "../config/fields/compatibility";
 import { pageFieldOrder } from "../config/fields/pageFieldOrder";
 import { coverages } from "../config/coverages";
 import { coverageCategories } from "../config/coverageCategories";

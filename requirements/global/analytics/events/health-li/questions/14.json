@@ -1,0 +1,268 @@
+{
+  "analyticsTags": [
+    {
+      "position": 430,
+      "id": "portal.v1/health-li/field/health-li-q14",
+      "pageId": "health-li",
+      "elementKey": "health-li-q14",
+      "label": "During the past five years, have you flown an airplane (other than scheduled commercial or corporate aviation); engaged in any of the following: sky sports, underwater sports, climbing sports, motor sports, in any type vehicle, or any extreme sport (bungee jumping, cave exploration, heliskiing, rodeo riding, etc)?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with During the past five years, have you flown an airplane (other than scheduled commercial or corporate aviation); engaged in any of the following: sky sports, underwater sports, climbing sports, motor sports, in any type vehicle, or any extreme sport (bungee jumping, cave exploration, heliskiing, rodeo riding, etc)?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 431,
+      "id": "portal.v1/health-li/field/health-li-q14-details%5B%5D.conditionsDetails",
+      "pageId": "health-li",
+      "elementKey": "health-li-q14-details[].conditionsDetails",
+      "label": "Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q14 = yes; repeated detail records; health-li-q14 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 432,
+      "id": "portal.v1/health-li/field/health-li-q14-details%5B%5D.onset",
+      "pageId": "health-li",
+      "elementKey": "health-li-q14-details[].onset",
+      "label": "Month/Year of Onset",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Month/Year of Onset; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q14 = yes; repeated detail records; health-li-q14 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 433,
+      "id": "portal.v1/health-li/field/health-li-q14-details%5B%5D.physicianAddress",
+      "pageId": "health-li",
+      "elementKey": "health-li-q14-details[].physicianAddress",
+      "label": "Name and Address of Each Physician, Practitioner, and Hospital",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Name and Address of Each Physician, Practitioner, and Hospital; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q14 = yes; repeated detail records; health-li-q14 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 434,
+      "id": "portal.v1/health-li/field/health-li-q14-spouse",
+      "pageId": "health-li",
+      "elementKey": "health-li-q14-spouse",
+      "label": "During the past five years, have you flown an airplane (other than scheduled commercial or corporate aviation); engaged in any of the following: sky sports, underwater sports, climbing sports, motor sports, in any type vehicle, or any extreme sport (bungee jumping, cave exploration, heliskiing, rodeo riding, etc)?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with During the past five years, have you flown an airplane (other than scheduled commercial or corporate aviation); engaged in any of the following: sky sports, underwater sports, climbing sports, motor sports, in any type vehicle, or any extreme sport (bungee jumping, cave exploration, heliskiing, rodeo riding, etc)?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 435,
+      "id": "portal.v1/health-li/field/health-li-q14-spouse-details%5B%5D.conditionsDetails",
+      "pageId": "health-li",
+      "elementKey": "health-li-q14-spouse-details[].conditionsDetails",
+      "label": "Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q14-spouse = yes; repeated detail records; health-li-q14-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 436,
+      "id": "portal.v1/health-li/field/health-li-q14-spouse-details%5B%5D.onset",
+      "pageId": "health-li",
+      "elementKey": "health-li-q14-spouse-details[].onset",
+      "label": "Month/Year of Onset",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Month/Year of Onset; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q14-spouse = yes; repeated detail records; health-li-q14-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 437,
+      "id": "portal.v1/health-li/field/health-li-q14-spouse-details%5B%5D.physicianAddress",
+      "pageId": "health-li",
+      "elementKey": "health-li-q14-spouse-details[].physicianAddress",
+      "label": "Name and Address of Each Physician, Practitioner, and Hospital",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Name and Address of Each Physician, Practitioner, and Hospital; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q14-spouse = yes; repeated detail records; health-li-q14-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

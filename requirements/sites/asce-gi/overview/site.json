@@ -1,0 +1,15 @@
+{
+  "id": "asce-gi",
+  "key": "asce-gi",
+  "sourceReference": "User request, December 11, 2026; MCR v78 URLs!A46",
+  "hostingAssociationId": "asce",
+  "name": "ASCE GI",
+  "displayName": "ASCE GI",
+  "status": "active",
+  "environment": "demo",
+  "templateType": "single",
+  "legacyClientId": "ascegi",
+  "deletedAt": null,
+  "createdAt": "2026-12-11T00:00:00.000Z",
+  "updatedAt": "2026-12-11T00:00:00.000Z"
+}

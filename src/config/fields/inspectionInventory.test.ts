@@ -4,7 +4,7 @@ import { siteEntities, getEffectiveSiteConfig } from "../../data/registry";
 import { getClientCoverages } from "../client/getActiveClientCoverages";
 import { getClientPageRequirement } from "../client/getClientPageRequirement";
 import { coverageUnlocksPage } from "../flowGates";
-import { fieldCatalog } from ".";
+import { fieldCatalog } from "./compatibility";
 import { createQuestionFields } from "./healthLiFields";
 import { createAnswerFields as siAnswers } from "./healthSiFields";
 import { createAnswerFields as diAnswers, QUESTIONS } from "./healthDiFields";

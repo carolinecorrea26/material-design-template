@@ -1,0 +1,86 @@
+{
+  "analyticsTags": [
+    {
+      "position": 46,
+      "id": "portal.v1/application-edit-confirmation/navigation/back",
+      "pageId": "application-edit-confirmation",
+      "elementKey": "back",
+      "label": "Back",
+      "kind": "navigation",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track back interactions. Confirm placement and Site applicability before implementation.",
+      "source": "prototype-definition",
+      "sourceFile": "src/components/layout/PageTitle.tsx",
+      "condition": "Page header displayed; previous step available and before review",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 47,
+      "id": "portal.v1/application-edit-confirmation/page/page",
+      "pageId": "application-edit-confirmation",
+      "elementKey": "page",
+      "label": "application-edit-confirmation",
+      "kind": "page",
+      "events": [
+        "view"
+      ],
+      "trigger": "Element becomes visible",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the application-edit-confirmation page view.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/pages.ts",
+      "condition": "Page availability and applicant visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

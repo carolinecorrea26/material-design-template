@@ -1,0 +1,67 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.waepa.base-premiums",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "base-premiums",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Base premiums are missing or unverified. Return an unavailable rate with no price; preserve source rate material for later integration.",
+        "selected": {
+          "status": "unavailable",
+          "displayPrice": null,
+          "prototypePriceFallback": false
+        },
+        "sourceReferences": [],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa.li-group-term.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "waepa.di-short-term.provisional-rate-outcome",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.waepa.life-aggregate-participation",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "life-aggregate-participation",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "mode": "individual-only",
+          "provisional": true,
+          "reason": "No joint life cap established in candidate: retain individual product limits provisionally; source reconciliation required before publication",
+          "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\""
+        },
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa.life-aggregate-participation",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

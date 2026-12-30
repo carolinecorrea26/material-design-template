@@ -1,0 +1,64 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.nso-combined-life-questionnaire",
+      "sourceReference": "User decision October 21, 2026; SUP DI Health questions!A1:A4; Health Questions!A62:B75/A101:B104: NSO full source Life questions only for same-adult QD Life plus FUW Disability",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "combined-life-health",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 21, 2026; SUP DI Health questions!A1:A4; Health Questions!A62:B75/A101:B104: NSO full source Life questions only for same-adult QD Life plus FUW Disability",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "SUP DI Health questions!A1:A4",
+          "Health Questions!A62:B75",
+          "Health Questions!A101:B104"
+        ],
+        "selected": [
+          {
+            "key": "nso.li-term.journey-policy",
+            "healthPageForPortfolio": {
+              "when": "qd-life-with-fuw-disability",
+              "pageId": "health-li"
+            }
+          },
+          {
+            "key": "nso.li-10yr.journey-policy",
+            "healthPageForPortfolio": {
+              "when": "qd-life-with-fuw-disability",
+              "pageId": "health-li"
+            }
+          },
+          {
+            "key": "nso.li-20yr.journey-policy",
+            "healthPageForPortfolio": {
+              "when": "qd-life-with-fuw-disability",
+              "pageId": "health-li"
+            }
+          }
+        ],
+        "interpretation": "When the same NSO adult combines QD Life with FUW Disability, require the shared full source Life questionnaire in addition to the source supplemental DI form. Keep QD processing, native eligibility/benefit limits and the shorter Life-only QD flow. Other applicants, GI Life and other Sites do not inherit this override.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-term.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-10yr.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-20yr.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

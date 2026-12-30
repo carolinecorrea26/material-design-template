@@ -1,0 +1,233 @@
+{
+  "conditions": [
+    {
+      "id": "condition-active-military",
+      "key": "condition-active-military",
+      "definition": {
+        "id": "condition-active-military",
+        "conditions": [
+          {
+            "fieldId": "active-military",
+            "operator": "equals",
+            "value": "yes"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 0,
+      "displayId": 149794453124503,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-active-military"
+    },
+    {
+      "id": "condition-spouse-selected",
+      "key": "condition-spouse-selected",
+      "definition": {
+        "id": "condition-spouse-selected",
+        "conditions": [
+          {
+            "fieldId": "dependents",
+            "operator": "includes",
+            "value": "spouse"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 1,
+      "displayId": 266676419074910,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-spouse-selected"
+    },
+    {
+      "id": "condition-child-selected",
+      "key": "condition-child-selected",
+      "definition": {
+        "id": "condition-child-selected",
+        "conditions": [
+          {
+            "fieldId": "dependents",
+            "operator": "includes",
+            "value": "child"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 2,
+      "displayId": 104539325451031,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-child-selected"
+    },
+    {
+      "id": "condition-member-smoker",
+      "key": "condition-member-smoker",
+      "definition": {
+        "id": "condition-member-smoker",
+        "conditions": [
+          {
+            "fieldId": "smoker",
+            "operator": "equals",
+            "value": "yes"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 3,
+      "displayId": 150633891652041,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-member-smoker"
+    },
+    {
+      "id": "condition-spouse-smoker",
+      "key": "condition-spouse-smoker",
+      "definition": {
+        "id": "condition-spouse-smoker",
+        "conditions": [
+          {
+            "fieldId": "dependents",
+            "operator": "includes",
+            "value": "spouse"
+          },
+          {
+            "fieldId": "spouse-smoker",
+            "operator": "equals",
+            "value": "yes"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 4,
+      "displayId": 200693321281990,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-spouse-smoker"
+    },
+    {
+      "id": "condition-member-has-drivers-license",
+      "key": "condition-member-has-drivers-license",
+      "definition": {
+        "id": "condition-member-has-drivers-license",
+        "conditions": [
+          {
+            "fieldId": "has-drivers-license",
+            "operator": "equals",
+            "value": "yes"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 5,
+      "displayId": 79580196379700,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-member-has-drivers-license"
+    },
+    {
+      "id": "condition-member-lives-outside-us",
+      "key": "condition-member-lives-outside-us",
+      "definition": {
+        "id": "condition-member-lives-outside-us",
+        "conditions": [
+          {
+            "fieldId": "intend-live-outside-us",
+            "operator": "equals",
+            "value": "yes"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 6,
+      "displayId": 92841614308748,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-member-lives-outside-us"
+    },
+    {
+      "id": "condition-member-travels-outside-us",
+      "key": "condition-member-travels-outside-us",
+      "definition": {
+        "id": "condition-member-travels-outside-us",
+        "conditions": [
+          {
+            "fieldId": "travel-outside-us-six-months",
+            "operator": "equals",
+            "value": "yes"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 7,
+      "displayId": 267193590060238,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-member-travels-outside-us"
+    },
+    {
+      "id": "condition-spouse-has-drivers-license",
+      "key": "condition-spouse-has-drivers-license",
+      "definition": {
+        "id": "condition-spouse-has-drivers-license",
+        "conditions": [
+          {
+            "fieldId": "dependents",
+            "operator": "includes",
+            "value": "spouse"
+          },
+          {
+            "fieldId": "spouse-has-drivers-license",
+            "operator": "equals",
+            "value": "yes"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 8,
+      "displayId": 202348462868449,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-spouse-has-drivers-license"
+    },
+    {
+      "id": "condition-spouse-lives-outside-us",
+      "key": "condition-spouse-lives-outside-us",
+      "definition": {
+        "id": "condition-spouse-lives-outside-us",
+        "conditions": [
+          {
+            "fieldId": "dependents",
+            "operator": "includes",
+            "value": "spouse"
+          },
+          {
+            "fieldId": "spouse-intend-live-outside-us",
+            "operator": "equals",
+            "value": "yes"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 9,
+      "displayId": 143013753318211,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-spouse-lives-outside-us"
+    },
+    {
+      "id": "condition-spouse-travels-outside-us",
+      "key": "condition-spouse-travels-outside-us",
+      "definition": {
+        "id": "condition-spouse-travels-outside-us",
+        "conditions": [
+          {
+            "fieldId": "dependents",
+            "operator": "includes",
+            "value": "spouse"
+          },
+          {
+            "fieldId": "spouse-travel-outside-us-six-months",
+            "operator": "equals",
+            "value": "yes"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 10,
+      "displayId": 264938797291297,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-spouse-travels-outside-us"
+    }
+  ]
+}

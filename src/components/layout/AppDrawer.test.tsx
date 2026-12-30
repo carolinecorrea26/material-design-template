@@ -2,7 +2,7 @@ import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';
 import AppDrawer, { useDrawerNavigation } from './AppDrawer';
-import navigationCopy from '../../../requirements/global/content/navigation.json';
+import navigationCopy from '../../../requirements/global/content/wording/navigation.json';
 
 it("opens the side-panel variation from the right at full height on mobile", async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);

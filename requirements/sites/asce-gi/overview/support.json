@@ -1,0 +1,26 @@
+{
+  "supportProfiles": [
+    {
+      "id": "site:{{site}}",
+      "key": "site:{{site}}",
+      "sourceReference": "MCR v78 Associations!A17:D17",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "definition": {
+        "phone": "8006502723",
+        "phoneDisplay": "(800) 650-2723",
+        "email": "customerservice@asceinsurance.com",
+        "website": "asceinsurance.com",
+        "address": {
+          "organization": "Pearl Insurance",
+          "street": "1200 E. Glen Avenue",
+          "city": "Peoria Heights",
+          "state": "Illinois",
+          "zip": "61616"
+        }
+      }
+    }
+  ]
+}

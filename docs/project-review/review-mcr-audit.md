@@ -34,7 +34,7 @@ Site. Other Sites' custom legal wording remains their own effective assignments.
 
 ## Source, storage and implementation boundary
 
-`requirements/global/application.json` owns the underwriting-flag rules, legal
+`requirements/global/configurations/defaults/review-policy.json` owns the underwriting-flag rules, legal
 segments, variants and block placement. ASCE explicitly inherits
 `shared.review-policy` using `{"$default": true}`. Rules, category/product selectors
 and empty-rule effective overrides are validated; no Site-name branch or copied

@@ -1,0 +1,42 @@
+{
+  "maximumPlanRules": [],
+  "aggregateLimits": [
+    {
+      "id": "{{site}}.life.mcr-aggregate.member",
+      "key": "{{site}}.life.mcr-aggregate.member",
+      "sourceReference": "Main!H318:I318/H322:I323",
+      "siteKey": "{{site}}",
+      "categoryKey": "LI",
+      "productKey": null,
+      "applicantTypeKey": "member",
+      "maximum": 800000,
+      "formula": null,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.life.mcr-aggregate.spouse",
+      "key": "{{site}}.life.mcr-aggregate.spouse",
+      "sourceReference": "Main!H318:I318/H322:I323",
+      "siteKey": "{{site}}",
+      "categoryKey": "LI",
+      "productKey": null,
+      "applicantTypeKey": "spouse",
+      "maximum": 800000,
+      "formula": null,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.life.mcr-aggregate.child",
+      "key": "{{site}}.life.mcr-aggregate.child",
+      "sourceReference": "Main!H318:I318/H322:I323",
+      "siteKey": "{{site}}",
+      "categoryKey": "LI",
+      "productKey": null,
+      "applicantTypeKey": "child",
+      "maximum": 800000,
+      "formula": null,
+      "conditionKey": null
+    }
+  ],
+  "benefitCaps": []
+}

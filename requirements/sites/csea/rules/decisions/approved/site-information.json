@@ -1,0 +1,34 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.step1.csea-program-contact",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "clients",
+      "subjectKey": "csea",
+      "predicate": "program-contact-source",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "Accepted MCR-first program-contact reconciliation, October 19, 2026",
+        "sourceReference": "Associations!D60",
+        "previousSupport": {
+          "phone": "8778472732",
+          "phoneDisplay": "(877) 847-2732",
+          "email": "cseainsurance@pearlinsurance.com",
+          "website": "cseainsurance.com",
+          "address": {
+            "street": "13 Airline Drive",
+            "city": "Albany",
+            "state": "New York",
+            "zip": "12205"
+          }
+        },
+        "destination": {
+          "table": "supportProfiles",
+          "key": "client:csea"
+        },
+        "purpose": "Program administrator; separate sales/help purposes retained"
+      }
+    }
+  ]
+}

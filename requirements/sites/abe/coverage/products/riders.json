@@ -1,0 +1,34 @@
+{
+  "siteRiders": [
+    {
+      "id": "{{site}}--rider.li-term.cir.257833729694906",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.li-term.cir.257833729694906",
+      "enabled": true,
+      "key": "{{site}}.rider.li-term.cir.257833729694906",
+      "sourceReference": "prototype:siteRiders/abe.rider.li-term.cir.257833729694906"
+    },
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r28",
+      "key": "ownership.{{site}}.rider.{{site}}.r28",
+      "sourceReference": "Main!L39",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.abe.r28",
+      "enabled": true
+    }
+  ],
+  "productRiders": [
+    {
+      "id": "ownership.{{site}}.li-term.rider.{{site}}.r28",
+      "key": "ownership.{{site}}.li-term.rider.{{site}}.r28",
+      "sourceReference": "Main!L39",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "riderKey": "rider.abe.r28",
+      "position": 0
+    }
+  ],
+  "riderAmountRules": []
+}

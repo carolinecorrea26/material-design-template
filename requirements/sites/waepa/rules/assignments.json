@@ -1,0 +1,64 @@
+{
+  "ruleAssignments": [
+    {
+      "id": "rule-membership-waepa-new-member-displays-member-information.site:{{site}}",
+      "key": "rule-membership-waepa-new-member-displays-member-information.site:{{site}}",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "ruleKey": "rule-membership-waepa-new-member-displays-member-information",
+      "position": 90,
+      "displayId": 109899418994728,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-membership-waepa-new-member-displays-member-information.site:waepa",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "rule-membership-waepa-active-duty-prevents-application.site:{{site}}",
+      "key": "rule-membership-waepa-active-duty-prevents-application.site:{{site}}",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "ruleKey": "rule-membership-waepa-active-duty-prevents-application",
+      "position": 91,
+      "displayId": 144226152784747,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-membership-waepa-active-duty-prevents-application.site:waepa",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "rule-membership-waepa-active-federal-employee-fields.site:{{site}}",
+      "key": "rule-membership-waepa-active-federal-employee-fields.site:{{site}}",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "ruleKey": "rule-membership-waepa-active-federal-employee-fields",
+      "position": 92,
+      "displayId": 11908028092748,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-membership-waepa-active-federal-employee-fields.site:waepa",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "rule-membership-waepa-federal-annuitant-fields.site:{{site}}",
+      "key": "rule-membership-waepa-federal-annuitant-fields.site:{{site}}",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "ruleKey": "rule-membership-waepa-federal-annuitant-fields",
+      "position": 93,
+      "displayId": 113459513090009,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-membership-waepa-federal-annuitant-fields.site:waepa",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "rule-membership-waepa-associate-member-information.site:{{site}}",
+      "key": "rule-membership-waepa-associate-member-information.site:{{site}}",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "ruleKey": "rule-membership-waepa-associate-member-information",
+      "position": 94,
+      "displayId": 103128415671115,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-membership-waepa-associate-member-information.site:waepa",
+      "hostingAssociationKey": null
+    }
+  ]
+}

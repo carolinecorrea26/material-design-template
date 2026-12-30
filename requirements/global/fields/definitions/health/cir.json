@@ -1,0 +1,345 @@
+{
+  "fields": [
+    {
+      "id": "health-cir-q1",
+      "name": "Health critical illness rider question 1",
+      "type": "radio",
+      "label": "Do you currently need or in the past 5 years have you needed human assistance or supervision to perform any of the following activities? Bathing, dressing, eating, walking, moving in/out of a bed or chair or wheel chair, toileting, bowel or bladder control (if \"Yes\", please circle all that apply.",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-q2",
+      "name": "Health critical illness rider question 2",
+      "type": "radio",
+      "label": "Within the past 5 years, have you been bed-ridden at your home or any other private residence for 2 weeks or more?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-q3",
+      "name": "Health critical illness rider question 3",
+      "type": "radio",
+      "label": "Within the past 5 years, have you had a fall or been diagnosed or treated by a member of the medical profession for a fracture, paralysis, numbness, balance problems or skin ulcers?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-q4",
+      "name": "Health critical illness rider question 4",
+      "type": "radio",
+      "label": "Within the past 5 years did you lose any part of your fingers, hands, feet or limbs due to amputation, accident, disease, or deformity; or been diagnosed or treated by a member of the medical profession for any conditions causing crippling or limited motion?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-q5",
+      "name": "Health critical illness rider question 5",
+      "type": "radio",
+      "label": "Are you now, or have you been in the past 5 years, in a wheelchair or dependent or required supportive equipment such as braces, crutches, walker, cane, back support, or splint?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-q6",
+      "name": "Health critical illness rider question 6",
+      "type": "radio",
+      "label": "Within the past 6 months, have you had or been recommended by a member of the medical profession to have physical therapy?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-q7",
+      "name": "Health critical illness rider question 7",
+      "type": "radio",
+      "label": "Within the past 5 years, have you been evaluated, counseled, treated by a member of the medical profession or hospitalized for any problems with memory or ability to think or reason?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-q8",
+      "name": "Health critical illness rider question 8",
+      "type": "radio",
+      "label": "Within the past 5 years, have you been confined or has confinement been recommended by a member of the medical profession, to a hospital, nursing home, rehabilitation facility or extended care facility?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-q9",
+      "name": "Health critical illness rider question 9",
+      "type": "radio",
+      "label": "Have you received Medicaid benefits or any similar federal or state financial assistance within the past 5 years? (Note: Medicaid is not the same as Medicare)",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-q10",
+      "name": "Health critical illness rider question 10",
+      "type": "radio",
+      "label": "Have you received Medicare disability benefits within the past 5 years?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-q11",
+      "name": "Health critical illness rider question 11",
+      "type": "dropdown",
+      "label": "In what type of dwelling do you reside?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "placeholder": "Select",
+      "options": [
+        {
+          "value": "Private Home",
+          "label": "Private Home"
+        },
+        {
+          "value": "Apartment",
+          "label": "Apartment"
+        },
+        {
+          "value": "Retirement Home",
+          "label": "Retirement Home"
+        },
+        {
+          "value": "Congregate Care Community",
+          "label": "Congregate Care Community"
+        },
+        {
+          "value": "Nursing Care Facility",
+          "label": "Nursing Care Facility"
+        },
+        {
+          "value": "Mobile Home",
+          "label": "Mobile Home"
+        },
+        {
+          "value": "Continuing Care/Care Community",
+          "label": "Continuing Care/Care Community"
+        },
+        {
+          "value": "Retirement Community",
+          "label": "Retirement Community"
+        },
+        {
+          "value": "Assisted Living Unit",
+          "label": "Assisted Living Unit"
+        },
+        {
+          "value": "Personal Care Home or an Adult Care Home",
+          "label": "Personal Care Home or an Adult Care Home"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-q12",
+      "name": "Health critical illness rider question 12",
+      "type": "radio",
+      "label": "Within the past 5 years, have you been declined for issue, reinstatement or renewal of any type of long-term care insurance?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-activities",
+      "name": "Activities requiring assistance",
+      "type": "multi-select",
+      "label": "Activities requiring assistance or supervision",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "Bathing",
+          "label": "Bathing"
+        },
+        {
+          "value": "Dressing",
+          "label": "Dressing"
+        },
+        {
+          "value": "Eating",
+          "label": "Eating"
+        },
+        {
+          "value": "Walking",
+          "label": "Walking"
+        },
+        {
+          "value": "Moving in/out of a bed or chair or wheel chair",
+          "label": "Moving in/out of a bed or chair or wheel chair"
+        },
+        {
+          "value": "Toileting",
+          "label": "Toileting"
+        },
+        {
+          "value": "Bowel or bladder control",
+          "label": "Bowel or bladder control"
+        }
+      ]
+    },
+    {
+      "id": "health-cir-dwelling-other",
+      "name": "Dwelling other",
+      "type": "text",
+      "label": "Please specify",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ]
+    }
+  ]
+}

@@ -623,6 +623,10 @@
     }
   ],
   "notificationReferences": {
+    "saved": {
+      "whenNotified": "The historical reference does not document the initial save notification.",
+      "screens": {}
+    },
     "sent": {
       "whenNotified": "Immediately after the advisor confirms sending the application.",
       "screens": {

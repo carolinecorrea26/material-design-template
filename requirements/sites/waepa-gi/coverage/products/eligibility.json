@@ -1,0 +1,35 @@
+{
+  "productApplicantEligibility": [
+    {
+      "id": "{{site}}.li-group-term.member.gi",
+      "key": "{{site}}.li-group-term.member.gi",
+      "sourceReference": "docs/archive/step3-active-site-adoption.md#waepagi-portfolio-and-payment-decision",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-group-term.spouse.gi",
+      "key": "{{site}}.li-group-term.spouse.gi",
+      "sourceReference": "docs/archive/step3-active-site-adoption.md#waepagi-portfolio-and-payment-decision",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "spouse",
+      "eligible": false,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-group-term.child.gi",
+      "key": "{{site}}.li-group-term.child.gi",
+      "sourceReference": "docs/archive/step3-active-site-adoption.md#waepagi-portfolio-and-payment-decision",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "child",
+      "eligible": false,
+      "conditionKey": null
+    }
+  ],
+  "coverageDependencies": []
+}

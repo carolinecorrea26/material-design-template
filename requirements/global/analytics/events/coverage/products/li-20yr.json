@@ -1,0 +1,294 @@
+{
+  "analyticsTags": [
+    {
+      "position": 132,
+      "id": "portal.v1/coverage/field/coverage-amount%3Ali-20yr%3Achild",
+      "pageId": "coverage",
+      "elementKey": "coverage-amount:li-20yr:child",
+      "label": "Coverage Amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Coverage Amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 133,
+      "id": "portal.v1/coverage/field/coverage-amount%3Ali-20yr%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-amount:li-20yr:member",
+      "label": "Coverage Amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Coverage Amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 134,
+      "id": "portal.v1/coverage/field/coverage-amount%3Ali-20yr%3Aspouse",
+      "pageId": "coverage",
+      "elementKey": "coverage-amount:li-20yr:spouse",
+      "label": "Coverage Amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Coverage Amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 173,
+      "id": "portal.v1/coverage/field/coverage-applicant%3Ali-20yr%3Achild",
+      "pageId": "coverage",
+      "elementKey": "coverage-applicant:li-20yr:child",
+      "label": "Applicant selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Applicant selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 174,
+      "id": "portal.v1/coverage/field/coverage-applicant%3Ali-20yr%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-applicant:li-20yr:member",
+      "label": "Applicant selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Applicant selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 175,
+      "id": "portal.v1/coverage/field/coverage-applicant%3Ali-20yr%3Aspouse",
+      "pageId": "coverage",
+      "elementKey": "coverage-applicant:li-20yr:spouse",
+      "label": "Applicant selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Applicant selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 217,
+      "id": "portal.v1/coverage/field/coverage-rider%3Ali-20yr%3Aadd%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-rider:li-20yr:add:member",
+      "label": "Accidental Death & Dismemberment",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "ama"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Accidental Death & Dismemberment; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 218,
+      "id": "portal.v1/coverage/field/coverage-rider%3Ali-20yr%3Awop%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-rider:li-20yr:wop:member",
+      "label": "Waiver of Premium Rider",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "ama"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Waiver of Premium Rider; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

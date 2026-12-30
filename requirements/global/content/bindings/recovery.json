@@ -1,0 +1,114 @@
+{
+  "bindings": [
+    {
+      "position": 78,
+      "key": "recovery.404.title",
+      "target": "pages.error-404.title"
+    },
+    {
+      "position": 79,
+      "key": "recovery.404.message",
+      "target": "pages.error-404.subhead"
+    },
+    {
+      "position": 80,
+      "key": "recovery.404.guidance",
+      "target": "pages.error-404.recoveryGuidance"
+    },
+    {
+      "position": 81,
+      "key": "recovery.500.title",
+      "target": "pages.error-500.title"
+    },
+    {
+      "position": 82,
+      "key": "recovery.500.message",
+      "target": "pages.error-500.subhead"
+    },
+    {
+      "position": 83,
+      "key": "recovery.500.guidance",
+      "target": "pages.error-500.recoveryGuidance"
+    },
+    {
+      "position": 84,
+      "key": "recovery.session-expired.title",
+      "target": "pages.session-expired.title"
+    },
+    {
+      "position": 85,
+      "key": "recovery.session-expired.message",
+      "target": "pages.session-expired.subhead"
+    },
+    {
+      "position": 86,
+      "key": "recovery.session-expired.guidance",
+      "target": "pages.session-expired.recoveryGuidance"
+    },
+    {
+      "position": 87,
+      "key": "recovery.technical-error.title",
+      "target": "pages.technical-error.title"
+    },
+    {
+      "position": 88,
+      "key": "recovery.technical-error.message",
+      "target": "pages.technical-error.subhead"
+    },
+    {
+      "position": 89,
+      "key": "recovery.technical-error.guidance",
+      "target": "pages.technical-error.recoveryGuidance"
+    },
+    {
+      "position": 90,
+      "key": "recovery.maintenance.title",
+      "target": "pages.maintenance.title"
+    },
+    {
+      "position": 91,
+      "key": "recovery.maintenance.message",
+      "target": "pages.maintenance.subhead"
+    },
+    {
+      "position": 92,
+      "key": "recovery.maintenance.guidance",
+      "target": "pages.maintenance.recoveryGuidance"
+    },
+    {
+      "position": 311,
+      "key": "recovery.resume-loaded",
+      "target": "recovery.resume-loaded"
+    },
+    {
+      "position": 381,
+      "key": "recovery.400.title",
+      "target": "pages.error-400.title"
+    },
+    {
+      "position": 382,
+      "key": "recovery.400.message",
+      "target": "pages.error-400.subhead"
+    },
+    {
+      "position": 383,
+      "key": "recovery.400.guidance",
+      "target": "pages.error-400.recoveryGuidance"
+    },
+    {
+      "position": 384,
+      "key": "recovery.link-expired.title",
+      "target": "pages.resume.linkExpiredTitle"
+    },
+    {
+      "position": 385,
+      "key": "recovery.link-expired.message",
+      "target": "pages.resume.linkExpiredMessage"
+    },
+    {
+      "position": 386,
+      "key": "recovery.link-expired.guidance",
+      "target": "pages.resume.linkExpiredGuidance"
+    }
+  ]
+}

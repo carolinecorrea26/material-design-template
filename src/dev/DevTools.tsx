@@ -19,7 +19,6 @@ import { CheckRounded, SettingsRounded, SwapHorizRounded } from "@mui/icons-mate
 import {
   getActiveSite,
   getHostingAssociationForSite,
-  siteEntities,
   type SiteId,
 } from "../data";
 import {
@@ -32,7 +31,7 @@ import type { PageId } from "../types";
 import { getClientPageFields } from "../config/clientFields/getClientPageFields";
 import { getResolvedFormFlow } from "../config/formFlow";
 import { buildPrototypeScenario, prototypeScenarios, scenarioProducts, type PrototypeScenarioId } from './utils/prototypeScenarios';
-import { getPrototypeLibrary } from '../domain/prototypeLibrary';
+import { activePrototypeSites, getPrototypeLibrary } from '../domain/prototypeLibrary';
 import { useApplicationSession } from '../app/ApplicationSessionContext';
 import { shouldSkipPage } from '../config/formFlow';
 import { router } from "../app/router";
@@ -218,18 +217,16 @@ export default function DevTools() {
 
                 <Divider />
 
-                {siteEntities.map((site) => {
-                  const client = getHostingAssociationForSite(site.id)!;
-                  return (
+                {activePrototypeSites().map(site => (
                   <MenuItem
-                    key={site.id}
+                    key={site.key}
                     onClick={() => {
                       setAnchorEl(null);
-                      if (site.id !== currentSite.id) {
-                        switchSite(site.id);
+                      if (site.key !== currentSite.id) {
+                        switchSite(site.key);
                       }
                     }}
-                    selected={currentSite.id === site.id}
+                    selected={currentSite.id === site.key}
                   >
                     <Box
                       sx={{
@@ -241,19 +238,18 @@ export default function DevTools() {
                     >
                       <Box sx={{ flex: 1 }}>
                         <Typography variant="body2">
-                          {client.name} — {site.name}
+                          {site.associationName} — {site.name}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
-                          {site.id}
+                          {site.key}
                         </Typography>
                       </Box>
-                      {currentSite.id === site.id ? (
+                      {currentSite.id === site.key ? (
                         <CheckRounded fontSize="small" color="primary" />
                       ) : null}
                     </Box>
                   </MenuItem>
-                  );
-                })}
+                ))}
 
                 {hasUrlOverride && <Divider />}
                 {hasUrlOverride && (

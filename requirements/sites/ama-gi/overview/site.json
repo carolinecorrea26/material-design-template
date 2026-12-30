@@ -1,0 +1,15 @@
+{
+  "id": "ama-gi",
+  "key": "ama-gi",
+  "hostingAssociationId": "ama",
+  "name": "AMA-GI",
+  "displayName": "AMA-GI",
+  "status": "active",
+  "environment": "demo",
+  "templateType": "single",
+  "legacyClientId": "amagi",
+  "createdAt": "2026-11-19T00:00:00.000Z",
+  "updatedAt": "2026-11-19T00:00:00.000Z",
+  "deletedAt": null,
+  "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+}

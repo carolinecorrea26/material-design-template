@@ -36,7 +36,7 @@
       "name": "Apply the applicant URL restriction to the effective offering",
       "status": "confirmed",
       "statement": "Coverage Information shows configured offering amounts for each supported person independently of Eligibility choices or requested coverage. applicant=member limits availability to member; applicant=member,spouse permits member and spouse. Intersect the URL with effective Site covered people and each product/rider assignment; never enable an unsupported person. Use the same restriction for Eligibility options, product controls, questions and requested-coverage projections. Retain allowed amount rows, omit excluded people/attached benefits and products with no allowed applicants. General amount ranges remain offering information; personal age, residency, income and verified-existing-coverage limits are evaluated during selection. The site-scoped entry restriction persists across routes and saved/resumed application entry context. A new category/product campaign without applicant clears an older restriction; an explicit unsupported value clears the URL restriction while retaining Site/product limits.",
-      "source": "User clarification November 13, 2026; global products.json applicant URL contract; src/config/client/coverageApplicantScope.ts"
+      "source": "User clarification November 13, 2026; global products/url-parameters.json applicant URL contract; src/config/client/coverageApplicantScope.ts"
     }
   ]
 }

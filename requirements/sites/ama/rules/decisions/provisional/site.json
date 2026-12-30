@@ -1,0 +1,140 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.ama.preferred-child-age",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "ama",
+      "predicate": "preferred-child-age",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "J124 conflicts with Q124; use Q124's 14 days through age 26 without a student extension provisionally.",
+        "selected": {
+          "minimumAgeDays": 14,
+          "maximumAgeYears": 26,
+          "fullTimeStudentRequired": false
+        },
+        "sourceReferences": [
+          "Main!J124",
+          "Main!Q124"
+        ],
+        "destinations": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "ama.li-preferred.provisional-age.child",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.ama.term-member-credit",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "ama",
+      "predicate": "term-member-credit",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Term member-credit wording remains ambiguous; use zero rather than borrowing another product's credit.",
+        "selected": {
+          "premiumCredit": 0
+        },
+        "sourceReferences": [],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "ama.li-term.provisional-term-credit",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.ama.base-premiums",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "ama",
+      "predicate": "base-premiums",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Base premiums are missing or unverified. Return an unavailable rate with no price; preserve source rate material for later integration.",
+        "selected": {
+          "status": "unavailable",
+          "displayPrice": null,
+          "prototypePriceFallback": false
+        },
+        "sourceReferences": [],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "ama.li-term.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.li-10yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.li-15yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.li-20yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.li-preferred.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.li-premier-accident.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.di-step-rated.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.di-level-rated.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.oo-office-overhead.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.sh-hospital-income.provisional-rate-outcome",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    }
+  ]
+}

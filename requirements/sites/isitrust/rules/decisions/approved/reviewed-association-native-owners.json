@@ -1,0 +1,18 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.atpe-native-owners",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "reviewed-association-native-owners",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+        "approvalStatus": "approved",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReconciliation": "approved"
+      }
+    }
+  ]
+}

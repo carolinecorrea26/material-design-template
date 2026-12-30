@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Box, Stack, Typography } from "@mui/material";
 import LibraryTag from "../docs/LibraryTag";
 import SectionHeading from "../layout/SectionHeading";
-import presentation from "../../../requirements/global/presentation-tokens.json";
+import presentation from "../../../requirements/global/configurations/presentation-tokens.json";
 
 export function Workspace({ children }: { children: ReactNode }) {
   return <Stack spacing={presentation.headings.sectionGap} sx={{ p: { xs: 2, md: 3 }, maxWidth: 1500, mx: "auto" }}>{children}</Stack>;

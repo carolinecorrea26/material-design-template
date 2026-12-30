@@ -1,6 +1,6 @@
-import telePage from '../../../requirements/parked/health-tele.json';
-import diSuppPage from '../../../requirements/parked/health-di-supp.json';
-import siPage from '../../../requirements/parked/health-si.json';
+import telePage from '../../../requirements/global/pages/definitions/health-tele.json';
+import diSuppPage from '../../../requirements/global/pages/definitions/health-di-supp.json';
+import siPage from '../../../requirements/global/pages/definitions/health-si.json';
 import { resolveMappedFields, type RequirementMapping } from '../../domain/requirementFields';
 import { resolveAnswerKey } from '../../domain/requirementFieldDefinitions.mjs';
 import { requirementText } from '../../domain/requirementContent';

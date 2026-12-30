@@ -1,0 +1,68 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "template.di-basic-protection.provisional-rate-outcome",
+      "key": "template.di-basic-protection.provisional-rate-outcome",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "di-basic-protection"
+        }
+      }
+    },
+    {
+      "id": "template.di-basic-protection.selection-policy",
+      "key": "template.di-basic-protection.selection-policy",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "di-basic-protection"
+        }
+      }
+    },
+    {
+      "id": "template.di-basic-protection.journey-policy",
+      "key": "template.di-basic-protection.journey-policy",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "di-basic-protection"
+        }
+      }
+    },
+    {
+      "id": "template.di-basic-protection.journey-residency",
+      "key": "template.di-basic-protection.journey-residency",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "di-basic-protection"
+        }
+      }
+    }
+  ]
+}

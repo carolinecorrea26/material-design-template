@@ -1,0 +1,35 @@
+{
+  "analyticsTags": [
+    {
+      "position": 886,
+      "id": "portal.v1/error-404/page/page",
+      "pageId": "error-404",
+      "elementKey": "page",
+      "label": "error-404",
+      "kind": "page",
+      "events": [
+        "view"
+      ],
+      "trigger": "Element becomes visible",
+      "sites": [],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the error-404 page view.",
+      "source": "prototype-definition",
+      "sourceFile": "src/app/App.tsx",
+      "condition": "Effective page availability and applicant participation rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

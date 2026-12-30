@@ -1,0 +1,740 @@
+{
+  "configurationValues": [
+    {
+      "id": "client:{{site}}.coverages.overrides.li-term.requirements.eligibility",
+      "key": "client:{{site}}.coverages.overrides.li-term.requirements.eligibility",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-term.requirements.eligibility",
+      "value": [
+        {
+          "applicantType": "child",
+          "minimumAgeDays": 14,
+          "maximumAgeYears": 22,
+          "fullTimeStudentMaximumAgeYears": 24
+        }
+      ],
+      "position": 15,
+      "displayId": 117912791446679,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.coverages.overrides.li-term.requirements.eligibility"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.li-term.requirements.dependencies",
+      "key": "client:{{site}}.coverages.overrides.li-term.requirements.dependencies",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-term.requirements.dependencies",
+      "value": [
+        {
+          "applicantType": "child",
+          "requiresApplicant": "member",
+          "categoryId": "LI",
+          "sameProduct": false
+        }
+      ],
+      "position": 16,
+      "displayId": 248464947474815,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.coverages.overrides.li-term.requirements.dependencies"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.li-term.requirements.maximumPlans",
+      "key": "client:{{site}}.coverages.overrides.li-term.requirements.maximumPlans",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-term.requirements.maximumPlans",
+      "value": [
+        {
+          "applicantType": "child",
+          "categoryId": "LI",
+          "count": 1
+        }
+      ],
+      "position": 17,
+      "displayId": 139921778399196,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.coverages.overrides.li-term.requirements.maximumPlans"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.li-term.gNumber.primary",
+      "key": "client:{{site}}.coverages.overrides.li-term.gNumber.primary",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-term.gNumber.primary",
+      "value": "G-10500-1",
+      "position": 19,
+      "displayId": 206226655821644,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.coverages.overrides.li-term.gNumber.primary"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.li-term.planCode.primary",
+      "key": "client:{{site}}.coverages.overrides.li-term.planCode.primary",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-term.planCode.primary",
+      "value": "101",
+      "position": 20,
+      "displayId": 135505716672186,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.coverages.overrides.li-term.planCode.primary"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.li-term.underwritingType",
+      "key": "client:{{site}}.coverages.overrides.li-term.underwritingType",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-term.underwritingType",
+      "value": "QD",
+      "position": 22,
+      "displayId": 194872557358130,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.coverages.overrides.li-term.underwritingType"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.li-term.applicants",
+      "key": "client:{{site}}.coverages.overrides.li-term.applicants",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-term.applicants",
+      "value": [
+        "member",
+        "spouse",
+        "child"
+      ],
+      "position": 23,
+      "displayId": 67136593889391,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.coverages.overrides.li-term.applicants"
+    },
+    {
+      "id": "{{site}}.li-term.reviewed-dependent-policy",
+      "key": "{{site}}.li-term.reviewed-dependent-policy",
+      "displayId": 268193054936835,
+      "providedBy": null,
+      "sourceReference": "Main!J167",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-term.reviewed-dependent-policy",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "applicantKey": "spouse",
+            "memberCapMultiplier": 1,
+            "memberCapBasis": "total"
+          },
+          {
+            "applicantKey": "child",
+            "requires": {
+              "applicantKeys": [
+                "member"
+              ],
+              "mode": "covered"
+            },
+            "maximumPlans": {
+              "productKeys": [
+                "li-term",
+                "li-10yr",
+                "li-20yr"
+              ],
+              "count": 1
+            }
+          }
+        ],
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.provisional-rate-outcome",
+      "key": "{{site}}.li-term.provisional-rate-outcome",
+      "displayId": 256151115311739,
+      "providedBy": null,
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-term.provisional-rate-outcome",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.selection-policy",
+      "key": "{{site}}.li-term.selection-policy",
+      "displayId": 156992090663490,
+      "providedBy": null,
+      "sourceReference": "requirements/changelog.json#CHG-007; docs/archive/asce-mcr-template-check.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.selection-policy",
+      "value": {
+        "version": 2,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [
+          {
+            "key": "rider.asce.r37",
+            "applicants": [
+              "member",
+              "spouse"
+            ],
+            "included": false,
+            "minimumBase": 100000,
+            "minimumBaseByApplicant": {
+              "spouse": 50000
+            },
+            "maximumAge": 64,
+            "requires": [],
+            "incompatible": [],
+            "amount": {
+              "kind": "rule",
+              "key": "ownership.{{site}}.li-term.rider.{{site}}.r37.all.choices",
+              "default": 50000
+            },
+            "excludedJurisdictions": [
+              "US-CT",
+              "US-ID",
+              "US-LA",
+              "US-MA",
+              "US-MN",
+              "US-MT",
+              "US-NC",
+              "US-OH",
+              "US-SD",
+              "US-UT",
+              "US-WA"
+            ],
+            "minimumAge": 17,
+            "amountByApplicant": {
+              "spouse": {
+                "kind": "rule",
+                "key": "ownership.{{site}}.li-term.rider.{{site}}.r37.spouse.choices",
+                "default": 25000
+              }
+            },
+            "amountCap": {
+              "baseFraction": 1
+            },
+            "baseAmountSource": "requested-and-verified-existing"
+          }
+        ],
+        "childSchedule": null,
+        "skipPaymentForExisting": true,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": true,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ],
+        "amountSource": "rider-amount-rules"
+      }
+    },
+    {
+      "id": "{{site}}.li-term.journey-policy",
+      "key": "{{site}}.li-term.journey-policy",
+      "displayId": 178773073233068,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md; requirements/changelog.json#CHG-007",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.journey-policy",
+      "value": {
+        "healthPageByUnderwriting": {
+          "QD": "health-qd",
+          "FUW": "health-qd"
+        },
+        "underwritingByApplicant": {
+          "child": "NA"
+        },
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "QD",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": "bank-account",
+          "defaultFrequency": "monthly",
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": false,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly",
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "monthly",
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "asce.li-term.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "asce.li-term.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "asce.li-term.spouse.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "asce.li-term.spouse.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "asce.li-term.child.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "asce.li-term.child.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-10500-1",
+                "rating": "G-10500-1",
+                "issue": "G-10500-1",
+                "xml": "G-10500-1",
+                "pdf": "G-10500-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.asce.r37": "R37"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-10500-1",
+                "rating": "G-10500-1",
+                "issue": "G-10500-1",
+                "xml": "G-10500-1",
+                "pdf": "G-10500-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.asce.r37": "R37"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-10500-1",
+                "rating": "G-10500-1",
+                "issue": "G-10500-1",
+                "xml": "G-10500-1",
+                "pdf": "G-10500-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.asce.r37": "R37"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-10500-1",
+                "rating": "G-10500-1",
+                "issue": "G-10500-1",
+                "xml": "G-10500-1",
+                "pdf": "G-10500-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.asce.r37": "R37"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "child",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-10500-1",
+                "rating": "G-10500-1",
+                "issue": "G-10500-1",
+                "xml": "G-10500-1",
+                "pdf": "G-10500-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.asce.r37": "R37"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "child",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-10500-1",
+                "rating": "G-10500-1",
+                "issue": "G-10500-1",
+                "xml": "G-10500-1",
+                "pdf": "G-10500-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.asce.r37": "R37"
+            }
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-term.journey-residency",
+      "key": "{{site}}.li-term.journey-residency",
+      "displayId": 7035650815666,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.journey-residency",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": true,
+        "revisit": [
+          "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+          "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-term.rate-modifier-policy",
+      "key": "{{site}}.li-term.rate-modifier-policy",
+      "displayId": 149944353707100,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.rate-modifier-policy",
+      "value": {
+        "version": 1,
+        "rules": [],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-term.rate-input-policy",
+      "key": "{{site}}.li-term.rate-input-policy",
+      "displayId": 179230679236743,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.rate-input-policy",
+      "value": {
+        "version": 1,
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO167",
+            "Main!AP167",
+            "Main!AR167"
+          ],
+          "sourceText": "1 Risk Class\nUnismoke\nage and amount",
+          "classes": [
+            "Single class"
+          ],
+          "selection": "single"
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "required",
+          "jurisdiction": "provisional",
+          "gender": "provisional",
+          "tobacco": "ignored",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO167",
+          "Main!AP167",
+          "Main!AR167"
+        ],
+        "authority": "provisional"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.li-term.rider-set",
+      "key": "ownership.{{site}}.li-term.rider-set",
+      "displayId": 42210657988915,
+      "providedBy": null,
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.li-term.rider-set",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.di-short-term.member.benefit",
+      "key": "{{site}}.di-short-term.member.benefit",
+      "sourceReference": "Main!H211",
+      "productKey": "di-short-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.di-short-term.member.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 14
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.di-short-term.member.benefit",
+      "key": "{{site}}.di-short-term.member.benefit",
+      "sourceReference": "Main!H211",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": 200,
+      "maximum": 500,
+      "increment": 100,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.di-short-term.member.benefit.band",
+      "key": "{{site}}.di-short-term.member.benefit.band",
+      "sourceReference": "Main!H211",
+      "amountPatternKey": "{{site}}.di-short-term.member.benefit",
+      "minimum": 200,
+      "maximum": 500,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

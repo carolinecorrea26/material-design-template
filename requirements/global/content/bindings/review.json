@@ -1,0 +1,39 @@
+{
+  "bindings": [
+    {
+      "position": 121,
+      "key": "review.read-and-sign-title",
+      "target": "review.readAndSignTitle"
+    },
+    {
+      "position": 122,
+      "key": "review.read-and-sign-content",
+      "target": "review.readAndSignContent"
+    },
+    {
+      "position": 123,
+      "key": "review.electronic-consent-title",
+      "target": "review.electronicConsentTitle"
+    },
+    {
+      "position": 124,
+      "key": "review.electronic-consent-content",
+      "target": "review.electronicConsentContent"
+    },
+    {
+      "position": 387,
+      "key": "review.important-notice.standard",
+      "target": "review.importantNotices.standard"
+    },
+    {
+      "position": 388,
+      "key": "review.important-notice.new-mexico",
+      "target": "review.importantNotices.new-mexico"
+    },
+    {
+      "position": 389,
+      "key": "review.important-notice.virginia",
+      "target": "review.importantNotices.virginia"
+    }
+  ]
+}

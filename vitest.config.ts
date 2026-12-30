@@ -32,6 +32,7 @@ export default defineConfig({
       'src/pages/admin/library/libraryRequirements.test.ts',
       'src/pages/admin/TemplateEditorChat.test.tsx',
       'src/pages/admin/TemplateEditorWorkspace.test.tsx',
+      'src/app/ApplicationEntry.integration.test.tsx',
       'src/app/RoutePage.navigation.test.tsx',
       'src/app/singlePageFlow.test.tsx',
       'src/pages/Coverage.scenarios.test.tsx',

@@ -1,0 +1,288 @@
+{
+  "fields": [
+    {
+      "id": "hours-worked-per-week",
+      "name": "Hours worked per week",
+      "type": "number",
+      "label": "# Hours You Work/Week",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "inputMode": "numeric"
+    },
+    {
+      "id": "average-monthly-income",
+      "name": "Average monthly income",
+      "type": "text",
+      "label": "Average Monthly Income",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "format": "currency",
+      "inputMode": "numeric"
+    },
+    {
+      "id": "self-employed-under-one-year",
+      "name": "Self-employed less than 1 year",
+      "type": "radio",
+      "label": "Have you been self-employed for less than 1 year?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "actively-at-work",
+      "name": "Actively at work",
+      "type": "radio",
+      "label": "Are you actively at work performing the normal duties of your occupation?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "monthly-business-expenses",
+      "name": "Monthly business expenses",
+      "type": "text",
+      "label": "Monthly Business Expenses",
+      "required": true,
+      "format": "currency",
+      "inputMode": "numeric"
+    },
+    {
+      "id": "business-expense-responsibility",
+      "name": "Business expense responsibility",
+      "type": "text",
+      "label": "% You Are Responsible For",
+      "required": true,
+      "format": "percent",
+      "inputMode": "numeric",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "average-employees-6-months",
+      "name": "Average employees, past 6 months",
+      "type": "number",
+      "label": "What was your average number of employees in the past 6 months?",
+      "required": true,
+      "inputMode": "numeric"
+    },
+    {
+      "id": "coverage-amount",
+      "name": "Coverage amount",
+      "people": [
+        "self",
+        "spouse",
+        "child"
+      ],
+      "configurations": {
+        "range": {
+          "default": true,
+          "type": "dropdown",
+          "label": "Benefit amount",
+          "options": "product-range"
+        },
+        "set": {
+          "type": "dropdown",
+          "label": "Benefit amount",
+          "options": "product-set"
+        },
+        "fixed": {
+          "type": "dropdown",
+          "label": "Benefit amount",
+          "options": "product-fixed"
+        }
+      }
+    },
+    {
+      "id": "add-coverage",
+      "name": "Add coverage",
+      "type": "checkbox",
+      "label": "Add coverage",
+      "people": [
+        "self",
+        "spouse",
+        "child"
+      ]
+    },
+    {
+      "id": "waiting-period",
+      "name": "Waiting period",
+      "type": "dropdown",
+      "label": "Waiting Period",
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "helperText": "The number of consecutive days you must be totally disabled by a covered illness or injury and not gainfully employed in any occupation before benefits commence. Coverage with a longer waiting period is less expensive.",
+      "options": "product-defined"
+    },
+    {
+      "id": "benefit-option",
+      "name": "Benefit option",
+      "type": "dropdown",
+      "label": "Benefit Option",
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": "product-defined"
+    },
+    {
+      "id": "rider",
+      "name": "Rider",
+      "type": "checkbox",
+      "label": "product-defined",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "rider-amount",
+      "name": "Rider amount",
+      "type": "dropdown",
+      "label": "Rider Benefit Amount",
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": "product-defined"
+    },
+    {
+      "id": "existing-step-rated-monthly-benefit",
+      "name": "Existing step-rated monthly benefit",
+      "type": "number",
+      "label": "Existing step-rated monthly benefit (enter 0 if none)",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "minimum": 0,
+      "inputMode": "numeric"
+    },
+    {
+      "id": "existing-level-rated-monthly-benefit",
+      "name": "Existing level-rated monthly benefit",
+      "type": "number",
+      "label": "Existing level-rated monthly benefit (enter 0 if none)",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "minimum": 0,
+      "inputMode": "numeric"
+    },
+    {
+      "id": "existing-disability-monthly-benefit",
+      "name": "Existing monthly Disability Income benefit",
+      "type": "text",
+      "label": "Existing monthly Disability Income benefit",
+      "format": "currency",
+      "inputMode": "numeric",
+      "helperText": "Enter the monthly benefit you already have if you want it to count toward this requirement.",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "disability-membership-class",
+      "name": "Disability membership classification",
+      "label": "Select your membership classification and rank or pay grade, if applicable",
+      "type": "dropdown",
+      "options": [
+        {
+          "value": "non-uniformed",
+          "label": "Non-Uniformed Services Chapter"
+        },
+        {
+          "value": "resident",
+          "label": "Non-Uniformed Services Chapter, resident member"
+        },
+        {
+          "value": "uniformed-resident",
+          "label": "Uniformed Services Chapter, resident"
+        },
+        {
+          "value": "uniformed-grade-o3",
+          "label": "Uniformed Services Chapter, active grade O-3"
+        },
+        {
+          "value": "uniformed-grade-o4",
+          "label": "Uniformed Services Chapter, active grade O-4 or above"
+        },
+        {
+          "value": "uniformed-grade-o4-morb",
+          "label": "Uniformed Services Chapter, active grade O-4 or above with MORB"
+        }
+      ],
+      "required": true,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "disability-hazardous-duty-pay",
+      "name": "Hazardous duty pay",
+      "label": "Are you receiving hazardous duty pay?",
+      "type": "radio",
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes"
+        },
+        {
+          "label": "No",
+          "value": "no"
+        }
+      ],
+      "required": true,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "disability-hazardous-duty-details",
+      "name": "Hazardous duty pay details",
+      "label": "Please explain your hazardous duty pay",
+      "type": "text",
+      "maxLength": 250,
+      "required": true,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "other-monthly-disability-benefits",
+      "name": "Existing disability monthly benefit",
+      "label": "Existing monthly disability benefit (enter 0 if none)",
+      "type": "number",
+      "inputMode": "numeric",
+      "required": false,
+      "people": [
+        "self"
+      ]
+    }
+  ]
+}

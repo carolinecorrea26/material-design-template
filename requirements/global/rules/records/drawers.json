@@ -1,0 +1,182 @@
+{
+  "rules": [
+    {
+      "id": "rule-drawers-help-and-reference-drawers",
+      "key": "rule-drawers-help-and-reference-drawers",
+      "definition": {
+        "area": "Drawers",
+        "rule": "Help and reference drawers",
+        "behavior": "AppDrawer slides in from the right on desktop (420–480px wide) or up from the bottom on mobile (75vh). AppDrawer serves the QuickDecision℠ explainer, the Coverage Portfolio (TPA-verified users on Coverage), and the application menu sub-drawers (coverage options, needs calculator, QD explainer). Contextual help opens in the application help chat. Drawers are read-only and do not block page submission.",
+        "ref": "src/components/layout/AppDrawer.tsx; src/components/coverage/CoveragePortfolioDrawer.tsx; src/components/layout/AppMenu.tsx",
+        "id": "rule-drawers-help-and-reference-drawers",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "drawers",
+            "drawers"
+          ],
+          "familyKey": "rules.drawers.drawers",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Component behavior"
+        ],
+        "sequence": 8068,
+        "dependsOn": [],
+        "documentedIn": "components"
+      },
+      "position": 68,
+      "displayId": 193643743002970,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-drawers-help-and-reference-drawers"
+    },
+    {
+      "id": "rule-drawers-swipeable-drawer-variant",
+      "key": "rule-drawers-swipeable-drawer-variant",
+      "definition": {
+        "area": "Drawers",
+        "rule": "Swipeable drawer variant",
+        "behavior": "The swipeable prop enables SwipeableDrawer on mobile for user-initiated drawers (e.g. the Coverage cart drawer). Non-swipeable drawers use a standard Drawer.",
+        "ref": "src/components/layout/AppDrawer.tsx",
+        "id": "rule-drawers-swipeable-drawer-variant",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "drawers",
+            "drawers"
+          ],
+          "familyKey": "rules.drawers.drawers",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Component behavior"
+        ],
+        "sequence": 8069,
+        "dependsOn": [],
+        "documentedIn": "components"
+      },
+      "position": 69,
+      "displayId": 183870341280062,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-drawers-swipeable-drawer-variant"
+    },
+    {
+      "id": "rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers",
+      "key": "rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers",
+      "definition": {
+        "area": "Drawers",
+        "rule": "Panel page/drawer variant with nested sub-drawers",
+        "behavior": "HowApplyingWorksPanel and CoverageOptionsPanel accept a variant: 'page' | 'drawer' prop rendering the same content as a full page section or a compact drawer layout. In 'drawer' variant, HowApplyingWorksPanel opens nested views in the shared AppDrawer (Application Review / QuickDecision℠) with Back navigation; in 'page' variant those links call parent-supplied handlers instead.",
+        "ref": "src/components/home/HowApplyingWorksPanel.tsx; src/components/coverage/CoverageOptionsPanel.tsx",
+        "id": "rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "drawers",
+            "drawers"
+          ],
+          "familyKey": "rules.drawers.drawers",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Component behavior"
+        ],
+        "sequence": 8085,
+        "dependsOn": [],
+        "documentedIn": "components"
+      },
+      "position": 85,
+      "displayId": 265920195353971,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers"
+    }
+  ],
+  "ruleAssignments": [
+    {
+      "id": "rule-drawers-help-and-reference-drawers.global:*",
+      "key": "rule-drawers-help-and-reference-drawers.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-drawers-help-and-reference-drawers",
+      "position": 68,
+      "displayId": 130660873514942,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-drawers-help-and-reference-drawers.global:*"
+    },
+    {
+      "id": "rule-drawers-swipeable-drawer-variant.global:*",
+      "key": "rule-drawers-swipeable-drawer-variant.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-drawers-swipeable-drawer-variant",
+      "position": 69,
+      "displayId": 132200272537278,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-drawers-swipeable-drawer-variant.global:*"
+    },
+    {
+      "id": "rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers.global:*",
+      "key": "rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers",
+      "position": 85,
+      "displayId": 91115924749287,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers.global:*"
+    }
+  ],
+  "ruleActions": [
+    {
+      "id": "rule-drawers-help-and-reference-drawers.behavior",
+      "key": "rule-drawers-help-and-reference-drawers.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-drawers-help-and-reference-drawers",
+      "displayId": 85107659810956,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-drawers-help-and-reference-drawers.behavior"
+    },
+    {
+      "id": "rule-drawers-swipeable-drawer-variant.behavior",
+      "key": "rule-drawers-swipeable-drawer-variant.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-drawers-swipeable-drawer-variant",
+      "displayId": 48643429220972,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-drawers-swipeable-drawer-variant.behavior"
+    },
+    {
+      "id": "rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers.behavior",
+      "key": "rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers",
+      "displayId": 178625338691375,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-drawers-panel-page-drawer-variant-with-nested-sub-drawers.behavior"
+    }
+  ]
+}

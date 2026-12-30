@@ -1,0 +1,250 @@
+{
+  "components": [
+    {
+      "position": 45,
+      "name": "DetailsTable",
+      "description": "Labeled values with a follow-up action: applicant email, send time and purge date, or the edit request details.",
+      "displayName": "Details table",
+      "registration": {
+        "source": "src/components/layout/DetailsTable.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content and data display",
+        "storyId": "application-patterns-detailstable--confirmation-details"
+      },
+      "contains": []
+    },
+    {
+      "position": 47,
+      "name": "HowApplyingWorksPanel",
+      "description": "Existing application steps and informational drawers on Home.",
+      "displayName": "How applying works panel",
+      "registration": {
+        "source": "src/components/home/HowApplyingWorksPanel.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Home / Sections / How applying works",
+        "storyId": "coverage-commerce-howapplyingworkspanel--page-variant"
+      },
+      "contains": [
+        "ApplicationPreview",
+        "ApplicationReviewDrawerContent",
+        "QuickDecisionExplainer"
+      ]
+    },
+    {
+      "position": 51,
+      "name": "Button",
+      "description": "An explicit page or section action.",
+      "displayName": "Button",
+      "registration": {
+        "source": "@mui/material/Button",
+        "role": "shared-piece",
+        "section": "Components / Actions",
+        "storyId": "forms-button--variants",
+        "packageImport": {
+          "module": "@mui/material",
+          "symbol": "Button"
+        }
+      },
+      "contains": []
+    },
+    {
+      "position": 52,
+      "name": "ConfirmationDialog",
+      "description": "A decision dialog with confirm and cancel actions.",
+      "displayName": "Confirmation dialog",
+      "registration": {
+        "source": "src/components/layout/ConfirmationDialog.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs",
+        "storyId": "overlays-confirmationdialog--dependent-only-coverage"
+      },
+      "contains": [
+        "AppModal"
+      ]
+    },
+    {
+      "position": 58,
+      "name": "ApplicationDocumentPreview",
+      "description": "Displays application data grouped into readable document sections.",
+      "displayName": "Application document preview",
+      "registration": {
+        "source": "src/components/content/ApplicationDocumentPreview.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content and data display",
+        "storyId": "content-applicationdocumentpreview--default"
+      },
+      "contains": []
+    },
+    {
+      "position": 59,
+      "name": "PageHelpChips",
+      "description": "Opens contextual help and reference content from labeled chips or filled chat topic buttons.",
+      "displayName": "Page help chips",
+      "registration": {
+        "source": "src/components/content/PageHelpChips.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content and data display / Help and support",
+        "storyId": "content-helpchips--default"
+      },
+      "contains": [
+        "Button"
+      ],
+      "parts": [
+        {
+          "name": "HelpChip",
+          "kind": "native-element",
+          "sourceSymbol": "Chip",
+          "description": "Repeated native MUI chip bound to an explicit help item and the shared selection callback."
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "name": "LegalDocList",
+      "description": "Lists application documents and legal disclosures with links.",
+      "displayName": "Legal doc list",
+      "registration": {
+        "source": "src/components/content/LegalDocList.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content and data display",
+        "storyId": "content-legaldoclist--terms-of-use"
+      },
+      "contains": []
+    },
+    {
+      "position": 90,
+      "name": "AppDrawer",
+      "description": "Shows a bottom sheet on smaller screens and a side drawer on larger screens. The application menu uses the full-height right-side presentation on smaller screens. A shared header provides Back and Close actions.",
+      "displayName": "Drawer",
+      "registration": {
+        "source": "src/components/layout/AppDrawer.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Dialogs and drawers / Containers",
+        "storyId": "overlays-appdrawer--default"
+      },
+      "contains": [
+        "PageTitle"
+      ]
+    },
+    {
+      "position": 91,
+      "name": "AppModal",
+      "description": "Displays a focused dialog with primary and secondary actions.",
+      "displayName": "Modal",
+      "registration": {
+        "source": "src/components/layout/AppModal.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Dialogs and drawers / Containers",
+        "storyId": "overlays-appmodal--default"
+      },
+      "contains": [
+        "Button"
+      ],
+      "parts": [
+        {
+          "name": "Staged header",
+          "kind": "slot",
+          "sourceSymbol": "headerContent",
+          "description": "Optional stepper or context between the title and scrolling content."
+        },
+        {
+          "name": "Dialog content",
+          "kind": "slot",
+          "sourceSymbol": "children",
+          "description": "Supplied content; shell options control compact/mobile sizing, dividers and dismissal without owning the workflow."
+        },
+        {
+          "name": "Footer actions",
+          "kind": "slot",
+          "sourceSymbol": "footerActions",
+          "description": "Supplied actions or configured action buttons with optional autofocus."
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "name": "CookieDialog",
+      "description": "Displays a dismissible cookie notice fixed to the bottom of the viewport.",
+      "displayName": "Cookie notice",
+      "registration": {
+        "source": "src/components/layout/CookieDialog.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Banners",
+        "storyId": "overlays-cookiedialog--default"
+      },
+      "contains": [
+        "Link"
+      ]
+    },
+    {
+      "position": 93,
+      "name": "SendApplicationDialog",
+      "description": "Lets advisors send an application or request an edit from an applicant.",
+      "displayName": "Send application dialog",
+      "registration": {
+        "source": "src/components/layout/SendApplicationDialog.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs",
+        "storyId": "overlays-sendapplicationdialog--default",
+        "examples": [
+          {
+            "key": "to-advisor",
+            "label": "Request edits from advisor",
+            "storyId": "overlays-sendapplicationdialog--to-advisor"
+          }
+        ]
+      },
+      "contains": [
+        "AppModal",
+        "PageAlert"
+      ]
+    },
+    {
+      "position": 97,
+      "name": "SiteSupport",
+      "description": "Shared Questions support content in a standard MUI info alert on every page, with matching email-compatible info styling. Effective Site contacts and global technical support use the same content source.",
+      "displayName": "Site support",
+      "registration": {
+        "source": "src/components/layout/SiteSupport.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content and data display / Help and support",
+        "storyId": "pages-shared-site-support--current-site"
+      },
+      "contains": [
+        "Link"
+      ]
+    },
+    {
+      "position": 100,
+      "name": "ApplicationReviewDrawerContent",
+      "description": "Application Review Drawer Content component used by the portal.",
+      "displayName": "Application review drawer content",
+      "registration": {
+        "source": "src/components/content/ApplicationReviewDrawerContent.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Home / Sections",
+        "storyId": "pages-home-how-applying-works--default"
+      },
+      "contains": [
+        "QuickDecisionExplainer"
+      ]
+    },
+    {
+      "position": 108,
+      "name": "Link",
+      "description": "Link component used by the portal.",
+      "displayName": "Link",
+      "registration": {
+        "source": "@mui/material/Link",
+        "role": "shared-piece",
+        "section": "Components / Actions",
+        "storyId": "components-actions-links--standard",
+        "packageImport": {
+          "module": "@mui/material",
+          "symbol": "Link"
+        }
+      },
+      "contains": []
+    }
+  ]
+}

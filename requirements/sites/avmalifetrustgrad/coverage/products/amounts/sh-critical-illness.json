@@ -1,0 +1,75 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.sh-critical-illness.member.benefit",
+      "key": "{{site}}.sh-critical-illness.member.benefit",
+      "sourceReference": "Main!H212",
+      "productKey": "sh-critical-illness",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-critical-illness.member.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 15
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.spouse.benefit",
+      "key": "{{site}}.sh-critical-illness.spouse.benefit",
+      "sourceReference": "Main!I212",
+      "productKey": "sh-critical-illness",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-critical-illness.spouse.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 16
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.sh-critical-illness.member.benefit",
+      "key": "{{site}}.sh-critical-illness.member.benefit",
+      "sourceReference": "Main!H212",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": 10000,
+      "maximum": 100000,
+      "increment": 5000,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.spouse.benefit",
+      "key": "{{site}}.sh-critical-illness.spouse.benefit",
+      "sourceReference": "Main!I212",
+      "patternKey": "coverage-amount-options",
+      "amountType": "fixed",
+      "minimum": 5000,
+      "maximum": 5000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.sh-critical-illness.member.benefit.band",
+      "key": "{{site}}.sh-critical-illness.member.benefit.band",
+      "sourceReference": "Main!H212",
+      "amountPatternKey": "{{site}}.sh-critical-illness.member.benefit",
+      "minimum": 10000,
+      "maximum": 100000,
+      "increment": 5000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "csea",
+  "hostingAssociationId": "csea",
+  "key": "csea",
+  "name": "CSEA Site",
+  "displayName": "CSEA Site",
+  "status": "active",
+  "environment": "demo",
+  "templateType": "single",
+  "legacyClientId": "csea",
+  "deletedAt": null,
+  "sourceReference": "prototype:sites/csea",
+  "createdAt": "2026-09-01T12:00:00.000Z",
+  "updatedAt": "2026-09-01T12:00:00.000Z"
+}

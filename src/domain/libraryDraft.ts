@@ -16,7 +16,7 @@ import { globalOnlyContentKeys } from './requirementCatalog.mjs';
 import type { Json } from "../persistence/types";
 import { validateSnapshotData } from "../persistence/snapshot";
 import { libraryMetadata } from "./provenance";
-import globalPages from '../../requirements/parked/pages.json';
+import globalPages from '../../requirements/global/pages/defaults.json';
 
 /** Declared permissions, shared by the editor and its mutation boundary. */
 export function sitePageRequirementOptions(key: string): string[] {

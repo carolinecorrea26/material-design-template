@@ -34,14 +34,14 @@ has its own integration checks.
 
 ## Fresh-start source and gap closure
 
-- `requirements/parked/home.json` owns the global page, content slots and tool
+- `requirements/global/pages/definitions/home.json` owns the global page, content slots and tool
   surfaces. Global content, field definitions and configuration defaults compile
   through the same projection for Library, prototype and Storybook. Effective-Site
   files supply assignments and overrides; other real Sites remain out of scope.
 - Home applicability now includes `applying-steps-presentation`, `form-template`
   and `field-definition-checks` for Get an instant quote, alongside the existing
   required/date checks. This records existing behavior, not a second validator.
-- `global/content/help.json` owns QuickDecision availability and Show more/less.
+- `global/content/wording/help.json` owns QuickDecision availability and Show more/less.
   Content bindings expose them in the Library and resolved content; the shared
   information panel reads that content, including in standalone examples.
 - `quoteEligibilityPresentation` accepts an installed or detached compiled Library.
@@ -64,7 +64,7 @@ has its own integration checks.
   stale saved values are ignored; ASCE remains without an enabled notice.
 - Hero images have an explicit source/alternative-text slot. The missing inferred
   ASCE `hero.png` path is replaced by the inherited shared `/hero.svg` asset.
-  `global/content/insurer.json` owns the insurer logo, identical Home/footer name,
+  `global/content/wording/insurer.json` owns the insurer logo, identical Home/footer name,
   ratings and dated footnote once. Existing wording and ratings were preserved.
 - Template and optional single-page artwork settings have global defaults and Site
   assignments. Template values also project into `Site.templateType`; they no longer
@@ -75,7 +75,7 @@ has its own integration checks.
   assigned QuickDecision product. Empty and non-QD offerings suppress that panel.
 - Additional checks exposed old Library tests editing generated records and loading
   dormant clients. Active tests now use the deployment bundle; dormant-client cases
-  stay parked. The theme reference also uses the real canonical assistance field.
+  stay outside the example. The theme reference also uses the real canonical assistance field.
 
 ## Verification and boundary
 
@@ -89,7 +89,7 @@ remaining source/build checks.
 
 Verified 2026-11-12: 40 fresh-start and 78 focused regression tests passed, plus the
 checker regression for section order, tool placement and missing assets. Four
-dormant-client cases remain parked. The source suite yields between synchronous
+dormant-client cases remain historical. The source suite yields between synchronous
 cases so test-report IPC completes without changing assertions or time limits.
 Requirements, catalog/component/handoff drift, TypeScript and targeted ESLint checks
 passed. Prototype and Storybook production builds passed; both artifacts contain
@@ -104,7 +104,7 @@ values or wording are newly approved merely by this source reconciliation.
 
 December 14, 2026 update. The hero tagline is global-only. The current Home page has 11 Site content slots.
 
-User decisions November 14, 2026. Content definitions/defaults stay global. A client supplies effective-Site overrides only for the declared slots in `requirements/parked/home.json#contentSlots`. ASCE currently inherits all Home defaults; no ASCE Home file or duplicate copy is needed. Library Configurations derives its Home content rows from this allowlist, and the prototype/Storybook use the same compiled content bindings.
+User decisions November 14, 2026. Content definitions/defaults stay global. A client supplies effective-Site overrides only for the declared slots in `requirements/global/pages/definitions/home.json#contentSlots`. ASCE currently inherits all Home defaults; no ASCE Home file or duplicate copy is needed. Library Configurations derives its Home content rows from this allowlist, and the prototype/Storybook use the same compiled content bindings.
 
 | Home copy or asset | Client configurable | Source keys / boundary |
 | --- | --- | --- |
@@ -118,12 +118,12 @@ User decisions November 14, 2026. Content definitions/defaults stay global. A cl
 | Three applying-step titles/descriptions | No | `home.applying-steps` remains global, along with its three-step structure and behavior |
 | Start my application, Continue application, Get an instant quote | No | `home.hero.cta-label`, `home.hero.secondary-cta-label`, `home.quote-section.action` remain global |
 | Other Home-owned wording | No | All remaining Home content keys retain global defaults without Site content slots, including quote helper/loading/validation text, availability labels, notice action labels and legacy URL-preview wording |
-| Product/category names and descriptions | Through the shared product presentation contract | `parked/sites/<site>/products.json` overrides global product/category definitions; the same values appear in Home, Coverage and other shared listings |
-| Quote-field labels/options | Through the shared field contract | Supported Site field overrides under `parked/sites/<site>/fields.json`; no Home-only field copy model. Field helper and validation wording retains its global owner |
-| QuickDecision/review help and insurer credentials | Global shared content | `global/content/help.json`, `global/content/insurer.json` and Home credential copy retain their shared owners |
+| Product/category names and descriptions | Through the shared product presentation contract | `sites/<site>/coverage/products.json` overrides global product/category definitions; the same values appear in Home, Coverage and other shared listings |
+| Quote-field labels/options | Through the shared field contract | Supported Site field overrides under `sites/<site>/fields/overrides.json`; no Home-only field copy model. Field helper and validation wording retains its global owner |
+| QuickDecision/review help and insurer credentials | Global shared content | `global/content/wording/help.json`, `global/content/wording/insurer.json` and Home credential copy retain their shared owners |
 | Association identity, logo and contact copy | Through shared branding/support configuration | Effective branding/support resolution; these are not duplicate Home text slots |
 
-There are **12** permitted Home content/asset slots (five existing, seven added). Effective-Site assignments use `parked/sites/<site>/pages/home.json` → `content` → the exact source key. Omission inherits the global value. Strings must remain strings; structured values must retain their declared shape. Hero images need an allowed source and nonempty alternative text; enabled entry notices require title/text. Unsupported keys, including the protected process/action keys, are rejected by the compiler. A copy override does not enable a section or tool, change navigation, alter quote eligibility or change assigned products. The seven new slots reuse the current components and bindings.
+There are **12** permitted Home content/asset slots (five existing, seven added). Effective-Site assignments use `sites/<site>/pages/home.json` → `content` → the exact source key. Omission inherits the global value. Strings must remain strings; structured values must retain their declared shape. Hero images need an allowed source and nonempty alternative text; enabled entry notices require title/text. Unsupported keys, including the protected process/action keys, are rejected by the compiler. A copy override does not enable a section or tool, change navigation, alter quote eligibility or change assigned products. The seven new slots reuse the current components and bindings.
 
 Home’s non-copy configuration is unchanged: quote/image variant; static/animated applying steps; entry-notice enablement; existing form-template/artwork settings; effective residency options; and shared product/category presentation and ordering. These retain their existing definitions, defaults and recorded statuses. Rate availability and product assignment determine whether quoting can appear; URL preview parameters retain their separate global contract.
 
@@ -134,7 +134,7 @@ CHG-076 verification: all 67 fresh-start checks and four actual Home Storybook c
 
 ## Global mockup copy and interactions (CHG-086/088)
 
-November 15, 2026. The supplied mockup is the global Home wording default in `global/content/home.json`: hero, quote card/action, three applying steps, coverage introduction and underwriter description. Client-name/acronym placeholders render effective branding, including ASCE, without Site-owned copies. The twelve previously approved Site content slots remain unchanged; new action prompts and step wording remain global.
+November 15, 2026. The supplied mockup is the global Home wording default in `global/content/wording/home.json`: hero, quote card/action, three applying steps, coverage introduction and underwriter description. Client-name/acronym placeholders render effective branding, including ASCE, without Site-owned copies. The twelve previously approved Site content slots remain unchanged; new action prompts and step wording remain global.
 
 HomeHero and the quote-first composition use one primary action plus a paragraph/link below. Default entry starts a new application; Continue opens Resume; welcome-back reverses the primary/secondary destinations while preserving the established reset and notice-gating rules. Shared MUI Link carries the global weight-600/no-underline presentation.
 

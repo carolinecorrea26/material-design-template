@@ -1,0 +1,321 @@
+{
+  "components": [
+    {
+      "position": 40,
+      "name": "HealthQuestionList",
+      "description": "Questions one at a time, answered separately for member and spouse, with Yes/No answers and follow-up details.",
+      "displayName": "Health questionnaire",
+      "registration": {
+        "source": "src/components/forms/HealthQuestionList.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Health / Sections / Question and follow-up layouts",
+        "storyId": "forms-health-question-list--member-and-spouse"
+      },
+      "contains": [
+        "ApplicantSectionDivider",
+        "SectionDivider"
+      ],
+      "parts": [
+        {
+          "name": "Questions and applicant answers",
+          "kind": "slot",
+          "sourceSymbol": "entries",
+          "description": "Caller supplies question identities, order, applicant and content. Groups corresponding questions without merging answer bindings."
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "name": "DynamicList",
+      "description": "Repeating entries (children, beneficiaries, companies): add or edit in a dialog, remove with confirmation, up to a maximum.",
+      "displayName": "Repeated records",
+      "registration": {
+        "source": "src/components/forms/DynamicList.tsx",
+        "role": "shared-piece",
+        "section": "Components / Forms / Repeated records",
+        "storyId": "forms-dynamiclist--empty"
+      },
+      "contains": [
+        "AppModal",
+        "Button",
+        "DynamicListItem",
+        "FieldGrid",
+        "FieldRenderer"
+      ]
+    },
+    {
+      "position": 65,
+      "name": "EligibilityFields",
+      "description": "Collects date of birth, ZIP, state and gender on Eligibility and in quotes. Shows inferred-state feedback, guidance and validation messages.",
+      "displayName": "Eligibility fields",
+      "registration": {
+        "source": "src/components/forms/EligibilityFields.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Eligibility / Sections",
+        "storyId": "coverage-commerce-eligibilityfields--default"
+      },
+      "contains": [
+        "ControlledFieldRenderer",
+        "FieldGrid",
+        "FieldRenderer"
+      ]
+    },
+    {
+      "position": 68,
+      "name": "PhysicianInformation",
+      "description": "Collects physician name, phone and facility details from supplied member or spouse fields.",
+      "displayName": "Physician information",
+      "registration": {
+        "source": "src/components/forms/PhysicianInformation.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Profile / Sections",
+        "storyId": "coverage-commerce-physicianinformation--default"
+      },
+      "contains": [
+        "AddressFields",
+        "FieldGrid",
+        "FieldRenderer",
+        "SectionDivider"
+      ]
+    },
+    {
+      "position": 77,
+      "name": "ConditionalGroup",
+      "description": "ConditionalGroup renders a left-bordered, indented container that visually groups follow-up questions which are conditional on a prior answer. This is a pure visual wrapper — the parent is responsible for deciding when to render it. It does not own show/hide logic.",
+      "displayName": "Conditional group",
+      "registration": {
+        "source": "src/components/forms/ConditionalGroup.tsx",
+        "role": "shared-piece",
+        "section": "Components / Forms",
+        "storyId": "forms-conditionalgroup--hidden-and-revealed"
+      },
+      "contains": []
+    },
+    {
+      "position": 78,
+      "name": "DynamicListItem",
+      "description": "Displays one repeated record with its edit and remove controls.",
+      "displayName": "Record row",
+      "registration": {
+        "source": "src/components/forms/DynamicListItem.tsx",
+        "role": "shared-piece",
+        "section": "Components / Forms / Repeated records",
+        "storyId": "forms-dynamiclistitem--default"
+      },
+      "contains": [
+        "Button"
+      ]
+    },
+    {
+      "position": 79,
+      "name": "FieldRenderer",
+      "description": "Renders a configured field with its input, validation and conditional behavior.",
+      "displayName": "Field",
+      "registration": {
+        "source": "src/components/forms/FieldRenderer.tsx",
+        "role": "shared-piece",
+        "section": "Components / Forms",
+        "storyId": "forms-fieldrenderer--playground"
+      },
+      "contains": [
+        "Link",
+        "PhoneField",
+        "RadioSelectionGroup",
+        "SelectionGroup"
+      ]
+    },
+    {
+      "position": 80,
+      "name": "RadioSelectionGroup",
+      "description": "Presentational radio rows used by FieldRenderer; application fields use the renderer.",
+      "displayName": "Radio selection group",
+      "registration": {
+        "source": "src/components/forms/RadioSelectionGroup.tsx",
+        "role": "shared-piece",
+        "section": "Components / Forms / Selection rows",
+        "storyId": "forms-radioselectiongroup--interactive"
+      },
+      "contains": [
+        "SelectionGroup"
+      ]
+    },
+    {
+      "position": 81,
+      "name": "SelectionGroup",
+      "description": "Provides a selectable row or card with shared selection styling and wrapping, medium-weight labels at the body-small size.",
+      "displayName": "Selection group",
+      "registration": {
+        "source": "src/components/forms/SelectionGroup.tsx",
+        "role": "shared-piece",
+        "section": "Components / Forms / Selection rows",
+        "storyId": "forms-selectiongroup--checkbox-row-unselected"
+      },
+      "contains": []
+    },
+    {
+      "position": 83,
+      "name": "ApplicantSectionDivider",
+      "description": "Labels a visible applicant group with a semibold 1.125rem section heading and an optional note. Nested headings advance a level only when the band is visible.",
+      "displayName": "Applicant section divider",
+      "registration": {
+        "source": "src/components/layout/ApplicantSectionDivider.tsx",
+        "role": "shared-piece",
+        "section": "Components / Layout / Headings and dividers",
+        "storyId": "layout-applicantsectiondivider--member-section"
+      },
+      "contains": []
+    },
+    {
+      "position": 86,
+      "name": "FieldGrid",
+      "description": "Fields stack by default. Address, name and other intentionally grouped fields can opt into responsive columns.",
+      "displayName": "Field layout",
+      "registration": {
+        "source": "src/components/layout/FieldGrid.tsx",
+        "role": "shared-piece",
+        "section": "Components / Forms / Field groups",
+        "storyId": "layout-fieldgrid--stacked-fields"
+      },
+      "contains": []
+    },
+    {
+      "position": 89,
+      "name": "SectionDivider",
+      "description": "Labels titled field groups with semibold 1rem headings in the primary text color between the existing divider lines. Titled and untitled groups share the rounded FieldGroup surface and white inputs.",
+      "displayName": "Section divider",
+      "registration": {
+        "source": "src/components/layout/SectionDivider.tsx",
+        "role": "shared-piece",
+        "section": "Components / Layout / Headings and dividers",
+        "storyId": "layout-sectiondivider--subsection-preset"
+      },
+      "contains": [],
+      "parts": [
+        {
+          "name": "FieldGroup",
+          "kind": "export",
+          "sourceSymbol": "FieldGroup",
+          "description": "Named shared field surface exported by SectionDivider; used directly for untitled groups. It is a part of this owner, not another canonical component."
+        }
+      ]
+    },
+    {
+      "position": 94,
+      "name": "ControlledFieldRenderer",
+      "description": "Adapts externally owned values to the same renderer used by application forms.",
+      "displayName": "Controlled field",
+      "registration": {
+        "source": "src/components/forms/ControlledFieldRenderer.tsx",
+        "role": "shared-piece",
+        "section": "Components / Forms / Individual fields",
+        "storyId": "forms-controlled-field-adapter--default"
+      },
+      "contains": [
+        "FieldRenderer"
+      ]
+    },
+    {
+      "position": 99,
+      "name": "AddressFields",
+      "description": "Actual answer IDs for address groups whose names do not share one prefix.",
+      "displayName": "Address fields",
+      "registration": {
+        "source": "src/components/forms/AddressFields.tsx",
+        "role": "shared-piece",
+        "section": "Components / Forms / Field groups",
+        "storyId": "forms-field-groups-address-fields--default"
+      },
+      "contains": [
+        "FieldGrid",
+        "FieldRenderer"
+      ]
+    },
+    {
+      "position": 101,
+      "name": "PhoneField",
+      "description": "Controlled number/type composition. Every value is bound explicitly by its caller.",
+      "displayName": "Phone field",
+      "registration": {
+        "source": "src/components/forms/PhoneField.tsx",
+        "role": "shared-piece",
+        "section": "Components / Forms / Field groups",
+        "storyId": "forms-phonefield--with-type"
+      },
+      "contains": []
+    },
+    {
+      "position": 104,
+      "name": "ReviewStatement",
+      "description": "Text and native blocks share the actual Consent boundary, so source notes retain their placement without HTML injection or duplicate consent copy.",
+      "displayName": "Review statement",
+      "registration": {
+        "source": "src/components/forms/ReviewStatement.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Review / Sections",
+        "storyId": "forms-review-statement--default"
+      },
+      "contains": []
+    },
+    {
+      "position": 105,
+      "name": "HealthQuestion",
+      "description": "One explicit answer with conditional direct fields or repeated details. Supports supplied mappings, summary content and source-specific record limits.",
+      "displayName": "Health question",
+      "registration": {
+        "source": "src/components/forms/HealthQuestion.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Health / Sections / Question and follow-up layouts",
+        "storyId": "forms-health-question--repeated-details"
+      },
+      "contains": [
+        "DynamicList",
+        "FieldGrid",
+        "FieldRenderer"
+      ],
+      "parts": [
+        {
+          "name": "Record summary",
+          "kind": "slot",
+          "sourceSymbol": "renderItem",
+          "description": "Supplied summary of mapped stored records. Default health pages share HealthDetailSummary; policy questionnaires retain their explicit field-label summaries."
+        },
+        {
+          "name": "Answer",
+          "kind": "slot",
+          "sourceSymbol": "question",
+          "description": "Explicit field definition rendered by FieldRenderer."
+        },
+        {
+          "name": "Follow-up details",
+          "kind": "slot",
+          "sourceSymbol": "fields",
+          "description": "Caller resolves visibility, mapping, summary and explicit record bounds. Direct fields or DynamicList records use independent collection bindings."
+        }
+      ]
+    },
+    {
+      "position": 106,
+      "name": "SharedPaymentControls",
+      "description": "Shared Payment Controls component used by the portal.",
+      "displayName": "Shared payment controls",
+      "registration": {
+        "source": "src/components/forms/SharedPaymentControls.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Payment / Sections",
+        "storyId": "forms-shared-payment-controls--shared-method-and-frequency"
+      },
+      "contains": [
+        "FieldGrid",
+        "FieldRenderer"
+      ],
+      "parts": [
+        {
+          "name": "Payment elections",
+          "kind": "slot",
+          "sourceSymbol": "methodField",
+          "description": "Explicit method/frequency definitions and resolved common-choice state. Updates canonical product bindings through the supplied setter."
+        }
+      ]
+    }
+  ]
+}

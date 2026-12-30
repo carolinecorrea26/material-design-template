@@ -1,0 +1,294 @@
+{
+  "fields": [
+    {
+      "id": "total-net-worth",
+      "name": "Total net worth",
+      "type": "text",
+      "label": "Total net worth (Assets minus liabilities)",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "defaultValue": "0"
+    },
+    {
+      "id": "total-annual-unearned-income",
+      "name": "Total annual unearned income",
+      "type": "text",
+      "label": "Total annual unearned income",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "defaultValue": "0"
+    },
+    {
+      "id": "is-self-employed",
+      "name": "Is self employed",
+      "type": "radio",
+      "label": "Are you self-employed?",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "is-sole-proprietor",
+      "name": "Is sole proprietor",
+      "type": "checkbox",
+      "label": "Sole proprietor",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "is-professional-corporation",
+      "name": "Is professional corporation",
+      "type": "checkbox",
+      "label": "Professional corporation",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "sole-proprietor-gross-income",
+      "name": "Sole proprietor gross income",
+      "type": "text",
+      "label": "Annual gross revenue",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "defaultValue": "0"
+    },
+    {
+      "id": "sole-proprietor-gross-earnings",
+      "name": "Sole proprietor gross earnings",
+      "type": "text",
+      "label": "Gross earnings before business expenses and taxes",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "defaultValue": "0"
+    },
+    {
+      "id": "sole-proprietor-business-expenses",
+      "name": "Sole proprietor business expenses",
+      "type": "text",
+      "label": "Business expenses",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "defaultValue": "0"
+    },
+    {
+      "id": "professional-corporation-annual-salary",
+      "name": "Professional corporation annual salary",
+      "type": "text",
+      "label": "Annual salary",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "defaultValue": "0"
+    },
+    {
+      "id": "professional-corporation-s-corp-distribution",
+      "name": "Professional corporation s corp distribution",
+      "type": "text",
+      "label": "S-Corp distribution",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "defaultValue": "0"
+    },
+    {
+      "id": "professional-corporation-dividends",
+      "name": "Professional corporation dividends",
+      "type": "text",
+      "label": "Dividends",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "defaultValue": "0"
+    },
+    {
+      "id": "professional-corporation-bonus",
+      "name": "Professional corporation bonus",
+      "type": "text",
+      "label": "Bonus amount",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "defaultValue": "0"
+    },
+    {
+      "id": "bonus-payment-frequency",
+      "name": "Bonus payment frequency",
+      "type": "radio",
+      "label": "Bonus payment frequency",
+      "options": {
+        "list": "pay-frequencies"
+      },
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "professional-corporation-commission",
+      "name": "Professional corporation commission",
+      "type": "text",
+      "label": "Commission amount",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "defaultValue": "0"
+    },
+    {
+      "id": "commission-payment-frequency",
+      "name": "Commission payment frequency",
+      "type": "radio",
+      "label": "Commission payment frequency",
+      "options": {
+        "list": "pay-frequencies"
+      },
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "professional-corporation-benefits-cost",
+      "name": "Professional corporation benefits cost",
+      "type": "text",
+      "label": "Employer-paid benefits cost",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "defaultValue": "0"
+    },
+    {
+      "id": "years-self-employed",
+      "name": "Years self employed",
+      "type": "number",
+      "label": "Years self-employed",
+      "allowDecimal": true,
+      "helperText": "You may enter a fraction of a year, for example 0.5 for six months.",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "work-from-home",
+      "name": "Work from home",
+      "type": "radio",
+      "label": "Do you work from home?",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "has-work-location-outside-home",
+      "name": "Has work location outside home",
+      "type": "radio",
+      "label": "Do you have a work location outside your home?",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "work-location-details",
+      "name": "Work location details",
+      "type": "text",
+      "label": "Please explain where you work outside your home",
+      "labelVariant": "standard",
+      "multiline": true,
+      "minRows": 4,
+      "required": true,
+      "people": [
+        "self"
+      ]
+    }
+  ]
+}

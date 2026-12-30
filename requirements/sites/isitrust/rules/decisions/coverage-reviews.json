@@ -1,0 +1,127 @@
+{
+  "coverageReviews": [
+    {
+      "key": "coverage-review.isitrust.di-ltd.work-hours",
+      "sourceReference": "Main!R279",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "isitrust.di-ltd.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.isitrust.di-ltd.work-hours",
+        "area": "Eligibility",
+        "siteKey": "isitrust",
+        "productKey": "di-ltd",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 20 hours per week",
+        "expectedBehavior": "Below 20 hours is ineligible; 20 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Reconciled the inherited 40 hour value to 20 in the owning eligibility constraint.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R279"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "isitrust.di-ltd.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 20
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    },
+    {
+      "key": "coverage-review.isitrust.oo-professional.work-hours",
+      "sourceReference": "Main!R280",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "isitrust.oo-professional.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.isitrust.oo-professional.work-hours",
+        "area": "Eligibility",
+        "siteKey": "isitrust",
+        "productKey": "oo-professional",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 20 hours per week",
+        "expectedBehavior": "Below 20 hours is ineligible; 20 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Reconciled the inherited 40 hour value to 20 in the owning eligibility constraint.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R280"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "isitrust.oo-professional.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 20
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    },
+    {
+      "key": "coverage-review.isitrust.di-short-term.work-hours",
+      "sourceReference": "Main!R281",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "isitrust.di-short-term.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.isitrust.di-short-term.work-hours",
+        "area": "Eligibility",
+        "siteKey": "isitrust",
+        "productKey": "di-short-term",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 20 hours per week",
+        "expectedBehavior": "Below 20 hours is ineligible; 20 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Reconciled the inherited 40 hour value to 20 in the owning eligibility constraint.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R281"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "isitrust.di-short-term.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 20
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    }
+  ]
+}

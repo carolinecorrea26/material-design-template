@@ -1,5 +1,5 @@
-import homeContent from '../../requirements/global/content/home.json';
-import home from '../../requirements/parked/home.json';
+import homeContent from '../../requirements/global/content/wording/home.json';
+import home from '../../requirements/global/pages/definitions/home.json';
 
 export function homeStartupMessages(acronym?: string, messages: readonly string[] = homeContent['home.startup-messages']) {
   // The opening message can render before the effective Site has loaded.

@@ -1,0 +1,284 @@
+{
+  "siteProducts": [
+    {
+      "id": "{{site}}--li-10yr--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-10yr",
+      "enabled": true,
+      "key": "{{site}}.li-10yr",
+      "sourceReference": "prototype:siteProducts/isitrust.li-10yr"
+    },
+    {
+      "id": "{{site}}--li-20yr--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-20yr",
+      "enabled": true,
+      "key": "{{site}}.li-20yr",
+      "sourceReference": "prototype:siteProducts/isitrust.li-20yr"
+    },
+    {
+      "id": "{{site}}--li-50plus--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-50plus",
+      "enabled": true,
+      "key": "{{site}}.li-50plus",
+      "sourceReference": "prototype:siteProducts/isitrust.li-50plus"
+    },
+    {
+      "id": "{{site}}--li-add--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-add",
+      "enabled": true,
+      "key": "{{site}}.li-add",
+      "sourceReference": "prototype:siteProducts/isitrust.li-add"
+    },
+    {
+      "id": "{{site}}--li-group-term--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-group-term",
+      "enabled": true,
+      "key": "{{site}}.li-group-term",
+      "sourceReference": "prototype:siteProducts/isitrust.li-group-term"
+    },
+    {
+      "id": "{{site}}--di-ltd--product",
+      "siteId": "{{siteId}}",
+      "productKey": "di-ltd",
+      "enabled": true,
+      "key": "{{site}}.di-ltd",
+      "sourceReference": "prototype:siteProducts/isitrust.di-ltd"
+    },
+    {
+      "id": "{{site}}--di-short-term--product",
+      "siteId": "{{siteId}}",
+      "productKey": "di-short-term",
+      "enabled": true,
+      "key": "{{site}}.di-short-term",
+      "sourceReference": "prototype:siteProducts/isitrust.di-short-term"
+    },
+    {
+      "id": "{{site}}--oo-professional--product",
+      "siteId": "{{siteId}}",
+      "productKey": "oo-professional",
+      "enabled": true,
+      "key": "{{site}}.oo-professional",
+      "sourceReference": "prototype:siteProducts/isitrust.oo-professional"
+    },
+    {
+      "id": "{{site}}--sh-critical-illness--product",
+      "siteId": "{{siteId}}",
+      "productKey": "sh-critical-illness",
+      "enabled": true,
+      "key": "{{site}}.sh-critical-illness",
+      "sourceReference": "prototype:siteProducts/isitrust.sh-critical-illness"
+    },
+    {
+      "id": "{{site}}--sh-hospital-income--product",
+      "siteId": "{{siteId}}",
+      "productKey": "sh-hospital-income",
+      "enabled": true,
+      "key": "{{site}}.sh-hospital-income",
+      "sourceReference": "prototype:siteProducts/isitrust.sh-hospital-income"
+    }
+  ],
+  "siteProductApplicants": [
+    {
+      "id": "{{site}}.li-10yr.member",
+      "key": "{{site}}.li-10yr.member",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "member",
+      "position": 0,
+      "sourceReference": "prototype:siteProductApplicants/isitrust.li-10yr.member"
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse",
+      "key": "{{site}}.li-10yr.spouse",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "spouse",
+      "position": 1,
+      "sourceReference": "prototype:siteProductApplicants/isitrust.li-10yr.spouse"
+    },
+    {
+      "id": "{{site}}.li-10yr.child",
+      "key": "{{site}}.li-10yr.child",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "child",
+      "position": 2,
+      "sourceReference": "prototype:siteProductApplicants/isitrust.li-10yr.child"
+    },
+    {
+      "id": "{{site}}.li-20yr.member",
+      "key": "{{site}}.li-20yr.member",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "member",
+      "position": 0,
+      "sourceReference": "prototype:siteProductApplicants/isitrust.li-20yr.member"
+    },
+    {
+      "id": "{{site}}.li-20yr.spouse",
+      "key": "{{site}}.li-20yr.spouse",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "spouse",
+      "position": 1,
+      "sourceReference": "prototype:siteProductApplicants/isitrust.li-20yr.spouse"
+    },
+    {
+      "id": "{{site}}.li-20yr.child",
+      "key": "{{site}}.li-20yr.child",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "child",
+      "position": 2,
+      "sourceReference": "prototype:siteProductApplicants/isitrust.li-20yr.child"
+    },
+    {
+      "id": "{{site}}.li-group-term.member",
+      "key": "{{site}}.li-group-term.member",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantKey": "member",
+      "position": 0,
+      "sourceReference": "prototype:siteProductApplicants/isitrust.li-group-term.member"
+    },
+    {
+      "id": "{{site}}.li-group-term.spouse",
+      "key": "{{site}}.li-group-term.spouse",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantKey": "spouse",
+      "position": 1,
+      "sourceReference": "prototype:siteProductApplicants/isitrust.li-group-term.spouse"
+    },
+    {
+      "id": "{{site}}.li-group-term.child",
+      "key": "{{site}}.li-group-term.child",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantKey": "child",
+      "position": 2,
+      "sourceReference": "prototype:siteProductApplicants/isitrust.li-group-term.child"
+    },
+    {
+      "id": "{{site}}.di-ltd.reviewed-numeric.member",
+      "key": "{{site}}.di-ltd.reviewed-numeric.member",
+      "sourceReference": "Main!H279",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.oo-professional.reviewed-numeric.member",
+      "key": "{{site}}.oo-professional.reviewed-numeric.member",
+      "sourceReference": "Main!H280",
+      "siteKey": "{{site}}",
+      "productKey": "oo-professional",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-short-term.reviewed-numeric.member",
+      "key": "{{site}}.di-short-term.reviewed-numeric.member",
+      "sourceReference": "Main!H281",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.member",
+      "key": "{{site}}.li-add.reviewed-numeric.member",
+      "sourceReference": "Main!H282",
+      "siteKey": "{{site}}",
+      "productKey": "li-add",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse",
+      "sourceReference": "Main!I282",
+      "siteKey": "{{site}}",
+      "productKey": "li-add",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child",
+      "key": "{{site}}.li-add.reviewed-numeric.child",
+      "sourceReference": "Main!J282",
+      "siteKey": "{{site}}",
+      "productKey": "li-add",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.member",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.member",
+      "sourceReference": "Main!H285",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.spouse",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.spouse",
+      "sourceReference": "Main!I285",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.child",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.child",
+      "sourceReference": "Main!J285",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-50plus.reviewed-numeric.member",
+      "key": "{{site}}.li-50plus.reviewed-numeric.member",
+      "sourceReference": "Main!H287",
+      "siteKey": "{{site}}",
+      "productKey": "li-50plus",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-50plus.reviewed-numeric.spouse",
+      "key": "{{site}}.li-50plus.reviewed-numeric.spouse",
+      "sourceReference": "Main!I287",
+      "siteKey": "{{site}}",
+      "productKey": "li-50plus",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.provisional-amount.member",
+      "key": "{{site}}.sh-critical-illness.provisional-amount.member",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "siteKey": "{{site}}",
+      "productKey": "sh-critical-illness",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.provisional-amount.spouse",
+      "key": "{{site}}.sh-critical-illness.provisional-amount.spouse",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "siteKey": "{{site}}",
+      "productKey": "sh-critical-illness",
+      "applicantKey": "spouse",
+      "position": 1
+    }
+  ]
+}

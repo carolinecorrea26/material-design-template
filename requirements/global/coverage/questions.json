@@ -1,0 +1,33 @@
+{
+  "LI": {
+    "self": [
+      "smoker",
+      "tobacco-last-used",
+      "tobacco-products"
+    ],
+    "spouse": [
+      "spouse-smoker",
+      "spouse-tobacco-last-used",
+      "spouse-tobacco-products"
+    ]
+  },
+  "AD": {},
+  "DI": {
+    "self": [
+      "average-monthly-income",
+      "hours-worked-per-week"
+    ],
+    "spouse": [
+      "spouse-average-monthly-income",
+      "spouse-hours-worked-per-week"
+    ]
+  },
+  "OO": {
+    "self": [
+      "hours-worked-per-week",
+      "monthly-business-expenses",
+      "business-expense-responsibility"
+    ]
+  },
+  "SH": {}
+}

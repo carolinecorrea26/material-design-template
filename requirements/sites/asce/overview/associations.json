@@ -1,0 +1,13 @@
+{
+  "siteAssociations": [
+    {
+      "id": "{{site}}--american-society-of-civil-engineers",
+      "key": "{{site}}--american-society-of-civil-engineers",
+      "siteKey": "{{site}}",
+      "associationKey": "american-society-of-civil-engineers",
+      "enabled": true,
+      "position": 1,
+      "sourceReference": "prototype:siteAssociations/{{site}}--american-society-of-civil-engineers"
+    }
+  ]
+}

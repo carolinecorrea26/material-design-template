@@ -1,0 +1,143 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-group-term.amount.0",
+      "key": "{{site}}.li-group-term.amount.0",
+      "displayId": 13770765558889,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-group-term.amount.0",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-group-term.amount.0",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.amount.1",
+      "key": "{{site}}.li-group-term.amount.1",
+      "displayId": 12671253930678,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-group-term.amount.1",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-group-term.amount.1",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-group-term.amount.2",
+      "key": "{{site}}.li-group-term.amount.2",
+      "displayId": 11571742302467,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-group-term.amount.2",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-group-term.amount.2",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-group-term.amount.0",
+      "key": "{{site}}.li-group-term.amount.0",
+      "displayId": 78726676037570,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-group-term.amount.0",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-group-term.amount.1",
+      "key": "{{site}}.li-group-term.amount.1",
+      "displayId": 79826187665781,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-group-term.amount.1",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-group-term.amount.2",
+      "key": "{{site}}.li-group-term.amount.2",
+      "displayId": 76527652781148,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-group-term.amount.2",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-group-term.amount.0.0",
+      "key": "{{site}}.li-group-term.amount.0.0",
+      "displayId": 115259991365195,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-group-term.amount.0",
+      "amountPatternKey": "{{site}}.li-group-term.amount.0",
+      "minimum": 10000,
+      "maximum": 300000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.amount.1.0",
+      "key": "{{site}}.li-group-term.amount.1.0",
+      "displayId": 217514491220228,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-group-term.amount.1",
+      "amountPatternKey": "{{site}}.li-group-term.amount.1",
+      "minimum": 5000,
+      "maximum": 150000,
+      "increment": 5000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.amount.2.0",
+      "key": "{{site}}.li-group-term.amount.2.0",
+      "displayId": 29497909974977,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-group-term.amount.2",
+      "amountPatternKey": "{{site}}.li-group-term.amount.2",
+      "minimum": 2000,
+      "maximum": 25000,
+      "increment": 1000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

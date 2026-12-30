@@ -1,0 +1,148 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.nso.disability-entry-age",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "disability-entry-age",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Main O321 contains both 64 and 59; use 59 provisionally. The work requirement is 20 hours in R321.",
+        "selected": {
+          "minimumAgeYears": 17,
+          "maximumAgeYears": 59,
+          "minimumWorkHours": 20
+        },
+        "sourceReferences": [
+          "Main!O321",
+          "Main!R321"
+        ],
+        "destinations": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "nso.di-ltd.0",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.nso.billing-fee",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "billing-fee",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "The Direct Bill fee awaits source confirmation; apply a zero fee provisionally.",
+        "selected": {
+          "billMeFee": 0
+        },
+        "sourceReferences": [
+          "Main!AH318",
+          "Main!AI318"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-term.provisional-billing-fee",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-50plus.provisional-billing-fee",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-add.provisional-billing-fee",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.provisional-billing-fee",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-10yr.provisional-billing-fee",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-20yr.provisional-billing-fee",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.nso.base-premiums",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "nso",
+      "predicate": "base-premiums",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Base premiums are missing or unverified. Return an unavailable rate with no price; preserve source rate material for later integration.",
+        "selected": {
+          "status": "unavailable",
+          "displayPrice": null,
+          "prototypePriceFallback": false
+        },
+        "sourceReferences": [],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "nso.li-term.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-10yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-20yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-50plus.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.li-add.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.di-ltd.provisional-rate-outcome",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    }
+  ]
+}

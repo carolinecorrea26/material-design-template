@@ -1,0 +1,49 @@
+{
+  "components": [
+    {
+      "position": 41,
+      "name": "ReceiptConfirmation",
+      "description": "Submission confirmation, independent next-step/security guidance and document downloads. Payment guidance requires active allowed payment method/frequency; Site wording cannot change this global condition.",
+      "displayName": "Receipt confirmation",
+      "registration": {
+        "source": "src/components/receipt/ReceiptConfirmation.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Receipt / Sections",
+        "storyId": "receipt-receiptconfirmation--documents"
+      },
+      "contains": [
+        "Button",
+        "InformationAlert"
+      ]
+    },
+    {
+      "position": 42,
+      "name": "ReceiptDecisions",
+      "description": "Product decisions with coverage and payment details in each decision card; the shared support component aligns beside the decisions section and stacks below it on small screens.",
+      "displayName": "Receipt decisions",
+      "registration": {
+        "source": "src/components/receipt/ReceiptDecisions.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Receipt / Sections",
+        "storyId": "components-pages-receipt-sections-decision-section--conditionally-approved"
+      },
+      "contains": []
+    },
+    {
+      "position": 107,
+      "name": "ReceiptCoverageDecision",
+      "description": "Shared product/applicant decision wording and outcome presentation for Receipt and its submission email. The page includes requested coverage and payment details; the compact static-email variation contains the product, applicant when needed, decision and explanation with inline theme styling.",
+      "displayName": "Receipt coverage decision",
+      "registration": {
+        "source": "src/components/receipt/ReceiptCoverageDecision.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Receipt / Sections",
+        "storyId": "receipt-receiptcoveragedecision--sent-for-review"
+      },
+      "contains": [
+        "ApplicantSectionDivider",
+        "ProductCard"
+      ]
+    }
+  ]
+}

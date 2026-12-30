@@ -1,0 +1,35 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.step1.ama-program-contact",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "clients",
+      "subjectKey": "ama",
+      "predicate": "program-contact-source",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "Accepted MCR-first program-contact reconciliation, October 19, 2026",
+        "sourceReference": "Associations!D15",
+        "previousSupport": {
+          "phone": "8886275902",
+          "phoneDisplay": "800-458-5736",
+          "phoneHours": "M-F 8:00am-5:00pm CT",
+          "email": "wecare@amainsure.com",
+          "website": "https://www.amainsure.com",
+          "address": {
+            "street": "330 North Wabash Avenue Suite 39300",
+            "city": "Chicago",
+            "state": "Illinois",
+            "zip": "60611"
+          }
+        },
+        "destination": {
+          "table": "supportProfiles",
+          "key": "client:ama"
+        },
+        "purpose": "Program administrator; separate sales/help purposes retained"
+      }
+    }
+  ]
+}

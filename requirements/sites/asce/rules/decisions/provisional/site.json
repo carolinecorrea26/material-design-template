@@ -1,0 +1,54 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.asce.base-premiums",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "base-premiums",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Base premiums are missing or unverified. Return an unavailable rate with no price; preserve source rate material for later integration.",
+        "selected": {
+          "status": "unavailable",
+          "displayPrice": null,
+          "prototypePriceFallback": false
+        },
+        "sourceReferences": [],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "asce.li-term.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "asce.li-10yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "asce.li-20yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "asce.li-add.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "asce.di-ltd.provisional-rate-outcome",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import FieldRenderer from './FieldRenderer';
 import PhoneField from './PhoneField';
 import ControlledFieldRenderer from './ControlledFieldRenderer';
 import { FieldDefinitionsContext } from './FieldDefinitionsContext';
-import { fieldCatalog } from '../../config/fields';
+import { fieldCatalog } from '../../config/fields/compatibility';
 
 const numberIds = ['phone', 'spouse-phone', 'business-phone'] as const;
 const definitions = Object.values(fieldCatalog);

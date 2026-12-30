@@ -1,0 +1,80 @@
+{
+  "fields": [
+    {
+      "id": "advisor-flow-type",
+      "name": "Advisor flow type",
+      "type": "radio",
+      "label": "Advisor login type",
+      "defaultValue": "new",
+      "people": [
+        "self"
+      ],
+      "options": [
+        {
+          "value": "new",
+          "label": "Start"
+        },
+        {
+          "value": "saved",
+          "label": "Continue"
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "advisor-email",
+      "name": "Advisor email",
+      "type": "text",
+      "label": "Advisor email",
+      "required": true,
+      "format": "email",
+      "autoComplete": "email",
+      "inputMode": "email",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "floating"
+    },
+    {
+      "id": "advisor-phone",
+      "name": "Advisor phone",
+      "type": "text",
+      "label": "Advisor phone number",
+      "required": true,
+      "format": "phone",
+      "autoComplete": "tel",
+      "inputMode": "tel",
+      "showPhoneTypeSelector": false,
+      "people": [
+        "self"
+      ],
+      "labelVariant": "floating"
+    },
+    {
+      "id": "advisor-code",
+      "name": "Advisor code",
+      "type": "text",
+      "label": "Advisor code",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "labelVariant": "floating"
+    },
+    {
+      "id": "applicant-email",
+      "name": "Applicant email",
+      "type": "text",
+      "label": "Applicant email",
+      "required": true,
+      "format": "email",
+      "autoComplete": "off",
+      "inputMode": "email",
+      "helperText": "The applicant's email that was used to begin the application.",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "floating"
+    }
+  ]
+}

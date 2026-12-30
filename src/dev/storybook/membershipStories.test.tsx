@@ -1,5 +1,5 @@
 import { NotAMember as StandaloneNotAMember } from '../../components/membership/MembershipStatus.stories';
-import membershipCopy from '../../../requirements/global/content/membership.json';
+import membershipCopy from '../../../requirements/global/content/wording/membership.json';
 import { act, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';

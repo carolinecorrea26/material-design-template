@@ -1,0 +1,20 @@
+{
+  "products": {
+    "li-term": {
+      "name": "Traditional Term Life Insurance",
+      "description": "Guaranteed issue term life insurance for eligible ASCE members.",
+      "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/251997-ASCE-GI-OFFER-FAQ.pdf",
+      "groupPolicySitus": "MO"
+    }
+  },
+  "plannedRequirements": [
+    {
+      "id": "asce-gi-current-offer",
+      "productKey": "li-term",
+      "name": "Current GI offer deadline and filing",
+      "status": "planned",
+      "source": "MCR v78 Main!171; ASCE GI offer FAQ",
+      "statement": "What is the current offer’s response deadline and which application form code is approved for this offer?"
+    }
+  ]
+}

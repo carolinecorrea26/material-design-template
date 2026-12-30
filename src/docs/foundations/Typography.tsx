@@ -55,11 +55,11 @@ export function Typography({ group = 'headings' }: { group?: 'headings' | 'body'
       </Stack></CardContent></Card>
     </>}
     {group === 'application' && <>
-      <Example label="Page title and introduction · 24 px"><PageTitle title={requirementText('contact.title')} subhead={requirementText('contact.subhead')} /></Example>
-      <Example label="Category heading · 18 px"><CategoryHeader label="Life insurance" /></Example>
-      <Example label="Applicant section heading · 18 px"><ApplicantSectionLabel label="Member information" headingId="typography-applicant-example" /></Example>
-      <Example label="Field-group heading · 16 px"><SectionDivider label="Business information" variant="subsection" /></Example>
-      <Example label="Product heading · 16 px"><ProductCard productName="Group Term Life" description="Coverage for eligible association members." /></Example>
+      <Example label="Page title and introduction"><PageTitle title={requirementText('contact.title')} subhead={requirementText('contact.subhead')} /></Example>
+      <Example label="Category heading"><CategoryHeader label="Life insurance" /></Example>
+      <Example label="Applicant section heading"><ApplicantSectionLabel label="Member information" headingId="typography-applicant-example" /></Example>
+      <Example label="Field-group heading"><SectionDivider label="Business information" variant="subsection" /></Example>
+      <Example label="Product heading"><ProductCard productName="Group Term Life" description="Coverage for eligible association members." /></Example>
       <Example label="Estimated cost"><EstimatedRate amount={26.5} suffix="/mo" label="Est. cost" /></Example>
     </>}
   </Stack>;

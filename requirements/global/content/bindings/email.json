@@ -1,0 +1,259 @@
+{
+  "bindings": [
+    {
+      "position": 428,
+      "key": "email.applicant-salutation",
+      "target": "shared.emailSalutation"
+    },
+    {
+      "position": 429,
+      "key": "email.applicant-fallback",
+      "target": "shared.emailApplicantFallback"
+    },
+    {
+      "position": 433,
+      "key": "email.advisor.association",
+      "target": "shared.emailAdvisor.association"
+    },
+    {
+      "position": 434,
+      "key": "email.advisor.applicant-name",
+      "target": "shared.emailAdvisor.applicant-name"
+    },
+    {
+      "position": 435,
+      "key": "email.advisor.applicant-email",
+      "target": "shared.emailAdvisor.applicant-email"
+    },
+    {
+      "position": 436,
+      "key": "email.advisor.coverage-heading",
+      "target": "shared.emailAdvisor.coverage-heading"
+    },
+    {
+      "position": 437,
+      "key": "email.advisor.sent-for-signature",
+      "target": "shared.emailAdvisor.sent-for-signature"
+    },
+    {
+      "position": 438,
+      "key": "email.advisor.submitted",
+      "target": "shared.emailAdvisor.submitted"
+    },
+    {
+      "position": 439,
+      "key": "email.advisor.scheduled-for-deletion",
+      "target": "shared.emailAdvisor.scheduled-for-deletion"
+    },
+    {
+      "position": 440,
+      "key": "email.advisor.edit-requested",
+      "target": "shared.emailAdvisor.edit-requested"
+    },
+    {
+      "position": 441,
+      "key": "email.advisor.portal-intro",
+      "target": "shared.emailAdvisor.portal-intro"
+    },
+    {
+      "position": 442,
+      "key": "email.advisor.edit-request-intro",
+      "target": "shared.emailAdvisor.edit-request-intro"
+    },
+    {
+      "position": 443,
+      "key": "email.advisor.status.sent-for-signature",
+      "target": "shared.emailAdvisor.status-sent-for-signature"
+    },
+    {
+      "position": 444,
+      "key": "email.advisor.status.pending-signature",
+      "target": "shared.emailAdvisor.status-pending-signature"
+    },
+    {
+      "position": 445,
+      "key": "email.advisor.status.edit-requested",
+      "target": "shared.emailAdvisor.status-edit-requested"
+    },
+    {
+      "position": 446,
+      "key": "email.advisor.status.submitted",
+      "target": "shared.emailAdvisor.status-submitted"
+    },
+    {
+      "position": 447,
+      "key": "email.advisor.edit-request-subject",
+      "target": "shared.emailAdvisor.edit-request-subject"
+    },
+    {
+      "position": 448,
+      "key": "email.sender-name",
+      "target": "shared.emailSenderName"
+    },
+    {
+      "position": 449,
+      "key": "email.advisor.status.deleted",
+      "target": "shared.emailAdvisor.status-deleted"
+    },
+    {
+      "position": 450,
+      "key": "email.advisor.deleted",
+      "target": "shared.emailAdvisor.deleted"
+    },
+    {
+      "position": 451,
+      "key": "email.advisor.purged-message",
+      "target": "shared.emailAdvisor.purged-message"
+    },
+    {
+      "position": 452,
+      "key": "email.purge.subject",
+      "target": "shared.emailPurge.subject"
+    },
+    {
+      "position": 453,
+      "key": "email.purge.intro",
+      "target": "shared.emailPurge.intro"
+    },
+    {
+      "position": 454,
+      "key": "email.purge.start-new",
+      "target": "shared.emailPurge.start-new"
+    },
+    {
+      "position": 455,
+      "key": "email.purge.apply-label",
+      "target": "shared.emailPurge.apply-label"
+    },
+    {
+      "position": 456,
+      "key": "email.purge.copy-address",
+      "target": "shared.emailPurge.copy-address"
+    },
+    {
+      "position": 457,
+      "key": "email.purge.questions",
+      "target": "shared.emailPurge.questions"
+    },
+    {
+      "position": 458,
+      "key": "email.purge.closing",
+      "target": "shared.emailPurge.closing"
+    },
+    {
+      "position": 459,
+      "key": "email.advisor.status.saved",
+      "target": "shared.emailAdvisor.status-saved"
+    },
+    {
+      "position": 460,
+      "key": "email.advisor.saved",
+      "target": "shared.emailAdvisor.saved"
+    },
+    {
+      "position": 461,
+      "key": "email.common.copy-address",
+      "target": "shared.emailMessages.common-copy-address"
+    },
+    {
+      "position": 462,
+      "key": "email.common.closing",
+      "target": "shared.emailMessages.common-closing"
+    },
+    {
+      "position": 463,
+      "key": "email.common.identity-notice",
+      "target": "shared.emailMessages.common-identity-notice"
+    },
+    {
+      "position": 464,
+      "key": "email.common.continue-label",
+      "target": "shared.emailMessages.common-continue-label"
+    },
+    {
+      "position": 465,
+      "key": "email.common.retention-title",
+      "target": "shared.emailMessages.common-retention-title"
+    },
+    {
+      "position": 466,
+      "key": "email.common.retention-description",
+      "target": "shared.emailMessages.common-retention-description"
+    },
+    {
+      "position": 467,
+      "key": "email.autosave.subject",
+      "target": "shared.emailMessages.autosave-subject"
+    },
+    {
+      "position": 468,
+      "key": "email.autosave.intro",
+      "target": "shared.emailMessages.autosave-intro"
+    },
+    {
+      "position": 469,
+      "key": "email.autosave.deadline",
+      "target": "shared.emailMessages.autosave-deadline"
+    },
+    {
+      "position": 470,
+      "key": "email.invitation.subject",
+      "target": "shared.emailMessages.invitation-subject"
+    },
+    {
+      "position": 471,
+      "key": "email.invitation.intro",
+      "target": "shared.emailMessages.invitation-intro"
+    },
+    {
+      "position": 472,
+      "key": "email.invitation.deadline",
+      "target": "shared.emailMessages.invitation-deadline"
+    },
+    {
+      "position": 473,
+      "key": "email.pending.subject",
+      "target": "shared.emailMessages.pending-subject"
+    },
+    {
+      "position": 474,
+      "key": "email.pending.intro",
+      "target": "shared.emailMessages.pending-intro"
+    },
+    {
+      "position": 475,
+      "key": "email.resume.subject",
+      "target": "shared.emailMessages.resume-subject"
+    },
+    {
+      "position": 476,
+      "key": "email.resume.intro",
+      "target": "shared.emailMessages.resume-intro"
+    },
+    {
+      "position": 477,
+      "key": "email.resume.verify-label",
+      "target": "shared.emailMessages.resume-verify-label"
+    },
+    {
+      "position": 478,
+      "key": "email.resume.expiry",
+      "target": "shared.emailMessages.resume-expiry"
+    },
+    {
+      "position": 479,
+      "key": "email.resume.not-requested-title",
+      "target": "shared.emailMessages.resume-not-requested-title"
+    },
+    {
+      "position": 480,
+      "key": "email.resume.not-requested-description",
+      "target": "shared.emailMessages.resume-not-requested-description"
+    },
+    {
+      "position": 481,
+      "key": "email.footer.no-reply",
+      "target": "shared.emailMessages.footer-no-reply"
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.isitrust-payment",
+      "sourceReference": "User decision October 20, 2026; Main!AE179:AH185, AE278:AH287",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "monthly-payment-method-required",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026; Main!AE179:AH185, AE278:AH287",
+        "sourceReconciliation": "approved",
+        "runtimeActivation": "reviewed-seed",
+        "scope": [
+          "isitrust"
+        ],
+        "associationScope": "All current selectable Associations, including ATPE; product availability remains separately scoped",
+        "interpretation": "Retain a required monthly ACH or Bill me choice. Skip Payment=Y means no upfront bank collection through Bill me; it does not remove the Payment step. Bill me does not require bank details.",
+        "selected": [
+          {
+            "key": "isitrust.li-10yr.journey-policy",
+            "payment": {
+              "collection": "required",
+              "defaultMethod": "bank-account",
+              "defaultFrequency": "monthly",
+              "frequencyLocked": true,
+              "synchronizeAcrossProducts": true,
+              "methods": [
+                {
+                  "method": "bank-account",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                },
+                {
+                  "method": "bill-me",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                }
+              ]
+            },
+            "billing": {
+              "annualFactors": {
+                "annual": 1,
+                "semiannual": 0.5,
+                "quarterly": 0.25,
+                "monthly": 0.08333333333333333
+              },
+              "feePerCollection": {
+                "bank-account": 0,
+                "credit-card": 0,
+                "bill-me": 0
+              },
+              "annualCredit": 0,
+              "currency": "USD"
+            }
+          },
+          {
+            "key": "isitrust.li-20yr.journey-policy",
+            "payment": {
+              "collection": "required",
+              "defaultMethod": "bank-account",
+              "defaultFrequency": "monthly",
+              "frequencyLocked": true,
+              "synchronizeAcrossProducts": true,
+              "methods": [
+                {
+                  "method": "bank-account",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                },
+                {
+                  "method": "bill-me",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                }
+              ]
+            },
+            "billing": {
+              "annualFactors": {
+                "annual": 1,
+                "semiannual": 0.5,
+                "quarterly": 0.25,
+                "monthly": 0.08333333333333333
+              },
+              "feePerCollection": {
+                "bank-account": 0,
+                "credit-card": 0,
+                "bill-me": 0
+              },
+              "annualCredit": 0,
+              "currency": "USD"
+            }
+          },
+          {
+            "key": "isitrust.li-50plus.journey-policy",
+            "payment": {
+              "collection": "required",
+              "defaultMethod": "bank-account",
+              "defaultFrequency": "monthly",
+              "frequencyLocked": true,
+              "synchronizeAcrossProducts": true,
+              "methods": [
+                {
+                  "method": "bank-account",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                },
+                {
+                  "method": "bill-me",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                }
+              ]
+            },
+            "billing": {
+              "annualFactors": {
+                "annual": 1,
+                "semiannual": 0.5,
+                "quarterly": 0.25,
+                "monthly": 0.08333333333333333
+              },
+              "feePerCollection": {
+                "bank-account": 0,
+                "credit-card": 0,
+                "bill-me": 0
+              },
+              "annualCredit": 0,
+              "currency": "USD"
+            }
+          },
+          {
+            "key": "isitrust.li-add.journey-policy",
+            "payment": {
+              "collection": "required",
+              "defaultMethod": "bank-account",
+              "defaultFrequency": "monthly",
+              "frequencyLocked": true,
+              "synchronizeAcrossProducts": true,
+              "methods": [
+                {
+                  "method": "bank-account",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                },
+                {
+                  "method": "bill-me",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                }
+              ]
+            },
+            "billing": {
+              "annualFactors": {
+                "annual": 1,
+                "semiannual": 0.5,
+                "quarterly": 0.25,
+                "monthly": 0.08333333333333333
+              },
+              "feePerCollection": {
+                "bank-account": 0,
+                "credit-card": 0,
+                "bill-me": 0
+              },
+              "annualCredit": 0,
+              "currency": "USD"
+            }
+          },
+          {
+            "key": "isitrust.li-group-term.journey-policy",
+            "payment": {
+              "collection": "required",
+              "defaultMethod": "bank-account",
+              "defaultFrequency": "monthly",
+              "frequencyLocked": true,
+              "synchronizeAcrossProducts": true,
+              "methods": [
+                {
+                  "method": "bank-account",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                },
+                {
+                  "method": "bill-me",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                }
+              ]
+            },
+            "billing": {
+              "annualFactors": {
+                "annual": 1,
+                "semiannual": 0.5,
+                "quarterly": 0.25,
+                "monthly": 0.08333333333333333
+              },
+              "feePerCollection": {
+                "bank-account": 0,
+                "credit-card": 0,
+                "bill-me": 0
+              },
+              "annualCredit": 0,
+              "currency": "USD"
+            }
+          },
+          {
+            "key": "isitrust.di-ltd.journey-policy",
+            "payment": {
+              "collection": "required",
+              "defaultMethod": "bank-account",
+              "defaultFrequency": "monthly",
+              "frequencyLocked": true,
+              "synchronizeAcrossProducts": true,
+              "methods": [
+                {
+                  "method": "bank-account",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                },
+                {
+                  "method": "bill-me",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                }
+              ]
+            },
+            "billing": {
+              "annualFactors": {
+                "annual": 1,
+                "semiannual": 0.5,
+                "quarterly": 0.25,
+                "monthly": 0.08333333333333333
+              },
+              "feePerCollection": {
+                "bank-account": 0,
+                "credit-card": 0,
+                "bill-me": 0
+              },
+              "annualCredit": 0,
+              "currency": "USD"
+            }
+          },
+          {
+            "key": "isitrust.di-short-term.journey-policy",
+            "payment": {
+              "collection": "required",
+              "defaultMethod": "bank-account",
+              "defaultFrequency": "monthly",
+              "frequencyLocked": true,
+              "synchronizeAcrossProducts": true,
+              "methods": [
+                {
+                  "method": "bank-account",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                },
+                {
+                  "method": "bill-me",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                }
+              ]
+            },
+            "billing": {
+              "annualFactors": {
+                "annual": 1,
+                "semiannual": 0.5,
+                "quarterly": 0.25,
+                "monthly": 0.08333333333333333
+              },
+              "feePerCollection": {
+                "bank-account": 0,
+                "credit-card": 0,
+                "bill-me": 0
+              },
+              "annualCredit": 0,
+              "currency": "USD"
+            }
+          },
+          {
+            "key": "isitrust.oo-professional.journey-policy",
+            "payment": {
+              "collection": "required",
+              "defaultMethod": "bank-account",
+              "defaultFrequency": "monthly",
+              "frequencyLocked": true,
+              "synchronizeAcrossProducts": true,
+              "methods": [
+                {
+                  "method": "bank-account",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                },
+                {
+                  "method": "bill-me",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                }
+              ]
+            },
+            "billing": {
+              "annualFactors": {
+                "annual": 1,
+                "semiannual": 0.5,
+                "quarterly": 0.25,
+                "monthly": 0.08333333333333333
+              },
+              "feePerCollection": {
+                "bank-account": 0,
+                "credit-card": 0,
+                "bill-me": 0
+              },
+              "annualCredit": 0,
+              "currency": "USD"
+            }
+          },
+          {
+            "key": "isitrust.sh-critical-illness.journey-policy",
+            "payment": {
+              "collection": "required",
+              "defaultMethod": "bank-account",
+              "defaultFrequency": "monthly",
+              "frequencyLocked": true,
+              "synchronizeAcrossProducts": true,
+              "methods": [
+                {
+                  "method": "bank-account",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                },
+                {
+                  "method": "bill-me",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                }
+              ]
+            },
+            "billing": {
+              "annualFactors": {
+                "annual": 1,
+                "semiannual": 0.5,
+                "quarterly": 0.25,
+                "monthly": 0.08333333333333333
+              },
+              "feePerCollection": {
+                "bank-account": 0,
+                "credit-card": 0,
+                "bill-me": 0
+              },
+              "annualCredit": 0,
+              "currency": "USD"
+            }
+          },
+          {
+            "key": "isitrust.sh-hospital-income.journey-policy",
+            "payment": {
+              "collection": "required",
+              "defaultMethod": "bank-account",
+              "defaultFrequency": "monthly",
+              "frequencyLocked": true,
+              "synchronizeAcrossProducts": true,
+              "methods": [
+                {
+                  "method": "bank-account",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                },
+                {
+                  "method": "bill-me",
+                  "frequencies": [
+                    "monthly"
+                  ]
+                }
+              ]
+            },
+            "billing": {
+              "annualFactors": {
+                "annual": 1,
+                "semiannual": 0.5,
+                "quarterly": 0.25,
+                "monthly": 0.08333333333333333
+              },
+              "feePerCollection": {
+                "bank-account": 0,
+                "credit-card": 0,
+                "bill-me": 0
+              },
+              "annualCredit": 0,
+              "currency": "USD"
+            }
+          }
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-10yr.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-20yr.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-50plus.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-add.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.di-ltd.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.di-short-term.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.oo-professional.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-critical-illness.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-hospital-income.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "siteRiders": [
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r34",
+      "key": "ownership.{{site}}.rider.{{site}}.r34",
+      "sourceReference": "Main!L379",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.waepa.r34",
+      "enabled": true
+    },
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r16a",
+      "key": "ownership.{{site}}.rider.{{site}}.r16a",
+      "sourceReference": "Main!L379",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.waepa.r16a",
+      "enabled": true
+    }
+  ],
+  "productRiders": [
+    {
+      "id": "ownership.{{site}}.li-group-term.rider.{{site}}.r34",
+      "key": "ownership.{{site}}.li-group-term.rider.{{site}}.r34",
+      "sourceReference": "Main!L379",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-group-term",
+      "riderKey": "rider.waepa.r34",
+      "position": 0
+    },
+    {
+      "id": "ownership.{{site}}.li-group-term.rider.{{site}}.r16a",
+      "key": "ownership.{{site}}.li-group-term.rider.{{site}}.r16a",
+      "sourceReference": "Main!L379",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-group-term",
+      "riderKey": "rider.waepa.r16a",
+      "position": 1
+    }
+  ],
+  "riderAmountRules": []
+}

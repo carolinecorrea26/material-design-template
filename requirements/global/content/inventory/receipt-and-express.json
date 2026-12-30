@@ -1,0 +1,175 @@
+{
+  "placements": [
+    {
+      "position": 14,
+      "id": "express-receipt-next-steps",
+      "location": "Receipt › Express submission and tracking",
+      "renderer": "src/pages/Receipt.tsx",
+      "when": "On the Express receipt. The tracking action appears when Applicant Admin is enabled.",
+      "projectState": "Future",
+      "templates": [
+        "express"
+      ],
+      "keys": [
+        "receipt.express.next-steps",
+        "receipt.express.tracking-action"
+      ],
+      "pages": [
+        "receipt"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 15,
+      "id": "express-advisor-tutorial-receipt",
+      "location": "Express advisor tutorial › Receipt and next steps",
+      "renderer": "src/domain/tutorials.ts",
+      "when": "In the Express advisor walkthrough after submission.",
+      "projectState": "Future",
+      "templates": [
+        "express"
+      ],
+      "keys": [
+        "receipt.express.next-steps"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 16,
+      "id": "receipt-document-downloads",
+      "location": "Receipt document downloads",
+      "renderer": "src/pages/Receipt.tsx",
+      "when": "When a requested document download is unavailable",
+      "keys": [
+        "application.ui.document-downloads-unavailable"
+      ],
+      "pages": [
+        "receipt"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 17,
+      "id": "receipt-payment-documents",
+      "location": "Receipt › Payment notice and document",
+      "component": "ReceiptConfirmation",
+      "when": "When the submitted intake application contains active payment information",
+      "templates": [
+        "multi",
+        "single"
+      ],
+      "keys": [
+        "receipt.payment-notice",
+        "receipt.document-download-labels.payment"
+      ],
+      "pages": [
+        "receipt"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 18,
+      "id": "receipt-intake-decisions-intro",
+      "location": "Receipt › Coverage decisions",
+      "component": "ReceiptDecisions",
+      "when": "When Receipt shows the decision summary after intake collection",
+      "templates": [
+        "multi",
+        "single"
+      ],
+      "keys": [
+        "receipt.coverage-decisions.description"
+      ],
+      "pages": [
+        "receipt"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 19,
+      "id": "express-receipt-decisions-intro",
+      "location": "Receipt › Coverage decisions",
+      "component": "ReceiptDecisions",
+      "when": "When the Express Receipt shows results before any payment setup",
+      "projectState": "Future",
+      "templates": [
+        "express"
+      ],
+      "keys": [
+        "receipt.express.coverage-decisions-description"
+      ],
+      "pages": [
+        "receipt"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 20,
+      "id": "express-approved-collection-loading",
+      "location": "Applicant Admin › Collection after approval",
+      "renderer": "src/dev/preview/ApprovedApplicantPreview.tsx",
+      "when": "While the approved coverage is loading in the local preview",
+      "projectState": "Future",
+      "templates": [
+        "express"
+      ],
+      "keys": [
+        "application.ui.loading-approved-coverage"
+      ],
+      "pages": [
+        "payment",
+        "beneficiary"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 21,
+      "id": "express-approved-payment-unavailable",
+      "location": "Applicant Admin › Payment after approval",
+      "renderer": "src/dev/preview/ApprovedApplicantPreview.tsx",
+      "when": "When the approved coverage and Site setting do not allow Payment setup",
+      "projectState": "Future",
+      "templates": [
+        "express"
+      ],
+      "keys": [
+        "application.ui.approved-payment-unavailable"
+      ],
+      "pages": [
+        "payment"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 22,
+      "id": "express-approved-beneficiary-unavailable",
+      "location": "Applicant Admin › Beneficiary after approval",
+      "renderer": "src/dev/preview/ApprovedApplicantPreview.tsx",
+      "when": "When the approved coverage and Site setting do not allow Beneficiary setup",
+      "projectState": "Future",
+      "templates": [
+        "express"
+      ],
+      "keys": [
+        "application.ui.approved-beneficiary-unavailable"
+      ],
+      "pages": [
+        "beneficiary"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 23,
+      "id": "help-group-insurance",
+      "location": "Shared help topic",
+      "renderer": "src/content/helpContent.tsx",
+      "when": "After opening the corresponding help topic",
+      "keys": [
+        "help.group-insurance.intro",
+        "help.group-insurance.explore-title",
+        "help.group-insurance.explore-items"
+      ],
+      "channel": "Site"
+    }
+  ]
+}

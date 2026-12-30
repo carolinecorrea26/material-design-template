@@ -1,0 +1,33 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.avma-college-list",
+      "sourceReference": "Attestation Online and PDF!D38; user decision October 20, 2026",
+      "subjectTable": "sites",
+      "subjectKey": "avmalifetrust",
+      "predicate": "college-list-deferral",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "selected": {
+          "retainedInputType": "text",
+          "retainedRequired": true,
+          "dropdownList": "deferred-by-user",
+          "completionBlocking": false
+        },
+        "authority": "User decision October 20, 2026: keep required text; defer the missing approved college dropdown list without blocking task completion",
+        "revisitTrigger": "User supplies the approved college list",
+        "sourceReferences": [
+          "Attestation Online and PDF!D38"
+        ],
+        "destinations": [
+          {
+            "table": "fields",
+            "key": "avma-vet-college",
+            "column": "definition"
+          }
+        ]
+      }
+    }
+  ]
+}

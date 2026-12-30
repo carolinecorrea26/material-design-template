@@ -6,8 +6,8 @@ import {
 
 describe("canonical coverage question requirements", () => {
   it.each([
-    ["LI", ["gender", "smoker", "tobacco-last-used", "tobacco-products"]],
-    ["DI", ["gender", "average-monthly-income", "hours-worked-per-week"]],
+    ["LI", ["smoker", "tobacco-last-used", "tobacco-products"]],
+    ["DI", ["average-monthly-income", "hours-worked-per-week"]],
     ["OO", ["hours-worked-per-week", "monthly-business-expenses", "business-expense-responsibility"]],
     ["SH", []],
   ] as const)("resolves %s member questions", (category, expected) => {
@@ -16,13 +16,11 @@ describe("canonical coverage question requirements", () => {
 
   it("resolves spouse equivalents only where applicable", () => {
     expect(getCategoryQuestionFieldIds(["LI"], "spouse")).toEqual([
-      "spouse-gender",
       "spouse-smoker",
       "spouse-tobacco-last-used",
       "spouse-tobacco-products",
     ]);
     expect(getCategoryQuestionFieldIds(["DI"], "spouse")).toEqual([
-      "spouse-gender",
       "spouse-average-monthly-income",
       "spouse-hours-worked-per-week",
     ]);
@@ -36,6 +34,6 @@ describe("canonical coverage question requirements", () => {
       getCategoryQuestionFieldIds(["LI", "SH"], "self", {
         hideSmokerQuestion: true,
       }),
-    ).toEqual(["gender"]);
+    ).toEqual([]);
   });
 });

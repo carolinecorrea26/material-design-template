@@ -10,12 +10,12 @@
   },
   "summary": {
     "nonAdminStoryModules": 161,
-    "exportedStories": 559,
-    "actualComponentExamples": 559,
+    "exportedStories": 561,
+    "actualComponentExamples": 561,
     "commentaryOnlyExamples": 0,
-    "componentModules": 127,
+    "componentModules": 128,
     "directStoryModules": 106,
-    "composedReferenceOnly": 16,
+    "composedReferenceOnly": 17,
     "missingStoryModules": 0,
     "pageOnlyDecoration": 1,
     "configuredFactories": 1,
@@ -25,8 +25,8 @@
     "savedCatalogExamples": 110,
     "legacyInventoryExamples": 61,
     "invalidCatalogExamples": 0,
-    "inventoriedSourceModules": 188,
-    "inventoriedJsxReferences": 1943,
+    "inventoriedSourceModules": 189,
+    "inventoriedJsxReferences": 1922,
     "errors": 0
   },
   "theme": {
@@ -35,7 +35,7 @@
     "status": "Shared createAppTheme, ThemeProvider and CssBaseline are used; preset switching changes theme only, not the selected Site or production integration data."
   },
   "fixtures": "Story-local form values, callbacks, provider values and sample content are test fixtures. They are not replacement component implementations and do not certify production service integration or every Site policy.",
-  "savedCatalogComponentsSha256": "d676de277f66cdd0df32fcef75b6abf130abfb7874604e74bb94b5c0b6f7bc4a",
+  "savedCatalogComponentsSha256": "fdb80e1e444c54de7c839c5a5103982a776a35ed1839c70dbd20ac5b10d647c8",
   "built": {
     "status": "not-checked"
   },
@@ -298,6 +298,7 @@
         "pages-home-whole-page--landing-notice",
         "pages-home-hero--standard-quote",
         "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice",
         "pages-advisor-whole-page--start",
@@ -390,6 +391,7 @@
         "overlays-cookiedialog--default",
         "layout-appfooter--terms-of-use",
         "layout-appfooter--privacy-notice",
+        "layout-appfooter--disclosures",
         "pages-review-whole-page--empty",
         "pages-review-whole-page--restored-consent",
         "pages-review-whole-page--member-and-spouse",
@@ -569,6 +571,7 @@
         "overlays-cookiedialog--default",
         "layout-appfooter--terms-of-use",
         "layout-appfooter--privacy-notice",
+        "layout-appfooter--disclosures",
         "pages-review-whole-page--empty",
         "pages-review-whole-page--restored-consent",
         "pages-review-whole-page--member-and-spouse",
@@ -3176,6 +3179,7 @@
         "pages-home-whole-page--landing-notice",
         "pages-home-hero--standard-quote",
         "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice"
       ],
@@ -3469,6 +3473,7 @@
         "pages-home-whole-page--landing-notice",
         "pages-home-hero--standard-quote",
         "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice"
       ],
@@ -3697,6 +3702,7 @@
         "pages-home-whole-page--landing-notice",
         "pages-home-hero--standard-quote",
         "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice",
         "pages-advisor-whole-page--start",
@@ -4353,6 +4359,7 @@
         "pages-home-whole-page--landing-notice",
         "pages-home-hero--standard-quote",
         "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice",
         "pages-advisor-whole-page--start",
@@ -4717,6 +4724,7 @@
         "pages-home-whole-page--landing-notice",
         "pages-home-hero--standard-quote",
         "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice",
         "pages-advisor-whole-page--start",
@@ -5090,6 +5098,7 @@
         "pages-home-whole-page--landing-notice",
         "pages-home-hero--standard-quote",
         "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice",
         "pages-advisor-whole-page--start",
@@ -5455,6 +5464,7 @@
         "pages-home-whole-page--landing-notice",
         "pages-home-hero--standard-quote",
         "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice",
         "pages-advisor-whole-page--start",
@@ -5799,6 +5809,7 @@
         "pages-home-whole-page--landing-notice",
         "pages-home-hero--standard-quote",
         "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice",
         "pages-advisor-whole-page--start",
@@ -6065,6 +6076,7 @@
     {
       "source": "src/components/home/HomeHero.tsx",
       "exports": [
+        "HomeHeroActions",
         "HomeQuoteSection",
         "default"
       ],
@@ -6072,7 +6084,8 @@
       "reason": "A story render resolves to this actual source module.",
       "directStories": [
         "pages-home-hero--standard-quote",
-        "pages-home-hero--hero-image"
+        "pages-home-hero--hero-image",
+        "pages-home-hero--single-page"
       ],
       "composedStories": [
         "pages-home-whole-page--landing-notice",
@@ -6080,7 +6093,8 @@
         "pages-home-whole-page--entry-notice"
       ],
       "consumers": [
-        "src/app/sections/ConfiguredHomeHero.tsx"
+        "src/app/sections/ConfiguredHomeHero.tsx",
+        "src/pages/Home.tsx"
       ]
     },
     {
@@ -6095,6 +6109,7 @@
         "pages-home-whole-page--landing-notice",
         "pages-home-hero--standard-quote",
         "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice"
       ],
@@ -6152,10 +6167,14 @@
       ],
       "composedStories": [
         "pages-home-whole-page--landing-notice",
+        "pages-home-hero--standard-quote",
+        "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice"
       ],
       "consumers": [
+        "src/components/home/HomeHero.tsx",
         "src/pages/Home.tsx"
       ]
     },
@@ -6353,7 +6372,8 @@
         "layout-appfooter--default",
         "overlays-cookiedialog--default",
         "layout-appfooter--terms-of-use",
-        "layout-appfooter--privacy-notice"
+        "layout-appfooter--privacy-notice",
+        "layout-appfooter--disclosures"
       ],
       "composedStories": [
         "layout-appshell--application-form-variant",
@@ -6599,6 +6619,7 @@
         "overlays-cookiedialog--default",
         "layout-appfooter--terms-of-use",
         "layout-appfooter--privacy-notice",
+        "layout-appfooter--disclosures",
         "components-feedback-and-overlays-dialogs-and-drawers-application-dialogs-help-and-application-tools--how-applying-works",
         "components-feedback-and-overlays-dialogs-and-drawers-application-dialogs-help-and-application-tools--about-coverage",
         "components-feedback-and-overlays-dialogs-and-drawers-application-dialogs-help-and-application-tools--coverage-needs",
@@ -7632,6 +7653,7 @@
         "pages-home-whole-page--landing-notice",
         "pages-home-hero--standard-quote",
         "pages-home-hero--hero-image",
+        "pages-home-hero--single-page",
         "pages-home-whole-page--default",
         "pages-home-whole-page--entry-notice",
         "pages-advisor-whole-page--start",
@@ -7940,6 +7962,28 @@
         "src/components/feedback/ApplicationErrorState.tsx",
         "src/components/layout/StandaloneFormPage.tsx",
         "src/pages/Receipt.tsx"
+      ]
+    },
+    {
+      "source": "src/components/layout/HeaderBrand.tsx",
+      "exports": [
+        "default"
+      ],
+      "disposition": "composed-reference-only",
+      "reason": "Referenced by a real parent component in Storybook. This does not establish independent state coverage.",
+      "directStories": [],
+      "composedStories": [
+        "feedback-technical-error--offline",
+        "layout-appheader--homepage-variant",
+        "layout-appheader--recovery-variant",
+        "layout-appheader--application-form-variant",
+        "layout-appheader--utility-variant",
+        "layout-appshell--application-form-variant",
+        "layout-appshell--homepage-variant",
+        "layout-appshell--advisor-login-variant"
+      ],
+      "consumers": [
+        "src/components/layout/AppHeader.tsx"
       ]
     },
     {
@@ -12595,6 +12639,10 @@
       "disposition": "internal-reference-or-documentation"
     },
     {
+      "source": "src/components/docs/HeroImagePicker.tsx",
+      "disposition": "internal-reference-or-documentation"
+    },
+    {
       "source": "src/components/docs/IconConfigurationPreview.tsx",
       "disposition": "internal-reference-or-documentation"
     },
@@ -12887,179 +12935,183 @@
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/AccessibilityLibrary.tsx",
+      "source": "src/pages/admin/library/accessibility/AccessibilityLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/AnalyticsLibrary.tsx",
+      "source": "src/pages/admin/library/analytics/AnalyticsLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/ApplicationDetailsLibrary.tsx",
+      "source": "src/pages/admin/library/changes/RequirementChangesLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/ApplicationStateLibrary.tsx",
+      "source": "src/pages/admin/library/components/StoredComponentsLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/BusinessRulesLibrary.tsx",
+      "source": "src/pages/admin/library/configurations/ConfigurationsLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/CollectionStoryExamples.tsx",
+      "source": "src/pages/admin/library/configurations/EffectiveRequirementSettings.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/CommunicationsLibrary.tsx",
+      "source": "src/pages/admin/library/configurations/ThemesBrandingLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/ConfigurationsLibrary.tsx",
+      "source": "src/pages/admin/library/configurations/UrlParametersLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/ContentLibrary.tsx",
+      "source": "src/pages/admin/library/content/ContentLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/CoverageAggregateLibrary.tsx",
+      "source": "src/pages/admin/library/coverage/CoverageAggregateLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/CoverageLibrary.tsx",
+      "source": "src/pages/admin/library/coverage/CoverageLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/CoverageQuoteLibrary.tsx",
+      "source": "src/pages/admin/library/coverage/CoverageRelations.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/CoverageRelations.tsx",
+      "source": "src/pages/admin/library/emails/CommunicationsLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/EffectiveRequirementSettings.tsx",
+      "source": "src/pages/admin/library/fields/StoredFieldsLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/EntryEligibilityLibrary.tsx",
+      "source": "src/pages/admin/library/flows/StoredFlowsLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/ExpressLibraryRecords.tsx",
+      "source": "src/pages/admin/library/forms/FormsLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/FormTransitionsLibrary.tsx",
+      "source": "src/pages/admin/library/overview/LibraryOverview.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/FormsLibrary.tsx",
+      "source": "src/pages/admin/library/overview/SiteInformationLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/FormulasLibrary.tsx",
+      "source": "src/pages/admin/library/pages/PageRequirementLinks.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/HealthUnderwritingLibrary.tsx",
+      "source": "src/pages/admin/library/pages/StoredPagesLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/LibraryCatalogContext.tsx",
+      "source": "src/pages/admin/library/rules/ApplicationDetailsLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/LibraryLink.tsx",
+      "source": "src/pages/admin/library/rules/ApplicationStateLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/LibraryScope.tsx",
+      "source": "src/pages/admin/library/rules/BusinessRulesLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/LibrarySections.tsx",
+      "source": "src/pages/admin/library/rules/CoverageQuoteLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/LibrarySiteSelector.tsx",
+      "source": "src/pages/admin/library/rules/EntryEligibilityLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/OrderedRequirementCards.tsx",
+      "source": "src/pages/admin/library/rules/FormTransitionsLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/PageRequirementLinks.tsx",
+      "source": "src/pages/admin/library/rules/FormulasLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/RecoveryStatesLibrary.tsx",
+      "source": "src/pages/admin/library/rules/HealthUnderwritingLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/RequirementChangesLibrary.tsx",
+      "source": "src/pages/admin/library/rules/ResumeLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/ResumeLibrary.tsx",
+      "source": "src/pages/admin/library/rules/RuleCoverageLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/RuleCoverageLibrary.tsx",
+      "source": "src/pages/admin/library/rules/RulesLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/RulesLibrary.tsx",
+      "source": "src/pages/admin/library/rules/StartApplicationLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/SiteInformationLibrary.tsx",
+      "source": "src/pages/admin/library/rules/SubmissionLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/StartApplicationLibrary.tsx",
+      "source": "src/pages/admin/library/shared/CollectionStoryExamples.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/StoredComponentsLibrary.tsx",
+      "source": "src/pages/admin/library/shared/ExpressLibraryRecords.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/StoredFieldsLibrary.tsx",
+      "source": "src/pages/admin/library/shared/LibraryCatalogContext.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/StoredFlowsLibrary.tsx",
+      "source": "src/pages/admin/library/shared/LibraryLink.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/StoredLibraryDomain.tsx",
+      "source": "src/pages/admin/library/shared/LibraryScope.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/StoredPagesLibrary.tsx",
+      "source": "src/pages/admin/library/shared/LibrarySections.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/StoryExampleLinks.tsx",
+      "source": "src/pages/admin/library/shared/LibrarySiteSelector.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/SubmissionLibrary.tsx",
+      "source": "src/pages/admin/library/shared/OrderedRequirementCards.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/ThemesBrandingLibrary.tsx",
+      "source": "src/pages/admin/library/shared/StoredLibraryDomain.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/UrlParametersLibrary.tsx",
+      "source": "src/pages/admin/library/shared/StoryExampleLinks.tsx",
       "disposition": "admin-center-excluded"
     },
     {
-      "source": "src/pages/admin/library/ValidationLibrary.tsx",
+      "source": "src/pages/admin/library/validation/RecoveryStatesLibrary.tsx",
+      "disposition": "admin-center-excluded"
+    },
+    {
+      "source": "src/pages/admin/library/validation/ValidationLibrary.tsx",
       "disposition": "admin-center-excluded"
     },
     {
@@ -15778,7 +15830,7 @@
     {
       "id": "coverage-commerce-coveragequestions--life-insurance-selected",
       "export": "LifeInsuranceSelected",
-      "label": "Life (gender + tobacco questions)",
+      "label": "Life (tobacco questions)",
       "title": "Components/Pages/Coverage/Sections/Coverage questions",
       "file": "src/components/coverage/CoverageQuestions.stories.tsx",
       "renderKind": "explicit render",
@@ -15847,7 +15899,7 @@
     {
       "id": "coverage-commerce-coveragequestions--disability-selected",
       "export": "DisabilitySelected",
-      "label": "Disability (gender + work-income questions)",
+      "label": "Disability (work and income questions)",
       "title": "Components/Pages/Coverage/Sections/Coverage questions",
       "file": "src/components/coverage/CoverageQuestions.stories.tsx",
       "renderKind": "explicit render",
@@ -28829,7 +28881,7 @@
       "elements": [
         {
           "tag": "ComponentFixture",
-          "line": 30,
+          "line": 28,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../../.storybook/fixtures/ComponentFixture",
@@ -28838,7 +28890,7 @@
         },
         {
           "tag": "HowApplyingWorksPanel",
-          "line": 24,
+          "line": 22,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./HowApplyingWorksPanel",
@@ -28847,7 +28899,7 @@
         },
         {
           "tag": "AppDrawer",
-          "line": 25,
+          "line": 23,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../layout/AppDrawer",
@@ -28856,7 +28908,7 @@
         },
         {
           "tag": "ApplicationReviewDrawerContent",
-          "line": 26,
+          "line": 24,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../content/ApplicationReviewDrawerContent",
@@ -28865,7 +28917,7 @@
         },
         {
           "tag": "QuickDecisionDrawerContent",
-          "line": 26,
+          "line": 24,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../content/QuickDecisionExplainer",
@@ -28874,7 +28926,7 @@
         },
         {
           "tag": "ApplyingWorksExample",
-          "line": 30,
+          "line": 28,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/components/home/HomeApplyingWorks.stories.tsx"
@@ -28956,7 +29008,7 @@
       "elements": [
         {
           "tag": "ComponentFixture",
-          "line": 42,
+          "line": 40,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../../.storybook/fixtures/ComponentFixture",
@@ -28965,7 +29017,7 @@
         },
         {
           "tag": "HomeHero",
-          "line": 27,
+          "line": 25,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./HomeHero",
@@ -28974,7 +29026,7 @@
         },
         {
           "tag": "Box",
-          "line": 37,
+          "line": 35,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -28983,7 +29035,7 @@
         },
         {
           "tag": "Typography",
-          "line": 37,
+          "line": 35,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -28992,7 +29044,7 @@
         },
         {
           "tag": "HeroExample",
-          "line": 42,
+          "line": 40,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/components/home/HomeHero.stories.tsx"
@@ -29018,7 +29070,7 @@
       "elements": [
         {
           "tag": "ComponentFixture",
-          "line": 43,
+          "line": 41,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../../.storybook/fixtures/ComponentFixture",
@@ -29027,7 +29079,7 @@
         },
         {
           "tag": "HomeHero",
-          "line": 27,
+          "line": 25,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./HomeHero",
@@ -29036,7 +29088,7 @@
         },
         {
           "tag": "Box",
-          "line": 37,
+          "line": 35,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -29045,7 +29097,7 @@
         },
         {
           "tag": "Typography",
-          "line": 37,
+          "line": 35,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -29054,7 +29106,69 @@
         },
         {
           "tag": "HeroExample",
-          "line": 43,
+          "line": 41,
+          "occurrences": 1,
+          "kind": "local-composition",
+          "source": "src/components/home/HomeHero.stories.tsx"
+        }
+      ],
+      "unresolved": [],
+      "status": "real-source-render"
+    },
+    {
+      "id": "pages-home-hero--single-page",
+      "export": "SinglePage",
+      "label": "Single Page",
+      "title": "Components/Pages/Home/Sections/Hero",
+      "file": "src/components/home/HomeHero.stories.tsx",
+      "renderKind": "explicit render",
+      "components": [
+        {
+          "source": "src/components/home/HomeHero.tsx",
+          "symbol": "default",
+          "binding": "HomeHero"
+        }
+      ],
+      "elements": [
+        {
+          "tag": "ComponentFixture",
+          "line": 42,
+          "occurrences": 1,
+          "kind": "source-component",
+          "origin": "../../../.storybook/fixtures/ComponentFixture",
+          "source": ".storybook/fixtures/ComponentFixture.tsx",
+          "symbol": "default"
+        },
+        {
+          "tag": "HomeHero",
+          "line": 25,
+          "occurrences": 1,
+          "kind": "source-component",
+          "origin": "./HomeHero",
+          "source": "src/components/home/HomeHero.tsx",
+          "symbol": "default"
+        },
+        {
+          "tag": "Box",
+          "line": 35,
+          "occurrences": 1,
+          "kind": "package-component",
+          "origin": "@mui/material",
+          "source": null,
+          "symbol": "Box"
+        },
+        {
+          "tag": "Typography",
+          "line": 35,
+          "occurrences": 1,
+          "kind": "package-component",
+          "origin": "@mui/material",
+          "source": null,
+          "symbol": "Typography"
+        },
+        {
+          "tag": "HeroExample",
+          "line": 42,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/components/home/HomeHero.stories.tsx"
@@ -30045,7 +30159,7 @@
       "elements": [
         {
           "tag": "AppFooter",
-          "line": 23,
+          "line": 18,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./AppFooter",
@@ -31573,7 +31687,7 @@
       "elements": [
         {
           "tag": "AppFooter",
-          "line": 10,
+          "line": 11,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./AppFooter",
@@ -31601,7 +31715,35 @@
       "elements": [
         {
           "tag": "AppFooter",
-          "line": 11,
+          "line": 12,
+          "occurrences": 1,
+          "kind": "source-component",
+          "origin": "./AppFooter",
+          "source": "src/components/layout/AppFooter.tsx",
+          "symbol": "default"
+        }
+      ],
+      "unresolved": [],
+      "status": "real-source-render"
+    },
+    {
+      "id": "layout-appfooter--disclosures",
+      "export": "Disclosures",
+      "label": "Disclosures",
+      "title": "Components/Feedback and overlays/Dialogs and drawers/Application dialogs/Footer documents",
+      "file": "src/components/layout/FooterDialogs.stories.tsx",
+      "renderKind": "explicit render",
+      "components": [
+        {
+          "source": "src/components/layout/AppFooter.tsx",
+          "symbol": "default",
+          "binding": "AppFooter"
+        }
+      ],
+      "elements": [
+        {
+          "tag": "AppFooter",
+          "line": 13,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./AppFooter",
@@ -40294,7 +40436,7 @@
       "elements": [
         {
           "tag": "HomeHero",
-          "line": 7,
+          "line": 10,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../components/home/HomeHero",
@@ -40303,7 +40445,7 @@
         },
         {
           "tag": "HomeQuoteSection",
-          "line": 11,
+          "line": 14,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../components/home/HomeHero",
@@ -40357,7 +40499,7 @@
       "elements": [
         {
           "tag": "React.StrictMode",
-          "line": 104,
+          "line": 101,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "react",
@@ -40366,19 +40508,19 @@
         },
         {
           "tag": "p",
-          "line": 105,
+          "line": 102,
           "occurrences": 1,
           "kind": "native-element"
         },
         {
           "tag": "a",
-          "line": 106,
+          "line": 103,
           "occurrences": 1,
           "kind": "native-element"
         },
         {
           "tag": "App",
-          "line": 108,
+          "line": 105,
           "occurrences": 1,
           "kind": "unresolved"
         }
@@ -40392,7 +40534,7 @@
       "elements": [
         {
           "tag": "Stack",
-          "line": 479,
+          "line": 475,
           "occurrences": 4,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -40401,7 +40543,7 @@
         },
         {
           "tag": "Alert",
-          "line": 480,
+          "line": 476,
           "occurrences": 3,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -40410,7 +40552,7 @@
         },
         {
           "tag": "HeadingScope",
-          "line": 482,
+          "line": 478,
           "occurrences": 2,
           "kind": "source-component",
           "origin": "../../components/layout/SectionHeading",
@@ -40419,7 +40561,7 @@
         },
         {
           "tag": "EligibilityFields",
-          "line": 484,
+          "line": 480,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../sections/ConfiguredEligibilityFields",
@@ -40428,7 +40570,7 @@
         },
         {
           "tag": "CoverageCategorySelector",
-          "line": 497,
+          "line": 493,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../components/coverage/CoverageCategorySelector",
@@ -40437,7 +40579,7 @@
         },
         {
           "tag": "FieldGrid",
-          "line": 507,
+          "line": 503,
           "occurrences": 2,
           "kind": "source-component",
           "origin": "../../components/layout/FieldGrid",
@@ -40446,7 +40588,7 @@
         },
         {
           "tag": "SectionDivider",
-          "line": 511,
+          "line": 507,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../components/layout/SectionDivider",
@@ -40455,7 +40597,7 @@
         },
         {
           "tag": "FieldRenderer",
-          "line": 512,
+          "line": 508,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../components/forms/FieldRenderer",
@@ -40464,7 +40606,7 @@
         },
         {
           "tag": "Button",
-          "line": 517,
+          "line": 513,
           "occurrences": 2,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -40473,7 +40615,7 @@
         },
         {
           "tag": "EmptyState",
-          "line": 529,
+          "line": 525,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../components/feedback/EmptyState",
@@ -40482,7 +40624,7 @@
         },
         {
           "tag": "Divider",
-          "line": 538,
+          "line": 534,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -40491,7 +40633,7 @@
         },
         {
           "tag": "CategoryHeader",
-          "line": 556,
+          "line": 552,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../components/layout/CategoryHeader",
@@ -40500,7 +40642,7 @@
         },
         {
           "tag": "EstimatorProductCard",
-          "line": 582,
+          "line": 578,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../sections/ConfiguredEstimatorProductCard",
@@ -40509,7 +40651,7 @@
         },
         {
           "tag": "ControlledFieldRenderer",
-          "line": 601,
+          "line": 597,
           "occurrences": 2,
           "kind": "source-component",
           "origin": "../../components/forms/ControlledFieldRenderer",
@@ -40518,7 +40660,7 @@
         },
         {
           "tag": "Typography",
-          "line": 628,
+          "line": 624,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -40527,7 +40669,7 @@
         },
         {
           "tag": "Box",
-          "line": 629,
+          "line": 625,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -40536,7 +40678,7 @@
         },
         {
           "tag": "TotalCostSummary",
-          "line": 647,
+          "line": 643,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../sections/ConfiguredTotalCostSummary",
@@ -40545,13 +40687,13 @@
         },
         {
           "tag": "sup",
-          "line": 653,
+          "line": 649,
           "occurrences": 1,
           "kind": "native-element"
         },
         {
           "tag": "RateFrequencyControl",
-          "line": 659,
+          "line": 655,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../components/coverage/RateFrequencyControl",
@@ -40560,7 +40702,7 @@
         },
         {
           "tag": "ArrowForwardRoundedIcon",
-          "line": 672,
+          "line": 668,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/icons-material/ArrowForwardRounded",
@@ -40569,7 +40711,7 @@
         },
         {
           "tag": "AppDrawer",
-          "line": 685,
+          "line": 681,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../components/layout/AppDrawer",
@@ -43473,7 +43615,7 @@
       "elements": [
         {
           "tag": "FieldGrid",
-          "line": 82,
+          "line": 83,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../layout/FieldGrid",
@@ -43482,7 +43624,7 @@
         },
         {
           "tag": "Box",
-          "line": 85,
+          "line": 86,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -43491,7 +43633,7 @@
         },
         {
           "tag": "CheckRoundedIcon",
-          "line": 86,
+          "line": 87,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/icons-material/CheckRounded",
@@ -43500,7 +43642,7 @@
         },
         {
           "tag": "FieldRenderer",
-          "line": 95,
+          "line": 96,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./FieldRenderer",
@@ -43509,7 +43651,7 @@
         },
         {
           "tag": "ControlledFieldRenderer",
-          "line": 98,
+          "line": 99,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./ControlledFieldRenderer",
@@ -43518,7 +43660,7 @@
         },
         {
           "tag": "Alert",
-          "line": 104,
+          "line": 105,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -43719,7 +43861,7 @@
         },
         {
           "tag": "PhoneField",
-          "line": 984,
+          "line": 985,
           "occurrences": 2,
           "kind": "source-component",
           "origin": "./PhoneField",
@@ -43728,14 +43870,14 @@
         },
         {
           "tag": "SsnField",
-          "line": 993,
+          "line": 994,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/components/forms/FieldRenderer.tsx"
         },
         {
           "tag": "FieldRendererInput",
-          "line": 1021,
+          "line": 1022,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/components/forms/FieldRenderer.tsx"
@@ -44362,7 +44504,7 @@
       "elements": [
         {
           "tag": "Stack",
-          "line": 8,
+          "line": 9,
           "occurrences": 3,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44371,7 +44513,7 @@
         },
         {
           "tag": "Box",
-          "line": 10,
+          "line": 11,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44380,7 +44522,7 @@
         },
         {
           "tag": "Typography",
-          "line": 22,
+          "line": 23,
           "occurrences": 2,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44455,7 +44597,7 @@
       "elements": [
         {
           "tag": "Stack",
-          "line": 9,
+          "line": 10,
           "occurrences": 2,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44464,7 +44606,7 @@
         },
         {
           "tag": "Typography",
-          "line": 11,
+          "line": 12,
           "occurrences": 2,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44473,7 +44615,7 @@
         },
         {
           "tag": "CoverageOptionsPanel",
-          "line": 19,
+          "line": 20,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../coverage/CoverageOptionsPanel",
@@ -44488,8 +44630,8 @@
       "elements": [
         {
           "tag": "Box",
-          "line": 57,
-          "occurrences": 4,
+          "line": 58,
+          "occurrences": 8,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
@@ -44497,7 +44639,7 @@
         },
         {
           "tag": "Stack",
-          "line": 60,
+          "line": 59,
           "occurrences": 4,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44506,16 +44648,22 @@
         },
         {
           "tag": "Typography",
-          "line": 62,
-          "occurrences": 5,
+          "line": 63,
+          "occurrences": 4,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
           "symbol": "Typography"
         },
         {
+          "tag": "span",
+          "line": 68,
+          "occurrences": 1,
+          "kind": "native-element"
+        },
+        {
           "tag": "EligibilityFields",
-          "line": 70,
+          "line": 76,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../forms/EligibilityFields",
@@ -44524,8 +44672,8 @@
         },
         {
           "tag": "Button",
-          "line": 80,
-          "occurrences": 3,
+          "line": 86,
+          "occurrences": 4,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
@@ -44533,7 +44681,7 @@
         },
         {
           "tag": "CircularProgress",
-          "line": 88,
+          "line": 94,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44541,8 +44689,17 @@
           "symbol": "CircularProgress"
         },
         {
+          "tag": "ArrowForwardRoundedIcon",
+          "line": 127,
+          "occurrences": 2,
+          "kind": "package-component",
+          "origin": "@mui/icons-material/ArrowForwardRounded",
+          "source": null,
+          "symbol": "default"
+        },
+        {
           "tag": "HomeTagline",
-          "line": 165,
+          "line": 217,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./HomeTagline",
@@ -44551,7 +44708,7 @@
         },
         {
           "tag": "InlineContentLinks",
-          "line": 174,
+          "line": 239,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../content/InlineContentLinks",
@@ -44559,20 +44716,36 @@
           "symbol": "default"
         },
         {
-          "tag": "Link",
-          "line": 202,
-          "occurrences": 2,
-          "kind": "package-component",
-          "origin": "@mui/material",
-          "source": null,
-          "symbol": "Link"
-        },
-        {
-          "tag": "HomeQuoteSection",
-          "line": 211,
+          "tag": "HomeHeroActions",
+          "line": 243,
           "occurrences": 1,
           "kind": "local-composition",
           "source": "src/components/home/HomeHero.tsx"
+        },
+        {
+          "tag": "UnderwriterCredentials",
+          "line": 246,
+          "occurrences": 1,
+          "kind": "source-component",
+          "origin": "./UnderwriterCredentials",
+          "source": "src/components/home/UnderwriterCredentials.tsx",
+          "symbol": "default"
+        },
+        {
+          "tag": "HomeQuoteSection",
+          "line": 301,
+          "occurrences": 1,
+          "kind": "local-composition",
+          "source": "src/components/home/HomeHero.tsx"
+        },
+        {
+          "tag": "ExpandMoreRoundedIcon",
+          "line": 304,
+          "occurrences": 1,
+          "kind": "package-component",
+          "origin": "@mui/icons-material/ExpandMoreRounded",
+          "source": null,
+          "symbol": "default"
         }
       ],
       "dynamicOrUnresolvedBindings": []
@@ -44590,11 +44763,11 @@
           "symbol": "Chip"
         },
         {
-          "tag": "VerifiedUserRoundedIcon",
+          "tag": "VerifiedUserOutlinedIcon",
           "line": 7,
           "occurrences": 1,
           "kind": "package-component",
-          "origin": "@mui/icons-material/VerifiedUserRounded",
+          "origin": "@mui/icons-material/VerifiedUserOutlined",
           "source": null,
           "symbol": "default"
         }
@@ -44606,7 +44779,7 @@
       "elements": [
         {
           "tag": "ApplicationReviewDrawerContent",
-          "line": 49,
+          "line": 54,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../content/ApplicationReviewDrawerContent",
@@ -44615,7 +44788,7 @@
         },
         {
           "tag": "QuickDecisionDrawerContent",
-          "line": 53,
+          "line": 58,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../content/QuickDecisionExplainer",
@@ -44624,7 +44797,7 @@
         },
         {
           "tag": "InlineDrawerLink",
-          "line": 61,
+          "line": 66,
           "occurrences": 2,
           "kind": "source-component",
           "origin": "../content/QuickDecisionExplainer",
@@ -44633,7 +44806,7 @@
         },
         {
           "tag": "QuickDecisionMark",
-          "line": 74,
+          "line": 79,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../content/QuickDecisionExplainer",
@@ -44642,7 +44815,7 @@
         },
         {
           "tag": "Stack",
-          "line": 86,
+          "line": 91,
           "occurrences": 5,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44651,7 +44824,7 @@
         },
         {
           "tag": "Typography",
-          "line": 98,
+          "line": 110,
           "occurrences": 5,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44660,7 +44833,7 @@
         },
         {
           "tag": "Box",
-          "line": 111,
+          "line": 123,
           "occurrences": 5,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44669,7 +44842,7 @@
         },
         {
           "tag": "ApplyingStepIllustration",
-          "line": 153,
+          "line": 179,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./ApplyingStepIllustration",
@@ -44678,7 +44851,7 @@
         },
         {
           "tag": "ApplicationPreview",
-          "line": 206,
+          "line": 233,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../home/ApplicationPreview",
@@ -44693,7 +44866,7 @@
       "elements": [
         {
           "tag": "Stack",
-          "line": 6,
+          "line": 14,
           "occurrences": 6,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44702,7 +44875,7 @@
         },
         {
           "tag": "Box",
-          "line": 8,
+          "line": 18,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44711,8 +44884,8 @@
         },
         {
           "tag": "Typography",
-          "line": 21,
-          "occurrences": 6,
+          "line": 25,
+          "occurrences": 7,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
@@ -44720,7 +44893,7 @@
         },
         {
           "tag": "sup",
-          "line": 66,
+          "line": 76,
           "occurrences": 1,
           "kind": "native-element"
         }
@@ -44849,8 +45022,8 @@
       "elements": [
         {
           "tag": "Box",
-          "line": 38,
-          "occurrences": 13,
+          "line": 44,
+          "occurrences": 9,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
@@ -44858,98 +45031,56 @@
         },
         {
           "tag": "Stack",
-          "line": 65,
-          "occurrences": 8,
+          "line": 62,
+          "occurrences": 3,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
           "symbol": "Stack"
         },
         {
-          "tag": "Typography",
-          "line": 66,
-          "occurrences": 10,
-          "kind": "package-component",
-          "origin": "@mui/material",
-          "source": null,
-          "symbol": "Typography"
-        },
-        {
-          "tag": "br",
-          "line": 74,
-          "occurrences": 8,
-          "kind": "native-element"
-        },
-        {
-          "tag": "LanguageRoundedIcon",
-          "line": 99,
-          "occurrences": 1,
-          "kind": "package-component",
-          "origin": "@mui/icons-material/LanguageRounded",
-          "source": null,
-          "symbol": "default"
-        },
-        {
           "tag": "Link",
-          "line": 102,
-          "occurrences": 5,
+          "line": 64,
+          "occurrences": 4,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
           "symbol": "Link"
         },
         {
-          "tag": "EmailRoundedIcon",
-          "line": 115,
-          "occurrences": 1,
-          "kind": "package-component",
-          "origin": "@mui/icons-material/EmailRounded",
-          "source": null,
-          "symbol": "default"
-        },
-        {
-          "tag": "PhoneRoundedIcon",
-          "line": 129,
-          "occurrences": 1,
-          "kind": "package-component",
-          "origin": "@mui/icons-material/PhoneRounded",
-          "source": null,
-          "symbol": "default"
-        },
-        {
-          "tag": "AccessTimeRoundedIcon",
-          "line": 143,
-          "occurrences": 1,
-          "kind": "package-component",
-          "origin": "@mui/icons-material/AccessTimeRounded",
-          "source": null,
-          "symbol": "default"
-        },
-        {
           "tag": "span",
-          "line": 156,
-          "occurrences": 3,
+          "line": 81,
+          "occurrences": 2,
           "kind": "native-element"
         },
         {
-          "tag": "sup",
-          "line": 255,
+          "tag": "Fragment",
+          "line": 82,
+          "occurrences": 1,
+          "kind": "package-component",
+          "origin": "react",
+          "source": null,
+          "symbol": "Fragment"
+        },
+        {
+          "tag": "wbr",
+          "line": 82,
           "occurrences": 1,
           "kind": "native-element"
         },
         {
           "tag": "AppModal",
-          "line": 276,
-          "occurrences": 2,
+          "line": 95,
+          "occurrences": 1,
           "kind": "source-component",
-          "origin": "../layout/AppModal",
+          "origin": "./AppModal",
           "source": "src/components/layout/AppModal.tsx",
           "symbol": "default"
         },
         {
           "tag": "PrintAction",
-          "line": 281,
-          "occurrences": 2,
+          "line": 96,
+          "occurrences": 1,
           "kind": "source-component",
           "origin": "../content/PrintAction",
           "source": "src/components/content/PrintAction.tsx",
@@ -44957,12 +45088,33 @@
         },
         {
           "tag": "LegalDocList",
-          "line": 290,
-          "occurrences": 2,
+          "line": 99,
+          "occurrences": 1,
           "kind": "source-component",
           "origin": "../content/LegalDocList",
           "source": "src/components/content/LegalDocList.tsx",
           "symbol": "default"
+        },
+        {
+          "tag": "Typography",
+          "line": 101,
+          "occurrences": 3,
+          "kind": "package-component",
+          "origin": "@mui/material",
+          "source": null,
+          "symbol": "Typography"
+        },
+        {
+          "tag": "strong",
+          "line": 104,
+          "occurrences": 1,
+          "kind": "native-element"
+        },
+        {
+          "tag": "sup",
+          "line": 106,
+          "occurrences": 1,
+          "kind": "native-element"
         }
       ],
       "dynamicOrUnresolvedBindings": []
@@ -44972,7 +45124,7 @@
       "elements": [
         {
           "tag": "ClientHelpBanner",
-          "line": 94,
+          "line": 91,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./ClientHelpBanner",
@@ -44981,7 +45133,7 @@
         },
         {
           "tag": "AppBar",
-          "line": 95,
+          "line": 92,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44990,7 +45142,7 @@
         },
         {
           "tag": "Toolbar",
-          "line": 106,
+          "line": 102,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -44999,25 +45151,25 @@
         },
         {
           "tag": "Box",
-          "line": 118,
-          "occurrences": 5,
+          "line": 113,
+          "occurrences": 3,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
           "symbol": "Box"
         },
         {
-          "tag": "Typography",
-          "line": 129,
+          "tag": "HeaderBrand",
+          "line": 123,
           "occurrences": 1,
-          "kind": "package-component",
-          "origin": "@mui/material",
-          "source": null,
-          "symbol": "Typography"
+          "kind": "source-component",
+          "origin": "./HeaderBrand",
+          "source": "src/components/layout/HeaderBrand.tsx",
+          "symbol": "default"
         },
         {
           "tag": "Stack",
-          "line": 157,
+          "line": 128,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -45026,7 +45178,7 @@
         },
         {
           "tag": "IconButton",
-          "line": 159,
+          "line": 130,
           "occurrences": 2,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -45035,7 +45187,7 @@
         },
         {
           "tag": "Badge",
-          "line": 174,
+          "line": 145,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -45044,7 +45196,7 @@
         },
         {
           "tag": "ShoppingCartRoundedIcon",
-          "line": 179,
+          "line": 150,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/icons-material/ShoppingCartRounded",
@@ -45053,7 +45205,7 @@
         },
         {
           "tag": "MenuRoundedIcon",
-          "line": 190,
+          "line": 162,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/icons-material/MenuRounded",
@@ -45062,7 +45214,7 @@
         },
         {
           "tag": "LinearProgress",
-          "line": 199,
+          "line": 171,
           "occurrences": 1,
           "kind": "package-component",
           "origin": "@mui/material",
@@ -45071,7 +45223,7 @@
         },
         {
           "tag": "AppMenu",
-          "line": 222,
+          "line": 193,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "./AppMenu",
@@ -45080,7 +45232,7 @@
         },
         {
           "tag": "AppDrawer",
-          "line": 229,
+          "line": 200,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../layout/AppDrawer",
@@ -45089,7 +45241,7 @@
         },
         {
           "tag": "CoverageCart",
-          "line": 235,
+          "line": 206,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../../app/sections/ConfiguredCoverageCart",
@@ -46085,6 +46237,30 @@
     {
       "source": "src/components/layout/FormShell.tsx",
       "elements": [],
+      "dynamicOrUnresolvedBindings": []
+    },
+    {
+      "source": "src/components/layout/HeaderBrand.tsx",
+      "elements": [
+        {
+          "tag": "Box",
+          "line": 9,
+          "occurrences": 2,
+          "kind": "package-component",
+          "origin": "@mui/material",
+          "source": null,
+          "symbol": "Box"
+        },
+        {
+          "tag": "Typography",
+          "line": 11,
+          "occurrences": 1,
+          "kind": "package-component",
+          "origin": "@mui/material",
+          "source": null,
+          "symbol": "Typography"
+        }
+      ],
       "dynamicOrUnresolvedBindings": []
     },
     {
@@ -48847,7 +49023,7 @@
       "elements": [
         {
           "tag": "QuickDecisionMark",
-          "line": 129,
+          "line": 175,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/content/QuickDecisionExplainer",
@@ -48856,8 +49032,8 @@
         },
         {
           "tag": "Stack",
-          "line": 141,
-          "occurrences": 5,
+          "line": 187,
+          "occurrences": 4,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
@@ -48865,7 +49041,7 @@
         },
         {
           "tag": "HomeTagline",
-          "line": 156,
+          "line": 202,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/home/HomeTagline",
@@ -48874,8 +49050,8 @@
         },
         {
           "tag": "Typography",
-          "line": 157,
-          "occurrences": 5,
+          "line": 203,
+          "occurrences": 4,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
@@ -48883,8 +49059,8 @@
         },
         {
           "tag": "Box",
-          "line": 165,
-          "occurrences": 8,
+          "line": 211,
+          "occurrences": 10,
           "kind": "package-component",
           "origin": "@mui/material",
           "source": null,
@@ -48892,7 +49068,7 @@
         },
         {
           "tag": "ConfiguredHomeQuoteSection",
-          "line": 209,
+          "line": 255,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../app/sections/ConfiguredHomeHero",
@@ -48900,26 +49076,17 @@
           "symbol": "ConfiguredHomeQuoteSection"
         },
         {
-          "tag": "Button",
-          "line": 214,
-          "occurrences": 4,
-          "kind": "package-component",
-          "origin": "@mui/material",
-          "source": null,
-          "symbol": "Button"
-        },
-        {
-          "tag": "Link",
-          "line": 218,
+          "tag": "HomeHeroActions",
+          "line": 260,
           "occurrences": 1,
-          "kind": "package-component",
-          "origin": "@mui/material",
-          "source": null,
-          "symbol": "Link"
+          "kind": "source-component",
+          "origin": "../components/home/HomeHero",
+          "source": "src/components/home/HomeHero.tsx",
+          "symbol": "HomeHeroActions"
         },
         {
           "tag": "HomeHero",
-          "line": 223,
+          "line": 264,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../app/sections/ConfiguredHomeHero",
@@ -48928,7 +49095,7 @@
         },
         {
           "tag": "SinglePageApplication",
-          "line": 240,
+          "line": 284,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../app/SinglePageApplication",
@@ -48937,7 +49104,7 @@
         },
         {
           "tag": "HowApplyingWorksPanel",
-          "line": 245,
+          "line": 289,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/home/HowApplyingWorksPanel",
@@ -48946,7 +49113,7 @@
         },
         {
           "tag": "HomeCoverageSection",
-          "line": 254,
+          "line": 299,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../app/sections/ConfiguredHomeCoverageSection",
@@ -48955,7 +49122,7 @@
         },
         {
           "tag": "AssociationIntroduction",
-          "line": 255,
+          "line": 300,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/home/AssociationIntroduction",
@@ -48964,7 +49131,7 @@
         },
         {
           "tag": "UnderwriterCredentials",
-          "line": 256,
+          "line": 301,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/home/UnderwriterCredentials",
@@ -48973,7 +49140,7 @@
         },
         {
           "tag": "Fragment",
-          "line": 260,
+          "line": 305,
           "occurrences": 2,
           "kind": "package-component",
           "origin": "react",
@@ -48982,7 +49149,7 @@
         },
         {
           "tag": "HeroClouds",
-          "line": 265,
+          "line": 310,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/home/HeroClouds",
@@ -48990,8 +49157,17 @@
           "symbol": "default"
         },
         {
+          "tag": "Button",
+          "line": 329,
+          "occurrences": 3,
+          "kind": "package-component",
+          "origin": "@mui/material",
+          "source": null,
+          "symbol": "Button"
+        },
+        {
           "tag": "AppModal",
-          "line": 290,
+          "line": 351,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/AppModal",
@@ -49000,7 +49176,7 @@
         },
         {
           "tag": "AppDrawer",
-          "line": 296,
+          "line": 357,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/layout/AppDrawer",
@@ -49009,7 +49185,7 @@
         },
         {
           "tag": "ApplicationReviewDrawerContent",
-          "line": 302,
+          "line": 363,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../content/helpContent",
@@ -49018,7 +49194,7 @@
         },
         {
           "tag": "QuickDecisionDrawerContent",
-          "line": 304,
+          "line": 365,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../components/content/QuickDecisionExplainer",
@@ -49027,7 +49203,7 @@
         },
         {
           "tag": "QuoteCalculator",
-          "line": 308,
+          "line": 369,
           "occurrences": 1,
           "kind": "source-component",
           "origin": "../app/workflows/QuoteCalculator",
@@ -50111,7 +50287,7 @@
     ".storybook/beneficiaryScenarios.ts": "6a8ba1a27f6f08759a10b3062ccb6db44c5ba972bec9733cdb1d2960c155986d",
     ".storybook/contactStoryForm.tsx": "44aabc4d5f1d7fa6c6f6e95c401600a84a9c16a8c912be82af6bdd608fdb6033",
     ".storybook/costBreakdownExample.tsx": "acf76a969831f0f89223b7ef4a4dfb34adcb2d83b73190e8fd76e34c62b93914",
-    ".storybook/coveragePageExample.tsx": "edb08779a2ef1cce5dcd6959fd7114dc8cbcf07fcd51c6e67a43c7710082258d",
+    ".storybook/coveragePageExample.tsx": "91b469591f7d565a6c2962832978c4f15c8103d81f9eaa7bff417757b02a85c2",
     ".storybook/coverageScenario.tsx": "80c3ee0c7ecf8f82af0ab66e0ba78f44bfb7768e091ad5be0229ba3a6fb410ef",
     ".storybook/eligibilityStoryForm.tsx": "188664c147c6bbf56781f662451802941831eb34f6cb93da1ee6537506f4feb9",
     ".storybook/fixtures/ComponentFixture.tsx": "0cb1e49e43e62cf2be8878d796cf7a2700b949d587ac5afaa2f7e331a2b93614",
@@ -50129,7 +50305,7 @@
     ".storybook/previewInteractions.ts": "d0a1fd3671a64087b4769c30282c7d7520b0a31fc5a7b10af83342d0ab94f46d",
     ".storybook/recoveryPageExample.tsx": "c66362118460418cf429b4e6684e5ece2fc887d65600c77956bc7954fefb573a",
     "scripts/audit-storybook-components.mjs": "a68ec199964fbe474a24dd380995305f975a1815e5fda43168c1e7b797c79324",
-    "scripts/generate-component-catalog.mjs": "ea7a0b4c5771c7e26993c05fdabaf9c8f089528bf865fb95caaeed6d46228b37",
+    "scripts/generate-component-catalog.mjs": "2dda1dac604123980ceab31f1101af34342f07218e624e3f2eee5ced32f33de4",
     "scripts/storybook-component-analysis.mjs": "5830c7fdc5e191c92c9d0d5a0f7f84e2fdc4e6bd99a0603f72effebee093a7df",
     "scripts/storybook-component-analysis.test.mjs": "01160b545c33d32c4eea12e5474bab522ab178bb07a8519d83724cfc17cefa1d",
     "src/app/App.tsx": "602b2b05921e3380ab377ed2ab5755ce02df7b4e62d63b3ee80bb45c57608131",
@@ -50159,11 +50335,11 @@
     "src/app/sections/ConfiguredHealthQuestionList.tsx": "c0b11c1723ea99594f9733e68673387bf8257a21e874720c2f8357d02d7e685a",
     "src/app/sections/ConfiguredHealthQuestions.tsx": "7e687713c29f12ee30bb27fe7ec0ff59ef57084e1134ce6e33d8da0ae5aca6b1",
     "src/app/sections/ConfiguredHomeCoverageSection.tsx": "0e6a5daa787618ab16dd7e44f17bd24fb01222319b2290b051042d65d4ce07f7",
-    "src/app/sections/ConfiguredHomeHero.tsx": "38b7968473dedd4e8f64f991239f3cd6af3fd621d19d269c764e439a836b6bcc",
+    "src/app/sections/ConfiguredHomeHero.tsx": "c5264bdf04ef4840138d656bf27d85809c4116d326d606a5d4272e443f72b1ab",
     "src/app/sections/ConfiguredProductCatalog.tsx": "b2e8380a661ca0c95f9afb0fd11ec4ad44e3c1a1b65ca9281aecdae8c89b862b",
     "src/app/sections/ConfiguredTotalCostSummary.tsx": "3a9fac7bd0a7b67f0d26b9fc4319a9f9f8d30939b9b667503ef6e69c87172359",
-    "src/app/startPortal.tsx": "3edec759434a4622acdb09c70216c04a5b257bd7cf54baf3ae4e0dd4ca988cb8",
-    "src/app/workflows/QuoteCalculator.tsx": "c3bf1c367c6b1eb7b888aa0d8e74f367e64ab96eb4e7f2248d42df73ce56a219",
+    "src/app/startPortal.tsx": "93a746bf2dae46e6eab160b192d92eaf522c7620e22961b3f68c33fc6b0b8981",
+    "src/app/workflows/QuoteCalculator.tsx": "ab7d15d4f33b39741f9834a4bab348cd50fe2a771258c1831bca4aab5bb0dc2c",
     "src/components/beneficiary/BeneficiaryDialogs.stories.tsx": "3d5f6505523bfe25f0aafabc91060400954eddd21d7242e6bd9242abe82771cc",
     "src/components/beneficiary/BeneficiaryPage.stories.tsx": "22c4fec49360d48bf04fb8c7dbcdbbbe875a73634d7781cc3cc4843a09155d49",
     "src/components/beneficiary/BeneficiaryProductRecords.stories.tsx": "eb5073987a439dba98221fc0e96bde008a7ea8bd14a0dddbae58b1ef497869b0",
@@ -50183,15 +50359,15 @@
     "src/components/content/InlineContentLinks.tsx": "c220ac9e3c9854343b8a156a220174322c0decc4326548e2ba13e7aeaaba8c96",
     "src/components/content/LegalDocList.stories.tsx": "c8bba81f26cffc7f3ce5745e87d9cafb2e4d376856ad9ad855d7b9390e0ec3f9",
     "src/components/content/LegalDocList.tsx": "95a19dae573247d4a5042d6d226523e19cc3699734fb6612bed328a76aa20166",
-    "src/components/content/LegalReviewSection.stories.tsx": "6f34ad266578906241b7550394e2ecb0e3d11185d8456bae73b380bf81aae46f",
-    "src/components/content/LegalReviewSection.tsx": "d34a1854dec488b0b854f5ec1131a41425f241c9a329ab3bd037623a9f118ddf",
+    "src/components/content/LegalReviewSection.stories.tsx": "17b4bc230b414600f020e0aa0bcbc7c598e65dfebf61b9c5ee9bb5e9a59de460",
+    "src/components/content/LegalReviewSection.tsx": "dab96c6ad39ef7df6f26455cce71c27ef033c5b80aee8be643c54b1763463476",
     "src/components/content/PageHelpChips.stories.tsx": "9a8d083ea7026b8cbbac88b54c9821fc4e617422b8c9a3288ee049e20545e8a4",
     "src/components/content/PageHelpChips.tsx": "fc68f756a1b4aacfae5fe432ab5349ee44bfe2a8dc875634fda451a2d6dbf7ea",
     "src/components/content/PrintAction.stories.tsx": "ca20e62518a1aa923c2414c48d059a2563cffc8dc4d8f4131afbe7e0bfe596d5",
     "src/components/content/PrintAction.tsx": "ab1f9126b788d5450cea34cd02137390bda0cb974782cadc0ed5e69c92932738",
     "src/components/content/QuickDecision.stories.tsx": "0fcf3d65768c7ef48136e6bef404ff816ae81ee2f99b4a3fdb98d9848e437a25",
     "src/components/content/QuickDecisionExplainer.tsx": "641fd33b5f5c99eb0055615ea1abe1fe20fda028471381fcc963d0efe4dfa232",
-    "src/components/content/QuickDecisionInfoBox.tsx": "58682d831b71c53dfdca9e927b85ce307bf7afd117a27982c049d4e54d204440",
+    "src/components/content/QuickDecisionInfoBox.tsx": "3f02ae0cc7278a0f080c526df009dcb2e0706372c27cc930bc615d3efc5ac8f0",
     "src/components/coverage/CoverageAmountField.tsx": "80235070431ea48fb69319cbb7b3263595c9f1d17bfe082bb8ae0b87aa89c578",
     "src/components/coverage/CoverageCart.stories.tsx": "56f48cfb5fe9fbfe6b6535300b9be6e7b36edccdd595c779bab742ce625cf0e9",
     "src/components/coverage/CoverageCart.tsx": "8520a6e459639b9614a763078fbbf66853862bff12907b3838cd30486813394a",
@@ -50204,8 +50380,8 @@
     "src/components/coverage/CoveragePage.stories.tsx": "7399a4d3b514ed8ae2bc0f837bcb2dbcd38907ffb2f23e0abc54e87785c7a0e7",
     "src/components/coverage/CoveragePortfolioDrawer.stories.tsx": "9c2b7a994610ab8f9cf5eabde15dcc2ffd66dc8b1d80cc7063e86b770cebe497",
     "src/components/coverage/CoveragePortfolioDrawer.tsx": "922b839601f190e8344eed76842d1942249452152b3982d85dcc8a9b2e6f4f97",
-    "src/components/coverage/CoverageQuestions.stories.tsx": "777757164095d13a5e3636889d0812fec70b8614841dbcc1d2bb49cc414e8a89",
-    "src/components/coverage/CoverageQuestions.tsx": "01850fb68fd75c5027fdc2fe2f575ca8320179a94cf17128f18771ebf7961803",
+    "src/components/coverage/CoverageQuestions.stories.tsx": "5de0e1825e05d5a208083abcb71abc18235166cf050c6c8c075b990e8569c231",
+    "src/components/coverage/CoverageQuestions.tsx": "d334afcf09392634dc465aac71ca332e96f38d504ca0fdf60c8e57bce8d3a332",
     "src/components/coverage/CoverageSelectionFeedback.tsx": "991ff445fe017c5e8bbf0507e38770b4fb10225b37f934c14c9d0a6bc279b039",
     "src/components/coverage/EstimatedRate.stories.tsx": "abe8b3dde935db4faf7a3478182b8d97055b59f280af5d12737aa0f5fad0d367",
     "src/components/coverage/EstimatedRate.tsx": "1c08f61cf54802f455a8535e441b5c1512a1196ebe070a4e0efa5933584e33d8",
@@ -50215,27 +50391,27 @@
     "src/components/coverage/InlineCartDialogs.stories.tsx": "7b44288e860e4b96da36fede5bee2646407fd1bb867aeaf9b69ca16f7e8dbdd1",
     "src/components/coverage/ProductAdornments.stories.tsx": "f9b8345c477a5784555beabfc642b2f203107542965eca5176dd7412f4c844ef",
     "src/components/coverage/ProductCatalog.stories.tsx": "af3754aeaa14bccefcdd8450fefb5ff8620af0b06336ff547935cc59e13808e8",
-    "src/components/coverage/ProductCatalog.tsx": "5bf40a73b0f054bb3517125e2cdd80222564ec461f40798978ceadc0bab5fedc",
+    "src/components/coverage/ProductCatalog.tsx": "84b60615bf933354093cbb7ffb167dc3f155923d7d9e9a61d6f2630fbe877a08",
     "src/components/coverage/ProductCostBreakdown.stories.tsx": "f098757a9e4ccc839a7373199b282250b317d2ff0f2be5d3648919e16a827c0b",
     "src/components/coverage/ProductCostBreakdown.tsx": "3e9215d6742c1abf18c8ef23e80107b18d3373ac9793b5535713258d58a91a92",
     "src/components/coverage/QuickDecisionIcon.tsx": "23c9b26afbf4555832a325856f22dfbbb448689a783c88bd93e6cf6444d07022",
     "src/components/coverage/QuickDecisionIndicator.tsx": "8bbb546ae9f8f72f7c3d55d9833ae4f3a176c8430acfd6cecf499d8ef17215d5",
-    "src/components/coverage/QuoteCalculator.stories.tsx": "9504baeea9cf62ce32fe02a14eb94768d9743507ce8cdb54ba2c6a80f4c95103",
+    "src/components/coverage/QuoteCalculator.stories.tsx": "c0004182a80a7df31b22f2102f7f72c4f0b35255dbce2cc23ff11df01ee72add",
     "src/components/coverage/RateFrequencyControl.stories.tsx": "c02782aeba0aa107ca351caf346cbb2a5ef1b00ee84f5a1a3b633a2805959494",
     "src/components/coverage/RateFrequencyControl.tsx": "66b2668994fc1418bd997fc5e2372f398e3bc18d312c41879399bd353a9d8d22",
     "src/components/coverage/RateFrequencyToggle.stories.tsx": "4a163a29649b0160b34ddd8fb5bccd17212f45229e76bb180382f2a90a16600f",
     "src/components/coverage/RateFrequencyToggle.tsx": "91259fda90e717fde7d37c616f1f71cb4c422de348ddb31aec57ea6a8fdc8bde",
     "src/components/coverage/ReferenceRateTableLink.stories.tsx": "a72aed247d2f0e7796f48eaba8aa3b8ec45ac9e25629c87dcc3a664c5253e280",
     "src/components/coverage/ReferenceRateTableLink.tsx": "846dc4bd5f6c0fa65c223210fc8a7a5de498e0942bba6dde25ac7730e6fd850b",
-    "src/components/coverage/TotalCostSummary.stories.tsx": "cc640fbe90d5166da497552047087cf23494b3cca3753e5173a596bec2a227c1",
+    "src/components/coverage/TotalCostSummary.stories.tsx": "9efb6d93b5d071aae11d9f2f6ae6b61265c256807284468c7aada8c696644059",
     "src/components/coverage/TotalCostSummary.tsx": "c1369a8dc5a8bc4d5aa9490f927554f83d3fe11717cffee59f034976b221a095",
     "src/components/demo/ApplicantMockOutbox.tsx": "d7d6dd4abe9352078187b40a2cf483f8c01136f96ae6c5e3734adae524acb1a5",
     "src/components/demo/DemoApplicationActions.tsx": "8e3f19bc4b95269fd1917964163c7543bd2493d3d41146e724970aa5eab7a223",
     "src/components/eligibility/EligibilityChildren.stories.tsx": "0062f38e16f0a581fcbc22ff8d7ca8d2f37b9129d63b71b5b1ebd3f5a349e390",
-    "src/components/eligibility/EligibilityPage.stories.tsx": "7fa3e4c4fe8db8ea26f9f3e4d32b6e864b0bb606e6c207685f2c71b2b59694bd",
-    "src/components/eligibility/EligibilitySections.stories.tsx": "3e284b30268263eaedf8f3ce66dc2eb11fbd5792b4d19ad2449167e8f171afa2",
+    "src/components/eligibility/EligibilityPage.stories.tsx": "b7497a6210dc2909a9b90e9bea608759bb898abe75ac082de47d1ae6f6ea9883",
+    "src/components/eligibility/EligibilitySections.stories.tsx": "817f7d51c3002386ba0ea417b0b2cc88abad934510ed3fa2143e0bbf6d73eebe",
     "src/components/eligibility/EligibilitySections.tsx": "cbcd7578b0073c02f2287ccd7fd32c2cf9f3b98313866499fd7872ca1eeaca63",
-    "src/components/eligibility/EligibilitySpouse.stories.tsx": "82efc3a32e9c4ffdb9fc4924e5049b81241080c383dc989b56341d5f124f2109",
+    "src/components/eligibility/EligibilitySpouse.stories.tsx": "21051d1dcb654efe3eeb86c8d31540d1995ef7c2ea789344b414aed1a5a2742b",
     "src/components/feedback/AppSnackbar.stories.tsx": "318e022dc6bd17b7862589ffeae03ff8c876ed349f8beebff839fe789d263abc",
     "src/components/feedback/AppSnackbar.tsx": "626d7fc3c5a64691d740c4a509b89d4d9a2e9ab7ae9f29156a756b282136df57",
     "src/components/feedback/ApplicationErrorState.stories.tsx": "5cefe59d8096c96dfaac0b9e7de7108a0cc1b56fac38afa13d7290745bc26183",
@@ -50248,7 +50424,7 @@
     "src/components/feedback/InformationAlert.stories.tsx": "1686c55ffad3f3b2c27bb7488379c09e46ba8b16d3926dd6c50701b4c4a6c95b",
     "src/components/feedback/InformationAlert.tsx": "7452ac7ecc0ed5d9990a369df91a78053f45753dc7bb9869745c4ab8cddcf999",
     "src/components/feedback/LoadingSpinner.stories.tsx": "37401e6d450c2ebf36f57c8e989e88d36bde055795fdb296b0cd0fcfc16f5f51",
-    "src/components/feedback/LoadingSpinner.tsx": "46577ebf2244a52aebbc03d44e7ce5699034117e5a518fda9de99bb700b18a65",
+    "src/components/feedback/LoadingSpinner.tsx": "c952f23b254a6fb67685425f53c7671d809b5e1b0b2804cd540e47e8bfb247c5",
     "src/components/feedback/OfflineBanner.stories.tsx": "30a79ad078e914dda24aeaef2b49c78751d96d17e9dc10b1fd6171c3a2fc87a2",
     "src/components/feedback/OfflineBanner.tsx": "9362d119d8196a66d003604b7bada253a9898293cf1c6d991ab4dc68d25544af",
     "src/components/feedback/PageAlert.stories.tsx": "09f61c97ea26f9e97acb3c3ce3343f0e53ebaf41cc1482e680b1dba047da50f1",
@@ -50265,25 +50441,25 @@
     "src/components/feedback/SigningPage.stories.tsx": "3677b2df1b5bd992d3b7499bc85abb4f3149a0be367a66082cb04ad3ffc47590",
     "src/components/forms/AddressFields.stories.tsx": "479915f77b11f9e7e651b18fc58d458a8f679683df40efd35b82b5199160a419",
     "src/components/forms/AddressFields.tsx": "8a5936f6b883965be4607c91d597cfcc89d656502e7a6af171eaf6ace50b4465",
-    "src/components/forms/Button.stories.tsx": "5b5fb3ba3f6cb5efe4f3ba921ebcc648a822512078b4544989168f03a85794b2",
+    "src/components/forms/Button.stories.tsx": "63621fb5868e9465d4ca125813264df2b16d706f35e50d643d9d0c72e6f2be96",
     "src/components/forms/ConditionalGroup.stories.tsx": "ea37956329156677093b252ce3a49c1a9aa4e28e492cd18d86cd0286f5fd871f",
-    "src/components/forms/ConditionalGroup.tsx": "e393c19ddad4fa20cc851372cc9bb4d22b67f530a23e80f1bf175d7f5c7aefc6",
+    "src/components/forms/ConditionalGroup.tsx": "8ece536b4a32bee45fbc8e398a037474f0585bfd6177d7a2759536dab1a85c82",
     "src/components/forms/ControlledFieldRenderer.stories.tsx": "7e91e1cfe81bd08644b078b39b39259c2927159f4b4a328f4fdaf3bc049e0d76",
     "src/components/forms/ControlledFieldRenderer.tsx": "65535b862edad11ff67d9a408b0f8a89be3da4b6478791dd95c52ce25ac70a74",
     "src/components/forms/DynamicList.stories.tsx": "5ce08400e9b045b7add2942f5e8c54e127de098d131214502b21a481edd583ce",
     "src/components/forms/DynamicList.tsx": "8ad83f3017b1a4370cd442e881d18d65fc944e06848d12216259740c9892f0df",
     "src/components/forms/DynamicListItem.stories.tsx": "17e3079aa305e5acd4f24aa0df72810f800385fc41127c7a1376c9fa51bfc455",
     "src/components/forms/DynamicListItem.tsx": "785eaf119bbcd0b9a2405e740d8555711cda544bed1ecd9221fbeee7fb0de4bd",
-    "src/components/forms/EligibilityFields.stories.tsx": "2cf6878415ca3e26522fcf93a9f2abccbf91e5e410b37780d047b5c5dde3321f",
-    "src/components/forms/EligibilityFields.tsx": "d2f3cf3337b3f5f843926d6ff2df7cea0bda34bfc2d7abccf53b149caff7cf23",
+    "src/components/forms/EligibilityFields.stories.tsx": "20fa1295d9bec23eeda3eab8a3fc2df8fe415c2d319d7a739d97725ba2563f1c",
+    "src/components/forms/EligibilityFields.tsx": "79b33d9654e960bc413029b0f28216db72444243c39d70a2caf8c77b48023309",
     "src/components/forms/FieldRenderer.stories.tsx": "0f3f468144151e478dd20532a2a6a88e9bf439210a5928868267362354e2a4a9",
-    "src/components/forms/FieldRenderer.tsx": "98194ac6fec75a125119a132bd54c34e2e2bd812927b327e66e296680fd56cb0",
+    "src/components/forms/FieldRenderer.tsx": "1224a42fe16839badb83c3e7ba987af90462c1e97c96e0774dc91c6c1261db43",
     "src/components/forms/FormFieldDefinitions.tsx": "a9a0e69d2c430fdacbe59c7993630f86d6bda94c247e007c5d89d47eb4b90059",
     "src/components/forms/HealthDetailSummary.tsx": "daf6d7935d679024a8ab223eea4ee3f8fb035387fd0adafe8542147d3aa94155",
     "src/components/forms/HealthQuestion.stories.tsx": "1128ac87c312cad6dc4e0ad99a87f207aa1ef0ad5b2de185771b7c2dc57ce419",
     "src/components/forms/HealthQuestion.tsx": "82a8de842db667102bddf33eb204d4b828f585f8e92cc88d54bebb57172af8dd",
     "src/components/forms/HealthQuestionList.stories.tsx": "500e87c062ca6a90c53e3b8383a3a58d7730928340fe326f846020c1a3583386",
-    "src/components/forms/HealthQuestionList.tsx": "c5ab9a1f4594519972cc06bca9a7718bfb9b998e813ba5e8d1511b65c50bfcc5",
+    "src/components/forms/HealthQuestionList.tsx": "8d3ab8d0d809e9c98a355a751a0ff2898dba947ffa0759e8ce8c7b3bea9dd04d",
     "src/components/forms/HeightFields.stories.tsx": "51ea190c2c5dff4063ab4de7e2f3c8357cb77d299c64f32b10f3de187d1a7cec",
     "src/components/forms/Links.stories.tsx": "8b919f074ef646b46ac4a47aac30503cb268da72a001809b297124a68d7432b7",
     "src/components/forms/NameFields.stories.tsx": "e8b7174b3e627e33aa14e913c5808922e0a649f5575acef95b69d7ee53c86630",
@@ -50329,30 +50505,30 @@
     "src/components/home/ApplicationPreview.tsx": "264e1bd813915dd6de8b215450ca0d8180428807c9b9470915d39127e57c486c",
     "src/components/home/ApplyingStepIllustration.tsx": "3c98249025d5fe1430c520f9431cf0e6211ab90a5bccc2a7693f177f92c78121",
     "src/components/home/AssociationIntroduction.stories.tsx": "efa2c084850ff91179d7eebe1ad8596fb46b33fe0c5fcf424fafe7c88b456045",
-    "src/components/home/AssociationIntroduction.tsx": "1e0c2459a130b305d09a3079b9e47c9b375e6645ed296138123aa2c51b49e5ee",
+    "src/components/home/AssociationIntroduction.tsx": "6628a0e2bc6875878c7a09e69819b8287286bd5883f66f29e6c6ae6414295532",
     "src/components/home/FormUmbrella.tsx": "bb69582a8bc22be53c9e7cfe34a537cabbece04ebb43ee7a03b2f6d1fbc451f6",
     "src/components/home/HeroClouds.tsx": "1a55db03fc1fa07cdd0481edb81e4d779d77ab3c557f65dff37592950ae6b8da",
-    "src/components/home/HomeApplyingWorks.stories.tsx": "532a2fb7604af640549ed465d03037694c4f79347868f03cce0295554903060c",
+    "src/components/home/HomeApplyingWorks.stories.tsx": "f0a198424480bbd8f7692e548114a933686e19225c0fe654aecac70eb88edce5",
     "src/components/home/HomeCoverageSection.stories.tsx": "0e7ad48412ac530a8ba327ed2f31a7ed18a1f7f5b95e6f77a6e8f4cf5f4c9556",
-    "src/components/home/HomeCoverageSection.tsx": "196df175f5aa6bd14c9bae68cb0ac367b7ccd7ccf5ab5eb1ee7dca3a99bcd069",
+    "src/components/home/HomeCoverageSection.tsx": "46ef3784911417103a3108e3a83c8dff7f90d5c56542a715ef2a0228a5e90294",
     "src/components/home/HomeDialogs.stories.tsx": "42a8d2a277a46cae31933f33386326adf75426469feed2205808c5de413ab603",
-    "src/components/home/HomeHero.stories.tsx": "f990f2a52c91da2987e91b0d5f9df85a9e1826a3bb667e9136de6ba5b9698c52",
-    "src/components/home/HomeHero.tsx": "ca0f8a5ad33154c33c0c6bf48a04ea62cef0941333b8d82c8339ace8c0de786a",
+    "src/components/home/HomeHero.stories.tsx": "e03c78d8c1ee5e4c9087b3fec5d37ff95562af21e0c4f7ff1704177fb391e9f5",
+    "src/components/home/HomeHero.tsx": "ac2a66c74c315bd70b6f742ffc8c8bec8022b6268c43055bed04a284cefa0afb",
     "src/components/home/HomePage.stories.tsx": "262a6474d9dabd16009c6fa9007970c1644998fa715324afcfbf93f6ad22d3a6",
-    "src/components/home/HomeTagline.tsx": "a51a6fbbc0a9a78ec2b716e5f61d3fd66e0c3be82c2b9458f32ca6bba1d7bddf",
+    "src/components/home/HomeTagline.tsx": "43c744aee9f348798ac5df73ac2a08162827782805a93aafe9133a9ba8ed7282",
     "src/components/home/HowApplyingWorksPanel.stories.tsx": "185fa993f4a0fed0055da0561169680add9f360ce1beb3d2d36158469289cf4a",
-    "src/components/home/HowApplyingWorksPanel.tsx": "33f8e062d6017915fb534e224f494b06beb1d3ed23f59102ffb88bf5f7a36299",
+    "src/components/home/HowApplyingWorksPanel.tsx": "b78a8c664334ef5b671dfc5d7cb2d744117a69527b9f6d23803812e1cc7cdeaa",
     "src/components/home/UnderwriterCredentials.stories.tsx": "039c8f17af4e01d919613b439ba38994d353875a92e7c4f894b4dcab74550436",
-    "src/components/home/UnderwriterCredentials.tsx": "1195de2d83468de355a2ebb4142859fb9003bdfd93dabdb91f4e277d87cc25e8",
+    "src/components/home/UnderwriterCredentials.tsx": "0ef271f6f47619d4be487dc702102c04ef0b351857f2b29a5bc4d713492818de",
     "src/components/layout/AdvisorPages.stories.tsx": "ed632f66c8cd222c1e07b1f0f039676b967f56fc659b62c9d69acd186e5d73e3",
     "src/components/layout/AppBody.stories.tsx": "c1575912ff4786e3d94bc19b6356ec2b5f91c3dc434dde0d922ff41905a9d07f",
-    "src/components/layout/AppBody.tsx": "efb65416da5f773858a25bfd2f4064bf824fd1917e99c79f2b3722b47b10b03d",
+    "src/components/layout/AppBody.tsx": "a32b9beb043a090e8634cc817cace6c43fed25a932700706b9961d6986a1b4a8",
     "src/components/layout/AppDrawer.stories.tsx": "b672df80a6b9318ef504361e180ca9769ac94a68c1b6f519e32a0f6671b82ba9",
     "src/components/layout/AppDrawer.tsx": "9c44277aa1b5edb920b155d96b1c49c0961c82cd82a82b6fe2fe7ba7703f500b",
-    "src/components/layout/AppFooter.stories.tsx": "0dd06f83819691084c7ed701010b2f743c6d0cc416e8d41700bd996032225e73",
-    "src/components/layout/AppFooter.tsx": "d13bc8c020810d219177c095ce4a6abf417c7c2cbef4662c12775255e9bdfea5",
+    "src/components/layout/AppFooter.stories.tsx": "44eae8a5df02ad39a6e9574763eb49b6995cae53cfed3346d0de3741771cf2c9",
+    "src/components/layout/AppFooter.tsx": "e9126e9c1dd481884a6d81989e9a96c175c7ea39766f7ff439cd4652df00fc38",
     "src/components/layout/AppHeader.stories.tsx": "d4e9e0c798f28f915e82fc0711369563ab7bc4b7e3b8cc3281a4feb906bcfa9b",
-    "src/components/layout/AppHeader.tsx": "a90936f8b323799e538d15838577ca9f9e7ff09b03c6035a52668005c3dd8653",
+    "src/components/layout/AppHeader.tsx": "db81809aa2c3fadecac470f6a05d69853e18b7c1cb025627059e23432f95f215",
     "src/components/layout/AppMenu.stories.tsx": "2aca2606e7bdfdd6542a012061d02486ff556e5351637e719444465beee1935b",
     "src/components/layout/AppMenu.tsx": "310c0312294b85113c78694ac7676813ee6e20dd1b7aa92a600363fdeb46db3c",
     "src/components/layout/AppModal.stories.tsx": "ee72adb8c8fb1c4972fc10ec138ea08532ce09766680e9664aa670b51546dcde",
@@ -50360,12 +50536,12 @@
     "src/components/layout/AppShell.stories.tsx": "da3b56792209b1caa8b8b33b608cebea5a8841b4234cd6e1d1255c0a688d6623",
     "src/components/layout/AppShell.tsx": "328475454b24a89db43435a6aec9b15b023c6313ef650091bf92b56b15b31d00",
     "src/components/layout/ApplicantSectionDivider.stories.tsx": "382bb4817d75ca201939032d591d27f846a13f1de82ff8089ceefaad9520de00",
-    "src/components/layout/ApplicantSectionDivider.tsx": "5ba9179872f66432bf087af91fb3123ebdf96edea5ec1fef2b168b31b35ddbdf",
+    "src/components/layout/ApplicantSectionDivider.tsx": "580d0953698e765fdae466d70d333e32d6cc068dc442ae8b2deee316e6c6a9c6",
     "src/components/layout/AssistantCoverageTopics.tsx": "12dd4a8499d1569fbbaac0c4d4301001af73bb8a96198d5088e298d21a34c332",
     "src/components/layout/AssistantSiteHelp.tsx": "d945a82cf9ea37afab0da662e387fc6dc597689b70f95d1fd147a260384b10c8",
     "src/components/layout/AssociationContactDetails.tsx": "4373340284d6b0a886b43025eb0a8ba137cdec9e086db3bb383751e7766548e9",
     "src/components/layout/CategoryCard.stories.tsx": "a07f10e27c29a12a8ff529ee5af357fcf92ed18d2e8d73a2d9fa7181767e515e",
-    "src/components/layout/CategoryCard.tsx": "fea8e2830e9c005d4a34b377c2111a047fa07e67217f1e711606ba634062405b",
+    "src/components/layout/CategoryCard.tsx": "3fa935d24bfdd30023c53bb52073433869c78e3891cea9ad44411f4d1596bb02",
     "src/components/layout/CategoryHeader.stories.tsx": "99c6a68ce9244b1ce5a3487da4411a5ec9318466dd6c20a978e82f77104f3ce7",
     "src/components/layout/CategoryHeader.tsx": "df8e501fbc82d1da369a2f45f58939085fbe3810f3478a0778804383fcfece93",
     "src/components/layout/ClientHelpBanner.stories.tsx": "54cc2b606f23b05ef61105da4d98c1722d4560ad13bf8dbfdaa041d003409bab",
@@ -50378,10 +50554,11 @@
     "src/components/layout/DetailsTable.stories.tsx": "6f7119c48fb78ac8eced5303f7e9d76924184349555dfcc1869c72204f63fa2d",
     "src/components/layout/DetailsTable.tsx": "dc91ba50148cc769e8d986b270db29c0a864553ac1dd1e0222c8b5f7751f1b8d",
     "src/components/layout/FieldGrid.stories.tsx": "a40fed4739c40c04c7d565f1ff1b380df15c72f238044293a428854cdaa26648",
-    "src/components/layout/FieldGrid.tsx": "25649cd56fd2f7c81bbc44b55d23ca7e94c74d0c5b77e147556329b91a8bb53a",
-    "src/components/layout/FooterDialogs.stories.tsx": "158ef5f2bdd8f76b23ecdfcb2adf1b6dd2d48f7171a2c64fc50f52d049186468",
+    "src/components/layout/FieldGrid.tsx": "d441dca57abd689fee95b48973e01987058f734bf798d75ee2a5df2bacd1f621",
+    "src/components/layout/FooterDialogs.stories.tsx": "fe2739b630bc2dcf520730cf92cd31402304b7ff23ca83a7b3e62032e89d0fd9",
     "src/components/layout/FormShell.stories.tsx": "616abb0ea0ff61291043e727108871c23200ffd01e9d415fca7e398ab3a964a0",
     "src/components/layout/FormShell.tsx": "9a3aa56bf801d2fa99ededfdc9206e82d8335a0cfcfe2e1decf5e17be74262c8",
+    "src/components/layout/HeaderBrand.tsx": "ce1a834282bfc62264e8107c37927d4a87921018a75b3624dae4fbe6759ecc5c",
     "src/components/layout/HelpDrawers.stories.tsx": "cd40811c0c4c91ec0a1acdf3d1889d65d858af1cc6cda657f98757bb79e784fc",
     "src/components/layout/InactivityHelpChat.stories.tsx": "ddbc5e65a95c3df0f2b644aca957260848b7136d561fce1d396d080d8562bfdf",
     "src/components/layout/InactivityHelpChat.tsx": "d05aa8969c5b8055405ba27ca0de68d056935690ea13ac300d89d0a7e1cb73a6",
@@ -50389,22 +50566,22 @@
     "src/components/layout/MobilePreviewFrame.stories.tsx": "98542adc0c80f82ba0f7f0b0ab93ce4880caa7896d5008bba43d0f90f95e3ecf",
     "src/components/layout/MobilePreviewFrame.tsx": "3dd84f1514a69aa982bb9e858ef29be82032f16a82d69c0f53d6e2c0bf631bf8",
     "src/components/layout/PageHeader.stories.tsx": "079a41f66968b67649a743ce4d80f137a8e517da190012b95f2753a3ef55301e",
-    "src/components/layout/PageHeader.tsx": "9dcd95218d5c052fdde986dbea277a7a02b7a2d4c1c7b73f30db96137c73ac32",
+    "src/components/layout/PageHeader.tsx": "65905dcaf9e07c87f4d255a5eb5dedd09ed1b72c0af890cc95a46a026e2bf41b",
     "src/components/layout/PageShell.stories.tsx": "50401e658fa440e5be4727debd8f54205e93f99763d64a268f17a48ab3e754b5",
     "src/components/layout/PageShell.tsx": "e570ccef5cf48c0ba426009d83dbe5de0a2dc146bb6a4f6bb9b45f59a76eb1d0",
-    "src/components/layout/PageTitle.stories.tsx": "db719dd0d35d5726d707e85543606ae8f34da1a051b4bd9c3d56a7cc6d3086c3",
-    "src/components/layout/PageTitle.tsx": "668d09bc0b31031fc32662633fa90bdbbb567518cc02a56ec996301355847bb7",
+    "src/components/layout/PageTitle.stories.tsx": "27541c0a99805bfbaec9bab811b2c8a4de9d3205c7a751f8efc80e8757c80c2e",
+    "src/components/layout/PageTitle.tsx": "5b9f24d90ddfeb0f98b0e98b36318c4e912ebb383071a13787b6ca32db508c7b",
     "src/components/layout/ProductCard.stories.tsx": "b4eef77ec2ba766ef3165418a14d47116e3c3bac350ae62ec2d4328dc1ecd3ea",
-    "src/components/layout/ProductCard.tsx": "3678cefd9d6ad4ec6c887bccc6ed1510c049d802e0b07f887a3e05e0465fdcfb",
+    "src/components/layout/ProductCard.tsx": "056bb91a6090ff1d5c4bc260c36139bcbf4379882ea893dee77930a4a5fb38fa",
     "src/components/layout/ScheduleDialog.stories.tsx": "7e1d96e6b414169a67a591477f4e2c2d8dd97da9373dce63b27aab25489d0ba0",
     "src/components/layout/SectionDivider.stories.tsx": "bd0c2f8d4749cbe8c7befa3f827ba319b7c5e88bbf6e4b891b0178e785f5fa44",
-    "src/components/layout/SectionDivider.tsx": "46d7e193863a87d38f00be0be1581cb32f4121555e33722a1a096e336e5d7cae",
+    "src/components/layout/SectionDivider.tsx": "fc14890f3e583be93ad88bf5803abf4fd772a5be2169fdcdc0ee7dc8371242b5",
     "src/components/layout/SectionHeading.tsx": "c936a2d48b61f35b40f2117d0ef3aaeda8a551722d4589553cf093366a4e329d",
     "src/components/layout/SendApplicationDialog.stories.tsx": "d3139e2aab58d9dd0e589207edb76e7f4c9593f104fbb88fdbebdd4f36dd1c2d",
     "src/components/layout/SendApplicationDialog.tsx": "cb6bea7ad4e494a052cc40c04e52589fe37c74e38ee0bcce11782b1838aa5e1b",
     "src/components/layout/SinglePageSections.tsx": "03a847f6c21ef91a9dc347fa6e0316576bcf87c2c2fe5d6d5f00464df136294c",
     "src/components/layout/SiteSupport.stories.tsx": "aa249456c97cc90f5469901e4a5d6c25dc5b8c3c2d3116cfe2a351cc6545b131",
-    "src/components/layout/SiteSupport.tsx": "9224e888ab4bfb4467755ef927381b5a0951954ee51e461b7eab8c063a20da44",
+    "src/components/layout/SiteSupport.tsx": "9bdd59f2671584361671dcbd9c538d4398b964150790d56b04343792587ffa47",
     "src/components/layout/StandaloneFormPage.stories.tsx": "d662087826fd912767a308fd97b625d5ac4791c4327af3f424a928806a048516",
     "src/components/layout/StandaloneFormPage.tsx": "8c7d82894c549a47eca33cf025511e2f7b3ebe48d0a0986345250efe3db9d7ca",
     "src/components/layout/SupportScheduleDialog.tsx": "c041395b87a63e0b5b9509786b1f49256a7a125c9e64770fe0003cd5eaeeca44",
@@ -50433,12 +50610,12 @@
     "src/components/receipt/ReceiptCoverageDecision.stories.tsx": "41e503725b75e76b7aea69757da247d5c1e513566b11e4c30b45282f0ecc198f",
     "src/components/receipt/ReceiptCoverageDecision.tsx": "9d9bdffe1d0d9e9cdb5a5896c75f94c8ab2088e3e99dbef4b0c7632db3a22e3f",
     "src/components/receipt/ReceiptDecisions.stories.tsx": "521d9857e0512f7898f65f24c13e3c646ea97d6f13c0f5f81a8f8afdb7471b45",
-    "src/components/receipt/ReceiptDecisions.tsx": "4008ac851951507a01b0616b04c366211692dbb16aef7e38d3407c5cc8132b55",
+    "src/components/receipt/ReceiptDecisions.tsx": "d5576c707689b3a0483e3f33e4f7b0faaf513efe2a4103c609c813cd9c276e24",
     "src/components/receipt/ReceiptPage.stories.tsx": "c794b4df72fbf3dd8886225bcaa5def454af10353740999d07e2f20817029c58",
     "src/components/review/ReviewDocumentSection.stories.tsx": "98045005facf6348ffe9fd2b3f3fe990ab1722e9f660c7aaf460402b96eb8f79",
     "src/components/review/ReviewPage.stories.tsx": "e0e4667ad2c159acd5192d511dde6d0273cab7d2e718381dfd52e2aa1b37418c",
     "src/components/review/ReviewSections.stories.tsx": "07f2a242c1bd4bab8363de23711f5ff55aaaf30006316d36202b438f5025e15c",
-    "src/components/review/ReviewSections.tsx": "0226606470344833a6d3653b5518a33913bcc2c1049111ff9930b29e78fd8f9b",
+    "src/components/review/ReviewSections.tsx": "f98a102658e67aee5ee0b6cdccd6dc0467a8126bfb487e9e12aa98d06e9596dd",
     "src/components/verification/MemberVerification.stories.tsx": "1caa16fc0c6e54c4f0c84e7f252a4a90e020b63fec1d54b2a29d55c4016c9dbc",
     "src/components/verification/MemberVerification.tsx": "e8b02bda325ed5a6a80c25003cd0a79612845d443da6ec16002dba3b4537933c",
     "src/components/verification/VerificationAddress.tsx": "d32cf453d48f8723c721229d617e0682d876f5c1dc458fa04350a2bf7a3cf9cb",
@@ -50449,7 +50626,7 @@
     "src/docs/foundations/Colors.stories.tsx": "c05a578f0c240a171105aa4f0add7d857562c4c944db6f99875eca5e538c95d5",
     "src/docs/foundations/Feedback.stories.tsx": "fcc5a2fbf9715bf3b4979bbdd64692e7de6a474d2b86d55026db03e3d1bfc5ce",
     "src/docs/foundations/Icons.stories.tsx": "869edea85998b199e6d3f0593ce8f0928db057d4d5a6ab320b04781123e79c8d",
-    "src/docs/foundations/Tags.stories.tsx": "61b413790d0be066751e78775d65bc62de6173873f0ced7ca056edb9aff103c4",
+    "src/docs/foundations/Tags.stories.tsx": "0549f218e32875efd4d67562c1c05228836771926b6bdf16852bd4cc6506ab18",
     "src/docs/foundations/ThemeOverrides.stories.tsx": "888de76b08db793949a671850eb98618e18cf63d06d7e5508ac3726c122e3333",
     "src/docs/foundations/Typography.stories.tsx": "198793c5fe2123265dcfaf640fd6f864b7ba2890e430f66bb113c9fb1085a160",
     "src/docs/pageCoverageData.ts": "e90274510600f52358c2f059084246d025d93d25917c543700619bfd3e61aad1",
@@ -50469,7 +50646,7 @@
     "src/pages/HealthQd.tsx": "3696bc5f5e9d272673cf0a336219cc711eb3e72165bd92426067e0aeba17a81c",
     "src/pages/HealthSi.tsx": "91b7799d6ac0386504cbfb79097d0ddea7adc351af8a62773713f3e0d9b468b0",
     "src/pages/HealthTele.tsx": "b17f262ae2c1e2f6a9996cd4dd69c6cc06d8ce1eb278a9cbbc2adebf3e6f5cfc",
-    "src/pages/Home.tsx": "b30db8eb8647a4c23413684567c015fc802fe48d030ee5513433ee6eff949758",
+    "src/pages/Home.tsx": "dd575f755ffdffc7e84f24a2035cc6feb34184a0c78995d94369359309bec9e1",
     "src/pages/Membership.tsx": "201bfe59a9bcc13eaf25bc333a988e7473abd3c29d8da67e7c7e17787275b62e",
     "src/pages/MockEmailPreview.tsx": "76a9467c1b17a3df5fffde4a3442d000e08ecaad45fb9c5f614faea9b79b8a8d",
     "src/pages/Payment.tsx": "20fea887afc3dddd617cb0e225ef2ff81dcef63d109059104da1d50c2102d219",

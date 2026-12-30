@@ -1,0 +1,50 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.asce.li-20yr.base-eligibility-ages",
+      "sourceReference": "docs/asce-business-decisions.md#asce.li-20yr.base-eligibility-ages",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "approved-canonical-site-rule",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User approval in the ASCE business-decisions conversation",
+        "approvalReference": "docs/asce-business-decisions.md#approval-evidence",
+        "runtimeActivation": "pending-phase-6",
+        "readinessKey": "asce.li-20yr.base-eligibility-ages",
+        "answer": "Member and spouse eligibility ages 18–59, inclusive.",
+        "targets": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "asce.li-20yr.approved-eligibility.member",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-20yr",
+              "applicantTypeKey": "member",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 18,
+              "maximumAgeYears": 59,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "asce.li-20yr.approved-eligibility.spouse",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-20yr",
+              "applicantTypeKey": "spouse",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 18,
+              "maximumAgeYears": 59,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

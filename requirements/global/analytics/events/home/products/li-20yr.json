@@ -1,0 +1,76 @@
+{
+  "analyticsTags": [
+    {
+      "position": 597,
+      "id": "portal.v1/home/field/quote-amount%3Ali-20yr",
+      "pageId": "home",
+      "elementKey": "quote-amount:li-20yr",
+      "label": "20-Year Level Term amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with 20-Year Level Term amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Quote drawer open; Quote product selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 618,
+      "id": "portal.v1/home/field/quote-selection%3Ali-20yr",
+      "pageId": "home",
+      "elementKey": "quote-selection:li-20yr",
+      "label": "20-Year Level Term selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with 20-Year Level Term selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Quote drawer open; Quote results shown",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

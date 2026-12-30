@@ -1,0 +1,125 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.member.amount",
+      "key": "{{site}}.li-20yr.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H41",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-20yr",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-20yr.reviewed-numeric.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.spouse.amount",
+      "key": "{{site}}.li-20yr.reviewed-numeric.spouse.amount",
+      "sourceReference": "Main!I41",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-20yr",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-20yr.reviewed-numeric.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.child.amount",
+      "key": "{{site}}.li-20yr.reviewed-numeric.child.amount",
+      "sourceReference": "Main!J41",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-20yr",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-20yr.reviewed-numeric.child.pattern",
+      "conditionKey": null,
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.member.pattern",
+      "key": "{{site}}.li-20yr.reviewed-numeric.member.pattern",
+      "sourceReference": "Main!H41",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.child.pattern",
+      "key": "{{site}}.li-20yr.reviewed-numeric.child.pattern",
+      "sourceReference": "Main!J41",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.spouse.pattern",
+      "key": "{{site}}.li-20yr.reviewed-numeric.spouse.pattern",
+      "sourceReference": "Main!I41",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.member.pattern.band",
+      "key": "{{site}}.li-20yr.reviewed-numeric.member.pattern.band",
+      "sourceReference": "Main!H41",
+      "amountPatternKey": "{{site}}.li-20yr.reviewed-numeric.member.pattern",
+      "minimum": 100000,
+      "maximum": 2000000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.child.pattern.band",
+      "key": "{{site}}.li-20yr.reviewed-numeric.child.pattern.band",
+      "sourceReference": "Main!J41",
+      "amountPatternKey": "{{site}}.li-20yr.reviewed-numeric.child.pattern",
+      "minimum": 5000,
+      "maximum": 25000,
+      "increment": 5000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.spouse.pattern.band",
+      "key": "{{site}}.li-20yr.reviewed-numeric.spouse.pattern.band",
+      "sourceReference": "Main!I41",
+      "amountPatternKey": "{{site}}.li-20yr.reviewed-numeric.spouse.pattern",
+      "minimum": 100000,
+      "maximum": 2000000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

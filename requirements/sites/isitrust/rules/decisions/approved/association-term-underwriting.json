@@ -1,0 +1,3586 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.isitrust-term-underwriting",
+      "sourceReference": "User decision October 20, 2026; Main!Z278/AA278/O284/P284/AA283:AA284; QD LI!J74:P76: source processing bands and questionnaire scopes; 20-Year ages 20–54; preserve ATPE and amount limits",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "association-term-underwriting",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026; Main!Z278/AA278/O284/P284/AA283:AA284; QD LI!J74:P76: source processing bands and questionnaire scopes; 20-Year ages 20–54; preserve ATPE and amount limits",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "Main!Z278",
+          "Main!AA278",
+          "Main!O284",
+          "Main!P284",
+          "QD LI!J74",
+          "QD LI!K74",
+          "QD LI!O74",
+          "QD LI!P74",
+          "Main!Z283",
+          "Main!AA283",
+          "Main!Z284",
+          "Main!AA284",
+          "QD LI!J75",
+          "QD LI!K75",
+          "QD LI!O75",
+          "QD LI!P75",
+          "QD LI!J76",
+          "QD LI!K76",
+          "QD LI!O76",
+          "QD LI!P76"
+        ],
+        "selected": [
+          {
+            "key": "isitrust.li-group-term.journey-policy",
+            "rules": [
+              {
+                "associationKey": "akron-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "akron-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "alabama-state-bar",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "alabama-state-bar",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-mountain-guides-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-mountain-guides-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-osteopathic-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-osteopathic-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-society-of-acupuncturists",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-society-of-acupuncturists",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "atlanta-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "atlanta-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "bar-association-of-metropolitan-st-louis",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "bar-association-of-metropolitan-st-louis",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "dekalb-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "dekalb-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ga-trial-lawyers-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ga-trial-lawyers-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "indianapolis-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "indianapolis-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "kansas-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "kansas-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "los-angeles-county-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "los-angeles-county-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "louisiana-dental-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "louisiana-dental-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ma-nurses-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ma-nurses-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-association-for-justice",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-association-for-justice",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-dental-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-dental-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-society-of-cpas",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-society-of-cpas",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "maricopa-county-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "maricopa-county-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "missouri-society-of-cpas",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "missouri-society-of-cpas",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "national-press-club",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "national-press-club",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "new-haven-county-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "new-haven-county-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "orange-county-bar-association-of-ca",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "orange-county-bar-association-of-ca",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "student-osteopathic-medical-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "student-osteopathic-medical-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "us-equestrian-federation",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "us-equestrian-federation",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "usa-fencing",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "usa-fencing",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "maximumAmount": 500000,
+                    "pathway": "QD",
+                    "healthPage": "health-qd"
+                  },
+                  {
+                    "minimumAgeYears": 18,
+                    "maximumAgeYears": 54,
+                    "minimumAmount": 500000,
+                    "minimumAmountExclusive": true,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 55,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "isitrust.li-10yr.journey-policy",
+            "rules": [
+              {
+                "associationKey": "akron-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "akron-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "alabama-state-bar",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "alabama-state-bar",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-mountain-guides-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-mountain-guides-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-osteopathic-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-osteopathic-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-society-of-acupuncturists",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-society-of-acupuncturists",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "atlanta-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "atlanta-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "bar-association-of-metropolitan-st-louis",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "bar-association-of-metropolitan-st-louis",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "dekalb-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "dekalb-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ga-trial-lawyers-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ga-trial-lawyers-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "indianapolis-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "indianapolis-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "kansas-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "kansas-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "los-angeles-county-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "los-angeles-county-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "louisiana-dental-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "louisiana-dental-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ma-nurses-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ma-nurses-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-association-for-justice",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-association-for-justice",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-dental-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-dental-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-society-of-cpas",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-society-of-cpas",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "maricopa-county-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "maricopa-county-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "missouri-society-of-cpas",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "missouri-society-of-cpas",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "national-press-club",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "national-press-club",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "new-haven-county-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "new-haven-county-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "orange-county-bar-association-of-ca",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "orange-county-bar-association-of-ca",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "student-osteopathic-medical-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "student-osteopathic-medical-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "us-equestrian-federation",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "us-equestrian-federation",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "usa-fencing",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "usa-fencing",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 60,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  },
+                  {
+                    "minimumAgeYears": 61,
+                    "maximumAgeYears": 64,
+                    "pathway": "FUW",
+                    "healthPage": "health-li"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "isitrust.li-20yr.journey-policy",
+            "rules": [
+              {
+                "associationKey": "akron-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "akron-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "alabama-state-bar",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "alabama-state-bar",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-mountain-guides-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-mountain-guides-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-osteopathic-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-osteopathic-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-society-of-acupuncturists",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "american-society-of-acupuncturists",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "atlanta-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "atlanta-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "bar-association-of-metropolitan-st-louis",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "bar-association-of-metropolitan-st-louis",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "dekalb-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "dekalb-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ga-trial-lawyers-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ga-trial-lawyers-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "indianapolis-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "indianapolis-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "kansas-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "kansas-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "los-angeles-county-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "los-angeles-county-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "louisiana-dental-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "louisiana-dental-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ma-nurses-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ma-nurses-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-association-for-justice",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-association-for-justice",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-dental-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-dental-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-society-of-cpas",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "ms-society-of-cpas",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "maricopa-county-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "maricopa-county-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "missouri-society-of-cpas",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "missouri-society-of-cpas",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "national-press-club",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "national-press-club",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "new-haven-county-bar-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "new-haven-county-bar-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "orange-county-bar-association-of-ca",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "orange-county-bar-association-of-ca",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "student-osteopathic-medical-association",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "student-osteopathic-medical-association",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "us-equestrian-federation",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "us-equestrian-federation",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "usa-fencing",
+                "applicantKey": "member",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              },
+              {
+                "associationKey": "usa-fencing",
+                "applicantKey": "spouse",
+                "bands": [
+                  {
+                    "minimumAgeYears": 20,
+                    "maximumAgeYears": 54,
+                    "pathway": "QD",
+                    "healthPage": "health-li"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "selectedEligibility": {
+          "key": "isitrust.li-20yr.association-eligibility",
+          "rules": [
+            {
+              "associationKey": "akron-bar-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "akron-bar-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "alabama-state-bar",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "alabama-state-bar",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "american-mountain-guides-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "american-mountain-guides-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "american-osteopathic-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "american-osteopathic-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "american-society-of-acupuncturists",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "american-society-of-acupuncturists",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "atlanta-bar-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "atlanta-bar-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "bar-association-of-metropolitan-st-louis",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "bar-association-of-metropolitan-st-louis",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "dekalb-bar-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "dekalb-bar-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "ga-trial-lawyers-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "ga-trial-lawyers-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "indianapolis-bar-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "indianapolis-bar-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "kansas-bar-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "kansas-bar-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "los-angeles-county-bar-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "los-angeles-county-bar-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "louisiana-dental-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "louisiana-dental-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "ma-nurses-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "ma-nurses-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "ms-association-for-justice",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "ms-association-for-justice",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "ms-dental-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "ms-dental-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "ms-society-of-cpas",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "ms-society-of-cpas",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "maricopa-county-bar-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "maricopa-county-bar-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "missouri-society-of-cpas",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "missouri-society-of-cpas",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "national-press-club",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "national-press-club",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "new-haven-county-bar-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "new-haven-county-bar-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "orange-county-bar-association-of-ca",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "orange-county-bar-association-of-ca",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "student-osteopathic-medical-association",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "student-osteopathic-medical-association",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "us-equestrian-federation",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "us-equestrian-federation",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "usa-fencing",
+              "applicantKey": "member",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            },
+            {
+              "associationKey": "usa-fencing",
+              "applicantKey": "spouse",
+              "eligible": true,
+              "minimumAgeYears": 20,
+              "maximumAgeYears": 54
+            }
+          ]
+        },
+        "interpretation": "For explicitly assigned non-ATPE Associations, Group Term uses QD at 18–60, short questions only at 18–54 and at most $500,000, full Life questions for higher amounts/55–60, and FUW with full Life questions at 61–64. 10-Year uses QD through age 60 and FUW at 61–64; 20-Year eligibility and QD are both ages 20–54 for member and spouse. Every permitted adult fixed-term amount uses the full source Life questionnaire. Supporting QD table bands and this user decision supersede conflicting Main No QD flags. Native captured policies previously fell back to FUW; the older shared catalog QD rule is historical evidence, not the captured owner.",
+        "preserved": "ATPE's distinct source rules, child processing/question participation, other eligibility and benefit limits, other products and the STD exception",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.journey-policy",
+            "column": "value.associationUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-10yr.journey-policy",
+            "column": "value.associationUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-20yr.journey-policy",
+            "column": "value.associationUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-20yr.association-eligibility",
+            "column": "value.rules"
+          }
+        ]
+      }
+    }
+  ]
+}

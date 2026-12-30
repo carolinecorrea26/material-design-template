@@ -1,0 +1,36 @@
+{
+  "maximumPlanRules": [
+    {
+      "id": "{{site}}.li-term.child",
+      "key": "{{site}}.li-term.child",
+      "sourceReference": "Main!J9",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "child",
+      "categoryKey": "LI",
+      "count": 1
+    },
+    {
+      "id": "{{site}}.li-10yr.child",
+      "key": "{{site}}.li-10yr.child",
+      "sourceReference": "Main!J7",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "child",
+      "categoryKey": "LI",
+      "count": 1
+    },
+    {
+      "id": "{{site}}.li-20yr.child",
+      "key": "{{site}}.li-20yr.child",
+      "sourceReference": "Main!J8",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantTypeKey": "child",
+      "categoryKey": "LI",
+      "count": 1
+    }
+  ],
+  "aggregateLimits": [],
+  "benefitCaps": []
+}

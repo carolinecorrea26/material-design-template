@@ -1,0 +1,268 @@
+{
+  "analyticsTags": [
+    {
+      "position": 558,
+      "id": "portal.v1/health-si/field/health-si-q5",
+      "pageId": "health-si",
+      "elementKey": "health-si-q5",
+      "label": "Are you now disabled, or applied or applying for, or receiving any disability or Workers’ Compensation benefits or a waiver of premium for life or health insurance?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Are you now disabled, or applied or applying for, or receiving any disability or Workers’ Compensation benefits or a waiver of premium for life or health insurance?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 559,
+      "id": "portal.v1/health-si/field/health-si-q5-details%5B%5D.conditionsDetails",
+      "pageId": "health-si",
+      "elementKey": "health-si-q5-details[].conditionsDetails",
+      "label": "Condition/Medication & Details (e.g. Medical Advice Given, Treatment, Results, Date Recovered)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Condition/Medication & Details (e.g. Medical Advice Given, Treatment, Results, Date Recovered); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-si-q5 = yes; repeated detail records; health-si-q5 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 560,
+      "id": "portal.v1/health-si/field/health-si-q5-details%5B%5D.onset",
+      "pageId": "health-si",
+      "elementKey": "health-si-q5-details[].onset",
+      "label": "Month/Year of Onset",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Month/Year of Onset; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-si-q5 = yes; repeated detail records; health-si-q5 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 561,
+      "id": "portal.v1/health-si/field/health-si-q5-details%5B%5D.physicianAddress",
+      "pageId": "health-si",
+      "elementKey": "health-si-q5-details[].physicianAddress",
+      "label": "Name and Address of Each Physician, Practitioner, and Hospital",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Name and Address of Each Physician, Practitioner, and Hospital; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-si-q5 = yes; repeated detail records; health-si-q5 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 562,
+      "id": "portal.v1/health-si/field/health-si-q5-spouse",
+      "pageId": "health-si",
+      "elementKey": "health-si-q5-spouse",
+      "label": "Are you now disabled, or applied or applying for, or receiving any disability or Workers’ Compensation benefits or a waiver of premium for life or health insurance?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Are you now disabled, or applied or applying for, or receiving any disability or Workers’ Compensation benefits or a waiver of premium for life or health insurance?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 563,
+      "id": "portal.v1/health-si/field/health-si-q5-spouse-details%5B%5D.conditionsDetails",
+      "pageId": "health-si",
+      "elementKey": "health-si-q5-spouse-details[].conditionsDetails",
+      "label": "Condition/Medication & Details (e.g. Medical Advice Given, Treatment, Results, Date Recovered)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Condition/Medication & Details (e.g. Medical Advice Given, Treatment, Results, Date Recovered); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-si-q5-spouse = yes; repeated detail records; health-si-q5-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 564,
+      "id": "portal.v1/health-si/field/health-si-q5-spouse-details%5B%5D.onset",
+      "pageId": "health-si",
+      "elementKey": "health-si-q5-spouse-details[].onset",
+      "label": "Month/Year of Onset",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Month/Year of Onset; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-si-q5-spouse = yes; repeated detail records; health-si-q5-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 565,
+      "id": "portal.v1/health-si/field/health-si-q5-spouse-details%5B%5D.physicianAddress",
+      "pageId": "health-si",
+      "elementKey": "health-si-q5-spouse-details[].physicianAddress",
+      "label": "Name and Address of Each Physician, Practitioner, and Hospital",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Name and Address of Each Physician, Practitioner, and Hospital; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-si-q5-spouse = yes; repeated detail records; health-si-q5-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

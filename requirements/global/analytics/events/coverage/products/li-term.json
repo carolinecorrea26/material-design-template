@@ -1,0 +1,418 @@
+{
+  "analyticsTags": [
+    {
+      "position": 146,
+      "id": "portal.v1/coverage/field/coverage-amount%3Ali-term%3Achild",
+      "pageId": "coverage",
+      "elementKey": "coverage-amount:li-term:child",
+      "label": "Coverage Amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce",
+        "nso"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Coverage Amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 147,
+      "id": "portal.v1/coverage/field/coverage-amount%3Ali-term%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-amount:li-term:member",
+      "label": "Coverage Amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Coverage Amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 148,
+      "id": "portal.v1/coverage/field/coverage-amount%3Ali-term%3Aspouse",
+      "pageId": "coverage",
+      "elementKey": "coverage-amount:li-term:spouse",
+      "label": "Coverage Amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce",
+        "nso"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Coverage Amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 187,
+      "id": "portal.v1/coverage/field/coverage-applicant%3Ali-term%3Achild",
+      "pageId": "coverage",
+      "elementKey": "coverage-applicant:li-term:child",
+      "label": "Applicant selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce",
+        "nso"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Applicant selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 188,
+      "id": "portal.v1/coverage/field/coverage-applicant%3Ali-term%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-applicant:li-term:member",
+      "label": "Applicant selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Applicant selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 189,
+      "id": "portal.v1/coverage/field/coverage-applicant%3Ali-term%3Aspouse",
+      "pageId": "coverage",
+      "elementKey": "coverage-applicant:li-term:spouse",
+      "label": "Applicant selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce",
+        "nso"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Applicant selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 205,
+      "id": "portal.v1/coverage/field/coverage-rider-amount%3Ali-term%3Acir%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-rider-amount:li-term:cir:member",
+      "label": "Chronic Illness Rider (CIR) amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "asce"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Chronic Illness Rider (CIR) amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 206,
+      "id": "portal.v1/coverage/field/coverage-rider-amount%3Ali-term%3Acir%3Aspouse",
+      "pageId": "coverage",
+      "elementKey": "coverage-rider-amount:li-term:cir:spouse",
+      "label": "Chronic Illness Rider (CIR) amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "asce"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Chronic Illness Rider (CIR) amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 227,
+      "id": "portal.v1/coverage/field/coverage-rider%3Ali-term%3Acir%3Achild",
+      "pageId": "coverage",
+      "elementKey": "coverage-rider:li-term:cir:child",
+      "label": "Chronic Illness Rider (CIR)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Chronic Illness Rider (CIR); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 228,
+      "id": "portal.v1/coverage/field/coverage-rider%3Ali-term%3Acir%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-rider:li-term:cir:member",
+      "label": "Chronic Illness Rider (CIR)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Chronic Illness Rider (CIR); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 229,
+      "id": "portal.v1/coverage/field/coverage-rider%3Ali-term%3Acir%3Aspouse",
+      "pageId": "coverage",
+      "elementKey": "coverage-rider:li-term:cir:spouse",
+      "label": "Chronic Illness Rider (CIR)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Chronic Illness Rider (CIR); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 230,
+      "id": "portal.v1/coverage/field/coverage-rider%3Ali-term%3Awop%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-rider:li-term:wop:member",
+      "label": "Waiver of Premium Rider",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "ama"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Waiver of Premium Rider; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

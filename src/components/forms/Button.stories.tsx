@@ -4,7 +4,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { createAppTheme } from '../../app/theme';
 import { readSharedCatalog } from '../../persistence/sharedCatalog';
-import { resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
+import { resolveCompiledPrototypeLibrary } from '../../domain/prototypeLibrary';
 
 const meta = {
   id: "forms-button",
@@ -27,7 +27,7 @@ export const ColorOverride: Story = {
   loaders: [async () => ({ catalog: await readSharedCatalog() })],
   render: (_args, context) => {
     const catalog = context.loaded.catalog as Awaited<ReturnType<typeof readSharedCatalog>>;
-    const waepa = resolvePrototypeLibrary(catalog.data, 'waepa', catalog.revision).client;
+    const waepa = resolveCompiledPrototypeLibrary(catalog.data, 'waepa', catalog.revision).client;
     return <Stack spacing={4}>
       {[{ name: 'Default — theme color', theme: createAppTheme() }, { name: 'WAEPA — button color override', theme: createAppTheme(waepa.theme) }].map(example =>
         <ThemeProvider key={example.name} theme={example.theme}>

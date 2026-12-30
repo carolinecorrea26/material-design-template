@@ -1,0 +1,101 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.di-ltd.member.benefit",
+      "key": "{{site}}.di-ltd.member.benefit",
+      "sourceReference": "MCR v78 Main!H209 and Disability!D30 (D23a)",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.di-ltd.member.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 11
+    },
+    {
+      "id": "{{site}}.di-ltd.spouse.benefit",
+      "key": "{{site}}.di-ltd.spouse.benefit",
+      "sourceReference": "Main!I209",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.di-ltd.spouse.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 12
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.di-ltd.member.benefit",
+      "key": "{{site}}.di-ltd.member.benefit",
+      "sourceReference": "MCR v78 Main!H209 and Disability!D30 (D23a)",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": 1000,
+      "maximum": 12500,
+      "increment": 100,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.di-ltd.spouse.benefit",
+      "key": "{{site}}.di-ltd.spouse.benefit",
+      "sourceReference": "Main!I209",
+      "patternKey": "coverage-amount-options",
+      "amountType": "fixed",
+      "minimum": 500,
+      "maximum": 500,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.di-ltd.r32a.amount.pattern",
+      "key": "{{site}}.di-ltd.r32a.amount.pattern",
+      "sourceReference": "MCR v78 Main!H209, Riders!C38, and Disability!F30; AVMA Graduate Program linked Disability Income brochure, p. 4 (G-14884-0)",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.di-ltd.member.benefit.band",
+      "key": "{{site}}.di-ltd.member.benefit.band",
+      "sourceReference": "MCR v78 Main!H209 and Disability!D30 (D23a)",
+      "amountPatternKey": "{{site}}.di-ltd.member.benefit",
+      "minimum": 1000,
+      "maximum": 12500,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.r32a.amount.pattern.band",
+      "key": "{{site}}.di-ltd.r32a.amount.pattern.band",
+      "sourceReference": "MCR v78 Main!H209, Riders!C38, and Disability!F30; AVMA Graduate Program linked Disability Income brochure, p. 4 (G-14884-0)",
+      "amountPatternKey": "{{site}}.di-ltd.r32a.amount.pattern",
+      "minimum": 100,
+      "maximum": 7000,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

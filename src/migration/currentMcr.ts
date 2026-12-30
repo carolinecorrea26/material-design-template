@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import raw from "./sources/mcr-v78.json";
+import raw from "../../docs/mcr/mcr-v78.json";
 import { mcrSource as historicalMcrSource, type SourceCell } from "./mcr";
 import type { DatabaseSchema } from "../persistence/types";
 import { libraryMetadata } from "../domain/provenance";

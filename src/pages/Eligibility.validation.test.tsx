@@ -22,7 +22,7 @@ it.each([
 ] as const)('uses current collection policy on Next: %s', async (_name, configuration, children, blocked) => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true); vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   installPrototypeLibrary(buildGlobalTemplate(catalog, 'standard', undefined, configuration as EligibilityExampleConfiguration));
-  form.values = { membership: 'yes', 'first-name': 'Jordan', 'last-name': 'Rivera', 'birth-date': '1990-01-15', 'zip-postal-code': '10001', 'state-province': 'NY', dependents: ['child'], children };
+  form.values = { gender: 'female', membership: 'yes', 'first-name': 'Jordan', 'last-name': 'Rivera', 'birth-date': '1990-01-15', 'zip-postal-code': '10001', 'state-province': 'NY', dependents: ['child'], children };
   form.setPageValues.mockImplementation(patch => Object.assign(form.values, patch));
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
   await act(async () => root!.render(<MemoryRouter><Eligibility /></MemoryRouter>));
@@ -36,7 +36,7 @@ it('blocks an applicant with no eligible products using the resolved Site contac
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true); vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   const library = buildGlobalTemplate(catalog, 'standard', undefined, { tpaMode: 'none' });
   installPrototypeLibrary(library);
-  form.values = { membership: 'yes', 'first-name': 'Jordan', 'last-name': 'Rivera', 'birth-date': '1910-01-15', 'zip-postal-code': '10001', 'state-province': 'NY', dependents: [] };
+  form.values = { gender: 'female', membership: 'yes', 'first-name': 'Jordan', 'last-name': 'Rivera', 'birth-date': '1910-01-15', 'zip-postal-code': '10001', 'state-province': 'NY', dependents: [] };
   form.setPageValues.mockImplementation(patch => Object.assign(form.values, patch));
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
   await act(async () => root!.render(<MemoryRouter><Eligibility /></MemoryRouter>));
@@ -53,7 +53,7 @@ it.each([['10001', 'NY', true], ['19103', 'PA', false]])('uses the standard Elig
   window.history.replaceState(null, '', '/eligibility?site=isitrust');
   const library = resolvePrototypeLibrary(catalog.data, 'isitrust', 'isi-residency');
   installPrototypeLibrary(library);
-  form.values = { membership: 'akron-bar-association', 'birth-date': '1990-01-15', 'zip-postal-code': zip, 'state-province': state, dependents: [] };
+  form.values = { gender: 'female', membership: 'akron-bar-association', 'birth-date': '1990-01-15', 'zip-postal-code': zip, 'state-province': state, dependents: [] };
   form.setPageValues.mockImplementation(patch => Object.assign(form.values, patch));
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
   try {
@@ -64,4 +64,21 @@ it.each([['10001', 'NY', true], ['19103', 'PA', false]])('uses the standard Elig
   } finally {
     window.history.replaceState(null, '', '/');
   }
+});
+
+it('requires member and participating spouse gender before Coverage', async () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true); vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, 'asce', 'asce-gender'));
+  form.values = {
+    membership: 'yes', 'birth-date': '1990-01-15', 'zip-postal-code': '10001', 'state-province': 'NY',
+    dependents: ['spouse'], 'spouse-membership': 'no', 'spouse-first-name': 'Casey', 'spouse-last-name': 'Morgan', 'spouse-birth-date': '1992-05-01',
+  };
+  form.setPageValues.mockImplementation(patch => Object.assign(form.values, patch));
+  container = document.createElement('div'); document.body.append(container); root = createRoot(container);
+  await act(async () => root!.render(<MemoryRouter><Eligibility /></MemoryRouter>));
+  await act(async () => container.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
+  for (const id of ['gender', 'spouse-gender']) {
+    expect(container.querySelector(`[data-analytics-field="${id}"]`)?.textContent).toContain('Gender is required.');
+  }
+  expect(form.saveApplication).not.toHaveBeenCalled();
 });

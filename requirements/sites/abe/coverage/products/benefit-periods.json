@@ -1,0 +1,121 @@
+{
+  "benefitPeriodOptions": [
+    {
+      "id": "{{site}}.di-ltd-plus.waiting.all.0",
+      "key": "{{site}}.di-ltd-plus.waiting.all.0",
+      "sourceReference": "prototype:abe.di-ltd-plus",
+      "productKey": "di-ltd-plus",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": null,
+      "kind": "waiting",
+      "label": "90 days",
+      "value": "90",
+      "days": 90,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd-plus.waiting.all.1",
+      "key": "{{site}}.di-ltd-plus.waiting.all.1",
+      "sourceReference": "prototype:abe.di-ltd-plus",
+      "productKey": "di-ltd-plus",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": null,
+      "kind": "waiting",
+      "label": "180 days",
+      "value": "180",
+      "days": 180,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.di-ltd.waiting.all.0",
+      "key": "{{site}}.di-ltd.waiting.all.0",
+      "sourceReference": "prototype:abe.di-ltd",
+      "productKey": "di-ltd",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": null,
+      "kind": "waiting",
+      "label": "90 days",
+      "value": "90",
+      "days": 90,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.waiting.all.1",
+      "key": "{{site}}.di-ltd.waiting.all.1",
+      "sourceReference": "prototype:abe.di-ltd",
+      "productKey": "di-ltd",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": null,
+      "kind": "waiting",
+      "label": "180 days",
+      "value": "180",
+      "days": 180,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.di-mtd.waiting.all.0",
+      "key": "{{site}}.di-mtd.waiting.all.0",
+      "sourceReference": "prototype:abe.di-mtd",
+      "productKey": "di-mtd",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": null,
+      "kind": "waiting",
+      "label": "90 days",
+      "value": "90",
+      "days": 90,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-mtd.waiting.all.1",
+      "key": "{{site}}.di-mtd.waiting.all.1",
+      "sourceReference": "prototype:abe.di-mtd",
+      "productKey": "di-mtd",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": null,
+      "kind": "waiting",
+      "label": "180 days",
+      "value": "180",
+      "days": 180,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.oo-professional.waiting.all.0",
+      "key": "{{site}}.oo-professional.waiting.all.0",
+      "sourceReference": "prototype:abe.oo-professional",
+      "productKey": "oo-professional",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": null,
+      "kind": "waiting",
+      "label": "90 days",
+      "value": "90",
+      "days": 90,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.oo-professional.waiting.all.1",
+      "key": "{{site}}.oo-professional.waiting.all.1",
+      "sourceReference": "prototype:abe.oo-professional",
+      "productKey": "oo-professional",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": null,
+      "kind": "waiting",
+      "label": "180 days",
+      "value": "180",
+      "days": 180,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.oo-professional.benefit.all.0",
+      "key": "{{site}}.oo-professional.benefit.all.0",
+      "sourceReference": "prototype:abe.oo-professional",
+      "productKey": "oo-professional",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": null,
+      "kind": "benefit",
+      "label": "12 months",
+      "value": "12",
+      "days": null,
+      "position": 0
+    }
+  ]
+}

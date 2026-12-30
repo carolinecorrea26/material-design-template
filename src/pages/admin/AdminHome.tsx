@@ -18,8 +18,8 @@ import { adminRouteAvailable } from "../../admin/navigation";
 import type { AdminCenterContext } from "../../components/admin/AdminCenterShell";
 import { Section, StatusChip, Workspace, WorkspaceHeader } from "../../components/admin/AdminPrimitives";
 import AdminSiteSelector from "../../components/admin/AdminSiteSelector";
-import { domainDescriptions, libraryTabs } from "./library/libraryDomains";
-import { libraryHref } from "./library/LibraryLink";
+import { libraryTabs } from "./library/libraryDomains";
+import { libraryHref } from "./library/shared/LibraryLink";
 
 const load = async () => ({
   sites: await siteService.getSites(), associationEntities: await foundationRepositories.associationEntities.list(), organizations: await foundationRepositories.organizations.list(),
@@ -67,7 +67,7 @@ export default function AdminHome() {
       <Box component="nav" aria-label="Portal Library areas" sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", xl: "repeat(3, 1fr)" }, gap: 1.5 }}>
         {libraryTabs.map((tab) => <Paper key={tab.id} component={RouterLink} to={libraryHref(tab.id, siteSearch)} variant="outlined" sx={{ p: 2, textDecoration: "none", color: "inherit", "&:hover, &:focus-visible": { borderColor: "primary.main" } }}>
           <Typography variant="subtitle2" component="p" color="primary.dark">{tab.label}</Typography>
-          <Typography variant="body2" color="text.secondary">{domainDescriptions[tab.id]}</Typography>
+          <Typography variant="body2" color="text.secondary">{tab.description}</Typography>
         </Paper>)}
       </Box>
     </Section>

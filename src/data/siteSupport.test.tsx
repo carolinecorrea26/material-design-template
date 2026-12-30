@@ -181,6 +181,7 @@ it('renders retention warnings as MUI alerts and advisor statuses with MUI icons
     expect(icon.style.width).toBe('22px');
   }
   for (const [type, icon] of [
+    ['advisor-autosave', 'SaveRounded'],
     ['advisor-sent-for-signature', 'SendRounded'],
     ['advisor-pending-reminder', 'PendingActionsRounded'],
     ['advisor-edit-request', 'EditNotificationsRounded'],

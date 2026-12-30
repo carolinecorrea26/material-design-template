@@ -1,5 +1,5 @@
 import { resolveVisibleFields } from "../config/conditions/resolveVisibility";
-import { fieldCatalog } from "../config/fields";
+import { fieldCatalog } from "../config/fields/compatibility";
 import { amaClient } from "../config/clients/ama";
 import { getPageCollectionDefaults } from "./RoutePage";
 import { isTpaMemberMatch } from "../components/verification/MemberVerification";

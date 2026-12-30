@@ -1,9 +1,10 @@
-import paymentOrder from '../../../requirements/mappings/page-sections/payment.json';
+import paymentOrder from '../../../requirements/global/pages/sections/payment.json';
 import type { RequirementPage } from '../../domain/requirementCatalog.mjs';
 import { requirementPageSections } from '../../domain/requirementPagePresentation.mjs';
+import { components } from '../../domain/globalRequirementSources';
 import { requirementText } from '../../domain/requirementContent';
 import type { PageSectionConfig } from '../pageSections/types';
-import payment from '../../../requirements/parked/payment.json';
+import payment from '../../../requirements/global/pages/definitions/payment.json';
 import { resolveMappedFields } from '../../domain/requirementFields';
 import type { FieldDefinition } from './types';
 
@@ -17,7 +18,7 @@ export const paymentInfoOptInField = paymentFieldDefinitions[PAYMENT_INFO_OPT_IN
 export const paymentDefaultSurfaces = Object.fromEntries(Object.entries(payment.surfaces).map(([name, surface]) => [name, surface.definition.fields.map(binding => paymentFieldDefinitions[binding.fieldKey as PaymentFieldId])]));
 
 /** Source-only placement projection for standalone examples; application pages use compiled sections. */
-export const paymentDefaultSections = requirementPageSections(payment as RequirementPage, { payment: paymentOrder.sections }).map(([, section]) => ({
+export const paymentDefaultSections = requirementPageSections(payment as RequirementPage, { payment: paymentOrder.sections }, components).map(([, section]) => ({
   id: section.id as PageSectionConfig['id'], pageId: 'payment' as const, fieldIds: [],
   ...(section.title ? { title: requirementText(section.title) } : {}),
 }));

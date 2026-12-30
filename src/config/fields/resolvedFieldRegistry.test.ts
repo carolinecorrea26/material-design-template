@@ -4,7 +4,7 @@ import { pageSections } from "../pageSections/pageSections";
 import { clients } from "../clients";
 import { getSite } from "../../data";
 import { resolveClientFieldsForPage } from "../resolvers/resolveClientFields";
-import { fieldCatalog } from ".";
+import { fieldCatalog } from "./compatibility";
 import {
   normalizeClientFieldOverrides,
   siteFieldOverrides,

@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import navigation from '../../../requirements/global/navigation.json';
-import { libraryHref } from '../../pages/admin/library/LibraryLink';
+import { libraryHref } from '../../pages/admin/library/shared/LibraryLink';
 
 /** URL compatibility only: all content and inspection belong to the current Library. */
 export default function LegacyLibraryRedirect({ pageId }: { pageId: keyof typeof navigation.libraryRedirects }) {

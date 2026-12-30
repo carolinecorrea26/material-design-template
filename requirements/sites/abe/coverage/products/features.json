@@ -1,0 +1,148 @@
+{
+  "siteFeatures": [
+    {
+      "id": "{{site}}.feature-health-flows",
+      "key": "{{site}}.feature-health-flows",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-health-flows",
+      "enabled": true,
+      "position": 0,
+      "sourceReference": "prototype:siteFeatures/abe.feature-health-flows"
+    },
+    {
+      "id": "{{site}}.feature-instant-quote",
+      "key": "{{site}}.feature-instant-quote",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-instant-quote",
+      "enabled": true,
+      "position": 1,
+      "sourceReference": "prototype:siteFeatures/abe.feature-instant-quote"
+    },
+    {
+      "id": "{{site}}.feature-ecart",
+      "key": "{{site}}.feature-ecart",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-ecart",
+      "enabled": true,
+      "position": 2,
+      "sourceReference": "prototype:siteFeatures/abe.feature-ecart"
+    },
+    {
+      "id": "{{site}}.feature-rate-toggle",
+      "key": "{{site}}.feature-rate-toggle",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-rate-toggle",
+      "enabled": true,
+      "position": 3,
+      "sourceReference": "prototype:siteFeatures/abe.feature-rate-toggle"
+    },
+    {
+      "id": "{{site}}.feature-coverage-brochure",
+      "key": "{{site}}.feature-coverage-brochure",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-coverage-brochure",
+      "enabled": true,
+      "position": 4,
+      "sourceReference": "prototype:siteFeatures/abe.feature-coverage-brochure"
+    },
+    {
+      "id": "{{site}}.feature-coverage-portfolio",
+      "key": "{{site}}.feature-coverage-portfolio",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-coverage-portfolio",
+      "enabled": true,
+      "position": 5,
+      "sourceReference": "prototype:siteFeatures/abe.feature-coverage-portfolio"
+    },
+    {
+      "id": "{{site}}.feature-page-helpers",
+      "key": "{{site}}.feature-page-helpers",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-page-helpers",
+      "enabled": true,
+      "position": 6,
+      "sourceReference": "prototype:siteFeatures/abe.feature-page-helpers"
+    },
+    {
+      "id": "{{site}}.feature-advisor-flow",
+      "key": "{{site}}.feature-advisor-flow",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-advisor-flow",
+      "enabled": true,
+      "position": 7,
+      "sourceReference": "prototype:siteFeatures/abe.feature-advisor-flow"
+    },
+    {
+      "id": "{{site}}.feature-abandoned-leads",
+      "key": "{{site}}.feature-abandoned-leads",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-abandoned-leads",
+      "enabled": true,
+      "position": 8,
+      "sourceReference": "prototype:siteFeatures/abe.feature-abandoned-leads"
+    },
+    {
+      "id": "{{site}}.feature-autosave",
+      "key": "{{site}}.feature-autosave",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-autosave",
+      "enabled": true,
+      "position": 9,
+      "sourceReference": "prototype:siteFeatures/abe.feature-autosave"
+    },
+    {
+      "id": "{{site}}.feature-reminder-emails",
+      "key": "{{site}}.feature-reminder-emails",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-reminder-emails",
+      "enabled": true,
+      "position": 10,
+      "sourceReference": "prototype:siteFeatures/abe.feature-reminder-emails"
+    },
+    {
+      "id": "{{site}}.feature-resume",
+      "key": "{{site}}.feature-resume",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-resume",
+      "enabled": true,
+      "position": 11,
+      "sourceReference": "prototype:siteFeatures/abe.feature-resume"
+    },
+    {
+      "id": "{{site}}.feature-tpa-integration",
+      "key": "{{site}}.feature-tpa-integration",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-tpa-integration",
+      "enabled": true,
+      "position": 12,
+      "sourceReference": "prototype:siteFeatures/abe.feature-tpa-integration"
+    },
+    {
+      "id": "{{site}}.feature-financial-questionnaire",
+      "key": "{{site}}.feature-financial-questionnaire",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-financial-questionnaire",
+      "enabled": true,
+      "position": 13,
+      "sourceReference": "prototype:siteFeatures/abe.feature-financial-questionnaire"
+    },
+    {
+      "id": "{{site}}.feature-online-payment",
+      "key": "{{site}}.feature-online-payment",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-online-payment",
+      "enabled": true,
+      "position": 14,
+      "sourceReference": "prototype:siteFeatures/abe.feature-online-payment"
+    },
+    {
+      "id": "{{site}}.feature-online-beneficiary",
+      "key": "{{site}}.feature-online-beneficiary",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-online-beneficiary",
+      "enabled": true,
+      "position": 15,
+      "sourceReference": "prototype:siteFeatures/abe.feature-online-beneficiary"
+    }
+  ]
+}

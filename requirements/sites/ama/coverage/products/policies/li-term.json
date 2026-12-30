@@ -1,0 +1,519 @@
+{
+  "configurationValues": [
+    {
+      "id": "client:{{site}}.coverages.overrides.li-term.featured",
+      "key": "client:{{site}}.coverages.overrides.li-term.featured",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "products.presentation.li-term.featured",
+      "value": true,
+      "position": 41,
+      "sourceReference": "prototype:configurationValues/client:ama.coverages.overrides.li-term.featured"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.li-term.underwritingType",
+      "key": "client:{{site}}.coverages.overrides.li-term.underwritingType",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-term.underwritingType",
+      "value": "QD",
+      "position": 42,
+      "sourceReference": "prototype:configurationValues/client:ama.coverages.overrides.li-term.underwritingType"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.li-term.applicants",
+      "key": "client:{{site}}.coverages.overrides.li-term.applicants",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-term.applicants",
+      "value": [
+        "member"
+      ],
+      "position": 43,
+      "sourceReference": "prototype:configurationValues/client:ama.coverages.overrides.li-term.applicants"
+    },
+    {
+      "id": "{{site}}.li-term.provisional-term-credit",
+      "key": "{{site}}.li-term.provisional-term-credit",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-rating-adjustments.li-term",
+      "value": {
+        "premiumCredit": 0,
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.provisional-rate-outcome",
+      "key": "{{site}}.li-term.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-term.provisional-rate-outcome",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.selection-policy",
+      "key": "{{site}}.li-term.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.selection-policy",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [
+          {
+            "key": "rider.ama.r38",
+            "applicants": [
+              "member",
+              "spouse"
+            ],
+            "included": false,
+            "minimumBase": 0,
+            "maximumAge": 44,
+            "requires": [],
+            "incompatible": [],
+            "amount": {
+              "kind": "none"
+            },
+            "excludedJurisdictions": [],
+            "minimumAge": 17
+          }
+        ],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-term.journey-policy",
+      "key": "{{site}}.li-term.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.journey-policy",
+      "value": {
+        "underwritingByApplicant": {},
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "QD",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.52,
+            "quarterly": 0.265,
+            "monthly": 0.083
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "ama.li-term.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "ama.li-term.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "ama.li-term.spouse.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "ama.li-term.spouse.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30616-0",
+                "rating": "G-30616-0",
+                "issue": "G-30616-0",
+                "xml": "G-30616-0",
+                "pdf": "G-30616-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101-a",
+                "rating": "101-a",
+                "issue": "101-a",
+                "xml": "101-a",
+                "pdf": "101-a",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r38": "R38"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30616-0",
+                "rating": "G-30616-0",
+                "issue": "G-30616-0",
+                "xml": "G-30616-0",
+                "pdf": "G-30616-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101-a",
+                "rating": "101-a",
+                "issue": "101-a",
+                "xml": "101-a",
+                "pdf": "101-a",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r38": "R38"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30616-0",
+                "rating": "G-30616-0",
+                "issue": "G-30616-0",
+                "xml": "G-30616-0",
+                "pdf": "G-30616-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101-a",
+                "rating": "101-a",
+                "issue": "101-a",
+                "xml": "101-a",
+                "pdf": "101-a",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r38": "R38"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30616-0",
+                "rating": "G-30616-0",
+                "issue": "G-30616-0",
+                "xml": "G-30616-0",
+                "pdf": "G-30616-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101-a",
+                "rating": "101-a",
+                "issue": "101-a",
+                "xml": "101-a",
+                "pdf": "101-a",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r38": "R38"
+            }
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-term.journey-residency",
+      "key": "{{site}}.li-term.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.journey-residency",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": true,
+        "revisit": [
+          "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+          "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-term.rate-modifier-policy",
+      "key": "{{site}}.li-term.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.rate-modifier-policy",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "key": "non-member-fee",
+            "when": {
+              "membership": false
+            },
+            "effect": {
+              "kind": "annual-fee",
+              "value": 50
+            },
+            "sourceReferences": [
+              "Main!AR123"
+            ]
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-term.rate-input-policy",
+      "key": "{{site}}.li-term.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.rate-input-policy",
+      "value": {
+        "version": 1,
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO123",
+            "Main!AP123",
+            "Main!AR123"
+          ],
+          "sourceText": "3 Risk Classes: 1. Preferred 2. Standard 3. Standard Smoker\nQD\n1. Volume Discounts @250k, $500k, $1 Million 2. Non-AMA Members are also allowed to apply without being members, but are charged an annual $50 non-member \"policy fee\" that is subject to modal factors indicated in Column AH of this document. 3. NOTE: PREMIUM CREDITS DO NOT APPLY TO THIS PLAN. 4. Gender also applies. FOR SPOUSES: 1) If Spouse is married to a \"Member\" physician - spouse gets member premium credit and gets \"membership\" treatment (does NOT pay non-member fee)",
+          "classes": [
+            "Prototype default"
+          ],
+          "selection": "single",
+          "provisional": true,
+          "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "provisional",
+          "jurisdiction": "provisional",
+          "gender": "required",
+          "tobacco": "ignored",
+          "membership": "required",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO123",
+          "Main!AP123",
+          "Main!AR123"
+        ],
+        "authority": "provisional"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.li-term.rider-set",
+      "key": "ownership.{{site}}.li-term.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.li-term.rider-set",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    }
+  ]
+}

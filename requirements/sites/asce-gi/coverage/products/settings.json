@@ -1,0 +1,91 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.coverages.categories",
+      "key": "{{site}}.coverages.categories",
+      "sourceReference": "MCR v78 Main!C171",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "coverages.categories",
+      "value": [
+        "LI"
+      ],
+      "position": 0
+    },
+    {
+      "id": "{{site}}.coveragePolicy.questionOverrides",
+      "key": "{{site}}.coveragePolicy.questionOverrides",
+      "sourceReference": "MCR v78 Main!U171, AC171 and AE171; user confirmed no tobacco question, December 11, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "coveragePolicy.questionOverrides",
+      "value": {
+        "LI": {
+          "self": [],
+          "spouse": []
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.page-participation",
+      "key": "{{site}}.template.page-participation",
+      "sourceReference": "Shared template page participation",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.page-participation",
+      "value": {
+        "version": 2,
+        "source": "sitePages"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.product-availability",
+      "key": "{{site}}.template.product-availability",
+      "sourceReference": "Shared template product availability",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-availability",
+      "value": {
+        "version": 2,
+        "source": "siteProducts"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.site-structure",
+      "key": "{{site}}.template.site-structure",
+      "sourceReference": "Shared template site structure",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.site-structure",
+      "value": {
+        "version": 2,
+        "source": "stored-structure"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.coveragePolicy.lifeAggregateParticipation",
+      "key": "{{site}}.template.coveragePolicy.lifeAggregateParticipation",
+      "sourceReference": "MCR v78 Main!H171:K171",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.coveragePolicy.lifeAggregateParticipation",
+      "value": {
+        "version": 1,
+        "mode": "individual-only",
+        "provisional": false,
+        "reason": "The offer has one fixed member benefit and no combined life maximum."
+      },
+      "position": 0
+    }
+  ]
+}

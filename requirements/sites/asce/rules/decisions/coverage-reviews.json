@@ -1,0 +1,45 @@
+{
+  "coverageReviews": [
+    {
+      "key": "coverage-review.asce.di-ltd.work-hours",
+      "sourceReference": "Main!R169",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "asce.di-ltd.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.asce.di-ltd.work-hours",
+        "area": "Eligibility",
+        "siteKey": "asce",
+        "productKey": "di-ltd",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 30 hours per week",
+        "expectedBehavior": "Below 30 hours is ineligible; 30 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Existing threshold matches the source; boundary and missing-answer checks cover both runtime paths.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R169"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "asce.di-ltd.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 30
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    }
+  ]
+}

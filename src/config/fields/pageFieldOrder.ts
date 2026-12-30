@@ -21,11 +21,13 @@ export const pageFieldOrder: Partial<Record<PageId, FieldId[]>> = {
     "birth-date",
     "zip-postal-code",
     "state-province",
+    "gender",
     "dependents",
     "spouse-membership",
     "spouse-first-name",
     "spouse-last-name",
     "spouse-birth-date",
+    "spouse-gender",
   ],
   contact: [
     "street-address",
@@ -61,7 +63,6 @@ export const pageFieldOrder: Partial<Record<PageId, FieldId[]>> = {
   "resume-code": ["resume-security-code"],
 
   coverage: [
-    "gender",
     "smoker",
     "tobacco-last-used",
     "tobacco-products",
@@ -71,7 +72,6 @@ export const pageFieldOrder: Partial<Record<PageId, FieldId[]>> = {
     "monthly-business-expenses",
     "business-expense-responsibility",
     "average-employees-6-months",
-    "spouse-gender",
     "spouse-smoker",
     "spouse-tobacco-last-used",
     "spouse-tobacco-products",

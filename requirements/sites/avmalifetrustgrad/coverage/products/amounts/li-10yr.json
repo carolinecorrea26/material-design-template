@@ -1,0 +1,134 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-10yr.member.benefit",
+      "key": "{{site}}.li-10yr.member.benefit",
+      "sourceReference": "Main!H206",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-10yr.member.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 3
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse.benefit",
+      "key": "{{site}}.li-10yr.spouse.benefit",
+      "sourceReference": "Main!I206",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-10yr.spouse.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 4
+    },
+    {
+      "id": "{{site}}.li-10yr.child.benefit",
+      "key": "{{site}}.li-10yr.child.benefit",
+      "sourceReference": "Main!J206",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-10yr.child.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 5
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-10yr.member.benefit",
+      "key": "{{site}}.li-10yr.member.benefit",
+      "sourceReference": "Main!H206",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": 100000,
+      "maximum": 2000000,
+      "increment": 10000,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse.benefit",
+      "key": "{{site}}.li-10yr.spouse.benefit",
+      "sourceReference": "Main!I206",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": 100000,
+      "maximum": 1000000,
+      "increment": 10000,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-10yr.child.benefit",
+      "key": "{{site}}.li-10yr.child.benefit",
+      "sourceReference": "Main!J206",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": 5000,
+      "maximum": 10000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-10yr.member.benefit.band",
+      "key": "{{site}}.li-10yr.member.benefit.band",
+      "sourceReference": "Main!H206",
+      "amountPatternKey": "{{site}}.li-10yr.member.benefit",
+      "minimum": 100000,
+      "maximum": 2000000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse.benefit.band",
+      "key": "{{site}}.li-10yr.spouse.benefit.band",
+      "sourceReference": "Main!I206",
+      "amountPatternKey": "{{site}}.li-10yr.spouse.benefit",
+      "minimum": 100000,
+      "maximum": 1000000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "amountOptions": [
+    {
+      "id": "{{site}}.li-10yr.child.benefit.option.0",
+      "key": "{{site}}.li-10yr.child.benefit.option.0",
+      "sourceReference": "Main!J206",
+      "amountPatternKey": "{{site}}.li-10yr.child.benefit",
+      "value": "5000",
+      "label": "5000",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.child.benefit.option.1",
+      "key": "{{site}}.li-10yr.child.benefit.option.1",
+      "sourceReference": "Main!J206",
+      "amountPatternKey": "{{site}}.li-10yr.child.benefit",
+      "value": "10000",
+      "label": "10000",
+      "position": 1
+    }
+  ]
+}

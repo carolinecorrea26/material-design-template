@@ -1,0 +1,396 @@
+{
+  "analyticsTags": [
+    {
+      "position": 573,
+      "id": "portal.v1/home/button/new-application",
+      "pageId": "home",
+      "elementKey": "new-application",
+      "label": "New Application",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track new application interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Home.tsx",
+      "condition": "Welcome-back homepage displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 574,
+      "id": "portal.v1/home/button/quote-apply",
+      "pageId": "home",
+      "elementKey": "quote-apply",
+      "label": "Apply for coverage",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "isitrust",
+        "waepa"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track apply for coverage interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/app/workflows/QuoteCalculator.tsx",
+      "condition": "Quote results displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 575,
+      "id": "portal.v1/home/button/quote-get-estimates",
+      "pageId": "home",
+      "elementKey": "quote-get-estimates",
+      "label": "See my quote",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "isitrust",
+        "waepa"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track see my quote interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/app/workflows/QuoteCalculator.tsx",
+      "condition": "Quote input step displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 576,
+      "id": "portal.v1/home/button/start-application",
+      "pageId": "home",
+      "elementKey": "start-application",
+      "label": "Start / continue application",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track start / continue application interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Home.tsx",
+      "condition": "Multi-page homepage primary CTA displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 577,
+      "id": "portal.v1/home/drawer/coverage-needs",
+      "pageId": "home",
+      "elementKey": "coverage-needs",
+      "label": "Coverage needs calculator",
+      "kind": "drawer",
+      "events": [
+        "open",
+        "close"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track coverage needs calculator interactions. Confirm placement and Site applicability before implementation.",
+      "source": "proposed-interaction",
+      "sourceFile": "src/config/pages.ts",
+      "condition": "Page availability and applicant visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 578,
+      "id": "portal.v1/home/drawer/quote-calculator",
+      "pageId": "home",
+      "elementKey": "quote-calculator",
+      "label": "How much does it cost?",
+      "kind": "drawer",
+      "events": [
+        "open",
+        "close"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "isitrust",
+        "waepa"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track how much does it cost? interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/app/workflows/QuoteCalculator.tsx",
+      "condition": "Home quote entry opens the calculator drawer",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 633,
+      "id": "portal.v1/home/button/resume-application",
+      "pageId": "home",
+      "elementKey": "resume-application",
+      "label": "Continue application",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the Continue application action from the landing page.",
+      "source": "component-definition",
+      "sourceFile": "src/components/home/HomeHero.tsx",
+      "condition": "Multi-page homepage continue action displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 634,
+      "id": "portal.v1/home/navigation/coverage-category-tabs",
+      "pageId": "home",
+      "elementKey": "coverage-category-tabs",
+      "label": "Coverage information category tabs",
+      "kind": "navigation",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track coverage information category tabs interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/coverage/CoverageOptionsPanel.tsx",
+      "condition": "Homepage coverage options panel displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 635,
+      "id": "portal.v1/home/page/page",
+      "pageId": "home",
+      "elementKey": "page",
+      "label": "home",
+      "kind": "page",
+      "events": [
+        "view"
+      ],
+      "trigger": "Element becomes visible",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the home page view.",
+      "source": "prototype-definition",
+      "sourceFile": "src/app/App.tsx",
+      "condition": "Page availability and applicant visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 636,
+      "id": "portal.v1/home/toggle/quote-rate-frequency",
+      "pageId": "home",
+      "elementKey": "quote-rate-frequency",
+      "label": "Toggle monthly / annual rates",
+      "kind": "toggle",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "ama"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track toggle monthly / annual rates interactions. Confirm placement and Site applicability before implementation.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Quote drawer open; Quote results shown; frequency toggle enabled",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "analyticsTags": [
+    {
+      "position": 337,
+      "id": "portal.v1/health-di/field/health-di-q2",
+      "pageId": "health-di",
+      "elementKey": "health-di-q2",
+      "label": "Within the past 5 years, have you had a fall or been diagnosed or treated by a member of the medical profession for a fracture, paralysis, numbness, balance problems or skin ulcers?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Within the past 5 years, have you had a fall or been diagnosed or treated by a member of the medical profession for a fracture, paralysis, numbness, balance problems or skin ulcers?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 338,
+      "id": "portal.v1/health-di/field/health-di-q2-details%5B%5D.conditionsDetails",
+      "pageId": "health-di",
+      "elementKey": "health-di-q2-details[].conditionsDetails",
+      "label": "Conditions & Details",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Conditions & Details; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-di-q2 = yes; repeated detail records; health-di-q2 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 339,
+      "id": "portal.v1/health-di/field/health-di-q2-details%5B%5D.fallType",
+      "pageId": "health-di",
+      "elementKey": "health-di-q2-details[].fallType",
+      "label": "Fall Type/Diagnosis",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Fall Type/Diagnosis; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-di-q2 = yes; repeated detail records; health-di-q2 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 340,
+      "id": "portal.v1/health-di/field/health-di-q2-details%5B%5D.onset",
+      "pageId": "health-di",
+      "elementKey": "health-di-q2-details[].onset",
+      "label": "Month/Year of Onset",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Month/Year of Onset; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-di-q2 = yes; repeated detail records; health-di-q2 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 341,
+      "id": "portal.v1/health-di/field/health-di-q2-details%5B%5D.physicianAddress",
+      "pageId": "health-di",
+      "elementKey": "health-di-q2-details[].physicianAddress",
+      "label": "Name and address of each physician, practitioner, and hospital",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Name and address of each physician, practitioner, and hospital; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-di-q2 = yes; repeated detail records; health-di-q2 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 342,
+      "id": "portal.v1/health-di/field/health-di-q2-spouse",
+      "pageId": "health-di",
+      "elementKey": "health-di-q2-spouse",
+      "label": "Within the past 5 years, have you had a fall or been diagnosed or treated by a member of the medical profession for a fracture, paralysis, numbness, balance problems or skin ulcers?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Within the past 5 years, have you had a fall or been diagnosed or treated by a member of the medical profession for a fracture, paralysis, numbness, balance problems or skin ulcers?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 343,
+      "id": "portal.v1/health-di/field/health-di-q2-spouse-details%5B%5D.conditionsDetails",
+      "pageId": "health-di",
+      "elementKey": "health-di-q2-spouse-details[].conditionsDetails",
+      "label": "Conditions & Details",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Conditions & Details; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-di-q2-spouse = yes; repeated detail records; health-di-q2-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 344,
+      "id": "portal.v1/health-di/field/health-di-q2-spouse-details%5B%5D.fallType",
+      "pageId": "health-di",
+      "elementKey": "health-di-q2-spouse-details[].fallType",
+      "label": "Fall Type/Diagnosis",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Fall Type/Diagnosis; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-di-q2-spouse = yes; repeated detail records; health-di-q2-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 345,
+      "id": "portal.v1/health-di/field/health-di-q2-spouse-details%5B%5D.onset",
+      "pageId": "health-di",
+      "elementKey": "health-di-q2-spouse-details[].onset",
+      "label": "Month/Year of Onset",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Month/Year of Onset; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-di-q2-spouse = yes; repeated detail records; health-di-q2-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 346,
+      "id": "portal.v1/health-di/field/health-di-q2-spouse-details%5B%5D.physicianAddress",
+      "pageId": "health-di",
+      "elementKey": "health-di-q2-spouse-details[].physicianAddress",
+      "label": "Name and address of each physician, practitioner, and hospital",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Name and address of each physician, practitioner, and hospital; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-di-q2-spouse = yes; repeated detail records; health-di-q2-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

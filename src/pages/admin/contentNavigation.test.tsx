@@ -8,7 +8,7 @@ import { projectLibraryCatalog } from '../../services/libraryCatalogService';
 import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
 const catalog = projectLibraryCatalog(readSharedCatalogFile());
-vi.mock('./library/LibraryCatalogContext', () => ({ useLibraryCatalog: () => catalog, LibraryCatalogProvider: ({ children }: { children: ReactNode }) => children }));
+vi.mock('./library/shared/LibraryCatalogContext', () => ({ useLibraryCatalog: () => catalog, LibraryCatalogProvider: ({ children }: { children: ReactNode }) => children }));
 vi.mock('../../services/libraryCatalogService', async importOriginal => ({
   ...await importOriginal<typeof import('../../services/libraryCatalogService')>(),
   readLibraryIdentities: async () => catalog.data,
@@ -58,7 +58,7 @@ it.each(['all', 'asce'])('shows the source record and real dialog usage next to 
     expect(details.open).toBe(false);
     await act(async () => details.querySelector('summary')!.click());
     expect(details.open).toBe(true);
-    expect(details.textContent).toContain('requirements/global/content/application.json');
+    expect(details.textContent).toContain('requirements/global/content/wording/application.json');
     expect(details.textContent).toContain('footer.terms-of-use-content.title');
   } finally { await act(async () => root.unmount()); host.remove(); vi.unstubAllGlobals(); }
 });

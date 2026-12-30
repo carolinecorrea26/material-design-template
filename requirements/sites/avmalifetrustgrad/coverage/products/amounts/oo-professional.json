@@ -1,0 +1,34 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.oo-professional.member.benefit",
+      "key": "{{site}}.oo-professional.member.benefit",
+      "sourceReference": "Main!H213",
+      "productKey": "oo-professional",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.oo-professional.member.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 17
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.oo-professional.member.benefit",
+      "key": "{{site}}.oo-professional.member.benefit",
+      "sourceReference": "Main!H213",
+      "patternKey": "coverage-amount-options",
+      "amountType": "fixed",
+      "minimum": 300,
+      "maximum": 300,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "productIdentifiers": [
+    {
+      "id": "{{site}}.li-term.gNumber",
+      "key": "{{site}}.li-term.gNumber",
+      "sourceReference": "MCR v78 Main!E171",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-10500-1"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.planCode",
+      "key": "{{site}}.li-term.planCode",
+      "sourceReference": "MCR v78 Main!G171",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "kind": "planCode",
+      "definition": {
+        "primary": "101"
+      },
+      "position": 1
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "rules": [
+    {
+      "id": "rule-header-hide-on-scroll",
+      "key": "rule-header-hide-on-scroll",
+      "definition": {
+        "area": "Header",
+        "rule": "Sticky header and application progress",
+        "behavior": "The application header and overall progress bar stay at the top of the viewport after reaching it as the page scrolls, at every screen width.",
+        "ref": "src/components/layout/AppShell.tsx; src/components/layout/AppHeader.tsx",
+        "id": "rule-header-hide-on-scroll",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "header",
+            "header"
+          ],
+          "familyKey": "rules.header.header",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 8075,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 75,
+      "displayId": 202299545289769,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-header-hide-on-scroll"
+    },
+    {
+      "id": "rule-header-header-actions",
+      "key": "rule-header-header-actions",
+      "definition": {
+        "area": "Header",
+        "rule": "Header actions",
+        "behavior": "Application header supports Chat (when enabled and eligible), Coverage Cart and Menu. It does not contain a Quote action in the latest source.",
+        "ref": "src/components/layout/AppHeader.tsx",
+        "id": "rule-header-header-actions",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "header",
+            "header"
+          ],
+          "familyKey": "rules.header.header",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 8076,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 76,
+      "displayId": 108436046309790,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-header-header-actions"
+    },
+    {
+      "id": "rule-header-chat-cart-suppression-after-review-submitted",
+      "key": "rule-header-chat-cart-suppression-after-review-submitted",
+      "definition": {
+        "area": "Header",
+        "rule": "Chat/cart suppression after review submitted",
+        "behavior": "The Chat and Coverage Cart header actions are hidden once ApplicationSessionContext reports that review was submitted, in addition to being hidden on the Home and Receipt pages.",
+        "ref": "src/components/layout/AppHeader.tsx",
+        "id": "rule-header-chat-cart-suppression-after-review-submitted",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "header",
+            "header"
+          ],
+          "familyKey": "rules.header.header",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 8077,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 77,
+      "displayId": 101180151045232,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-header-chat-cart-suppression-after-review-submitted"
+    },
+    {
+      "id": "rule-header-cookie-consent-banner",
+      "key": "rule-header-cookie-consent-banner",
+      "definition": {
+        "area": "Header",
+        "rule": "Cookie consent banner",
+        "behavior": "On first visit, fix the cookie notice to the bottom of the viewport. Keep the help chat above it and reserve its height below the footer so the footer can scroll above the notice. AppShell checks localStorage.cookieConsent !== 'accepted' to decide whether to render it; dismissing sets localStorage.cookieConsent = 'accepted' so it stays dismissed.",
+        "ref": "src/components/layout/AppShell.tsx; src/components/layout/CookieDialog.tsx",
+        "id": "rule-header-cookie-consent-banner",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "header",
+            "header"
+          ],
+          "familyKey": "rules.header.header",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 8078,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 78,
+      "displayId": 109655093558837,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-header-cookie-consent-banner"
+    }
+  ],
+  "ruleAssignments": [
+    {
+      "id": "rule-header-hide-on-scroll.global:*",
+      "key": "rule-header-hide-on-scroll.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-header-hide-on-scroll",
+      "position": 75,
+      "displayId": 88678174089057,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-header-hide-on-scroll.global:*"
+    },
+    {
+      "id": "rule-header-header-actions.global:*",
+      "key": "rule-header-header-actions.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-header-header-actions",
+      "position": 76,
+      "displayId": 195013160434160,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-header-header-actions.global:*"
+    },
+    {
+      "id": "rule-header-chat-cart-suppression-after-review-submitted.global:*",
+      "key": "rule-header-chat-cart-suppression-after-review-submitted.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-header-chat-cart-suppression-after-review-submitted",
+      "position": 77,
+      "displayId": 44512422612666,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-header-chat-cart-suppression-after-review-submitted.global:*"
+    },
+    {
+      "id": "rule-header-cookie-consent-banner.global:*",
+      "key": "rule-header-cookie-consent-banner.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-header-cookie-consent-banner",
+      "position": 78,
+      "displayId": 164121173281187,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-header-cookie-consent-banner.global:*"
+    }
+  ],
+  "ruleActions": [
+    {
+      "id": "rule-header-hide-on-scroll.behavior",
+      "key": "rule-header-hide-on-scroll.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-header-hide-on-scroll",
+      "displayId": 270152210223429,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-header-hide-on-scroll.behavior"
+    },
+    {
+      "id": "rule-header-header-actions.behavior",
+      "key": "rule-header-header-actions.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-header-header-actions",
+      "displayId": 176989038730932,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-header-header-actions.behavior"
+    },
+    {
+      "id": "rule-header-chat-cart-suppression-after-review-submitted.behavior",
+      "key": "rule-header-chat-cart-suppression-after-review-submitted.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-header-chat-cart-suppression-after-review-submitted",
+      "displayId": 136627963696538,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-header-chat-cart-suppression-after-review-submitted.behavior"
+    },
+    {
+      "id": "rule-header-cookie-consent-banner.behavior",
+      "key": "rule-header-cookie-consent-banner.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-header-cookie-consent-banner",
+      "displayId": 151013502367889,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-header-cookie-consent-banner.behavior"
+    }
+  ]
+}

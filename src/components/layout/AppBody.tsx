@@ -36,7 +36,8 @@ export default function AppBody({ children, animateFormTransition = false }: App
         flexDirection: "column",
         minHeight: "85vh",
         boxSizing: "border-box",
-        // backgroundColor: "#f9fafc",
+        // The split landing page owns its gutters, including inside applicant previews.
+        "&:has(.Home-split)": { maxWidth: "none", px: 0, pt: 0 },
       }}
     >
       {children}

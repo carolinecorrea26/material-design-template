@@ -8,12 +8,12 @@ No Advisor decision is deferred.
 ## Ownership and consumers
 
 Structure, section conditions, save participation and content references live in
-`requirements/parked/{advisor-login,advisor-send-confirmation,application-edit-confirmation}.json`.
+`requirements/global/pages/definitions/{advisor-login,advisor-send-confirmation,application-edit-confirmation}.json`.
 These are global definitions despite the directory name. Canonical fields are in
-`requirements/parked/field-details.json`; labels, options and validation are not
+`requirements/global/fields/definitions/`; labels, options and validation are not
 copied into controllers or examples. Global behavior is in
 `requirements/global/rules/advisor-resume.json`, with page mappings under
-`requirements/mappings/requirements/`. ASCE inherits these definitions and defaults;
+`requirements/global/rules/applicability/`. ASCE inherits these definitions and defaults;
 no ASCE-only implementation or other real-Site rollout was added.
 
 Library, prototype and detached Storybook pages resolve the same compiled source.
@@ -34,14 +34,14 @@ show the original deadline; it does not author another retention value.
 | Edit request | Review's existing shared dialog and Application Edit Confirmation use the saved advisor email. Missing identity never invents a recipient. Cancel stays on Review; Send opens the confirmation, which uses a stable local timestamp, live announcement and Return to Home. |
 
 Page wording is declared in global `content/confirmations.json` and the page-content
-source, projected through `content-bindings.json`. Approved effective-Site header and identity-field label overrides use the same inheritance path; CHG-107 fixes core inclusion, requiredness and validation globally. Confirmation
+source, projected through `content/bindings/`. Approved effective-Site header and identity-field label overrides use the same inheritance path; CHG-107 fixes core inclusion, requiredness and validation globally. Confirmation
 pages also opt out of application saves. Native alerts, tables and actions remain
 parts of existing page owners; no duplicate component family was introduced.
 
 ## Configuration, storage and implementation
 
 The global retention default is **10 days from initial save**, shared with Resume
-through `requirements/global/configurations/resume.json`. Effective Sites may
+through `requirements/global/configurations/settings/resume.json`. Effective Sites may
 assign supported overrides. Sending, editing, requests and successful verification
 do not extend the stored deadline. Old `confirmation.signatureRetentionDays`
 configuration and captured advisor-rule copies are retired by the compiler.
@@ -81,7 +81,7 @@ its original application deadline and retained-identity/reset rules are unchange
 
 ## Client configuration and copy review (CHG-083)
 
-User decisions November 15, 2026. Advisor entry has two Site content slots: `page.advisor-login.title` and `page.advisor-login.subhead`, inheriting global definitions/defaults. Effective values belong in `parked/sites/<site>/pages/advisor-login.json` → `content`. ASCE inherits both. Existing content bindings feed the page's custom header, Library and Storybook; no new header component or parallel copy is introduced.
+User decisions November 15, 2026. Advisor entry has two Site content slots: `page.advisor-login.title` and `page.advisor-login.subhead`, inheriting global definitions/defaults. Effective values belong in `sites/<site>/pages/advisor-login.json` → `content`. ASCE inherits both. Existing content bindings feed the page's custom header, Library and Storybook; no new header component or parallel copy is introduced.
 
 | Advisor item | Copy/configuration ownership |
 | --- | --- |

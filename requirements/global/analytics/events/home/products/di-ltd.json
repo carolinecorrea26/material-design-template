@@ -1,0 +1,74 @@
+{
+  "analyticsTags": [
+    {
+      "position": 590,
+      "id": "portal.v1/home/field/quote-amount%3Adi-ltd",
+      "pageId": "home",
+      "elementKey": "quote-amount:di-ltd",
+      "label": "Long-Term Disability amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Long-Term Disability amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Quote drawer open; Quote product selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 611,
+      "id": "portal.v1/home/field/quote-selection%3Adi-ltd",
+      "pageId": "home",
+      "elementKey": "quote-selection:di-ltd",
+      "label": "Long-Term Disability selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "asce",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Long-Term Disability selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Quote drawer open; Quote results shown",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

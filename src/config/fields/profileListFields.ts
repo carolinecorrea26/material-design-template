@@ -1,4 +1,4 @@
-import profile from '../../../requirements/parked/profile.json';
+import profile from '../../../requirements/global/pages/definitions/profile.json';
 import { resolveMappedFields } from '../../domain/requirementFields';
 
 /** Default/inspection adapter of the same fresh-start dialog used by both adult collections. */

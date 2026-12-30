@@ -1,0 +1,184 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.di-ltd.amount.0",
+      "key": "{{site}}.di-ltd.amount.0",
+      "sourceReference": "prototype:csea.di-ltd.amount.0",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "member",
+      "applicantClass": "clerical",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.non-clerical.rule",
+      "key": "{{site}}.di-ltd.benefit-amount.member.non-clerical.rule",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-ltd",
+      "applicantTypeKey": "member",
+      "applicantClass": "non-clerical",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.non-clerical.pattern",
+      "conditionKey": null,
+      "position": 1
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "ownership.csea.di-ltd.csea.spouse-accident.all.choices.pattern",
+      "key": "ownership.csea.di-ltd.csea.spouse-accident.all.choices.pattern",
+      "sourceReference": "Preserved provisional CSEA attached spouse accident benefit; src/migration/cseaBenefitAdoption.ts",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "key": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": null,
+      "maximum": null,
+      "increment": 100,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.non-clerical.pattern",
+      "key": "{{site}}.di-ltd.benefit-amount.member.non-clerical.pattern",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "ownership.csea.di-ltd.csea.spouse-accident.all.choices.pattern.band",
+      "key": "ownership.csea.di-ltd.csea.spouse-accident.all.choices.pattern.band",
+      "sourceReference": "Preserved provisional CSEA attached spouse accident benefit; src/migration/cseaBenefitAdoption.ts",
+      "amountPatternKey": "ownership.csea.di-ltd.csea.spouse-accident.all.choices.pattern",
+      "minimum": 500,
+      "maximum": 1000,
+      "increment": 500,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.non-clerical.pattern.band",
+      "key": "{{site}}.di-ltd.benefit-amount.member.non-clerical.pattern.band",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.non-clerical.pattern",
+      "minimum": 1100,
+      "maximum": 3400,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "amountOptions": [
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1000",
+      "key": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1000",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "value": "1000",
+      "label": "1000",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1200",
+      "key": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1200",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "value": "1200",
+      "label": "1200",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1300",
+      "key": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1300",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "value": "1300",
+      "label": "1300",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1400",
+      "key": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1400",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "value": "1400",
+      "label": "1400",
+      "position": 3
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1600",
+      "key": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1600",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "value": "1600",
+      "label": "1600",
+      "position": 4
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1700",
+      "key": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1700",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "value": "1700",
+      "label": "1700",
+      "position": 5
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1800",
+      "key": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1800",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "value": "1800",
+      "label": "1800",
+      "position": 6
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1900",
+      "key": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.1900",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "value": "1900",
+      "label": "1900",
+      "position": 7
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.2000",
+      "key": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern.2000",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.clerical.pattern",
+      "value": "2000",
+      "label": "2000",
+      "position": 8
+    }
+  ]
+}

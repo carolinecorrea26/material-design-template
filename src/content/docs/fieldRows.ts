@@ -7,7 +7,7 @@
 // describes base layouts and projects already-resolved definitions into rows.
 // ---------------------------------------------------------------------------
 
-import { fieldCatalog } from "../../config/fields";
+import { fieldCatalog } from "../../config/fields/compatibility";
 import { getPageSections, sectionLabels } from "../../config/pageSections";
 import { applicantSectionTitles } from "../../config/formSectionTitle";
 import type { FieldDefinition } from "../../config/fields/types";

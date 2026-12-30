@@ -7,7 +7,7 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { sandboxConfirmationId } from '../portals/server/confirmation.mjs';
 import express from '../requirements/global/express.json' with { type: 'json' };
-import policyDefinitions from '../requirements/global/configurations/resume.json' with { type: 'json' };
+import policyDefinitions from '../requirements/global/configurations/settings/resume.json' with { type: 'json' };
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 const secret = () => randomBytes(32).toString('hex');

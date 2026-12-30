@@ -1,0 +1,286 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.reviewed-life-aggregate",
+      "key": "{{site}}.reviewed-life-aggregate",
+      "sourceReference": "Main!K39; Main!K40; Main!K41; Main!K42",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.coveragePolicy.lifeAggregate",
+      "value": {
+        "version": 1,
+        "groups": [
+          {
+            "key": "{{site}}.life-per-person",
+            "applicantKeys": [
+              "member",
+              "spouse",
+              "child"
+            ],
+            "productKeys": [
+              "li-term",
+              "li-10yr",
+              "li-20yr",
+              "li-50plus"
+            ],
+            "maximum": 2000000
+          }
+        ]
+      },
+      "position": 0
+    },
+    {
+      "id": "rates.reviewed-presentation.{{site}}",
+      "key": "rates.reviewed-presentation.{{site}}",
+      "sourceReference": "docs/archive/step3-major-outstanding-items.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "rates.reviewed-presentation",
+      "value": {
+        "version": 1,
+        "praseConfigured": true,
+        "quoteToolEnabled": true,
+        "coverageQuoteEnabled": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.life-aggregate-participation",
+      "key": "{{site}}.life-aggregate-participation",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.coveragePolicy.lifeAggregateParticipation",
+      "value": {
+        "version": 1,
+        "mode": "configured",
+        "provisional": false,
+        "reason": "Captured aggregate rules are required",
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\""
+      }
+    },
+    {
+      "id": "ownership.{{site}}.page-participation",
+      "key": "ownership.{{site}}.page-participation",
+      "sourceReference": "Site page participation ownership, October 19, 2026",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.page-participation",
+      "value": {
+        "version": 2,
+        "source": "sitePages"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.product-availability",
+      "key": "ownership.{{site}}.product-availability",
+      "sourceReference": "Site product availability ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.product-availability",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "siteProducts"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.site-structure",
+      "key": "ownership.{{site}}.site-structure",
+      "sourceReference": "Stored field placement and template mode ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.site-structure",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "stored-structure"
+      }
+    },
+    {
+      "id": "{{site}}.profile-financial-questionnaire",
+      "key": "{{site}}.profile-financial-questionnaire",
+      "sourceReference": "User decision October 22, 2026: financial questionnaire is member-only on Profile, existing profileFinancialQuestionnaireSelf below Other coverage; configure Site/product/amount using latest MCR amounts, independent of Health-page completion.",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "shared.profile-financial-questionnaire",
+      "value": {
+        "version": 1,
+        "enabled": true,
+        "applicant": "member",
+        "rules": [
+          {
+            "productKeys": [
+              "di-ltd-plus",
+              "di-ltd",
+              "di-mtd"
+            ],
+            "minimumAmount": 7000,
+            "inclusive": true
+          }
+        ],
+        "sourceReferences": [
+          "SUP DI Health questions!A50",
+          "SUP DI Health questions!O50",
+          "SUP DI Health questions!U50",
+          "Financial questions!B2:B10"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.health-cir.source-questionnaire",
+      "key": "{{site}}.health-cir.source-questionnaire",
+      "sourceReference": "User clarification October 23, 2026: preserve the supplied CIR questionnaire and updated Life health forms; show the separate CIR page only when the Site enables CIR health questions and that adult selects CIR. ABE does not enable the separate CIR page.",
+      "configurationKey": "template.shared.abe-source-forms.health-tele",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "value": {
+        "version": 1,
+        "applicability": "site",
+        "associationKeys": [],
+        "pageId": "health-cir",
+        "whenRider": {
+          "productKey": "li-term",
+          "riderId": "cir"
+        },
+        "variants": [
+          {
+            "key": "CHR",
+            "when": {
+              "any": [
+                "li-term"
+              ]
+            },
+            "items": [
+              {
+                "key": "health-chr-form-98",
+                "questionFieldKey": "health-chr-form-98",
+                "fieldKeys": [
+                  "health-chr-activities"
+                ],
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D98",
+                  "Health Questions!B46"
+                ]
+              },
+              {
+                "key": "health-chr-form-99",
+                "questionFieldKey": "health-chr-form-99",
+                "fieldKeys": [],
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D99",
+                  "Health Questions!B47"
+                ]
+              },
+              {
+                "key": "health-chr-form-100",
+                "questionFieldKey": "health-chr-form-100",
+                "fieldKeys": [],
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D100",
+                  "Health Questions!B48"
+                ]
+              },
+              {
+                "key": "health-chr-form-101",
+                "questionFieldKey": "health-chr-form-101",
+                "fieldKeys": [],
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D101",
+                  "Health Questions!B49"
+                ]
+              },
+              {
+                "key": "health-chr-form-102",
+                "questionFieldKey": "health-chr-form-102",
+                "fieldKeys": [],
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D102",
+                  "Health Questions!B50"
+                ]
+              },
+              {
+                "key": "health-chr-form-103",
+                "questionFieldKey": "health-chr-form-103",
+                "fieldKeys": [],
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D103",
+                  "Health Questions!B51"
+                ]
+              },
+              {
+                "key": "health-chr-form-104",
+                "questionFieldKey": "health-chr-form-104",
+                "fieldKeys": [],
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D104",
+                  "Health Questions!B52"
+                ]
+              },
+              {
+                "key": "health-chr-form-105",
+                "questionFieldKey": "health-chr-form-105",
+                "fieldKeys": [],
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D105",
+                  "Health Questions!B53"
+                ]
+              },
+              {
+                "key": "health-chr-form-106",
+                "questionFieldKey": "health-chr-form-106",
+                "fieldKeys": [],
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D106",
+                  "Health Questions!B54"
+                ]
+              },
+              {
+                "key": "health-chr-form-107",
+                "questionFieldKey": "health-chr-form-107",
+                "fieldKeys": [],
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D107",
+                  "Health Questions!B55"
+                ]
+              },
+              {
+                "key": "health-chr-form-108",
+                "questionFieldKey": "health-chr-form-108",
+                "fieldKeys": [
+                  "health-chr-dwelling-other"
+                ],
+                "detailsAnswer": "other",
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D108",
+                  "Health Questions!B56"
+                ]
+              },
+              {
+                "key": "health-chr-form-109",
+                "questionFieldKey": "health-chr-form-109",
+                "fieldKeys": [],
+                "sourceReferences": [
+                  "health_forms_questions.xlsx#Health questions!D109",
+                  "Health Questions!B57"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

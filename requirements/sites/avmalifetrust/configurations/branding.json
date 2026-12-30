@@ -1,0 +1,19 @@
+{
+  "brandingProfiles": [
+    {
+      "id": "site:{{site}}",
+      "key": "site:{{site}}",
+      "definition": {
+        "name": "AVMA LIFE Trust",
+        "acronym": "AVMA",
+        "logo": "/client/avma/logo.png",
+        "logoAlt": "AVMA Logo"
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:brandingProfiles/client:avma"
+    }
+  ]
+}

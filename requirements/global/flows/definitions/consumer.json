@@ -1,0 +1,684 @@
+{
+  "flows": [
+    {
+      "id": "global:*.consumer",
+      "key": "global:*.consumer",
+      "definition": {
+        "id": "consumer",
+        "title": "Consumer Application Flow",
+        "intro": "Follow the application stages. Open a stage to see its pages, branches and links to shared processes. Effective Site configuration and selected coverage determine which pages participate.",
+        "stages": [
+          {
+            "id": "home",
+            "nodeIds": [
+              "consumer-landing"
+            ]
+          },
+          {
+            "id": "getting-started",
+            "progressStepId": "getting-started"
+          },
+          {
+            "id": "coverage-options",
+            "progressStepId": "coverage-options"
+          },
+          {
+            "id": "profile",
+            "progressStepId": "profile"
+          },
+          {
+            "id": "application-review",
+            "progressStepId": "application-review",
+            "nodeIds": [
+              "consumer-health-summary",
+              "consumer-edit-dialog"
+            ],
+            "branchDetailsNodeIds": [
+              "consumer-edit-dialog"
+            ]
+          },
+          {
+            "id": "esign-submit",
+            "progressStepId": "esign-submit"
+          },
+          {
+            "id": "receipt",
+            "nodeIds": [
+              "consumer-receipt"
+            ]
+          }
+        ]
+      },
+      "position": 0,
+      "displayId": 1043647687091,
+      "providedBy": null,
+      "sourceReference": "prototype:flows/global:*.consumer"
+    }
+  ],
+  "flowSteps": [
+    {
+      "id": "global:*.consumer.consumer-landing",
+      "key": "global:*.consumer.consumer-landing",
+      "definition": {
+        "id": "consumer-landing",
+        "kind": "page",
+        "pageId": "home",
+        "label": "Home",
+        "description": "Multi-page and Express Start use the optional Site entry notice before resetting the draft and opening Membership. Dismissing the notice stays on Home. Single-page Home opens the existing embedded form, normally at Membership. Quote uses the routed Home entry. Continue application uses the shared Resume flow.",
+        "flowIds": [
+          "quote",
+          "resume"
+        ],
+        "ruleKeys": [],
+        "workflowKeys": [
+          "home-start-and-resume",
+          "home-single-page-entry",
+          "home-entry-notice"
+        ],
+        "configurationPaths": [
+          "features.homeLandingNotice"
+        ]
+      },
+      "position": 0,
+      "flowKey": "global:*.consumer",
+      "displayId": 58218357003363,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-landing"
+    },
+    {
+      "id": "global:*.consumer.consumer-membership",
+      "key": "global:*.consumer.consumer-membership",
+      "definition": {
+        "id": "consumer-membership",
+        "kind": "page",
+        "pageId": "membership",
+        "label": "Membership",
+        "description": "Validate membership and applicant contacts. Only successful Membership saving establishes the saved application and starts autosave and its configured notification. Disqualifying membership remains on this page.",
+        "emailTemplateKeys": [
+          "autosave"
+        ],
+        "flowIds": [
+          "autosave"
+        ],
+        "ruleKeys": [],
+        "workflowKeys": [
+          "membership-starts-autosave"
+        ]
+      },
+      "position": 1,
+      "flowKey": "global:*.consumer",
+      "displayId": 200547788906128,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-membership"
+    },
+    {
+      "id": "global:*.consumer.consumer-eligibility",
+      "key": "global:*.consumer.consumer-eligibility",
+      "definition": {
+        "id": "consumer-eligibility",
+        "kind": "page",
+        "pageId": "eligibility",
+        "label": "Eligibility",
+        "description": "Collect eligibility and dependent information. After validation and successful saving, run the configured TPA flow and return here for its completion before continuing to Coverage.",
+        "flowIds": [
+          "tpaVerification",
+          "autosave"
+        ],
+        "workflowKeys": [
+          "eligibility-participation-and-submit"
+        ]
+      },
+      "position": 2,
+      "flowKey": "global:*.consumer",
+      "displayId": 221483941613025,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-eligibility"
+    },
+    {
+      "id": "global:*.consumer.consumer-coverage",
+      "key": "global:*.consumer.consumer-coverage",
+      "definition": {
+        "id": "consumer-coverage",
+        "kind": "page",
+        "pageId": "coverage",
+        "label": "Coverage",
+        "description": "Collects eligible applicants, products, amounts, riders, and estimated premiums. Available choices and downstream requirements vary by selected coverage and client configuration.",
+        "flowIds": [
+          "autosave"
+        ],
+        "workflowKeys": [
+          "coverage-product-selection"
+        ]
+      },
+      "position": 3,
+      "flowKey": "global:*.consumer",
+      "displayId": 256037373078082,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-coverage"
+    },
+    {
+      "id": "global:*.consumer.consumer-beneficiary",
+      "key": "global:*.consumer.consumer-beneficiary",
+      "definition": {
+        "id": "consumer-beneficiary",
+        "kind": "page",
+        "pageId": "beneficiary",
+        "label": "Beneficiary",
+        "description": "Required or Optional participation includes this page when applicable to selected coverage; Optional permits declining designation. None or inapplicability skips to Contact.",
+        "flowIds": [
+          "autosave"
+        ]
+      },
+      "position": 4,
+      "flowKey": "global:*.consumer",
+      "displayId": 203155766320809,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-beneficiary"
+    },
+    {
+      "id": "global:*.consumer.consumer-contact",
+      "key": "global:*.consumer.consumer-contact",
+      "definition": {
+        "id": "consumer-contact",
+        "kind": "page",
+        "pageId": "contact",
+        "label": "Contact",
+        "description": "Collects configured applicant, mailing, business, and spouse contact information.",
+        "flowIds": [
+          "autosave"
+        ],
+        "workflowKeys": [
+          "contact-details-path"
+        ]
+      },
+      "position": 5,
+      "flowKey": "global:*.consumer",
+      "displayId": 105615869733412,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-contact"
+    },
+    {
+      "id": "global:*.consumer.consumer-profile",
+      "key": "global:*.consumer.consumer-profile",
+      "definition": {
+        "id": "consumer-profile",
+        "kind": "page",
+        "pageId": "profile",
+        "label": "Profile",
+        "description": "Collects configured personal, employment, financial, existing-coverage, travel, residence, and spouse information.",
+        "flowIds": [
+          "autosave"
+        ],
+        "workflowKeys": [
+          "profile-details-path"
+        ]
+      },
+      "position": 6,
+      "flowKey": "global:*.consumer",
+      "displayId": 66551273093405,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-profile"
+    },
+    {
+      "id": "global:*.consumer.consumer-review",
+      "key": "global:*.consumer.consumer-review",
+      "definition": {
+        "id": "consumer-review",
+        "kind": "page",
+        "pageId": "review",
+        "label": "Review",
+        "description": "Review active answers and applicable notices and consents. Editing returns to the owning participating page; continue after required acknowledgements. Shared validation and saving apply before navigation.",
+        "flowIds": [
+          "autosave"
+        ],
+        "ruleKeys": [
+          "review-edit-workflow"
+        ],
+        "workflowKeys": [
+          "review-and-consent-path"
+        ]
+      },
+      "position": 7,
+      "flowKey": "global:*.consumer",
+      "displayId": 71913417364188,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-review"
+    },
+    {
+      "id": "global:*.consumer.consumer-health-summary",
+      "key": "global:*.consumer.consumer-health-summary",
+      "definition": {
+        "id": "consumer-health-summary",
+        "kind": "summary",
+        "pageGroupId": "health",
+        "label": "Health Routing",
+        "description": "Run only the configured SI, TELE, QD, DI SUPP and CIR questionnaires for participating applicants and selected products. No applicable health page continues directly to the next participating step. External QD uses the shared prototype image handoff; no live underwriting service is connected.",
+        "flowIds": [
+          "autosave"
+        ]
+      },
+      "position": 8,
+      "flowKey": "global:*.consumer",
+      "displayId": 252117275846391,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-health-summary"
+    },
+    {
+      "id": "global:*.consumer.consumer-payment",
+      "key": "global:*.consumer.consumer-payment",
+      "definition": {
+        "id": "consumer-payment",
+        "kind": "page",
+        "pageId": "payment",
+        "label": "Payment",
+        "description": "Required or Optional participation includes this page; Optional permits declining payment collection. None skips directly to signing. Active selections govern the payment documents.",
+        "flowIds": [
+          "autosave"
+        ]
+      },
+      "position": 9,
+      "flowKey": "global:*.consumer",
+      "displayId": 246960724387206,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-payment"
+    },
+    {
+      "id": "global:*.consumer.consumer-esign",
+      "key": "global:*.consumer.consumer-esign",
+      "definition": {
+        "id": "consumer-esign",
+        "kind": "page",
+        "pageId": "docusign",
+        "label": "E-Sign",
+        "description": "The member and any applying spouse complete the required electronic signatures; children do not sign. All required signatures complete submission and open Receipt. Unfinished signing can return through Resume. The prototype image sequence simulates completion and does not generate signing evidence.",
+        "flowIds": [
+          "resume",
+          "autosave"
+        ],
+        "ruleKeys": [
+          "docusign-shared-handoff"
+        ],
+        "workflowKeys": [
+          "sign-and-submit-path"
+        ]
+      },
+      "position": 10,
+      "flowKey": "global:*.consumer",
+      "displayId": 173075200203074,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-esign"
+    },
+    {
+      "id": "global:*.consumer.consumer-receipt",
+      "key": "global:*.consumer.consumer-receipt",
+      "definition": {
+        "id": "consumer-receipt",
+        "kind": "page",
+        "pageId": "receipt",
+        "label": "Receipt",
+        "description": "Show the submission reference, coverage decisions, active document actions and configured next steps. The configured Receipt email follows submission. Submitted applications cannot be restored through Resume; document downloads remain explicit prototype placeholders.",
+        "emailTemplateKeys": [
+          "receipt"
+        ],
+        "ruleKeys": [
+          "recovery-start-new"
+        ],
+        "workflowKeys": [
+          "receipt-after-submission"
+        ]
+      },
+      "position": 11,
+      "flowKey": "global:*.consumer",
+      "displayId": 90596182932892,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.consumer.consumer-receipt"
+    },
+    {
+      "id": "global:*.consumer.consumer-edit-dialog",
+      "key": "global:*.consumer.consumer-edit-dialog",
+      "flowKey": "global:*.consumer",
+      "position": 12,
+      "definition": {
+        "id": "consumer-edit-dialog",
+        "kind": "action",
+        "label": "Edit an earlier section",
+        "description": "The shared edit confirmation returns to the selected owning page after confirmation. Cancel stays on Review. After editing, normal validated saving and configured page order lead back through the application. Advisor-prepared applicants use the separate Advisor request-edit branch.",
+        "componentKey": "component-confirmation-dialog"
+      }
+    }
+  ],
+  "flowTransitions": [
+    {
+      "id": "global:*.consumer.consumer-e1",
+      "key": "global:*.consumer.consumer-e1",
+      "definition": {
+        "id": "consumer-e1",
+        "source": "consumer-landing",
+        "target": "consumer-membership",
+        "condition": "Routed Start or embedded Single-page entry"
+      },
+      "position": 0,
+      "flowKey": "global:*.consumer",
+      "sourceStepKey": "global:*.consumer.consumer-landing",
+      "targetStepKey": "global:*.consumer.consumer-membership",
+      "displayId": 37438791749889,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.consumer.consumer-e1"
+    },
+    {
+      "id": "global:*.consumer.consumer-e2",
+      "key": "global:*.consumer.consumer-e2",
+      "definition": {
+        "id": "consumer-e2",
+        "source": "consumer-membership",
+        "target": "consumer-eligibility"
+      },
+      "position": 1,
+      "flowKey": "global:*.consumer",
+      "sourceStepKey": "global:*.consumer.consumer-membership",
+      "targetStepKey": "global:*.consumer.consumer-eligibility",
+      "displayId": 34140256865256,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.consumer.consumer-e2"
+    },
+    {
+      "id": "global:*.consumer.consumer-e3",
+      "key": "global:*.consumer.consumer-e3",
+      "definition": {
+        "id": "consumer-e3",
+        "source": "consumer-eligibility",
+        "target": "consumer-coverage"
+      },
+      "position": 2,
+      "flowKey": "global:*.consumer",
+      "sourceStepKey": "global:*.consumer.consumer-eligibility",
+      "targetStepKey": "global:*.consumer.consumer-coverage",
+      "displayId": 35239768493467,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.consumer.consumer-e3"
+    },
+    {
+      "id": "global:*.consumer.consumer-e4",
+      "key": "global:*.consumer.consumer-e4",
+      "definition": {
+        "id": "consumer-e4",
+        "source": "consumer-coverage",
+        "target": "consumer-beneficiary",
+        "condition": "Beneficiary included and applicable"
+      },
+      "position": 3,
+      "flowKey": "global:*.consumer",
+      "sourceStepKey": "global:*.consumer.consumer-coverage",
+      "targetStepKey": "global:*.consumer.consumer-beneficiary",
+      "displayId": 40737326634522,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.consumer.consumer-e4"
+    },
+    {
+      "id": "global:*.consumer.consumer-e5",
+      "key": "global:*.consumer.consumer-e5",
+      "definition": {
+        "id": "consumer-e5",
+        "source": "consumer-beneficiary",
+        "target": "consumer-contact"
+      },
+      "position": 4,
+      "flowKey": "global:*.consumer",
+      "sourceStepKey": "global:*.consumer.consumer-beneficiary",
+      "targetStepKey": "global:*.consumer.consumer-contact",
+      "displayId": 41836838262733,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.consumer.consumer-e5"
+    },
+    {
+      "id": "global:*.consumer.consumer-e6",
+      "key": "global:*.consumer.consumer-e6",
+      "definition": {
+        "id": "consumer-e6",
+        "source": "consumer-contact",
+        "target": "consumer-profile"
+      },
+      "position": 5,
+      "flowKey": "global:*.consumer",
+      "sourceStepKey": "global:*.consumer.consumer-contact",
+      "targetStepKey": "global:*.consumer.consumer-profile",
+      "displayId": 38538303378100,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.consumer.consumer-e6"
+    },
+    {
+      "id": "global:*.consumer.consumer-e7",
+      "key": "global:*.consumer.consumer-e7",
+      "definition": {
+        "id": "consumer-e7",
+        "source": "consumer-profile",
+        "target": "consumer-review"
+      },
+      "position": 6,
+      "flowKey": "global:*.consumer",
+      "sourceStepKey": "global:*.consumer.consumer-profile",
+      "targetStepKey": "global:*.consumer.consumer-review",
+      "displayId": 39637815006311,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.consumer.consumer-e7"
+    },
+    {
+      "id": "global:*.consumer.consumer-e8",
+      "key": "global:*.consumer.consumer-e8",
+      "definition": {
+        "id": "consumer-e8",
+        "source": "consumer-review",
+        "target": "consumer-health-summary"
+      },
+      "position": 7,
+      "flowKey": "global:*.consumer",
+      "sourceStepKey": "global:*.consumer.consumer-review",
+      "targetStepKey": "global:*.consumer.consumer-health-summary",
+      "displayId": 27543187095990,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.consumer.consumer-e8"
+    },
+    {
+      "id": "global:*.consumer.consumer-e9",
+      "key": "global:*.consumer.consumer-e9",
+      "definition": {
+        "id": "consumer-e9",
+        "source": "consumer-health-summary",
+        "target": "consumer-payment",
+        "condition": "Payment included"
+      },
+      "position": 8,
+      "flowKey": "global:*.consumer",
+      "sourceStepKey": "global:*.consumer.consumer-health-summary",
+      "targetStepKey": "global:*.consumer.consumer-payment",
+      "displayId": 28642698724201,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.consumer.consumer-e9"
+    },
+    {
+      "id": "global:*.consumer.consumer-e10",
+      "key": "global:*.consumer.consumer-e10",
+      "definition": {
+        "id": "consumer-e10",
+        "source": "consumer-payment",
+        "target": "consumer-esign"
+      },
+      "position": 9,
+      "flowKey": "global:*.consumer",
+      "sourceStepKey": "global:*.consumer.consumer-payment",
+      "targetStepKey": "global:*.consumer.consumer-esign",
+      "displayId": 14201831765571,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.consumer.consumer-e10"
+    },
+    {
+      "id": "global:*.consumer.consumer-e11",
+      "key": "global:*.consumer.consumer-e11",
+      "definition": {
+        "id": "consumer-e11",
+        "source": "consumer-esign",
+        "target": "consumer-receipt",
+        "condition": "All required signatures complete; submit"
+      },
+      "position": 10,
+      "flowKey": "global:*.consumer",
+      "sourceStepKey": "global:*.consumer.consumer-esign",
+      "targetStepKey": "global:*.consumer.consumer-receipt",
+      "displayId": 13102320137360,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.consumer.consumer-e11"
+    },
+    {
+      "id": "global:*.consumer.consumer-skip-beneficiary",
+      "key": "global:*.consumer.consumer-skip-beneficiary",
+      "flowKey": "global:*.consumer",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/consumer.json",
+      "position": 11,
+      "definition": {
+        "id": "consumer-skip-beneficiary",
+        "source": "consumer-coverage",
+        "target": "consumer-contact",
+        "condition": "Beneficiary None or not applicable"
+      },
+      "sourceStepKey": "global:*.consumer.consumer-coverage",
+      "targetStepKey": "global:*.consumer.consumer-contact"
+    },
+    {
+      "id": "global:*.consumer.consumer-skip-payment",
+      "key": "global:*.consumer.consumer-skip-payment",
+      "flowKey": "global:*.consumer",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/consumer.json",
+      "position": 12,
+      "definition": {
+        "id": "consumer-skip-payment",
+        "source": "consumer-health-summary",
+        "target": "consumer-esign",
+        "condition": "Payment None"
+      },
+      "sourceStepKey": "global:*.consumer.consumer-health-summary",
+      "targetStepKey": "global:*.consumer.consumer-esign"
+    },
+    {
+      "id": "global:*.consumer.consumer-edit-open",
+      "key": "global:*.consumer.consumer-edit-open",
+      "flowKey": "global:*.consumer",
+      "position": 13,
+      "sourceStepKey": "global:*.consumer.consumer-review",
+      "targetStepKey": "global:*.consumer.consumer-edit-dialog",
+      "definition": {
+        "id": "consumer-edit-open",
+        "source": "consumer-review",
+        "target": "consumer-edit-dialog",
+        "condition": "Edit a section",
+        "styleHint": "loop-back"
+      }
+    },
+    {
+      "id": "global:*.consumer.consumer-edit-cancel",
+      "key": "global:*.consumer.consumer-edit-cancel",
+      "flowKey": "global:*.consumer",
+      "position": 14,
+      "sourceStepKey": "global:*.consumer.consumer-edit-dialog",
+      "targetStepKey": "global:*.consumer.consumer-review",
+      "definition": {
+        "id": "consumer-edit-cancel",
+        "source": "consumer-edit-dialog",
+        "target": "consumer-review",
+        "condition": "Cancel",
+        "styleHint": "loop-back"
+      }
+    },
+    {
+      "id": "global:*.consumer.consumer-edit-membership",
+      "key": "global:*.consumer.consumer-edit-membership",
+      "flowKey": "global:*.consumer",
+      "position": 15,
+      "sourceStepKey": "global:*.consumer.consumer-edit-dialog",
+      "targetStepKey": "global:*.consumer.consumer-membership",
+      "definition": {
+        "id": "consumer-edit-membership",
+        "source": "consumer-edit-dialog",
+        "target": "consumer-membership",
+        "condition": "Confirm edit: Membership",
+        "styleHint": "loop-back"
+      }
+    },
+    {
+      "id": "global:*.consumer.consumer-edit-eligibility",
+      "key": "global:*.consumer.consumer-edit-eligibility",
+      "flowKey": "global:*.consumer",
+      "position": 16,
+      "sourceStepKey": "global:*.consumer.consumer-edit-dialog",
+      "targetStepKey": "global:*.consumer.consumer-eligibility",
+      "definition": {
+        "id": "consumer-edit-eligibility",
+        "source": "consumer-edit-dialog",
+        "target": "consumer-eligibility",
+        "condition": "Confirm edit: Eligibility",
+        "styleHint": "loop-back"
+      }
+    },
+    {
+      "id": "global:*.consumer.consumer-edit-coverage",
+      "key": "global:*.consumer.consumer-edit-coverage",
+      "flowKey": "global:*.consumer",
+      "position": 17,
+      "sourceStepKey": "global:*.consumer.consumer-edit-dialog",
+      "targetStepKey": "global:*.consumer.consumer-coverage",
+      "definition": {
+        "id": "consumer-edit-coverage",
+        "source": "consumer-edit-dialog",
+        "target": "consumer-coverage",
+        "condition": "Confirm edit: Coverage",
+        "styleHint": "loop-back"
+      }
+    },
+    {
+      "id": "global:*.consumer.consumer-edit-beneficiary",
+      "key": "global:*.consumer.consumer-edit-beneficiary",
+      "flowKey": "global:*.consumer",
+      "position": 18,
+      "sourceStepKey": "global:*.consumer.consumer-edit-dialog",
+      "targetStepKey": "global:*.consumer.consumer-beneficiary",
+      "definition": {
+        "id": "consumer-edit-beneficiary",
+        "source": "consumer-edit-dialog",
+        "target": "consumer-beneficiary",
+        "condition": "Confirm edit: Beneficiary",
+        "styleHint": "loop-back"
+      }
+    },
+    {
+      "id": "global:*.consumer.consumer-edit-contact",
+      "key": "global:*.consumer.consumer-edit-contact",
+      "flowKey": "global:*.consumer",
+      "position": 19,
+      "sourceStepKey": "global:*.consumer.consumer-edit-dialog",
+      "targetStepKey": "global:*.consumer.consumer-contact",
+      "definition": {
+        "id": "consumer-edit-contact",
+        "source": "consumer-edit-dialog",
+        "target": "consumer-contact",
+        "condition": "Confirm edit: Contact",
+        "styleHint": "loop-back"
+      }
+    },
+    {
+      "id": "global:*.consumer.consumer-edit-profile",
+      "key": "global:*.consumer.consumer-edit-profile",
+      "flowKey": "global:*.consumer",
+      "position": 20,
+      "sourceStepKey": "global:*.consumer.consumer-edit-dialog",
+      "targetStepKey": "global:*.consumer.consumer-profile",
+      "definition": {
+        "id": "consumer-edit-profile",
+        "source": "consumer-edit-dialog",
+        "target": "consumer-profile",
+        "condition": "Confirm edit: Profile",
+        "styleHint": "loop-back"
+      }
+    }
+  ]
+}

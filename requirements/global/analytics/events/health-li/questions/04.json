@@ -1,0 +1,268 @@
+{
+  "analyticsTags": [
+    {
+      "position": 462,
+      "id": "portal.v1/health-li/field/health-li-q4",
+      "pageId": "health-li",
+      "elementKey": "health-li-q4",
+      "label": "In the last five years, have you been convicted of a felony; been charged or convicted with assault; been charged with operating a vehicle while under the influence of alcohol or drugs; been charged three or more times with a moving violation; currently have a revoked or suspended license; or currently on parole or incarcerated in a correctional institution?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with In the last five years, have you been convicted of a felony; been charged or convicted with assault; been charged with operating a vehicle while under the influence of alcohol or drugs; been charged three or more times with a moving violation; currently have a revoked or suspended license; or currently on parole or incarcerated in a correctional institution?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 463,
+      "id": "portal.v1/health-li/field/health-li-q4-details%5B%5D.conditionsDetails",
+      "pageId": "health-li",
+      "elementKey": "health-li-q4-details[].conditionsDetails",
+      "label": "Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q4 = yes; repeated detail records; health-li-q4 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 464,
+      "id": "portal.v1/health-li/field/health-li-q4-details%5B%5D.onset",
+      "pageId": "health-li",
+      "elementKey": "health-li-q4-details[].onset",
+      "label": "Month/Year of Onset",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Month/Year of Onset; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q4 = yes; repeated detail records; health-li-q4 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 465,
+      "id": "portal.v1/health-li/field/health-li-q4-details%5B%5D.physicianAddress",
+      "pageId": "health-li",
+      "elementKey": "health-li-q4-details[].physicianAddress",
+      "label": "Name and Address of Each Physician, Practitioner, and Hospital",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Name and Address of Each Physician, Practitioner, and Hospital; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q4 = yes; repeated detail records; health-li-q4 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 466,
+      "id": "portal.v1/health-li/field/health-li-q4-spouse",
+      "pageId": "health-li",
+      "elementKey": "health-li-q4-spouse",
+      "label": "In the last five years, have you been convicted of a felony; been charged or convicted with assault; been charged with operating a vehicle while under the influence of alcohol or drugs; been charged three or more times with a moving violation; currently have a revoked or suspended license; or currently on parole or incarcerated in a correctional institution?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with In the last five years, have you been convicted of a felony; been charged or convicted with assault; been charged with operating a vehicle while under the influence of alcohol or drugs; been charged three or more times with a moving violation; currently have a revoked or suspended license; or currently on parole or incarcerated in a correctional institution?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 467,
+      "id": "portal.v1/health-li/field/health-li-q4-spouse-details%5B%5D.conditionsDetails",
+      "pageId": "health-li",
+      "elementKey": "health-li-q4-spouse-details[].conditionsDetails",
+      "label": "Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q4-spouse = yes; repeated detail records; health-li-q4-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 468,
+      "id": "portal.v1/health-li/field/health-li-q4-spouse-details%5B%5D.onset",
+      "pageId": "health-li",
+      "elementKey": "health-li-q4-spouse-details[].onset",
+      "label": "Month/Year of Onset",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Month/Year of Onset; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q4-spouse = yes; repeated detail records; health-li-q4-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 469,
+      "id": "portal.v1/health-li/field/health-li-q4-spouse-details%5B%5D.physicianAddress",
+      "pageId": "health-li",
+      "elementKey": "health-li-q4-spouse-details[].physicianAddress",
+      "label": "Name and Address of Each Physician, Practitioner, and Hospital",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Name and Address of Each Physician, Practitioner, and Hospital; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q4-spouse = yes; repeated detail records; health-li-q4-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

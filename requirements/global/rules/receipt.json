@@ -11,7 +11,7 @@
         "applicant-active-participation",
         "coverage-rider-applicant-wording"
       ],
-      "source": "requirements/parked/receipt.json; requirements/mappings/page-sections/receipt.json; src/pages/Receipt.tsx; src/utils/coverageDecisions.ts; user Receipt review November 10, 2026",
+      "source": "requirements/global/pages/definitions/receipt.json; requirements/global/pages/sections/receipt.json; src/pages/Receipt.tsx; src/utils/coverageDecisions.ts; user Receipt review November 10, 2026",
       "replaces": [
         "receipt-qd-product-outcomes"
       ]
@@ -36,7 +36,7 @@
         "docusign-completion-submits",
         "shared-site-support"
       ],
-      "source": "User email-copy and shared decision-component instruction November 18, 2026; requirements/global/content/receipt.json; src/utils/mockEmail.ts"
+      "source": "User email-copy and shared decision-component instruction November 18, 2026; requirements/global/content/wording/receipt.json; src/utils/mockEmail.ts"
     },
     {
       "id": "receipt-document-boundary",
@@ -61,7 +61,7 @@
       "name": "Show configured medical-review guidance only for applicable coverage sent for review",
       "status": "confirmed",
       "statement": "Global Receipt owns the standard ExamOne underwriting-review note and its wording defaults. Effective Sites inherit this content; an override is appropriate only for a genuine provider or wording difference. Display a nonempty note only if a selected adult coverage meets the shared product-based underwriting applicability flag and is sent for review: FUW/SI/TELE standard review or an explicit QD referred/database-unavailable outcome. Omit it when all outcomes are conditionally approved or declined, for AD&D or child-only coverage without adult medical-review applicability, or for absent/unrecognized results. The shared wording retains may contact rather than promising an exam.",
-      "source": "User decision November 14, 2026; MCR v78 New UX Multi-page Requirements!AU21; requirements/global/content/receipt.json; src/domain/receiptPresentation.ts; user global ownership correction November 14, 2026"
+      "source": "User decision November 14, 2026; MCR v78 New UX Multi-page Requirements!AU21; requirements/global/content/wording/receipt.json; src/domain/receiptPresentation.ts; user global ownership correction November 14, 2026"
     },
     {
       "id": "receipt-payment-notice-applicability",

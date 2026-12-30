@@ -1,0 +1,278 @@
+{
+  "products": [
+    {
+      "id": "di-ltd",
+      "key": "di-ltd",
+      "definition": {
+        "id": "di-ltd",
+        "code": "LTDI",
+        "requirements": {
+          "eligibility": [
+            {
+              "applicantType": "member",
+              "minimumWorkHoursPerWeek": 40
+            }
+          ]
+        },
+        "applicants": [
+          "member"
+        ],
+        "underwritingType": "FUW",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          },
+          {
+            "id": "benefit-option",
+            "type": "benefit-option",
+            "choices": []
+          },
+          {
+            "id": "waiting-period",
+            "type": "waiting-period",
+            "choices": []
+          }
+        ]
+      },
+      "position": 10,
+      "displayId": 247048328460847,
+      "providedBy": null,
+      "sourceReference": "prototype:products/di-ltd"
+    },
+    {
+      "id": "di-ltd-plus",
+      "key": "di-ltd-plus",
+      "definition": {
+        "id": "di-ltd-plus",
+        "code": "LTDI+",
+        "categoryId": "DI",
+        "requirements": {
+          "eligibility": [
+            {
+              "applicantType": "member",
+              "minimumWorkHoursPerWeek": 40
+            }
+          ]
+        },
+        "applicants": [
+          "member"
+        ],
+        "underwritingType": "FUW",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          },
+          {
+            "id": "benefit-option",
+            "type": "benefit-option",
+            "choices": []
+          },
+          {
+            "id": "waiting-period",
+            "type": "waiting-period",
+            "choices": []
+          }
+        ]
+      },
+      "position": 9,
+      "categoryKey": "DI",
+      "displayId": 278052856906394,
+      "providedBy": null,
+      "sourceReference": "prototype:products/di-ltd-plus"
+    },
+    {
+      "id": "di-mtd",
+      "key": "di-mtd",
+      "definition": {
+        "id": "di-mtd",
+        "code": "MTD",
+        "categoryId": "DI",
+        "requirements": {
+          "eligibility": [
+            {
+              "applicantType": "member",
+              "minimumWorkHoursPerWeek": 40
+            }
+          ]
+        },
+        "applicants": [
+          "member"
+        ],
+        "underwritingType": "FUW",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          },
+          {
+            "id": "benefit-option",
+            "type": "benefit-option",
+            "choices": []
+          },
+          {
+            "id": "waiting-period",
+            "type": "waiting-period",
+            "choices": []
+          }
+        ]
+      },
+      "position": 11,
+      "categoryKey": "DI",
+      "displayId": 182177078274788,
+      "providedBy": null,
+      "sourceReference": "prototype:products/di-mtd"
+    },
+    {
+      "id": "di-step-rated",
+      "key": "di-step-rated",
+      "definition": {
+        "id": "di-step-rated",
+        "code": "STDI",
+        "categoryId": "DI",
+        "requirements": {
+          "eligibility": [
+            {
+              "applicantType": "member",
+              "minimumWorkHoursPerWeek": 40
+            }
+          ]
+        },
+        "applicants": [
+          "member"
+        ],
+        "underwritingType": "FUW",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          },
+          {
+            "id": "benefit-option",
+            "type": "benefit-option",
+            "choices": []
+          },
+          {
+            "id": "waiting-period",
+            "type": "waiting-period",
+            "choices": []
+          }
+        ]
+      },
+      "position": 12,
+      "categoryKey": "DI",
+      "displayId": 70021389822564,
+      "providedBy": null,
+      "sourceReference": "prototype:products/di-step-rated"
+    },
+    {
+      "id": "di-level-rated",
+      "key": "di-level-rated",
+      "definition": {
+        "id": "di-level-rated",
+        "code": "LTDI",
+        "categoryId": "DI",
+        "requirements": {
+          "eligibility": [
+            {
+              "applicantType": "member",
+              "minimumWorkHoursPerWeek": 40
+            }
+          ]
+        },
+        "applicants": [
+          "member"
+        ],
+        "underwritingType": "FUW",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          },
+          {
+            "id": "benefit-option",
+            "type": "benefit-option",
+            "choices": []
+          },
+          {
+            "id": "waiting-period",
+            "type": "waiting-period",
+            "choices": []
+          }
+        ]
+      },
+      "position": 13,
+      "categoryKey": "DI",
+      "displayId": 193928756547510,
+      "providedBy": null,
+      "sourceReference": "prototype:products/di-level-rated"
+    },
+    {
+      "id": "di-short-term",
+      "key": "di-short-term",
+      "definition": {
+        "id": "di-short-term",
+        "code": "STDI",
+        "categoryId": "DI",
+        "requirements": {
+          "eligibility": [
+            {
+              "applicantType": "member",
+              "minimumWorkHoursPerWeek": 40
+            }
+          ]
+        },
+        "applicants": [
+          "member"
+        ],
+        "underwritingType": "GI",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          },
+          {
+            "id": "benefit-option",
+            "type": "benefit-option",
+            "choices": []
+          },
+          {
+            "id": "waiting-period",
+            "type": "waiting-period",
+            "choices": []
+          }
+        ]
+      },
+      "position": 14,
+      "categoryKey": "DI",
+      "displayId": 262149474706942,
+      "providedBy": null,
+      "sourceReference": "prototype:products/di-short-term"
+    },
+    {
+      "id": "di-basic-protection",
+      "key": "di-basic-protection",
+      "categoryKey": "DI",
+      "definition": {
+        "id": "di-basic-protection",
+        "code": "BPP",
+        "categoryId": "DI",
+        "applicants": [
+          "member"
+        ],
+        "benefitAmountElection": false,
+        "underwritingType": "NA",
+        "options": []
+      },
+      "position": 20,
+      "sourceReference": "MCR Main!C197:H197, Main!O197:R197, Main!U197, Main!AE197:AG197"
+    }
+  ]
+}

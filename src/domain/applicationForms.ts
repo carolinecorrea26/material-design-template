@@ -1,6 +1,5 @@
-import inventory from '../../requirements/global/forms.json';
-import componentDefinitions from '../../requirements/global/components.json';
-import sharedComponents from '../../requirements/global/shared-components.json';
+import inventory from '../../requirements/global/forms/inventory.json';
+import sharedComponents from '../../requirements/global/components/shared.json';
 import express from '../../requirements/global/express.json';
 import { freshStartSource } from './freshStartCatalog';
 
@@ -18,8 +17,8 @@ export type FormInventorySource = {
 };
 
 export function applicationFormSource(): FormInventorySource {
-  const { pages, content, fields } = freshStartSource();
-  return { forms: inventory.forms, pages, content, components: Object.values(componentDefinitions).flat(), sharedComponents: sharedComponents.components, relationships: fields.mappings as Relationship[] };
+  const { pages, content, fields, components } = freshStartSource();
+  return { forms: inventory.forms, pages, content, components, sharedComponents: sharedComponents.components, relationships: fields.mappings as Relationship[] };
 }
 
 /** Shared component names, contextual form names and containing relationships are authored once. */

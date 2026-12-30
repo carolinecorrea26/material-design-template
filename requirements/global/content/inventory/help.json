@@ -1,0 +1,143 @@
+{
+  "placements": [
+    {
+      "position": 24,
+      "id": "help-why-asked",
+      "location": "Shared help topic",
+      "renderer": "src/content/helpContent.tsx",
+      "when": "After opening the corresponding help topic",
+      "keys": [
+        "help.why-asked.intro",
+        "help.why-asked.sections"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 25,
+      "id": "help-payment-handling",
+      "location": "Virtual Application Assistant › Payment handling",
+      "component": "InactivityHelpChat",
+      "when": "After opening the corresponding help topic",
+      "keys": [
+        "help.payment-handling.intro",
+        "help.payment-handling.sections"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 26,
+      "id": "send-applicant",
+      "location": "Send to applicant dialog",
+      "component": "SendApplicationDialog",
+      "when": "Advisor chooses to send the application to the applicant",
+      "keys": [
+        "dialogs.send-application.send-to-applicant.title",
+        "dialogs.send-application.send-to-applicant.intro-text"
+      ],
+      "pages": [
+        "profile"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 52,
+      "id": "loading-indicator",
+      "location": "Page, form and workspace loading",
+      "component": "LoadingSpinner",
+      "when": "While the page, form, or workspace is loading",
+      "keys": [
+        "interface.loading-page",
+        "insurer.logo"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 53,
+      "id": "help-ribbon",
+      "location": "Site help ribbon and scheduling dialog",
+      "renderer": "src/components/layout/ClientHelpBanner.tsx",
+      "when": "When the assistant is disabled and the header help ribbon has a configured help phone; chat and scheduling also require their configured destinations",
+      "keys": [
+        "interface.help-call",
+        "interface.help-chat",
+        "interface.help-link",
+        "interface.help-schedule",
+        "interface.help-schedule-title",
+        "interface.help-schedule-close"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 54,
+      "id": "inactivity-help",
+      "location": "Portal pages with the application shell",
+      "renderer": "src/components/layout/InactivityHelpChat.tsx",
+      "when": "When enabled, the launcher is available. The assistant opens when selected or after the effective Site’s inactivity delay in a visible tab. It opens automatically at most once per Site per browser tab. The panel shows configured contact options at the top.",
+      "keys": [
+        "interface.inactivity-help-prompt",
+        "interface.inactivity-help-open",
+        "interface.inactivity-help-title",
+        "interface.inactivity-help-close",
+        "interface.assistant-support-open",
+        "interface.assistant-support-closed",
+        "interface.inactivity-help-coverage",
+        "interface.inactivity-help-eligibility",
+        "interface.inactivity-help-eligibility-description",
+        "interface.inactivity-help-site-help",
+        "interface.inactivity-help-support",
+        "interface.assistant-page-topics",
+        "interface.assistant-coverage-intro",
+        "interface.assistant-plan-brochure",
+        "interface.assistant-select-plan",
+        "interface.assistant-eligible-applicants",
+        "interface.assistant-standard-criteria",
+        "interface.assistant-association-criteria",
+        "interface.assistant-association-age-replacement",
+        "interface.assistant-association-unavailable",
+        "interface.assistant-no-plan-criteria",
+        "interface.assistant-minimum-age-days",
+        "interface.assistant-minimum-age-years",
+        "interface.assistant-maximum-age-years",
+        "interface.assistant-student-maximum-age",
+        "interface.assistant-minimum-work-hours"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 55,
+      "id": "assistant-general-support",
+      "location": "Below the chat header and in the General support topic",
+      "renderer": "src/components/layout/AssociationContactDetails.tsx",
+      "when": "When the assistant is open, each configured contact action appears on its own row below the association name. Full contact details are available in General support.",
+      "keys": [
+        "interface.inactivity-help-support",
+        "support.call-label",
+        "support.email-label",
+        "interface.help-link",
+        "interface.inactivity-help-specialist",
+        "interface.inactivity-help-representative",
+        "interface.help-schedule-title",
+        "interface.help-schedule-close"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 56,
+      "id": "assistant-site-help",
+      "location": "Site issues topic in the Virtual Application Assistant",
+      "renderer": "src/components/layout/AssistantSiteHelp.tsx",
+      "when": "When the applicant opens the site issues topic or previews an issue message",
+      "keys": [
+        "interface.assistant-site-help-resume-description",
+        "interface.assistant-site-help-resume-action",
+        "interface.assistant-site-help-email-description",
+        "interface.assistant-site-help-message-description",
+        "interface.assistant-site-help-issue-label",
+        "interface.assistant-site-help-preview-action",
+        "interface.assistant-site-help-preview-status",
+        "support.technical-email-address"
+      ],
+      "channel": "Site"
+    }
+  ]
+}

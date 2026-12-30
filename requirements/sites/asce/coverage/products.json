@@ -1,0 +1,42 @@
+{
+  "products": {
+    "li-term": {
+      "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/brochures/ASCE-Term-Life-Brochure.pdf",
+      "description": "The simple, economical way to help financially protect your loved ones should they unexpectedly lose you.",
+      "applicantNotes": {
+        "spouse": "Spouse benefit amount may not exceed the member benefit amount (whether already insured or applying now)."
+      },
+      "groupPolicySitus": "MO"
+    },
+    "li-10yr": {
+      "descriptionNotice": "Please note: If you are already insured under this policy, a new application will be based on your current age and amount of coverage requested.",
+      "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/brochures/ASCE-10-or-20-Year-Level-Term-Life-Brochure.pdf",
+      "description": "Family financial protection at an exclusive-member group rate guaranteed not to increase for 10 years.",
+      "applicantNotes": {
+        "spouse": "Spouse benefit amount may not exceed the member benefit amount (whether already insured or applying now)."
+      }
+    },
+    "li-20yr": {
+      "descriptionNotice": "Please note: If you are already insured under this policy, a new application will be based on your current age and amount of coverage requested.",
+      "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/brochures/ASCE-10-or-20-Year-Level-Term-Life-Brochure.pdf",
+      "description": "Family financial protection at an exclusive-member group rate guaranteed not to increase for 20 years.",
+      "applicantNotes": {
+        "spouse": "Spouse benefit amount may not exceed the member benefit amount (whether already insured or applying now)."
+      }
+    },
+    "li-add": {
+      "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/brochures/ASCE-HLA-Brochure.pdf",
+      "description": "Unexpected accidents happen every day. This insurance can help to provide some financial security should a covered accident happen to you.",
+      "name": "High-Limit Accident Insurance",
+      "applicantNotes": {
+        "spouse": "Spouse benefit amount may not exceed the member benefit amount (whether already insured or applying now)."
+      }
+    },
+    "di-ltd": {
+      "brochureUrl": "https://asceinsurance.com/Downloads/ASCE/brochures/ASCE-DI-Brochure.pdf",
+      "applicantNotes": {
+        "spouse": "Member must be insured for a minimum of $600 a month."
+      }
+    }
+  }
+}

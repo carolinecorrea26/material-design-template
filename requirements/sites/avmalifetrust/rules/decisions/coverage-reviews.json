@@ -1,0 +1,210 @@
+{
+  "coverageReviews": [
+    {
+      "key": "coverage-review.avma.di-ltd.work-hours",
+      "sourceReference": "Main!R192",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "avma.di-ltd.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.avma.di-ltd.work-hours",
+        "area": "Eligibility",
+        "siteKey": "avmalifetrust",
+        "productKey": "di-ltd",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 20 hours per week",
+        "expectedBehavior": "Below 20 hours is ineligible; 20 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Reconciled the inherited 40 hour value to 20 in the owning eligibility constraint.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R192"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "avmalifetrust.di-ltd.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 20
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    },
+    {
+      "key": "coverage-review.avma.di-ltd-plus.work-hours",
+      "sourceReference": "Main!R193",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "avma.di-ltd-plus.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.avma.di-ltd-plus.work-hours",
+        "area": "Eligibility",
+        "siteKey": "avmalifetrust",
+        "productKey": "di-ltd-plus",
+        "applicantKey": "member",
+        "title": "No full-time-work threshold",
+        "expectedBehavior": "Do not disqualify this applicant based on hours worked.",
+        "finding": "Reconciled the inherited 40 hour value to no threshold in the owning eligibility constraint.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R193"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "avmalifetrust.di-ltd-plus.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": null
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    },
+    {
+      "key": "coverage-review.avma.di-short-term.work-hours",
+      "sourceReference": "Main!R194",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "avma.di-short-term.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.avma.di-short-term.work-hours",
+        "area": "Eligibility",
+        "siteKey": "avmalifetrust",
+        "productKey": "di-short-term",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 20 hours per week",
+        "expectedBehavior": "Below 20 hours is ineligible; 20 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Reconciled the inherited 40 hour value to 20 in the owning eligibility constraint.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R194"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "avmalifetrust.di-short-term.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 20
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    },
+    {
+      "key": "coverage-review.avma.oo-professional.work-hours",
+      "sourceReference": "Main!R196",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "avma.oo-professional.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.avma.oo-professional.work-hours",
+        "area": "Eligibility",
+        "siteKey": "avmalifetrust",
+        "productKey": "oo-professional",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 20 hours per week",
+        "expectedBehavior": "Below 20 hours is ineligible; 20 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Reconciled the inherited 40 hour value to 20 in the owning eligibility constraint.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R196"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "avmalifetrust.oo-professional.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 20
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    },
+    {
+      "key": "coverage-review.avmalifetrust.di-basic-protection.work-hours",
+      "sourceReference": "MCR v78 Main!C197:D197; Main!R197",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "avmalifetrust.di-basic-protection.approved-eligibility.member",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.avmalifetrust.di-basic-protection.work-hours",
+        "area": "Eligibility",
+        "siteKey": "avmalifetrust",
+        "productKey": "di-basic-protection",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 20 hours per week",
+        "expectedBehavior": "Below 20 hours is ineligible; 20 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Main!C197:D197 identifies the Basic Protection Package. The current Site assignment implements the member's 20-hour threshold from Main!R197.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!C197:D197",
+          "Main!R197"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "avmalifetrust.di-basic-protection.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 20
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/restoredSites.test.ts"
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { isProfileFinancialCalculations, type ProfileFinancialCalculations } from './profileFinancialCalculations';
-import contactDefinition from '../../requirements/parked/contact.json';
+import contactDefinition from '../../requirements/global/pages/definitions/contact.json';
 import type { FieldDefinition } from "./fields";
 
 /** Site-owned collection/presentation choices, persisted as Library configuration. */

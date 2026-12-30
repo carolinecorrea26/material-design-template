@@ -1,0 +1,47 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.oo-office-overhead.reviewed-numeric.member.amount",
+      "key": "{{site}}.oo-office-overhead.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H125",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "oo-office-overhead",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "ama.oo-office-overhead.benefit-amount.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "ama.oo-office-overhead.benefit-amount.member.pattern",
+      "key": "ama.oo-office-overhead.benefit-amount.member.pattern",
+      "sourceReference": "Main!H125; Main!I125; Main!J125; Overhead Expense!C2; Overhead Expense!E2; Overhead Expense!F2",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "ama.oo-office-overhead.benefit-amount.member.pattern.band",
+      "key": "ama.oo-office-overhead.benefit-amount.member.pattern.band",
+      "sourceReference": "Main!H125; Main!I125; Main!J125; Overhead Expense!C2; Overhead Expense!E2; Overhead Expense!F2",
+      "amountPatternKey": "ama.oo-office-overhead.benefit-amount.member.pattern",
+      "minimum": 1000,
+      "maximum": 20000,
+      "increment": 1000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

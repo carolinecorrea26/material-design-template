@@ -1,0 +1,32 @@
+{
+  "bindings": [
+    {
+      "position": 24,
+      "key": "people.self",
+      "target": [
+        "shared.applicantSectionTitles.self",
+        "shared.applicantLabels.member",
+        "coverage.applicantLabels.member",
+        "home.coverageOptions.applicantLabels.member"
+      ]
+    },
+    {
+      "position": 25,
+      "key": "people.spouse",
+      "target": [
+        "shared.applicantSectionTitles.spouse",
+        "shared.applicantLabels.spouse",
+        "coverage.applicantLabels.spouse"
+      ]
+    },
+    {
+      "position": 26,
+      "key": "people.child",
+      "target": [
+        "shared.applicantSectionTitles.child",
+        "shared.applicantLabels.child",
+        "coverage.applicantLabels.child"
+      ]
+    }
+  ]
+}

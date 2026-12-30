@@ -1,0 +1,16 @@
+{
+  "pay-frequencies": [
+    {
+      "value": "annual",
+      "label": "Annual"
+    },
+    {
+      "value": "quarterly",
+      "label": "Quarterly"
+    },
+    {
+      "value": "monthly",
+      "label": "Monthly"
+    }
+  ]
+}

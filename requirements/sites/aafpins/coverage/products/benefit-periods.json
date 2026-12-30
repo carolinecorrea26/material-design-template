@@ -1,0 +1,69 @@
+{
+  "benefitPeriodOptions": [
+    {
+      "id": "{{site}}.di-ltd.waiting.60",
+      "key": "{{site}}.di-ltd.waiting.60",
+      "sourceReference": "Disability!D3:G4; Main!AQ10",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "member",
+      "kind": "waiting",
+      "label": "60 days",
+      "value": "60",
+      "days": 60,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.waiting.90",
+      "key": "{{site}}.di-ltd.waiting.90",
+      "sourceReference": "Disability!D3:G4; Main!AQ10",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "member",
+      "kind": "waiting",
+      "label": "90 days",
+      "value": "90",
+      "days": 90,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.di-ltd.waiting.180",
+      "key": "{{site}}.di-ltd.waiting.180",
+      "sourceReference": "Disability!D3:G4; Main!AQ10",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "member",
+      "kind": "waiting",
+      "label": "180 days",
+      "value": "180",
+      "days": 180,
+      "position": 2
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.waiting.30",
+      "key": "{{site}}.oo-office-overhead.waiting.30",
+      "sourceReference": "Main!H11",
+      "siteKey": "{{site}}",
+      "productKey": "oo-office-overhead",
+      "applicantTypeKey": "member",
+      "kind": "waiting",
+      "label": "30 days",
+      "value": "30",
+      "days": 30,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.waiting.90",
+      "key": "{{site}}.oo-office-overhead.waiting.90",
+      "sourceReference": "Main!H11",
+      "siteKey": "{{site}}",
+      "productKey": "oo-office-overhead",
+      "applicantTypeKey": "member",
+      "kind": "waiting",
+      "label": "90 days",
+      "value": "90",
+      "days": 90,
+      "position": 1
+    }
+  ]
+}

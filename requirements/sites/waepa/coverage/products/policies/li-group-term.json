@@ -1,0 +1,819 @@
+{
+  "configurationValues": [
+    {
+      "id": "client:{{site}}.coverages.overrides.li-group-term.underwritingType",
+      "key": "client:{{site}}.coverages.overrides.li-group-term.underwritingType",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "products.presentation.li-group-term.underwritingType",
+      "value": "QD",
+      "position": 14,
+      "sourceReference": "prototype:configurationValues/client:waepa.coverages.overrides.li-group-term.underwritingType"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.li-group-term.productWarning.severity",
+      "key": "client:{{site}}.coverages.overrides.li-group-term.productWarning.severity",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-group-term.productWarning.severity",
+      "value": "info",
+      "position": 15,
+      "sourceReference": "prototype:configurationValues/client:waepa.coverages.overrides.li-group-term.productWarning.severity"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.li-group-term.productWarning.title",
+      "key": "client:{{site}}.coverages.overrides.li-group-term.productWarning.title",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-group-term.productWarning.title",
+      "value": "",
+      "position": 16,
+      "sourceReference": "prototype:configurationValues/client:waepa.coverages.overrides.li-group-term.productWarning.title"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.li-group-term.productWarning.message",
+      "key": "client:{{site}}.coverages.overrides.li-group-term.productWarning.message",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.overrides.li-group-term.productWarning.message",
+      "value": "Optional Chronic Illness Rider available.",
+      "position": 17,
+      "sourceReference": "prototype:configurationValues/client:waepa.coverages.overrides.li-group-term.productWarning.message"
+    },
+    {
+      "id": "{{site}}.li-group-term.reviewed-dependent-policy",
+      "key": "{{site}}.li-group-term.reviewed-dependent-policy",
+      "sourceReference": "Main!I379; Main!J379",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-dependent-policy.li-group-term",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "applicantKey": "spouse",
+            "requires": {
+              "applicantKeys": [
+                "member"
+              ],
+              "mode": "covered"
+            },
+            "memberCapMultiplier": 0.5
+          },
+          {
+            "applicantKey": "child",
+            "requires": {
+              "applicantKeys": [
+                "member"
+              ],
+              "mode": "covered"
+            }
+          }
+        ],
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.provisional-rate-outcome",
+      "key": "{{site}}.li-group-term.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-rate-outcome.li-group-term",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.amount-cap-policy",
+      "key": "{{site}}.li-group-term.amount-cap-policy",
+      "sourceReference": "Main!H379; Main!I379",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-amount-cap-policy.li-group-term",
+      "value": {
+        "version": 1,
+        "limitKeys": [
+          "waepa.li-group-term.mcr-amount.member.age-cap",
+          "waepa.li-group-term.mcr-amount.spouse.age-cap"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-group-term.reviewed-residency",
+      "key": "{{site}}.li-group-term.reviewed-residency",
+      "sourceReference": "Main!M379; Main!N379",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-residency-policy.li-group-term",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-ND",
+          "US-OK",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY",
+          "US-AS",
+          "US-GU",
+          "US-MP",
+          "US-PR",
+          "US-AA",
+          "US-AE",
+          "US-AP"
+        ],
+        "excludeActiveMilitary": true,
+        "provisional": true,
+        "revisit": [
+          "Use the pinned workbook's current restrictions provisionally. Revisit WAEPA filing approvals before publication; no future approval is inferred."
+        ]
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.selection-policy",
+      "key": "{{site}}.li-group-term.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-selection-policy.li-group-term",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [
+          {
+            "key": "rider.waepa.r34",
+            "applicants": [
+              "member",
+              "spouse"
+            ],
+            "included": false,
+            "minimumBase": 50000,
+            "maximumAge": 64,
+            "requires": [],
+            "incompatible": [],
+            "amount": {
+              "kind": "none"
+            },
+            "excludedJurisdictions": [
+              "US-CT",
+              "US-ID",
+              "US-LA",
+              "US-MA",
+              "US-MN",
+              "US-MO",
+              "US-MT",
+              "US-NC",
+              "US-NY",
+              "US-OH",
+              "US-SD",
+              "US-UT",
+              "US-WA",
+              "US-AS",
+              "US-GU",
+              "US-MP",
+              "US-PR",
+              "US-VI"
+            ]
+          },
+          {
+            "key": "rider.waepa.r16a",
+            "applicants": [
+              "member",
+              "spouse"
+            ],
+            "included": false,
+            "minimumBase": 100000,
+            "maximumBase": 1750000,
+            "maximumAge": 49,
+            "requires": [],
+            "incompatible": [],
+            "amount": {
+              "kind": "none"
+            },
+            "excludedJurisdictions": []
+          }
+        ],
+        "childSchedule": {
+          "bands": [
+            {
+              "minimumAgeDays": 0,
+              "maximumAgeDays": 182,
+              "amount": 1000
+            },
+            {
+              "minimumAgeDays": 183,
+              "maximumAgeDays": 9496,
+              "amount": 10000
+            }
+          ],
+          "memberMaximumFraction": 0.5,
+          "primaryCoverageBasis": "member-or-spouse",
+          "maximumAgeYears": 25
+        },
+        "skipPaymentForExisting": true,
+        "skipPaymentForChildOnly": true,
+        "healthForRiderOnly": true,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "WAEPA child attachment is missing: use $1,000 for 0–182 days, $10,000 thereafter through 25, capped at 50% of member coverage provisionally. Replace with age/spouse schedule when provided.",
+          "WAEPA CIR filing restriction note says no offering until VA approval. Treat listed current jurisdiction exclusions as provisional; filing currency and approval need review.",
+          "Rider-only is restricted to existing member/spouse coverage; no separate Site added. Payment skip and verification must be reconciled with existing-policy service.",
+          "Child schedules use each child's calendar age and 50% of the higher explicit member/spouse life amount provisionally. Spouse-only attachment supersedes the prior member-only candidate dependency for scheduled child amounts; revisit the authoritative attachment schedule.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-group-term.journey-policy",
+      "key": "{{site}}.li-group-term.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-journey-policy.li-group-term",
+      "value": {
+        "underwritingByApplicant": {
+          "child": "NA"
+        },
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "QD",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": null,
+          "defaultFrequency": "monthly",
+          "frequencyLocked": true,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "credit-card",
+              "frequencies": [
+                "monthly"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "waepa.li-group-term.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "waepa.li-group-term.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "rider-only"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "waepa.li-group-term.member.rider-only.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "waepa.li-group-term.spouse.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "waepa.li-group-term.spouse.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "rider-only"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "waepa.li-group-term.spouse.rider-only.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "waepa.li-group-term.child.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "waepa.li-group-term.child.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "rider-only"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "waepa.li-group-term.child.rider-only.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30280-0",
+                "rating": "G-30280-0",
+                "issue": "G-30280-0",
+                "xml": "G-30280-0",
+                "pdf": "G-30280-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.waepa.r34": "R34",
+              "rider.waepa.r16a": "R16a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30280-0",
+                "rating": "G-30280-0",
+                "issue": "G-30280-0",
+                "xml": "G-30280-0",
+                "pdf": "G-30280-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.waepa.r34": "R34",
+              "rider.waepa.r16a": "R16a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "rider-only"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30280-0",
+                "rating": "G-30280-0",
+                "issue": "G-30280-0",
+                "xml": "G-30280-0",
+                "pdf": "G-30280-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.waepa.r34": "R34",
+              "rider.waepa.r16a": "R16a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30280-0",
+                "rating": "G-30280-0",
+                "issue": "G-30280-0",
+                "xml": "G-30280-0",
+                "pdf": "G-30280-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.waepa.r34": "R34",
+              "rider.waepa.r16a": "R16a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30280-0",
+                "rating": "G-30280-0",
+                "issue": "G-30280-0",
+                "xml": "G-30280-0",
+                "pdf": "G-30280-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.waepa.r34": "R34",
+              "rider.waepa.r16a": "R16a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "rider-only"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30280-0",
+                "rating": "G-30280-0",
+                "issue": "G-30280-0",
+                "xml": "G-30280-0",
+                "pdf": "G-30280-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.waepa.r34": "R34",
+              "rider.waepa.r16a": "R16a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "child",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30280-0",
+                "rating": "G-30280-0",
+                "issue": "G-30280-0",
+                "xml": "G-30280-0",
+                "pdf": "G-30280-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.waepa.r34": "R34",
+              "rider.waepa.r16a": "R16a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "child",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30280-0",
+                "rating": "G-30280-0",
+                "issue": "G-30280-0",
+                "xml": "G-30280-0",
+                "pdf": "G-30280-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.waepa.r34": "R34",
+              "rider.waepa.r16a": "R16a"
+            }
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+        ],
+        "healthPageByUnderwriting": {
+          "QD": "health-tele",
+          "FUW": "health-tele",
+          "SI": "health-tele",
+          "TELE": "health-tele"
+        }
+      }
+    },
+    {
+      "id": "{{site}}.li-group-term.rate-modifier-policy",
+      "key": "{{site}}.li-group-term.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-modifier-policy.li-group-term",
+      "value": {
+        "version": 1,
+        "rules": [],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-group-term.rate-input-policy",
+      "key": "{{site}}.li-group-term.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-input-policy.li-group-term",
+      "value": {
+        "version": 1,
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO379",
+            "Main!AP379",
+            "Main!AR379",
+            "User-provided WAEPA documentation: G-30280-0, Std only rateclass (2026-10-05)"
+          ],
+          "sourceText": "\n\n\nUser documentation clarification: G-30280-0 is Std only rateclass; not Preferred/Standard.",
+          "classes": [
+            "Standard"
+          ],
+          "selection": "single"
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "provisional",
+          "jurisdiction": "provisional",
+          "gender": "provisional",
+          "tobacco": "ignored",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO379",
+          "Main!AP379",
+          "Main!AR379"
+        ],
+        "authority": "provisional"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.li-group-term.rider-set",
+      "key": "ownership.{{site}}.li-group-term.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.product-rider-set.li-group-term",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    },
+    {
+      "id": "{{site}}.li-group-term.spouse.member-eligibility",
+      "key": "{{site}}.li-group-term.spouse.member-eligibility",
+      "sourceReference": "Attestation Online and PDF!C122; user decision October 20, 2026: restrict dependent-spouse coverage when spouse is already or becoming a WAEPA member; preserve separate member/Associate Member applications",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-eligibility-facts.li-group-term.spouse",
+      "value": [
+        {
+          "fact": "associationMember",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "{{site}}.products.riders.li-group-term.rider.waepa.r34.riderOnlyApplicants",
+      "key": "{{site}}.products.riders.li-group-term.rider.waepa.r34.riderOnlyApplicants",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "products.riders.li-group-term.rider.waepa.r34.riderOnlyApplicants",
+      "value": [],
+      "position": 0,
+      "sourceReference": "User WAEPA correction November 19, 2026"
+    }
+  ]
+}

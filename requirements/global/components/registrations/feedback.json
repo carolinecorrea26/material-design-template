@@ -1,0 +1,209 @@
+{
+  "components": [
+    {
+      "position": 43,
+      "name": "ExpiringCodeAlert",
+      "description": "Shows whether a secure link or code is active or expired, and confirms a send or resend.",
+      "displayName": "Expiring code alert",
+      "registration": {
+        "source": "src/components/feedback/ExpiringCodeAlert.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Alerts",
+        "storyId": "feedback-resume-expiration--active-link",
+        "inferPageExamples": false
+      },
+      "contains": [
+        "Link"
+      ]
+    },
+    {
+      "position": 44,
+      "name": "ResendCountdownRow",
+      "description": "Resend countdown and action.",
+      "displayName": "Resend countdown row",
+      "registration": {
+        "source": "src/components/feedback/ResendCountdownRow.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Alerts",
+        "storyId": "feedback-resume-expiration--active-link",
+        "inferPageExamples": false
+      },
+      "contains": [
+        "Button"
+      ]
+    },
+    {
+      "position": 46,
+      "name": "ApplicationErrorState",
+      "description": "The one layout for every error page: icon or number, heading, message, guidance and actions.",
+      "displayName": "Application error state",
+      "registration": {
+        "source": "src/components/feedback/ApplicationErrorState.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Error pages",
+        "storyId": "pages-error-pages--bad-request"
+      },
+      "contains": [
+        "ApplicationRecoveryActions",
+        "FormShell",
+        "PageShell",
+        "SiteSupport"
+      ]
+    },
+    {
+      "position": 50,
+      "name": "ResumeSessionWarning",
+      "description": "Shared PageAlert for the fixed MFA verification deadline, with a configured warning threshold and countdown and no extension action.",
+      "displayName": "MFA session warning",
+      "registration": {
+        "source": "src/components/feedback/ResumeSessionWarning.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Alerts",
+        "storyId": "feedback-resume-expiration--mfa-warning",
+        "inferPageExamples": false
+      },
+      "contains": [
+        "PageAlert"
+      ]
+    },
+    {
+      "position": 53,
+      "name": "PageAlert",
+      "description": "Page-level alert under the header: notices (resumed application) and page errors (ineligibility, business validation).",
+      "displayName": "Page alert",
+      "registration": {
+        "source": "src/components/feedback/PageAlert.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Alerts",
+        "storyId": "feedback-pagealert--error"
+      },
+      "contains": []
+    },
+    {
+      "position": 73,
+      "name": "AppSnackbar",
+      "description": "Shows a temporary feedback message with an optional action.",
+      "displayName": "Notification",
+      "registration": {
+        "source": "src/components/feedback/AppSnackbar.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays",
+        "storyId": "feedback-appsnackbar--success"
+      },
+      "contains": [],
+      "parts": [
+        {
+          "name": "Snackbar",
+          "kind": "native-element",
+          "sourceSymbol": "Snackbar",
+          "description": "MUI transient surface with responsive positioning, dismissal and the configured auto-hide duration."
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "name": "EmptyState",
+      "description": "Explains why a section has no items and offers a next action.",
+      "displayName": "Empty state",
+      "registration": {
+        "source": "src/components/feedback/EmptyState.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays",
+        "storyId": "feedback-emptystate--default"
+      },
+      "contains": []
+    },
+    {
+      "position": 75,
+      "name": "LoadingSpinner",
+      "description": "Shows the insurer logo during application startup and a spinner during other loading states. Supports status text and timed messages.",
+      "displayName": "Loading indicator",
+      "registration": {
+        "source": "src/components/feedback/LoadingSpinner.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Loading and processing",
+        "storyId": "feedback-loadingspinner--home",
+        "examples": [
+          {
+            "key": "page",
+            "label": "Page loading",
+            "storyId": "feedback-loadingspinner--page"
+          },
+          {
+            "key": "coverage",
+            "label": "Coverage",
+            "storyId": "feedback-loadingspinner--coverage"
+          }
+        ]
+      },
+      "contains": []
+    },
+    {
+      "position": 76,
+      "name": "ProgressSavedSnackbar",
+      "description": "Confirms that application progress has been saved.",
+      "displayName": "Progress saved snackbar",
+      "registration": {
+        "source": "src/components/feedback/ProgressSavedSnackbar.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays",
+        "storyId": "feedback-appsnackbar--progress-saved-preset"
+      },
+      "contains": [
+        "AppSnackbar"
+      ]
+    },
+    {
+      "position": 95,
+      "name": "ApplicationRecoveryActions",
+      "description": "Shared recovery actions for unavailable, expired and failed application pages.",
+      "displayName": "Application recovery actions",
+      "registration": {
+        "source": "src/components/feedback/ApplicationRecoveryActions.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Alerts",
+        "storyId": "pages-shared-application-recovery-actions--default"
+      },
+      "contains": [
+        "Button",
+        "Link"
+      ]
+    },
+    {
+      "position": 96,
+      "name": "SessionExpiryAlert",
+      "description": "Warning before application inactivity expiry. The countdown is not announced each second.",
+      "displayName": "Session expiry alert",
+      "registration": {
+        "source": "src/components/feedback/SessionExpiryAlert.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs",
+        "storyId": "feedback-session-expiry-warning--two-minutes"
+      },
+      "contains": [
+        "AppModal"
+      ]
+    },
+    {
+      "position": 109,
+      "name": "InformationAlert",
+      "displayName": "Information alert",
+      "description": "Shared MUI information alert with supplied heading, description and content.",
+      "registration": {
+        "source": "src/components/feedback/InformationAlert.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Alerts",
+        "storyId": "feedback-information-alert--default"
+      },
+      "contains": [],
+      "parts": [
+        {
+          "name": "Information content",
+          "kind": "slot",
+          "sourceSymbol": "children",
+          "description": "Supplied supporting content and actions below the heading and optional description."
+        }
+      ]
+    }
+  ]
+}

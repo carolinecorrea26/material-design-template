@@ -1,0 +1,458 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "coverages.overrides.li-term.underwritingType",
+      "key": "coverages.overrides.li-term.underwritingType",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-term",
+          "underwritingType"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-term",
+          "property": "underwritingType"
+        }
+      },
+      "position": 0,
+      "displayId": 225784876376995,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-term.underwritingType"
+    },
+    {
+      "id": "coverages.overrides.li-term.applicants",
+      "key": "coverages.overrides.li-term.applicants",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-term",
+          "applicants"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-term",
+          "property": "applicants"
+        }
+      },
+      "position": 0,
+      "displayId": 189138889082754,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-term.applicants"
+    },
+    {
+      "id": "coverages.overrides.li-term.requirements.eligibility",
+      "key": "coverages.overrides.li-term.requirements.eligibility",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-term",
+          "requirements",
+          "eligibility"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 110653201166434,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-term.requirements.eligibility"
+    },
+    {
+      "id": "coverages.overrides.li-term.requirements.dependencies",
+      "key": "coverages.overrides.li-term.requirements.dependencies",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-term",
+          "requirements",
+          "dependencies"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 57710434839028,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-term.requirements.dependencies"
+    },
+    {
+      "id": "coverages.overrides.li-term.requirements.maximumPlans",
+      "key": "coverages.overrides.li-term.requirements.maximumPlans",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-term",
+          "requirements",
+          "maximumPlans"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 120431323348667,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-term.requirements.maximumPlans"
+    },
+    {
+      "id": "coverages.overrides.li-term.gNumber.primary",
+      "key": "coverages.overrides.li-term.gNumber.primary",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-term",
+          "gNumber",
+          "primary"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 106237956209835,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-term.gNumber.primary"
+    },
+    {
+      "id": "coverages.overrides.li-term.planCode.primary",
+      "key": "coverages.overrides.li-term.planCode.primary",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-term",
+          "planCode",
+          "primary"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 4834234427951,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-term.planCode.primary"
+    },
+    {
+      "id": "template.li-term.reviewed-dependent-policy",
+      "key": "template.li-term.reviewed-dependent-policy",
+      "displayId": 269125176992009,
+      "providedBy": null,
+      "sourceReference": "Main!J167",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "fullPolicyAcceptance": "pending",
+          "description": " Shared dependent-policy rules support memberCapRequiresVerifiedCoverage. When enabled for a spouse cap, only verified matching member coverage activates the cap, and verified existing spouse coverage reduces the remaining requested amount."
+        },
+        "target": {
+          "kind": "product-dependent-policy",
+          "productKey": "li-term"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.li-term.provisional-rate-outcome",
+      "key": "template.li-term.provisional-rate-outcome",
+      "displayId": 70070499147633,
+      "providedBy": null,
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "li-term"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.li-term.selection-policy",
+      "key": "template.li-term.selection-policy",
+      "displayId": 1883580872224,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "li-term"
+        }
+      }
+    },
+    {
+      "id": "template.li-term.journey-policy",
+      "key": "template.li-term.journey-policy",
+      "displayId": 164799538641010,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "li-term"
+        }
+      }
+    },
+    {
+      "id": "template.li-term.journey-residency",
+      "key": "template.li-term.journey-residency",
+      "displayId": 40904102367676,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "li-term"
+        }
+      }
+    },
+    {
+      "id": "template.li-term.rate-modifier-policy",
+      "key": "template.li-term.rate-modifier-policy",
+      "displayId": 99607550743002,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "li-term"
+        }
+      }
+    },
+    {
+      "id": "template.li-term.rate-input-policy",
+      "key": "template.li-term.rate-input-policy",
+      "displayId": 117178241287817,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "li-term"
+        }
+      }
+    },
+    {
+      "id": "template.li-term.rider-set",
+      "key": "template.li-term.rider-set",
+      "displayId": 263437502391625,
+      "providedBy": null,
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "li-term"
+        }
+      }
+    },
+    {
+      "id": "coverages.overrides.li-term.brochureUrl",
+      "key": "coverages.overrides.li-term.brochureUrl",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-term",
+          "brochureUrl"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-term",
+          "property": "brochureUrl"
+        }
+      },
+      "position": 0,
+      "displayId": 103746849231462,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-term.brochureUrl"
+    },
+    {
+      "id": "products.presentation.li-term.name",
+      "key": "products.presentation.li-term.name",
+      "position": 102,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-term",
+          "name"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-term",
+          "property": "name"
+        },
+        "metadata": {
+          "label": "Product name",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-term.description",
+      "key": "products.presentation.li-term.description",
+      "position": 103,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-term",
+          "description"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-term",
+          "property": "description"
+        },
+        "metadata": {
+          "label": "Product description",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-term.descriptionNotice",
+      "key": "products.presentation.li-term.descriptionNotice",
+      "position": 104,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-term",
+          "descriptionNotice"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-term",
+          "property": "descriptionNotice"
+        },
+        "metadata": {
+          "label": "Product description notice (bold separate line)",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-term.applicantNotes",
+      "key": "products.presentation.li-term.applicantNotes",
+      "position": 105,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-term",
+          "applicantNotes"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-term",
+          "property": "applicantNotes"
+        },
+        "metadata": {
+          "label": "Applicant-specific product notes",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-term.featured",
+      "key": "products.presentation.li-term.featured",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-term",
+          "featured"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-term",
+          "property": "featured"
+        }
+      }
+    },
+    {
+      "id": "template.product-rating-adjustments.li-term",
+      "key": "template.product-rating-adjustments.li-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rating-adjustments",
+          "productKey": "li-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-eligibility-facts.li-term.child",
+      "key": "template.product-eligibility-facts.li-term.child",
+      "sourceReference": "Main!T9",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true
+        },
+        "target": {
+          "kind": "product-eligibility-facts",
+          "productKey": "li-term",
+          "applicantKey": "child"
+        }
+      }
+    }
+  ]
+}

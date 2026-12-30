@@ -44,6 +44,8 @@ it('uses effective method/frequency options and validates only active bank field
   values = { ...values, 'payment-method:li-term': 'bank-account' };
   await render();
   const fields = capture.fields!(values);
+  expect(fields.find(field => field.id === 'payment-frequency:li-term')?.options?.map(option => option.value))
+    .toEqual(['monthly', 'quarterly', 'semiannually', 'annually']);
   expect(fields.find(field => field.id === 'bank-routing-number')).toMatchObject({ required: true, minLength: 9, maxLength: 9, inputMode: 'numeric' });
   expect(fields.find(field => field.id === 'bank-account-number')).toMatchObject({ required: true, maxLength: 17 });
   expect(container.querySelector('[data-field="bank-name-on-account"]')).not.toBeNull();

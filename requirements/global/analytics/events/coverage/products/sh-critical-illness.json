@@ -1,0 +1,214 @@
+{
+  "analyticsTags": [
+    {
+      "position": 151,
+      "id": "portal.v1/coverage/field/coverage-amount%3Ash-critical-illness%3Achild",
+      "pageId": "coverage",
+      "elementKey": "coverage-amount:sh-critical-illness:child",
+      "label": "Coverage Amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "avma",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Coverage Amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 152,
+      "id": "portal.v1/coverage/field/coverage-amount%3Ash-critical-illness%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-amount:sh-critical-illness:member",
+      "label": "Coverage Amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "avma",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Coverage Amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 153,
+      "id": "portal.v1/coverage/field/coverage-amount%3Ash-critical-illness%3Aspouse",
+      "pageId": "coverage",
+      "elementKey": "coverage-amount:sh-critical-illness:spouse",
+      "label": "Coverage Amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "avma",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Coverage Amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 192,
+      "id": "portal.v1/coverage/field/coverage-applicant%3Ash-critical-illness%3Achild",
+      "pageId": "coverage",
+      "elementKey": "coverage-applicant:sh-critical-illness:child",
+      "label": "Applicant selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "avma",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Applicant selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 193,
+      "id": "portal.v1/coverage/field/coverage-applicant%3Ash-critical-illness%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-applicant:sh-critical-illness:member",
+      "label": "Applicant selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "avma",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Applicant selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 194,
+      "id": "portal.v1/coverage/field/coverage-applicant%3Ash-critical-illness%3Aspouse",
+      "pageId": "coverage",
+      "elementKey": "coverage-applicant:sh-critical-illness:spouse",
+      "label": "Applicant selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "avma",
+        "isitrust"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Applicant selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

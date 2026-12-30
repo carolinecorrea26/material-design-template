@@ -1,4 +1,4 @@
-import authoredCoverageQuestions from "../../requirements/global/coverage-questions.json";
+import authoredCoverageQuestions from "../../requirements/global/coverage/questions.json";
 import { getPrototypeLibrary, type PrototypeLibrary } from "../domain/prototypeLibrary";
 import type { CoverageCategoryId } from "./coverages/types";
 import type { FieldId } from "./fields/types";
@@ -48,14 +48,12 @@ export function getCategoryRequirements(
   const fields = new Set(
     getCategoryQuestionFieldIds(selectedCategories, "self", options),
   );
-  const needsGender = fields.has("gender");
   const needsSmoker = fields.has("smoker");
   const needsDi = fields.has("average-monthly-income");
   const needsOo = fields.has("monthly-business-expenses");
   const needsHours = fields.has("hours-worked-per-week");
   return {
     fieldIds: [...fields],
-    needsGender,
     needsSmoker,
     needsDi,
     needsOo,

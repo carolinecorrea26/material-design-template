@@ -1,0 +1,39 @@
+{
+  "sitePolicies": [
+    {
+      "id": "{{site}}",
+      "key": "{{site}}",
+      "definition": {
+        "payment": {
+          "collection": "required",
+          "methods": [
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            },
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly",
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            }
+          ],
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true
+        }
+      },
+      "position": 0,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:sitePolicies/nso"
+    }
+  ]
+}

@@ -1,11 +1,12 @@
-import homeContent from "../../requirements/global/content/home.json";
-import presentation from '../../requirements/global/configurations/presentation.json';
+import homeContent from "../../requirements/global/content/wording/home.json";
+import presentation from '../../requirements/global/configurations/settings/presentation.json';
 import type { RatePresentationPolicy } from "../domain/ratePresentation";
 import type { HomePageVariant } from "./clients/types";
 import type { ClientFeatures } from "./clients/types";
-import homePage from '../../requirements/parked/home.json';
-import homeSectionOrder from '../../requirements/mappings/page-sections/home.json';
+import homePage from '../../requirements/global/pages/definitions/home.json';
+import homeSectionOrder from '../../requirements/global/pages/sections/home.json';
 import { requirementPageSections } from '../domain/requirementPagePresentation.mjs';
+import { components } from '../domain/globalRequirementSources';
 import type { PrototypeLibrary } from '../domain/prototypeLibrary';
 import type { RequirementPage } from '../domain/requirementCatalog.mjs';
 
@@ -26,11 +27,16 @@ export function resolveHomePresentation(requested: HomePageVariant, policy?: Pic
   return (requested === 'default' || requested === 'quoteFirst') && (template === 'single' || !policy?.quoteToolEnabled) ? 'hero-image' : requested;
 }
 
+/** The quote and image layouts share the edge-to-edge landing page. Deep links open the inline form without it. */
+export function usesSplitHero(variant: HomePageVariant, showImage = true) {
+  return variant === "default" || (variant === "hero-image" && showImage);
+}
+
 /** Installed consumers use compiled sections; standalone previews use the same authored projection. */
 export function resolveHomePageSections(template: 'single' | 'multi', variant: HomePageVariant, library?: PrototypeLibrary | null) {
   const sections = library
     ? library.site.configuration.pages.find(page => page.key === 'home')?.sections.map(section => section.definition.value)
-    : requirementPageSections(homePage as RequirementPage, { home: homeSectionOrder.sections }).map(([, section]) => section);
+    : requirementPageSections(homePage as RequirementPage, { home: homeSectionOrder.sections }, components).map(([, section]) => section);
   if (!sections?.length || sections.some(section => !section.display || !section.components?.length)) throw new Error('Missing fresh-start Home section presentation');
   return sections.filter(section => section.display!.templates.includes(template) && !section.display!.excludeVariants?.includes(variant));
 }

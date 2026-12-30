@@ -1,0 +1,168 @@
+{
+  "coverageReviews": [
+    {
+      "key": "coverage-review.abe.di-ltd-plus.work-hours",
+      "sourceReference": "Main!R44",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "abe.di-ltd-plus.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.abe.di-ltd-plus.work-hours",
+        "area": "Eligibility",
+        "siteKey": "abe",
+        "productKey": "di-ltd-plus",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 30 hours per week",
+        "expectedBehavior": "Below 30 hours is ineligible; 30 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Reconciled the inherited 40 hour value to 30 in the owning eligibility constraint.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R44"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.di-ltd-plus.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 30
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    },
+    {
+      "key": "coverage-review.abe.di-ltd.work-hours",
+      "sourceReference": "Main!R45",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "abe.di-ltd.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.abe.di-ltd.work-hours",
+        "area": "Eligibility",
+        "siteKey": "abe",
+        "productKey": "di-ltd",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 30 hours per week",
+        "expectedBehavior": "Below 30 hours is ineligible; 30 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Reconciled the inherited 40 hour value to 30 in the owning eligibility constraint.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R45"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.di-ltd.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 30
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    },
+    {
+      "key": "coverage-review.abe.di-mtd.work-hours",
+      "sourceReference": "Main!R46",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "abe.di-mtd.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.abe.di-mtd.work-hours",
+        "area": "Eligibility",
+        "siteKey": "abe",
+        "productKey": "di-mtd",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 30 hours per week",
+        "expectedBehavior": "Below 30 hours is ineligible; 30 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Reconciled the inherited 40 hour value to 30 in the owning eligibility constraint.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R46"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.di-mtd.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 30
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    },
+    {
+      "key": "coverage-review.abe.oo-professional.work-hours",
+      "sourceReference": "Main!R48",
+      "subjectTable": "eligibilityConstraints",
+      "subjectKey": "abe.oo-professional.0",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.abe.oo-professional.work-hours",
+        "area": "Eligibility",
+        "siteKey": "abe",
+        "productKey": "oo-professional",
+        "applicantKey": "member",
+        "title": "Minimum work requirement of 30 hours per week",
+        "expectedBehavior": "Below 30 hours is ineligible; 30 or more satisfies this requirement. A missing answer does not establish eligibility. Other eligibility requirements still apply.",
+        "finding": "Reconciled the inherited 40 hour value to 30 in the owning eligibility constraint.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R48"
+        ],
+        "ruleKeys": [
+          "rule-coverage-product-policy-owners"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.oo-professional.approved-eligibility.member",
+            "column": "minimumWorkHours",
+            "reviewedValue": 30
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/domain/coverageRequirements.ts",
+          "src/domain/coverageRuntime.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    }
+  ]
+}

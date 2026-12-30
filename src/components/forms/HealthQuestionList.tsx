@@ -5,7 +5,7 @@ import { Box, Stack } from "@mui/material";
 import ApplicantSectionDivider from "../layout/ApplicantSectionDivider";
 import { FieldGroup } from "../layout/SectionDivider";
 import SectionHeading, { HeadingScope } from "../layout/SectionHeading";
-import presentation from "../../../requirements/global/presentation-tokens.json";
+import presentation from "../../../requirements/global/configurations/presentation-tokens.json";
 import type { ClientApplicantLabels } from "../../config/clients/types";
 
 export type HealthQuestionEntry = {

@@ -15,7 +15,7 @@ const meta = {
   id: "coverage-commerce-totalcostsummary",
   title: "Components/Coverage and pricing/Total cost summary",
   component: TotalCostSummary,
-  parameters: { standalone: true, docs: { description: { component: "Shared \"Total Estimated Cost\" panel used by EstimatedCostPanel (Coverage page) and CoverageSummary (ECart drawer). Styling: bg #f8fafd, border 2px solid primary, borderRadius 16px. Prices are 1rem in normal text color; only the total amount uses primary color." } }, layout: "padded" },
+  parameters: { standalone: true, docs: { description: { component: "Shared \"Total Estimated Cost\" panel used by EstimatedCostPanel (Coverage page) and CoverageSummary (ECart drawer). Styling: bg #f8fafd, border 2px solid primary, borderRadius 16px. Prices use the shared responsive typography. Only the total amount uses the primary color." } }, layout: "padded" },
 } satisfies Meta<typeof TotalCostSummary>;
 
 export default meta;

@@ -22,14 +22,14 @@ import { StatusChip, Workspace, WorkspaceHeader } from '../../components/admin/A
 import SitePicker, { sitePickerOptions } from '../../components/admin/SitePicker';
 import ResponsiveTableContainer from '../../components/docs/ResponsiveTableContainer';
 import ThemeConfigurationPreview from '../../components/docs/ThemeConfigurationPreview';
-import LibrarySiteSelector, { useLibrarySelection } from './library/LibrarySiteSelector';
-import { LibraryCatalogProvider, useLibraryCatalog } from './library/LibraryCatalogContext';
-import { resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
+import LibrarySiteSelector, { useLibrarySelection } from './library/shared/LibrarySiteSelector';
+import { LibraryCatalogProvider, useLibraryCatalog } from './library/shared/LibraryCatalogContext';
+import { resolveCompiledPrototypeLibrary } from '../../domain/prototypeLibrary';
 
 function SavedThemePreview({ siteKey }: { siteKey: string }) {
   const catalog = useLibraryCatalog();
-  const client = siteKey === 'all' ? undefined : resolvePrototypeLibrary(catalog.data, siteKey, catalog.revision).client;
-  return <ThemeConfigurationPreview key={siteKey} client={client} />;
+  const library = siteKey === 'all' ? undefined : resolveCompiledPrototypeLibrary(catalog.data, siteKey, catalog.revision);
+  return <ThemeConfigurationPreview key={siteKey} library={library} />;
 }
 
 const steps = ['TPA', 'Association', 'Site and template', 'Library configuration', 'Site review', 'Scheduled launch'];
@@ -38,7 +38,7 @@ const required = (value?: string) => !!value?.trim();
 const tpaChoices = [{ value: 'new', label: 'New TPA' }, { value: 'existing', label: 'Existing TPA' }];
 export default function SiteBuilderWorkspace({ browserDrafts = false }: { browserDrafts?: boolean }) {
   const [search] = useSearchParams();
-  const [previewSite, setPreviewSite] = useLibrarySelection();
+  const [previewSite, setPreviewSite] = useLibrarySelection(true);
   const canEdit = useCanEdit();
   const user = usePortalUser();
   const ownerId = user?.id ?? DEMO_ACTOR;

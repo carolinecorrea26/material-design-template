@@ -14,7 +14,7 @@ import {
 } from "../../config/formSectionTitle";
 import type { ClientApplicantLabels } from "../../config/clients/types";
 import SectionHeading, { HeadingScope } from "./SectionHeading";
-import presentation from "../../../requirements/global/presentation-tokens.json";
+import presentation from "../../../requirements/global/configurations/presentation-tokens.json";
 
 export function ApplicantSectionLabel({
   label,

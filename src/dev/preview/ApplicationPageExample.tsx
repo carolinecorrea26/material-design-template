@@ -4,8 +4,8 @@ import { useCallback, useMemo, useState, type ReactNode, type ComponentProps } f
 import { Alert } from '@mui/material';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { ApplicationFormContext, type ApplicationFormValues } from '../../app/ApplicationFormContext';
-import { resolvePrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
-import { type SharedCatalog } from '../../persistence/sharedCatalog';
+import { resolveCompiledPrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
+import { compiledPrototypeCatalogData, type SharedCatalog } from '../../persistence/sharedCatalog';
 import { withApplicantsApplying } from '../../utils/applicantsApplying';
 import InactivityHelpChat from '../../components/layout/InactivityHelpChat';
 import { pageHelpItems } from '../../content/helpContent';
@@ -21,7 +21,7 @@ export default function ApplicationPageExample({ catalog, scenario, children, li
   const fixture = useMemo(() => {
     if (suppliedLibrary) return suppliedLibrary;
     if (!catalog) throw new Error('A resolved preview Library or shared catalog is required');
-    const library = scenario.siteKey ? resolvePrototypeLibrary(catalog.data, scenario.siteKey, 'storybook:effective-site') : buildGlobalTemplate(catalog, scenario.capability, scenario.membership, scenario.eligibility, undefined, scenario.beneficiary, scenario.contact, scenario.profile, scenario.review, scenario.health, scenario.payment, scenario.home);
+    const library = scenario.siteKey ? resolveCompiledPrototypeLibrary(compiledPrototypeCatalogData(catalog), scenario.siteKey, 'storybook:effective-site') : buildGlobalTemplate(catalog, scenario.capability, scenario.membership, scenario.eligibility, undefined, scenario.beneficiary, scenario.contact, scenario.profile, scenario.review, scenario.health, scenario.payment, scenario.home);
     installAnalyticsSpecifications(library, catalog.analyticsTags);
     return library;
   }, [catalog, scenario, suppliedLibrary]);

@@ -1,0 +1,209 @@
+{
+  "configurationValues": [
+    {
+      "id": "site:{{site}}.coverages.productOrder",
+      "key": "site:{{site}}.coverages.productOrder",
+      "sourceReference": "Order of Products Across Site!A25:A37; user decision October 21, 2026: AMA uses source product order; configured client order overrides the default; featured_prod prioritizes its product and category",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "coverages.productOrder",
+      "value": [
+        "li-20yr",
+        "li-15yr",
+        "li-10yr",
+        "li-term",
+        "li-preferred",
+        "li-premier-accident",
+        "di-step-rated",
+        "di-level-rated",
+        "oo-office-overhead",
+        "sh-hospital-income"
+      ]
+    },
+    {
+      "id": "client:{{site}}.coverages.categories",
+      "key": "client:{{site}}.coverages.categories",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.categories",
+      "value": [
+        "LI",
+        "AD",
+        "DI",
+        "OO",
+        "SH"
+      ],
+      "position": 8,
+      "sourceReference": "prototype:configurationValues/client:ama.coverages.categories"
+    },
+    {
+      "id": "rates.reviewed-presentation.{{site}}",
+      "key": "rates.reviewed-presentation.{{site}}",
+      "sourceReference": "docs/archive/step3-major-outstanding-items.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "rates.reviewed-presentation",
+      "value": {
+        "version": 1,
+        "praseConfigured": true,
+        "quoteToolEnabled": true,
+        "coverageQuoteEnabled": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.reviewed-life-aggregate",
+      "key": "{{site}}.reviewed-life-aggregate",
+      "sourceReference": "Main!K123; Main!K120; Main!K121; Main!K122; Main!K124",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.coveragePolicy.lifeAggregate",
+      "value": {
+        "version": 1,
+        "groups": [
+          {
+            "key": "ama.life-per-person",
+            "applicantKeys": [
+              "member",
+              "spouse",
+              "child"
+            ],
+            "productKeys": [
+              "li-term",
+              "li-10yr",
+              "li-15yr",
+              "li-20yr",
+              "li-preferred"
+            ],
+            "maximum": 4000000
+          }
+        ]
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.life-aggregate-participation",
+      "key": "{{site}}.life-aggregate-participation",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.coveragePolicy.lifeAggregateParticipation",
+      "value": {
+        "version": 1,
+        "mode": "configured",
+        "provisional": false,
+        "reason": "Captured aggregate rules are required",
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\""
+      }
+    },
+    {
+      "id": "ownership.{{site}}.page-participation",
+      "key": "ownership.{{site}}.page-participation",
+      "sourceReference": "Site page participation ownership, October 19, 2026",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.page-participation",
+      "value": {
+        "version": 2,
+        "source": "sitePages"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.product-availability",
+      "key": "ownership.{{site}}.product-availability",
+      "sourceReference": "Site product availability ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.product-availability",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "siteProducts"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.site-structure",
+      "key": "ownership.{{site}}.site-structure",
+      "sourceReference": "Stored field placement and template mode ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.site-structure",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "stored-structure"
+      }
+    },
+    {
+      "id": "{{site}}.coverage-question-overrides",
+      "key": "{{site}}.coverage-question-overrides",
+      "sourceReference": "Main!R118/R119; User decision October 20, 2026",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "coveragePolicy.questionOverrides",
+      "value": {
+        "DI": {
+          "self": [
+            "actively-at-work",
+            "average-monthly-income",
+            "applicant-class",
+            "existing-step-rated-monthly-benefit",
+            "existing-level-rated-monthly-benefit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "{{site}}.applicant-category-eligibility",
+      "key": "{{site}}.applicant-category-eligibility",
+      "sourceReference": "Attestation Online and PDF!C3; User decision October 20, 2026",
+      "configurationKey": "template.site-category-eligibility",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "value": {
+        "version": 1,
+        "fieldId": "membership",
+        "allowedByAnswer": {
+          "physician": [
+            "LI",
+            "AD",
+            "DI",
+            "OO",
+            "SH"
+          ],
+          "resident": [
+            "LI",
+            "DI",
+            "SH"
+          ],
+          "student": [
+            "LI",
+            "SH"
+          ],
+          "retired": [
+            "LI",
+            "SH"
+          ],
+          "spouse": [
+            "LI"
+          ]
+        }
+      }
+    }
+  ]
+}

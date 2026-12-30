@@ -1,0 +1,47 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.oo-professional.reviewed-numeric.member.amount",
+      "key": "{{site}}.oo-professional.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H280",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "oo-professional",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.oo-professional.benefit-amount.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.oo-professional.benefit-amount.member.pattern",
+      "key": "{{site}}.oo-professional.benefit-amount.member.pattern",
+      "sourceReference": "Main!H280; Main!I280; Main!J280",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.oo-professional.benefit-amount.member.pattern.band",
+      "key": "{{site}}.oo-professional.benefit-amount.member.pattern.band",
+      "sourceReference": "Main!H280; Main!I280; Main!J280",
+      "amountPatternKey": "{{site}}.oo-professional.benefit-amount.member.pattern",
+      "minimum": 500,
+      "maximum": 20000,
+      "increment": 500,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import {
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import SectionHeading, { HeadingScope } from "./SectionHeading";
-import presentation from '../../../requirements/global/presentation-tokens.json';
+import presentation from '../../../requirements/global/configurations/presentation-tokens.json';
 
 export const FieldGroup = styled(Box)(({ theme }) => ({
   display: "grid",

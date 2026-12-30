@@ -1,0 +1,339 @@
+{
+  "bindings": [
+    {
+      "position": 229,
+      "key": "application.ui.select-a-valid-applicant-type-to-display-the-applicable-consent",
+      "target": "application.ui.select-a-valid-applicant-type-to-display-the-applicable-consent"
+    },
+    {
+      "position": 230,
+      "key": "application.ui.onset",
+      "target": "application.ui.onset"
+    },
+    {
+      "position": 231,
+      "key": "application.ui.no-details-provided",
+      "target": "application.ui.no-details-provided"
+    },
+    {
+      "position": 232,
+      "key": "application.ui.unable-to-load-health-questions-please-try-again",
+      "target": "application.ui.unable-to-load-health-questions-please-try-again"
+    },
+    {
+      "position": 233,
+      "key": "application.ui.document-downloads-unavailable",
+      "target": "application.ui.document-downloads-unavailable"
+    },
+    {
+      "position": 234,
+      "key": "application.ui.requested",
+      "target": "application.ui.requested"
+    },
+    {
+      "position": 235,
+      "key": "application.ui.enter-a-valid-email-address",
+      "target": "application.ui.enter-a-valid-email-address"
+    },
+    {
+      "position": 236,
+      "key": "application.ui.application-recovery-is-unavailable-please-try-again-later",
+      "target": "application.ui.application-recovery-is-unavailable-please-try-again-later"
+    },
+    {
+      "position": 237,
+      "key": "application.ui.a-secure-link-has-been-sent-to",
+      "target": "application.ui.a-secure-link-has-been-sent-to"
+    },
+    {
+      "position": 238,
+      "key": "application.ui.open-your-email-and-click-the-link-to-continue",
+      "target": "application.ui.open-your-email-and-click-the-link-to-continue"
+    },
+    {
+      "position": 239,
+      "key": "application.ui.sending-secure-link",
+      "target": "application.ui.sending-secure-link"
+    },
+    {
+      "position": 240,
+      "key": "application.ui.sending-code",
+      "target": "application.ui.sending-code"
+    },
+    {
+      "position": 241,
+      "key": "application.ui.please-enter-the-verification-code-sent-to-the-phone-number",
+      "target": "application.ui.please-enter-the-verification-code-sent-to-the-phone-number"
+    },
+    {
+      "position": 242,
+      "key": "application.ui.a-new-verification-code-has-been-sent",
+      "target": "application.ui.a-new-verification-code-has-been-sent"
+    },
+    {
+      "position": 243,
+      "key": "application.ui.verified-successfully",
+      "target": "application.ui.verified-successfully"
+    },
+    {
+      "position": 244,
+      "key": "application.ui.verifying-code",
+      "target": "application.ui.verifying-code"
+    },
+    {
+      "position": 245,
+      "key": "application.ui.log-in",
+      "target": "application.ui.log-in"
+    },
+    {
+      "position": 246,
+      "key": "application.ui.company",
+      "target": "application.ui.company"
+    },
+    {
+      "position": 247,
+      "key": "application.ui.benefit-period-not-provided",
+      "target": "application.ui.benefit-period-not-provided"
+    },
+    {
+      "position": 248,
+      "key": "application.ui.waiting-period-not-provided",
+      "target": "application.ui.waiting-period-not-provided"
+    },
+    {
+      "position": 249,
+      "key": "application.ui.your-advisor-has-completed-this-section-of-the-application",
+      "target": "application.ui.your-advisor-has-completed-this-section-of-the-application"
+    },
+    {
+      "position": 250,
+      "key": "application.ui.review-the-information-below-if-anything-needs-to-be-corrected-click-the-edit",
+      "target": "application.ui.review-the-information-below-if-anything-needs-to-be-corrected-click-the-edit"
+    },
+    {
+      "position": 251,
+      "key": "application.ui.you-re-entering-the-final-stages-of-your-application",
+      "target": "application.ui.you-re-entering-the-final-stages-of-your-application"
+    },
+    {
+      "position": 252,
+      "key": "application.ui.check-your-application-below-and-provide-your-consent-after-this-page-you-ll-c",
+      "target": "application.ui.check-your-application-below-and-provide-your-consent-after-this-page-you-ll-c"
+    },
+    {
+      "position": 253,
+      "key": "application.ui.your-application-is-submitted-after-you-complete-the-remaining-steps",
+      "target": "application.ui.your-application-is-submitted-after-you-complete-the-remaining-steps"
+    },
+    {
+      "position": 254,
+      "key": "application.ui.check-your-answers-and-use-edit-to-make-corrections-before-continuing",
+      "target": "application.ui.check-your-answers-and-use-edit-to-make-corrections-before-continuing"
+    },
+    {
+      "position": 255,
+      "key": "application.ui.read-the-statements-and-electronic-consent-below-then-confirm-your-agreement-t",
+      "target": "application.ui.read-the-statements-and-electronic-consent-below-then-confirm-your-agreement-t"
+    },
+    {
+      "position": 256,
+      "key": "application.ui.you-will-not-be-charged-yet",
+      "target": "application.ui.you-will-not-be-charged-yet"
+    },
+    {
+      "position": 257,
+      "key": "application.ui.your-payment-information-is-collected-as-part-of-the-application-but-you-will",
+      "target": "application.ui.your-payment-information-is-collected-as-part-of-the-application-but-you-will"
+    },
+    {
+      "position": 258,
+      "key": "application.ui.no-applied-for-products-were-found-return-to-coverage-options-to-choose-covera",
+      "target": "application.ui.no-applied-for-products-were-found-return-to-coverage-options-to-choose-covera"
+    },
+    {
+      "position": 259,
+      "key": "application.ui.banking-information",
+      "target": "application.ui.banking-information"
+    },
+    {
+      "position": 260,
+      "key": "application.ui.quoted-cost-is-the-best-rate-available-based-on-the-information-you-provided-f",
+      "target": "application.ui.quoted-cost-is-the-best-rate-available-based-on-the-information-you-provided-f"
+    },
+    {
+      "position": 261,
+      "key": "application.ui.not-available",
+      "target": "application.ui.not-available"
+    },
+    {
+      "position": 262,
+      "key": "application.ui.estimated-payment",
+      "target": "application.ui.estimated-payment"
+    },
+    {
+      "position": 263,
+      "key": "application.ui.payment-method",
+      "target": "application.ui.payment-method"
+    },
+    {
+      "position": 264,
+      "key": "application.ui.not-selected",
+      "target": "application.ui.not-selected"
+    },
+    {
+      "position": 265,
+      "key": "application.ui.your",
+      "target": "application.ui.your"
+    },
+    {
+      "position": 266,
+      "key": "application.ui.secure-link",
+      "target": "application.ui.secure-link"
+    },
+    {
+      "position": 267,
+      "key": "application.ui.verification-code",
+      "target": "application.ui.verification-code"
+    },
+    {
+      "position": 268,
+      "key": "application.ui.has-expired",
+      "target": "application.ui.has-expired"
+    },
+    {
+      "position": 269,
+      "key": "application.ui.zero-amount",
+      "target": "application.ui.zero-amount"
+    },
+    {
+      "position": 270,
+      "key": "application.ui.preview-your-application",
+      "target": "application.ui.preview-your-application"
+    },
+    {
+      "position": 271,
+      "key": "application.ui.read-and-consent",
+      "target": "application.ui.read-and-consent"
+    },
+    {
+      "position": 332,
+      "key": "application.document-preview.title",
+      "target": "application.document-preview.title"
+    },
+    {
+      "position": 333,
+      "key": "application.document-preview.subtitle",
+      "target": "application.document-preview.subtitle"
+    },
+    {
+      "position": 334,
+      "key": "application.document-preview.edit-section",
+      "target": "application.document-preview.edit-section"
+    },
+    {
+      "position": 335,
+      "key": "application.document-preview.signature",
+      "target": "application.document-preview.signature"
+    },
+    {
+      "position": 336,
+      "key": "application.document-preview.electronic-signature",
+      "target": "application.document-preview.electronic-signature"
+    },
+    {
+      "position": 337,
+      "key": "application.document-preview.signed-date",
+      "target": "application.document-preview.signed-date"
+    },
+    {
+      "position": 338,
+      "key": "application.document-preview.estimated-rate",
+      "target": "application.document-preview.estimated-rate"
+    },
+    {
+      "position": 339,
+      "key": "application.document-preview.physician",
+      "target": "application.document-preview.physician"
+    },
+    {
+      "position": 340,
+      "key": "application.document-preview.drivers-license",
+      "target": "application.document-preview.drivers-license"
+    },
+    {
+      "position": 341,
+      "key": "application.document-preview.outside-us-travel",
+      "target": "application.document-preview.outside-us-travel"
+    },
+    {
+      "position": 342,
+      "key": "application.document-preview.outside-us-residence",
+      "target": "application.document-preview.outside-us-residence"
+    },
+    {
+      "position": 343,
+      "key": "application.document-preview.country-residence",
+      "target": "application.document-preview.country-residence"
+    },
+    {
+      "position": 344,
+      "key": "application.document-preview.country-travel",
+      "target": "application.document-preview.country-travel"
+    },
+    {
+      "position": 345,
+      "key": "application.document-preview.spouse-country-residence",
+      "target": "application.document-preview.spouse-country-residence"
+    },
+    {
+      "position": 346,
+      "key": "application.document-preview.spouse-country-travel",
+      "target": "application.document-preview.spouse-country-travel"
+    },
+    {
+      "position": 347,
+      "key": "application.document-preview.name",
+      "target": "application.document-preview.name"
+    },
+    {
+      "position": 348,
+      "key": "application.document-preview.amount",
+      "target": "application.document-preview.amount"
+    },
+    {
+      "position": 349,
+      "key": "application.document-preview.riders",
+      "target": "application.document-preview.riders"
+    },
+    {
+      "position": 350,
+      "key": "application.document-preview.waiting-period",
+      "target": "application.document-preview.waiting-period"
+    },
+    {
+      "position": 351,
+      "key": "application.document-preview.benefit-option",
+      "target": "application.document-preview.benefit-option"
+    },
+    {
+      "position": 352,
+      "key": "application.document-preview.max-benefit-period",
+      "target": "application.document-preview.max-benefit-period"
+    },
+    {
+      "position": 353,
+      "key": "application.document-preview.selected",
+      "target": "application.document-preview.selected"
+    },
+    {
+      "position": 354,
+      "key": "application.document-preview.trust",
+      "target": "application.document-preview.trust"
+    },
+    {
+      "position": 355,
+      "key": "application.document-preview.relationship-missing",
+      "target": "application.document-preview.relationship-missing"
+    }
+  ]
+}

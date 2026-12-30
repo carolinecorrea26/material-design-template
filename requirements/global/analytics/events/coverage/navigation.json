@@ -1,0 +1,699 @@
+{
+  "analyticsTags": [
+    {
+      "position": 104,
+      "id": "portal.v1/coverage/button/cancel-remove-coverage",
+      "pageId": "coverage",
+      "elementKey": "cancel-remove-coverage",
+      "label": "Cancel",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track cancel interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/coverage/CoverageCart.tsx",
+      "condition": "Removal confirmation open",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 105,
+      "id": "portal.v1/coverage/button/category-selection",
+      "pageId": "coverage",
+      "elementKey": "category-selection",
+      "label": "Select coverage category",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track select coverage category interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/coverage/CoverageCategorySelector.tsx",
+      "condition": "Configured coverage categories displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 106,
+      "id": "portal.v1/coverage/button/confirm-remove-coverage",
+      "pageId": "coverage",
+      "elementKey": "confirm-remove-coverage",
+      "label": "Remove",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track remove interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/coverage/CoverageCart.tsx",
+      "condition": "Removal confirmation open",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 107,
+      "id": "portal.v1/coverage/button/dependent-cancel",
+      "pageId": "coverage",
+      "elementKey": "dependent-cancel",
+      "label": "Cancel",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track cancel interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Coverage.tsx",
+      "condition": "Dependent-only confirmation open",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 108,
+      "id": "portal.v1/coverage/button/dependent-continue",
+      "pageId": "coverage",
+      "elementKey": "dependent-continue",
+      "label": "Continue",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track continue interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Coverage.tsx",
+      "condition": "Dependent-only confirmation open",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 109,
+      "id": "portal.v1/coverage/button/open-portfolio",
+      "pageId": "coverage",
+      "elementKey": "open-portfolio",
+      "label": "View coverage portfolio",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track view coverage portfolio interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Coverage.tsx",
+      "condition": "Portfolio button displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 111,
+      "id": "portal.v1/coverage/button/see-coverage-options",
+      "pageId": "coverage",
+      "elementKey": "see-coverage-options",
+      "label": "See my coverage options",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track see my coverage options interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Coverage.tsx",
+      "condition": "Categories selected and additional questions required",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 113,
+      "id": "portal.v1/coverage/drawer/portfolio",
+      "pageId": "coverage",
+      "elementKey": "portfolio",
+      "label": "Coverage portfolio",
+      "kind": "drawer",
+      "events": [
+        "open",
+        "close"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track coverage portfolio interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/coverage/CoveragePortfolioDrawer.tsx",
+      "condition": "Portfolio opened",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 114,
+      "id": "portal.v1/coverage/drawer/reference-rate-table",
+      "pageId": "coverage",
+      "elementKey": "reference-rate-table",
+      "label": "Rate table",
+      "kind": "drawer",
+      "events": [
+        "open",
+        "close"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track rate table interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/coverage/ReferenceRateTableLink.tsx",
+      "condition": "View rate table link activated",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 261,
+      "id": "portal.v1/coverage/link/rate-reference-source",
+      "pageId": "coverage",
+      "elementKey": "rate-reference-source",
+      "label": "Open rate PDF / reference source",
+      "kind": "link",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track open rate pdf / reference source interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/coverage/ReferenceRateTableLink.tsx",
+      "condition": "Rate table drawer open; external source available",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 262,
+      "id": "portal.v1/coverage/link/reference-rate-table",
+      "pageId": "coverage",
+      "elementKey": "reference-rate-table",
+      "label": "View rate table",
+      "kind": "link",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track view rate table interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/coverage/ReferenceRateTableLink.tsx",
+      "condition": "Product rate reference available",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 263,
+      "id": "portal.v1/coverage/modal/dependent-coverage",
+      "pageId": "coverage",
+      "elementKey": "dependent-coverage",
+      "label": "Dependent-only coverage confirmation",
+      "kind": "modal",
+      "events": [
+        "open",
+        "close"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track dependent-only coverage confirmation interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Coverage.tsx",
+      "condition": "Continue with dependent-only coverage",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 264,
+      "id": "portal.v1/coverage/modal/remove-coverage",
+      "pageId": "coverage",
+      "elementKey": "remove-coverage",
+      "label": "Remove coverage confirmation",
+      "kind": "modal",
+      "events": [
+        "open",
+        "close"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track remove coverage confirmation interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/coverage/CoverageCart.tsx",
+      "condition": "Remove selected coverage requested",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 265,
+      "id": "portal.v1/coverage/navigation/back",
+      "pageId": "coverage",
+      "elementKey": "back",
+      "label": "Back",
+      "kind": "navigation",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track back interactions. Confirm placement and Site applicability before implementation.",
+      "source": "prototype-definition",
+      "sourceFile": "src/components/layout/PageTitle.tsx",
+      "condition": "Page header displayed; previous step available and before review",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 266,
+      "id": "portal.v1/coverage/navigation/next",
+      "pageId": "coverage",
+      "elementKey": "next",
+      "label": "Next / submit",
+      "kind": "navigation",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track next / submit interactions. Confirm placement and Site applicability before implementation.",
+      "source": "prototype-definition",
+      "sourceFile": "src/components/navigation/PageNav.tsx",
+      "condition": "Forward action displayed; enabled when validation and loading rules allow",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 267,
+      "id": "portal.v1/coverage/page/page",
+      "pageId": "coverage",
+      "elementKey": "page",
+      "label": "coverage",
+      "kind": "page",
+      "events": [
+        "view",
+        "submit",
+        "validation-failed"
+      ],
+      "trigger": "Element becomes visible; Form passes validation and attempts to continue; Validation prevents continuation",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the coverage page and its validation and continuation attempts.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/pages.ts",
+      "condition": "Page availability and applicant visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 268,
+      "id": "portal.v1/coverage/toggle/coverage-rate-frequency",
+      "pageId": "coverage",
+      "elementKey": "coverage-rate-frequency",
+      "label": "Toggle monthly / annual rates",
+      "kind": "toggle",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "ama"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track toggle monthly / annual rates interactions. Confirm placement and Site applicability before implementation.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Frequency toggle enabled; Frequency toggle enabled",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

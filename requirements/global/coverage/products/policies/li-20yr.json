@@ -1,0 +1,512 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "coverages.overrides.li-20yr.underwritingType",
+      "key": "coverages.overrides.li-20yr.underwritingType",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-20yr",
+          "underwritingType"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-20yr",
+          "property": "underwritingType"
+        }
+      },
+      "position": 0,
+      "displayId": 9073363729342,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-20yr.underwritingType"
+    },
+    {
+      "id": "coverages.overrides.li-20yr.applicants",
+      "key": "coverages.overrides.li-20yr.applicants",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-20yr",
+          "applicants"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-20yr",
+          "property": "applicants"
+        }
+      },
+      "position": 0,
+      "displayId": 36727357779379,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-20yr.applicants"
+    },
+    {
+      "id": "coverages.overrides.li-20yr.requirements.eligibility",
+      "key": "coverages.overrides.li-20yr.requirements.eligibility",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-20yr",
+          "requirements",
+          "eligibility"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 190852020377595,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-20yr.requirements.eligibility"
+    },
+    {
+      "id": "coverages.overrides.li-20yr.requirements.dependencies",
+      "key": "coverages.overrides.li-20yr.requirements.dependencies",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-20yr",
+          "requirements",
+          "dependencies"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 41896526950131,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-20yr.requirements.dependencies"
+    },
+    {
+      "id": "coverages.overrides.li-20yr.requirements.maximumPlans",
+      "key": "coverages.overrides.li-20yr.requirements.maximumPlans",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-20yr",
+          "requirements",
+          "maximumPlans"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 11897575882656,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-20yr.requirements.maximumPlans"
+    },
+    {
+      "id": "coverages.overrides.li-20yr.requirements.unresolved",
+      "key": "coverages.overrides.li-20yr.requirements.unresolved",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-20yr",
+          "requirements",
+          "unresolved"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 242921421713669,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-20yr.requirements.unresolved"
+    },
+    {
+      "id": "coverages.overrides.li-20yr.underwritingBandsStatus",
+      "key": "coverages.overrides.li-20yr.underwritingBandsStatus",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-20yr",
+          "underwritingBandsStatus"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-20yr",
+          "property": "underwritingBandsStatus"
+        }
+      },
+      "position": 0,
+      "displayId": 167463418101820,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-20yr.underwritingBandsStatus"
+    },
+    {
+      "id": "coverages.overrides.li-20yr.gNumber.primary",
+      "key": "coverages.overrides.li-20yr.gNumber.primary",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-20yr",
+          "gNumber",
+          "primary"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 259392436986200,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-20yr.gNumber.primary"
+    },
+    {
+      "id": "coverages.overrides.li-20yr.planCode.primary",
+      "key": "coverages.overrides.li-20yr.planCode.primary",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-20yr",
+          "planCode",
+          "primary"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 107203851885854,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-20yr.planCode.primary"
+    },
+    {
+      "id": "template.li-20yr.reviewed-dependent-policy",
+      "key": "template.li-20yr.reviewed-dependent-policy",
+      "displayId": 156942057941102,
+      "providedBy": null,
+      "sourceReference": "Main!J166",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "fullPolicyAcceptance": "pending",
+          "description": " Shared dependent-policy rules support memberCapRequiresVerifiedCoverage. When enabled for a spouse cap, only verified matching member coverage activates the cap, and verified existing spouse coverage reduces the remaining requested amount."
+        },
+        "target": {
+          "kind": "product-dependent-policy",
+          "productKey": "li-20yr"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.li-20yr.provisional-rate-outcome",
+      "key": "template.li-20yr.provisional-rate-outcome",
+      "displayId": 28228543524676,
+      "providedBy": null,
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "li-20yr"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.li-20yr.selection-policy",
+      "key": "template.li-20yr.selection-policy",
+      "displayId": 182806568519789,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "li-20yr"
+        }
+      }
+    },
+    {
+      "id": "template.li-20yr.journey-policy",
+      "key": "template.li-20yr.journey-policy",
+      "displayId": 230667825589295,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "li-20yr"
+        }
+      }
+    },
+    {
+      "id": "template.li-20yr.journey-residency",
+      "key": "template.li-20yr.journey-residency",
+      "displayId": 277682124937975,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "li-20yr"
+        }
+      }
+    },
+    {
+      "id": "template.li-20yr.rate-modifier-policy",
+      "key": "template.li-20yr.rate-modifier-policy",
+      "displayId": 194963747061283,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "li-20yr"
+        }
+      }
+    },
+    {
+      "id": "template.li-20yr.rate-input-policy",
+      "key": "template.li-20yr.rate-input-policy",
+      "displayId": 65274154471410,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "li-20yr"
+        }
+      }
+    },
+    {
+      "id": "template.li-20yr.rider-set",
+      "key": "template.li-20yr.rider-set",
+      "displayId": 43708181464950,
+      "providedBy": null,
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "li-20yr"
+        }
+      }
+    },
+    {
+      "id": "coverages.overrides.li-20yr.brochureUrl",
+      "key": "coverages.overrides.li-20yr.brochureUrl",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-20yr",
+          "brochureUrl"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-20yr",
+          "property": "brochureUrl"
+        }
+      },
+      "position": 0,
+      "displayId": 124212944357709,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-20yr.brochureUrl"
+    },
+    {
+      "id": "products.presentation.li-20yr.name",
+      "key": "products.presentation.li-20yr.name",
+      "position": 110,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-20yr",
+          "name"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-20yr",
+          "property": "name"
+        },
+        "metadata": {
+          "label": "Product name",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-20yr.description",
+      "key": "products.presentation.li-20yr.description",
+      "position": 111,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-20yr",
+          "description"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-20yr",
+          "property": "description"
+        },
+        "metadata": {
+          "label": "Product description",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-20yr.descriptionNotice",
+      "key": "products.presentation.li-20yr.descriptionNotice",
+      "position": 112,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-20yr",
+          "descriptionNotice"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-20yr",
+          "property": "descriptionNotice"
+        },
+        "metadata": {
+          "label": "Product description notice (bold separate line)",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-20yr.applicantNotes",
+      "key": "products.presentation.li-20yr.applicantNotes",
+      "position": 113,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-20yr",
+          "applicantNotes"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-20yr",
+          "property": "applicantNotes"
+        },
+        "metadata": {
+          "label": "Applicant-specific product notes",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "template.li-20yr.provisional-billing-fee",
+      "key": "template.li-20yr.provisional-billing-fee",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rating-adjustments",
+          "productKey": "li-20yr"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.shared.li-20yr.association-eligibility",
+      "key": "template.shared.li-20yr.association-eligibility",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "product-association-eligibility",
+          "productKey": "li-20yr"
+        }
+      }
+    },
+    {
+      "id": "template.shared.li-20yr.association-amounts",
+      "key": "template.shared.li-20yr.association-amounts",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "product-association-amounts",
+          "productKey": "li-20yr"
+        }
+      }
+    },
+    {
+      "id": "template.product-eligibility-facts.li-20yr.child",
+      "key": "template.product-eligibility-facts.li-20yr.child",
+      "sourceReference": "Main!T8",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true
+        },
+        "target": {
+          "kind": "product-eligibility-facts",
+          "productKey": "li-20yr",
+          "applicantKey": "child"
+        }
+      }
+    }
+  ]
+}

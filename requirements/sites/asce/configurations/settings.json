@@ -1,0 +1,87 @@
+{
+  "configurationValues": [
+    {
+      "id": "client:{{site}}.theme.type",
+      "key": "client:{{site}}.theme.type",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "theme.type",
+      "value": "preset",
+      "position": 0,
+      "displayId": 92164992451949,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.theme.type"
+    },
+    {
+      "id": "client:{{site}}.theme.preset",
+      "key": "client:{{site}}.theme.preset",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "theme.preset",
+      "value": "default",
+      "position": 1,
+      "displayId": 40050374471390,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.theme.preset"
+    },
+    {
+      "id": "client:{{site}}.features.chat",
+      "key": "client:{{site}}.features.chat",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "features.chat",
+      "value": true,
+      "position": 69,
+      "displayId": 113964927207489,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.features.chat"
+    },
+    {
+      "id": "client:{{site}}.features.chatUrl",
+      "key": "client:{{site}}.features.chatUrl",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "features.chatUrl",
+      "value": "https://app.five9.com/clients/consoles/ChatConsole/index.html?title=Chat&tenant=Pearl%20Insurance&profiles=ASCE%20-%20Current%2CASCE%20-%20New%20or%20Additional&showProfiles=true&autostart=true&profileLabel=Are%20you%20looking%20for%20help%20with%20Current%20or%20New%2FAdditional%20coverage%3F&theme=default-theme.css&surveyOptions=%7B%22showComment%22%3Afalse%2C%22requireComment%22%3Afalse%7D&fields=%7B%22name%22%3A%7B%22value%22%3A%22Chat%20User%22%2C%22show%22%3Afalse%2C%22label%22%3A%22Name%22%7D%2C%22email%22%3A%7B%22value%22%3A%22%22%2C%22show%22%3Atrue%2C%22label%22%3A%22Email%22%7D%2C%22Chat.First_Name%22%3A%7B%22value%22%3A%22%22%2C%22show%22%3Atrue%2C%22label%22%3A%22First%20Name%22%2C%22required%22%3Atrue%7D%2C%22Chat.Last_Name%22%3A%7B%22value%22%3A%22%22%2C%22show%22%3Atrue%2C%22label%22%3A%22Last%20Name%22%2C%22required%22%3Atrue%7D%2C%22UserLocale%22%3A%7B%22value%22%3A%22en%22%2C%22show%22%3Afalse%7D%7D&playSoundOnMessage=true&allowCustomerToControlSoundPlay=false&showEmailButton=false&hideDuringAfterHours=true&useBusinessHours=false&showPrintButton=true&allowUsabilityMenu=false&enableCallback=false&allowRequestLiveAgent=false&namespace=asceinsurance.com&ga=G-XYD9Q953HL",
+      "position": 70,
+      "displayId": 262799600624786,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.features.chatUrl"
+    },
+    {
+      "id": "client:{{site}}.licenseInfo",
+      "key": "client:{{site}}.licenseInfo",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "licenseInfo",
+      "value": [
+        "CA Agency License # 0F76076",
+        "AR Agency License # 100106280"
+      ],
+      "position": 71,
+      "displayId": 272872043465907,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/client:asce.licenseInfo"
+    },
+    {
+      "id": "{{site}}.review-policy",
+      "key": "{{site}}.review-policy",
+      "displayId": 245822556998220,
+      "providedBy": null,
+      "sourceReference": "Inherit shared Review policy/default; Master Client Requirements v78, Read & Sign; confirmed review decisions",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "shared.review-policy",
+      "value": {
+        "$default": true
+      }
+    }
+  ]
+}

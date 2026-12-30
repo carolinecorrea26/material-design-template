@@ -6,7 +6,9 @@ import { createSiteBuild, prefillAssociationFromTpa } from './siteBuild';
 import { resolvePrototypeLibrary } from './prototypeLibrary';
 import { applicablePrototypePages } from './buildReviewPages';
 import { effectiveAnalyticsTags } from '../analytics/effectiveTags';
-import events from '../../requirements/global/admin/analytics-events.json';
+import { assembleInventory } from './requirementModules.mjs';
+
+const analyticsTags = assembleInventory(import.meta.glob('../../requirements/global/analytics/events/**/*.json', { eager: true, import: 'default' }), 'analyticsTags');
 
 const repository = publishedCatalogRepository();
 async function source(siteKey = 'asce') {
@@ -25,7 +27,7 @@ describe('Site build identity and copied configuration', () => {
     });
     const projection = (saved: typeof draft) => resolvePrototypeLibrary(saved.data, saved.siteKey, saved.baseRevision);
     const pages = (saved: typeof draft) => applicablePrototypePages(projection(saved)).map(page => page.key);
-    const tracked = (saved: typeof draft) => effectiveAnalyticsTags(events.analyticsTags as Parameters<typeof effectiveAnalyticsTags>[0], projection(saved));
+    const tracked = (saved: typeof draft) => effectiveAnalyticsTags(analyticsTags, projection(saved));
     const qdView = 'portal.v1/health-qd/page/page';
     expect(pages(draft)).toContain('health-qd');
     expect(tracked(draft).find(tag => tag.id === qdView)?.sites).toEqual([draft.siteKey]);
@@ -140,6 +142,8 @@ describe('Site build identity and copied configuration', () => {
   it('builds under an existing MCR TPA and Association with its own branding', async () => {
     const draft = await source();
     const association = draft.data.associationEntities.find(c => c.acronym === 'AAFP')!;
+    // Exercise reactivation independently of the Association's current enrollment.
+    association.status = 'inactive';
     const organization = draft.data.organizations!.find(o => o.id === association.organizationId)!;
     const result = createSiteBuild(draft, { siteKey: 'site-aafp-test', siteName: 'AAFP Test', template: 'multi', newOrganization: false, organizationKey: organization.key, organizationName: organization.name, newAssociation: false, hostingAssociationKey: association.key, associationName: association.name });
     const preview = resolvePrototypeLibrary(result.data, result.siteKey, result.baseRevision);

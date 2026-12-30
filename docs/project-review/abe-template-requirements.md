@@ -295,7 +295,6 @@ One row per saved field ID used by ABE. Labels, input types, formats and options
 | `spouse-email` | Email | text | email | — |
 | `business-phone-type` | Business Phone Type | dropdown | — | Mobile; Home; Business |
 | `spouse-phone-type` | Phone Type | dropdown | — | Mobile; Home; Business |
-| `spouse-gender` | Gender | radio | — | Male; Female |
 | `spouse-smoker` | Have you used tobacco or any nicotine substitute in any form (including nicotine patches and nicotine chewing gum)? | radio | — | Yes; No |
 | `spouse-tobacco-last-used` | Last Used | date | — | — |
 | `spouse-tobacco-products` | Product(s) Used | multi-select | — | Cigarettes; Nicotine patch; Nicotine inhaler; Nasal spray; Nicotine gum; Nicotine lozenge; E-Cigarettes; Cigar (Cigars); Pipe; Chewing tobacco; Snuff; Betel nut |
@@ -323,6 +322,7 @@ One row per saved field ID used by ABE. Labels, input types, formats and options
 | `spouse-first-name` | First Name | text | — | — |
 | `spouse-last-name` | Last Name | text | — | — |
 | `spouse-birth-date` | Date of Birth | date | — | — |
+| `spouse-gender` | Gender | radio | — | Male; Female |
 | `child-first-name` | First Name | text | — | — |
 | `child-last-name` | Last Name | text | — | — |
 | `child-birth-date` | Date of Birth | date | — | — |
@@ -584,19 +584,19 @@ A field can be referenced on several pages or in repeated records. Product, appl
 <!-- ABE-FIELD-USAGE:START -->
 | Page | Section or tool | Field references |
 | --- | --- | --- |
-| `home` | Home eligibility card | `birth-date`; `zip-postal-code`; `state-province` |
+| `home` | Home eligibility card | `birth-date`; `zip-postal-code`; `state-province`; `gender` |
 | `membership` | Membership page · Member | `membership`; `title`; `first-name`; `last-name`; `email`; `phone`; `phone-type` |
 | `membership` | Membership page · Member · Additional Membership Information | `abe-member-id` |
-| `eligibility` | Eligibility page · Member | `birth-date`; `zip-postal-code`; `state-province`; `dependents` |
-| `eligibility` | Eligibility page · Spouse | `spouse-membership`; `spouse-first-name`; `spouse-last-name`; `spouse-birth-date` |
+| `eligibility` | Eligibility page · Member | `birth-date`; `zip-postal-code`; `state-province`; `gender`; `dependents` |
+| `eligibility` | Eligibility page · Spouse | `spouse-membership`; `spouse-first-name`; `spouse-last-name`; `spouse-birth-date`; `spouse-gender` |
 | `eligibility` | Eligibility page · Child | `child-first-name`; `child-last-name`; `child-birth-date`; `child-gender`; `child-honorably-discharged-service-member` |
 | `eligibility` | Eligibility page · Verification Controls | `verification-method` |
 | `eligibility` | Eligibility page · Verification Questions | `sq-1`; `sq-2`; `sq-3` |
 | `eligibility` | Eligibility page · Verification Address | `street-address`; `apt-suite`; `city`; `state`; `zip-code` |
-| `coverage` | Coverage page · Member · Personal Details | `gender`; `smoker`; `tobacco-last-used`; `tobacco-products` |
+| `coverage` | Coverage page · Member · Personal Details | `smoker`; `tobacco-last-used`; `tobacco-products` |
 | `coverage` | Coverage page · Member · Work & Income | `hours-worked-per-week`; `average-monthly-income`; `self-employed-under-one-year`; `actively-at-work` |
 | `coverage` | Coverage page · Member · Business Details | `monthly-business-expenses`; `business-expense-responsibility` |
-| `coverage` | Coverage page · Spouse · Personal Details | `spouse-gender`; `spouse-smoker`; `spouse-tobacco-last-used`; `spouse-tobacco-products` |
+| `coverage` | Coverage page · Spouse · Personal Details | `spouse-smoker`; `spouse-tobacco-last-used`; `spouse-tobacco-products` |
 | `coverage` | Coverage page · Spouse · Work & Income | `spouse-hours-worked-per-week`; `spouse-average-monthly-income` |
 | `coverage` | Coverage page · Coverage Controls | `coverage-categories`; `coverage-amount`; `add-coverage`; `waiting-period`; `benefit-option`; `rider`; `rider-amount`; `rate-frequency`; `existing-disability-monthly-benefit` |
 | `coverage` | Coverage page · Coverage Spouse Controls | `spouse-coverage-amount`; `spouse-add-coverage`; `spouse-waiting-period`; `spouse-benefit-option`; `spouse-rider`; `spouse-rider-amount` |
@@ -757,7 +757,7 @@ A field can be referenced on several pages or in repeated records. Product, appl
 | `payment` | Needs calculator drawer · Disability Calculator · Monthly Expenses | `needs-mortgage-or-rent`; `needs-home-insurance`; `needs-car-expenses`; `needs-utilities`; `needs-food-clothing`; `needs-child-care-expenses`; `needs-loan-card-payments`; `needs-medical-expenses`; `needs-health-premiums`; `needs-other-insurance-premiums`; `needs-monthly-contributions`; `needs-home-maintenance`; `needs-other-monthly-expenses` |
 | `docusign` | Needs calculator drawer · Disability Calculator · Monthly Expenses | `needs-mortgage-or-rent`; `needs-home-insurance`; `needs-car-expenses`; `needs-utilities`; `needs-food-clothing`; `needs-child-care-expenses`; `needs-loan-card-payments`; `needs-medical-expenses`; `needs-health-premiums`; `needs-other-insurance-premiums`; `needs-monthly-contributions`; `needs-home-maintenance`; `needs-other-monthly-expenses` |
 | `receipt` | Needs calculator drawer · Disability Calculator · Monthly Expenses | `needs-mortgage-or-rent`; `needs-home-insurance`; `needs-car-expenses`; `needs-utilities`; `needs-food-clothing`; `needs-child-care-expenses`; `needs-loan-card-payments`; `needs-medical-expenses`; `needs-health-premiums`; `needs-other-insurance-premiums`; `needs-monthly-contributions`; `needs-home-maintenance`; `needs-other-monthly-expenses` |
-| `home` | Quote calculator drawer | `quote-categories`; `gender`; `smoker`; `average-monthly-income`; `hours-worked-per-week`; `monthly-business-expenses`; `business-expense-responsibility`; `tobacco-last-used`; `tobacco-products`; `waiting-period`; Chronic Illness Rider (CIR) (product control); `benefit-option`; `quote-selection`; `quote-monthly-amount`; `quote-amount` |
+| `home` | Quote calculator drawer | `quote-categories`; `smoker`; `average-monthly-income`; `hours-worked-per-week`; `monthly-business-expenses`; `business-expense-responsibility`; `tobacco-last-used`; `tobacco-products`; `waiting-period`; Chronic Illness Rider (CIR) (product control); `benefit-option`; `quote-selection`; `quote-monthly-amount`; `quote-amount` |
 <!-- ABE-FIELD-USAGE:END -->
 
 Field references come from saved page and section placements, Site overrides, field surface/collection configuration and health questionnaire assignments. The CI-only and combined CI forms reference their own saved definitions; Member and Spouse reuse each definition with separate answers. Generic Life and DI fields remain available for their applicable processing paths. Health SI is excluded for ABE.
@@ -792,10 +792,10 @@ This first-pass Components inventory comes from the same saved catalog as Portal
 | `component-prototype-handoff-page` | PrototypeHandoffPage | Full-screen prototype image sequence with normal application saving and transitions. | Components / Feedback and overlays | `feedback-prototype-handoff--multiple-screens` |
 | `component-print-action` | PrintAction | Prints one disclosure or consent section without surrounding application content. | Components / Content | `content-print-action--disclosure` |
 | `component-standalone-form-page` | StandaloneFormPage | Presentational page, form surface and header shared by standalone forms. Callers own field state, security and workflow effects. | Components / Layout / Containers | `layout-standalone-form-page--default` |
-| `component-home-hero` | HomeHero | Global Home introduction with the responsive display headline, one primary action, a secondary paragraph/link, and a quote card or association image. | Components / Pages / Home / Sections | `pages-home-hero--standard-quote` |
+| `component-home-hero` | HomeHero | Multi-page and Express show the Site photograph, tagline, introduction and application actions, with a vertical calculator when quoting is selected and available. Single-page uses a compact introduction above its inline form and hides the photograph on mobile. | Components / Pages / Home / Sections | `pages-home-hero--standard-quote` |
 | `component-association-introduction` | AssociationIntroduction | Association logo, tagline and introductory paragraphs. | Components / Pages / Home / Sections | `pages-home-association-introduction--default` |
 | `component-home-coverage-section` | HomeCoverageSection | Coverage heading, description, category choices and product information. | Components / Pages / Home / Sections | `pages-home-coverage-options--default` |
-| `component-underwriter-credentials` | UnderwriterCredentials | Insurer logo, name, ratings, description and footnote. | Components / Pages / Home / Sections | `pages-home-new-york-life-credentials--default` |
+| `component-underwriter-credentials` | UnderwriterCredentials | Insurer logo and name with the underwriting label in the hero or full credentials and ratings in About. | Components / Pages / Home / Sections | `pages-home-new-york-life-credentials--default` |
 | `component-membership-status` | MembershipStatus | The membership question, with its link, eligibility and non-member feedback. | Components / Pages / Membership / Sections | `pages-membership-membership-status--default` |
 | `component-member-information` | MemberInformation | Applicant name, email and phone, collected once membership is confirmed. | Components / Pages / Membership / Sections | `pages-membership-member-information--default` |
 | `component-additional-membership-information` | AdditionalMembershipInformation | Conditional membership follow-up questions. | Components / Pages / Membership / Sections | `pages-membership-additional-membership-information--member-id` |
@@ -838,7 +838,7 @@ This first-pass Components inventory comes from the same saved catalog as Portal
 | `component-quick-decision-indicator` | QuickDecisionIndicator | Marks coverages that support QuickDecision℠ with the configured client icon. | Components / Coverage and pricing | `content-quickdecision--mark-variants` |
 | `component-quick-decision-info-box` | QuickDecisionInfoBox | Shared product-driven QuickDecision℠ information notice with disclosure controls and optional one-second reveal attention; honors reduced motion and configured artwork. | Components / Coverage and pricing | `content-quickdecision--info-box-inline-collapse` |
 | `component-coverage-options-panel` | CoverageOptionsPanel | Shows coverage products on the homepage or in a drawer. Horizontal tabs show the selected category label and icons for the other categories. | Components / Coverage and pricing | `coverage-commerce-coverageoptionspanel--page-variant` |
-| `component-eligibility-fields` | EligibilityFields | Shared date of birth, ZIP and state fields for application and quotes; real guidance, inferred-state feedback and validation without empty helper spacers. | Components / Pages / Eligibility / Sections | `coverage-commerce-eligibilityfields--default` |
+| `component-eligibility-fields` | EligibilityFields | Collects date of birth, ZIP, state and gender on Eligibility and in quotes. Shows inferred-state feedback, guidance and validation messages. | Components / Pages / Eligibility / Sections | `coverage-commerce-eligibilityfields--default` |
 | `component-estimator-product-card` | EstimatorProductCard | Displays a product, applicant selections, coverage amounts, and estimated cost. | Components / Coverage and pricing / Product selection | `coverage-commerce-estimatorproductcard--unselected` |
 | `component-featured-badge` | FeaturedBadge | Small "Featured" badge chip used on product cards to indicate featured coverage products. | Components / Coverage and pricing | `coverage-commerce-product-adornments--side-by-side` |
 | `component-physician-information` | PhysicianInformation | Collects physician name, phone and facility details from supplied member or spouse fields. | Components / Pages / Profile / Sections | `coverage-commerce-physicianinformation--default` |

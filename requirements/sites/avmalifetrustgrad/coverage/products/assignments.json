@@ -1,0 +1,292 @@
+{
+  "siteProducts": [
+    {
+      "id": "{{site}}.li-group-term",
+      "key": "{{site}}.li-group-term",
+      "sourceReference": "Main!C205:G205",
+      "siteId": "{{siteId}}",
+      "productKey": "li-group-term",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}.li-10yr",
+      "key": "{{site}}.li-10yr",
+      "sourceReference": "Main!C206:G206",
+      "siteId": "{{siteId}}",
+      "productKey": "li-10yr",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}.li-20yr",
+      "key": "{{site}}.li-20yr",
+      "sourceReference": "Main!C207:G207",
+      "siteId": "{{siteId}}",
+      "productKey": "li-20yr",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}.li-add",
+      "key": "{{site}}.li-add",
+      "sourceReference": "Main!C208:G208",
+      "siteId": "{{siteId}}",
+      "productKey": "li-add",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}.di-ltd",
+      "key": "{{site}}.di-ltd",
+      "sourceReference": "Main!C209:G209",
+      "siteId": "{{siteId}}",
+      "productKey": "di-ltd",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}.di-ltd-plus",
+      "key": "{{site}}.di-ltd-plus",
+      "sourceReference": "Main!C210:G210",
+      "siteId": "{{siteId}}",
+      "productKey": "di-ltd-plus",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}.di-short-term",
+      "key": "{{site}}.di-short-term",
+      "sourceReference": "Main!C211:G211",
+      "siteId": "{{siteId}}",
+      "productKey": "di-short-term",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}.sh-critical-illness",
+      "key": "{{site}}.sh-critical-illness",
+      "sourceReference": "Main!C212:G212",
+      "siteId": "{{siteId}}",
+      "productKey": "sh-critical-illness",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}.oo-professional",
+      "key": "{{site}}.oo-professional",
+      "sourceReference": "Main!C213:G213",
+      "siteId": "{{siteId}}",
+      "productKey": "oo-professional",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}.sh-hospital-income",
+      "key": "{{site}}.sh-hospital-income",
+      "sourceReference": "Main!C215:G215",
+      "siteId": "{{siteId}}",
+      "productKey": "sh-hospital-income",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}--di-basic-protection--product",
+      "siteId": "{{siteId}}",
+      "productKey": "di-basic-protection",
+      "enabled": true,
+      "key": "{{site}}.di-basic-protection",
+      "sourceReference": "MCR v78 Main!C214:AC214, Main!AF214, Main!AN214"
+    }
+  ],
+  "siteProductApplicants": [
+    {
+      "id": "{{site}}.li-group-term.member",
+      "key": "{{site}}.li-group-term.member",
+      "sourceReference": "Main!H205:T205",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.spouse",
+      "key": "{{site}}.li-group-term.spouse",
+      "sourceReference": "Main!H205:T205",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-group-term.child",
+      "key": "{{site}}.li-group-term.child",
+      "sourceReference": "Main!H205:T205",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-10yr.member",
+      "key": "{{site}}.li-10yr.member",
+      "sourceReference": "Main!H206:T206",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse",
+      "key": "{{site}}.li-10yr.spouse",
+      "sourceReference": "Main!H206:T206",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-10yr.child",
+      "key": "{{site}}.li-10yr.child",
+      "sourceReference": "Main!H206:T206",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-20yr.member",
+      "key": "{{site}}.li-20yr.member",
+      "sourceReference": "Main!H207:T207",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.spouse",
+      "key": "{{site}}.li-20yr.spouse",
+      "sourceReference": "Main!H207:T207",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-20yr.child",
+      "key": "{{site}}.li-20yr.child",
+      "sourceReference": "Main!H207:T207",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-add.member",
+      "key": "{{site}}.li-add.member",
+      "sourceReference": "Main!H208:T208",
+      "siteKey": "{{site}}",
+      "productKey": "li-add",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.spouse",
+      "key": "{{site}}.li-add.spouse",
+      "sourceReference": "Main!H208:T208",
+      "siteKey": "{{site}}",
+      "productKey": "li-add",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.di-ltd.member",
+      "key": "{{site}}.di-ltd.member",
+      "sourceReference": "Main!H209:T209",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.spouse",
+      "key": "{{site}}.di-ltd.spouse",
+      "sourceReference": "Main!H209:T209",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.di-ltd-plus.member",
+      "key": "{{site}}.di-ltd-plus.member",
+      "sourceReference": "Main!H210:T210",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd-plus",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-short-term.member",
+      "key": "{{site}}.di-short-term.member",
+      "sourceReference": "Main!H211:T211",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.member",
+      "key": "{{site}}.sh-critical-illness.member",
+      "sourceReference": "Main!H212:T212",
+      "siteKey": "{{site}}",
+      "productKey": "sh-critical-illness",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.spouse",
+      "key": "{{site}}.sh-critical-illness.spouse",
+      "sourceReference": "Main!H212:T212",
+      "siteKey": "{{site}}",
+      "productKey": "sh-critical-illness",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.oo-professional.member",
+      "key": "{{site}}.oo-professional.member",
+      "sourceReference": "Main!H213:T213",
+      "siteKey": "{{site}}",
+      "productKey": "oo-professional",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.member",
+      "key": "{{site}}.sh-hospital-income.member",
+      "sourceReference": "Main!H215:T215",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.spouse",
+      "key": "{{site}}.sh-hospital-income.spouse",
+      "sourceReference": "Main!H215:T215",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.child",
+      "key": "{{site}}.sh-hospital-income.child",
+      "sourceReference": "Main!H215:T215",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.di-basic-protection.member",
+      "key": "{{site}}.di-basic-protection.member",
+      "siteKey": "{{site}}",
+      "productKey": "di-basic-protection",
+      "applicantKey": "member",
+      "position": 0,
+      "sourceReference": "MCR v78 Main!C214:AC214, Main!AF214, Main!AN214"
+    }
+  ]
+}

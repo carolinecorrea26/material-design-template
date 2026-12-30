@@ -3,15 +3,15 @@ import { buildGlobalTemplate } from '../../dev/storybook/globalTemplate';
 import { resolveCoverageQuestionSections } from './resolveCoverageQuestionSections';
 import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-const library = buildGlobalTemplate(readSharedCatalogFile());
+const library = buildGlobalTemplate({ ...readSharedCatalogFile(), siteScope: ['asce'] });
 const sections = library.site.configuration.pages.find(page => page.key === 'coverage')!.sections.map(section => section.definition.value);
 function fieldsFor(selectedCategories: Parameters<typeof resolveCoverageQuestionSections>[0]['selectedCategories']) {
   return resolveCoverageQuestionSections({ sections, selectedCategories }, library).flatMap(section => section.fieldIds);
 }
 describe('resolveCoverageQuestionSections', () => {
   it('projects canonical fields into authored question sections, excluding controls and estimates', () => {
-    expect(fieldsFor(['LI'])).toEqual(['gender', 'smoker', 'tobacco-last-used', 'tobacco-products', 'spouse-gender', 'spouse-smoker', 'spouse-tobacco-last-used', 'spouse-tobacco-products']);
-    expect(fieldsFor(['DI'])).toEqual(['gender', 'hours-worked-per-week', 'average-monthly-income', 'self-employed-under-one-year', 'spouse-hours-worked-per-week']);
+    expect(fieldsFor(['LI'])).toEqual(['smoker', 'tobacco-last-used', 'tobacco-products', 'spouse-smoker', 'spouse-tobacco-last-used', 'spouse-tobacco-products']);
+    expect(fieldsFor(['DI'])).toEqual(['hours-worked-per-week', 'average-monthly-income', 'self-employed-under-one-year', 'spouse-hours-worked-per-week']);
     expect(fieldsFor(['AD'])).toEqual([]);
   });
   it('keeps source section order and applies additions and removals to explicit question roles', () => {

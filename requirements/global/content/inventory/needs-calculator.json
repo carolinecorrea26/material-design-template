@@ -1,0 +1,21 @@
+{
+  "placements": [
+    {
+      "position": 43,
+      "id": "purge-emails",
+      "location": "Application deleted email › Consumer next steps",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "When an incomplete consumer application is deleted",
+      "keys": [
+        "email.purge.subject",
+        "email.purge.intro",
+        "email.purge.start-new",
+        "email.purge.apply-label",
+        "email.purge.copy-address",
+        "email.purge.questions",
+        "email.purge.closing"
+      ],
+      "channel": "Email"
+    }
+  ]
+}

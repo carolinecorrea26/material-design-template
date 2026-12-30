@@ -1,0 +1,60 @@
+{
+  "productIdentifiers": [
+    {
+      "id": "{{site}}.li-add.mock-gNumber",
+      "key": "{{site}}.li-add.mock-gNumber",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "mock:csea:li-add:gNumber"
+      }
+    },
+    {
+      "id": "{{site}}.li-add.mock-planCode",
+      "key": "{{site}}.li-add.mock-planCode",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "kind": "planCode",
+      "definition": {
+        "primary": "mock:csea:li-add:planCode"
+      }
+    },
+    {
+      "id": "{{site}}.di-ltd.provisional-identity.gNumber",
+      "key": "{{site}}.di-ltd.provisional-identity.gNumber",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-11628-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.provisional-identity.planCode",
+      "key": "{{site}}.di-ltd.provisional-identity.planCode",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "kind": "planCode",
+      "definition": {
+        "primary": "601"
+      },
+      "position": 0
+    }
+  ]
+}

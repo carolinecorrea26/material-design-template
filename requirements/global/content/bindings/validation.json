@@ -1,0 +1,144 @@
+{
+  "bindings": [
+    {
+      "position": 298,
+      "key": "validation.field.required",
+      "target": "validation.field.required"
+    },
+    {
+      "position": 299,
+      "key": "validation.field.select-one",
+      "target": "validation.field.select-one"
+    },
+    {
+      "position": 300,
+      "key": "validation.field.available-options",
+      "target": "validation.field.available-options"
+    },
+    {
+      "position": 301,
+      "key": "validation.field.available-option",
+      "target": "validation.field.available-option"
+    },
+    {
+      "position": 302,
+      "key": "validation.field.maximum-length",
+      "target": "validation.field.maximum-length"
+    },
+    {
+      "position": 303,
+      "key": "validation.field.postal-code",
+      "target": "validation.field.postal-code"
+    },
+    {
+      "position": 304,
+      "key": "validation.field.email",
+      "target": "validation.field.email"
+    },
+    {
+      "position": 305,
+      "key": "validation.field.phone",
+      "target": "validation.field.phone"
+    },
+    {
+      "position": 306,
+      "key": "validation.field.ssn",
+      "target": "validation.field.ssn"
+    },
+    {
+      "position": 307,
+      "key": "validation.field.percent",
+      "target": "validation.field.percent"
+    },
+    {
+      "position": 308,
+      "key": "validation.field.month-year",
+      "target": "validation.field.month-year"
+    },
+    {
+      "position": 309,
+      "key": "validation.field.date",
+      "target": "validation.field.date"
+    },
+    {
+      "position": 310,
+      "key": "validation.field.number",
+      "target": "validation.field.number"
+    },
+    {
+      "position": 312,
+      "key": "validation.page.ineligible",
+      "target": "validation.page.ineligible"
+    },
+    {
+      "position": 313,
+      "key": "validation.field.minimum-length",
+      "target": "validation.field.minimum-length"
+    },
+    {
+      "position": 314,
+      "key": "validation.field.digits",
+      "target": "validation.field.digits"
+    },
+    {
+      "position": 315,
+      "key": "validation.field.alphanumeric",
+      "target": "validation.field.alphanumeric"
+    },
+    {
+      "position": 316,
+      "key": "validation.field.numeric-range",
+      "target": "validation.field.numeric-range"
+    },
+    {
+      "position": 359,
+      "key": "validation.health.answer",
+      "target": "validation.health.answer"
+    },
+    {
+      "position": 360,
+      "key": "validation.health.add-details",
+      "target": "validation.health.add-details"
+    },
+    {
+      "position": 361,
+      "key": "validation.health.update-details",
+      "target": "validation.health.update-details"
+    },
+    {
+      "position": 362,
+      "key": "validation.health.maximum-records",
+      "target": "validation.health.maximum-records"
+    },
+    {
+      "position": 363,
+      "key": "validation.health.detail-error",
+      "target": "validation.health.detail-error"
+    },
+    {
+      "position": 364,
+      "key": "validation.health.value",
+      "target": "validation.health.value"
+    },
+    {
+      "position": 365,
+      "key": "validation.health.date",
+      "target": "validation.health.date"
+    },
+    {
+      "position": 366,
+      "key": "validation.health.month-year",
+      "target": "validation.health.month-year"
+    },
+    {
+      "position": 367,
+      "key": "validation.health.questionnaire-unresolved",
+      "target": "validation.health.questionnaire-unresolved"
+    },
+    {
+      "position": 368,
+      "key": "validation.health.ci-unassigned",
+      "target": "validation.health.ci-unassigned"
+    }
+  ]
+}

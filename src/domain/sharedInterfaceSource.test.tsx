@@ -2,13 +2,13 @@ import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';
-vi.mock('../../requirements/global/content/application-ui.json', async original => {
+vi.mock('../../requirements/global/content/wording/application-ui.json', async original => {
   const module = await original<{ default: Record<string, unknown> }>();
   return { default: { ...module.default, 'interface.session-title': 'JSON session warning', 'interface.help-call': 'JSON help at {{phone}}', 'interface.edit-step': 'JSON edit {{label}}' } };
 });
 import { installPrototypeLibrary, resolvePrototypeLibrary } from './prototypeLibrary';
 import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
-import { contentRows } from '../pages/admin/library/contentRows';
+import { contentRows } from '../pages/admin/library/content/contentRows';
 import { useInterfaceText } from '../components/content/useInterfaceText';
 import SessionExpiryAlert from '../components/feedback/SessionExpiryAlert';
 import ClientHelpBanner from '../components/layout/ClientHelpBanner';

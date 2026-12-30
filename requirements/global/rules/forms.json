@@ -6,7 +6,7 @@
       "status": "confirmed",
       "replaces": ["form-next-validation", "rule-validation-page-advance"],
       "statement": "Validate registered fields first. On a field error, show a summary and direct the applicant toward the first invalid field. Prepare the submitted values and apply the page check after field validation. On a page error, show its message and scroll to the top. Keep the current form open on failure. Passing both checks clears the page error and allows the configured save.",
-      "source": "src/app/RoutePage.tsx; requirements/mappings/requirements/form-route-page.json; src/app/RoutePage.navigation.test.tsx"
+      "source": "src/app/RoutePage.tsx; requirements/global/rules/applicability/form-route-page.json; src/app/RoutePage.navigation.test.tsx"
     },
     {
       "id": "form-navigation-destination",

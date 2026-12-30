@@ -1,0 +1,15 @@
+{
+  "id": "avmalifetrustgrad",
+  "hostingAssociationId": "avma",
+  "key": "avmalifetrustgrad",
+  "name": "AVMA Life Trust Graduate",
+  "displayName": "AVMA Life Trust Graduate",
+  "status": "active",
+  "environment": "demo",
+  "templateType": "multi",
+  "legacyClientId": "avmalifetrustgrad",
+  "deletedAt": null,
+  "sourceReference": "User confirmed AVMA Life Trust Graduate Site",
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "updatedAt": "2026-11-30T00:00:00.000Z"
+}

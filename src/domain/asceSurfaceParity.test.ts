@@ -1,19 +1,19 @@
-import asceMembershipPage from '../../requirements/parked/sites/asce/pages/membership.json';
+import asceMembershipPage from '../../requirements/sites/asce/pages/membership.json';
 import { afterEach, describe, expect, it } from "vitest";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { applicationUnderwriting, resolveApplicationCoverage } from "./coverageRuntime";
 import { coverageRelationshipErrors, evaluateEligibility, resolveBenefitLimit, resolveUnderwritingBand } from "./coverageRequirements";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "./prototypeLibrary";
 import { buildGlobalTemplate } from "../dev/storybook/globalTemplate";
-import { fieldSurfaceRows } from "../pages/admin/library/fieldSurfaceRows";
-import { pageCatalogRows } from "../pages/admin/library/pageCatalogRows";
-import { libraryRequirementRows } from "../pages/admin/library/libraryRequirementRows";
-import { storedApplicationPageRows, storedLibraryRows } from "../pages/admin/library/storedLibraryModel";
+import { fieldSurfaceRows } from "../pages/admin/library/fields/fieldSurfaceRows";
+import { pageCatalogRows } from "../pages/admin/library/pages/pageCatalogRows";
+import { libraryRequirementRows } from "../pages/admin/library/rules/libraryRequirementRows";
+import { storedApplicationPageRows, storedLibraryRows } from "../pages/admin/library/shared/storedLibraryModel";
 import membershipRules from "../../requirements/global/rules/membership.json";
 import applicationRules from "../../requirements/global/rules/application.json";
-import applicationWorkflows from "../../requirements/global/workflows/application.json";
+import applicationWorkflows from "../../requirements/global/flows/workflows/application.json";
 import fieldRules from "../../requirements/global/rules/fields.json";
-import membershipContent from "../../requirements/global/content/membership.json";
+import membershipContent from "../../requirements/global/content/wording/membership.json";
 import { getCoverageAmountChoices } from "../utils/coverageAmounts";
 import { isSelectionPolicy } from "./coverageSelectionPolicy";
 import { resolveCoverageJourneyPolicy } from "./coverageJourneyPolicy";
@@ -26,6 +26,7 @@ import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 const catalog = {
   ...validateSharedCatalog(readSharedCatalogFile()),
   revision: "test:asce-current-catalog",
+  siteScope: ["asce"],
 };
 const library = resolvePrototypeLibrary(catalog.data, "asce", catalog.revision);
 const product = (id: string) => {
@@ -89,7 +90,7 @@ describe("ASCE current catalog, prototype, Library and Storybook parity", () => 
   it("stores only supported eligibility dimensions and child collection bindings for every site", () => {
     const constraintKeys = ["id", "key", "displayId", "providedBy", "sourceReference", "productKey", "siteKey", "applicantTypeKey", "minimumAgeDays", "minimumAgeYears", "maximumAgeYears", "studentMaximumAgeYears", "minimumWorkHours"].sort();
     for (const constraint of catalog.data.eligibilityConstraints) expect(Object.keys(constraint).sort()).toEqual(constraintKeys);
-    const childFields = ["child-first-name", "child-last-name", "child-birth-date", "child-gender", "child-full-time-student", "child-honorably-discharged-service-member"];
+    const childFields = ["child-first-name", "child-last-name", "child-birth-date", "child-gender", "child-full-time-student", "child-unmarried", "child-active-military", "child-honorably-discharged-service-member"];
     for (const site of catalog.data.sites) {
       const collection = resolvePrototypeLibrary(catalog.data, site.key, catalog.revision).fieldCollections.children;
       expect(collection.mapping.fields.every(field => childFields.includes(field.id)), site.key).toBe(true);

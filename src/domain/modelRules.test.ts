@@ -1,10 +1,11 @@
+import { enrollExampleSite } from '../test/testSites';
 import { expect, it } from 'vitest';
 import { confirmedRequirementBehaviors } from './requirementBehaviors';
 import { freshStartSource } from './freshStartCatalog';
 import { compileRequirementCatalog } from './requirementCatalog.mjs';
 import { resolvePrototypeLibrary } from './prototypeLibrary';
 import { projectLibraryCatalog } from '../services/libraryCatalogService';
-import { libraryRequirementRows } from '../pages/admin/library/libraryRequirementRows';
+import { libraryRequirementRows } from '../pages/admin/library/rules/libraryRequirementRows';
 import model from '../../requirements/global/rules/model.json';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
@@ -28,13 +29,14 @@ it('keeps active Library requirements free of project commentary without hiding 
   const commentary = rows.filter(row => /\b(prototype|storybook|ASCE|simulator)\b/i.test(`${row.name} ${row.behavior}`)).map(row => row.key);
   expect(commentary).toEqual([]);
   expect(rows.find(row => row.key === 'abandoned-lead-nightly-batch')?.behavior).toContain('nightly batch');
-  expect(rows.find(row => row.key === 'receipt-confirmation-email')?.behavior).toContain('Successful submission triggers');
+  expect(rows.find(row => row.key === 'receipt-confirmation-email')?.behavior).toContain('Successful submission after all required signatures triggers the applicant confirmation email');
   expect(rows.find(row => row.key === 'signing-evidence-integrity')?.behavior).toContain('verified provider completion');
   expect(rows.find(row => row.key === 'external-provider-handoff')?.behavior).toContain('provider result');
 });
 
 it('adds a synthetic Site through values while retaining one shared rule and independent effective values', async () => {
   const source = structuredClone(freshStartSource());
+  enrollExampleSite(source);
   source.fields.sites.example = structuredClone(source.fields.sites.asce);
   source.fields.sitePages!.example = structuredClone(source.fields.sitePages!.asce);
   source.siteProducts.example = structuredClone(source.siteProducts.asce);
@@ -42,7 +44,6 @@ it('adds a synthetic Site through values while retaining one shared rule and ind
   source.siteCoverage.example = { ...(structuredClone(source.siteCoverage.asce) as object), site: 'example' };
   source.fields.sitePages!.example.contact = { page: 'contact', content: { 'contact.title': 'Synthetic Site contact heading' } };
   const input = structuredClone(catalog.data);
-  input.sites.push({ ...input.sites.find((row: { key: string }) => row.key === 'asce'), key: 'example', id: 'example' });
   const data = compileRequirementCatalog(input, source);
   for (const scope of ['all', 'asce', 'example']) {
     // Let Vitest flush task updates between complete synchronous projections.

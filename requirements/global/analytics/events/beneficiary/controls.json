@@ -1,0 +1,809 @@
+{
+  "analyticsTags": [
+    {
+      "position": 48,
+      "id": "portal.v1/beneficiary/button/add-beneficiary",
+      "pageId": "beneficiary",
+      "elementKey": "add-beneficiary",
+      "label": "Add Beneficiary",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track add beneficiary interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Beneficiary.tsx",
+      "condition": "Eligible product with beneficiary slots available",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 49,
+      "id": "portal.v1/beneficiary/button/cancel-apply-to-others",
+      "pageId": "beneficiary",
+      "elementKey": "cancel-apply-to-others",
+      "label": "Skip",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track skip interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Beneficiary.tsx",
+      "condition": "Apply-to-other-coverages dialog open",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 50,
+      "id": "portal.v1/beneficiary/button/cancel-beneficiary",
+      "pageId": "beneficiary",
+      "elementKey": "cancel-beneficiary",
+      "label": "Cancel",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track cancel interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Beneficiary.tsx",
+      "condition": "Beneficiary editor open",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 51,
+      "id": "portal.v1/beneficiary/button/confirm-apply-to-others",
+      "pageId": "beneficiary",
+      "elementKey": "confirm-apply-to-others",
+      "label": "Apply to Selected",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track apply to selected interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Beneficiary.tsx",
+      "condition": "Apply-to-other-coverages dialog open",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 52,
+      "id": "portal.v1/beneficiary/button/edit-beneficiary",
+      "pageId": "beneficiary",
+      "elementKey": "edit-beneficiary",
+      "label": "Edit beneficiary",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track edit beneficiary interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Beneficiary.tsx",
+      "condition": "Existing beneficiary displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 53,
+      "id": "portal.v1/beneficiary/button/help-beneficiary-basics",
+      "pageId": "beneficiary",
+      "elementKey": "help-beneficiary-basics",
+      "label": "What is a beneficiary?",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track what is a beneficiary? interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/content/PageHelpChips.tsx",
+      "condition": "Page help chips displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 54,
+      "id": "portal.v1/beneficiary/button/help-beneficiary-share",
+      "pageId": "beneficiary",
+      "elementKey": "help-beneficiary-share",
+      "label": "What is the % share?",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track what is the % share? interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/content/PageHelpChips.tsx",
+      "condition": "Page help chips displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 55,
+      "id": "portal.v1/beneficiary/button/remove-beneficiary",
+      "pageId": "beneficiary",
+      "elementKey": "remove-beneficiary",
+      "label": "Remove beneficiary",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track remove beneficiary interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Beneficiary.tsx",
+      "condition": "Existing beneficiary displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 56,
+      "id": "portal.v1/beneficiary/button/save-beneficiary",
+      "pageId": "beneficiary",
+      "elementKey": "save-beneficiary",
+      "label": "Save Beneficiary",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track save beneficiary interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Beneficiary.tsx",
+      "condition": "Beneficiary editor open",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 57,
+      "id": "portal.v1/beneficiary/button/share-preset",
+      "pageId": "beneficiary",
+      "elementKey": "share-preset",
+      "label": "Beneficiary share shortcut",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track beneficiary share shortcut interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Beneficiary.tsx",
+      "condition": "Individual beneficiary editor; share shortcuts enabled",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 58,
+      "id": "portal.v1/beneficiary/drawer/help-drawer-beneficiary-basics",
+      "pageId": "beneficiary",
+      "elementKey": "help-drawer-beneficiary-basics",
+      "label": "What is a beneficiary?",
+      "kind": "drawer",
+      "events": [
+        "open",
+        "close"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track what is a beneficiary? interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/layout/AppDrawer.tsx",
+      "condition": "Help chip beneficiary-basics activated",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 59,
+      "id": "portal.v1/beneficiary/drawer/help-drawer-beneficiary-share",
+      "pageId": "beneficiary",
+      "elementKey": "help-drawer-beneficiary-share",
+      "label": "What is the % share?",
+      "kind": "drawer",
+      "events": [
+        "open",
+        "close"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track what is the % share? interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/layout/AppDrawer.tsx",
+      "condition": "Help chip beneficiary-share activated",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 68,
+      "id": "portal.v1/beneficiary/field/needs-annual-income",
+      "pageId": "beneficiary",
+      "elementKey": "needs-annual-income",
+      "label": "Total annual income your family would need if something were to suddenly happen to you",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Total annual income your family would need if something were to suddenly happen to you; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Needs calculator drawer open; Life Calculator selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 69,
+      "id": "portal.v1/beneficiary/field/needs-existing-coverage",
+      "pageId": "beneficiary",
+      "elementKey": "needs-existing-coverage",
+      "label": "Present amount of life insurance",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Present amount of life insurance; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Needs calculator drawer open; Life Calculator selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 70,
+      "id": "portal.v1/beneficiary/field/needs-outstanding-debts",
+      "pageId": "beneficiary",
+      "elementKey": "needs-outstanding-debts",
+      "label": "Mortgage and other outstanding debts",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Mortgage and other outstanding debts; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Needs calculator drawer open; Life Calculator selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 71,
+      "id": "portal.v1/beneficiary/field/needs-years-to-replace",
+      "pageId": "beneficiary",
+      "elementKey": "needs-years-to-replace",
+      "label": "Years of Income Needed",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Years of Income Needed; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Needs calculator drawer open; Life Calculator selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 72,
+      "id": "portal.v1/beneficiary/modal/apply-to-others",
+      "pageId": "beneficiary",
+      "elementKey": "apply-to-others",
+      "label": "Apply beneficiary to other coverages",
+      "kind": "modal",
+      "events": [
+        "open",
+        "close"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track apply beneficiary to other coverages interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Beneficiary.tsx",
+      "condition": "Apply-to-other-coverages dialog open",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 74,
+      "id": "portal.v1/beneficiary/navigation/back",
+      "pageId": "beneficiary",
+      "elementKey": "back",
+      "label": "Back",
+      "kind": "navigation",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track back interactions. Confirm placement and Site applicability before implementation.",
+      "source": "prototype-definition",
+      "sourceFile": "src/components/layout/PageTitle.tsx",
+      "condition": "Page header displayed; previous step available and before review",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 75,
+      "id": "portal.v1/beneficiary/navigation/next",
+      "pageId": "beneficiary",
+      "elementKey": "next",
+      "label": "Next / submit",
+      "kind": "navigation",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track next / submit interactions. Confirm placement and Site applicability before implementation.",
+      "source": "prototype-definition",
+      "sourceFile": "src/components/navigation/PageNav.tsx",
+      "condition": "Forward action displayed; enabled when validation and loading rules allow",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 76,
+      "id": "portal.v1/beneficiary/page/page",
+      "pageId": "beneficiary",
+      "elementKey": "page",
+      "label": "beneficiary",
+      "kind": "page",
+      "events": [
+        "view",
+        "submit",
+        "validation-failed"
+      ],
+      "trigger": "Element becomes visible; Form passes validation and attempts to continue; Validation prevents continuation",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the beneficiary page and its validation and continuation attempts.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/pages.ts",
+      "condition": "Page availability and applicant visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

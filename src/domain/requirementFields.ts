@@ -1,17 +1,16 @@
 import { requirementContentValues } from './requirementContent';
-import fieldIds from "../../requirements/global/fields.json";
-import fieldDetails from "../../requirements/parked/field-details.json";
-import optionLists from "../../requirements/global/option-lists.json";
+import { authoredRequirements } from './globalRequirementSources';
 import { resolveMappedFields as resolveRequirementFields } from "./requirementFieldDefinitions.mjs";
 import { getPrototypeLibrary, type PrototypeLibrary } from "./prototypeLibrary";
 import type { FieldDefinition } from "./fields";
 
-/** A page or component mapping under requirements/mappings. */
+/** A page or component mapping under requirements/global/fields/placements. */
 export type RequirementMapping = { component: string } | { page: string };
 export type RequirementPerson = "self" | "spouse" | "child" | "beneficiary";
 export type RequirementFieldSource = {
   fieldIds: unknown;
   fieldDetails: unknown;
+  fieldSources: Record<string, string>;
   optionLists: unknown;
   mappings: unknown[];
   sites: Record<string, unknown>;
@@ -21,34 +20,12 @@ export type RequirementFieldSource = {
   pageMappings?: Record<string, RequirementMapping>;
 };
 
-const jsonModules = (modules: Record<string, unknown>) => Object.values(modules).map(module => (module as { default?: unknown }).default ?? module);
-const siteFieldFiles = import.meta.glob("../../requirements/parked/sites/*/fields.json", { eager: true });
-export const defaultRequirementFieldSource = (): RequirementFieldSource => ({
-  fieldIds,
-  fieldDetails,
-  optionLists,
-  pageMappings: Object.fromEntries(jsonModules(import.meta.glob('../../requirements/parked/*.json', { eager: true }))
-    .filter((page): page is { page: string; fieldMapping: RequirementMapping } => object(page) && typeof page.page === 'string' && object(page.fieldMapping))
-    .map(page => [page.page, page.fieldMapping])),
-  mappings: [
-    ...jsonModules(import.meta.glob("../../requirements/mappings/components/*.json", { eager: true })),
-    ...jsonModules(import.meta.glob("../../requirements/mappings/page-fields/*.json", { eager: true })),
-  ],
-  sites: Object.fromEntries(Object.entries(siteFieldFiles)
-    .map(([path, module]) => [path.split("/").at(-2)!, (module as { default?: unknown }).default ?? module])),
-  sitePages: Object.entries(import.meta.glob("../../requirements/parked/sites/*/pages/*.json", { eager: true })).reduce<Record<string, Record<string, unknown>>>((sites, [path, module]) => {
-    const site = path.split("/").at(-3)!;
-    (sites[site] ??= {})[path.split("/").at(-1)!.replace(/\.json$/, "")] = (module as { default?: unknown }).default ?? module;
-    return sites;
-  }, {}),
-});
+export const defaultRequirementFieldSource = (): RequirementFieldSource => ({ ...authoredRequirements.fields });
 const object = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value);
-let runtimeFieldSource: RequirementFieldSource | undefined;
-const getRuntimeFieldSource = () => runtimeFieldSource ??= defaultRequirementFieldSource();
 const mappingName = (mapping: RequirementMapping) => "component" in mapping ? `component ${mapping.component}` : `page ${mapping.page}`;
 
-/** Sites with a requirements/parked/sites/<site> folder load their fields from the requirements JSON. */
-export function siteUsesRequirementFields(siteId: string, source: RequirementFieldSource = getRuntimeFieldSource()): boolean {
+/** Sites with a requirements/sites/<site> folder load their fields from the requirements JSON. */
+export function siteUsesRequirementFields(siteId: string, source: RequirementFieldSource = defaultRequirementFieldSource()): boolean {
   return Object.hasOwn(source.sites, siteId);
 }
 
@@ -57,7 +34,7 @@ export function siteUsesRequirementFields(siteId: string, source: RequirementFie
  * global definition + field details + option lists, then the site's overrides.
  */
 export function resolveMappedFields(mapping: RequirementMapping, options: { siteId?: string; person?: RequirementPerson; page?: string; includeAll?: boolean; source?: RequirementFieldSource } = {}): FieldDefinition[] {
-  return resolveRequirementFields(mapping, { ...options, source: options.source ?? getRuntimeFieldSource() });
+  return resolveRequirementFields(mapping, { ...options, source: options.source ?? defaultRequirementFieldSource() });
 }
 
 /** Stable saved-answer key for a mapped field and person. */
@@ -66,27 +43,23 @@ export function requirementAnswerKey(fieldId: string, person: RequirementPerson)
 }
 
 /** Parse only fields actually mapped to the indicated person. */
-export function parseRequirementAnswerKey(key: string, source: RequirementFieldSource = getRuntimeFieldSource()): { field: string; person: RequirementPerson } | undefined {
+export function parseRequirementAnswerKey(key: string, source: RequirementFieldSource = defaultRequirementFieldSource()): { field: string; person: RequirementPerson } | undefined {
   const person: RequirementPerson = key.startsWith("spouse-") ? "spouse" : key.startsWith("child-") ? "child" : "self";
   const field = person === "self" ? key : key.slice(person.length + 1);
   return source.mappings.some(mapping => object(mapping) && Array.isArray(mapping.fields) && mapping.fields.some(row => object(row) && row.field === field && Array.isArray(row.people) && row.people.includes(person))) ? { field, person } : undefined;
 }
 
 /** Pages whose saved field definitions come from the requirements JSON. A page is added once its JSON review is agreed. */
-export const requirementPages: Record<string, RequirementMapping> = Object.fromEntries(
-  jsonModules(import.meta.glob('../../requirements/parked/*.json', { eager: true }))
-    .filter((page): page is { page: string; fieldMapping: RequirementMapping } => object(page) && typeof page.page === 'string' && object(page.fieldMapping))
-    .map(page => [page.page, page.fieldMapping]),
-);
+export const requirementPages = authoredRequirements.fields.pageMappings ?? {};
 
 const requirementContent = requirementContentValues;
-const requirementPageFiles = () => jsonModules(import.meta.glob("../../requirements/parked/*.json", { eager: true }));
+const requirementPageFiles = () => Object.values(authoredRequirements.pages);
 
 /** Optional info alert below a page header; a site chooses a content key, never copied text. */
 export function requirementPageNote(
   pageKey: string,
   siteId: string,
-  source: RequirementFieldSource = getRuntimeFieldSource(),
+  source: RequirementFieldSource = defaultRequirementFieldSource(),
   content: Record<string, unknown> = requirementContent(),
   pages: unknown[] = requirementPageFiles(),
 ): string | undefined {

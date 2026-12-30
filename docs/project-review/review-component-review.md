@@ -7,30 +7,30 @@ is superseded. No Review policy question remains open.
 
 ## Ownership and source
 
-`requirements/parked/review.json` owns the global route, component composition,
+`requirements/global/pages/definitions/review.json` owns the global route, component composition,
 preview-page scope, acknowledgement/policy surfaces, content references and retired
 decision identities. Review has no ordinary scalar page-field sections: its controls
 are resolved policy surfaces, restored through the shared runtime-field contract.
 This preserves the established source model without cloning fields for this page.
 
 The shared `shared.review-policy` definition and default live in
-`requirements/global/application.json`. The default owns premium, fraud,
+`requirements/global/configurations/defaults/review-policy.json`. The default owns premium, fraud,
 authorization and consent wording, notice conditions and jurisdiction selection.
-ASCE's `parked/sites/asce/application.json` explicitly inherits that default with
+ASCE's `sites/asce/configurations/settings.json` explicitly inherits that default with
 `{"$default": true}`. The generic compiler expands the reference from authored
 global data; effective Site overrides remain independent. The captured ASCE/MCR
 provenance does not make the shared definition Site-owned.
 
-`global/content/review.json` owns headings, guidance and action labels;
-`global/content/review-notices.json` owns the structured Important Notice documents.
-`content-bindings.json` projects them into the common content contract. The base
+`global/content/wording/review.json` owns headings, guidance and action labels;
+`global/content/wording/review-notices.json` owns the structured Important Notice documents.
+`content/bindings/` projects them into the common content contract. The base
 Read & Sign content is empty by default: explicit policy segments assemble the
 legal body once, without replacing duplicated wording inside a legacy paragraph.
 An optional authored introduction remains separate from policy wording.
 
 `global/rules/review.json` and the shared applicable-answer rule describe behavior;
-`mappings/requirements/review.json` attaches rules and validations to the page.
-Canonical fields remain in `parked/field-details.json`, with effective Site overrides
+`global/rules/applicability/review.json` attaches rules and validations to the page.
+Canonical fields remain in `global/fields/definitions/`, with effective Site overrides
 resolved through the same surfaces used by the prototype, Library and Storybook.
 
 ## Composition and reuse
@@ -156,7 +156,7 @@ production document generation remain documented requirements, not prototype ser
 
 ## Client configuration and copy review (CHG-082)
 
-User decision November 15, 2026. Review has exactly two Site content slots: `page.review.title` and `page.review.subhead`, inheriting global defaults. Effective values belong in `parked/sites/<site>/pages/review.json` → `content`; ASCE inherits both.
+User decision November 15, 2026. Review has exactly two Site content slots: `page.review.title` and `page.review.subhead`, inheriting global defaults. Effective values belong in `sites/<site>/pages/review.json` → `content`; ASCE inherits both.
 
 | Review item | Owner / configurability |
 | --- | --- |

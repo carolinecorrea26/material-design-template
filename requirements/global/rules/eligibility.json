@@ -18,7 +18,7 @@
       "statement": "Offer spouse and child only when the effective Site covers them and its option exclusions and applicant URL scope allow them. Show a dependent section only for an offered and selected person. Apply the same effective selection on submit, so a retained answer for an unavailable person does not activate their section or checks.",
       "replaces": ["rule-eligibility-membership-conditional-dependent-options", "rule-eligibility-spouse-selection-displays-spouse-information"],
       "uses": ["applicant-availability-url"],
-      "source": "requirements/global/configurations/people.json; requirements/parked/eligibility.json; src/domain/requirementCatalog.mjs"
+      "source": "requirements/global/configurations/settings/people.json; requirements/global/pages/definitions/eligibility.json; src/domain/requirementCatalog.mjs"
     },
     {
       "id": "applicant-disqualifying-answer",
@@ -34,7 +34,7 @@
       "statement": "Use the effective spouse fields for an offered and selected spouse. When name fields are configured, require at least one spouse name on Next. For an offered and selected child in details mode, require at least one entry and check every current or restored entry against effective fields and the maximum. Use the Site’s section note when supplied. Notice-only mode displays its required note and collects no records.",
       "replaces": ["rule-eligibility-child-records-via-dynamiclist", "rule-eligibility-spouse-dependent-requires-spouse-details", "rule-eligibility-child-section-displays-unmarried-children-notice"],
       "uses": ["dependents-from-site-people", "repeating-entry-list"],
-      "source": "requirements/parked/eligibility.json; requirements/global/validations/eligibility.json; src/pages/Eligibility.tsx; src/components/eligibility/EligibilitySections.tsx"
+      "source": "requirements/global/pages/definitions/eligibility.json; requirements/global/validations/checks/eligibility.json; src/pages/Eligibility.tsx; src/components/eligibility/EligibilitySections.tsx"
     },
     {
       "id": "tpa-member-lookup",
@@ -49,22 +49,22 @@
       "name": "Decide which products each person is eligible for",
       "status": "confirmed",
       "statement": "Use the selected Site and product rules with each participating applicant's known answers. Eligibility blocks Next when known answers rule out all offered products. Coverage re-evaluates after its questions, hides excluded products and applicants, and removes elections for excluded applicants. Remove the product election when no elected applicant remains. Use the same page-level message and effective Site support contacts if no offered product remains. A missing later-page answer is not a disqualification.",
-      "source": "requirements/global/products.json; requirements/parked/sites/<site>/products.json; src/domain/prototypeCoverageDecision.ts; src/domain/dependentPolicy.ts"
+      "source": "requirements/global/coverage/products/policies/; requirements/sites/<site>/coverage/products/policies/; src/domain/prototypeCoverageDecision.ts; src/domain/dependentPolicy.ts"
     },
     {
       "id": "eligibility-shared-feedback-spacing",
       "name": "Render only real feedback in shared location and birth-date fields",
       "status": "confirmed",
-      "statement": "The shared ZIP/state/date-of-birth group used by Home, quote tools and application Eligibility renders no empty reserved helper paragraphs. Keep its one normal field gap, real date-format guidance, inferred-state feedback and complete validation messages. Shared FieldRenderer and controlled/form adapters retain their ownership and answer bindings; do not patch spacing separately per page.",
+      "statement": "The shared date of birth, ZIP, state and gender group used by Home, quote tools and application Eligibility renders no empty reserved helper paragraphs. Keep its one normal field gap, real date-format guidance, inferred-state feedback and complete validation messages. Shared FieldRenderer and controlled/form adapters retain their ownership and answer bindings; do not patch spacing separately per page.",
       "source": "User shared field-spacing correction November 15, 2026; src/components/forms/EligibilityFields.tsx; src/components/forms/FieldRenderer.tsx"
     },
     {
       "id": "eligibility-configuration-boundary",
       "name": "Collect eligibility facts and validate TPA lookup inputs",
       "status": "confirmed",
-      "statement": "Collect the member’s location and date of birth through the shared fields. Adding a question collects a fact; it creates an exclusion only through an applicable eligibility rule. Optional Home quote answers, later forms and dependent facts cannot satisfy the active TPA owner-field contract.",
+      "statement": "Require the member’s date of birth, ZIP or postal code, state or province and gender in that order. Require gender at the end of the selected spouse’s details. Collect gender regardless of coverage category. An answer creates an exclusion only through an applicable eligibility rule. Each product’s rules determine whether gender affects its rate. Optional Home quote answers, later forms and dependent facts cannot satisfy the active TPA owner-field contract.",
       "uses": ["state-province-from-postal-code", "dependents-from-site-people", "applicant-product-eligibility", "tpa-member-lookup"],
-      "source": "User Eligibility configuration decisions November 15, 2026; requirements/mappings/components/eligibility.json#constraints; requirements/global/configurations/{people,address}.json; src/domain/requirementCatalog.mjs; src/domain/tpaIntegration.ts; User member/dependent collection clarification November 15, 2026"
+      "source": "User Eligibility configuration decisions November 15, 2026; requirements/global/fields/placements/components/eligibility.json#constraints; requirements/global/configurations/{people,address}.json; src/domain/requirementCatalog.mjs; src/domain/tpaIntegration.ts; User member/dependent collection clarification November 15, 2026"
     }
   ]
 }

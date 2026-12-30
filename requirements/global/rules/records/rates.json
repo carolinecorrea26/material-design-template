@@ -1,0 +1,50 @@
+{
+  "rules": [
+    {
+      "id": "rule-rates-billing-modifier-owners",
+      "key": "rule-rates-billing-modifier-owners",
+      "displayId": 206130517152293,
+      "providedBy": null,
+      "sourceReference": "Rules owner crosswalk October 20, 2026; existing implemented behavior",
+      "position": 8003,
+      "definition": {
+        "id": "rule-rates-billing-modifier-owners",
+        "area": "Rates",
+        "rule": "Billing and premium modifiers use captured product policies",
+        "behavior": "Captured product rate modifier policies and journey billing policies own membership adjustments, billing factors and applicable fees. The rating and billing resolvers execute them; rule prose does not supply competing values.",
+        "ref": "src/domain/mockRating.ts; src/domain/rateModifiers.ts; src/domain/coverageJourneyPolicy.ts",
+        "documentationStatus": "current",
+        "documentedIn": "rules",
+        "sequence": 8003,
+        "organization": {
+          "path": [
+            "application",
+            "rates",
+            "rating-and-billing"
+          ],
+          "familyKey": "rules.rates.rating-and-billing",
+          "effect": "calculation",
+          "ordering": "review-only"
+        },
+        "categories": [
+          "Rates"
+        ],
+        "dependsOn": []
+      }
+    }
+  ],
+  "ruleAssignments": [
+    {
+      "id": "rule-rates-billing-modifier-owners.global",
+      "key": "rule-rates-billing-modifier-owners.global",
+      "displayId": 173053939577685,
+      "providedBy": null,
+      "sourceReference": "Rules owner crosswalk October 20, 2026; existing implemented behavior",
+      "ruleKey": "rule-rates-billing-modifier-owners",
+      "position": 3,
+      "scope": "global",
+      "siteKey": null,
+      "hostingAssociationKey": null
+    }
+  ]
+}

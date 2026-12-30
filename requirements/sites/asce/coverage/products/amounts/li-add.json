@@ -1,0 +1,131 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.member.amount",
+      "key": "{{site}}.li-add.reviewed-numeric.member.amount",
+      "displayId": 53054687681749,
+      "providedBy": null,
+      "sourceReference": "Main!H168",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.amount",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.amount",
+      "displayId": 103562406323350,
+      "providedBy": null,
+      "sourceReference": "Main!I168",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.amount",
+      "key": "{{site}}.li-add.reviewed-numeric.child.amount",
+      "displayId": 247242992015719,
+      "providedBy": null,
+      "sourceReference": "Main!J168",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "conditionKey": null,
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "key": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "displayId": 47838491746550,
+      "providedBy": null,
+      "sourceReference": "Main!H168",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "displayId": 94941284225427,
+      "providedBy": null,
+      "sourceReference": "Main!I168",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "displayId": 83079818896306,
+      "providedBy": null,
+      "sourceReference": "Main!J168",
+      "patternKey": "coverage-amount-options",
+      "amountType": "fixed",
+      "minimum": 10000,
+      "maximum": 10000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.member.pattern.band",
+      "key": "{{site}}.li-add.reviewed-numeric.member.pattern.band",
+      "displayId": 117492427957350,
+      "providedBy": null,
+      "sourceReference": "Main!H168",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "minimum": 50000,
+      "maximum": 500000,
+      "increment": 50000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.band",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.band",
+      "displayId": 240444648997277,
+      "providedBy": null,
+      "sourceReference": "Main!I168",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "minimum": 50000,
+      "maximum": 250000,
+      "increment": 50000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "amountOptions": []
+}

@@ -1,5 +1,6 @@
 import { libraryMetadata } from './provenance.ts';
 import { isDependentPolicy } from './dependentPolicyDefinition.ts';
+import { recordSource } from './requirementModules.mjs';
 
 const globalTables = new Set(['products', 'coverageCategories', 'riders', 'productIdentifiers', 'configurationDefinitions', 'configurationValues', 'urlParameters', 'urlParameterValues', 'features']);
 const siteTables = new Set(['configurationValues', 'siteProducts', 'siteProductApplicants', 'productApplicantEligibility', 'underwritingBands', 'coverageDependencies', 'maximumPlanRules', 'aggregateLimits', 'benefitCaps', 'benefitPeriodOptions', 'productAmountRules', 'productIdentifiers', 'productRiders', 'siteRiders', 'riderAmountRules', 'coverageAmountPatterns', 'amountBands', 'amountOptions', 'siteUrlParameters', 'siteFeatures', 'sitePolicies']);
@@ -78,17 +79,51 @@ const instantiate = (value, site) => {
 };
 const targetIdentity = definition => JSON.stringify(definition.target ? Object.entries(definition.target).sort(([a], [b]) => a.localeCompare(b)) : definition.path);
 
+// Expand shared presentation slots before applying any Site assignments.
+// Keep existing configuration identities and paths for saved references.
+function presentationDefinitions(products, definitions) {
+  const properties = products.presentationProperties;
+  if (!Array.isArray(properties) || new Set(properties).size !== properties.length ||
+      properties.some(property => typeof property !== 'string' || !/^[a-z][a-zA-Z]*$/.test(property))) {
+    throw new Error('Invalid global product presentation properties');
+  }
+  const rows = [...definitions];
+  for (const { id: productKey } of products.products) {
+    for (const property of properties) {
+      const target = { kind: 'product-presentation', productKey, property };
+      const matches = rows.filter(row => row.definition.target?.kind === target.kind &&
+        row.definition.target.productKey === productKey && row.definition.target.property === property);
+      if (matches.length > 1) throw new Error(`Ambiguous product presentation binding: ${productKey}/${property}`);
+      const path = ['products', 'presentation', productKey, property];
+      const existing = matches[0];
+      if (!existing) {
+        const key = `requirements.${path.join('.')}`;
+        rows.push({ id: key, key, position: rows.length, definition: { path, target } });
+      } else if (!existing.definition.path) {
+        rows[rows.indexOf(existing)] = { ...existing, definition: { ...existing.definition, path } };
+      }
+    }
+  }
+  return rows;
+}
+
 /** Replace owned records before page/policy compilation. Stale snapshot values
  * for the same target cannot compete with fresh-start authoring. */
 export function compileProductCatalog(data, source, sites) {
   const output = { ...data };
-  const merge = (table, records, reference) => {
+  const merge = (table, records, document) => {
     // Domain-only snapshots omit Library URL tables; keep their contract intact.
     if (!Array.isArray(output[table])) return;
     const keys = new Set(records.map(identity));
-    output[table] = [...output[table].filter(row => !keys.has(identity(row))), ...records.map(record => ({ ...libraryMetadata(table, identity(record)), ...structuredClone(record), sourceReference: `${reference}#${table}/${identity(record)}${record.sourceReference ? `; ${record.sourceReference}` : ''}` }))];
+    output[table] = [...output[table].filter(row => !keys.has(identity(row))), ...records.map((record, index) => {
+      const original = document.catalog[table][index];
+      const reference = original ? recordSource(document, table, original, record) : 'requirements/global/coverage/products.json#presentationProperties';
+      const sourceReference = [reference, record.sourceReference].filter(Boolean).join('; ');
+      return { ...libraryMetadata(table, identity(record)), ...structuredClone(record), sourceReference };
+    })];
   };
-  const global = validateProductCatalog(source.products.catalog, 'global');
+  const catalog = validateProductCatalog(source.products.catalog, 'global');
+  const global = { ...catalog, configurationDefinitions: presentationDefinitions(source.products, catalog.configurationDefinitions) };
   const urlParameters = new Set(global.urlParameters.map(row => row.parameter));
   const errorPages = new Set(Object.values(source.pages).filter(page => page.definition?.type === 'error').map(page => page.consumerKey ?? page.page));
   for (const { parameter, entryValidation } of global.urlParameters) {
@@ -105,8 +140,11 @@ export function compileProductCatalog(data, source, sites) {
   const definitions = new Map(global.configurationDefinitions.map(row => [row.key, row.definition]));
   // Declared presentation definitions replace older aliases for the same
   // product/property, so saved catalogs cannot create competing copy bindings.
-  const presentationTargets = new Set(global.configurationDefinitions.filter(row => row.key.startsWith('products.presentation.') && row.definition.target?.kind === 'product-presentation').map(row => targetIdentity(row.definition)));
-  const retiredPresentation = new Set(output.configurationDefinitions.filter(row => !definitions.has(row.key) && presentationTargets.has(targetIdentity(row.definition))).map(row => row.key));
+  const presentationTargets = new Set(global.configurationDefinitions.filter(row => row.definition.target?.kind === 'product-presentation').map(row => targetIdentity(row.definition)));
+  const retiredPresentation = new Set(output.configurationDefinitions.filter(row => {
+    if (definitions.has(row.key) || row.definition.target?.kind !== 'product-presentation') return false;
+    return row.key.startsWith('requirements.products.presentation.') || presentationTargets.has(targetIdentity(row.definition));
+  }).map(row => row.key));
   output.configurationDefinitions = output.configurationDefinitions.filter(row => !retiredPresentation.has(row.key));
   output.configurationValues = output.configurationValues.filter(row => !retiredPresentation.has(row.configurationKey));
   const globalProducts = new Set(global.products.map(row => row.key));
@@ -125,7 +163,7 @@ export function compileProductCatalog(data, source, sites) {
       }
       return row;
     });
-    merge(table, records, 'requirements/global/products.json');
+    merge(table, records, source.products);
   }
   for (const site of sites) {
     const siteSource = source.siteProducts[site.key];
@@ -164,7 +202,7 @@ export function compileProductCatalog(data, source, sites) {
         // empty applicant/underwriting sets. Additional stale rows cannot leak in.
         output[table] = output[table].filter(row => !(row.siteKey === site.key || row.siteId === site.id || row.scope === 'association' && row.hostingAssociationKey === hostingAssociationKey) || row.productKey && !productKeys.has(row.productKey));
       }
-      merge(table, rows, `requirements/parked/sites/${site.key}/products.json`);
+      merge(table, rows, siteSource);
     }
   }
   return output;

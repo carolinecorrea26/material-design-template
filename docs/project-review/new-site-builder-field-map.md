@@ -114,7 +114,7 @@ template supports a Site-selectable rule or outcome, offer its allowed choices.
 Record an unsupported control, field placement or new condition as a template
 gap for review before using it in the Site.
 
-[Page requirements and options](../../requirements/parked/pages.json) ·
+[Page requirements and options](../../requirements/global/pages/defaults.json) ·
 [Site field resolver](../../src/domain/requirementFieldDefinitions.mjs) ·
 [Home configuration](home-component-review.md#client-configuration-and-copy-review-chg-076) ·
 [Membership configuration](membership-component-review.md#non-copy-configuration-audit--complete-chg-089--chg-090)
@@ -139,7 +139,7 @@ control. A definition or captured row alone is evidence for inspection.
 
 [Fresh-start source loader](../../src/domain/freshStartCatalog.ts) ·
 [Configuration definitions](../../requirements/global/configurations/) ·
-[Site source examples](../../requirements/parked/sites/) ·
+[Site source examples](../../requirements/sites/) ·
 [Page and copy validation](../../src/domain/requirementCatalog.mjs)
 
 ## Save draft, check setup, preview and create

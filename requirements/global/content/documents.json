@@ -1,0 +1,165 @@
+{
+  "documentDefinitions": [
+    {
+      "id": "footer.termsOfUseContent",
+      "key": "footer.termsOfUseContent",
+      "definition": {
+        "contentKey": null,
+        "productKey": null,
+        "source": "footer.termsOfUseContent"
+      },
+      "position": 0,
+      "displayId": 54331929270979,
+      "providedBy": null,
+      "sourceReference": "prototype:documentDefinitions/footer.termsOfUseContent"
+    },
+    {
+      "id": "footer.privacyNoticeContent",
+      "key": "footer.privacyNoticeContent",
+      "definition": {
+        "contentKey": null,
+        "productKey": null,
+        "source": "footer.privacyNoticeContent"
+      },
+      "position": 0,
+      "displayId": 10077850086682,
+      "providedBy": null,
+      "sourceReference": "prototype:documentDefinitions/footer.privacyNoticeContent"
+    },
+    {
+      "id": "product.li-term.brochure",
+      "key": "product.li-term.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "li-term",
+        "source": "brochureUrl"
+      },
+      "position": 0,
+      "displayId": 255749492354905,
+      "providedBy": null,
+      "sourceReference": "prototype:documentDefinitions/product.li-term.brochure"
+    },
+    {
+      "id": "product.li-10yr.brochure",
+      "key": "product.li-10yr.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "li-10yr",
+        "source": "brochureUrl"
+      },
+      "position": 0,
+      "displayId": 66523657116961,
+      "providedBy": null,
+      "sourceReference": "prototype:documentDefinitions/product.li-10yr.brochure"
+    },
+    {
+      "id": "product.li-20yr.brochure",
+      "key": "product.li-20yr.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "li-20yr",
+        "source": "brochureUrl"
+      },
+      "position": 0,
+      "displayId": 160484141662040,
+      "providedBy": null,
+      "sourceReference": "prototype:documentDefinitions/product.li-20yr.brochure"
+    },
+    {
+      "id": "product.li-add.brochure",
+      "key": "product.li-add.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "li-add",
+        "source": "brochureUrl"
+      },
+      "position": 0,
+      "displayId": 194429825118776,
+      "providedBy": null,
+      "sourceReference": "prototype:documentDefinitions/product.li-add.brochure"
+    },
+    {
+      "id": "product.di-ltd.brochure",
+      "key": "product.di-ltd.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "di-ltd",
+        "source": "brochureUrl"
+      },
+      "position": 0,
+      "displayId": 243018111039621,
+      "providedBy": null,
+      "sourceReference": "prototype:documentDefinitions/product.di-ltd.brochure"
+    },
+    {
+      "id": "product.li-group-term.brochure",
+      "key": "product.li-group-term.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "li-group-term",
+        "source": "brochureUrl"
+      },
+      "position": 0
+    },
+    {
+      "id": "product.li-50plus.brochure",
+      "key": "product.li-50plus.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "li-50plus",
+        "source": "brochureUrl"
+      },
+      "position": 0
+    },
+    {
+      "id": "product.di-short-term.brochure",
+      "key": "product.di-short-term.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "di-short-term",
+        "source": "brochureUrl"
+      },
+      "position": 0
+    },
+    {
+      "id": "product.oo-professional.brochure",
+      "key": "product.oo-professional.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "oo-professional",
+        "source": "brochureUrl"
+      },
+      "position": 0
+    },
+    {
+      "id": "product.sh-critical-illness.brochure",
+      "key": "product.sh-critical-illness.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "sh-critical-illness",
+        "source": "brochureUrl"
+      },
+      "position": 0
+    },
+    {
+      "id": "product.sh-hospital-income.brochure",
+      "key": "product.sh-hospital-income.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "sh-hospital-income",
+        "source": "brochureUrl"
+      },
+      "position": 0
+    },
+    {
+      "id": "product.oo-office-overhead.brochure",
+      "key": "product.oo-office-overhead.brochure",
+      "definition": {
+        "contentKey": null,
+        "productKey": "oo-office-overhead",
+        "source": "brochureUrl"
+      },
+      "position": 0
+    }
+  ]
+}

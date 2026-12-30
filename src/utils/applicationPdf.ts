@@ -6,7 +6,7 @@ import { applicationPaymentAnswers } from '../domain/paymentAnswers';
 import type { ApplicationFormValues } from '../app/ApplicationFormContext';
 import { buildDocumentSections } from '../components/content/applicationDocumentSections';
 import { getActiveClient } from '../config/client/getActiveClient';
-import { fieldCatalog } from '../config/fields';
+import { getFieldDefinition } from '../config/fields';
 import { quickDecisionName } from '../content/interactionLabels';
 
 type Line = { text: string; heading?: boolean };
@@ -26,7 +26,7 @@ export function applicationPdfLines(values: ApplicationFormValues, paymentOnly =
     if (!/^(health-(li|si|di|cir)-|payment-|billing-|bill-|ach-|bank-)/.test(key)) continue;
     if (paymentOnly && key.startsWith('health-')) continue;
     if (/^(payment-|bank-|billing-|bill-|ach-)/.test(key) && !Object.hasOwn(payments, key)) continue;
-    const label = fieldCatalog[key as keyof typeof fieldCatalog]?.label ?? key.replaceAll('-', ' ');
+    const label = getFieldDefinition(key)?.label ?? key.replaceAll('-', ' ');
     if (Array.isArray(value)) {
       lines.push({ text: label, heading: true });
       for (const [index, row] of value.entries()) {

@@ -1,0 +1,636 @@
+{
+  "flows": [
+    {
+      "id": "global:*.tpaVerification",
+      "key": "global:*.tpaVerification",
+      "definition": {
+        "id": "tpaVerification",
+        "title": "TPA Member Verification Flow",
+        "intro": "Global TPA workflow after Eligibility saves. Effective Site assignments supply integration mode, lookup fields and address requirements; they do not duplicate the graph. Verification and saved approval/portfolio outcomes are distinct. Fictional lookup records, identity questions and Text/Call outcomes simulate provider behavior; no live service or TPA approval executes."
+      },
+      "position": 5,
+      "displayId": 98412108367981,
+      "providedBy": null,
+      "sourceReference": "prototype:flows/global:*.tpaVerification"
+    }
+  ],
+  "flowSteps": [
+    {
+      "id": "global:*.tpaVerification.tpa-membership",
+      "key": "global:*.tpaVerification.tpa-membership",
+      "definition": {
+        "id": "tpa-membership",
+        "kind": "page",
+        "pageId": "eligibility",
+        "label": "Eligibility validation and save",
+        "description": "Complete the shared Eligibility validation and configured save before checking TPA mode.",
+        "ruleKeys": [
+          "tpa-member-lookup"
+        ],
+        "workflowKeys": [
+          "eligibility-participation-and-submit"
+        ]
+      },
+      "position": 0,
+      "flowKey": "global:*.tpaVerification",
+      "displayId": 198227434052489,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.tpaVerification.tpa-membership"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-eligibility-lookup",
+      "key": "global:*.tpaVerification.tpa-eligibility-lookup",
+      "definition": {
+        "id": "tpa-eligibility-lookup",
+        "kind": "external",
+        "label": "TPA Eligibility Lookup",
+        "description": "Use the effective owner-field list to find the existing-member and active-coverage facts in the simulated TPA records.",
+        "configurationPaths": [
+          "tpaIntegration.lookupFields"
+        ]
+      },
+      "position": 3,
+      "flowKey": "global:*.tpaVerification",
+      "displayId": 72425190077263,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.tpaVerification.tpa-eligibility-lookup"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-match-decision",
+      "key": "global:*.tpaVerification.tpa-match-decision",
+      "definition": {
+        "id": "tpa-match-decision",
+        "kind": "decision",
+        "label": "Existing member + active coverage?",
+        "description": "Both conditions must be true to offer LexisNexis identity verification."
+      },
+      "position": 7,
+      "flowKey": "global:*.tpaVerification",
+      "displayId": 174524244738543,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.tpaVerification.tpa-match-decision"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-no-match",
+      "key": "global:*.tpaVerification.tpa-no-match",
+      "definition": {
+        "id": "tpa-no-match",
+        "kind": "end",
+        "label": "Regular Application — No Portfolio",
+        "description": "Record manual review and no portfolio in the draft, then continue to Coverage."
+      },
+      "position": 8,
+      "flowKey": "global:*.tpaVerification",
+      "displayId": 154194209739414,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.tpaVerification.tpa-no-match"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-method-decision",
+      "key": "global:*.tpaVerification.tpa-method-decision",
+      "definition": {
+        "id": "tpa-method-decision",
+        "kind": "decision",
+        "label": "Choose Verification Method",
+        "description": "Choose a configured method or skip. Text and Call simulate an immediate successful result in the prototype.",
+        "componentKey": "component-member-verification"
+      },
+      "position": 11,
+      "flowKey": "global:*.tpaVerification",
+      "displayId": 177446649024253,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.tpaVerification.tpa-method-decision"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-security-questions",
+      "key": "global:*.tpaVerification.tpa-security-questions",
+      "definition": {
+        "id": "tpa-security-questions",
+        "kind": "action",
+        "label": "LexisNexis Security Questions",
+        "description": "Answer the configured fictional identity questions to see the simulated result.",
+        "componentKey": "component-member-verification"
+      },
+      "position": 12,
+      "flowKey": "global:*.tpaVerification",
+      "displayId": 89744408144667,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.tpaVerification.tpa-security-questions"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-result-decision",
+      "key": "global:*.tpaVerification.tpa-result-decision",
+      "definition": {
+        "id": "tpa-result-decision",
+        "kind": "decision",
+        "label": "Verification successful?",
+        "description": "On close, use the recorded result. A skipped attempt or dismissal before a successful result counts as unverified."
+      },
+      "position": 13,
+      "flowKey": "global:*.tpaVerification",
+      "displayId": 193986402697585,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.tpaVerification.tpa-result-decision"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-verified-outcome",
+      "key": "global:*.tpaVerification.tpa-verified-outcome",
+      "definition": {
+        "id": "tpa-verified-outcome",
+        "kind": "end",
+        "label": "Continue with portfolio",
+        "description": "Record the passing result and automatic-approval outcome in the draft. Re-submit Eligibility through the shared validation and save so the accepted result can continue without opening verification again for the same lookup.",
+        "workflowKeys": [
+          "form-next-transition"
+        ],
+        "ruleKeys": [
+          "coverage-tpa-portfolio-access"
+        ]
+      },
+      "position": 14,
+      "flowKey": "global:*.tpaVerification",
+      "displayId": 203131977652940,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.tpaVerification.tpa-verified-outcome"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-unverified-outcome",
+      "key": "global:*.tpaVerification.tpa-unverified-outcome",
+      "definition": {
+        "id": "tpa-unverified-outcome",
+        "kind": "end",
+        "label": "Continue to manual review",
+        "description": "Record manual review and no portfolio in the draft. Re-submit Eligibility through the shared validation and save so the accepted result can continue without opening verification again for the same lookup.",
+        "workflowKeys": [
+          "form-next-transition"
+        ]
+      },
+      "position": 15,
+      "flowKey": "global:*.tpaVerification",
+      "displayId": 212858770252923,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.tpaVerification.tpa-unverified-outcome"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-mode",
+      "key": "global:*.tpaVerification.tpa-mode",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 1,
+      "definition": {
+        "id": "tpa-mode",
+        "kind": "decision",
+        "label": "Effective TPA mode",
+        "description": "Use the effective Site assignment to choose the branch.",
+        "configurationPaths": [
+          "tpaIntegration.mode"
+        ]
+      }
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-none",
+      "key": "global:*.tpaVerification.tpa-none",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 2,
+      "definition": {
+        "id": "tpa-none",
+        "kind": "end",
+        "label": "Continue without TPA",
+        "description": "Continue without a lookup. The draft has manual review and no portfolio."
+      }
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-member-status",
+      "key": "global:*.tpaVerification.tpa-member-status",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 4,
+      "definition": {
+        "id": "tpa-member-status",
+        "kind": "decision",
+        "label": "Existing member?",
+        "description": "Use the existing-member result. This mode continues without identity verification or portfolio access."
+      }
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-new-member",
+      "key": "global:*.tpaVerification.tpa-new-member",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 5,
+      "definition": {
+        "id": "tpa-new-member",
+        "kind": "end",
+        "label": "New-member outcome",
+        "description": "Record the automatic-approval outcome in the draft, then continue to Coverage."
+      }
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-existing-member",
+      "key": "global:*.tpaVerification.tpa-existing-member",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 6,
+      "definition": {
+        "id": "tpa-existing-member",
+        "kind": "end",
+        "label": "Existing-member outcome",
+        "description": "Record the manual-review outcome in the draft, then continue to Coverage."
+      }
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-address-required",
+      "key": "global:*.tpaVerification.tpa-address-required",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 9,
+      "definition": {
+        "id": "tpa-address-required",
+        "kind": "decision",
+        "label": "Address required first?",
+        "description": "Use the effective require-address-before-verification assignment.",
+        "configurationPaths": [
+          "tpaIntegration.requireAddressBeforeVerification"
+        ]
+      }
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-address",
+      "key": "global:*.tpaVerification.tpa-address",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 10,
+      "definition": {
+        "id": "tpa-address",
+        "kind": "action",
+        "label": "Collect residential address",
+        "description": "Prefill the shared residential fields, including the Eligibility location where available. Continue validates those fields and carries the address forward to verification. Invalid input stays in the address form.",
+        "componentKey": "component-verification-address"
+      }
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-address-cancelled",
+      "key": "global:*.tpaVerification.tpa-address-cancelled",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "src/pages/Eligibility.tsx; src/components/verification/VerificationAddress.tsx",
+      "position": 16,
+      "definition": {
+        "id": "tpa-address-cancelled",
+        "kind": "end",
+        "label": "Stay on Eligibility",
+        "description": "Cancel or dismiss the address dialog to stay on Eligibility. The next attempt starts with Eligibility Next."
+      }
+    }
+  ],
+  "flowTransitions": [
+    {
+      "id": "global:*.tpaVerification.tpa-e2",
+      "key": "global:*.tpaVerification.tpa-e2",
+      "definition": {
+        "id": "tpa-e2",
+        "source": "tpa-match-decision",
+        "target": "tpa-no-match",
+        "condition": "No"
+      },
+      "position": 0,
+      "flowKey": "global:*.tpaVerification",
+      "sourceStepKey": "global:*.tpaVerification.tpa-match-decision",
+      "targetStepKey": "global:*.tpaVerification.tpa-no-match",
+      "displayId": 181583057605085,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.tpaVerification.tpa-e2"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-e4",
+      "key": "global:*.tpaVerification.tpa-e4",
+      "definition": {
+        "id": "tpa-e4",
+        "source": "tpa-method-decision",
+        "target": "tpa-result-decision",
+        "condition": "Text code"
+      },
+      "position": 1,
+      "flowKey": "global:*.tpaVerification",
+      "sourceStepKey": "global:*.tpaVerification.tpa-method-decision",
+      "targetStepKey": "global:*.tpaVerification.tpa-result-decision",
+      "displayId": 174985987835819,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.tpaVerification.tpa-e4"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-e5",
+      "key": "global:*.tpaVerification.tpa-e5",
+      "definition": {
+        "id": "tpa-e5",
+        "source": "tpa-method-decision",
+        "target": "tpa-result-decision",
+        "condition": "Voice code"
+      },
+      "position": 2,
+      "flowKey": "global:*.tpaVerification",
+      "sourceStepKey": "global:*.tpaVerification.tpa-method-decision",
+      "targetStepKey": "global:*.tpaVerification.tpa-result-decision",
+      "displayId": 173886476207608,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.tpaVerification.tpa-e5"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-e6",
+      "key": "global:*.tpaVerification.tpa-e6",
+      "definition": {
+        "id": "tpa-e6",
+        "source": "tpa-method-decision",
+        "target": "tpa-security-questions",
+        "condition": "Security questions"
+      },
+      "position": 3,
+      "flowKey": "global:*.tpaVerification",
+      "sourceStepKey": "global:*.tpaVerification.tpa-method-decision",
+      "targetStepKey": "global:*.tpaVerification.tpa-security-questions",
+      "displayId": 177185011092241,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.tpaVerification.tpa-e6"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-e7",
+      "key": "global:*.tpaVerification.tpa-e7",
+      "definition": {
+        "id": "tpa-e7",
+        "source": "tpa-method-decision",
+        "target": "tpa-result-decision",
+        "condition": "Proceed without verification"
+      },
+      "position": 4,
+      "flowKey": "global:*.tpaVerification",
+      "sourceStepKey": "global:*.tpaVerification.tpa-method-decision",
+      "targetStepKey": "global:*.tpaVerification.tpa-result-decision",
+      "displayId": 176085499464030,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.tpaVerification.tpa-e7"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-e8",
+      "key": "global:*.tpaVerification.tpa-e8",
+      "definition": {
+        "id": "tpa-e8",
+        "source": "tpa-security-questions",
+        "target": "tpa-result-decision"
+      },
+      "position": 5,
+      "flowKey": "global:*.tpaVerification",
+      "sourceStepKey": "global:*.tpaVerification.tpa-security-questions",
+      "targetStepKey": "global:*.tpaVerification.tpa-result-decision",
+      "displayId": 170587941322975,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.tpaVerification.tpa-e8"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-e9",
+      "key": "global:*.tpaVerification.tpa-e9",
+      "definition": {
+        "id": "tpa-e9",
+        "source": "tpa-result-decision",
+        "target": "tpa-verified-outcome",
+        "condition": "Yes"
+      },
+      "position": 6,
+      "flowKey": "global:*.tpaVerification",
+      "sourceStepKey": "global:*.tpaVerification.tpa-result-decision",
+      "targetStepKey": "global:*.tpaVerification.tpa-verified-outcome",
+      "displayId": 169488429694764,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.tpaVerification.tpa-e9"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-e10",
+      "key": "global:*.tpaVerification.tpa-e10",
+      "definition": {
+        "id": "tpa-e10",
+        "source": "tpa-result-decision",
+        "target": "tpa-unverified-outcome",
+        "condition": "No"
+      },
+      "position": 7,
+      "flowKey": "global:*.tpaVerification",
+      "sourceStepKey": "global:*.tpaVerification.tpa-result-decision",
+      "targetStepKey": "global:*.tpaVerification.tpa-unverified-outcome",
+      "displayId": 134954648453788,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.tpaVerification.tpa-e10"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-mode-entry",
+      "key": "global:*.tpaVerification.tpa-mode-entry",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 8,
+      "definition": {
+        "id": "tpa-mode-entry",
+        "source": "tpa-membership",
+        "target": "tpa-mode"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-membership",
+      "targetStepKey": "global:*.tpaVerification.tpa-mode"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-mode-none",
+      "key": "global:*.tpaVerification.tpa-mode-none",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 9,
+      "definition": {
+        "id": "tpa-mode-none",
+        "source": "tpa-mode",
+        "target": "tpa-none",
+        "condition": "None"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-mode",
+      "targetStepKey": "global:*.tpaVerification.tpa-none"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-mode-lookup",
+      "key": "global:*.tpaVerification.tpa-mode-lookup",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 10,
+      "definition": {
+        "id": "tpa-mode-lookup",
+        "source": "tpa-mode",
+        "target": "tpa-eligibility-lookup",
+        "condition": "Coverage verification or membership auto-approval"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-mode",
+      "targetStepKey": "global:*.tpaVerification.tpa-eligibility-lookup"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-lookup-coverage",
+      "key": "global:*.tpaVerification.tpa-lookup-coverage",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 11,
+      "definition": {
+        "id": "tpa-lookup-coverage",
+        "source": "tpa-eligibility-lookup",
+        "target": "tpa-match-decision",
+        "condition": "Coverage verification"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-eligibility-lookup",
+      "targetStepKey": "global:*.tpaVerification.tpa-match-decision"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-lookup-membership",
+      "key": "global:*.tpaVerification.tpa-lookup-membership",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 12,
+      "definition": {
+        "id": "tpa-lookup-membership",
+        "source": "tpa-eligibility-lookup",
+        "target": "tpa-member-status",
+        "condition": "Membership auto-approval"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-eligibility-lookup",
+      "targetStepKey": "global:*.tpaVerification.tpa-member-status"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-member-new",
+      "key": "global:*.tpaVerification.tpa-member-new",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 13,
+      "definition": {
+        "id": "tpa-member-new",
+        "source": "tpa-member-status",
+        "target": "tpa-new-member",
+        "condition": "New member"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-member-status",
+      "targetStepKey": "global:*.tpaVerification.tpa-new-member"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-member-existing",
+      "key": "global:*.tpaVerification.tpa-member-existing",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 14,
+      "definition": {
+        "id": "tpa-member-existing",
+        "source": "tpa-member-status",
+        "target": "tpa-existing-member",
+        "condition": "Existing member"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-member-status",
+      "targetStepKey": "global:*.tpaVerification.tpa-existing-member"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-match-address",
+      "key": "global:*.tpaVerification.tpa-match-address",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 15,
+      "definition": {
+        "id": "tpa-match-address",
+        "source": "tpa-match-decision",
+        "target": "tpa-address-required",
+        "condition": "Yes"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-match-decision",
+      "targetStepKey": "global:*.tpaVerification.tpa-address-required"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-address-yes",
+      "key": "global:*.tpaVerification.tpa-address-yes",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 16,
+      "definition": {
+        "id": "tpa-address-yes",
+        "source": "tpa-address-required",
+        "target": "tpa-address",
+        "condition": "Required"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-address-required",
+      "targetStepKey": "global:*.tpaVerification.tpa-address"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-address-no",
+      "key": "global:*.tpaVerification.tpa-address-no",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 17,
+      "definition": {
+        "id": "tpa-address-no",
+        "source": "tpa-address-required",
+        "target": "tpa-method-decision",
+        "condition": "Not required"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-address-required",
+      "targetStepKey": "global:*.tpaVerification.tpa-method-decision"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-address-complete",
+      "key": "global:*.tpaVerification.tpa-address-complete",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 18,
+      "definition": {
+        "id": "tpa-address-complete",
+        "source": "tpa-address",
+        "target": "tpa-method-decision",
+        "condition": "Valid address"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-address",
+      "targetStepKey": "global:*.tpaVerification.tpa-method-decision"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-address-dismiss",
+      "key": "global:*.tpaVerification.tpa-address-dismiss",
+      "flowKey": "global:*.tpaVerification",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/tpa-verification.json",
+      "position": 19,
+      "definition": {
+        "id": "tpa-address-dismiss",
+        "source": "tpa-address",
+        "target": "tpa-address-cancelled",
+        "condition": "Cancel or dismiss address"
+      },
+      "sourceStepKey": "global:*.tpaVerification.tpa-address",
+      "targetStepKey": "global:*.tpaVerification.tpa-address-cancelled"
+    },
+    {
+      "id": "global:*.tpaVerification.tpa-dismiss-verification",
+      "key": "global:*.tpaVerification.tpa-dismiss-verification",
+      "position": 20,
+      "flowKey": "global:*.tpaVerification",
+      "sourceStepKey": "global:*.tpaVerification.tpa-method-decision",
+      "targetStepKey": "global:*.tpaVerification.tpa-unverified-outcome",
+      "definition": {
+        "id": "tpa-dismiss-verification",
+        "source": "tpa-method-decision",
+        "target": "tpa-unverified-outcome",
+        "condition": "Dismiss before a passing result"
+      }
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "siteFeatures": [
+    {
+      "id": "{{site}}.feature-health-flows",
+      "key": "{{site}}.feature-health-flows",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-health-flows",
+      "enabled": true,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.feature-instant-quote",
+      "key": "{{site}}.feature-instant-quote",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-instant-quote",
+      "enabled": false,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.feature-ecart",
+      "key": "{{site}}.feature-ecart",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-ecart",
+      "enabled": false,
+      "position": 2
+    },
+    {
+      "id": "{{site}}.feature-rate-toggle",
+      "key": "{{site}}.feature-rate-toggle",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-rate-toggle",
+      "enabled": false,
+      "position": 3
+    },
+    {
+      "id": "{{site}}.feature-coverage-brochure",
+      "key": "{{site}}.feature-coverage-brochure",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-coverage-brochure",
+      "enabled": true,
+      "position": 4
+    },
+    {
+      "id": "{{site}}.feature-coverage-portfolio",
+      "key": "{{site}}.feature-coverage-portfolio",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-coverage-portfolio",
+      "enabled": true,
+      "position": 5
+    },
+    {
+      "id": "{{site}}.feature-page-helpers",
+      "key": "{{site}}.feature-page-helpers",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-page-helpers",
+      "enabled": true,
+      "position": 6
+    },
+    {
+      "id": "{{site}}.feature-advisor-flow",
+      "key": "{{site}}.feature-advisor-flow",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-advisor-flow",
+      "enabled": false,
+      "position": 7
+    },
+    {
+      "id": "{{site}}.feature-abandoned-leads",
+      "key": "{{site}}.feature-abandoned-leads",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-abandoned-leads",
+      "enabled": false,
+      "position": 8
+    },
+    {
+      "id": "{{site}}.feature-autosave",
+      "key": "{{site}}.feature-autosave",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-autosave",
+      "enabled": true,
+      "position": 9
+    },
+    {
+      "id": "{{site}}.feature-reminder-emails",
+      "key": "{{site}}.feature-reminder-emails",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-reminder-emails",
+      "enabled": false,
+      "position": 10
+    },
+    {
+      "id": "{{site}}.feature-resume",
+      "key": "{{site}}.feature-resume",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-resume",
+      "enabled": true,
+      "position": 11
+    },
+    {
+      "id": "{{site}}.feature-tpa-integration",
+      "key": "{{site}}.feature-tpa-integration",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-tpa-integration",
+      "enabled": false,
+      "position": 12
+    },
+    {
+      "id": "{{site}}.feature-financial-questionnaire",
+      "key": "{{site}}.feature-financial-questionnaire",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-financial-questionnaire",
+      "enabled": false,
+      "position": 13
+    },
+    {
+      "id": "{{site}}.feature-online-payment",
+      "key": "{{site}}.feature-online-payment",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-online-payment",
+      "enabled": true,
+      "position": 14
+    },
+    {
+      "id": "{{site}}.feature-online-beneficiary",
+      "key": "{{site}}.feature-online-beneficiary",
+      "sourceReference": "Graduate Site prototype content and coverage participation",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-online-beneficiary",
+      "enabled": true,
+      "position": 15
+    }
+  ]
+}

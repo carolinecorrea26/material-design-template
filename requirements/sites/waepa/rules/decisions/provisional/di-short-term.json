@@ -1,0 +1,489 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.waepa.di-short-term.benefit-calculation",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "benefit-calculation",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issues": [
+          "MainO380 allows entry through64 while DisabilityD58 describes benefits through69. Apply the Main entry-age limit; revisit existing-policy increase mode."
+        ],
+        "selected": {
+          "version": 1,
+          "applicants": [
+            {
+              "applicantKey": "member",
+              "minimum": 100,
+              "maximum": 6500,
+              "increment": 100,
+              "waitingPeriods": [
+                {
+                  "key": "14-days",
+                  "accidentDays": 14,
+                  "sicknessDays": 14
+                },
+                {
+                  "key": "30-days",
+                  "accidentDays": 30,
+                  "sicknessDays": 30
+                }
+              ],
+              "benefitPeriods": [],
+              "ageBands": [
+                {
+                  "minimumAge": 18,
+                  "maximumAge": 64,
+                  "maximum": 6500
+                }
+              ],
+              "income": {
+                "fraction": 0.6,
+                "subtractExisting": false
+              }
+            }
+          ],
+          "exclusiveProducts": [],
+          "provisional": true,
+          "revisit": [
+            "MainO380 allows entry through64 while DisabilityD58 describes benefits through69. Apply the Main entry-age limit; revisit existing-policy increase mode."
+          ]
+        },
+        "sourceReferences": [
+          "Main!H380",
+          "Main!I380",
+          "Main!J380",
+          "Main!O380",
+          "Disability!A58",
+          "Disability!D58",
+          "Disability!E58",
+          "Disability!F58"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa.di-short-term.reviewed-benefit-policy",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.waepa.di-short-term.reviewed-residency",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "residency",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OH",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY",
+            "US-AA",
+            "US-AE",
+            "US-AP"
+          ],
+          "excludeActiveMilitary": true,
+          "provisional": true,
+          "revisit": [
+            "Use the pinned workbook's current restrictions provisionally. Revisit WAEPA filing approvals before publication; no future approval is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!M380",
+          "Main!N380"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa.di-short-term.reviewed-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending"
+      }
+    },
+    {
+      "key": "provisional-decision.waepa.di-short-term.journey-eligibility",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "eligibility-fallback",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "selected": {
+          "missingAdultMinimum": 18,
+          "missingAdultMaximum": 64,
+          "missingChildMinimum": 0,
+          "missingChildMaximum": 25,
+          "preserveAdoptedConstraints": true
+        },
+        "destinations": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "waepa.di-short-term.0",
+            "column": "minimumAgeYears"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "waepa.di-short-term.0",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending"
+      }
+    },
+    {
+      "key": "provisional-decision.waepa.di-short-term.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E380",
+          "Main!G380",
+          "Main!L380",
+          "Main!M380",
+          "Main!N380",
+          "Main!R380",
+          "Main!S380",
+          "Main!T380",
+          "Main!AE380",
+          "Main!AF380",
+          "Main!AG380",
+          "Main!AH380",
+          "Main!AI380"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa.di-short-term.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.waepa.di-short-term.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {},
+          "version": 1,
+          "applicants": [
+            "member"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "QD",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "required",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": true,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly"
+                ]
+              },
+              {
+                "method": "credit-card",
+                "frequencies": [
+                  "monthly"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "waepa.di-short-term.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "waepa.di-short-term.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30281-0",
+                  "rating": "G-30281-0",
+                  "issue": "G-30281-0",
+                  "xml": "G-30281-0",
+                  "pdf": "G-30281-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "401",
+                  "rating": "401",
+                  "issue": "401",
+                  "xml": "401",
+                  "pdf": "401",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-30281-0",
+                  "rating": "G-30281-0",
+                  "issue": "G-30281-0",
+                  "xml": "G-30281-0",
+                  "pdf": "G-30281-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "401",
+                  "rating": "401",
+                  "issue": "401",
+                  "xml": "401",
+                  "pdf": "401",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E380",
+          "Main!G380",
+          "Main!L380",
+          "Main!M380",
+          "Main!N380",
+          "Main!R380",
+          "Main!S380",
+          "Main!T380",
+          "Main!AE380",
+          "Main!AF380",
+          "Main!AG380",
+          "Main!AH380",
+          "Main!AI380"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa.di-short-term.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.waepa.di-short-term.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO380",
+              "Main!AP380",
+              "Main!AR380"
+            ],
+            "sourceText": "Only one rate class\nn/a\nRates are Male / Female",
+            "classes": [
+              "Single class"
+            ],
+            "selection": "single"
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "required",
+            "tobacco": "ignored",
+            "waitingPeriod": "provisional",
+            "benefitPeriod": "provisional",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO380",
+            "Main!AP380",
+            "Main!AR380"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO380",
+          "Main!AP380",
+          "Main!AR380"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa.di-short-term.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

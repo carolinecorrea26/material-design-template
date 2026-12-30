@@ -1,0 +1,126 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-group-term.amount.0",
+      "key": "{{site}}.li-group-term.amount.0",
+      "sourceReference": "Main!I379",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "waepa.li-group-term.mcr-amount.spouse.pattern",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.amount.1",
+      "key": "{{site}}.li-group-term.amount.1",
+      "sourceReference": "prototype:waepa.li-group-term.amount.1",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "waepa.li-group-term.amount.1",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-group-term.amount.2",
+      "key": "{{site}}.li-group-term.amount.2",
+      "sourceReference": "Main!H379",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "waepa.li-group-term.mcr-amount.member.pattern",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "waepa.li-group-term.amount.1",
+      "key": "waepa.li-group-term.amount.1",
+      "sourceReference": "prototype:waepa.li-group-term.amount.1",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "waepa.li-group-term.mcr-amount.member.pattern",
+      "key": "waepa.li-group-term.mcr-amount.member.pattern",
+      "sourceReference": "Main!H379",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "waepa.li-group-term.mcr-amount.spouse.pattern",
+      "key": "waepa.li-group-term.mcr-amount.spouse.pattern",
+      "sourceReference": "Main!I379",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "waepa.li-group-term.amount.1.0",
+      "key": "waepa.li-group-term.amount.1.0",
+      "sourceReference": "prototype:waepa.li-group-term.amount.1",
+      "amountPatternKey": "waepa.li-group-term.amount.1",
+      "minimum": 2000,
+      "maximum": 25000,
+      "increment": 1000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "waepa.li-group-term.mcr-amount.member.pattern.band",
+      "key": "waepa.li-group-term.mcr-amount.member.pattern.band",
+      "sourceReference": "Main!H379",
+      "amountPatternKey": "waepa.li-group-term.mcr-amount.member.pattern",
+      "minimum": 25000,
+      "maximum": 2000000,
+      "increment": 25000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "waepa.li-group-term.mcr-amount.spouse.pattern.band",
+      "key": "waepa.li-group-term.mcr-amount.spouse.pattern.band",
+      "sourceReference": "Main!I379",
+      "amountPatternKey": "waepa.li-group-term.mcr-amount.spouse.pattern",
+      "minimum": 10000,
+      "maximum": 800000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "amountOptions": []
+}

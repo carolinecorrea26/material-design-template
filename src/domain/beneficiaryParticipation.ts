@@ -1,5 +1,5 @@
 import { BENEFICIARY_INFO_OPT_IN_FIELD_ID } from '../config/fields/beneficiaryFields';
-import configurationDefinitions from "../../requirements/global/configurations/beneficiary.json";
+import configurationDefinitions from "../../requirements/global/configurations/settings/beneficiary.json";
 import type { EffectiveSite } from "./effectiveSite";
 
 export type BeneficiaryParticipationPolicy = { version: 1; rules: Array<{ productKey: string; applicantKey: "member" | "spouse"; associationKeys?: string[]; collect: boolean }> };

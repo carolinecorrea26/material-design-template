@@ -7,11 +7,9 @@ import type { SnapshotTable } from '../persistence/snapshot';
 type CatalogData = Pick<DatabaseSchema, SnapshotTable>;
 
 /** Reconstruct the active Library from authored template records. */
-export function freshStartLibraryData(data: CatalogData, source: RequirementCatalogSource = freshStartSource(), siteScope: readonly string[] = Object.keys(source.fields.sites)): CatalogData {
-  data = compileApplicationSiteIdentities({ ...data, sites: data.sites.filter(site => siteScope.includes(site.key)) }, source, undefined, siteScope);
-  const sites = data.sites.filter(site => Object.hasOwn(source.fields.sites, site.key));
-  const siteKeys = new Set(sites.map(site => site.key));
-  const siteIds = new Set(sites.map(site => site.id));
+export function freshStartLibraryData(data: CatalogData, source: RequirementCatalogSource = freshStartSource(), siteScope: readonly string[] = Object.keys(source.siteApplication)): CatalogData {
+  data = compileApplicationSiteIdentities(data, source, undefined, siteScope);
+  const sites = data.sites.filter(site => Object.hasOwn(source.siteApplication, site.key));
   const hostingAssociationIds = new Set(sites.map(site => site.hostingAssociationId));
   const hostingAssociationKeys = new Set(data.associationEntities.filter(association => hostingAssociationIds.has(association.id)).map(association => association.key));
   const products = new Set(source.products.catalog.products.map(product => product.key));
@@ -21,8 +19,8 @@ export function freshStartLibraryData(data: CatalogData, source: RequirementCata
     const record = row as unknown as Record<string, unknown>;
     const sharedProfile = ['brandingProfiles', 'supportProfiles'].includes(table) && record.scope === 'association';
     if (owned.has(table) && !sharedProfile) return false;
-    return (!record.siteKey || siteKeys.has(String(record.siteKey))) && (!record.siteId || siteIds.has(String(record.siteId))) &&
-      (!record.hostingAssociationKey || hostingAssociationKeys.has(String(record.hostingAssociationKey))) && (!record.hostingAssociationId || hostingAssociationIds.has(String(record.hostingAssociationId))) &&
+    return (!record.hostingAssociationKey || hostingAssociationKeys.has(String(record.hostingAssociationKey))) &&
+      (!record.hostingAssociationId || hostingAssociationIds.has(String(record.hostingAssociationId))) &&
       (!record.productKey || products.has(String(record.productKey)));
   })])) as CatalogData;
   input.sites = sites;

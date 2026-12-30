@@ -18,8 +18,8 @@ import BrowseTable from "../../components/docs/BrowseTable";
 import { readLibraryCatalog, readLibraryIdentities, type LibraryCatalog } from "../../services/libraryCatalogService";
 
 import { analyticsTagId, type AnalyticsTag } from "../../domain/analytics";
-import { requirementChanges } from "./library/RequirementChangesLibrary";
-import { formulas } from "./library/FormulasLibrary";
+import { requirementChanges } from "./library/changes/RequirementChangesLibrary";
+import { formulas } from "./library/rules/FormulasLibrary";
 import { applicationFormRows } from "../../domain/applicationForms";
 import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 vi.mock("../../services/libraryCatalogService", async importOriginal => ({
@@ -160,7 +160,7 @@ it('shows the shared Resume sequence, retry branches and global settings with Si
   expect(titles('Shared verification steps')).toEqual([
     'Request a secure email link', 'Show the shared confirmation', 'Open the secure email link',
     'Choose Text or Call', 'Enter the phone code', 'Check the verification result',
-    'Restore and open the authorized destination',
+    'Restore and open the authorized destination', 'Public confirmation remains',
   ]);
   expect(titles('Verification session expiry')).toEqual(['Session expired']);
   expect(view().textContent).toContain('Advisor retry needs the applicant identified again');
@@ -737,7 +737,7 @@ it('shows ordered Review through Receipt paths and effective Site settings with 
   expect(setting('Review', 'Medical authorization')?.[1].textContent).toContain('Product-based underwriting flag');
   expect(setting('Review', 'Legal section presentation')?.[1].textContent).toContain('240 px scrollable viewport');
   expect(setting('DocuSign', 'Signing preview screens')?.[1].textContent).toContain('Configured image');
-  expect(setting('DocuSign', 'Signing preview screens')?.[2].textContent).toContain('sites/asce/prototype-handoffs.json');
+  expect(setting('DocuSign', 'Signing preview screens')?.[2].textContent).toContain('sites/asce/configurations/prototype-handoffs.json');
   expect(view().querySelector('[aria-labelledby="review-and-consent-path"] a[href*="view=fields"][href*="pages=review"]')).not.toBeNull();
   expect(view().querySelector('[aria-labelledby="sign-and-submit-path"] a[href*="--site-assigned-screen"]')).not.toBeNull();
   expect(view().querySelector('[aria-labelledby="receipt-after-submission"] a[href*="--missing-result"]')).not.toBeNull();
@@ -835,7 +835,7 @@ it('keeps shared and Current rule destinations reachable from an Express bookmar
   await vi.waitFor(() => expect(container.querySelector('[aria-labelledby="resume-paths"]')).not.toBeNull(), { timeout: 10000 });
   const notice = container.querySelector<HTMLAnchorElement>('a[href*="q=advisor-deletion-notifications"]')!;
   await click(notice);
-  expect((await waitForTable('Business rules')).textContent).toContain('Notify the advisor and applicant when an advisor-prepared application is deleted');
+  expect((await waitForTable('Business rules')).textContent).toContain('Notify only the advisor when an advisor-prepared application is deleted');
   expect(new URLSearchParams(location().split('?')[1]).has('libraryTemplate')).toBe(false);
 });
 
@@ -1206,14 +1206,15 @@ describe("stored Portal Library navigation", () => {
     expect(container.querySelector('table[aria-label="Fields"] tbody td:nth-child(3)')?.textContent).toContain("Needs calculator drawer");
   });
   it("shows one row per shared field, with searchable and sortable component names", async () => {
-    await render("/admin-center/library/fields?site=asce&table=field-usage&view=definitions&component=Quote+calculator+drawer&q=gender");
+    await render("/admin-center/library/fields?site=asce&table=field-usage&view=definitions&component=Home+eligibility+card&q=gender");
     const table = () => container.querySelector('table[aria-label="Fields"]')!;
     const rows = () => [...table().querySelectorAll<HTMLTableRowElement>("tbody tr")];
     const gender = rows().filter(row => row.cells[0]?.textContent === "gender");
     expect(gender).toHaveLength(1);
-    expect(gender[0].cells[2].textContent).toContain("Coverage page · Member · Personal Details");
-    expect(gender[0].cells[2].textContent).toContain("Quote calculator drawer");
-    expect(gender[0].cells[2].textContent).not.toContain("Home eligibility card");
+    expect(gender[0].cells[2].textContent).toContain("Eligibility page · Member");
+    expect(gender[0].cells[2].textContent).not.toContain("Coverage page");
+    expect(gender[0].cells[2].textContent).not.toContain("Quote calculator drawer");
+    expect(gender[0].cells[2].textContent).toContain("Home eligibility card");
     expect(container.querySelectorAll("table")).toHaveLength(1);
     expect(container.querySelector('[aria-label="Fields filters"] [role="combobox"]')).toBeNull();
     expect(tab("By component")).toBeUndefined();
@@ -1237,16 +1238,17 @@ describe("stored Portal Library navigation", () => {
     expect(table.textContent).toContain("tobacco-last-used");
     expect(table.textContent).toContain("spouse-tobacco-products");
     expect(table.textContent).not.toContain("Self Coverage Tobacco");
+    expect(table.textContent).not.toContain("gender");
   }, 120000);
   it("opens Emails directly to previews for All and a selected Site", async () => {
     await render("/admin-center/library/communications?site=all");
     expect(tab("Emails")).toBeDefined();
     expect(tab("Email previews")).toBeUndefined();
-    expect((await waitForTable('Email templates')).textContent).toContain("Application autosaved");
+    expect((await waitForTable('Email templates')).textContent).toContain("Application saved");
     await chooseSite("waepa");
     expect(tab("Emails")).toBeDefined();
     expect(tab("Email previews")).toBeUndefined();
-    expect(container.textContent).toContain("Application autosaved");
+    expect(container.textContent).toContain("Application saved");
     expect(tab("Stored records")).toBeUndefined();
     expect(tab("Templates")).toBeUndefined();
     expect(tab("Configuration Options")).toBeUndefined();
@@ -1274,6 +1276,13 @@ describe("stored Portal Library navigation", () => {
     expect([...table.querySelectorAll('tbody tr')].map(row => row.querySelector('td')?.textContent)).toEqual(requirementChanges.map(change => change.id));
     expect(table.textContent).toContain("Sites that skip the landing page typically provide their own rate tool.");
   });
+  it("opens unfiltered Coverage from global Calculations until a Site is selected", async () => {
+    await render("/admin-center/library/rules?site=all&view=calculations");
+    const link = container.querySelector<HTMLElement>('a[href*="/library/coverage?site=all"]')!;
+    expect(link.getAttribute('href')).toBe('/admin-center/library/coverage?site=all');
+    await click(link);
+    expect((await waitForTable('Coverages')).querySelector('tbody tr')).not.toBeNull();
+  });
   it("lists formula records with their mock or requirement authority", async () => {
     await render("/admin-center/library/formulas?site=asce");
     expect(tab('Calculations').getAttribute('aria-selected')).toBe('true');
@@ -1286,7 +1295,7 @@ describe("stored Portal Library navigation", () => {
     expect(table.textContent).toContain("Round estimates to the nearest $100.");
     expect(table.textContent).toContain("Mock");
     await click(container.querySelector<HTMLElement>('a[href*="annual+credit"]')!);
-    expect(container.querySelector('table[aria-label="Coverages"]')?.textContent).toContain("Annual credit");
+    expect((await waitForTable('Coverages')).textContent).toContain("Annual credit");
   });
   it("keeps collection fields in Fields and page previews on page names", async () => {
     await render("/admin-center/library/pages?site=waepa&table=pages&q=eligibility");
@@ -1381,7 +1390,7 @@ describe("stored Portal Library navigation", () => {
     await click(membership);
     const effective = await waitForTable('Membership');
     expect(effective.textContent).toContain('Civil Engineering');
-    expect(effective.textContent).toContain('requirements/parked/sites/asce/pages/membership.json');
+    expect(effective.textContent).toContain('requirements/sites/asce/pages/membership.json');
     await chooseSite('all');
     const global = await waitForTable('Membership');
     expect(global.querySelector('thead')?.textContent).toContain('Global value');
@@ -1629,7 +1638,7 @@ describe("stored Portal Library navigation", () => {
     expect(container.textContent).toContain('This Site has no standalone Home Quote entry.');
   });
   it('opens the selected Coverage stage in each layout and keeps Home Quote scoped to routed Home', async () => {
-    await import('./library/StoredFlowsLibrary');
+    await import('./library/flows/StoredFlowsLibrary');
     const follow = async (name: string) => {
       const link = [...container.querySelectorAll<HTMLAnchorElement>('a')].find(link => link.textContent === name)!;
       await render(link.getAttribute('href')!);
@@ -1881,6 +1890,10 @@ it('keeps deferred forms and fields linked to Express approval and effective Sit
 it('shows Home Quote placements in Multi-page and Express with no Single-page placement', async () => {
   for (const template of ['multi', 'single', 'express']) {
     await render(`/admin-center/library/fields?site=asce&pages=home&q=gender&libraryTemplate=${template}`);
+    const entry = await waitForTable('Fields');
+    expect(entry.textContent?.includes('Home eligibility card')).toBe(template !== 'single');
+    expect(entry.textContent).not.toContain('Quote calculator drawer');
+    await render(`/admin-center/library/fields?site=asce&pages=home&q=smoker&libraryTemplate=${template}`);
     const table = await waitForTable('Fields');
     expect(table.textContent?.includes('Quote calculator drawer')).toBe(template !== 'single');
     if (template === 'express') {

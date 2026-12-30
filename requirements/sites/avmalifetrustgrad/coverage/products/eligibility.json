@@ -1,0 +1,253 @@
+{
+  "productApplicantEligibility": [
+    {
+      "id": "{{site}}.li-group-term.member",
+      "key": "{{site}}.li-group-term.member",
+      "sourceReference": "Main!O205:T205",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-group-term.spouse",
+      "key": "{{site}}.li-group-term.spouse",
+      "sourceReference": "Main!O205:T205",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "spouse",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-group-term.child",
+      "key": "{{site}}.li-group-term.child",
+      "sourceReference": "Main!O205:T205",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "child",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-10yr.member",
+      "key": "{{site}}.li-10yr.member",
+      "sourceReference": "Main!O206:T206",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse",
+      "key": "{{site}}.li-10yr.spouse",
+      "sourceReference": "Main!O206:T206",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "spouse",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-10yr.child",
+      "key": "{{site}}.li-10yr.child",
+      "sourceReference": "Main!O206:T206",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "child",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-20yr.member",
+      "key": "{{site}}.li-20yr.member",
+      "sourceReference": "Main!O207:T207",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-20yr.spouse",
+      "key": "{{site}}.li-20yr.spouse",
+      "sourceReference": "Main!O207:T207",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantTypeKey": "spouse",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-20yr.child",
+      "key": "{{site}}.li-20yr.child",
+      "sourceReference": "Main!O207:T207",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantTypeKey": "child",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-add.member",
+      "key": "{{site}}.li-add.member",
+      "sourceReference": "Main!O208:T208",
+      "siteKey": "{{site}}",
+      "productKey": "li-add",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-add.spouse",
+      "key": "{{site}}.li-add.spouse",
+      "sourceReference": "Main!O208:T208",
+      "siteKey": "{{site}}",
+      "productKey": "li-add",
+      "applicantTypeKey": "spouse",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.di-ltd.member",
+      "key": "{{site}}.di-ltd.member",
+      "sourceReference": "Main!O209:T209",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.di-ltd.spouse",
+      "key": "{{site}}.di-ltd.spouse",
+      "sourceReference": "Main!O209:T209",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "spouse",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.di-ltd-plus.member",
+      "key": "{{site}}.di-ltd-plus.member",
+      "sourceReference": "Main!O210:T210",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd-plus",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.di-short-term.member",
+      "key": "{{site}}.di-short-term.member",
+      "sourceReference": "Main!O211:T211",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.member",
+      "key": "{{site}}.sh-critical-illness.member",
+      "sourceReference": "Main!O212:T212",
+      "siteKey": "{{site}}",
+      "productKey": "sh-critical-illness",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.spouse",
+      "key": "{{site}}.sh-critical-illness.spouse",
+      "sourceReference": "Main!O212:T212",
+      "siteKey": "{{site}}",
+      "productKey": "sh-critical-illness",
+      "applicantTypeKey": "spouse",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.oo-professional.member",
+      "key": "{{site}}.oo-professional.member",
+      "sourceReference": "Main!O213:T213",
+      "siteKey": "{{site}}",
+      "productKey": "oo-professional",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.member",
+      "key": "{{site}}.sh-hospital-income.member",
+      "sourceReference": "Main!O215:T215",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.spouse",
+      "key": "{{site}}.sh-hospital-income.spouse",
+      "sourceReference": "Main!O215:T215",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "spouse",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.child",
+      "key": "{{site}}.sh-hospital-income.child",
+      "sourceReference": "Main!O215:T215",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "child",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.di-basic-protection.member",
+      "key": "{{site}}.di-basic-protection.member",
+      "sourceReference": "MCR v78 Main!C214:AC214, Main!AF214, Main!AN214",
+      "productKey": "di-basic-protection",
+      "applicantTypeKey": "member",
+      "siteKey": "{{site}}",
+      "eligible": true,
+      "conditionKey": null
+    }
+  ],
+  "coverageDependencies": [
+    {
+      "id": "{{site}}.di-ltd.spouse.requires-member",
+      "key": "{{site}}.di-ltd.spouse.requires-member",
+      "sourceReference": "Main!S209",
+      "productKey": "di-ltd",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": "spouse",
+      "requiresApplicantKey": "member",
+      "categoryKey": "DI",
+      "sameProduct": true
+    },
+    {
+      "id": "{{site}}.di-basic-protection.disability-income",
+      "key": "{{site}}.di-basic-protection.disability-income",
+      "productKey": "di-basic-protection",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": "member",
+      "requiresApplicantKey": "member",
+      "categoryKey": "DI",
+      "sameProduct": false,
+      "minimumMonthlyBenefit": 1000,
+      "sourceReference": "MCR v78 Main!H214, Main!H208",
+      "requiredNewCoverage": {
+        "productKey": "di-ltd",
+        "message": "Apply for at least $1,000 per month in Long-Term Disability to select this package."
+      }
+    }
+  ]
+}

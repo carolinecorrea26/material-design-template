@@ -122,7 +122,7 @@ export type FooterContent = {
   ratings: Array<{ grade: string; source: string }>;
   ratingsAsOf: string;
   legal: string[];
-  links: { termsOfUse: string; privacyNotice: string };
+  links: { termsOfUse: string; privacyNotice: string; disclosures: string };
   /** Global legal documents — not client-configurable. */
   termsOfUseContent: LegalDocContent;
   privacyNoticeContent: LegalDocContent;

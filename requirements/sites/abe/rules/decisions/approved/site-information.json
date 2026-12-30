@@ -1,0 +1,23 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.step1.abe-identity",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "abe-identity",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User clarification, October 19, 2026",
+        "selected": {
+          "associationKey": "abe",
+          "associationName": "American Bar Endowment",
+          "tpaName": "ABA",
+          "organizationId": "mcr.tpa.abe"
+        },
+        "reference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions"
+      }
+    }
+  ]
+}

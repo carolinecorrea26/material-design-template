@@ -1,0 +1,19 @@
+{
+  "sitePolicies": [
+    {
+      "id": "{{site}}",
+      "key": "{{site}}",
+      "definition": {
+        "associationSelection": {
+          "mode": "select",
+          "excludedMembershipAssociationIds": [
+            "association-of-texas-professional-educators"
+          ]
+        }
+      },
+      "position": 0,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:sitePolicies/isitrust"
+    }
+  ]
+}

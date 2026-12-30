@@ -1,0 +1,57 @@
+{
+  "components": [
+    {
+      "position": 34,
+      "name": "ContactSections",
+      "description": "Lays out the contact sections below.",
+      "displayName": "Contact sections",
+      "registration": {
+        "source": "src/components/contact/ContactSections.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Contact / Sections",
+        "storyId": "pages-contact-sections-together--default"
+      },
+      "contains": [
+        "ApplicantSectionDivider",
+        "BusinessInformation",
+        "FieldRenderer",
+        "ResidentialAddress",
+        "SectionDivider"
+      ]
+    },
+    {
+      "position": 35,
+      "name": "ResidentialAddress",
+      "description": "Residential address and any mailing-address control.",
+      "displayName": "Residential address",
+      "registration": {
+        "source": "src/components/contact/ResidentialAddress.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Contact / Sections",
+        "storyId": "pages-contact-residential-address--default"
+      },
+      "contains": [
+        "AddressFields",
+        "FieldRenderer",
+        "SectionDivider"
+      ]
+    },
+    {
+      "position": 36,
+      "name": "BusinessInformation",
+      "description": "Business address, with a same-as-home option.",
+      "displayName": "Business information",
+      "registration": {
+        "source": "src/components/contact/BusinessInformation.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Contact / Sections",
+        "storyId": "pages-contact-business-and-employer-information--default"
+      },
+      "contains": [
+        "AddressFields",
+        "FieldRenderer",
+        "SectionDivider"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "siteAssociations": [
+    {
+      "id": "{{site}}--american-medical-association",
+      "key": "{{site}}--american-medical-association",
+      "siteKey": "{{site}}",
+      "associationKey": "american-medical-association",
+      "enabled": true,
+      "position": 0,
+      "sourceReference": "prototype:siteAssociations/{{site}}--american-medical-association"
+    }
+  ]
+}

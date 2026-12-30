@@ -1,0 +1,573 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.member.amount",
+      "key": "{{site}}.li-add.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H282",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.amount",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.amount",
+      "sourceReference": "Main!I282",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.amount",
+      "key": "{{site}}.li-add.reviewed-numeric.child.amount",
+      "sourceReference": "Main!J282",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "conditionKey": null,
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "sourceReference": "Main!J282",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": 5000,
+      "maximum": 112500,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "sourceReference": "Main!I282",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": 20000,
+      "maximum": 375000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "key": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "sourceReference": "Main!H282",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.member.pattern.band",
+      "key": "{{site}}.li-add.reviewed-numeric.member.pattern.band",
+      "sourceReference": "Main!H282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.member.pattern",
+      "minimum": 50000,
+      "maximum": 750000,
+      "increment": 50000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "amountOptions": [
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.0",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.0",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "5000",
+      "label": "5000",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.1",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.1",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "7500",
+      "label": "7500",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.2",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.2",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "10000",
+      "label": "10000",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.3",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.3",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "15000",
+      "label": "15000",
+      "position": 3
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.4",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.4",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "20000",
+      "label": "20000",
+      "position": 4
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.5",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.5",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "22500",
+      "label": "22500",
+      "position": 5
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.6",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.6",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "25000",
+      "label": "25000",
+      "position": 6
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.7",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.7",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "30000",
+      "label": "30000",
+      "position": 7
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.8",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.8",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "35000",
+      "label": "35000",
+      "position": 8
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.9",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.9",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "37500",
+      "label": "37500",
+      "position": 9
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.10",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.10",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "40000",
+      "label": "40000",
+      "position": 10
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.11",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.11",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "45000",
+      "label": "45000",
+      "position": 11
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.12",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.12",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "50000",
+      "label": "50000",
+      "position": 12
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.13",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.13",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "52500",
+      "label": "52500",
+      "position": 13
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.14",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.14",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "55000",
+      "label": "55000",
+      "position": 14
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.15",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.15",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "60000",
+      "label": "60000",
+      "position": 15
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.16",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.16",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "65000",
+      "label": "65000",
+      "position": 16
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.17",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.17",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "67500",
+      "label": "67500",
+      "position": 17
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.18",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.18",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "70000",
+      "label": "70000",
+      "position": 18
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.19",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.19",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "75000",
+      "label": "75000",
+      "position": 19
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.20",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.20",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "82500",
+      "label": "82500",
+      "position": 20
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.21",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.21",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "90000",
+      "label": "90000",
+      "position": 21
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.22",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.22",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "97500",
+      "label": "97500",
+      "position": 22
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.23",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.23",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "105000",
+      "label": "105000",
+      "position": 23
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.child.pattern.24",
+      "key": "{{site}}.li-add.reviewed-numeric.child.pattern.24",
+      "sourceReference": "Main!J282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.child.pattern",
+      "value": "112500",
+      "label": "112500",
+      "position": 24
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.0",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.0",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "20000",
+      "label": "20000",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.1",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.1",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "25000",
+      "label": "25000",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.2",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.2",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "40000",
+      "label": "40000",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.3",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.3",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "50000",
+      "label": "50000",
+      "position": 3
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.4",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.4",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "60000",
+      "label": "60000",
+      "position": 4
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.5",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.5",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "75000",
+      "label": "75000",
+      "position": 5
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.6",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.6",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "80000",
+      "label": "80000",
+      "position": 6
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.7",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.7",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "100000",
+      "label": "100000",
+      "position": 7
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.8",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.8",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "120000",
+      "label": "120000",
+      "position": 8
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.9",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.9",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "125000",
+      "label": "125000",
+      "position": 9
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.10",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.10",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "140000",
+      "label": "140000",
+      "position": 10
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.11",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.11",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "150000",
+      "label": "150000",
+      "position": 11
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.12",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.12",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "160000",
+      "label": "160000",
+      "position": 12
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.13",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.13",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "175000",
+      "label": "175000",
+      "position": 13
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.14",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.14",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "180000",
+      "label": "180000",
+      "position": 14
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.15",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.15",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "200000",
+      "label": "200000",
+      "position": 15
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.16",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.16",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "220000",
+      "label": "220000",
+      "position": 16
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.17",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.17",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "225000",
+      "label": "225000",
+      "position": 17
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.18",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.18",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "240000",
+      "label": "240000",
+      "position": 18
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.19",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.19",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "250000",
+      "label": "250000",
+      "position": 19
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.20",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.20",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "260000",
+      "label": "260000",
+      "position": 20
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.21",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.21",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "275000",
+      "label": "275000",
+      "position": 21
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.22",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.22",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "280000",
+      "label": "280000",
+      "position": 22
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.23",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.23",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "300000",
+      "label": "300000",
+      "position": 23
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.24",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.24",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "325000",
+      "label": "325000",
+      "position": 24
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.25",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.25",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "350000",
+      "label": "350000",
+      "position": 25
+    },
+    {
+      "id": "{{site}}.li-add.reviewed-numeric.spouse.pattern.26",
+      "key": "{{site}}.li-add.reviewed-numeric.spouse.pattern.26",
+      "sourceReference": "Main!I282",
+      "amountPatternKey": "{{site}}.li-add.reviewed-numeric.spouse.pattern",
+      "value": "375000",
+      "label": "375000",
+      "position": 26
+    }
+  ]
+}

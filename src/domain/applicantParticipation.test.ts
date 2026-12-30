@@ -1,5 +1,5 @@
 import { urlParameters } from '../content/docs/urlParameters';
-import productsSource from '../../requirements/global/products.json';
+import contracts from '../../requirements/global/coverage/products/url-parameters.json';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
@@ -92,8 +92,8 @@ it('never expands Site-supported people, and ordinary form choices leave general
 });
 
 it('projects the same applicant URL contract into reference documentation', () => {
-  const contract = productsSource.catalog.urlParameters.find(row => row.parameter === 'applicant')!;
+  const contract = contracts.urlParameters.find(row => row.parameter === 'applicant')!;
   const reference = urlParameters.find(row => row.parameter === 'applicant')!;
   expect(reference.newBehavior).toEqual([contract.behavior]);
-  expect(reference.newValues).toEqual(productsSource.catalog.urlParameterValues.filter(row => row.urlParameterKey === contract.key).map(row => row.value));
+  expect(reference.newValues).toEqual(contracts.urlParameterValues.filter(row => row.urlParameterKey === contract.key).map(row => row.value));
 });

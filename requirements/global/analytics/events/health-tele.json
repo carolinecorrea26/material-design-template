@@ -1,0 +1,37 @@
+{
+  "analyticsTags": [
+    {
+      "position": 891,
+      "id": "portal.v1/health-tele/page/page",
+      "pageId": "health-tele",
+      "elementKey": "page",
+      "label": "health-tele",
+      "kind": "page",
+      "events": [
+        "view",
+        "submit",
+        "validation-failed"
+      ],
+      "trigger": "Element becomes visible; Form passes validation and attempts to continue; Validation prevents continuation",
+      "sites": [],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the health-tele page and its validation and continuation attempts.",
+      "source": "prototype-definition",
+      "sourceFile": "src/app/RoutePage.tsx",
+      "condition": "Effective page availability and applicant participation rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

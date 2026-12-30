@@ -1,0 +1,46 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "shared.profile.lifeReplacementNotice",
+      "key": "shared.profile.lifeReplacementNotice",
+      "displayId": 31104172101559,
+      "providedBy": null,
+      "sourceReference": "User decision October 20, 2026; Legal Disclosures!A14:D14: Profile Other Coverage, NY Life replacement Yes only",
+      "position": 0,
+      "definition": {
+        "path": [
+          "applicantExperience",
+          "profile",
+          "lifeReplacementNotice"
+        ],
+        "metadata": {
+          "reusable": true,
+          "sourceReferences": [
+            "Legal Disclosures!A14:D14"
+          ]
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "shared.profile.financialCalculations",
+      "key": "shared.profile.financialCalculations",
+      "position": 0,
+      "definition": {
+        "path": [
+          "applicantExperience",
+          "profile",
+          "financialCalculations"
+        ],
+        "metadata": {
+          "globalOnly": true,
+          "label": "Profile financial calculations",
+          "group": "Profile policy",
+          "scope": "Global template; Site overrides prohibited",
+          "description": "Global financial-questionnaire formulas and total labels. Sites configure applicability through the separate questionnaire policy; they cannot change these calculations."
+        }
+      },
+      "sourceReference": "Master Client Requirements v78, Financial questions!A2:B10; User decision November 13, 2026"
+    }
+  ]
+}

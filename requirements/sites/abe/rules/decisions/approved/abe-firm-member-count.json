@@ -1,0 +1,117 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.abe-firm-member-count",
+      "sourceReference": "Main!R48; user decision October 21, 2026: collect firm-member count on Coverage for ABE Professional Overhead and require 1–5",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "firm-member-count-eligibility",
+      "status": "documented",
+      "value": {
+        "authority": "Main!R48; user decision October 21, 2026: collect firm-member count on Coverage for ABE Professional Overhead and require 1–5",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "scope": [
+          "abe"
+        ],
+        "productKeys": [
+          "oo-professional"
+        ],
+        "sourceReferences": [
+          "Main!R48"
+        ],
+        "selected": {
+          "fieldKey": "firm-member-count",
+          "page": "coverage",
+          "minimum": 1,
+          "maximum": 5,
+          "integer": true,
+          "applicant": "member"
+        },
+        "owners": [
+          {
+            "table": "fields",
+            "key": "firm-member-count",
+            "reviewedValue": {
+              "id": "firm-member-count",
+              "key": "firm-member-count",
+              "displayId": 82889970325213,
+              "providedBy": null,
+              "sourceReference": "Main!R48; user decision October 21, 2026: collect firm-member count on Coverage for ABE Professional Overhead and require 1–5",
+              "position": 30010,
+              "definition": {
+                "id": "firm-member-count",
+                "label": "How many members are in your firm?",
+                "inputType": "number",
+                "required": true,
+                "inputMode": "numeric",
+                "helperText": "Professional Overhead coverage is available to firms with 1–5 members."
+              }
+            }
+          },
+          {
+            "table": "siteFieldConfigurations",
+            "key": "site:abe.coverage.firm-member-count.include",
+            "reviewedValue": {
+              "id": "site:abe.coverage.firm-member-count.include",
+              "key": "site:abe.coverage.firm-member-count.include",
+              "displayId": 26052494947349,
+              "providedBy": null,
+              "sourceReference": "Main!R48; user decision October 21, 2026: collect firm-member count on Coverage for ABE Professional Overhead and require 1–5",
+              "position": 30010,
+              "scope": "site",
+              "siteKey": "abe",
+              "clientKey": null,
+              "pageKey": "coverage",
+              "fieldKey": "firm-member-count",
+              "include": true,
+              "hidden": false,
+              "values": {}
+            }
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.oo-professional.firm-member-eligibility",
+            "reviewedValue": {
+              "id": "abe.oo-professional.firm-member-eligibility",
+              "key": "abe.oo-professional.firm-member-eligibility",
+              "displayId": 62070540767840,
+              "providedBy": null,
+              "sourceReference": "Main!R48; user decision October 21, 2026: collect firm-member count on Coverage for ABE Professional Overhead and require 1–5",
+              "position": 0,
+              "scope": "site",
+              "siteKey": "abe",
+              "clientKey": null,
+              "configurationKey": "shared.oo-professional.firm-member-eligibility",
+              "value": [
+                {
+                  "fact": "firmMemberCount",
+                  "minimum": 1,
+                  "maximum": 5,
+                  "integer": true
+                }
+              ]
+            }
+          }
+        ],
+        "destinations": [
+          {
+            "table": "fields",
+            "key": "firm-member-count"
+          },
+          {
+            "table": "siteFieldConfigurations",
+            "key": "site:abe.coverage.firm-member-count.include"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.oo-professional.firm-member-eligibility",
+            "column": "value"
+          }
+        ],
+        "interpretation": "Require a whole-number firm-member count of 1–5 only for selected ABE Professional Overhead. Missing/invalid evidence never establishes eligibility. Other products, employee count, the independent 30-hour work rule and ABE Review retain their separate owners."
+      }
+    }
+  ]
+}

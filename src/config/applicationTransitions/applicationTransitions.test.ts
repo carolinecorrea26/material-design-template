@@ -7,7 +7,7 @@ import {
   quoteApplyTransition,
   type QuoteApplySource,
 } from ".";
-import { fieldCatalog } from "../fields";
+import { fieldCatalog } from "../fields/compatibility";
 
 const quoteSource: QuoteApplySource = {
   birthday: "1980-05-12",
@@ -30,7 +30,7 @@ describe("application transitions", () => {
     const result = executeApplicationTransition(quoteApplyTransition, { ...quoteSource,
       // This synthetic DI/OO quote explicitly collected these fields; it does not
       // inherit the currently installed Site's product/category assignment.
-      collectedFieldIds: ['gender', 'average-monthly-income', 'hours-worked-per-week', 'monthly-business-expenses', 'business-expense-responsibility'],
+      collectedFieldIds: ['average-monthly-income', 'hours-worked-per-week', 'monthly-business-expenses', 'business-expense-responsibility'],
     }, {
       "first-name": "Taylor",
     });
@@ -133,14 +133,14 @@ describe("application transitions", () => {
 });
 
 it("pre-fills the fields actually collected by a Site quote, including category additions", () => {
-  const result = executeQuoteApplyTransition({ ...quoteSource, selectedCategories: ["LI"], collectedFieldIds: ["gender", "hours-worked-per-week", "average-monthly-income", "monthly-business-expenses", "business-expense-responsibility"] }, { smoker: "yes", "first-name": "Retained" }, [
+  const result = executeQuoteApplyTransition({ ...quoteSource, selectedCategories: ["LI"], collectedFieldIds: ["hours-worked-per-week", "average-monthly-income", "monthly-business-expenses", "business-expense-responsibility"] }, { smoker: "yes", "first-name": "Retained" }, [
     { fieldId: "is-self-employed", value: "no" }, { fieldId: "years-self-employed", value: "" },
   ]);
   expect(result).toMatchObject({ gender: "female", "hours-worked-per-week": "45", "average-monthly-income": "9000", "monthly-business-expenses": "4000", "business-expense-responsibility": "75", smoker: "yes", "first-name": "Retained", "is-self-employed": "no" });
   expect(result["years-self-employed"]).toBeUndefined();
 });
 it("keeps prior answers when collected quote inputs are blank and lets current quote answers win", () => {
-  const result = executeQuoteApplyTransition({ ...quoteSource, gender: "", collectedFieldIds: ["gender", "hours-worked-per-week"] }, { gender: "male", "years-self-employed": "3" }, [
+  const result = executeQuoteApplyTransition({ ...quoteSource, gender: "", collectedFieldIds: ["hours-worked-per-week"] }, { gender: "male", "years-self-employed": "3" }, [
     { fieldId: "years-self-employed", value: "" }, { fieldId: "hours-worked-per-week", value: "10" },
   ]);
   expect(result.gender).toBe("male");

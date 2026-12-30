@@ -14,7 +14,7 @@ import {
 } from "./conditionTargets";
 import { getApplicableSiteRules, siteRules } from "../../content/docs/siteRules";
 import { getClientPageFields } from "../clientFields/getClientPageFields";
-import { fieldCatalog } from "../fields";
+import { fieldCatalog } from "../fields/compatibility";
 import { getResolvedFieldRegistry } from "../fields/resolvedFieldRegistry";
 
 describe("canonical executable conditions", () => {

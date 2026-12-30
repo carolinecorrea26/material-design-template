@@ -1,0 +1,321 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.template.li-10yr.reviewed-dependent-policy",
+      "key": "{{site}}.template.li-10yr.reviewed-dependent-policy",
+      "sourceReference": "Main!S206:T206; user confirmation December 2, 2026: member coverage on the same plan is required for child Life",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-10yr.reviewed-dependent-policy",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "applicantKey": "child",
+            "requires": {
+              "applicantKeys": [
+                "member"
+              ],
+              "mode": "selected"
+            },
+            "maximumPlans": {
+              "count": 1,
+              "productKeys": [
+                "li-group-term",
+                "li-10yr",
+                "li-20yr"
+              ]
+            }
+          }
+        ],
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 3
+    },
+    {
+      "id": "{{site}}.template.li-10yr.journey-policy",
+      "key": "{{site}}.template.li-10yr.journey-policy",
+      "sourceReference": "Main!E206:G206; Main!U206:AA206; Main!AF206:AH206; user confirmed online QuickDecision components follow the Term Life election in mixed applications",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-10yr.journey-policy",
+      "value": {
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "QD",
+        "underwritingByApplicant": {
+          "child": "NA"
+        },
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "monthly",
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            }
+          ],
+          "defaultMethod": "bill-me",
+          "defaultFrequency": "semiannual",
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "healthPageByUnderwriting": {
+          "QD": "health-qd",
+          "GI": null,
+          "NA": null,
+          "FUW": "health-tele"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.li-10yr.member.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.li-10yr.spouse.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.li-10yr.child.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14885-0",
+                "rating": "G-14885-0",
+                "issue": "G-14885-0",
+                "xml": "G-14885-0",
+                "pdf": "G-14885-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "102",
+                "rating": "102",
+                "issue": "102",
+                "xml": "102",
+                "pdf": "102",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14885-0",
+                "rating": "G-14885-0",
+                "issue": "G-14885-0",
+                "xml": "G-14885-0",
+                "pdf": "G-14885-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "102",
+                "rating": "102",
+                "issue": "102",
+                "xml": "102",
+                "pdf": "102",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "child",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14885-0",
+                "rating": "G-14885-0",
+                "issue": "G-14885-0",
+                "xml": "G-14885-0",
+                "pdf": "G-14885-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "102",
+                "rating": "102",
+                "issue": "102",
+                "xml": "102",
+                "pdf": "102",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Confirm graduate application attestation wording."
+        ]
+      },
+      "position": 4
+    },
+    {
+      "id": "{{site}}.template.li-10yr.selection-policy",
+      "key": "{{site}}.template.li-10yr.selection-policy",
+      "sourceReference": "Main!H206:J206",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-10yr.selection-policy",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": false,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 5
+    },
+    {
+      "id": "{{site}}.template.li-10yr.journey-residency",
+      "key": "{{site}}.template.li-10yr.journey-residency",
+      "sourceReference": "Main!M205",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-10yr.journey-residency",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY",
+          "US-PR"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 28
+    }
+  ]
+}

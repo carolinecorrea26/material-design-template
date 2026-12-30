@@ -1,0 +1,25 @@
+{
+  "products": {
+    "li-term": {
+      "name": "Medical Student Group Term Life Insurance",
+      "description": "Guaranteed-issue term life coverage for eligible medical students and their spouses.",
+      "brochureUrl": "https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
+      "groupPolicySitus": "IL"
+    },
+    "di-short-term": {
+      "name": "Medical Student Group Disability Insurance",
+      "description": "Guaranteed-issue coverage providing $1,000 a month for up to 12 months following a 30-day waiting period.",
+      "brochureUrl": "https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+      "groupPolicySitus": "IL"
+    }
+  },
+  "plannedRequirements": [
+    {
+      "id": "ama-gi-medical-education-transfer",
+      "name": "Student GI Medical Education Number transfer to AMAI",
+      "status": "planned",
+      "source": "MCR v78 Main!R129:R130; confirmed AMA-GI workflow, December 16, 2026",
+      "statement": "Use the applicant’s name and date of birth for the AMA lookup and carry the returned Medical Education Number into the full XML sent to AMAI. What production API endpoint and XML element path are assigned?"
+    }
+  ]
+}

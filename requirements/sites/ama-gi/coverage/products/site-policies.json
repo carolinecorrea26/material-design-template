@@ -1,0 +1,25 @@
+{
+  "sitePolicies": [
+    {
+      "id": "{{site}}",
+      "key": "{{site}}",
+      "siteKey": "{{site}}",
+      "position": 0,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026",
+      "definition": {
+        "associationSelection": {
+          "mode": "fixed",
+          "fixedAssociationId": "american-medical-association"
+        },
+        "payment": {
+          "collection": "none",
+          "methods": [],
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": false
+        }
+      }
+    }
+  ]
+}

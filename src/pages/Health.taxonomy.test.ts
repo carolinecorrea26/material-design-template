@@ -13,7 +13,7 @@ it('selects independent and combined TELE variants per adult from one source-com
   const source = structuredClone(freshStartSource());
   const products = ['li-term', 'di-ltd', 'li-add'];
   const questions = ['health-li-q1', 'health-di-q1', 'health-ci-q1'];
-  const item = (index: number) => ({ key: `synthetic-${index}`, questionFieldKey: questions[index], fieldKeys: [], sourceReferences: ['requirements/parked/health-tele.json; requirements/parked/health-di-supp.json'] });
+  const item = (index: number) => ({ key: `synthetic-${index}`, questionFieldKey: questions[index], fieldKeys: [], sourceReferences: ['requirements/global/pages/definitions/health-tele.json; requirements/global/pages/definitions/health-di-supp.json'] });
   const policy: HealthQuestionnairePolicy = { version: 1, applicability: 'site', associationKeys: [], pageId: 'health-tele', variants: [
     ...products.map((key, index) => ({ key, when: { only: [key], any: [key] }, items: [item(index)] })),
     { key: 'life-and-disability', when: { only: products.slice(0, 2), any: ['li-term'], otherThan: ['li-term'] }, items: [item(0), item(1)] },

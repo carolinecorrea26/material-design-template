@@ -1,0 +1,3462 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.waepa-nso-source-life",
+      "sourceReference": "User decisions October 20, 2026; Health Questions!A62:B75; Main!AA379: shared source Life forms for WAEPA and NSO, all adult WAEPA Life requests",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "shared-source-life-questionnaires",
+      "status": "documented",
+      "value": {
+        "authority": "User decisions October 20, 2026; Health Questions!A62:B75; Main!AA379: shared source Life forms for WAEPA and NSO, all adult WAEPA Life requests",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "Health Questions!A62:B75",
+          "Main!AA379",
+          "Main!W379"
+        ],
+        "selected": [
+          {
+            "siteKey": "waepa",
+            "key": "waepa.general.health-questionnaires",
+            "policy": {
+              "version": 1,
+              "applicability": "site",
+              "associationKeys": [],
+              "pageId": "health-li",
+              "variants": [
+                {
+                  "key": "life",
+                  "when": {
+                    "any": [
+                      "li-group-term"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "key": "health-source-tele-weight-change",
+                      "questionFieldKey": "health-source-tele-weight-change",
+                      "fieldKeys": [
+                        "health-source-detail-weight-change",
+                        "health-source-detail-weight-reason"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B63"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-insurance-history",
+                      "questionFieldKey": "health-source-tele-insurance-history",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B64"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-benefits",
+                      "questionFieldKey": "health-source-tele-benefits",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B64"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-contemplated-treatment",
+                      "questionFieldKey": "health-source-tele-contemplated-treatment",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-treatment",
+                        "health-source-detail-condition",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B65"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-current-treatment",
+                      "questionFieldKey": "health-source-tele-current-treatment",
+                      "fieldKeys": [
+                        "health-source-detail-medication",
+                        "health-source-detail-dosage",
+                        "health-source-detail-frequency",
+                        "health-source-detail-reason-for-use",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B65"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-pregnant",
+                      "questionFieldKey": "health-source-tele-pregnant",
+                      "fieldKeys": [
+                        "health-source-detail-due-date"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B65"
+                      ],
+                      "when": {
+                        "gender": "female"
+                      }
+                    },
+                    {
+                      "key": "health-source-tele-pregnancy-complications",
+                      "questionFieldKey": "health-source-tele-pregnancy-complications",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B65"
+                      ],
+                      "when": {
+                        "gender": "female"
+                      }
+                    },
+                    {
+                      "key": "health-source-tele-attending-physician",
+                      "sourceReferences": [
+                        "Health Questions!B66"
+                      ],
+                      "fieldKeys": [
+                        "health-source-detail-physician-name",
+                        "health-source-detail-physician-street",
+                        "health-source-detail-physician-street2",
+                        "health-source-detail-physician-city",
+                        "health-source-detail-physician-state",
+                        "health-source-detail-physician-zip",
+                        "health-source-detail-physician-phone",
+                        "health-source-detail-physician-ext",
+                        "health-source-detail-last-consult",
+                        "health-source-detail-consult-reason",
+                        "health-source-detail-diagnosis-results"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-diagnostic-tests",
+                      "questionFieldKey": "health-source-tele-diagnostic-tests",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B66"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-condition-1",
+                      "questionFieldKey": "health-source-tele-condition-1",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-2",
+                      "questionFieldKey": "health-source-tele-condition-2",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-3",
+                      "questionFieldKey": "health-source-tele-condition-3",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-4",
+                      "questionFieldKey": "health-source-tele-condition-4",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-5",
+                      "questionFieldKey": "health-source-tele-condition-5",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-6",
+                      "questionFieldKey": "health-source-tele-condition-6",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-7",
+                      "questionFieldKey": "health-source-tele-condition-7",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-8",
+                      "questionFieldKey": "health-source-tele-condition-8",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-9",
+                      "questionFieldKey": "health-source-tele-condition-9",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-10",
+                      "questionFieldKey": "health-source-tele-condition-10",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-11",
+                      "questionFieldKey": "health-source-tele-condition-11",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-12",
+                      "questionFieldKey": "health-source-tele-condition-12",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-alcohol-current",
+                      "questionFieldKey": "health-source-tele-alcohol-current",
+                      "fieldKeys": [
+                        "health-source-detail-alcohol-frequency",
+                        "health-source-detail-alcohol-wine",
+                        "health-source-detail-alcohol-beer",
+                        "health-source-detail-alcohol-liquor"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-alcohol-previous",
+                      "questionFieldKey": "health-source-tele-alcohol-previous",
+                      "fieldKeys": [
+                        "health-source-detail-alcohol-frequency",
+                        "health-source-detail-alcohol-wine",
+                        "health-source-detail-alcohol-beer",
+                        "health-source-detail-alcohol-liquor"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ],
+                      "when": {
+                        "answerKey": "health-source-tele-alcohol-current",
+                        "answer": "no"
+                      }
+                    },
+                    {
+                      "key": "health-source-tele-alcohol-increased",
+                      "questionFieldKey": "health-source-tele-alcohol-increased",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-sedatives",
+                      "questionFieldKey": "health-source-tele-sedatives",
+                      "fieldKeys": [
+                        "health-source-detail-last-use",
+                        "health-source-detail-frequency",
+                        "health-source-detail-drug",
+                        "health-source-detail-drug-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-drugs",
+                      "questionFieldKey": "health-source-tele-drugs",
+                      "fieldKeys": [
+                        "health-source-detail-last-use",
+                        "health-source-detail-frequency",
+                        "health-source-detail-drug",
+                        "health-source-detail-drug-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-nicotine",
+                      "questionFieldKey": "health-source-tele-nicotine",
+                      "fieldKeys": [
+                        "health-source-detail-nicotine-last-use",
+                        "health-source-detail-nicotine-products"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-alcohol-drug-treatment",
+                      "questionFieldKey": "health-source-tele-alcohol-drug-treatment",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-details",
+                        "health-source-detail-physician-hospital-500"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-driving",
+                      "questionFieldKey": "health-source-tele-driving",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B74"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-crime-other",
+                      "questionFieldKey": "health-source-tele-crime-other",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B74"
+                      ],
+                      "repeated": true,
+                      "when": {
+                        "exceptJurisdictions": [
+                          "MN",
+                          "CT"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "health-source-tele-crime-mn-ct",
+                      "questionFieldKey": "health-source-tele-crime-mn-ct",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B74"
+                      ],
+                      "repeated": true,
+                      "when": {
+                        "jurisdictions": [
+                          "MN",
+                          "CT"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "health-source-tele-family",
+                      "questionFieldKey": "health-source-tele-family",
+                      "fieldKeys": [
+                        "health-source-detail-family-member",
+                        "health-source-detail-family-onset",
+                        "health-source-detail-family-status"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B75"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "fields": [
+              {
+                "key": "health-source-tele-weight-change",
+                "definition": {
+                  "id": "health-source-tele-weight-change",
+                  "label": "Any weight change in last year ?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-weight-change",
+                "definition": {
+                  "id": "health-source-detail-weight-change",
+                  "label": "Amount (lbs)",
+                  "inputType": "number",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "allowDecimal": true
+                }
+              },
+              {
+                "key": "health-source-detail-weight-reason",
+                "definition": {
+                  "id": "health-source-detail-weight-reason",
+                  "label": "Reason",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-insurance-history",
+                "definition": {
+                  "id": "health-source-tele-insurance-history",
+                  "label": "Have you ever applied for insurance that was declined, postponed, rated, rescinded, cancelled or modified in any way or have you ever been denied renewal or reinstatement?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-details",
+                "definition": {
+                  "id": "health-source-detail-details",
+                  "label": "Details",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-benefits",
+                "definition": {
+                  "id": "health-source-tele-benefits",
+                  "label": "Have you ever received or claimed benefits or a pension for sickness, injury or impairment or are you satisfying an elimination period?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-contemplated-treatment",
+                "definition": {
+                  "id": "health-source-tele-contemplated-treatment",
+                  "label": "Do you contemplate any medical or surgical treatment?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-month",
+                "definition": {
+                  "id": "health-source-detail-month",
+                  "label": "Date (MM/YYYY)",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "month-year"
+                }
+              },
+              {
+                "key": "health-source-detail-treatment",
+                "definition": {
+                  "id": "health-source-detail-treatment",
+                  "label": "Treatment",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-condition",
+                "definition": {
+                  "id": "health-source-detail-condition",
+                  "label": "Condition",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-hospital",
+                "definition": {
+                  "id": "health-source-detail-physician-hospital",
+                  "label": "Name and address of physician and hospital",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-current-treatment",
+                "definition": {
+                  "id": "health-source-tele-current-treatment",
+                  "label": "Are you receiving any treatment or taking any medication at the present time?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-medication",
+                "definition": {
+                  "id": "health-source-detail-medication",
+                  "label": "Medication",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-dosage",
+                "definition": {
+                  "id": "health-source-detail-dosage",
+                  "label": "Dosage",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-frequency",
+                "definition": {
+                  "id": "health-source-detail-frequency",
+                  "label": "Frequency",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-reason-for-use",
+                "definition": {
+                  "id": "health-source-detail-reason-for-use",
+                  "label": "Reason for use of medication",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-tele-pregnant",
+                "definition": {
+                  "id": "health-source-tele-pregnant",
+                  "label": "Are you currently pregnant?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-due-date",
+                "definition": {
+                  "id": "health-source-detail-due-date",
+                  "label": "Expected due date",
+                  "inputType": "date",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-tele-pregnancy-complications",
+                "definition": {
+                  "id": "health-source-tele-pregnancy-complications",
+                  "label": "Have you ever experienced complications of pregnancy?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-physician-name",
+                "definition": {
+                  "id": "health-source-detail-physician-name",
+                  "label": "Name of regular attending physician",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-physician-street",
+                "definition": {
+                  "id": "health-source-detail-physician-street",
+                  "label": "Street Address or P.O. Box",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-physician-street2",
+                "definition": {
+                  "id": "health-source-detail-physician-street2",
+                  "label": "Street Address 2",
+                  "inputType": "text",
+                  "required": false,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-city",
+                "definition": {
+                  "id": "health-source-detail-physician-city",
+                  "label": "City",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-state",
+                "definition": {
+                  "id": "health-source-detail-physician-state",
+                  "label": "State/Province",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-zip",
+                "definition": {
+                  "id": "health-source-detail-physician-zip",
+                  "label": "Zip Code",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-phone",
+                "definition": {
+                  "id": "health-source-detail-physician-phone",
+                  "label": "Phone number",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "phone"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-ext",
+                "definition": {
+                  "id": "health-source-detail-physician-ext",
+                  "label": "Ext.",
+                  "inputType": "text",
+                  "required": false,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-last-consult",
+                "definition": {
+                  "id": "health-source-detail-last-consult",
+                  "label": "Date of last consult (MM/YYYY)",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "month-year"
+                }
+              },
+              {
+                "key": "health-source-detail-consult-reason",
+                "definition": {
+                  "id": "health-source-detail-consult-reason",
+                  "label": "Reason for last consult",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-diagnosis-results",
+                "definition": {
+                  "id": "health-source-detail-diagnosis-results",
+                  "label": "Diagnosis, results, treatment given or medications prescribed",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-diagnostic-tests",
+                "definition": {
+                  "id": "health-source-tele-diagnostic-tests",
+                  "label": "Have you had an EKG, blood tests, x-rays or other diagnostic tests in the past 5 years:",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-1",
+                "definition": {
+                  "id": "health-source-tele-condition-1",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for abnormal blood pressure, chest pain, phlebitis, or any other disease/disorder of the heart or blood vessels?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-onset",
+                "definition": {
+                  "id": "health-source-detail-onset",
+                  "label": "Date of onset (MM/YYYY)",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "month-year"
+                }
+              },
+              {
+                "key": "health-source-detail-illness",
+                "definition": {
+                  "id": "health-source-detail-illness",
+                  "label": "Illness or injury",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-symptoms",
+                "definition": {
+                  "id": "health-source-detail-symptoms",
+                  "label": "Symptoms",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-last-treatment",
+                "definition": {
+                  "id": "health-source-detail-last-treatment",
+                  "label": "Last date of treatment (MM/YYYY)",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "month-year"
+                }
+              },
+              {
+                "key": "health-source-detail-episodes",
+                "definition": {
+                  "id": "health-source-detail-episodes",
+                  "label": "Number of attacks",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-treatment-results",
+                "definition": {
+                  "id": "health-source-detail-treatment-results",
+                  "label": "Treatment and results",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-condition-2",
+                "definition": {
+                  "id": "health-source-tele-condition-2",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for ulcer, jaundice, chronic diarrhea, gallbladder or liver disease/disorder, or any other disease/disorder of the stomach, intestines, rectum, colon, or digestive system?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-3",
+                "definition": {
+                  "id": "health-source-tele-condition-3",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for asthma, allergies, bronchitis, emphysema, COPD (Chronic Obstructive Pulmonary Disease), tuberculosis or any other lung or respiratory disease/disorder?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-4",
+                "definition": {
+                  "id": "health-source-tele-condition-4",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for abnormal urine, venereal disease, or any disease/disorder of the kidneys, bladder, prostate, breast or reproductive organs?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-5",
+                "definition": {
+                  "id": "health-source-tele-condition-5",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for , tuberculosis or any other lung or respiratory disease/disorder?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-6",
+                "definition": {
+                  "id": "health-source-tele-condition-6",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for convulsions, seizures, epilepsy, paralysis, numbness, stroke, dizziness, loss of consciousness, recurrent headaches or migraines, or any other disease or disorder of the brain or nervous system?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-7",
+                "definition": {
+                  "id": "health-source-tele-condition-7",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for stress, anxiety, depression, nervous state, fatigue, or any psychiatric disorder ?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-8",
+                "definition": {
+                  "id": "health-source-tele-condition-8",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for diabetes, thyroid or any other endocrine disease/disorder?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-9",
+                "definition": {
+                  "id": "health-source-tele-condition-9",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for anemia, leukemia, or any other disease/disorder of the blood, lymph glands or immune system, chronic fatigue or fibromyalgia?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-10",
+                "definition": {
+                  "id": "health-source-tele-condition-10",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for any disease/disorder of the skin, eyes, ears, nose or throat, including loss of speech?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-11",
+                "definition": {
+                  "id": "health-source-tele-condition-11",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for cancer, tumor, cyst?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-12",
+                "definition": {
+                  "id": "health-source-tele-condition-12",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for any other illness, disease/disorder or condition not noted above?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-alcohol-current",
+                "definition": {
+                  "id": "health-source-tele-alcohol-current",
+                  "label": "Do you drink alcoholic beverages?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-alcohol-frequency",
+                "definition": {
+                  "id": "health-source-detail-alcohol-frequency",
+                  "label": "Frequency",
+                  "inputType": "dropdown",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "Daily",
+                      "label": "Daily"
+                    },
+                    {
+                      "value": "Weekly",
+                      "label": "Weekly"
+                    },
+                    {
+                      "value": "Monthly",
+                      "label": "Monthly"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-alcohol-wine",
+                "definition": {
+                  "id": "health-source-detail-alcohol-wine",
+                  "label": "Wine",
+                  "inputType": "number",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "allowDecimal": true
+                }
+              },
+              {
+                "key": "health-source-detail-alcohol-beer",
+                "definition": {
+                  "id": "health-source-detail-alcohol-beer",
+                  "label": "Beer",
+                  "inputType": "number",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "allowDecimal": true
+                }
+              },
+              {
+                "key": "health-source-detail-alcohol-liquor",
+                "definition": {
+                  "id": "health-source-detail-alcohol-liquor",
+                  "label": "Liquor",
+                  "inputType": "number",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "allowDecimal": true
+                }
+              },
+              {
+                "key": "health-source-tele-alcohol-previous",
+                "definition": {
+                  "id": "health-source-tele-alcohol-previous",
+                  "label": "In the past five years have you consumed any alcoholic beverages?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-alcohol-increased",
+                "definition": {
+                  "id": "health-source-tele-alcohol-increased",
+                  "label": "During the past five years have you ever consumed more alcohol than as indicated above?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-sedatives",
+                "definition": {
+                  "id": "health-source-tele-sedatives",
+                  "label": "During the past five years have you ever used sedatives, analgesics, hypnotics, tranquilizers or stimulants?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-last-use",
+                "definition": {
+                  "id": "health-source-detail-last-use",
+                  "label": "Date of last use (MM/YYYY)",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "month-year"
+                }
+              },
+              {
+                "key": "health-source-detail-drug",
+                "definition": {
+                  "id": "health-source-detail-drug",
+                  "label": "Drug",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-drug-details",
+                "definition": {
+                  "id": "health-source-detail-drug-details",
+                  "label": "Details",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-drugs",
+                "definition": {
+                  "id": "health-source-tele-drugs",
+                  "label": "During the past five years have you ever used marijuana, hashish, cocaine, narcotics, hallucinogens or any other drugs not prescribed by a physician or obtained over the counter?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-nicotine",
+                "definition": {
+                  "id": "health-source-tele-nicotine",
+                  "label": "Have you used tobacco or any nicotine substitute in any form (including nicotine patches and nicotine chewing gum)?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-nicotine-last-use",
+                "definition": {
+                  "id": "health-source-detail-nicotine-last-use",
+                  "label": "When did you last use tobacco or nicotine products?",
+                  "inputType": "date",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-nicotine-products",
+                "definition": {
+                  "id": "health-source-detail-nicotine-products",
+                  "label": "Product(s) used",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-tele-alcohol-drug-treatment",
+                "definition": {
+                  "id": "health-source-tele-alcohol-drug-treatment",
+                  "label": "During the past five years have you ever consulted a physician, received treatment,or been convicted due to the influence of alcohol and/or drugs?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-physician-hospital-500",
+                "definition": {
+                  "id": "health-source-detail-physician-hospital-500",
+                  "label": "Name and address of physician and hospital",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-driving",
+                "definition": {
+                  "id": "health-source-tele-driving",
+                  "label": "During the past five years, have you had your driver's license suspended, or revoked, or had any moving violations ?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-crime-other",
+                "definition": {
+                  "id": "health-source-tele-crime-other",
+                  "label": "In the last five years, have you been convicted of a crime or served time in prison because of a conviction or have an arrest pending?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-crime-mn-ct",
+                "definition": {
+                  "id": "health-source-tele-crime-mn-ct",
+                  "label": "In the last five years, have you been convicted of a crime or served time in prison because of a conviction or been arrested and convicted for any reason?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-family",
+                "definition": {
+                  "id": "health-source-tele-family",
+                  "label": "Have any of your parents, brothers, or sisters prior to age 60 been medically diagnosed by a physician as having or been treated for cancer, a stroke, paralysis, hypertension, diabetes, heart disease, kidney disease or neuromuscular or mental disorder?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-family-member",
+                "definition": {
+                  "id": "health-source-detail-family-member",
+                  "label": "Family member",
+                  "inputType": "dropdown",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "Father",
+                      "label": "Father"
+                    },
+                    {
+                      "value": "Mother",
+                      "label": "Mother"
+                    },
+                    {
+                      "value": "Brother",
+                      "label": "Brother"
+                    },
+                    {
+                      "value": "Sister",
+                      "label": "Sister"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-family-onset",
+                "definition": {
+                  "id": "health-source-detail-family-onset",
+                  "label": "Age of onset",
+                  "inputType": "number",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-family-status",
+                "definition": {
+                  "id": "health-source-detail-family-status",
+                  "label": "Status",
+                  "inputType": "dropdown",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "Living",
+                      "label": "Living"
+                    },
+                    {
+                      "value": "Deceased",
+                      "label": "Deceased"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "siteKey": "nso",
+            "key": "nso.general.health-questionnaires",
+            "policy": {
+              "version": 1,
+              "applicability": "site",
+              "associationKeys": [],
+              "pageId": "health-li",
+              "variants": [
+                {
+                  "key": "life",
+                  "when": {
+                    "any": [
+                      "li-term",
+                      "li-10yr",
+                      "li-20yr",
+                      "li-50plus"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "key": "health-source-tele-weight-change",
+                      "questionFieldKey": "health-source-tele-weight-change",
+                      "fieldKeys": [
+                        "health-source-detail-weight-change",
+                        "health-source-detail-weight-reason"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B63"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-insurance-history",
+                      "questionFieldKey": "health-source-tele-insurance-history",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B64"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-benefits",
+                      "questionFieldKey": "health-source-tele-benefits",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B64"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-contemplated-treatment",
+                      "questionFieldKey": "health-source-tele-contemplated-treatment",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-treatment",
+                        "health-source-detail-condition",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B65"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-current-treatment",
+                      "questionFieldKey": "health-source-tele-current-treatment",
+                      "fieldKeys": [
+                        "health-source-detail-medication",
+                        "health-source-detail-dosage",
+                        "health-source-detail-frequency",
+                        "health-source-detail-reason-for-use",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B65"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-pregnant",
+                      "questionFieldKey": "health-source-tele-pregnant",
+                      "fieldKeys": [
+                        "health-source-detail-due-date"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B65"
+                      ],
+                      "when": {
+                        "gender": "female"
+                      }
+                    },
+                    {
+                      "key": "health-source-tele-pregnancy-complications",
+                      "questionFieldKey": "health-source-tele-pregnancy-complications",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B65"
+                      ],
+                      "when": {
+                        "gender": "female"
+                      }
+                    },
+                    {
+                      "key": "health-source-tele-attending-physician",
+                      "sourceReferences": [
+                        "Health Questions!B66"
+                      ],
+                      "fieldKeys": [
+                        "health-source-detail-physician-name",
+                        "health-source-detail-physician-street",
+                        "health-source-detail-physician-street2",
+                        "health-source-detail-physician-city",
+                        "health-source-detail-physician-state",
+                        "health-source-detail-physician-zip",
+                        "health-source-detail-physician-phone",
+                        "health-source-detail-physician-ext",
+                        "health-source-detail-last-consult",
+                        "health-source-detail-consult-reason",
+                        "health-source-detail-diagnosis-results"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-diagnostic-tests",
+                      "questionFieldKey": "health-source-tele-diagnostic-tests",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B66"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-condition-1",
+                      "questionFieldKey": "health-source-tele-condition-1",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-2",
+                      "questionFieldKey": "health-source-tele-condition-2",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-3",
+                      "questionFieldKey": "health-source-tele-condition-3",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-4",
+                      "questionFieldKey": "health-source-tele-condition-4",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-5",
+                      "questionFieldKey": "health-source-tele-condition-5",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-6",
+                      "questionFieldKey": "health-source-tele-condition-6",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-7",
+                      "questionFieldKey": "health-source-tele-condition-7",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-8",
+                      "questionFieldKey": "health-source-tele-condition-8",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-9",
+                      "questionFieldKey": "health-source-tele-condition-9",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-10",
+                      "questionFieldKey": "health-source-tele-condition-10",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-11",
+                      "questionFieldKey": "health-source-tele-condition-11",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-condition-12",
+                      "questionFieldKey": "health-source-tele-condition-12",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B67"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-alcohol-current",
+                      "questionFieldKey": "health-source-tele-alcohol-current",
+                      "fieldKeys": [
+                        "health-source-detail-alcohol-frequency",
+                        "health-source-detail-alcohol-wine",
+                        "health-source-detail-alcohol-beer",
+                        "health-source-detail-alcohol-liquor"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-alcohol-previous",
+                      "questionFieldKey": "health-source-tele-alcohol-previous",
+                      "fieldKeys": [
+                        "health-source-detail-alcohol-frequency",
+                        "health-source-detail-alcohol-wine",
+                        "health-source-detail-alcohol-beer",
+                        "health-source-detail-alcohol-liquor"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ],
+                      "when": {
+                        "answerKey": "health-source-tele-alcohol-current",
+                        "answer": "no"
+                      }
+                    },
+                    {
+                      "key": "health-source-tele-alcohol-increased",
+                      "questionFieldKey": "health-source-tele-alcohol-increased",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-sedatives",
+                      "questionFieldKey": "health-source-tele-sedatives",
+                      "fieldKeys": [
+                        "health-source-detail-last-use",
+                        "health-source-detail-frequency",
+                        "health-source-detail-drug",
+                        "health-source-detail-drug-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-drugs",
+                      "questionFieldKey": "health-source-tele-drugs",
+                      "fieldKeys": [
+                        "health-source-detail-last-use",
+                        "health-source-detail-frequency",
+                        "health-source-detail-drug",
+                        "health-source-detail-drug-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-nicotine",
+                      "questionFieldKey": "health-source-tele-nicotine",
+                      "fieldKeys": [
+                        "health-source-detail-nicotine-last-use",
+                        "health-source-detail-nicotine-products"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-alcohol-drug-treatment",
+                      "questionFieldKey": "health-source-tele-alcohol-drug-treatment",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-details",
+                        "health-source-detail-physician-hospital-500"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B72"
+                      ]
+                    },
+                    {
+                      "key": "health-source-tele-driving",
+                      "questionFieldKey": "health-source-tele-driving",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B74"
+                      ],
+                      "repeated": true
+                    },
+                    {
+                      "key": "health-source-tele-crime-other",
+                      "questionFieldKey": "health-source-tele-crime-other",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B74"
+                      ],
+                      "repeated": true,
+                      "when": {
+                        "exceptJurisdictions": [
+                          "MN",
+                          "CT"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "health-source-tele-crime-mn-ct",
+                      "questionFieldKey": "health-source-tele-crime-mn-ct",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-details"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B74"
+                      ],
+                      "repeated": true,
+                      "when": {
+                        "jurisdictions": [
+                          "MN",
+                          "CT"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "health-source-tele-family",
+                      "questionFieldKey": "health-source-tele-family",
+                      "fieldKeys": [
+                        "health-source-detail-family-member",
+                        "health-source-detail-family-onset",
+                        "health-source-detail-family-status"
+                      ],
+                      "sourceReferences": [
+                        "Health Questions!B75"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "fields": [
+              {
+                "key": "health-source-tele-weight-change",
+                "definition": {
+                  "id": "health-source-tele-weight-change",
+                  "label": "Any weight change in last year ?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-weight-change",
+                "definition": {
+                  "id": "health-source-detail-weight-change",
+                  "label": "Amount (lbs)",
+                  "inputType": "number",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "allowDecimal": true
+                }
+              },
+              {
+                "key": "health-source-detail-weight-reason",
+                "definition": {
+                  "id": "health-source-detail-weight-reason",
+                  "label": "Reason",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-insurance-history",
+                "definition": {
+                  "id": "health-source-tele-insurance-history",
+                  "label": "Have you ever applied for insurance that was declined, postponed, rated, rescinded, cancelled or modified in any way or have you ever been denied renewal or reinstatement?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-details",
+                "definition": {
+                  "id": "health-source-detail-details",
+                  "label": "Details",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-benefits",
+                "definition": {
+                  "id": "health-source-tele-benefits",
+                  "label": "Have you ever received or claimed benefits or a pension for sickness, injury or impairment or are you satisfying an elimination period?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-contemplated-treatment",
+                "definition": {
+                  "id": "health-source-tele-contemplated-treatment",
+                  "label": "Do you contemplate any medical or surgical treatment?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-month",
+                "definition": {
+                  "id": "health-source-detail-month",
+                  "label": "Date (MM/YYYY)",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "month-year"
+                }
+              },
+              {
+                "key": "health-source-detail-treatment",
+                "definition": {
+                  "id": "health-source-detail-treatment",
+                  "label": "Treatment",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-condition",
+                "definition": {
+                  "id": "health-source-detail-condition",
+                  "label": "Condition",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-hospital",
+                "definition": {
+                  "id": "health-source-detail-physician-hospital",
+                  "label": "Name and address of physician and hospital",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-current-treatment",
+                "definition": {
+                  "id": "health-source-tele-current-treatment",
+                  "label": "Are you receiving any treatment or taking any medication at the present time?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-medication",
+                "definition": {
+                  "id": "health-source-detail-medication",
+                  "label": "Medication",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-dosage",
+                "definition": {
+                  "id": "health-source-detail-dosage",
+                  "label": "Dosage",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-frequency",
+                "definition": {
+                  "id": "health-source-detail-frequency",
+                  "label": "Frequency",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-reason-for-use",
+                "definition": {
+                  "id": "health-source-detail-reason-for-use",
+                  "label": "Reason for use of medication",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-tele-pregnant",
+                "definition": {
+                  "id": "health-source-tele-pregnant",
+                  "label": "Are you currently pregnant?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-due-date",
+                "definition": {
+                  "id": "health-source-detail-due-date",
+                  "label": "Expected due date",
+                  "inputType": "date",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-tele-pregnancy-complications",
+                "definition": {
+                  "id": "health-source-tele-pregnancy-complications",
+                  "label": "Have you ever experienced complications of pregnancy?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-physician-name",
+                "definition": {
+                  "id": "health-source-detail-physician-name",
+                  "label": "Name of regular attending physician",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-physician-street",
+                "definition": {
+                  "id": "health-source-detail-physician-street",
+                  "label": "Street Address or P.O. Box",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-physician-street2",
+                "definition": {
+                  "id": "health-source-detail-physician-street2",
+                  "label": "Street Address 2",
+                  "inputType": "text",
+                  "required": false,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-city",
+                "definition": {
+                  "id": "health-source-detail-physician-city",
+                  "label": "City",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-state",
+                "definition": {
+                  "id": "health-source-detail-physician-state",
+                  "label": "State/Province",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-zip",
+                "definition": {
+                  "id": "health-source-detail-physician-zip",
+                  "label": "Zip Code",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-phone",
+                "definition": {
+                  "id": "health-source-detail-physician-phone",
+                  "label": "Phone number",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "phone"
+                }
+              },
+              {
+                "key": "health-source-detail-physician-ext",
+                "definition": {
+                  "id": "health-source-detail-physician-ext",
+                  "label": "Ext.",
+                  "inputType": "text",
+                  "required": false,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-last-consult",
+                "definition": {
+                  "id": "health-source-detail-last-consult",
+                  "label": "Date of last consult (MM/YYYY)",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "month-year"
+                }
+              },
+              {
+                "key": "health-source-detail-consult-reason",
+                "definition": {
+                  "id": "health-source-detail-consult-reason",
+                  "label": "Reason for last consult",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-diagnosis-results",
+                "definition": {
+                  "id": "health-source-detail-diagnosis-results",
+                  "label": "Diagnosis, results, treatment given or medications prescribed",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-diagnostic-tests",
+                "definition": {
+                  "id": "health-source-tele-diagnostic-tests",
+                  "label": "Have you had an EKG, blood tests, x-rays or other diagnostic tests in the past 5 years:",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-1",
+                "definition": {
+                  "id": "health-source-tele-condition-1",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for abnormal blood pressure, chest pain, phlebitis, or any other disease/disorder of the heart or blood vessels?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-onset",
+                "definition": {
+                  "id": "health-source-detail-onset",
+                  "label": "Date of onset (MM/YYYY)",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "month-year"
+                }
+              },
+              {
+                "key": "health-source-detail-illness",
+                "definition": {
+                  "id": "health-source-detail-illness",
+                  "label": "Illness or injury",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-symptoms",
+                "definition": {
+                  "id": "health-source-detail-symptoms",
+                  "label": "Symptoms",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-last-treatment",
+                "definition": {
+                  "id": "health-source-detail-last-treatment",
+                  "label": "Last date of treatment (MM/YYYY)",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "month-year"
+                }
+              },
+              {
+                "key": "health-source-detail-episodes",
+                "definition": {
+                  "id": "health-source-detail-episodes",
+                  "label": "Number of attacks",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-treatment-results",
+                "definition": {
+                  "id": "health-source-detail-treatment-results",
+                  "label": "Treatment and results",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-condition-2",
+                "definition": {
+                  "id": "health-source-tele-condition-2",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for ulcer, jaundice, chronic diarrhea, gallbladder or liver disease/disorder, or any other disease/disorder of the stomach, intestines, rectum, colon, or digestive system?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-3",
+                "definition": {
+                  "id": "health-source-tele-condition-3",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for asthma, allergies, bronchitis, emphysema, COPD (Chronic Obstructive Pulmonary Disease), tuberculosis or any other lung or respiratory disease/disorder?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-4",
+                "definition": {
+                  "id": "health-source-tele-condition-4",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for abnormal urine, venereal disease, or any disease/disorder of the kidneys, bladder, prostate, breast or reproductive organs?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-5",
+                "definition": {
+                  "id": "health-source-tele-condition-5",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for , tuberculosis or any other lung or respiratory disease/disorder?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-6",
+                "definition": {
+                  "id": "health-source-tele-condition-6",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for convulsions, seizures, epilepsy, paralysis, numbness, stroke, dizziness, loss of consciousness, recurrent headaches or migraines, or any other disease or disorder of the brain or nervous system?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-7",
+                "definition": {
+                  "id": "health-source-tele-condition-7",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for stress, anxiety, depression, nervous state, fatigue, or any psychiatric disorder ?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-8",
+                "definition": {
+                  "id": "health-source-tele-condition-8",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for diabetes, thyroid or any other endocrine disease/disorder?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-9",
+                "definition": {
+                  "id": "health-source-tele-condition-9",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for anemia, leukemia, or any other disease/disorder of the blood, lymph glands or immune system, chronic fatigue or fibromyalgia?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-10",
+                "definition": {
+                  "id": "health-source-tele-condition-10",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for any disease/disorder of the skin, eyes, ears, nose or throat, including loss of speech?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-11",
+                "definition": {
+                  "id": "health-source-tele-condition-11",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for cancer, tumor, cyst?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-condition-12",
+                "definition": {
+                  "id": "health-source-tele-condition-12",
+                  "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for any other illness, disease/disorder or condition not noted above?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-alcohol-current",
+                "definition": {
+                  "id": "health-source-tele-alcohol-current",
+                  "label": "Do you drink alcoholic beverages?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-alcohol-frequency",
+                "definition": {
+                  "id": "health-source-detail-alcohol-frequency",
+                  "label": "Frequency",
+                  "inputType": "dropdown",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "Daily",
+                      "label": "Daily"
+                    },
+                    {
+                      "value": "Weekly",
+                      "label": "Weekly"
+                    },
+                    {
+                      "value": "Monthly",
+                      "label": "Monthly"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-alcohol-wine",
+                "definition": {
+                  "id": "health-source-detail-alcohol-wine",
+                  "label": "Wine",
+                  "inputType": "number",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "allowDecimal": true
+                }
+              },
+              {
+                "key": "health-source-detail-alcohol-beer",
+                "definition": {
+                  "id": "health-source-detail-alcohol-beer",
+                  "label": "Beer",
+                  "inputType": "number",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "allowDecimal": true
+                }
+              },
+              {
+                "key": "health-source-detail-alcohol-liquor",
+                "definition": {
+                  "id": "health-source-detail-alcohol-liquor",
+                  "label": "Liquor",
+                  "inputType": "number",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "allowDecimal": true
+                }
+              },
+              {
+                "key": "health-source-tele-alcohol-previous",
+                "definition": {
+                  "id": "health-source-tele-alcohol-previous",
+                  "label": "In the past five years have you consumed any alcoholic beverages?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-alcohol-increased",
+                "definition": {
+                  "id": "health-source-tele-alcohol-increased",
+                  "label": "During the past five years have you ever consumed more alcohol than as indicated above?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-sedatives",
+                "definition": {
+                  "id": "health-source-tele-sedatives",
+                  "label": "During the past five years have you ever used sedatives, analgesics, hypnotics, tranquilizers or stimulants?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-last-use",
+                "definition": {
+                  "id": "health-source-detail-last-use",
+                  "label": "Date of last use (MM/YYYY)",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "format": "month-year"
+                }
+              },
+              {
+                "key": "health-source-detail-drug",
+                "definition": {
+                  "id": "health-source-detail-drug",
+                  "label": "Drug",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-detail-drug-details",
+                "definition": {
+                  "id": "health-source-detail-drug-details",
+                  "label": "Details",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 300,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-drugs",
+                "definition": {
+                  "id": "health-source-tele-drugs",
+                  "label": "During the past five years have you ever used marijuana, hashish, cocaine, narcotics, hallucinogens or any other drugs not prescribed by a physician or obtained over the counter?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-nicotine",
+                "definition": {
+                  "id": "health-source-tele-nicotine",
+                  "label": "Have you used tobacco or any nicotine substitute in any form (including nicotine patches and nicotine chewing gum)?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-nicotine-last-use",
+                "definition": {
+                  "id": "health-source-detail-nicotine-last-use",
+                  "label": "When did you last use tobacco or nicotine products?",
+                  "inputType": "date",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-nicotine-products",
+                "definition": {
+                  "id": "health-source-detail-nicotine-products",
+                  "label": "Product(s) used",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-tele-alcohol-drug-treatment",
+                "definition": {
+                  "id": "health-source-tele-alcohol-drug-treatment",
+                  "label": "During the past five years have you ever consulted a physician, received treatment,or been convicted due to the influence of alcohol and/or drugs?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-physician-hospital-500",
+                "definition": {
+                  "id": "health-source-detail-physician-hospital-500",
+                  "label": "Name and address of physician and hospital",
+                  "inputType": "text",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "maxLength": 500,
+                  "multiline": true,
+                  "minRows": 2
+                }
+              },
+              {
+                "key": "health-source-tele-driving",
+                "definition": {
+                  "id": "health-source-tele-driving",
+                  "label": "During the past five years, have you had your driver's license suspended, or revoked, or had any moving violations ?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-crime-other",
+                "definition": {
+                  "id": "health-source-tele-crime-other",
+                  "label": "In the last five years, have you been convicted of a crime or served time in prison because of a conviction or have an arrest pending?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-crime-mn-ct",
+                "definition": {
+                  "id": "health-source-tele-crime-mn-ct",
+                  "label": "In the last five years, have you been convicted of a crime or served time in prison because of a conviction or been arrested and convicted for any reason?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-family",
+                "definition": {
+                  "id": "health-source-tele-family",
+                  "label": "Have any of your parents, brothers, or sisters prior to age 60 been medically diagnosed by a physician as having or been treated for cancer, a stroke, paralysis, hypertension, diabetes, heart disease, kidney disease or neuromuscular or mental disorder?",
+                  "inputType": "radio",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-family-member",
+                "definition": {
+                  "id": "health-source-detail-family-member",
+                  "label": "Family member",
+                  "inputType": "dropdown",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "Father",
+                      "label": "Father"
+                    },
+                    {
+                      "value": "Mother",
+                      "label": "Mother"
+                    },
+                    {
+                      "value": "Brother",
+                      "label": "Brother"
+                    },
+                    {
+                      "value": "Sister",
+                      "label": "Sister"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "health-source-detail-family-onset",
+                "definition": {
+                  "id": "health-source-detail-family-onset",
+                  "label": "Age of onset",
+                  "inputType": "number",
+                  "required": true,
+                  "labelVariant": "standard"
+                }
+              },
+              {
+                "key": "health-source-detail-family-status",
+                "definition": {
+                  "id": "health-source-detail-family-status",
+                  "label": "Status",
+                  "inputType": "dropdown",
+                  "required": true,
+                  "labelVariant": "standard",
+                  "options": [
+                    {
+                      "value": "Living",
+                      "label": "Living"
+                    },
+                    {
+                      "value": "Deceased",
+                      "label": "Deceased"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "waepaHealthScope": {
+          "key": "waepa.li-group-term.journey-policy",
+          "healthPageByUnderwriting": {
+            "QD": "health-li",
+            "FUW": "health-li",
+            "SI": "health-li",
+            "TELE": "health-li"
+          },
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "waepa.li-group-term.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "waepa.li-group-term.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "rider-only"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "smoker",
+                "tobacco-last-used",
+                "tobacco-products"
+              ],
+              "attestationKey": "waepa.li-group-term.member.rider-only.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "waepa.li-group-term.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "waepa.li-group-term.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "rider-only"
+              ],
+              "healthPage": "health-li",
+              "financialFields": [],
+              "tobaccoFields": [
+                "spouse-smoker",
+                "spouse-tobacco-last-used",
+                "spouse-tobacco-products"
+              ],
+              "attestationKey": "waepa.li-group-term.spouse.rider-only.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "waepa.li-group-term.child.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "waepa.li-group-term.child.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "child",
+              "modes": [
+                "rider-only"
+              ],
+              "healthPage": null,
+              "financialFields": [],
+              "tobaccoFields": [],
+              "attestationKey": "waepa.li-group-term.child.rider-only.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ]
+        },
+        "preserved": "Processing bands, eligibility and benefit limits remain separate. NSO shorter QD processing and WAEPA STD retain their approved routing. WAEPA GI and child-only requests do not inherit these Life questions. Existing ISITRUST/ATPE assignments remain distinct.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa.general.health-questionnaires",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.general.health-questionnaires",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "waepa.li-group-term.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "configurationValues": [
+    {
+      "id": "rates.reviewed-presentation.{{site}}",
+      "key": "rates.reviewed-presentation.{{site}}",
+      "sourceReference": "Main!AM7:AM9; New UX Multi-page Requirements!E47:G47; user confirmed configured Sites show dummy rates in the prototype",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "rates.reviewed-presentation",
+      "value": {
+        "version": 1,
+        "praseConfigured": true,
+        "quoteToolEnabled": true,
+        "coverageQuoteEnabled": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.coveragePolicy.lifeAggregate",
+      "key": "{{site}}.template.coveragePolicy.lifeAggregate",
+      "sourceReference": "Main!H7:K9; New UX Multi-page Requirements!X47:Y47",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.coveragePolicy.lifeAggregate",
+      "value": {
+        "version": 1,
+        "groups": [
+          {
+            "key": "{{site}}.member-life",
+            "applicantKeys": [
+              "member"
+            ],
+            "productKeys": [
+              "li-term",
+              "li-10yr",
+              "li-20yr"
+            ],
+            "maximum": 4000000
+          },
+          {
+            "key": "{{site}}.spouse-life",
+            "applicantKeys": [
+              "spouse"
+            ],
+            "productKeys": [
+              "li-term",
+              "li-10yr",
+              "li-20yr"
+            ],
+            "maximum": 3000000
+          }
+        ]
+      },
+      "position": 0
+    }
+  ]
+}

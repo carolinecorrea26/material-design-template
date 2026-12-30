@@ -4975,7 +4975,7 @@
       "definition": {
         "name": "HomeHero",
         "section": "Components / Pages / Home / Sections",
-        "description": "Global Home introduction with the responsive display headline, one primary action, a secondary paragraph/link, and a quote card or association image.",
+        "description": "Multi-page and Express show the Site photograph, tagline, introduction and application actions, with a vertical calculator when quoting is selected and available. Single-page uses a compact introduction above its inline form and hides the photograph on mobile.",
         "displayName": "Home hero",
         "storyId": "pages-home-hero--standard-quote",
         "source": "src/components/home/HomeHero.tsx",
@@ -4983,13 +4983,19 @@
         "contains": [
           "component-button",
           "component-eligibility-fields",
-          "component-link"
+          "component-underwriter-credentials"
         ],
         "parts": [],
         "usages": [
           {
             "source": "src/app/sections/ConfiguredHomeHero.tsx",
             "label": "Home → Configured Home Hero",
+            "pageKey": "home",
+            "surface": "page"
+          },
+          {
+            "source": "src/pages/Home.tsx",
+            "label": "Home → Home",
             "pageKey": "home",
             "surface": "page"
           }
@@ -5113,7 +5119,7 @@
       "definition": {
         "name": "UnderwriterCredentials",
         "section": "Components / Pages / Home / Sections",
-        "description": "Insurer logo, name, ratings, description and footnote.",
+        "description": "Insurer logo and name with the underwriting label in the hero or full credentials and ratings in About.",
         "displayName": "Underwriter credentials",
         "storyId": "pages-home-new-york-life-credentials--default",
         "source": "src/components/home/UnderwriterCredentials.tsx",
@@ -5124,6 +5130,12 @@
           {
             "source": "src/pages/Home.tsx",
             "label": "Home → Home",
+            "pageKey": "home",
+            "surface": "page"
+          },
+          {
+            "source": "src/components/home/HomeHero.tsx",
+            "label": "Home → Home Hero",
             "pageKey": "home",
             "surface": "page"
           }
@@ -12503,7 +12515,7 @@
       "definition": {
         "name": "EligibilityFields",
         "section": "Components / Pages / Eligibility / Sections",
-        "description": "Shared date of birth, ZIP and state fields for application and quotes; real guidance, inferred-state feedback and validation without empty helper spacers.",
+        "description": "Collects date of birth, ZIP, state and gender on Eligibility and in quotes. Shows inferred-state feedback, guidance and validation messages.",
         "displayName": "Eligibility fields",
         "storyId": "coverage-commerce-eligibilityfields--default",
         "source": "src/components/forms/EligibilityFields.tsx",
@@ -22703,18 +22715,6 @@
           {
             "source": "src/components/forms/FieldRenderer.tsx",
             "label": "Home → Field Renderer",
-            "pageKey": "home",
-            "surface": "page"
-          },
-          {
-            "source": "src/pages/Home.tsx",
-            "label": "Home → Home",
-            "pageKey": "home",
-            "surface": "page"
-          },
-          {
-            "source": "src/components/home/HomeHero.tsx",
-            "label": "Home → Home Hero",
             "pageKey": "home",
             "surface": "page"
           },

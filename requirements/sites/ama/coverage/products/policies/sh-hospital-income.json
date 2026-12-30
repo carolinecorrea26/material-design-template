@@ -1,0 +1,576 @@
+{
+  "configurationValues": [
+    {
+      "id": "client:{{site}}.coverages.overrides.sh-hospital-income.applicants",
+      "key": "client:{{site}}.coverages.overrides.sh-hospital-income.applicants",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "products.presentation.sh-hospital-income.applicants",
+      "value": [
+        "member",
+        "spouse"
+      ],
+      "position": 64,
+      "sourceReference": "prototype:configurationValues/client:ama.coverages.overrides.sh-hospital-income.applicants"
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-dependent-policy",
+      "key": "{{site}}.sh-hospital-income.reviewed-dependent-policy",
+      "sourceReference": "Main!I117; Main!J117",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-dependent-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "applicantKey": "spouse",
+            "applicationRole": "included-benefit",
+            "requires": {
+              "applicantKeys": [
+                "member"
+              ],
+              "mode": "selected"
+            },
+            "derived": {
+              "baseApplicantKey": "member",
+              "multiplier": 1
+            }
+          },
+          {
+            "applicantKey": "child",
+            "applicationRole": "included-benefit",
+            "requires": {
+              "applicantKeys": [
+                "member"
+              ],
+              "mode": "selected"
+            },
+            "derived": {
+              "baseApplicantKey": "member",
+              "multiplier": 1
+            }
+          }
+        ],
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.provisional-rate-outcome",
+      "key": "{{site}}.sh-hospital-income.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-rate-outcome.sh-hospital-income",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.selection-policy",
+      "key": "{{site}}.sh-hospital-income.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-selection-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.journey-policy",
+      "key": "{{site}}.sh-hospital-income.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-journey-policy.sh-hospital-income",
+      "value": {
+        "underwritingByApplicant": {
+          "member": "NA",
+          "spouse": "NA",
+          "child": "NA"
+        },
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "FUW",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.52,
+            "quarterly": 0.265,
+            "monthly": 0.083
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "ama.sh-hospital-income.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "ama.sh-hospital-income.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "ama.sh-hospital-income.spouse.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "ama.sh-hospital-income.spouse.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "ama.sh-hospital-income.child.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "ama.sh-hospital-income.child.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29346-1",
+                "rating": "G-29346-1",
+                "issue": "G-29346-1",
+                "xml": "G-29346-1",
+                "pdf": "G-29346-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "303",
+                "rating": "303",
+                "issue": "303",
+                "xml": "303",
+                "pdf": "303",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29346-1",
+                "rating": "G-29346-1",
+                "issue": "G-29346-1",
+                "xml": "G-29346-1",
+                "pdf": "G-29346-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "303",
+                "rating": "303",
+                "issue": "303",
+                "xml": "303",
+                "pdf": "303",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29346-1",
+                "rating": "G-29346-1",
+                "issue": "G-29346-1",
+                "xml": "G-29346-1",
+                "pdf": "G-29346-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "303",
+                "rating": "303",
+                "issue": "303",
+                "xml": "303",
+                "pdf": "303",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29346-1",
+                "rating": "G-29346-1",
+                "issue": "G-29346-1",
+                "xml": "G-29346-1",
+                "pdf": "G-29346-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "303",
+                "rating": "303",
+                "issue": "303",
+                "xml": "303",
+                "pdf": "303",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "child",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29346-1",
+                "rating": "G-29346-1",
+                "issue": "G-29346-1",
+                "xml": "G-29346-1",
+                "pdf": "G-29346-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "303",
+                "rating": "303",
+                "issue": "303",
+                "xml": "303",
+                "pdf": "303",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "child",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29346-1",
+                "rating": "G-29346-1",
+                "issue": "G-29346-1",
+                "xml": "G-29346-1",
+                "pdf": "G-29346-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "303",
+                "rating": "303",
+                "issue": "303",
+                "xml": "303",
+                "pdf": "303",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.journey-residency",
+      "key": "{{site}}.sh-hospital-income.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-residency-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-UT",
+          "US-VA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": true,
+        "revisit": [
+          "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+          "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.rate-modifier-policy",
+      "key": "{{site}}.sh-hospital-income.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-modifier-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "key": "non-member-fee",
+            "when": {
+              "membership": false
+            },
+            "effect": {
+              "kind": "annual-fee",
+              "value": 45
+            },
+            "sourceReferences": [
+              "Main!AR117"
+            ]
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.rate-input-policy",
+      "key": "{{site}}.sh-hospital-income.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-input-policy.sh-hospital-income",
+      "value": {
+        "version": 1,
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO117",
+            "Main!AP117",
+            "Main!AR117"
+          ],
+          "sourceText": "n/a\nn/a\n3 plan types: Insured Only, Insured Plus One, Insured Plus Family. Non-AMA Members are also allowed to apply without being members, but are charged an annual $45 non-member \"policy fee\" that is subject to modal factors indicated in Column AH of this document.",
+          "classes": [
+            "Prototype default"
+          ],
+          "selection": "single",
+          "provisional": true,
+          "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "provisional",
+          "jurisdiction": "provisional",
+          "gender": "provisional",
+          "tobacco": "ignored",
+          "membership": "required",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO117",
+          "Main!AP117",
+          "Main!AR117"
+        ],
+        "authority": "provisional"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.sh-hospital-income.rider-set",
+      "key": "ownership.{{site}}.sh-hospital-income.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.product-rider-set.sh-hospital-income",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    }
+  ]
+}

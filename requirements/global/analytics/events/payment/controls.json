@@ -1,0 +1,212 @@
+{
+  "analyticsTags": [
+    {
+      "position": 687,
+      "id": "portal.v1/payment/button/help-payment-handling",
+      "pageId": "payment",
+      "elementKey": "help-payment-handling",
+      "label": "How is my payment information handled?",
+      "kind": "button",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track how is my payment information handled? interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/content/PageHelpChips.tsx",
+      "condition": "Page help chips displayed",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 688,
+      "id": "portal.v1/payment/drawer/help-drawer-payment-handling",
+      "pageId": "payment",
+      "elementKey": "help-drawer-payment-handling",
+      "label": "How is my payment information handled?",
+      "kind": "drawer",
+      "events": [
+        "open",
+        "close"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track how is my payment information handled? interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/components/layout/AppDrawer.tsx",
+      "condition": "Help chip payment-handling activated",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 739,
+      "id": "portal.v1/payment/navigation/back",
+      "pageId": "payment",
+      "elementKey": "back",
+      "label": "Back",
+      "kind": "navigation",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track back interactions. Confirm placement and Site applicability before implementation.",
+      "source": "prototype-definition",
+      "sourceFile": "src/components/layout/PageTitle.tsx",
+      "condition": "Page header displayed; previous step available and before review",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 740,
+      "id": "portal.v1/payment/navigation/next",
+      "pageId": "payment",
+      "elementKey": "next",
+      "label": "Next / submit",
+      "kind": "navigation",
+      "events": [
+        "activate"
+      ],
+      "trigger": "User activates control",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track next / submit interactions. Confirm placement and Site applicability before implementation.",
+      "source": "prototype-definition",
+      "sourceFile": "src/components/navigation/PageNav.tsx",
+      "condition": "Forward action displayed; enabled when validation and loading rules allow",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 741,
+      "id": "portal.v1/payment/page/page",
+      "pageId": "payment",
+      "elementKey": "page",
+      "label": "payment",
+      "kind": "page",
+      "events": [
+        "view",
+        "submit",
+        "validation-failed"
+      ],
+      "trigger": "Element becomes visible; Form passes validation and attempts to continue; Validation prevents continuation",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "csea",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the payment page and its validation and continuation attempts.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/pages.ts",
+      "condition": "Page availability and applicant visibility rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

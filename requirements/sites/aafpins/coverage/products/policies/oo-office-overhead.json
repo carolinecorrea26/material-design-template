@@ -1,0 +1,291 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.template.product-residency-policy.oo-office-overhead",
+      "key": "{{site}}.template.product-residency-policy.oo-office-overhead",
+      "sourceReference": "Main!M7; Main!N11",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-residency-policy.oo-office-overhead",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-PR",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.product-journey-policy.oo-office-overhead",
+      "key": "{{site}}.template.product-journey-policy.oo-office-overhead",
+      "sourceReference": "Main!D11:AT11",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-journey-policy.oo-office-overhead",
+      "value": {
+        "version": 1,
+        "applicants": [
+          "member"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "FUW",
+        "healthPageByUnderwriting": {
+          "FUW": "health-tele"
+        },
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "optional",
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": false,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "semiannual",
+                "annual"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "semiannual",
+                "annual"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "monthly": 0.08333333333333333,
+            "quarterly": 0.25,
+            "semiannual": 0.5,
+            "annual": 1
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new",
+              "increase"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [
+              "monthly-business-expenses",
+              "business-expense-responsibility",
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.oo-office-overhead.member.attestation",
+            "attestationText": "I confirm that the information I provided is accurate."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29072",
+                "rating": "G-29072",
+                "issue": "G-29072",
+                "xml": "G-29072",
+                "pdf": "G-29072",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29072",
+                "rating": "G-29072",
+                "issue": "G-29072",
+                "xml": "G-29072",
+                "pdf": "G-29072",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Confirm product-specific form variants and underwriting handoffs before production use."
+        ]
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.product-selection-policy.oo-office-overhead",
+      "key": "{{site}}.template.product-selection-policy.oo-office-overhead",
+      "sourceReference": "Main!D11:AT11",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-selection-policy.oo-office-overhead",
+      "value": {
+        "version": 2,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": false,
+        "revisit": [],
+        "amountSource": "rider-amount-rules"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.product-rate-outcome.oo-office-overhead",
+      "key": "{{site}}.template.product-rate-outcome.oo-office-overhead",
+      "sourceReference": "Main!AN11:AS11",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-outcome.oo-office-overhead",
+      "value": {
+        "status": "unavailable",
+        "reason": "Production premium data is unavailable.",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.product-benefit-policy.oo-office-overhead",
+      "key": "{{site}}.template.product-benefit-policy.oo-office-overhead",
+      "sourceReference": "Main!H11",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-benefit-policy.oo-office-overhead",
+      "value": {
+        "version": 2,
+        "applicants": [
+          {
+            "applicantKey": "member",
+            "waitingPeriods": [
+              {
+                "key": "30-days",
+                "accidentDays": 30,
+                "sicknessDays": 30
+              },
+              {
+                "key": "90-days",
+                "accidentDays": 90,
+                "sicknessDays": 90
+              }
+            ],
+            "benefitPeriods": [],
+            "amountRuleKey": "{{site}}.oo-office-overhead.member.amount",
+            "expenseCap": true
+          }
+        ],
+        "exclusiveProducts": [],
+        "provisional": false,
+        "revisit": [],
+        "amountSource": "product-amount-rules"
+      },
+      "position": 0
+    }
+  ]
+}

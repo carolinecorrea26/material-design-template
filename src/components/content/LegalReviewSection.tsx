@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Box } from "@mui/material";
 import PrintAction from './PrintAction';
 import SectionHeading, { HeadingScope } from '../layout/SectionHeading';
-import presentation from '../../../requirements/global/presentation-tokens.json';
+import presentation from '../../../requirements/global/configurations/presentation-tokens.json';
 
 /** Shared disclosure heading, bordered content surface and print action. Copy and print behavior are supplied. */
 export default function LegalReviewSection({ id, title, maxHeight, onPrint, children }: {

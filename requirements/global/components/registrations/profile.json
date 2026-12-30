@@ -1,0 +1,62 @@
+{
+  "components": [
+    {
+      "position": 37,
+      "name": "ProfileSections",
+      "description": "Personal information, physician details, other coverage and the member financial questionnaire in the configured section order. Member and spouse share field definitions with independent answers. Disability record lists reuse the configured dialog and keep separate storage.",
+      "displayName": "Profile sections",
+      "registration": {
+        "source": "src/components/profile/ProfileSections.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Profile / Sections",
+        "storyId": "pages-profile-sections--personal-information"
+      },
+      "contains": [
+        "ApplicantSectionDivider",
+        "ConditionalGroup",
+        "DynamicList",
+        "FieldRenderer",
+        "PhysicianInformation",
+        "ProfilePersonalInformation",
+        "SectionDivider"
+      ],
+      "parts": [
+        {
+          "name": "Personal information",
+          "kind": "slot",
+          "sourceSymbol": "ProfilePersonalInformation",
+          "description": "Independent member/spouse fields and license, residence and travel follow-ups."
+        },
+        {
+          "name": "Other coverage",
+          "kind": "slot",
+          "sourceSymbol": "renderFinancialFields",
+          "description": "Life and disability follow-ups, supplied replacement notice and repeated carrier records. DynamicList owns record dialogs."
+        },
+        {
+          "name": "Financial questionnaire",
+          "kind": "slot",
+          "sourceSymbol": "renderFinancialQuestionnaireFields",
+          "description": "Member financial details and local self-employment follow-ups; the page resolves policy participation."
+        }
+      ]
+    },
+    {
+      "position": 102,
+      "name": "ProfilePersonalInformation",
+      "description": "Personal fields and local follow-ups shared by member and spouse, with independent answer identities.",
+      "displayName": "Profile personal information",
+      "registration": {
+        "source": "src/components/profile/ProfilePersonalInformation.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Profile / Sections",
+        "storyId": "pages-profile-personal-information--default"
+      },
+      "contains": [
+        "ConditionalGroup",
+        "FieldGrid",
+        "FieldRenderer"
+      ]
+    }
+  ]
+}

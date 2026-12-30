@@ -17,7 +17,7 @@ This is an established architecture, not an open design question.
   parameter contracts belong to it.
 - An effective Site is the global template plus assigned products, values,
   content selections and overrides. Site-specific data belongs under
-  `requirements/parked/sites/<site>/`; do not add Site-specific implementations
+  `requirements/sites/<site>/`; do not add Site-specific implementations
   or visibility gates for shared capabilities.
 - ASCE is the first effective Site being reviewed and rolled out. Shared
   behavior belongs to the global template. The other enrolled business Sites
@@ -64,7 +64,7 @@ This is an established architecture, not an open design question.
 ## Shared applicant startup and support
 
 - Multi-page, Single-page and Express use the same Home startup loader. The
-  ordered messages are authored in `requirements/global/content/home.json` and
+  ordered messages are authored in `requirements/global/content/wording/home.json` and
   are shown in Admin Center Library Content and the Storybook Loading indicator.
   The New York Life message can appear before the Site resolves. Use the resolved
   effective Site's branding acronym for the second message. Advance through the

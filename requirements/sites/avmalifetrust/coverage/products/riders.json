@@ -1,0 +1,67 @@
+{
+  "siteRiders": [
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r32",
+      "key": "ownership.{{site}}.rider.{{site}}.r32",
+      "sourceReference": "Main!L192",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.avma.r32",
+      "enabled": true
+    },
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r44",
+      "key": "ownership.{{site}}.rider.{{site}}.r44",
+      "sourceReference": "Main!L187",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.avma.r44",
+      "enabled": true
+    }
+  ],
+  "productRiders": [
+    {
+      "id": "ownership.{{site}}.di-ltd.rider.{{site}}.r32",
+      "key": "ownership.{{site}}.di-ltd.rider.{{site}}.r32",
+      "sourceReference": "Main!L192",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-ltd",
+      "riderKey": "rider.avma.r32",
+      "position": 0
+    },
+    {
+      "id": "ownership.{{site}}.li-group-term.rider.{{site}}.r44",
+      "key": "ownership.{{site}}.li-group-term.rider.{{site}}.r44",
+      "sourceReference": "Main!L187",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-group-term",
+      "riderKey": "rider.avma.r44",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.r4a",
+      "key": "{{site}}.di-ltd.r4a",
+      "sourceReference": "MCR v78 Main!L192, Main!O192 and Riders!A7:G7",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-ltd",
+      "riderKey": "rider.di.r4a",
+      "position": 1
+    }
+  ],
+  "riderAmountRules": [
+    {
+      "id": "ownership.avma.di-ltd.rider.avma.r32.all.choices",
+      "key": "ownership.avma.di-ltd.rider.avma.r32.all.choices",
+      "sourceReference": "Riders!C36",
+      "riderKey": "rider.avma.r32",
+      "baseProductKey": "di-ltd",
+      "applicantTypeKey": null,
+      "amountPatternKey": "ownership.avma.di-ltd.rider.avma.r32.all.choices.pattern",
+      "conditionKey": null
+    }
+  ]
+}

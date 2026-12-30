@@ -25,9 +25,14 @@ it('previews the current template even when a previously generated receipt is st
   try {
     await act(async () => root.render(<MemoryRouter><EmailTemplatesTable siteId="asce" /></MemoryRouter>));
     expect([...host.querySelectorAll('th')].some(header => header.textContent === 'Recipient')).toBe(true);
-    for (const [title, recipient] of [['Application deleted [advisor]', 'Advisor'], ['Application deleted [applicant]', 'Applicant']]) {
-      const row = [...host.querySelectorAll('tbody tr')].find(row => row.textContent?.includes(title))!;
-      expect(row.querySelectorAll('td')[1].textContent).toBe(recipient);
+    for (const [title, applicantFlows] of [
+      ['Application saved', 'Consumer'],
+      ['Application deleted', 'Consumer'],
+      ['Application submitted', 'Consumer and Advisor'],
+    ]) {
+      const rows = [...host.querySelectorAll('tbody tr')].filter(row => row.querySelector('button')?.textContent === title);
+      expect(rows.map(row => [...row.querySelectorAll('td')].slice(0, 2).map(cell => cell.textContent)))
+        .toEqual([[applicantFlows, 'Applicant'], ['Advisor', 'Advisor']]);
     }
     const open = [...host.querySelectorAll('button')].find(button => button.textContent === 'Application submitted')!;
     await act(async () => open.click());
@@ -119,8 +124,21 @@ it('opens the shared Advisor Resume preview from a Future Express bookmark with 
     expect(advisor?.getAttribute('aria-selected')).toBe('true');
     const html = document.querySelector('iframe')!.getAttribute('srcdoc')!;
     expect(html).toContain('advisor-login?site=asce-gi&amp;template=express');
+    expect(html).not.toContain('data-component="site-support"');
     expect(html).not.toContain('Dear Caroline Correa');
   } finally { await act(async () => root.unmount()); host.remove(); }
+});
+
+it.each(['consumer', 'advisor', 'receipt', 'consumer-submitted'])('finds one shared applicant receipt in the global Library for %s', query => {
+  const html = renderToStaticMarkup(<MemoryRouter initialEntries={['/admin-center/library/emails?site=all&q=' + query]}>
+    <EmailTemplatesTable siteId="all" />
+  </MemoryRouter>);
+  const view = new DOMParser().parseFromString(html, 'text/html');
+  const submissions = [...view.querySelectorAll<HTMLTableRowElement>('tbody tr')].filter(row => row.cells[2].textContent?.includes('Application submitted'));
+  expect(submissions.map(row => [row.cells[0].textContent, row.cells[1].textContent])).toEqual([
+    ['Consumer and Advisor', 'Applicant'],
+    ...(query === 'advisor' ? [['Advisor', 'Advisor']] : []),
+  ]);
 });
 
 it('shows global subjects and resolves exact legacy template keys to one row', () => {
@@ -130,6 +148,6 @@ it('shows global subjects and resolves exact legacy template keys to one row', (
   const view = new DOMParser().parseFromString(html, 'text/html');
   expect(view.querySelectorAll('tbody tr')).toHaveLength(1);
   expect(view.querySelector('tbody')?.textContent).toContain('Your insurance application progress');
-  expect(view.querySelector('tbody')?.textContent).not.toContain('Application deleted [advisor]');
+  expect(view.querySelector('tbody td')?.textContent).toBe('Consumer');
   expect(view.querySelector('iframe')).toBeNull();
 });

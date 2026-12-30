@@ -1,0 +1,19 @@
+{
+  "brandingProfiles": [
+    {
+      "id": "site:{{site}}",
+      "key": "site:{{site}}",
+      "sourceReference": "User request, December 11, 2026",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "definition": {
+        "name": "American Academy of Family Physicians",
+        "acronym": "AAFP",
+        "logo": "/client/aafpins/logo.png",
+        "logoAlt": "AAFP Insurance logo"
+      },
+      "position": 0
+    }
+  ]
+}

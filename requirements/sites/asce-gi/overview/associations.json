@@ -1,0 +1,13 @@
+{
+  "siteAssociations": [
+    {
+      "id": "{{site}}--american-society-of-civil-engineers",
+      "key": "{{site}}--american-society-of-civil-engineers",
+      "sourceReference": "MCR v78 Associations!A17:D17",
+      "siteKey": "{{site}}",
+      "associationKey": "american-society-of-civil-engineers",
+      "enabled": true,
+      "position": 0
+    }
+  ]
+}

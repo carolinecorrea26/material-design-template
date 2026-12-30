@@ -1,0 +1,95 @@
+{
+  "fields": [
+    {
+      "id": "ama-physician-type",
+      "label": "I am a (select one)",
+      "labelVariant": "standard",
+      "placeholder": "Select one",
+      "required": true,
+      "options": [
+        {
+          "label": "Physician",
+          "value": "physician"
+        },
+        {
+          "label": "Resident",
+          "value": "resident"
+        },
+        {
+          "label": "Student",
+          "value": "student"
+        },
+        {
+          "label": "Retired Physician",
+          "value": "retired"
+        }
+      ],
+      "type": "dropdown",
+      "visibilityConditionId": "condition-membership-ama-spouse",
+      "name": "Ama physician type"
+    },
+    {
+      "id": "ama-physician-title",
+      "label": "Title",
+      "placeholder": "Select",
+      "options": [
+        {
+          "value": "mr",
+          "label": "Mr."
+        },
+        {
+          "value": "mrs",
+          "label": "Mrs."
+        },
+        {
+          "value": "ms",
+          "label": "Ms."
+        },
+        {
+          "value": "dr",
+          "label": "Dr."
+        }
+      ],
+      "type": "dropdown",
+      "visibilityConditionId": "condition-membership-ama-spouse",
+      "name": "Ama physician title"
+    },
+    {
+      "id": "ama-physician-first-name",
+      "label": "First Name",
+      "required": true,
+      "autoComplete": "given-name",
+      "type": "text",
+      "visibilityConditionId": "condition-membership-ama-spouse",
+      "name": "Ama physician first name"
+    },
+    {
+      "id": "ama-physician-last-name",
+      "label": "Last Name",
+      "required": true,
+      "autoComplete": "family-name",
+      "type": "text",
+      "visibilityConditionId": "condition-membership-ama-spouse",
+      "name": "Ama physician last name"
+    },
+    {
+      "id": "ama-physician-birth-date",
+      "label": "Date of Birth",
+      "required": true,
+      "type": "date",
+      "visibilityConditionId": "condition-membership-ama-spouse",
+      "name": "Ama physician birth date"
+    },
+    {
+      "id": "ama-physician-email",
+      "label": "Email",
+      "required": true,
+      "format": "email",
+      "autoComplete": "email",
+      "inputMode": "email",
+      "type": "text",
+      "visibilityConditionId": "condition-membership-ama-spouse",
+      "name": "Ama physician email"
+    }
+  ]
+}

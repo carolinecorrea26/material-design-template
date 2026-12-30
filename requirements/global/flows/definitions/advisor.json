@@ -1,0 +1,1097 @@
+{
+  "flows": [
+    {
+      "id": "global:*.advisor",
+      "key": "global:*.advisor",
+      "definition": {
+        "id": "advisor",
+        "title": "Advisor-Assisted Flow",
+        "intro": "The advisor prepares the application through Profile, then the applicant verifies access and completes Review and the remaining participating steps. Advisor and applicant use their own saved contacts. Access follows the preparation, applicant, signing and submitted stages; only one actor holds the active editing session.",
+        "stages": [
+          {
+            "id": "advisor-entry",
+            "nodeIds": [
+              "advisor-login"
+            ],
+            "actor": "Advisor"
+          },
+          {
+            "id": "getting-started",
+            "progressStepId": "getting-started",
+            "actor": "Advisor"
+          },
+          {
+            "id": "coverage-options",
+            "progressStepId": "coverage-options",
+            "actor": "Advisor"
+          },
+          {
+            "id": "profile",
+            "progressStepId": "profile",
+            "actor": "Advisor"
+          },
+          {
+            "id": "handoff",
+            "nodeIds": [
+              "advisor-send-dialog",
+              "advisor-send-confirmation",
+              "advisor-invitation"
+            ],
+            "actor": "Advisor → Applicant",
+            "branchDetailsEdgeIds": [
+              "advisor-16"
+            ]
+          },
+          {
+            "id": "applicant-access",
+            "label": "Applicant access",
+            "nodeIds": [
+              "advisor-resume-verification",
+              "advisor-resume-destination"
+            ],
+            "actor": "Applicant"
+          },
+          {
+            "id": "application-review",
+            "progressStepId": "application-review",
+            "nodeIds": [
+              "advisor-health-summary"
+            ],
+            "actor": "Applicant",
+            "branchDetailsEdgeIds": [
+              "advisor-review-takeover",
+              "advisor-health-summary-takeover",
+              "advisor-payment-takeover"
+            ]
+          },
+          {
+            "id": "esign-submit",
+            "progressStepId": "esign-submit",
+            "actor": "Applicant"
+          },
+          {
+            "id": "receipt",
+            "nodeIds": [
+              "advisor-receipt"
+            ]
+          },
+          {
+            "id": "advisor-access",
+            "label": "Advisor access",
+            "nodeIds": [
+              "advisor-saved-resume"
+            ],
+            "actor": "Advisor",
+            "related": true
+          },
+          {
+            "id": "corrections",
+            "nodeIds": [
+              "advisor-edit-dialog",
+              "advisor-edit-confirmation",
+              "advisor-edit-email"
+            ],
+            "actor": "Applicant → Advisor",
+            "related": true
+          },
+          {
+            "id": "notifications",
+            "label": "Reminders and deletion",
+            "nodeIds": [
+              "advisor-pending-advisor",
+              "advisor-deletion",
+              "advisor-recovery-ended"
+            ],
+            "related": true
+          }
+        ]
+      },
+      "position": 1,
+      "displayId": 125560853787877,
+      "providedBy": null,
+      "sourceReference": "prototype:flows/global:*.advisor"
+    }
+  ],
+  "flowSteps": [
+    {
+      "id": "global:*.advisor.advisor-login",
+      "key": "global:*.advisor.advisor-login",
+      "definition": {
+        "id": "advisor-login",
+        "kind": "page",
+        "label": "Advisor entry",
+        "description": "Start collects advisor identity and opens Membership. Continue collects applicant email as the lookup key; it does not authenticate the advisor.",
+        "pageId": "advisor-login",
+        "ruleKeys": [
+          "advisor-entry-and-identity",
+          "advisor-recovery-identity"
+        ],
+        "workflowKeys": [
+          "advisor-login-start",
+          "advisor-login-continue"
+        ]
+      },
+      "position": 0,
+      "flowKey": "global:*.advisor",
+      "displayId": 89960588704741,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-login"
+    },
+    {
+      "id": "global:*.advisor.advisor-saved-resume",
+      "key": "global:*.advisor.advisor-saved-resume",
+      "definition": {
+        "id": "advisor-saved-resume",
+        "kind": "page",
+        "label": "Verify advisor access with Resume",
+        "description": "Identify the application by applicant email, then use the saved advisor email and phone through shared Resume. The shared flow handles the secure link, phone verification, expiry and retry.",
+        "pageId": "resume",
+        "ruleKeys": [
+          "advisor-recovery-identity",
+          "resume-entry-and-privacy"
+        ],
+        "flowIds": [
+          "resume"
+        ],
+        "emailTemplateKeys": [
+          "resume-magic-link"
+        ],
+        "emailRecipient": "Advisor"
+      },
+      "position": 1,
+      "flowKey": "global:*.advisor",
+      "displayId": 14363103343861,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-saved-resume"
+    },
+    {
+      "id": "global:*.advisor.advisor-membership",
+      "key": "global:*.advisor.advisor-membership",
+      "definition": {
+        "id": "advisor-membership",
+        "kind": "page",
+        "label": "Membership",
+        "description": "After the first successful Membership save, send Application saved to the advisor only.",
+        "pageId": "membership",
+        "flowIds": [
+          "autosave"
+        ],
+        "emailTemplateKeys": [
+          "advisor-autosave"
+        ],
+        "ruleKeys": [
+          "membership-initial-autosave-email"
+        ]
+      },
+      "position": 5,
+      "flowKey": "global:*.advisor",
+      "displayId": 221888726193056,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-membership"
+    },
+    {
+      "id": "global:*.advisor.advisor-eligibility",
+      "key": "global:*.advisor.advisor-eligibility",
+      "definition": {
+        "id": "advisor-eligibility",
+        "kind": "page",
+        "label": "Eligibility",
+        "description": "Collect eligibility and dependent information. After validation and successful saving, run the configured TPA flow and return here for its completion before continuing to Coverage.",
+        "pageId": "eligibility",
+        "flowIds": [
+          "tpaVerification",
+          "autosave"
+        ],
+        "workflowKeys": [
+          "eligibility-participation-and-submit"
+        ]
+      },
+      "position": 6,
+      "flowKey": "global:*.advisor",
+      "displayId": 150917433048433,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-eligibility"
+    },
+    {
+      "id": "global:*.advisor.advisor-coverage",
+      "key": "global:*.advisor.advisor-coverage",
+      "definition": {
+        "id": "advisor-coverage",
+        "kind": "page",
+        "label": "Coverage",
+        "description": "Complete coverage selections using effective product policies.",
+        "pageId": "coverage",
+        "flowIds": [
+          "autosave"
+        ]
+      },
+      "position": 7,
+      "flowKey": "global:*.advisor",
+      "displayId": 262742753643570,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-coverage"
+    },
+    {
+      "id": "global:*.advisor.advisor-beneficiary",
+      "key": "global:*.advisor.advisor-beneficiary",
+      "definition": {
+        "id": "advisor-beneficiary",
+        "kind": "page",
+        "label": "Beneficiary",
+        "description": "Include when the effective mode and selected products apply. Optional mode allows declining to add beneficiaries.",
+        "pageId": "beneficiary",
+        "flowIds": [
+          "autosave"
+        ]
+      },
+      "position": 8,
+      "flowKey": "global:*.advisor",
+      "displayId": 142131689246265,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-beneficiary"
+    },
+    {
+      "id": "global:*.advisor.advisor-contact",
+      "key": "global:*.advisor.advisor-contact",
+      "definition": {
+        "id": "advisor-contact",
+        "kind": "page",
+        "label": "Contact",
+        "description": "Complete member address and applicable spouse or member employer details.",
+        "pageId": "contact",
+        "flowIds": [
+          "autosave"
+        ]
+      },
+      "position": 9,
+      "flowKey": "global:*.advisor",
+      "displayId": 67866645901556,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-contact"
+    },
+    {
+      "id": "global:*.advisor.advisor-profile",
+      "key": "global:*.advisor.advisor-profile",
+      "definition": {
+        "id": "advisor-profile",
+        "kind": "page",
+        "label": "Profile",
+        "description": "Complete the final preparation page; Next opens the send dialog.",
+        "pageId": "profile",
+        "flowIds": [
+          "autosave"
+        ],
+        "ruleKeys": [
+          "profile-advisor-handoff"
+        ]
+      },
+      "position": 10,
+      "flowKey": "global:*.advisor",
+      "displayId": 39705988244269,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-profile"
+    },
+    {
+      "id": "global:*.advisor.advisor-send-dialog",
+      "key": "global:*.advisor.advisor-send-dialog",
+      "definition": {
+        "id": "advisor-send-dialog",
+        "kind": "action",
+        "label": "Send to applicant for review",
+        "description": "Show applicant name/email. Cancel stays on Profile. Confirm hands control to the applicant; sending or resending does not extend retention.",
+        "ruleKeys": [
+          "advisor-handoff-and-return"
+        ],
+        "componentKey": "component-send-application-dialog"
+      },
+      "position": 11,
+      "flowKey": "global:*.advisor",
+      "displayId": 214723806478133,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-send-dialog"
+    },
+    {
+      "id": "global:*.advisor.advisor-send-confirmation",
+      "key": "global:*.advisor.advisor-send-confirmation",
+      "definition": {
+        "id": "advisor-send-confirmation",
+        "kind": "page",
+        "label": "Application sent",
+        "description": "Show the sent time and original deletion deadline. Start new application returns to Advisor Login with the saved advisor email, phone and code prefilled.",
+        "pageId": "advisor-send-confirmation",
+        "emailTemplateKeys": [
+          "advisor-sent-for-signature"
+        ],
+        "ruleKeys": [
+          "advisor-new-application"
+        ]
+      },
+      "position": 12,
+      "flowKey": "global:*.advisor",
+      "displayId": 243404716207672,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-send-confirmation"
+    },
+    {
+      "id": "global:*.advisor.advisor-invitation",
+      "key": "global:*.advisor.advisor-invitation",
+      "definition": {
+        "id": "advisor-invitation",
+        "kind": "external",
+        "label": "Applicant invitation",
+        "description": "Continue my application opens Resume. This invitation is separate from the secure email link requested next.",
+        "emailTemplateKeys": [
+          "advisor-sent-to-applicant"
+        ]
+      },
+      "position": 13,
+      "flowKey": "global:*.advisor"
+    },
+    {
+      "id": "global:*.advisor.advisor-resume-verification",
+      "key": "global:*.advisor.advisor-resume-verification",
+      "definition": {
+        "id": "advisor-resume-verification",
+        "kind": "page",
+        "label": "Verify applicant access with Resume",
+        "description": "Use the applicant’s own saved email and phone through shared Resume. The shared flow handles the secure link, phone verification, expiry and retry.",
+        "pageId": "resume",
+        "flowIds": [
+          "resume"
+        ],
+        "ruleKeys": [
+          "advisor-handoff-and-return"
+        ],
+        "emailTemplateKeys": [
+          "resume-magic-link"
+        ],
+        "emailRecipient": "Applicant"
+      },
+      "position": 14,
+      "flowKey": "global:*.advisor",
+      "displayId": 262150067986677,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-resume-verification"
+    },
+    {
+      "id": "global:*.advisor.advisor-resume-destination",
+      "key": "global:*.advisor.advisor-resume-destination",
+      "definition": {
+        "id": "advisor-resume-destination",
+        "kind": "decision",
+        "label": "Resume destination",
+        "description": "Before signing, the verified applicant opens Review. After signing has started but is unfinished, return to DocuSign. Submitted applications cannot recover.",
+        "ruleKeys": [
+          "resume-signing-and-submission"
+        ]
+      },
+      "position": 18,
+      "flowKey": "global:*.advisor"
+    },
+    {
+      "id": "global:*.advisor.advisor-review",
+      "key": "global:*.advisor.advisor-review",
+      "definition": {
+        "id": "advisor-review",
+        "kind": "page",
+        "label": "Review (Applicant)",
+        "description": "Show advisor-prepared answers and applicant acknowledgements; earlier advisor-completed stages cannot be directly edited. Do not show the redundant locked-steps banner.",
+        "pageId": "review",
+        "flowIds": [
+          "autosave"
+        ],
+        "ruleKeys": [
+          "review-edit-workflow"
+        ],
+        "workflowKeys": [
+          "review-and-consent-path"
+        ]
+      },
+      "position": 19,
+      "flowKey": "global:*.advisor",
+      "displayId": 60069450691244,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-review"
+    },
+    {
+      "id": "global:*.advisor.advisor-edit-dialog",
+      "key": "global:*.advisor.advisor-edit-dialog",
+      "definition": {
+        "id": "advisor-edit-dialog",
+        "kind": "action",
+        "label": "Request edit",
+        "description": "Show the saved advisor email. Cancel stays on Review; Send transfers control to the advisor.",
+        "componentKey": "component-send-application-dialog",
+        "componentExampleKey": "to-advisor"
+      },
+      "position": 21,
+      "flowKey": "global:*.advisor",
+      "displayId": 239063290048079,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-edit-dialog"
+    },
+    {
+      "id": "global:*.advisor.advisor-edit-confirmation",
+      "key": "global:*.advisor.advisor-edit-confirmation",
+      "definition": {
+        "id": "advisor-edit-confirmation",
+        "kind": "page",
+        "label": "Edit request sent",
+        "description": "Confirm the saved advisor recipient; applicant access ends until the advisor resends.",
+        "pageId": "application-edit-confirmation"
+      },
+      "position": 22,
+      "flowKey": "global:*.advisor",
+      "displayId": 2890564499118,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-edit-confirmation"
+    },
+    {
+      "id": "global:*.advisor.advisor-edit-email",
+      "key": "global:*.advisor.advisor-edit-email",
+      "definition": {
+        "id": "advisor-edit-email",
+        "kind": "external",
+        "label": "Application edit requested",
+        "description": "Identify applicant email and request/application dates. Advisor uses Continue, then authenticates using their own saved contacts.",
+        "emailTemplateKeys": [
+          "advisor-edit-request"
+        ]
+      },
+      "position": 23,
+      "flowKey": "global:*.advisor"
+    },
+    {
+      "id": "global:*.advisor.advisor-health-summary",
+      "key": "global:*.advisor.advisor-health-summary",
+      "definition": {
+        "id": "advisor-health-summary",
+        "kind": "summary",
+        "label": "Applicable Health pages",
+        "description": "Only required questionnaires for the selected products/applicants appear. Five shared pages: SI, TELE, QD, DI SUPP and CIR.",
+        "pageGroupId": "health",
+        "flowIds": [
+          "autosave"
+        ]
+      },
+      "position": 24,
+      "flowKey": "global:*.advisor",
+      "displayId": 223919228274759,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-health-summary"
+    },
+    {
+      "id": "global:*.advisor.advisor-payment",
+      "key": "global:*.advisor.advisor-payment",
+      "definition": {
+        "id": "advisor-payment",
+        "kind": "page",
+        "label": "Payment",
+        "description": "Include for Required or Optional mode; optional allows declining payment. None skips the page. Collect details and continue to signing.",
+        "pageId": "payment",
+        "flowIds": [
+          "autosave"
+        ]
+      },
+      "position": 25,
+      "flowKey": "global:*.advisor",
+      "displayId": 207276071337462,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-payment"
+    },
+    {
+      "id": "global:*.advisor.advisor-esign",
+      "key": "global:*.advisor.advisor-esign",
+      "definition": {
+        "id": "advisor-esign",
+        "kind": "page",
+        "label": "DocuSign",
+        "description": "Member always signs; applying spouse also signs; no child signature. Starting signing ends advisor access. Incomplete signing resumes here after applicant verification.",
+        "pageId": "docusign",
+        "ruleKeys": [
+          "docusign-required-signers",
+          "advisor-access-stages"
+        ],
+        "flowIds": [
+          "resume",
+          "autosave"
+        ],
+        "workflowKeys": [
+          "sign-and-submit-path"
+        ]
+      },
+      "position": 26,
+      "flowKey": "global:*.advisor",
+      "displayId": 235465116398642,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-esign"
+    },
+    {
+      "id": "global:*.advisor.advisor-receipt",
+      "key": "global:*.advisor.advisor-receipt",
+      "definition": {
+        "id": "advisor-receipt",
+        "kind": "page",
+        "label": "Receipt",
+        "description": "Successful submission after all signatures sends the applicant a receipt and the advisor a separate status email. Opening Receipt does not trigger either email.",
+        "pageId": "receipt",
+        "emailTemplateKeys": [
+          "receipt",
+          "advisor-application-complete"
+        ],
+        "ruleKeys": [
+          "recovery-start-new"
+        ],
+        "workflowKeys": [
+          "receipt-after-submission"
+        ]
+      },
+      "position": 27,
+      "flowKey": "global:*.advisor",
+      "displayId": 23863745824588,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.advisor.advisor-receipt"
+    },
+    {
+      "id": "global:*.advisor.advisor-recovery-ended",
+      "key": "global:*.advisor.advisor-recovery-ended",
+      "definition": {
+        "id": "advisor-recovery-ended",
+        "kind": "end",
+        "label": "Recovery unavailable",
+        "description": "After submission, expiry or deletion, do not issue recovery links. Preserve the same public confirmation and privacy; do not expose a read-only Receipt through recovery.",
+        "ruleKeys": [
+          "resume-signing-and-submission"
+        ]
+      },
+      "position": 28,
+      "flowKey": "global:*.advisor"
+    },
+    {
+      "id": "global:*.advisor.advisor-pending-advisor",
+      "key": "global:*.advisor.advisor-pending-advisor",
+      "definition": {
+        "id": "advisor-pending-advisor",
+        "kind": "external",
+        "label": "Application pending signature",
+        "description": "The saved advisor receives the pending reminder after Send to applicant, while the application remains incomplete before its original expiry. Use Continue before signing begins.",
+        "emailTemplateKeys": [
+          "advisor-pending-reminder"
+        ],
+        "ruleKeys": [
+          "pending-application-email-reminders"
+        ]
+      },
+      "position": 30,
+      "flowKey": "global:*.advisor"
+    },
+    {
+      "id": "global:*.advisor.advisor-deletion",
+      "key": "global:*.advisor.advisor-deletion",
+      "definition": {
+        "id": "advisor-deletion",
+        "kind": "external",
+        "label": "Application deleted",
+        "description": "Only the saved advisor receives the deletion notice when the incomplete application expires and is deleted. Recovery ends for both parties.",
+        "emailTemplateKeys": [
+          "advisor-purge-reminder"
+        ],
+        "ruleKeys": [
+          "advisor-deletion-notifications"
+        ]
+      },
+      "position": 31,
+      "flowKey": "global:*.advisor"
+    }
+  ],
+  "flowTransitions": [
+    {
+      "id": "global:*.advisor.advisor-1",
+      "key": "global:*.advisor.advisor-1",
+      "definition": {
+        "id": "advisor-1",
+        "source": "advisor-login",
+        "target": "advisor-membership",
+        "condition": "Start"
+      },
+      "position": 0,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-login",
+      "targetStepKey": "global:*.advisor.advisor-membership"
+    },
+    {
+      "id": "global:*.advisor.advisor-2",
+      "key": "global:*.advisor.advisor-2",
+      "definition": {
+        "id": "advisor-2",
+        "source": "advisor-login",
+        "target": "advisor-saved-resume",
+        "condition": "Continue: applicant email"
+      },
+      "position": 1,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-login",
+      "targetStepKey": "global:*.advisor.advisor-saved-resume"
+    },
+    {
+      "id": "global:*.advisor.advisor-6",
+      "key": "global:*.advisor.advisor-6",
+      "definition": {
+        "id": "advisor-6",
+        "source": "advisor-saved-resume",
+        "target": "advisor-eligibility",
+        "condition": "Verified before signing"
+      },
+      "position": 5,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-saved-resume",
+      "targetStepKey": "global:*.advisor.advisor-eligibility"
+    },
+    {
+      "id": "global:*.advisor.advisor-7",
+      "key": "global:*.advisor.advisor-7",
+      "definition": {
+        "id": "advisor-7",
+        "source": "advisor-membership",
+        "target": "advisor-eligibility"
+      },
+      "position": 6,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-membership",
+      "targetStepKey": "global:*.advisor.advisor-eligibility"
+    },
+    {
+      "id": "global:*.advisor.advisor-8",
+      "key": "global:*.advisor.advisor-8",
+      "definition": {
+        "id": "advisor-8",
+        "source": "advisor-eligibility",
+        "target": "advisor-coverage"
+      },
+      "position": 7,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-eligibility",
+      "targetStepKey": "global:*.advisor.advisor-coverage"
+    },
+    {
+      "id": "global:*.advisor.advisor-9",
+      "key": "global:*.advisor.advisor-9",
+      "definition": {
+        "id": "advisor-9",
+        "source": "advisor-coverage",
+        "target": "advisor-beneficiary",
+        "condition": "Beneficiary included and applicable"
+      },
+      "position": 8,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-coverage",
+      "targetStepKey": "global:*.advisor.advisor-beneficiary"
+    },
+    {
+      "id": "global:*.advisor.advisor-10",
+      "key": "global:*.advisor.advisor-10",
+      "definition": {
+        "id": "advisor-10",
+        "source": "advisor-coverage",
+        "target": "advisor-contact",
+        "condition": "Beneficiary not included or not applicable"
+      },
+      "position": 9,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-coverage",
+      "targetStepKey": "global:*.advisor.advisor-contact"
+    },
+    {
+      "id": "global:*.advisor.advisor-11",
+      "key": "global:*.advisor.advisor-11",
+      "definition": {
+        "id": "advisor-11",
+        "source": "advisor-beneficiary",
+        "target": "advisor-contact"
+      },
+      "position": 10,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-beneficiary",
+      "targetStepKey": "global:*.advisor.advisor-contact"
+    },
+    {
+      "id": "global:*.advisor.advisor-12",
+      "key": "global:*.advisor.advisor-12",
+      "definition": {
+        "id": "advisor-12",
+        "source": "advisor-contact",
+        "target": "advisor-profile"
+      },
+      "position": 11,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-contact",
+      "targetStepKey": "global:*.advisor.advisor-profile"
+    },
+    {
+      "id": "global:*.advisor.advisor-13",
+      "key": "global:*.advisor.advisor-13",
+      "definition": {
+        "id": "advisor-13",
+        "source": "advisor-profile",
+        "target": "advisor-send-dialog",
+        "condition": "Next"
+      },
+      "position": 12,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-profile",
+      "targetStepKey": "global:*.advisor.advisor-send-dialog"
+    },
+    {
+      "id": "global:*.advisor.advisor-14",
+      "key": "global:*.advisor.advisor-14",
+      "definition": {
+        "id": "advisor-14",
+        "source": "advisor-send-dialog",
+        "target": "advisor-send-confirmation",
+        "condition": "Send"
+      },
+      "position": 13,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-send-dialog",
+      "targetStepKey": "global:*.advisor.advisor-send-confirmation"
+    },
+    {
+      "id": "global:*.advisor.advisor-15",
+      "key": "global:*.advisor.advisor-15",
+      "definition": {
+        "id": "advisor-15",
+        "source": "advisor-send-dialog",
+        "target": "advisor-profile",
+        "condition": "Cancel",
+        "styleHint": "loop-back"
+      },
+      "position": 14,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-send-dialog",
+      "targetStepKey": "global:*.advisor.advisor-profile"
+    },
+    {
+      "id": "global:*.advisor.advisor-16",
+      "key": "global:*.advisor.advisor-16",
+      "definition": {
+        "id": "advisor-16",
+        "source": "advisor-send-confirmation",
+        "target": "advisor-login",
+        "condition": "Start new application"
+      },
+      "position": 15,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-send-confirmation",
+      "targetStepKey": "global:*.advisor.advisor-login"
+    },
+    {
+      "id": "global:*.advisor.advisor-17",
+      "key": "global:*.advisor.advisor-17",
+      "definition": {
+        "id": "advisor-17",
+        "source": "advisor-send-confirmation",
+        "target": "advisor-invitation",
+        "condition": "Applicant invitation issued"
+      },
+      "position": 16,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-send-confirmation",
+      "targetStepKey": "global:*.advisor.advisor-invitation"
+    },
+    {
+      "id": "global:*.advisor.advisor-18",
+      "key": "global:*.advisor.advisor-18",
+      "definition": {
+        "id": "advisor-18",
+        "source": "advisor-invitation",
+        "target": "advisor-resume-verification",
+        "condition": "Continue my application"
+      },
+      "position": 17,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-invitation",
+      "targetStepKey": "global:*.advisor.advisor-resume-verification"
+    },
+    {
+      "id": "global:*.advisor.advisor-22",
+      "key": "global:*.advisor.advisor-22",
+      "definition": {
+        "id": "advisor-22",
+        "source": "advisor-resume-verification",
+        "target": "advisor-resume-destination",
+        "condition": "Verified"
+      },
+      "position": 21,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-resume-verification",
+      "targetStepKey": "global:*.advisor.advisor-resume-destination"
+    },
+    {
+      "id": "global:*.advisor.advisor-23",
+      "key": "global:*.advisor.advisor-23",
+      "definition": {
+        "id": "advisor-23",
+        "source": "advisor-resume-destination",
+        "target": "advisor-review",
+        "condition": "Signing not started"
+      },
+      "position": 22,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-resume-destination",
+      "targetStepKey": "global:*.advisor.advisor-review"
+    },
+    {
+      "id": "global:*.advisor.advisor-24",
+      "key": "global:*.advisor.advisor-24",
+      "definition": {
+        "id": "advisor-24",
+        "source": "advisor-resume-destination",
+        "target": "advisor-esign",
+        "condition": "Signing unfinished"
+      },
+      "position": 23,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-resume-destination",
+      "targetStepKey": "global:*.advisor.advisor-esign"
+    },
+    {
+      "id": "global:*.advisor.advisor-26",
+      "key": "global:*.advisor.advisor-26",
+      "definition": {
+        "id": "advisor-26",
+        "source": "advisor-review",
+        "target": "advisor-edit-dialog",
+        "condition": "Optional: request a correction"
+      },
+      "position": 25,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-review",
+      "targetStepKey": "global:*.advisor.advisor-edit-dialog"
+    },
+    {
+      "id": "global:*.advisor.advisor-27",
+      "key": "global:*.advisor.advisor-27",
+      "definition": {
+        "id": "advisor-27",
+        "source": "advisor-review",
+        "target": "advisor-health-summary",
+        "condition": "Continue after required acknowledgements"
+      },
+      "position": 26,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-review",
+      "targetStepKey": "global:*.advisor.advisor-health-summary"
+    },
+    {
+      "id": "global:*.advisor.advisor-28",
+      "key": "global:*.advisor.advisor-28",
+      "definition": {
+        "id": "advisor-28",
+        "source": "advisor-edit-dialog",
+        "target": "advisor-edit-confirmation",
+        "condition": "Send"
+      },
+      "position": 27,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-edit-dialog",
+      "targetStepKey": "global:*.advisor.advisor-edit-confirmation"
+    },
+    {
+      "id": "global:*.advisor.advisor-29",
+      "key": "global:*.advisor.advisor-29",
+      "definition": {
+        "id": "advisor-29",
+        "source": "advisor-edit-dialog",
+        "target": "advisor-review",
+        "condition": "Cancel",
+        "styleHint": "loop-back"
+      },
+      "position": 28,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-edit-dialog",
+      "targetStepKey": "global:*.advisor.advisor-review"
+    },
+    {
+      "id": "global:*.advisor.advisor-30",
+      "key": "global:*.advisor.advisor-30",
+      "definition": {
+        "id": "advisor-30",
+        "source": "advisor-edit-confirmation",
+        "target": "advisor-edit-email",
+        "condition": "Edit request issued"
+      },
+      "position": 29,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-edit-confirmation",
+      "targetStepKey": "global:*.advisor.advisor-edit-email"
+    },
+    {
+      "id": "global:*.advisor.advisor-31",
+      "key": "global:*.advisor.advisor-31",
+      "definition": {
+        "id": "advisor-31",
+        "source": "advisor-edit-email",
+        "target": "advisor-login",
+        "condition": "Continue"
+      },
+      "position": 30,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-edit-email",
+      "targetStepKey": "global:*.advisor.advisor-login"
+    },
+    {
+      "id": "global:*.advisor.advisor-32",
+      "key": "global:*.advisor.advisor-32",
+      "definition": {
+        "id": "advisor-32",
+        "source": "advisor-health-summary",
+        "target": "advisor-payment",
+        "condition": "Payment included"
+      },
+      "position": 31,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-health-summary",
+      "targetStepKey": "global:*.advisor.advisor-payment"
+    },
+    {
+      "id": "global:*.advisor.advisor-33",
+      "key": "global:*.advisor.advisor-33",
+      "definition": {
+        "id": "advisor-33",
+        "source": "advisor-health-summary",
+        "target": "advisor-esign",
+        "condition": "Payment None"
+      },
+      "position": 32,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-health-summary",
+      "targetStepKey": "global:*.advisor.advisor-esign"
+    },
+    {
+      "id": "global:*.advisor.advisor-34",
+      "key": "global:*.advisor.advisor-34",
+      "definition": {
+        "id": "advisor-34",
+        "source": "advisor-payment",
+        "target": "advisor-esign",
+        "condition": "Continue"
+      },
+      "position": 33,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-payment",
+      "targetStepKey": "global:*.advisor.advisor-esign"
+    },
+    {
+      "id": "global:*.advisor.advisor-35",
+      "key": "global:*.advisor.advisor-35",
+      "definition": {
+        "id": "advisor-35",
+        "source": "advisor-esign",
+        "target": "advisor-receipt",
+        "condition": "All required signatures complete; submit"
+      },
+      "position": 34,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-esign",
+      "targetStepKey": "global:*.advisor.advisor-receipt"
+    },
+    {
+      "id": "global:*.advisor.advisor-36",
+      "key": "global:*.advisor.advisor-36",
+      "definition": {
+        "id": "advisor-36",
+        "source": "advisor-esign",
+        "target": "advisor-resume-verification",
+        "condition": "Return later with signing unfinished"
+      },
+      "position": 35,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-esign",
+      "targetStepKey": "global:*.advisor.advisor-resume-verification"
+    },
+    {
+      "id": "global:*.advisor.advisor-37",
+      "key": "global:*.advisor.advisor-37",
+      "definition": {
+        "id": "advisor-37",
+        "source": "advisor-receipt",
+        "target": "advisor-recovery-ended",
+        "condition": "Submission ends recovery"
+      },
+      "position": 36,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-receipt",
+      "targetStepKey": "global:*.advisor.advisor-recovery-ended"
+    },
+    {
+      "id": "global:*.advisor.advisor-39",
+      "key": "global:*.advisor.advisor-39",
+      "definition": {
+        "id": "advisor-39",
+        "source": "advisor-pending-advisor",
+        "target": "advisor-login",
+        "condition": "Follow up before signing/expiry"
+      },
+      "position": 38,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-pending-advisor",
+      "targetStepKey": "global:*.advisor.advisor-login"
+    },
+    {
+      "id": "global:*.advisor.advisor-40",
+      "key": "global:*.advisor.advisor-40",
+      "definition": {
+        "id": "advisor-40",
+        "source": "advisor-deletion",
+        "target": "advisor-recovery-ended",
+        "condition": "Expired/deleted"
+      },
+      "position": 39,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-deletion",
+      "targetStepKey": "global:*.advisor.advisor-recovery-ended"
+    },
+    {
+      "id": "global:*.advisor.advisor-review-takeover",
+      "key": "global:*.advisor.advisor-review-takeover",
+      "definition": {
+        "id": "advisor-review-takeover",
+        "source": "advisor-review",
+        "target": "advisor-login",
+        "condition": "Advisor takeover before signing; authenticate advisor"
+      },
+      "position": 40,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-review",
+      "targetStepKey": "global:*.advisor.advisor-login"
+    },
+    {
+      "id": "global:*.advisor.advisor-health-summary-takeover",
+      "key": "global:*.advisor.advisor-health-summary-takeover",
+      "definition": {
+        "id": "advisor-health-summary-takeover",
+        "source": "advisor-health-summary",
+        "target": "advisor-login",
+        "condition": "Advisor takeover before signing; authenticate advisor"
+      },
+      "position": 41,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-health-summary",
+      "targetStepKey": "global:*.advisor.advisor-login"
+    },
+    {
+      "id": "global:*.advisor.advisor-payment-takeover",
+      "key": "global:*.advisor.advisor-payment-takeover",
+      "definition": {
+        "id": "advisor-payment-takeover",
+        "source": "advisor-payment",
+        "target": "advisor-login",
+        "condition": "Advisor takeover before signing; authenticate advisor"
+      },
+      "position": 42,
+      "flowKey": "global:*.advisor",
+      "sourceStepKey": "global:*.advisor.advisor-payment",
+      "targetStepKey": "global:*.advisor.advisor-login"
+    }
+  ]
+}

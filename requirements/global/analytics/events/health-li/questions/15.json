@@ -1,0 +1,268 @@
+{
+  "analyticsTags": [
+    {
+      "position": 438,
+      "id": "portal.v1/health-li/field/health-li-q15",
+      "pageId": "health-li",
+      "elementKey": "health-li-q15",
+      "label": "Have any of your siblings or either of your parents been diagnosed with or died from cancer or cardiovascular disease prior to age 60?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Have any of your siblings or either of your parents been diagnosed with or died from cancer or cardiovascular disease prior to age 60?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 439,
+      "id": "portal.v1/health-li/field/health-li-q15-details%5B%5D.conditionsDetails",
+      "pageId": "health-li",
+      "elementKey": "health-li-q15-details[].conditionsDetails",
+      "label": "Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q15 = yes; repeated detail records; health-li-q15 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 440,
+      "id": "portal.v1/health-li/field/health-li-q15-details%5B%5D.onset",
+      "pageId": "health-li",
+      "elementKey": "health-li-q15-details[].onset",
+      "label": "Month/Year of Onset",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Month/Year of Onset; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q15 = yes; repeated detail records; health-li-q15 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 441,
+      "id": "portal.v1/health-li/field/health-li-q15-details%5B%5D.physicianAddress",
+      "pageId": "health-li",
+      "elementKey": "health-li-q15-details[].physicianAddress",
+      "label": "Name and Address of Each Physician, Practitioner, and Hospital",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Name and Address of Each Physician, Practitioner, and Hospital; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q15 = yes; repeated detail records; health-li-q15 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 442,
+      "id": "portal.v1/health-li/field/health-li-q15-spouse",
+      "pageId": "health-li",
+      "elementKey": "health-li-q15-spouse",
+      "label": "Have any of your siblings or either of your parents been diagnosed with or died from cancer or cardiovascular disease prior to age 60?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Have any of your siblings or either of your parents been diagnosed with or died from cancer or cardiovascular disease prior to age 60?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 443,
+      "id": "portal.v1/health-li/field/health-li-q15-spouse-details%5B%5D.conditionsDetails",
+      "pageId": "health-li",
+      "elementKey": "health-li-q15-spouse-details[].conditionsDetails",
+      "label": "Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered)",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered); never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q15-spouse = yes; repeated detail records; health-li-q15-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 444,
+      "id": "portal.v1/health-li/field/health-li-q15-spouse-details%5B%5D.onset",
+      "pageId": "health-li",
+      "elementKey": "health-li-q15-spouse-details[].onset",
+      "label": "Month/Year of Onset",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Month/Year of Onset; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q15-spouse = yes; repeated detail records; health-li-q15-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 445,
+      "id": "portal.v1/health-li/field/health-li-q15-spouse-details%5B%5D.physicianAddress",
+      "pageId": "health-li",
+      "elementKey": "health-li-q15-spouse-details[].physicianAddress",
+      "label": "Name and Address of Each Physician, Practitioner, and Hospital",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Name and Address of Each Physician, Practitioner, and Hospital; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-li-q15-spouse = yes; repeated detail records; health-li-q15-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

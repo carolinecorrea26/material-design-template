@@ -1,0 +1,36 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.step1.asce-program-contact",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "clients",
+      "subjectKey": "asce",
+      "predicate": "program-contact-source",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "Accepted MCR-first program-contact reconciliation, October 19, 2026",
+        "sourceReference": "Associations!D16",
+        "previousSupport": {
+          "phone": "8885547255",
+          "phoneDisplay": "888.554.7255",
+          "phoneHours": "M-F 8:00am-5:00pm CST",
+          "email": "customerservice@asceinsurance.com",
+          "website": "asceinsurance.com",
+          "address": {
+            "organization": "Pearl Insurance",
+            "street": "1200 E. Glen Avenue",
+            "city": "Peoria Heights",
+            "state": "Illinois",
+            "zip": "61616"
+          }
+        },
+        "destination": {
+          "table": "supportProfiles",
+          "key": "client:asce"
+        },
+        "purpose": "Program administrator; separate sales/help purposes retained"
+      }
+    }
+  ]
+}

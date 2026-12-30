@@ -1,0 +1,35 @@
+{
+  "analyticsTags": [
+    {
+      "position": 890,
+      "id": "portal.v1/technical-error/page/page",
+      "pageId": "technical-error",
+      "elementKey": "page",
+      "label": "technical-error",
+      "kind": "page",
+      "events": [
+        "view"
+      ],
+      "trigger": "Element becomes visible",
+      "sites": [],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the technical-error page view.",
+      "source": "prototype-definition",
+      "sourceFile": "src/app/App.tsx",
+      "condition": "Effective page availability and applicant participation rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

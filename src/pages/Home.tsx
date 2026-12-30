@@ -1,23 +1,24 @@
 import AppModal from "../components/layout/AppModal";
-import { Fragment, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { keyframes } from "@mui/material/styles";
 import {
   Box,
   Button,
-  Link,
   Stack,
   Typography,
+  useMediaQuery,
 } from "@mui/material";
-import { Link as RouterLink, useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import QuoteCalculator from "../app/workflows/QuoteCalculator";
 import type { QuoteCalculatorInitialValues } from "../app/workflows/QuoteCalculator";
 import AppDrawer from "../components/layout/AppDrawer";
 import HomeHero, { ConfiguredHomeQuoteSection } from "../app/sections/ConfiguredHomeHero";
+import { HomeHeroActions } from "../components/home/HomeHero";
 import HomeTagline from "../components/home/HomeTagline";
 import HomeCoverageSection from "../app/sections/ConfiguredHomeCoverageSection";
 import AssociationIntroduction from "../components/home/AssociationIntroduction";
 import UnderwriterCredentials from "../components/home/UnderwriterCredentials";
-import { getApplyingWorksPresentation, showSinglePageArtwork, resolveHomePresentation, resolveHomePageSections } from "../config/homepagePresentation";
+import { usesSplitHero, getApplyingWorksPresentation, showSinglePageArtwork, resolveHomePresentation, resolveHomePageSections } from "../config/homepagePresentation";
 import HowApplyingWorksPanel from "../components/home/HowApplyingWorksPanel";
 import QuickDecisionDrawerContent, {
   QuickDecisionMark,
@@ -36,8 +37,8 @@ import { useStartApplication } from "../app/useStartApplication";
 import { getActiveSite, resolveEffectiveBranding } from "../data";
 
 import { requirementText } from "../domain/requirementContent";
-import homePresentation from "../../requirements/global/configurations/presentation.json";
-import { getPrototypeLibrary } from "../domain/prototypeLibrary";
+import homePresentation from "../../requirements/global/configurations/settings/presentation.json";
+import { getPrototypeLibrary, type PrototypeLibrary } from "../domain/prototypeLibrary";
 import type { RatePresentationPolicy } from "../domain/ratePresentation";
 import { homeQuoteSurfaceSx } from "../components/home/homeQuoteSurfaceSx";
 import { requirementUrlValues } from '../domain/requirementUrlParameters';
@@ -71,9 +72,17 @@ const DEFAULT_VARIANT = HOME_VARIANTS.default as HomePageVariant;
 
 export default function Home({
   previewClient,
+  previewLibrary,
+  previewImage,
   initialFormPageId,
   previewTemplate = DEFAULT_TEMPLATE,
-}: { previewClient?: ClientConfig; initialFormPageId?: PageId; previewTemplate?: "single" | "multi" } = {}) {
+}: {
+  previewClient?: ClientConfig;
+  previewLibrary?: PrototypeLibrary;
+  previewImage?: PrototypeLibrary["content"]["home"]["hero"]["image"];
+  initialFormPageId?: PageId;
+  previewTemplate?: "single" | "multi";
+} = {}) {
   const isPreview = Boolean(previewClient);
   const isSingleTemplate = (isPreview ? previewTemplate : getFormTemplate()) === "single";
   const client = previewClient ?? getActiveClient();
@@ -85,19 +94,56 @@ export default function Home({
         siteId: getActiveSite().id,
         associationId: activeAssociationId,
       });
-  const content = previewClient
-    ? buildContentForClientAlias(previewClient.id)
+  const source = previewClient
+    ? previewLibrary?.content ?? buildContentForClientAlias(previewClient.id)
     : getContent();
+  const content = previewClient && previewImage
+    ? { ...source, home: { ...source.home, hero: { ...source.home.hero, image: previewImage } } }
+    : source;
   const [searchParams] = useSearchParams();
   const urlVariant = searchParams.get("variant") as HomePageVariant | null;
   const requestedVariant: HomePageVariant =
     !isPreview && urlVariant && VALID_VARIANTS.includes(urlVariant)
       ? urlVariant
       : (client.features?.homePageVariant ?? DEFAULT_VARIANT);
-  const variant = resolveHomePresentation(requestedVariant, getPrototypeLibrary()?.site.configuration.ratePresentationPolicies[0]?.value as RatePresentationPolicy | undefined, isSingleTemplate ? 'single' : 'multi');
+  const library = previewLibrary ?? getPrototypeLibrary();
+  const variant = resolveHomePresentation(requestedVariant, library?.site.configuration.ratePresentationPolicies[0]?.value as RatePresentationPolicy | undefined, isSingleTemplate ? 'single' : 'multi');
   const showArtwork = showSinglePageArtwork(isSingleTemplate ? "single" : "multi", client.features);
   const showQuoteFirst = !isSingleTemplate && variant === "quoteFirst";
-  const homeSections = resolveHomePageSections(isSingleTemplate ? "single" : "multi", variant, isPreview ? null : getPrototypeLibrary());
+  const homeSections = resolveHomePageSections(isSingleTemplate ? "single" : "multi", variant, isPreview ? previewLibrary : library);
+  const split = usesSplitHero(variant, !initialFormPageId);
+  const heroIndex = homeSections.findIndex(section => section.components!.includes("HomeHero"));
+  const nextSection = useRef<HTMLDivElement>(null);
+  const sections = useRef<HTMLDivElement>(null);
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)", { noSsr: true });
+
+  function explore() {
+    const target = nextSection.current;
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+  }
+
+  useEffect(() => {
+    if (!split || reducedMotion || !sections.current || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("Home-visible");
+          observer.unobserve(entry.target);
+        }
+      }
+    });
+    const targets = sections.current.querySelectorAll(".Home-reveal");
+    targets.forEach(target => {
+      target.classList.add("Home-waiting");
+      observer.observe(target);
+    });
+    return () => {
+      observer.disconnect();
+      targets.forEach(target => target.classList.remove("Home-waiting", "Home-visible"));
+    };
+  }, [split, reducedMotion, variant, client.id]);
   const navigate = useNavigate();
   const [landingNoticeOpen, setLandingNoticeOpen] = useState(false);
   const landingNotice = client.features?.homeLandingNotice ? content.home.landingNotice : undefined;
@@ -206,18 +252,13 @@ export default function Home({
                   />
                 </Box>
 
-                <ConfiguredHomeQuoteSection content={content} onOpenQuote={openQuote} />
+                <ConfiguredHomeQuoteSection content={content} onOpenQuote={openQuote} library={previewLibrary} />
               </Box>
             </Box>
 
-            <Stack spacing={1.5} alignItems="center">
-              <Button onClick={handleApplyClick} variant="contained" size="large">
-                {content.home.hero.ctaLabel}
-              </Button>
-              <Typography variant="body2">{requirementText("home.hero.resume-prefix")}{" "}
-                <Link component={RouterLink} to={getPagePath("resume")}>{content.home.hero.secondaryCtaLabel}</Link>
-              </Typography>
-            </Stack>
+            <Box sx={{ alignSelf: "center", maxWidth: "100%" }}>
+              <HomeHeroActions content={content} onApply={handleApplyClick} resumePath={getPagePath("resume")} />
+            </Box>
           </Stack>
         ) : (
           <HomeHero
@@ -228,22 +269,26 @@ export default function Home({
             isSingleTemplate={isSingleTemplate}
             showImage={!initialFormPageId}
             previewClient={previewClient}
+            library={previewLibrary}
             activeAssociationId={activeAssociationId}
-            animationSx={FADE_IN_SECTION_SX(0)}
+            animationSx={split ? undefined : FADE_IN_SECTION_SX(0)}
+            onExplore={split && !isSingleTemplate && heroIndex < homeSections.length - 1 ? explore : undefined}
             onApply={handleApplyClick}
             onOpenQuote={openQuote}
           />
         )}
 
         {isSingleTemplate && !isPreview && (
-          <Box sx={{ ...FADE_IN_SECTION_SX(0.15), width: "100%", maxWidth: SINGLE_TEMPLATE_FORM_MAX_WIDTH, mx: "auto", alignSelf: "center" }}>
+          <Box sx={{ ...(!reducedMotion && FADE_IN_SECTION_SX(0.15)), width: "100%", maxWidth: SINGLE_TEMPLATE_FORM_MAX_WIDTH, mx: "auto", alignSelf: "center",
+            ...(split && { width: "calc(100% - 2 * clamp(1rem, 5.5cqi, 2.75rem))", mt: "clamp(1.25rem, 3svh, 2rem)" }) }}>
             <SinglePageApplication initialPageId={initialFormPageId} />
           </Box>
         )}
     </>,
-    HowApplyingWorksPanel: (<Box sx={FADE_IN_SECTION_SX(0.15)}>
+    HowApplyingWorksPanel: (<Box sx={split ? undefined : FADE_IN_SECTION_SX(0.15)}>
             <HowApplyingWorksPanel
               variant="page"
+              fullWidth={split}
               presentation={getApplyingWorksPresentation(client.features)}
               onOpenApplicationReview={() =>
                 setActiveDrawer("application-review")
@@ -251,7 +296,7 @@ export default function Home({
               onOpenQuickDecision={() => setActiveDrawer("quick-decision")}
             />
           </Box>),
-    HomeCoverageSection: (<HomeCoverageSection content={content} sx={FADE_IN_SECTION_SX(0.3)} />),
+    HomeCoverageSection: (<HomeCoverageSection content={content} sx={split ? { "& > :first-of-type": { textAlign: "center" } } : FADE_IN_SECTION_SX(0.3)} />),
     AssociationIntroduction: content.home.clientSection ? <AssociationIntroduction content={content} effectiveBranding={effectiveBranding} /> : null,
     UnderwriterCredentials: <UnderwriterCredentials content={content} />,
   };
@@ -261,30 +306,46 @@ export default function Home({
   };
 
   return (
-    <Box sx={{ width: "100%", flex: 1, position: "relative", isolation: "isolate" }}>
+    <Box className={split ? "Home-split" : undefined} sx={{ width: "100%", flex: 1, position: "relative", isolation: "isolate" }}>
       {showArtwork && <HeroClouds />}
       <Stack
-        spacing={isSingleTemplate ? 3 : { xs: 12, md: 10 }}
-        sx={{
-          position: "relative",
-          width: "100%",
-          maxWidth: isSingleTemplate
-            ? SINGLE_TEMPLATE_FORM_MAX_WIDTH
-            : PAGE_MAX_WIDTH,
-          mx: "auto",
-          px: { xs: 2, sm: 3, md: 4 },
-          pt: showArtwork ? "110px" : { xs: 1.5, md: 3 },
-          pb: { xs: 4, md: 6 },
+        ref={sections}
+        spacing={split ? 0 : isSingleTemplate ? 3 : { xs: 12, md: 10 }}
+        sx={split ? {
+          width: "100%", containerType: "inline-size", pb: 5, pt: showArtwork ? "110px" : 0,
+          "& .Home-waiting:not(.Home-visible):not(:focus-within)": { opacity: 0 },
+          "& .Home-visible": { animation: `${fadeInUp} .65s ease-out` },
+          "& > .Home-contained": {
+            width: "min(100% - clamp(2.25rem, 9cqi, 13.25rem), 71rem)",
+            mx: "auto", mt: "clamp(3.25rem, 7cqi, 6.875rem)",
+          },
+        } : {
+          position: "relative", width: "100%",
+          maxWidth: isSingleTemplate ? SINGLE_TEMPLATE_FORM_MAX_WIDTH : PAGE_MAX_WIDTH,
+          mx: "auto", px: { xs: 2, sm: 3, md: 4 },
+          pt: showArtwork ? "110px" : { xs: 1.5, md: 3 }, pb: { xs: 4, md: 6 },
         }}
       >
-        {isSingleTemplate && landingNotice && <Button variant="outlined" onClick={() => setLandingNoticeOpen(true)}>{requirementText("home.landing-notice.view", { title: landingNotice.title })}</Button>}
-        {homeSections.map(section => section.components!.length === 1
-          ? <Fragment key={section.id}>{renderSectionComponent(section.components![0])}</Fragment>
-          : <Stack key={section.id} spacing={2.5} sx={FADE_IN_SECTION_SX(0.45)}>
+        {isSingleTemplate && landingNotice && <Button variant="outlined" sx={split ? { alignSelf: "center", mt: 2 } : undefined} onClick={() => setLandingNoticeOpen(true)}>{requirementText("home.landing-notice.view", { title: landingNotice.title })}</Button>}
+        {homeSections.map((section, index) => {
+          const components = section.components!;
+          const body = components.length === 1 ? renderSectionComponent(components[0]) : (
+            <Stack spacing={2.5} sx={split ? undefined : FADE_IN_SECTION_SX(0.45)}>
               <Box sx={{ display: "grid", gridTemplateColumns: "1fr", gap: { xs: 3, md: 5 }, alignItems: "start" }}>
-                {section.components!.map(renderSectionComponent)}
+                {components.map(renderSectionComponent)}
               </Box>
-            </Stack>)}
+            </Stack>
+          );
+          if (!split || index === heroIndex) return <Fragment key={section.id}>{body}</Fragment>;
+          const steps = components.includes("HowApplyingWorksPanel");
+          const destination = index === heroIndex + 1;
+          return (
+            <Box key={section.id} ref={destination ? nextSection : undefined} tabIndex={destination ? -1 : undefined}
+              className={steps ? undefined : "Home-contained Home-reveal"}>
+              {body}
+            </Box>
+          );
+        })}
       </Stack>
 
       {landingNotice && <AppModal open={landingNoticeOpen} onClose={() => setLandingNoticeOpen(false)}

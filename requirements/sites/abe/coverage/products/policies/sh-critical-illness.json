@@ -1,0 +1,442 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.sh-critical-illness.reviewed-dependent-policy",
+      "key": "{{site}}.sh-critical-illness.reviewed-dependent-policy",
+      "sourceReference": "Main!I47; Main!J47",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.sh-critical-illness.reviewed-dependent-policy",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "applicantKey": "spouse",
+            "memberCapMultiplier": 1
+          }
+        ],
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.provisional-rate-outcome",
+      "key": "{{site}}.sh-critical-illness.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.sh-critical-illness.provisional-rate-outcome",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.selection-policy",
+      "key": "{{site}}.sh-critical-illness.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.sh-critical-illness.selection-policy",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.journey-policy",
+      "key": "{{site}}.sh-critical-illness.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.sh-critical-illness.journey-policy",
+      "value": {
+        "underwritingByApplicant": {},
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "FUW",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "optional",
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "{{site}}.sh-critical-illness.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "{{site}}.sh-critical-illness.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "{{site}}.sh-critical-illness.spouse.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "{{site}}.sh-critical-illness.spouse.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29904-0",
+                "rating": "G-29904-0",
+                "issue": "G-29904-0",
+                "xml": "G-29904-0",
+                "pdf": "G-29904-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "305",
+                "rating": "305",
+                "issue": "305",
+                "xml": "305",
+                "pdf": "305",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29904-0",
+                "rating": "G-29904-0",
+                "issue": "G-29904-0",
+                "xml": "G-29904-0",
+                "pdf": "G-29904-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "305",
+                "rating": "305",
+                "issue": "305",
+                "xml": "305",
+                "pdf": "305",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29904-0",
+                "rating": "G-29904-0",
+                "issue": "G-29904-0",
+                "xml": "G-29904-0",
+                "pdf": "G-29904-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "305",
+                "rating": "305",
+                "issue": "305",
+                "xml": "305",
+                "pdf": "305",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-29904-0",
+                "rating": "G-29904-0",
+                "issue": "G-29904-0",
+                "xml": "G-29904-0",
+                "pdf": "G-29904-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "305",
+                "rating": "305",
+                "issue": "305",
+                "xml": "305",
+                "pdf": "305",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+        ],
+        "healthPageByUnderwriting": {
+          "FUW": "health-tele"
+        }
+      }
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.journey-residency",
+      "key": "{{site}}.sh-critical-illness.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.sh-critical-illness.journey-residency",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CO",
+          "US-DE",
+          "US-DC",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IA",
+          "US-KS",
+          "US-LA",
+          "US-ME",
+          "US-MA",
+          "US-MI",
+          "US-MS",
+          "US-MO",
+          "US-NE",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OK",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-VA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": true,
+        "revisit": [
+          "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+          "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.rate-modifier-policy",
+      "key": "{{site}}.sh-critical-illness.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.sh-critical-illness.rate-modifier-policy",
+      "value": {
+        "version": 1,
+        "rules": [],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.rate-input-policy",
+      "key": "{{site}}.sh-critical-illness.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.sh-critical-illness.rate-input-policy",
+      "value": {
+        "version": 1,
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO47",
+            "Main!AP47",
+            "Main!AR47"
+          ],
+          "sourceText": "2 Risk Classes:\n- Smoker\n- NonSmoker\nYes to Smoking Question: Smoker Rate\nNo to Smoking Question: NonSmoker Rate\nRates Vary By:\n- Attained Age\n- Risk Class",
+          "classes": [
+            "Smoker",
+            "NonSmoker"
+          ],
+          "selection": "tobacco",
+          "byTobacco": {
+            "yes": "Smoker",
+            "no": "NonSmoker"
+          },
+          "provisional": false,
+          "revisit": "Full underwriting quote mapping; QD, age/amount exceptions and tobacco lookback must be reconciled separately."
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "required",
+          "jurisdiction": "provisional",
+          "gender": "provisional",
+          "tobacco": "required",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO47",
+          "Main!AP47",
+          "Main!AR47"
+        ],
+        "authority": "provisional"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.sh-critical-illness.rider-set",
+      "key": "ownership.{{site}}.sh-critical-illness.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.ownership.abe.sh-critical-illness.rider-set",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    }
+  ]
+}

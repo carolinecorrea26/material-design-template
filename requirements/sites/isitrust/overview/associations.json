@@ -1,0 +1,238 @@
+{
+  "siteAssociations": [
+    {
+      "id": "{{site}}--akron-bar-association",
+      "key": "{{site}}--akron-bar-association",
+      "siteKey": "{{site}}",
+      "associationKey": "akron-bar-association",
+      "enabled": true,
+      "position": 3,
+      "sourceReference": "prototype:siteAssociations/{{site}}--akron-bar-association"
+    },
+    {
+      "id": "{{site}}--alabama-state-bar",
+      "key": "{{site}}--alabama-state-bar",
+      "siteKey": "{{site}}",
+      "associationKey": "alabama-state-bar",
+      "enabled": true,
+      "position": 4,
+      "sourceReference": "prototype:siteAssociations/{{site}}--alabama-state-bar"
+    },
+    {
+      "id": "{{site}}--american-mountain-guides-association",
+      "key": "{{site}}--american-mountain-guides-association",
+      "siteKey": "{{site}}",
+      "associationKey": "american-mountain-guides-association",
+      "enabled": true,
+      "position": 5,
+      "sourceReference": "prototype:siteAssociations/{{site}}--american-mountain-guides-association"
+    },
+    {
+      "id": "{{site}}--american-osteopathic-association",
+      "key": "{{site}}--american-osteopathic-association",
+      "siteKey": "{{site}}",
+      "associationKey": "american-osteopathic-association",
+      "enabled": true,
+      "position": 6,
+      "sourceReference": "prototype:siteAssociations/{{site}}--american-osteopathic-association"
+    },
+    {
+      "id": "{{site}}--american-society-of-acupuncturists",
+      "key": "{{site}}--american-society-of-acupuncturists",
+      "siteKey": "{{site}}",
+      "associationKey": "american-society-of-acupuncturists",
+      "enabled": true,
+      "position": 7,
+      "sourceReference": "prototype:siteAssociations/{{site}}--american-society-of-acupuncturists"
+    },
+    {
+      "id": "{{site}}--atlanta-bar-association",
+      "key": "{{site}}--atlanta-bar-association",
+      "siteKey": "{{site}}",
+      "associationKey": "atlanta-bar-association",
+      "enabled": true,
+      "position": 8,
+      "sourceReference": "prototype:siteAssociations/{{site}}--atlanta-bar-association"
+    },
+    {
+      "id": "{{site}}--bar-association-of-metropolitan-st-louis",
+      "key": "{{site}}--bar-association-of-metropolitan-st-louis",
+      "siteKey": "{{site}}",
+      "associationKey": "bar-association-of-metropolitan-st-louis",
+      "enabled": true,
+      "position": 9,
+      "sourceReference": "prototype:siteAssociations/{{site}}--bar-association-of-metropolitan-st-louis"
+    },
+    {
+      "id": "{{site}}--dekalb-bar-association",
+      "key": "{{site}}--dekalb-bar-association",
+      "siteKey": "{{site}}",
+      "associationKey": "dekalb-bar-association",
+      "enabled": true,
+      "position": 10,
+      "sourceReference": "prototype:siteAssociations/{{site}}--dekalb-bar-association"
+    },
+    {
+      "id": "{{site}}--ga-trial-lawyers-association",
+      "key": "{{site}}--ga-trial-lawyers-association",
+      "siteKey": "{{site}}",
+      "associationKey": "ga-trial-lawyers-association",
+      "enabled": true,
+      "position": 11,
+      "sourceReference": "prototype:siteAssociations/{{site}}--ga-trial-lawyers-association"
+    },
+    {
+      "id": "{{site}}--indianapolis-bar-association",
+      "key": "{{site}}--indianapolis-bar-association",
+      "siteKey": "{{site}}",
+      "associationKey": "indianapolis-bar-association",
+      "enabled": true,
+      "position": 12,
+      "sourceReference": "prototype:siteAssociations/{{site}}--indianapolis-bar-association"
+    },
+    {
+      "id": "{{site}}--kansas-bar-association",
+      "key": "{{site}}--kansas-bar-association",
+      "siteKey": "{{site}}",
+      "associationKey": "kansas-bar-association",
+      "enabled": true,
+      "position": 13,
+      "sourceReference": "prototype:siteAssociations/{{site}}--kansas-bar-association"
+    },
+    {
+      "id": "{{site}}--los-angeles-county-bar-association",
+      "key": "{{site}}--los-angeles-county-bar-association",
+      "siteKey": "{{site}}",
+      "associationKey": "los-angeles-county-bar-association",
+      "enabled": true,
+      "position": 14,
+      "sourceReference": "prototype:siteAssociations/{{site}}--los-angeles-county-bar-association"
+    },
+    {
+      "id": "{{site}}--louisiana-dental-association",
+      "key": "{{site}}--louisiana-dental-association",
+      "siteKey": "{{site}}",
+      "associationKey": "louisiana-dental-association",
+      "enabled": true,
+      "position": 15,
+      "sourceReference": "prototype:siteAssociations/{{site}}--louisiana-dental-association"
+    },
+    {
+      "id": "{{site}}--ma-nurses-association",
+      "key": "{{site}}--ma-nurses-association",
+      "siteKey": "{{site}}",
+      "associationKey": "ma-nurses-association",
+      "enabled": true,
+      "position": 16,
+      "sourceReference": "prototype:siteAssociations/{{site}}--ma-nurses-association"
+    },
+    {
+      "id": "{{site}}--ms-association-for-justice",
+      "key": "{{site}}--ms-association-for-justice",
+      "siteKey": "{{site}}",
+      "associationKey": "ms-association-for-justice",
+      "enabled": true,
+      "position": 17,
+      "sourceReference": "prototype:siteAssociations/{{site}}--ms-association-for-justice"
+    },
+    {
+      "id": "{{site}}--ms-dental-association",
+      "key": "{{site}}--ms-dental-association",
+      "siteKey": "{{site}}",
+      "associationKey": "ms-dental-association",
+      "enabled": true,
+      "position": 18,
+      "sourceReference": "prototype:siteAssociations/{{site}}--ms-dental-association"
+    },
+    {
+      "id": "{{site}}--ms-society-of-cpas",
+      "key": "{{site}}--ms-society-of-cpas",
+      "siteKey": "{{site}}",
+      "associationKey": "ms-society-of-cpas",
+      "enabled": true,
+      "position": 19,
+      "sourceReference": "prototype:siteAssociations/{{site}}--ms-society-of-cpas"
+    },
+    {
+      "id": "{{site}}--maricopa-county-bar-association",
+      "key": "{{site}}--maricopa-county-bar-association",
+      "siteKey": "{{site}}",
+      "associationKey": "maricopa-county-bar-association",
+      "enabled": true,
+      "position": 20,
+      "sourceReference": "prototype:siteAssociations/{{site}}--maricopa-county-bar-association"
+    },
+    {
+      "id": "{{site}}--missouri-society-of-cpas",
+      "key": "{{site}}--missouri-society-of-cpas",
+      "siteKey": "{{site}}",
+      "associationKey": "missouri-society-of-cpas",
+      "enabled": true,
+      "position": 21,
+      "sourceReference": "prototype:siteAssociations/{{site}}--missouri-society-of-cpas"
+    },
+    {
+      "id": "{{site}}--national-press-club",
+      "key": "{{site}}--national-press-club",
+      "siteKey": "{{site}}",
+      "associationKey": "national-press-club",
+      "enabled": true,
+      "position": 22,
+      "sourceReference": "prototype:siteAssociations/{{site}}--national-press-club"
+    },
+    {
+      "id": "{{site}}--new-haven-county-bar-association",
+      "key": "{{site}}--new-haven-county-bar-association",
+      "siteKey": "{{site}}",
+      "associationKey": "new-haven-county-bar-association",
+      "enabled": true,
+      "position": 23,
+      "sourceReference": "prototype:siteAssociations/{{site}}--new-haven-county-bar-association"
+    },
+    {
+      "id": "{{site}}--orange-county-bar-association-of-ca",
+      "key": "{{site}}--orange-county-bar-association-of-ca",
+      "siteKey": "{{site}}",
+      "associationKey": "orange-county-bar-association-of-ca",
+      "enabled": true,
+      "position": 24,
+      "sourceReference": "prototype:siteAssociations/{{site}}--orange-county-bar-association-of-ca"
+    },
+    {
+      "id": "{{site}}--student-osteopathic-medical-association",
+      "key": "{{site}}--student-osteopathic-medical-association",
+      "siteKey": "{{site}}",
+      "associationKey": "student-osteopathic-medical-association",
+      "enabled": true,
+      "position": 25,
+      "sourceReference": "prototype:siteAssociations/{{site}}--student-osteopathic-medical-association"
+    },
+    {
+      "id": "{{site}}--us-equestrian-federation",
+      "key": "{{site}}--us-equestrian-federation",
+      "siteKey": "{{site}}",
+      "associationKey": "us-equestrian-federation",
+      "enabled": true,
+      "position": 26,
+      "sourceReference": "prototype:siteAssociations/{{site}}--us-equestrian-federation"
+    },
+    {
+      "id": "{{site}}--usa-fencing",
+      "key": "{{site}}--usa-fencing",
+      "siteKey": "{{site}}",
+      "associationKey": "usa-fencing",
+      "enabled": true,
+      "position": 27,
+      "sourceReference": "prototype:siteAssociations/{{site}}--usa-fencing"
+    },
+    {
+      "id": "{{site}}--association-of-texas-professional-educators",
+      "key": "{{site}}--association-of-texas-professional-educators",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "siteKey": "{{site}}",
+      "associationKey": "association-of-texas-professional-educators",
+      "enabled": true,
+      "position": 28
+    }
+  ]
+}

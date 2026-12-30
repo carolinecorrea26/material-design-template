@@ -1,0 +1,187 @@
+{
+  "placements": [
+    {
+      "position": 0,
+      "id": "home-startup-messages",
+      "location": "Initial application loading",
+      "component": "LoadingSpinner",
+      "when": "Shown in order while Home loads in Multi-page, Single-page and Express. The second message uses the effective Site’s branding acronym.",
+      "keys": [
+        "home.startup-messages"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 1,
+      "id": "cir-minimum-base",
+      "location": "Chronic Illness Rider selection",
+      "renderer": "src/domain/prototypeProductProjection.ts",
+      "when": "When the rider requires a specific minimum Life coverage amount for the applicant. Uses the Site’s effective rider selection policy.",
+      "keys": [
+        "coverage.note.cir-minimum-base"
+      ],
+      "pages": [
+        "home",
+        "coverage"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 2,
+      "id": "coverage-options-group-names",
+      "location": "About Coverage on Home and in the drawer",
+      "component": "CoverageOptionsPanel",
+      "when": "When category labels or product names are displayed",
+      "keys": [
+        "coverage.category.section-title"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 3,
+      "id": "coverage-options-applicant-labels",
+      "location": "About Coverage on Home and in the drawer",
+      "component": "CoverageOptionsPanel",
+      "when": "When a product displays coverage amounts by applicant",
+      "keys": [
+        "people.self",
+        "home.coverage-options.applicant-labels.spouse",
+        "home.coverage-options.applicant-labels.child"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 4,
+      "id": "home-quote-card",
+      "location": "Home › Quote eligibility form",
+      "component": "HomeHero",
+      "when": "When the effective Site shows the quote form on the default or Quote-first Home layout",
+      "templates": [
+        "multi",
+        "express"
+      ],
+      "keys": [
+        "home.quote-section.title",
+        "home.quote-section.description",
+        "home.quote-section.action"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 5,
+      "id": "home-quote-first",
+      "location": "Home › Quote-first introduction",
+      "renderer": "src/pages/Home.tsx",
+      "when": "When the effective Site uses the Quote-first Home layout",
+      "templates": [
+        "multi",
+        "express"
+      ],
+      "keys": [
+        "home.quote-first.title",
+        "home.quote-first.description"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 6,
+      "id": "home-quote",
+      "location": "Home › Quote drawer",
+      "component": "QuoteCalculator",
+      "when": "When the effective Site enables Quote from Home",
+      "templates": [
+        "multi",
+        "express"
+      ],
+      "keys": [
+        "home.quote.how-much-does-it-cost",
+        "home.quote.please-correct-the-quote-answers-before-applying",
+        "home.quote.please-complete-the-coverage-eligibility-information-before-applying",
+        "home.quote.see-my-quote",
+        "home.quote.your-estimated-cost-will-appear-here",
+        "home.quote.select-a-coverage-category-to-see-your-estimated-cost",
+        "home.quote.loading-your-coverage-options",
+        "home.quote.we-re-sorry-but-products-in-this-category-require-working-at-least",
+        "home.quote.hours-per-week",
+        "home.quote.based-on-your-answers-you-are-not-eligible-for-coverage-in-this-category-at-this",
+        "home.quote.rider-benefit-amount",
+        "home.quote.quoted-cost-is-the-best-rate-available-final-cost-may-vary-based-on-gender-healt",
+        "home.quote.apply-for-coverage",
+        "home.quote.invalid-field",
+        "home.quote.selection-label"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 7,
+      "id": "home-eligibility-feedback",
+      "location": "Home eligibility card and standalone Quote example",
+      "component": "EligibilityFields",
+      "when": "When the postal code determines the State or the applicant is outside the allowed age or State range",
+      "templates": [
+        "multi",
+        "express"
+      ],
+      "keys": [
+        "validation.page.ineligible",
+        "eligibility.inferred-state"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 65,
+      "id": "home-hero-underwriter",
+      "location": "Home › Hero underwriting statement",
+      "component": "UnderwriterCredentials",
+      "when": "In the Welcome Back introduction and on direct links to Single-page application sections.",
+      "keys": [
+        "home.hero.underwritten-by",
+        "insurer.logo",
+        "insurer.name"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 66,
+      "id": "home-split-actions",
+      "location": "Home › Photographic hero",
+      "component": "HomeHero",
+      "when": "Centered below the quote or image hero on desktop when another section follows.",
+      "templates": [
+        "multi",
+        "express"
+      ],
+      "keys": [
+        "home.hero.explore"
+      ],
+      "pages": [
+        "home"
+      ],
+      "channel": "Site"
+    }
+  ]
+}

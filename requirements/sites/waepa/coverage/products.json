@@ -1,0 +1,13 @@
+{
+  "products": {
+    "li-group-term": {
+      "description": "Coverage designed to provide protection for both you and your family.",
+      "name": "Group Term Life Insurance"
+    },
+    "di-short-term": {
+      "description": "This coverage can help safeguard against the potentially devastating consequences an illness or injury could have on your life.",
+      "name": "Group Short-Term Disability Income Insurance",
+      "groupPolicySitus": "VA"
+    }
+  }
+}

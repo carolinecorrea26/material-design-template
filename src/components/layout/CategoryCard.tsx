@@ -4,7 +4,7 @@ import { Box, Stack } from "@mui/material";
 import CategoryHeader from "./CategoryHeader";
 import { HeadingScope } from "./SectionHeading";
 import { CATEGORY_SECTION_SX } from "../../config/constants";
-import presentation from "../../../requirements/global/presentation-tokens.json";
+import presentation from "../../../requirements/global/configurations/presentation-tokens.json";
 
 type CategoryCardProps = {
   label: string;

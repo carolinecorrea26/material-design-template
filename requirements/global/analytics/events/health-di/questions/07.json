@@ -1,0 +1,136 @@
+{
+  "analyticsTags": [
+    {
+      "position": 379,
+      "id": "portal.v1/health-di/field/health-di-q7",
+      "pageId": "health-di",
+      "elementKey": "health-di-q7",
+      "label": "Within the past 5 years, have you been declined for issue, reinstatement or renewal of any type of long-term care insurance?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Within the past 5 years, have you been declined for issue, reinstatement or renewal of any type of long-term care insurance?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 380,
+      "id": "portal.v1/health-di/field/health-di-q7-details%5B%5D.details",
+      "pageId": "health-di",
+      "elementKey": "health-di-q7-details[].details",
+      "label": "Details",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Details; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-di-q7 = yes; repeated detail records; health-di-q7 = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 381,
+      "id": "portal.v1/health-di/field/health-di-q7-spouse",
+      "pageId": "health-di",
+      "elementKey": "health-di-q7-spouse",
+      "label": "Within the past 5 years, have you been declined for issue, reinstatement or renewal of any type of long-term care insurance?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Within the past 5 years, have you been declined for issue, reinstatement or renewal of any type of long-term care insurance?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Applicant participating in this health page; Applicant participating in this health page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 382,
+      "id": "portal.v1/health-di/field/health-di-q7-spouse-details%5B%5D.details",
+      "pageId": "health-di",
+      "elementKey": "health-di-q7-spouse-details[].details",
+      "label": "Details",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Details; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "health-di-q7-spouse = yes; repeated detail records; health-di-q7-spouse = yes; repeated detail records",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

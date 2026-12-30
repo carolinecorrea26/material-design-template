@@ -13,7 +13,7 @@
     "R7"
   ],
   "pendingFindings": [],
-  "catalogSha256": "daba2b0021c595cba2c41344076920370967750d0362b61586d01bb05af2dbff",
+  "catalogSha256": "a63f62adf68191182bfe6787009eb993932cbf3517b047337ffd73cbffef3d4c",
   "pageIds": [
     "advisor-login",
     "advisor-send-confirmation",
@@ -47,9 +47,9 @@
   "summary": {
     "pages": 28,
     "canonicalComponents": 110,
-    "localUiModules": 168,
-    "multiplePlacementRecords": 74,
-    "multipleDirectConsumerFiles": 50,
+    "localUiModules": 169,
+    "multiplePlacementRecords": 76,
+    "multipleDirectConsumerFiles": 52,
     "uncoveredCanonicalSources": 0
   },
   "declarationsWithoutCanonicalRecords": [],
@@ -277,9 +277,10 @@
       "name": "HomeHero",
       "role": "page-section",
       "source": "src/components/home/HomeHero.tsx",
-      "placements": 1,
+      "placements": 2,
       "directConsumerFiles": [
-        "src/app/sections/ConfiguredHomeHero.tsx"
+        "src/app/sections/ConfiguredHomeHero.tsx",
+        "src/pages/Home.tsx"
       ]
     },
     {
@@ -307,8 +308,9 @@
       "name": "UnderwriterCredentials",
       "role": "page-section",
       "source": "src/components/home/UnderwriterCredentials.tsx",
-      "placements": 1,
+      "placements": 2,
       "directConsumerFiles": [
+        "src/components/home/HomeHero.tsx",
         "src/pages/Home.tsx"
       ]
     },
@@ -1345,7 +1347,7 @@
       "name": "Link",
       "role": "shared-piece",
       "source": "@mui/material/Link",
-      "placements": 321,
+      "placements": 319,
       "directConsumerFiles": [
         "src/components/content/InlineContentLinks.tsx",
         "src/components/content/QuickDecisionExplainer.tsx",
@@ -1355,7 +1357,6 @@
         "src/components/feedback/ApplicationRecoveryActions.tsx",
         "src/components/feedback/ExpiringCodeAlert.tsx",
         "src/components/forms/FieldRenderer.tsx",
-        "src/components/home/HomeHero.tsx",
         "src/components/layout/AppFooter.tsx",
         "src/components/layout/AssistantCoverageTopics.tsx",
         "src/components/layout/AssistantSiteHelp.tsx",
@@ -1365,7 +1366,6 @@
         "src/components/layout/SiteSupport.tsx",
         "src/components/membership/MembershipStatus.tsx",
         "src/components/review/ReviewSections.tsx",
-        "src/pages/Home.tsx",
         "src/pages/Resume.tsx"
       ]
     },
@@ -1529,8 +1529,8 @@
     },
     {
       "file": "src/app/sections/ConfiguredHomeHero.tsx",
-      "sha256": "38b7968473dedd4e8f64f991239f3cd6af3fd621d19d269c764e439a836b6bcc",
-      "lines": 13,
+      "sha256": "c5264bdf04ef4840138d656bf27d85809c4116d326d606a5d4272e443f72b1ab",
+      "lines": 16,
       "jsx": [
         "HomeHero",
         "HomeQuoteSection"
@@ -1555,8 +1555,8 @@
     },
     {
       "file": "src/app/workflows/QuoteCalculator.tsx",
-      "sha256": "c3bf1c367c6b1eb7b888aa0d8e74f367e64ab96eb4e7f2248d42df73ce56a219",
-      "lines": 690,
+      "sha256": "ab7d15d4f33b39741f9834a4bab348cd50fe2a771258c1831bca4aab5bb0dc2c",
+      "lines": 686,
       "jsx": [
         "Stack",
         "Alert",
@@ -1694,7 +1694,7 @@
     },
     {
       "file": "src/components/content/LegalReviewSection.tsx",
-      "sha256": "d34a1854dec488b0b854f5ec1131a41425f241c9a329ab3bd037623a9f118ddf",
+      "sha256": "dab96c6ad39ef7df6f26455cce71c27ef033c5b80aee8be643c54b1763463476",
       "lines": 21,
       "jsx": [
         "Box",
@@ -1736,7 +1736,7 @@
     },
     {
       "file": "src/components/content/QuickDecisionInfoBox.tsx",
-      "sha256": "58682d831b71c53dfdca9e927b85ce307bf7afd117a27982c049d4e54d204440",
+      "sha256": "3f02ae0cc7278a0f080c526df009dcb2e0706372c27cc930bc615d3efc5ac8f0",
       "lines": 86,
       "jsx": [
         "Box",
@@ -1846,7 +1846,7 @@
     },
     {
       "file": "src/components/coverage/CoverageQuestions.tsx",
-      "sha256": "01850fb68fd75c5027fdc2fe2f575ca8320179a94cf17128f18771ebf7961803",
+      "sha256": "d334afcf09392634dc465aac71ca332e96f38d504ca0fdf60c8e57bce8d3a332",
       "lines": 143,
       "jsx": [
         "Stack",
@@ -1911,7 +1911,7 @@
     },
     {
       "file": "src/components/coverage/ProductCatalog.tsx",
-      "sha256": "5bf40a73b0f054bb3517125e2cdd80222564ec461f40798978ceadc0bab5fedc",
+      "sha256": "84b60615bf933354093cbb7ffb167dc3f155923d7d9e9a61d6f2630fbe877a08",
       "lines": 774,
       "jsx": [
         "LoadingSpinner",
@@ -2100,7 +2100,7 @@
     },
     {
       "file": "src/components/feedback/LoadingSpinner.tsx",
-      "sha256": "46577ebf2244a52aebbc03d44e7ce5699034117e5a518fda9de99bb700b18a65",
+      "sha256": "c952f23b254a6fb67685425f53c7671d809b5e1b0b2804cd540e47e8bfb247c5",
       "lines": 67,
       "jsx": [
         "Stack",
@@ -2192,7 +2192,7 @@
     },
     {
       "file": "src/components/forms/ConditionalGroup.tsx",
-      "sha256": "e393c19ddad4fa20cc851372cc9bb4d22b67f530a23e80f1bf175d7f5c7aefc6",
+      "sha256": "8ece536b4a32bee45fbc8e398a037474f0585bfd6177d7a2759536dab1a85c82",
       "lines": 34,
       "jsx": [
         "Box"
@@ -2234,8 +2234,8 @@
     },
     {
       "file": "src/components/forms/EligibilityFields.tsx",
-      "sha256": "d2f3cf3337b3f5f843926d6ff2df7cea0bda34bfc2d7abccf53b149caff7cf23",
-      "lines": 142,
+      "sha256": "79b33d9654e960bc413029b0f28216db72444243c39d70a2caf8c77b48023309",
+      "lines": 143,
       "jsx": [
         "FieldGrid",
         "Box",
@@ -2247,8 +2247,8 @@
     },
     {
       "file": "src/components/forms/FieldRenderer.tsx",
-      "sha256": "98194ac6fec75a125119a132bd54c34e2e2bd812927b327e66e296680fd56cb0",
-      "lines": 1023,
+      "sha256": "1224a42fe16839badb83c3e7ba987af90462c1e97c96e0774dc91c6c1261db43",
+      "lines": 1024,
       "jsx": [
         "Link",
         "Controller",
@@ -2307,7 +2307,7 @@
     },
     {
       "file": "src/components/forms/HealthQuestionList.tsx",
-      "sha256": "c5ab9a1f4594519972cc06bca9a7718bfb9b998e813ba5e8d1511b65c50bfcc5",
+      "sha256": "8d3ab8d0d809e9c98a355a751a0ff2898dba947ffa0759e8ce8c7b3bea9dd04d",
       "lines": 43,
       "jsx": [
         "Stack",
@@ -2437,8 +2437,8 @@
     },
     {
       "file": "src/components/home/AssociationIntroduction.tsx",
-      "sha256": "1e0c2459a130b305d09a3079b9e47c9b375e6645ed296138123aa2c51b49e5ee",
-      "lines": 40,
+      "sha256": "6628a0e2bc6875878c7a09e69819b8287286bd5883f66f29e6c6ae6414295532",
+      "lines": 41,
       "jsx": [
         "Stack",
         "Box",
@@ -2468,8 +2468,8 @@
     },
     {
       "file": "src/components/home/HomeCoverageSection.tsx",
-      "sha256": "196df175f5aa6bd14c9bae68cb0ac367b7ccd7ccf5ab5eb1ee7dca3a99bcd069",
-      "lines": 24,
+      "sha256": "46ef3784911417103a3108e3a83c8dff7f90d5c56542a715ef2a0228a5e90294",
+      "lines": 25,
       "jsx": [
         "Stack",
         "Typography",
@@ -2478,34 +2478,38 @@
     },
     {
       "file": "src/components/home/HomeHero.tsx",
-      "sha256": "ca0f8a5ad33154c33c0c6bf48a04ea62cef0941333b8d82c8339ace8c0de786a",
-      "lines": 235,
+      "sha256": "ac2a66c74c315bd70b6f742ffc8c8bec8022b6268c43055bed04a284cefa0afb",
+      "lines": 316,
       "jsx": [
         "Box",
         "Stack",
         "Typography",
+        "span",
         "EligibilityFields",
         "Button",
         "CircularProgress",
+        "ArrowForwardRoundedIcon",
         "HomeTagline",
         "InlineContentLinks",
-        "Link",
-        "HomeQuoteSection"
+        "HomeHeroActions",
+        "UnderwriterCredentials",
+        "HomeQuoteSection",
+        "ExpandMoreRoundedIcon"
       ]
     },
     {
       "file": "src/components/home/HomeTagline.tsx",
-      "sha256": "a51a6fbbc0a9a78ec2b716e5f61d3fd66e0c3be82c2b9458f32ca6bba1d7bddf",
-      "lines": 29,
+      "sha256": "43c744aee9f348798ac5df73ac2a08162827782805a93aafe9133a9ba8ed7282",
+      "lines": 28,
       "jsx": [
         "Chip",
-        "VerifiedUserRoundedIcon"
+        "VerifiedUserOutlinedIcon"
       ]
     },
     {
       "file": "src/components/home/HowApplyingWorksPanel.tsx",
-      "sha256": "33f8e062d6017915fb534e224f494b06beb1d3ed23f59102ffb88bf5f7a36299",
-      "lines": 218,
+      "sha256": "b78a8c664334ef5b671dfc5d7cb2d744117a69527b9f6d23803812e1cc7cdeaa",
+      "lines": 245,
       "jsx": [
         "ApplicationReviewDrawerContent",
         "QuickDecisionDrawerContent",
@@ -2520,8 +2524,8 @@
     },
     {
       "file": "src/components/home/UnderwriterCredentials.tsx",
-      "sha256": "1195de2d83468de355a2ebb4142859fb9003bdfd93dabdb91f4e277d87cc25e8",
-      "lines": 72,
+      "sha256": "0ef271f6f47619d4be487dc702102c04ef0b351857f2b29a5bc4d713492818de",
+      "lines": 82,
       "jsx": [
         "Stack",
         "Box",
@@ -2531,8 +2535,8 @@
     },
     {
       "file": "src/components/layout/AppBody.tsx",
-      "sha256": "efb65416da5f773858a25bfd2f4064bf824fd1917e99c79f2b3722b47b10b03d",
-      "lines": 46,
+      "sha256": "a32b9beb043a090e8634cc817cace6c43fed25a932700706b9961d6986a1b4a8",
+      "lines": 47,
       "jsx": [
         "Box"
       ]
@@ -2557,35 +2561,33 @@
     },
     {
       "file": "src/components/layout/AppFooter.tsx",
-      "sha256": "d13bc8c020810d219177c095ce4a6abf417c7c2cbef4662c12775255e9bdfea5",
-      "lines": 313,
+      "sha256": "e9126e9c1dd481884a6d81989e9a96c175c7ea39766f7ff439cd4652df00fc38",
+      "lines": 117,
       "jsx": [
         "Box",
         "Stack",
-        "Typography",
-        "br",
-        "LanguageRoundedIcon",
         "Link",
-        "EmailRoundedIcon",
-        "PhoneRoundedIcon",
-        "AccessTimeRoundedIcon",
         "span",
-        "sup",
+        "Fragment",
+        "wbr",
         "AppModal",
         "PrintAction",
-        "LegalDocList"
+        "LegalDocList",
+        "Typography",
+        "strong",
+        "sup"
       ]
     },
     {
       "file": "src/components/layout/AppHeader.tsx",
-      "sha256": "a90936f8b323799e538d15838577ca9f9e7ff09b03c6035a52668005c3dd8653",
-      "lines": 244,
+      "sha256": "db81809aa2c3fadecac470f6a05d69853e18b7c1cb025627059e23432f95f215",
+      "lines": 215,
       "jsx": [
         "ClientHelpBanner",
         "AppBar",
         "Toolbar",
         "Box",
-        "Typography",
+        "HeaderBrand",
         "Stack",
         "IconButton",
         "Badge",
@@ -2658,7 +2660,7 @@
     },
     {
       "file": "src/components/layout/ApplicantSectionDivider.tsx",
-      "sha256": "5ba9179872f66432bf087af91fb3123ebdf96edea5ec1fef2b168b31b35ddbdf",
+      "sha256": "580d0953698e765fdae466d70d333e32d6cc068dc442ae8b2deee316e6c6a9c6",
       "lines": 117,
       "jsx": [
         "Box",
@@ -2722,7 +2724,7 @@
     },
     {
       "file": "src/components/layout/CategoryCard.tsx",
-      "sha256": "fea8e2830e9c005d4a34b377c2111a047fa07e67217f1e711606ba634062405b",
+      "sha256": "3fa935d24bfdd30023c53bb52073433869c78e3891cea9ad44411f4d1596bb02",
       "lines": 33,
       "jsx": [
         "Box",
@@ -2791,7 +2793,7 @@
     },
     {
       "file": "src/components/layout/FieldGrid.tsx",
-      "sha256": "25649cd56fd2f7c81bbc44b55d23ca7e94c74d0c5b77e147556329b91a8bb53a",
+      "sha256": "d441dca57abd689fee95b48973e01987058f734bf798d75ee2a5df2bacd1f621",
       "lines": 51,
       "jsx": [
         "Box"
@@ -2802,6 +2804,15 @@
       "sha256": "9a3aa56bf801d2fa99ededfdc9206e82d8335a0cfcfe2e1decf5e17be74262c8",
       "lines": 10,
       "jsx": []
+    },
+    {
+      "file": "src/components/layout/HeaderBrand.tsx",
+      "sha256": "ce1a834282bfc62264e8107c37927d4a87921018a75b3624dae4fbe6759ecc5c",
+      "lines": 20,
+      "jsx": [
+        "Box",
+        "Typography"
+      ]
     },
     {
       "file": "src/components/layout/InactivityHelpChat.tsx",
@@ -2848,7 +2859,7 @@
     },
     {
       "file": "src/components/layout/PageHeader.tsx",
-      "sha256": "9dcd95218d5c052fdde986dbea277a7a02b7a2d4c1c7b73f30db96137c73ac32",
+      "sha256": "65905dcaf9e07c87f4d255a5eb5dedd09ed1b72c0af890cc95a46a026e2bf41b",
       "lines": 40,
       "jsx": [
         "Box",
@@ -2869,7 +2880,7 @@
     },
     {
       "file": "src/components/layout/PageTitle.tsx",
-      "sha256": "668d09bc0b31031fc32662633fa90bdbbb567518cc02a56ec996301355847bb7",
+      "sha256": "5b9f24d90ddfeb0f98b0e98b36318c4e912ebb383071a13787b6ca32db508c7b",
       "lines": 51,
       "jsx": [
         "IconButton",
@@ -2882,7 +2893,7 @@
     },
     {
       "file": "src/components/layout/ProductCard.tsx",
-      "sha256": "3678cefd9d6ad4ec6c887bccc6ed1510c049d802e0b07f887a3e05e0465fdcfb",
+      "sha256": "056bb91a6090ff1d5c4bc260c36139bcbf4379882ea893dee77930a4a5fb38fa",
       "lines": 54,
       "jsx": [
         "ProductSurface",
@@ -2897,7 +2908,7 @@
     },
     {
       "file": "src/components/layout/SectionDivider.tsx",
-      "sha256": "46d7e193863a87d38f00be0be1581cb32f4121555e33722a1a096e336e5d7cae",
+      "sha256": "fc14890f3e583be93ad88bf5803abf4fd772a5be2169fdcdc0ee7dc8371242b5",
       "lines": 136,
       "jsx": [
         "SectionHeading",
@@ -2951,7 +2962,7 @@
     },
     {
       "file": "src/components/layout/SiteSupport.tsx",
-      "sha256": "9224e888ab4bfb4467755ef927381b5a0951954ee51e461b7eab8c063a20da44",
+      "sha256": "9bdd59f2671584361671dcbd9c538d4398b964150790d56b04343792587ffa47",
       "lines": 62,
       "jsx": [
         "Link",
@@ -3134,7 +3145,7 @@
     },
     {
       "file": "src/components/receipt/ReceiptDecisions.tsx",
-      "sha256": "4008ac851951507a01b0616b04c366211692dbb16aef7e38d3407c5cc8132b55",
+      "sha256": "d5576c707689b3a0483e3f33e4f7b0faaf513efe2a4103c609c813cd9c276e24",
       "lines": 19,
       "jsx": [
         "Stack",
@@ -3146,7 +3157,7 @@
     },
     {
       "file": "src/components/review/ReviewSections.tsx",
-      "sha256": "0226606470344833a6d3653b5518a33913bcc2c1049111ff9930b29e78fd8f9b",
+      "sha256": "f98a102658e67aee5ee0b6cdccd6dc0467a8126bfb487e9e12aa98d06e9596dd",
       "lines": 153,
       "jsx": [
         "Link",
@@ -3377,8 +3388,8 @@
     },
     {
       "file": "src/pages/Home.tsx",
-      "sha256": "b30db8eb8647a4c23413684567c015fc802fe48d030ee5513433ee6eff949758",
-      "lines": 316,
+      "sha256": "dd575f755ffdffc7e84f24a2035cc6feb34184a0c78995d94369359309bec9e1",
+      "lines": 377,
       "jsx": [
         "QuickDecisionMark",
         "Stack",
@@ -3386,8 +3397,7 @@
         "Typography",
         "Box",
         "ConfiguredHomeQuoteSection",
-        "Button",
-        "Link",
+        "HomeHeroActions",
         "HomeHero",
         "SinglePageApplication",
         "HowApplyingWorksPanel",
@@ -3396,6 +3406,7 @@
         "UnderwriterCredentials",
         "Fragment",
         "HeroClouds",
+        "Button",
         "AppModal",
         "AppDrawer",
         "ApplicationReviewDrawerContent",

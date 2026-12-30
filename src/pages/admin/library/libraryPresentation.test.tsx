@@ -1,28 +1,28 @@
-import CommunicationsLibrary from './CommunicationsLibrary';
+import CommunicationsLibrary from './emails/CommunicationsLibrary';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it, vi } from 'vitest';
 import { projectLibraryCatalog } from '../../../services/libraryCatalogService';
-import ContentLibrary from './ContentLibrary';
+import ContentLibrary from './content/ContentLibrary';
 import BrowseTable from '../../../components/docs/BrowseTable';
-import ConfigurationsLibrary from './ConfigurationsLibrary';
-import BusinessRulesLibrary from './BusinessRulesLibrary';
-import CoverageLibrary from './CoverageLibrary';
-import SiteInformationLibrary from './SiteInformationLibrary';
-import FormulasLibrary from './FormulasLibrary';
-import RequirementChangesLibrary from './RequirementChangesLibrary';
-import UrlParametersLibrary from './UrlParametersLibrary';
-import ValidationLibrary from './ValidationLibrary';
-import StoredFlowsLibrary from './StoredFlowsLibrary';
-import { configurationRows } from './configurationRows';
-import { libraryRequirementRows } from './libraryRequirementRows';
-import { libraryImplementation } from './libraryRecordColumns';
+import ConfigurationsLibrary from './configurations/ConfigurationsLibrary';
+import BusinessRulesLibrary from './rules/BusinessRulesLibrary';
+import CoverageLibrary from './coverage/CoverageLibrary';
+import SiteInformationLibrary from './overview/SiteInformationLibrary';
+import FormulasLibrary from './rules/FormulasLibrary';
+import RequirementChangesLibrary from './changes/RequirementChangesLibrary';
+import UrlParametersLibrary from './configurations/UrlParametersLibrary';
+import ValidationLibrary from './validation/ValidationLibrary';
+import StoredFlowsLibrary from './flows/StoredFlowsLibrary';
+import { configurationRows } from './configurations/configurationRows';
+import { libraryRequirementRows } from './rules/libraryRequirementRows';
+import { libraryImplementation } from './shared/libraryRecordColumns';
 import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
 
 const catalog = projectLibraryCatalog(readSharedCatalogFile());
-vi.mock('./LibraryCatalogContext', () => ({ useLibraryCatalog: () => catalog }));
+vi.mock('./shared/LibraryCatalogContext', () => ({ useLibraryCatalog: () => catalog }));
 
 it('keeps workbook citations out of all functional row text, including collapsed rows', () => {
   for (const scope of ['all', 'aafpins', 'asce']) {
@@ -69,8 +69,9 @@ it.each(['all', 'asce'])('opens canonical email records from a flow reference (%
     await act(async () => root.render(<MemoryRouter initialEntries={[`/?site=${siteKey}&flow=emails&q=resume-magic-link`]}><StoredFlowsLibrary siteKey={siteKey} /></MemoryRouter>));
     expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
     expect(container.textContent).toContain('Application resume request');
-    expect(container.textContent).toContain('advisor’s own email and phone');
-    expect(container.textContent).not.toContain('Application autosaved');
+    expect(container.textContent).toContain('Advisor Continue follows the advisor identity rule.');
+    expect(container.textContent).toContain('Use the same public confirmation for eligible, missing, expired, locked and ineligible applications.');
+    expect(container.textContent).not.toContain('Application saved');
     expect(container.querySelector('a[href*="/tutorials/"]')).toBeNull();
   } finally { await act(async () => root.unmount()); container.remove(); vi.unstubAllGlobals(); }
 });

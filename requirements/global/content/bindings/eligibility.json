@@ -1,0 +1,24 @@
+{
+  "bindings": [
+    {
+      "position": 4,
+      "key": "eligibility.title",
+      "target": "pages.eligibility.title"
+    },
+    {
+      "position": 5,
+      "key": "eligibility.subhead",
+      "target": "pages.eligibility.subhead"
+    },
+    {
+      "position": 6,
+      "key": "eligibility.breadcrumb",
+      "target": "pages.eligibility.navTitle"
+    },
+    {
+      "position": 7,
+      "key": "eligibility.loading",
+      "target": "navigation.transitionMessages.eligibility"
+    }
+  ]
+}

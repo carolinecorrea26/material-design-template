@@ -1,8 +1,9 @@
 import { templateSourceLibraries } from '../dev/storybook/globalTemplate';
-import configurationBindings from '../../requirements/global/configuration-bindings.json';
+import configurationBindings from '../../requirements/global/configurations/bindings.json';
 import { afterEach, expect, it } from 'vitest';
 import dayjs from 'dayjs';
 import { freshStartSource } from './freshStartCatalog';
+import { compileApplicationSiteIdentities } from './requirementApplicationCatalog.mjs';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from './prototypeLibrary';
 import { projectLibraryCatalog, type LibraryCatalog } from '../services/libraryCatalogService';
 import { portalLibraryData } from './portalLibraryScope';
@@ -22,7 +23,7 @@ import { resolveCoverageJourneyPolicy } from './coverageJourneyPolicy';
 import { resolveEffectiveEligibility } from './effectiveSite';
 import { resolveJourneyUnderwriting } from './coverageJourneyUnderwriting';
 import { resolveQuestionParticipation, resolveScheduledChildren } from './coverageJourney';
-import { coverageProductRows } from '../pages/admin/library/coverageProductRows';
+import { coverageProductRows } from '../pages/admin/library/coverage/coverageProductRows';
 import { getFieldValidationRules } from '../utils/fieldValidation';
 import { evaluateConditionClause } from './conditionValidation';
 import { resolveLifeAggregateParticipation } from './lifeAggregatePolicy';
@@ -33,7 +34,7 @@ import { prototypeRateDisplay } from '../app/usePrototypeRates';
 import { resolveRatePresentation } from './ratePresentation';
 import { resolveNormalizedResidency } from './residencyPolicy';
 import { resolveReviewExperience } from '../config/reviewExperience';
-import { contentRows } from '../pages/admin/library/contentRows';
+import { contentRows } from '../pages/admin/library/content/contentRows';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const catalog = readSharedCatalogFile() as LibraryCatalog;
@@ -429,7 +430,7 @@ it.each(['waepa', 'waepa-gi'])('shares %s question participation across Quote an
   const coverageFields = resolveCoverageQuestionSections({ sections, selectedCategories: ['LI', 'DI'], coverageQuestions: library.client.coverageQuestions }, library).flatMap(section => section.fieldIds);
   const quoteFields = getQuoteQuestionFieldIds(library.client, ['LI', 'DI'], library);
   for (const fields of [coverageFields, quoteFields]) {
-    expect(fields).toContain('gender');
+    expect(fields).not.toContain('gender');
     for (const id of ['smoker', 'tobacco-last-used', 'tobacco-products', 'spouse-smoker', 'spouse-tobacco-last-used', 'spouse-tobacco-products', 'self-employed-under-one-year'])
       expect(fields).not.toContain(id);
   }
@@ -439,7 +440,7 @@ it.each(['waepa', 'waepa-gi'])('shares %s question participation across Quote an
   expect(resolveCoverageQuestionSections({ sections: asceSections, selectedCategories: ['LI'] }, asce).flatMap(section => section.fieldIds)).toContain('smoker');
 });
 
-it.each(Object.keys(freshStartSource().fields.sites))('projects %s from authored assignments across Library, prototype and Storybook', site => {
+it.each(Object.keys(freshStartSource().siteApplication))('projects %s from authored assignments across Library, prototype and Storybook', site => {
   const products = expected[site as keyof typeof expected];
   const library = publishedLibrary();
   const prototype = resolvePrototypeLibrary(portalLibraryData(catalog.data), site, 'restored-sites');
@@ -491,7 +492,7 @@ it('uses the ABE Home title in the effective Site, Library and Storybook', () =>
 
 it('keeps GI assignments independent from standard WAEPA and the global template', () => {
   const source = freshStartSource();
-  expect(Object.keys(source.fields.sites).sort()).toEqual(['aafpins', 'abe', 'ama', 'ama-gi', 'asce', 'asce-gi', 'avmalifetrust', 'avmalifetrustgrad', 'csea', 'isitrust', 'nso', 'waepa', 'waepa-gi']);
+  expect(Object.keys(source.siteApplication).sort()).toEqual(['aafpins', 'abe', 'ama', 'ama-gi', 'asce', 'asce-gi', 'avmalifetrust', 'avmalifetrustgrad', 'csea', 'isitrust', 'nso', 'waepa', 'waepa-gi']);
   const standard = resolvePrototypeLibrary(catalog.data, 'waepa', 'restored-sites');
   const gi = resolvePrototypeLibrary(catalog.data, 'waepa-gi', 'restored-sites');
   expect(standard.site.configuration.products.find(product => product.productKey === 'li-group-term')?.applicantRules.length).toBeGreaterThan(1);
@@ -546,10 +547,28 @@ it('collects AMA disability inputs through shared questions and isolates existin
   expect(result?.amounts).toContain(2000);
 });
 
+it('rejects missing authored Associations for enrolled Sites even with a saved identity', () => {
+  const source = structuredClone(freshStartSource());
+  source.siteApplication['ama-gi'].records.sites[0].hostingAssociationId = 'missing-host';
+  const missing = { ...catalog.data, sites: catalog.data.sites.filter(site => site.key !== 'ama-gi') };
+  const message = 'Unavailable hosting Association: missing-host for Site ama-gi';
+  expect(() => compileApplicationSiteIdentities(catalog.data, source)).toThrow(message);
+  expect(() => compileApplicationSiteIdentities(missing, source)).toThrow(message);
+  expect(() => compileApplicationSiteIdentities(missing, source, undefined, Object.keys(source.siteApplication))).toThrow(message);
+  expect(() => compileApplicationSiteIdentities(missing, source, 'ama-gi')).toThrow(message);
+});
+
+it('uses the authored identity independently of any field assignments', () => {
+  const source = structuredClone(freshStartSource());
+  delete source.fields.sites.asce;
+  const data = compileApplicationSiteIdentities({ ...catalog.data, sites: [] }, source, undefined, ['asce']);
+  expect(data.sites.map(site => site.key)).toEqual(['asce']);
+});
+
 it('reconstructs authored enrollment without saved Site rows and honors explicit inspection scope', () => {
   const missing = { ...catalog, data: { ...catalog.data, sites: [] } };
   const restored = projectLibraryCatalog(missing);
-  expect(restored.data.sites.map(site => site.key).sort()).toEqual(Object.keys(freshStartSource().fields.sites).sort());
+  expect(restored.data.sites.map(site => site.key).sort()).toEqual(Object.keys(freshStartSource().siteApplication).sort());
   expect(resolvePrototypeLibrary(restored.data, 'asce', 'restored-enrollment').products).toEqual(resolvePrototypeLibrary(missing.data, 'asce', 'restored-enrollment').products);
   const scoped = projectLibraryCatalog(missing, ['ama']);
   expect(scoped.data.sites.map(site => site.key)).toEqual(['ama']);

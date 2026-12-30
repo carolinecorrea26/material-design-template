@@ -1,0 +1,357 @@
+{
+  "fields": [
+    {
+      "id": "needs-annual-income",
+      "name": "Annual family income needed",
+      "type": "text",
+      "label": "Total annual income your family would need if something were to suddenly happen to you",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-other-annual-income",
+      "name": "Annual income from other sources",
+      "type": "text",
+      "label": "Annual income from other sources",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-years-to-replace",
+      "name": "Years of Income Needed",
+      "type": "slider",
+      "defaultValue": "10",
+      "label": "Years of Income Needed",
+      "options": {
+        "list": "needs-income-years"
+      },
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-final-expenses",
+      "name": "Funeral and other final expenses",
+      "type": "text",
+      "label": "Funeral and other final expenses",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-outstanding-debts",
+      "name": "Mortgage and other outstanding debts",
+      "type": "text",
+      "label": "Mortgage and other outstanding debts",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-college-capital",
+      "name": "Capital needed for college",
+      "type": "text",
+      "label": "Capital needed for college",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-years-before-college",
+      "name": "Years before college",
+      "type": "slider",
+      "defaultValue": "5",
+      "label": "Years before college",
+      "options": {
+        "list": "needs-years-until-college"
+      },
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-savings-investments",
+      "name": "Savings and investments",
+      "type": "text",
+      "label": "Savings and investments",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-retirement-savings",
+      "name": "Retirement savings",
+      "type": "text",
+      "label": "Retirement savings",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-existing-coverage",
+      "name": "Present amount of life insurance",
+      "type": "text",
+      "label": "Present amount of life insurance",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-group-disability-income",
+      "name": "Income from current group disability coverage",
+      "type": "text",
+      "label": "Income from current group disability coverage",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-individual-disability-income",
+      "name": "Income from current individual disability coverage",
+      "type": "text",
+      "label": "Income from current individual disability coverage",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-family-monthly-income",
+      "name": "Income from spouse or other family member",
+      "type": "text",
+      "label": "Income from spouse or other family member",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-monthly-investment-income",
+      "name": "Monthly investment income",
+      "type": "text",
+      "label": "Monthly investment income",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-mortgage-or-rent",
+      "name": "Mortgage (including property tax) or rent",
+      "type": "text",
+      "label": "Mortgage (including property tax) or rent",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-home-insurance",
+      "name": "Homeowners/renters insurance",
+      "type": "text",
+      "label": "Homeowners/renters insurance",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-car-expenses",
+      "name": "Car payments/car insurance",
+      "type": "text",
+      "label": "Car payments/car insurance",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-utilities",
+      "name": "Utilities",
+      "type": "text",
+      "label": "Utilities",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-food-clothing",
+      "name": "Food/Clothing",
+      "type": "text",
+      "label": "Food/Clothing",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-child-care-expenses",
+      "name": "Child care expenses",
+      "type": "text",
+      "label": "Child care expenses",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-loan-card-payments",
+      "name": "Bank loans/credit card payments",
+      "type": "text",
+      "label": "Bank loans/credit card payments",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-medical-expenses",
+      "name": "Medical expenses",
+      "type": "text",
+      "label": "Medical expenses",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-health-premiums",
+      "name": "Health insurance premiums",
+      "type": "text",
+      "label": "Health insurance premiums",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-other-insurance-premiums",
+      "name": "Insurance premiums (life, disability, dental, etc.)",
+      "type": "text",
+      "label": "Insurance premiums (life, disability, dental, etc.)",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-monthly-contributions",
+      "name": "Savings, investments, retirement contributions",
+      "type": "text",
+      "label": "Savings, investments, retirement contributions",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-home-maintenance",
+      "name": "Maintenance costs for the home",
+      "type": "text",
+      "label": "Maintenance costs for the home",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "needs-other-monthly-expenses",
+      "name": "Other (education, entertainment, etc.)",
+      "type": "text",
+      "label": "Other (education, entertainment, etc.)",
+      "inputMode": "numeric",
+      "format": "currency",
+      "placeholder": "$",
+      "people": [
+        "self"
+      ],
+      "labelVariant": "standard"
+    }
+  ]
+}

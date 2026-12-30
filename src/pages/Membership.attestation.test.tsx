@@ -7,7 +7,7 @@ import Eligibility from "./Eligibility";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prototypeLibrary";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
 import { applicationRecovery } from "../content/applicationRecovery";
-import membershipContent from "../../requirements/global/content/membership.json";
+import membershipContent from "../../requirements/global/content/wording/membership.json";
 import { freshStartSource } from '../domain/freshStartCatalog';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
@@ -139,7 +139,7 @@ it('accepts digits only for ASCE Membership ID and validates the six-character m
 
 it("keeps Eligibility enabled and reports a disqualification in the page alert on submission", async () => {
   await renderPage("eligibility", {
-    membership: "yes", "birth-date": "1990-08-26", "zip-postal-code": "10001", "state-province": "NY", dependents: [],
+    membership: "yes", "birth-date": "1990-08-26", "zip-postal-code": "10001", "state-province": "NY", gender: "female", dependents: [],
   });
   expect(next().disabled).toBe(false);
   expect(container.textContent).not.toContain("This applicant is not eligible.");

@@ -1,0 +1,255 @@
+{
+  "fields": [
+    {
+      "id": "membership",
+      "name": "Membership attestation",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "configurations": {
+        "yes-no": {
+          "default": true,
+          "type": "radio",
+          "label": {
+            "self": "Are you currently a member?",
+            "spouse": "Is your spouse also an active member?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "outcome": "member"
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "outcome": "not-eligible"
+            }
+          ]
+        },
+        "new-or-current": {
+          "type": "radio",
+          "label": "Are you a current member, or are you becoming a new member?",
+          "options": [
+            {
+              "value": "new",
+              "label": "New Member",
+              "outcome": "new-member"
+            },
+            {
+              "value": "current",
+              "label": "Current Member",
+              "outcome": "member"
+            }
+          ]
+        },
+        "category": {
+          "type": "dropdown",
+          "label": "I am a (select one)",
+          "placeholder": "Select one",
+          "options": "site-defined"
+        },
+        "association": {
+          "type": "searchable-select",
+          "label": "I am a member of:",
+          "labelVariant": "standard",
+          "optionOutcome": "member",
+          "placeholder": "Search or select association",
+          "options": "site-associations"
+        }
+      }
+    },
+    {
+      "id": "title",
+      "name": "Title",
+      "type": "dropdown",
+      "label": "Title",
+      "placeholder": "Select",
+      "options": [
+        {
+          "value": "mr",
+          "label": "Mr."
+        },
+        {
+          "value": "mrs",
+          "label": "Mrs."
+        },
+        {
+          "value": "ms",
+          "label": "Ms."
+        },
+        {
+          "value": "dr",
+          "label": "Dr."
+        }
+      ]
+    },
+    {
+      "id": "first-name",
+      "name": "First name",
+      "type": "text",
+      "label": "First Name",
+      "required": true,
+      "people": [
+        "self",
+        "spouse",
+        "child",
+        "beneficiary"
+      ],
+      "autoComplete": "given-name"
+    },
+    {
+      "id": "last-name",
+      "name": "Last name",
+      "type": "text",
+      "label": "Last Name",
+      "required": true,
+      "people": [
+        "self",
+        "spouse",
+        "child",
+        "beneficiary"
+      ],
+      "autoComplete": "family-name"
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "type": "text",
+      "label": "Email",
+      "required": true,
+      "format": "email",
+      "inputMode": "email",
+      "autoComplete": "email",
+      "helperText": {
+        "self": "Provide a valid email address where you can receive important updates about your application."
+      },
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "phone",
+      "name": "Phone number",
+      "type": "text",
+      "label": "Phone Number",
+      "required": true,
+      "format": "phone",
+      "inputMode": "tel",
+      "autoComplete": "tel",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "phone-type",
+      "name": "Phone type",
+      "type": "dropdown",
+      "label": "Phone Type",
+      "required": true,
+      "options": [
+        {
+          "value": "mobile",
+          "label": "Mobile"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "business",
+          "label": "Business"
+        }
+      ],
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "defaultValue": "mobile"
+    },
+    {
+      "id": "member-id",
+      "name": "Member ID",
+      "type": "text",
+      "label": "Membership ID",
+      "required": false,
+      "maxLength": 15
+    },
+    {
+      "id": "zip-postal-code",
+      "name": "ZIP / postal code",
+      "type": "text",
+      "label": "Zip / Postal Code",
+      "required": true,
+      "autoComplete": "postal-code",
+      "inputMode": "text",
+      "format": "postal-code"
+    },
+    {
+      "id": "state-province",
+      "name": "State / province",
+      "type": "searchable-select",
+      "label": "State / Province",
+      "required": true,
+      "placeholder": "Select",
+      "options": {
+        "list": "states-provinces"
+      }
+    },
+    {
+      "id": "birth-date",
+      "name": "Date of birth",
+      "type": "date",
+      "label": "Date of Birth",
+      "required": true,
+      "autoComplete": "bday",
+      "people": [
+        "self",
+        "spouse",
+        "child"
+      ]
+    },
+    {
+      "id": "dependents",
+      "name": "Dependents",
+      "type": "checkbox-group",
+      "label": "Would you like to add dependent coverage?",
+      "options": [
+        {
+          "value": "spouse",
+          "label": "Spouse"
+        },
+        {
+          "value": "child",
+          "label": "Child"
+        }
+      ]
+    },
+    {
+      "id": "gender",
+      "name": "Gender",
+      "type": "radio",
+      "label": "Gender",
+      "required": true,
+      "people": [
+        "self",
+        "spouse",
+        "child"
+      ],
+      "options": [
+        {
+          "value": "male",
+          "label": "Male"
+        },
+        {
+          "value": "female",
+          "label": "Female"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "fields": [
+    {
+      "id": "health-detail-onset",
+      "name": "Condition onset",
+      "type": "text",
+      "label": "Month/Year of Onset",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "format": "month-year",
+      "helperText": "mm/yyyy",
+      "labelVariant": "standard"
+    },
+    {
+      "id": "health-detail-conditions",
+      "name": "Condition details",
+      "type": "text",
+      "label": {
+        "default": "Condition/Medication & Details (Medical Advice Given, Treatment, Results, Date Recovered)",
+        "health-di-supp": "Conditions & Details",
+        "health-si": "Condition/Medication & Details (e.g. Medical Advice Given, Treatment, Results, Date Recovered)"
+      },
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "multiline": true,
+      "labelVariant": "standard",
+      "minRows": 3
+    },
+    {
+      "id": "health-detail-physician-address",
+      "name": "Physician and facility details",
+      "type": "text",
+      "label": {
+        "default": "Name and Address of Each Physician, Practitioner, and Hospital",
+        "health-di-supp": "Name and address of each physician, practitioner, and hospital"
+      },
+      "required": {
+        "health-tele": false,
+        "health-si": true,
+        "health-di-supp": false
+      },
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "multiline": true,
+      "labelVariant": "standard",
+      "minRows": 3
+    }
+  ]
+}

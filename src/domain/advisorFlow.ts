@@ -1,4 +1,4 @@
-import advisorPage from '../../requirements/parked/advisor-login.json';
+import advisorPage from '../../requirements/global/pages/definitions/advisor-login.json';
 import type { ApplicationFormValues } from '../app/ApplicationFormContext';
 
 /** Retain only the confirmed advisor identity fields from the global page definition. */

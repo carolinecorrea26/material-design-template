@@ -1,0 +1,294 @@
+{
+  "flows": [
+    {
+      "id": "global:*.quote",
+      "key": "global:*.quote",
+      "definition": {
+        "id": "quote",
+        "title": "Quote Flow",
+        "intro": "Estimate the cost of the assigned offering from the configured Home entry. Follow the application’s own eligibility and submission checks after Apply."
+      },
+      "position": 4,
+      "displayId": 16974405495589,
+      "providedBy": null,
+      "sourceReference": "prototype:flows/global:*.quote"
+    }
+  ],
+  "flowSteps": [
+    {
+      "id": "global:*.quote.quote-entry",
+      "key": "global:*.quote.quote-entry",
+      "definition": {
+        "id": "quote-entry",
+        "kind": "start",
+        "label": "Entry Point",
+        "description": "Enter date of birth, ZIP, state and gender on Home. Valid answers open the quote calculator. Membership has no quote helper.",
+        "componentKey": "component-home-hero",
+        "ruleKeys": [],
+        "workflowKeys": [
+          "home-quote-entry-handoff"
+        ]
+      },
+      "position": 0,
+      "flowKey": "global:*.quote",
+      "displayId": 141993793480528,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.quote.quote-entry"
+    },
+    {
+      "id": "global:*.quote.quote-collect-inputs",
+      "key": "global:*.quote.quote-collect-inputs",
+      "definition": {
+        "id": "quote-collect-inputs",
+        "kind": "action",
+        "label": "Collect Inputs",
+        "description": "Choose a category and complete the assigned quote questions.",
+        "componentKey": "component-quote-calculator",
+        "workflowKeys": [
+          "coverage-product-reveal"
+        ]
+      },
+      "position": 1,
+      "flowKey": "global:*.quote",
+      "displayId": 207006182103796,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.quote.quote-collect-inputs"
+    },
+    {
+      "id": "global:*.quote.quote-calculate-estimates",
+      "key": "global:*.quote.quote-calculate-estimates",
+      "definition": {
+        "id": "quote-calculate-estimates",
+        "kind": "action",
+        "label": "Calculate Estimates",
+        "description": "Show the assigned products and their estimate state for the current quote.",
+        "componentKey": "component-quote-calculator",
+        "workflowKeys": [
+          "coverage-product-selection"
+        ],
+        "ruleKeys": [
+          "coverage-estimate-summary"
+        ]
+      },
+      "position": 2,
+      "flowKey": "global:*.quote",
+      "displayId": 144430675784666,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.quote.quote-calculate-estimates"
+    },
+    {
+      "id": "global:*.quote.quote-product-selection",
+      "key": "global:*.quote.quote-product-selection",
+      "definition": {
+        "id": "quote-product-selection",
+        "kind": "action",
+        "label": "Product Selection",
+        "description": "Elect products for the member and choose the available amounts and options.",
+        "componentKey": "component-quote-calculator",
+        "ruleKeys": [
+          "coverage-selection-policy"
+        ],
+        "workflowKeys": [
+          "coverage-product-selection"
+        ]
+      },
+      "position": 3,
+      "flowKey": "global:*.quote",
+      "displayId": 248920364432668,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.quote.quote-product-selection"
+    },
+    {
+      "id": "global:*.quote.quote-carry-into-application",
+      "key": "global:*.quote.quote-carry-into-application",
+      "definition": {
+        "id": "quote-carry-into-application",
+        "kind": "end",
+        "label": "Carry into Application",
+        "description": "Valid Apply resets the draft, carries the allowed choices, and opens Membership directly, including on Sites with a Home Start notice.",
+        "ruleKeys": [],
+        "workflowKeys": [
+          "quote-apply-carry-forward"
+        ]
+      },
+      "position": 4,
+      "flowKey": "global:*.quote",
+      "displayId": 174451030644691,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.quote.quote-carry-into-application"
+    },
+    {
+      "id": "global:*.quote.quote-dismiss",
+      "key": "global:*.quote.quote-dismiss",
+      "flowKey": "global:*.quote",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/quote.json",
+      "position": 5,
+      "definition": {
+        "id": "quote-dismiss",
+        "kind": "end",
+        "label": "Close calculator",
+        "description": "Closing the calculator returns to its containing Home surface without starting an application."
+      }
+    }
+  ],
+  "flowTransitions": [
+    {
+      "id": "global:*.quote.quote-e1",
+      "key": "global:*.quote.quote-e1",
+      "definition": {
+        "id": "quote-e1",
+        "source": "quote-entry",
+        "target": "quote-collect-inputs",
+        "condition": "Valid Home quote answers"
+      },
+      "position": 0,
+      "flowKey": "global:*.quote",
+      "sourceStepKey": "global:*.quote.quote-entry",
+      "targetStepKey": "global:*.quote.quote-collect-inputs",
+      "displayId": 10577469011997,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.quote.quote-e1"
+    },
+    {
+      "id": "global:*.quote.quote-e2",
+      "key": "global:*.quote.quote-e2",
+      "definition": {
+        "id": "quote-e2",
+        "source": "quote-collect-inputs",
+        "target": "quote-calculate-estimates"
+      },
+      "position": 1,
+      "flowKey": "global:*.quote",
+      "sourceStepKey": "global:*.quote.quote-collect-inputs",
+      "targetStepKey": "global:*.quote.quote-calculate-estimates",
+      "displayId": 7278934127364,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.quote.quote-e2"
+    },
+    {
+      "id": "global:*.quote.quote-e3",
+      "key": "global:*.quote.quote-e3",
+      "definition": {
+        "id": "quote-e3",
+        "source": "quote-calculate-estimates",
+        "target": "quote-product-selection"
+      },
+      "position": 2,
+      "flowKey": "global:*.quote",
+      "sourceStepKey": "global:*.quote.quote-calculate-estimates",
+      "targetStepKey": "global:*.quote.quote-product-selection",
+      "displayId": 8378445755575,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.quote.quote-e3"
+    },
+    {
+      "id": "global:*.quote.quote-e4",
+      "key": "global:*.quote.quote-e4",
+      "definition": {
+        "id": "quote-e4",
+        "source": "quote-product-selection",
+        "target": "quote-carry-into-application",
+        "condition": "Apply; applicable answers and selections valid"
+      },
+      "position": 3,
+      "flowKey": "global:*.quote",
+      "sourceStepKey": "global:*.quote.quote-product-selection",
+      "targetStepKey": "global:*.quote.quote-carry-into-application",
+      "displayId": 5079910870942,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.quote.quote-e4"
+    },
+    {
+      "id": "global:*.quote.quote-close",
+      "key": "global:*.quote.quote-close",
+      "flowKey": "global:*.quote",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/quote.json",
+      "position": 4,
+      "definition": {
+        "id": "quote-close",
+        "source": "quote-collect-inputs",
+        "target": "quote-dismiss",
+        "condition": "Close calculator"
+      },
+      "sourceStepKey": "global:*.quote.quote-collect-inputs",
+      "targetStepKey": "global:*.quote.quote-dismiss"
+    },
+    {
+      "id": "global:*.quote.quote-change",
+      "key": "global:*.quote.quote-change",
+      "flowKey": "global:*.quote",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/quote.json",
+      "position": 5,
+      "definition": {
+        "id": "quote-change",
+        "source": "quote-product-selection",
+        "target": "quote-collect-inputs",
+        "condition": "Edit quote inputs",
+        "styleHint": "loop-back"
+      },
+      "sourceStepKey": "global:*.quote.quote-product-selection",
+      "targetStepKey": "global:*.quote.quote-collect-inputs"
+    },
+    {
+      "id": "global:*.quote.quote-calculate-estimates-close",
+      "key": "global:*.quote.quote-calculate-estimates-close",
+      "flowKey": "global:*.quote",
+      "position": 6,
+      "sourceStepKey": "global:*.quote.quote-calculate-estimates",
+      "targetStepKey": "global:*.quote.quote-dismiss",
+      "definition": {
+        "id": "quote-calculate-estimates-close",
+        "source": "quote-calculate-estimates",
+        "target": "quote-dismiss",
+        "condition": "Close calculator"
+      }
+    },
+    {
+      "id": "global:*.quote.quote-product-selection-close",
+      "key": "global:*.quote.quote-product-selection-close",
+      "flowKey": "global:*.quote",
+      "position": 7,
+      "sourceStepKey": "global:*.quote.quote-product-selection",
+      "targetStepKey": "global:*.quote.quote-dismiss",
+      "definition": {
+        "id": "quote-product-selection-close",
+        "source": "quote-product-selection",
+        "target": "quote-dismiss",
+        "condition": "Close calculator"
+      }
+    },
+    {
+      "id": "global:*.quote.quote-invalid-entry",
+      "key": "global:*.quote.quote-invalid-entry",
+      "position": 8,
+      "flowKey": "global:*.quote",
+      "sourceStepKey": "global:*.quote.quote-entry",
+      "targetStepKey": "global:*.quote.quote-entry",
+      "definition": {
+        "id": "quote-invalid-entry",
+        "source": "quote-entry",
+        "target": "quote-entry",
+        "condition": "Invalid answers stay on Home",
+        "styleHint": "loop-back"
+      }
+    },
+    {
+      "id": "global:*.quote.quote-invalid-apply",
+      "key": "global:*.quote.quote-invalid-apply",
+      "position": 9,
+      "flowKey": "global:*.quote",
+      "sourceStepKey": "global:*.quote.quote-product-selection",
+      "targetStepKey": "global:*.quote.quote-product-selection",
+      "definition": {
+        "id": "quote-invalid-apply",
+        "source": "quote-product-selection",
+        "target": "quote-product-selection",
+        "condition": "Invalid Apply stays in the calculator",
+        "styleHint": "loop-back"
+      }
+    }
+  ]
+}

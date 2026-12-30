@@ -13,12 +13,12 @@ Both questions are resolved; none is deferred or remains open.
 
 | Aspect | Authoritative source / behavior |
 |---|---|
-| Page, route, position and sections | `requirements/parked/contact.json`: Contact, `/contact`, application position 5; residential, member business/employer and spouse contact sections. |
-| Effective ASCE assignment | `requirements/parked/sites/asce/pages/contact.json`: required, position 5. ASCE inherits global definitions/defaults; no Site-specific renderer. |
-| Shared inputs | `global/fields.json`, `parked/field-details.json`, `global/option-lists.json` and `mappings/page-fields/contact.json`; 19 scalar field bindings including phone-type companions. |
+| Page, route, position and sections | `requirements/global/pages/definitions/contact.json`: Contact, `/contact`, application position 5; residential, member business/employer and spouse contact sections. |
+| Effective ASCE assignment | `requirements/sites/asce/pages/contact.json`: required, position 5. ASCE inherits global definitions/defaults; no Site-specific renderer. |
+| Shared inputs | `global/fields/`, `global/fields/definitions/`, `global/fields/options/` and `global/fields/placements/pages/contact.json`; 19 scalar field bindings including phone-type companions. |
 | Components | FormRoutePage, progress/breadcrumbs, PageHeader, PageAlert, PageNav; ConfiguredContactSections selects participation; ContactSections composes ResidentialAddress and BusinessInformation; supplied spouse fields use its generic FieldGroup/FieldRenderer path. Shared AddressFields, FieldRenderer and PhoneField render the inputs. |
-| Content | `global/content/contact.json` owns title, description, breadcrumb and employer heading. Shared person labels and navigation have their own global content sources. Field labels, help, options and requiredness belong to shared field definitions and supported Site overrides. `content-bindings.json` projects wording without another editable copy. |
-| Rules | `global/rules/contact.json`, linked by `mappings/requirements/contact.json`, owns address participation, business/correspondence rules, copying, spouse participation, carry-forward and storage/validation. Superseded captured Contact rules and associations are retired. |
+| Content | `global/content/wording/contact.json` owns title, description, breadcrumb and employer heading. Shared person labels and navigation have their own global content sources. Field labels, help, options and requiredness belong to shared field definitions and supported Site overrides. `content/bindings/` projects wording without another editable copy. |
+| Rules | `global/rules/contact.json`, linked by `global/rules/applicability/contact.json`, owns address participation, business/correspondence rules, copying, spouse participation, carry-forward and storage/validation. Superseded captured Contact rules and associations are retired. |
 
 ## Fields and participation
 
@@ -102,7 +102,7 @@ Superseded `spouse-business-*` field identities are explicitly retired by the gl
 
 ## Client configuration and copy review (CHG-081)
 
-User decision November 15, 2026. Contact exposes three string slots in `requirements/parked/contact.json#contentSlots`, inheriting global definitions/defaults. Effective values use `parked/sites/<site>/pages/contact.json` → `content`. ASCE supplies no copy override.
+User decision November 15, 2026. Contact exposes three string slots in `requirements/global/pages/definitions/contact.json#contentSlots`, inheriting global definitions/defaults. Effective values use `sites/<site>/pages/contact.json` → `content`. ASCE supplies no copy override.
 
 | Contact item | Client configurable | Boundary |
 | --- | --- | --- |

@@ -1,0 +1,27 @@
+{
+  "coverage-categories": [
+    {
+      "value": "LI",
+      "label": "Life"
+    },
+    {
+      "value": "AD",
+      "label": "Accidental Death and Dismemberment",
+      "shortLabel": "AD&D"
+    },
+    {
+      "value": "DI",
+      "label": "Disability"
+    },
+    {
+      "value": "OO",
+      "label": "Office Overhead",
+      "shortLabel": "Office"
+    },
+    {
+      "value": "SH",
+      "label": "Supplemental Health",
+      "shortLabel": "Supp. Health"
+    }
+  ]
+}

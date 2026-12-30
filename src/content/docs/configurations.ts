@@ -9,8 +9,8 @@
 // rather than duplicated here.
 // ---------------------------------------------------------------------------
 
-import pageDefaults from '../../../requirements/parked/pages.json';
-import quoting from '../../../requirements/global/configurations/quoting.json';
+import pageDefaults from '../../../requirements/global/pages/defaults.json';
+import quoting from '../../../requirements/global/configurations/settings/quoting.json';
 const coverageMessage = quoting.configurations.find(row => row.id === 'coverage-increase-note')!;
 
 export type ConfigurationScope = "Global" | "Client Configurable";
@@ -192,7 +192,7 @@ const CONFIGURATION_AVAILABLE_OPTIONS: Partial<Record<string, string>> = {
   "ClientConfig.tpaIntegration": "mode: coverage-verification or membership-auto-approval; lookupFields: field IDs (ASCE adds member-id); prototypeRecords: facts and activeCoverage boolean",
   "ClientConfig.branding": "name; acronym; logo asset path; logo alt text; optional icons.quickDecision asset path",
   "ClientConfig.theme":
-    "Preset: default, teal, purple, dark-blue; or one custom primary color. Optional primaryAction: { main: hex, tone: light or dark } overrides filled primary buttons; otherwise buttons inherit the theme color. buttonShape: pill (default) or standard.",
+    "Choose a preset (default, teal, purple, dark-blue) or a custom primary color. Optional primaryAction sets the filled button color (main) and contrast (tone, light or dark). quoteBackground accepts a light hex color for the Home calculator. buttonShape can be pill (default) or standard.",
   "ClientConfig.applicantLabels":
     "member, spouse, child — custom text up to 20 characters each",
   "ClientConfig.support.phone / phoneDisplay / phoneHours":
@@ -284,8 +284,8 @@ const configurationInventory: ConfigRowSource[] = [
     label: "Site theme",
     name: "ClientConfig.theme",
     description:
-      "Sets one theme color and an optional filled-primary-button color override, plus standard or pill button shape. Links, controls and supporting accents use the theme color. Other palette roles use the shared template defaults.",
-    sourcePath: "src/config/clients/*.ts / src/app/theme.ts",
+      "Sets the theme color and button shape. Sites can override the filled primary button color and Home quote background independently. Links, controls and supporting accents use the theme color.",
+    sourcePath: "requirements/global/configurations/definitions/theme.json / requirements/sites/<site>/configurations/settings.json",
     scope: "Client Configurable",
     usedIn: "ThemeProvider (global)",
   },
@@ -459,7 +459,7 @@ const configurationInventory: ConfigRowSource[] = [
     name: "ClientConfig.pages.requirements.beneficiary / payment",
     description:
       "Controls whether Beneficiary and Payment participate in the application flow. Excluded pages are removed from routing, the stepper, breadcrumbs, and Review; non-required pages begin with a Yes/No prompt. The older pages.excluded and pages.optional arrays are deprecated.",
-    sourcePath: "requirements/parked/pages.json; requirements/parked/sites/<site>/pages/{beneficiary,payment}.json",
+    sourcePath: "requirements/global/pages/defaults.json; requirements/sites/<site>/pages/{beneficiary,payment}.json",
     scope: "Client Configurable",
     usedIn: "Router, formFlow, ProgressStep, Review",
   },
@@ -469,7 +469,7 @@ const configurationInventory: ConfigRowSource[] = [
     name: "formFlow",
     description:
       "The global template fixes the page list and sequence for every Site. Only Beneficiary and Payment allow required, optional or disabled participation; their positions stay global. Other participation follows product, underwriting, applicant and questionnaire rules, not Site page switches.",
-    sourcePath: "requirements/parked/*.json; src/config/formFlow.ts",
+    sourcePath: "requirements/global/pages/definitions/*.json; src/config/formFlow.ts",
     scope: "Global",
     usedIn: "PageNav next/prev, progress calculation",
   },
@@ -511,7 +511,7 @@ const configurationInventory: ConfigRowSource[] = [
     name: "ClientConfig.coverages.additionalCoverageWarning",
     description:
       "Shows the shared additional-coverage or total-coverage message. Sites that offer only new coverage can hide it. Message selection does not change amount calculations, eligibility, validation or in-force deductions.",
-    sourcePath: "requirements/global/configurations/quoting.json#coverage-increase-note",
+    sourcePath: "requirements/global/configurations/settings/quoting.json#coverage-increase-note",
     scope: "Client Configurable",
     usedIn: "ProductCatalog message",
   },
@@ -542,7 +542,7 @@ const configurationInventory: ConfigRowSource[] = [
     name: "setCoverageAmount",
     description:
       "Implemented through global coverage-amount-default-mode/default-value/locked definitions and coverages.amountSelection bindings. A valid specified default may be locked; amt/dprods use the same eligible-amount resolver.",
-    sourcePath: "requirements/global/configurations/coverage-amount-controls.json; src/domain/coveragePresentation.ts",
+    sourcePath: "requirements/global/configurations/settings/coverage-amount-controls.json; src/domain/coveragePresentation.ts",
     scope: "Client Configurable",
     usedIn: "Coverage page coverage amount dropdown",
   },
@@ -552,7 +552,7 @@ const configurationInventory: ConfigRowSource[] = [
     name: "setCoverageOrder",
     description:
       "Global coverage-amount-order controls ascending or descending positive choices through the shared amount resolver; effective Sites may override without changing eligibility or increments.",
-    sourcePath: "requirements/global/configurations/coverage-amount-controls.json; src/domain/coveragePresentation.ts",
+    sourcePath: "requirements/global/configurations/settings/coverage-amount-controls.json; src/domain/coveragePresentation.ts",
     scope: "Client Configurable",
     usedIn: "Coverage page coverage amount dropdown",
   },
@@ -613,7 +613,7 @@ const configurationInventory: ConfigRowSource[] = [
     name: "coverage-cost-breakdown",
     description:
       "Global false default with a Site display override. Shows reconciled quote components; pricing policies own fees, credits and rider values. Missing itemization preserves the total estimate.",
-    sourcePath: "requirements/global/configurations/quoting.json",
+    sourcePath: "requirements/global/configurations/settings/quoting.json",
     scope: "Client Configurable",
     usedIn: "ProductCatalog, ProductCostBreakdown",
   },
@@ -718,7 +718,7 @@ const configurationInventory: ConfigRowSource[] = [
     description:
       "Progress step labels by stage ID and shared navigation labels. The active flow determines which stages are shown.",
     sourcePath:
-      "requirements/global/content-bindings.json",
+      "requirements/global/content/bindings/",
     scope: "Global",
     usedIn: "PageNav, ProgressStep",
   },

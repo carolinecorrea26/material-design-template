@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { resolvePrototypeLibrary } from './prototypeLibrary';
 import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
-import { configurationRows } from '../pages/admin/library/configurationRows';
+import { configurationRows } from '../pages/admin/library/configurations/configurationRows';
 import { projectLibraryCatalog } from '../services/libraryCatalogService';
 import { confirmedRequirementBehaviors } from './requirementBehaviors';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';

@@ -1,0 +1,21 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "routing.gates",
+      "key": "routing.gates",
+      "definition": {
+        "path": [
+          "routingGates"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "site-routing-policy"
+        }
+      },
+      "position": 0,
+      "displayId": 52477226875827,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/routing.gates"
+    }
+  ]
+}

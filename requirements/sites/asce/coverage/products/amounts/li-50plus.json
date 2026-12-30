@@ -1,0 +1,98 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-50plus.amount.0",
+      "key": "{{site}}.li-50plus.amount.0",
+      "displayId": 181071644809102,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-50plus.amount.0",
+      "productKey": "li-50plus",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-50plus.amount.0",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-50plus.amount.1",
+      "key": "{{site}}.li-50plus.amount.1",
+      "displayId": 182171156437313,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-50plus.amount.1",
+      "productKey": "li-50plus",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-50plus.amount.1",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 1
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-50plus.amount.0",
+      "key": "{{site}}.li-50plus.amount.0",
+      "displayId": 155259269428313,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-50plus.amount.0",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-50plus.amount.1",
+      "key": "{{site}}.li-50plus.amount.1",
+      "displayId": 154159757800102,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-50plus.amount.1",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-50plus.amount.0.0",
+      "key": "{{site}}.li-50plus.amount.0.0",
+      "displayId": 111112598137676,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-50plus.amount.0",
+      "amountPatternKey": "{{site}}.li-50plus.amount.0",
+      "minimum": 10000,
+      "maximum": 100000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-50plus.amount.1.0",
+      "key": "{{site}}.li-50plus.amount.1.0",
+      "displayId": 149595586693651,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-50plus.amount.1",
+      "amountPatternKey": "{{site}}.li-50plus.amount.1",
+      "minimum": 5000,
+      "maximum": 50000,
+      "increment": 5000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

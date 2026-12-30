@@ -1,0 +1,218 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.template.sh-critical-illness.journey-policy",
+      "key": "{{site}}.template.sh-critical-illness.journey-policy",
+      "sourceReference": "Main!E212:G212; Main!U212:Z212; Main!AF212:AH212",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.sh-critical-illness.journey-policy",
+      "value": {
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "GI",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "none",
+          "methods": [],
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "healthPageByUnderwriting": {
+          "GI": null,
+          "NA": null,
+          "FUW": "health-tele"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.sh-critical-illness.member.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.sh-critical-illness.spouse.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-6",
+                "rating": "G-14884-6",
+                "issue": "G-14884-6",
+                "xml": "G-14884-6",
+                "pdf": "G-14884-6",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "305",
+                "rating": "305",
+                "issue": "305",
+                "xml": "305",
+                "pdf": "305",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-6",
+                "rating": "G-14884-6",
+                "issue": "G-14884-6",
+                "xml": "G-14884-6",
+                "pdf": "G-14884-6",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "305",
+                "rating": "305",
+                "issue": "305",
+                "xml": "305",
+                "pdf": "305",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Confirm graduate application attestation wording."
+        ]
+      },
+      "position": 17
+    },
+    {
+      "id": "{{site}}.template.sh-critical-illness.selection-policy",
+      "key": "{{site}}.template.sh-critical-illness.selection-policy",
+      "sourceReference": "Main!H212:J212",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.sh-critical-illness.selection-policy",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": false,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 18
+    },
+    {
+      "id": "{{site}}.template.sh-critical-illness.journey-residency",
+      "key": "{{site}}.template.sh-critical-illness.journey-residency",
+      "sourceReference": "Main!M205; Main!N212",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.sh-critical-illness.journey-residency",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CO",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MA",
+          "US-MI",
+          "US-MS",
+          "US-MO",
+          "US-NE",
+          "US-NV",
+          "US-NJ",
+          "US-NM",
+          "US-NC",
+          "US-ND",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-VA",
+          "US-WV",
+          "US-WI",
+          "US-WY",
+          "US-PR"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 34
+    }
+  ]
+}

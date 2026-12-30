@@ -1,0 +1,1485 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.li-10yr.reviewed-dependent-policy",
+      "key": "{{site}}.li-10yr.reviewed-dependent-policy",
+      "sourceReference": "Main!I283",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-10yr.reviewed-dependent-policy",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "applicantKey": "spouse",
+            "memberCapMultiplier": 1,
+            "capBehavior": "notice"
+          }
+        ],
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.provisional-rate-outcome",
+      "key": "{{site}}.li-10yr.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-10yr.provisional-rate-outcome",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.selection-policy",
+      "key": "{{site}}.li-10yr.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-10yr.selection-policy",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-10yr.journey-policy",
+      "key": "{{site}}.li-10yr.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-10yr.journey-policy",
+      "value": {
+        "underwritingByApplicant": {},
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "associationChoices": [
+          {
+            "key": "akron-bar-association",
+            "label": "Akron Bar Association"
+          },
+          {
+            "key": "alabama-state-bar",
+            "label": "Alabama State Bar"
+          },
+          {
+            "key": "american-mountain-guides-association",
+            "label": "American Mountain Guides Association"
+          },
+          {
+            "key": "american-osteopathic-association",
+            "label": "American Osteopathic Association"
+          },
+          {
+            "key": "american-society-of-acupuncturists",
+            "label": "American Society of Acupuncturists"
+          },
+          {
+            "key": "atlanta-bar-association",
+            "label": "Atlanta Bar Association"
+          },
+          {
+            "key": "bar-association-of-metropolitan-st-louis",
+            "label": "Bar Association of Metropolitan St. Louis"
+          },
+          {
+            "key": "dekalb-bar-association",
+            "label": "DeKalb Bar Association"
+          },
+          {
+            "key": "ga-trial-lawyers-association",
+            "label": "GA Trial Lawyers Association"
+          },
+          {
+            "key": "indianapolis-bar-association",
+            "label": "Indianapolis Bar Association"
+          },
+          {
+            "key": "kansas-bar-association",
+            "label": "Kansas Bar Association"
+          },
+          {
+            "key": "los-angeles-county-bar-association",
+            "label": "Los Angeles County Bar Association"
+          },
+          {
+            "key": "louisiana-dental-association",
+            "label": "Louisiana Dental Association"
+          },
+          {
+            "key": "ma-nurses-association",
+            "label": "MA Nurses Association"
+          },
+          {
+            "key": "ms-association-for-justice",
+            "label": "MS Association for Justice"
+          },
+          {
+            "key": "ms-dental-association",
+            "label": "MS Dental Association"
+          },
+          {
+            "key": "ms-society-of-cpas",
+            "label": "MS Society of CPAs"
+          },
+          {
+            "key": "maricopa-county-bar-association",
+            "label": "Maricopa County Bar Association"
+          },
+          {
+            "key": "missouri-society-of-cpas",
+            "label": "Missouri Society of CPAs"
+          },
+          {
+            "key": "national-press-club",
+            "label": "National Press Club"
+          },
+          {
+            "key": "new-haven-county-bar-association",
+            "label": "New Haven County Bar Association"
+          },
+          {
+            "key": "orange-county-bar-association-of-ca",
+            "label": "Orange County Bar Association of CA"
+          },
+          {
+            "key": "student-osteopathic-medical-association",
+            "label": "Student Osteopathic Medical Association"
+          },
+          {
+            "key": "us-equestrian-federation",
+            "label": "US Equestrian Federation"
+          },
+          {
+            "key": "usa-fencing",
+            "label": "USA Fencing"
+          },
+          {
+            "key": "association-of-texas-professional-educators",
+            "label": "Association of Texas Professional Educators"
+          }
+        ],
+        "defaultUnderwritingPathway": "FUW",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": null,
+          "defaultFrequency": "monthly",
+          "frequencyLocked": true,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "monthly"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "{{site}}.li-10yr.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "{{site}}.li-10yr.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "{{site}}.li-10yr.spouse.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-tele",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "{{site}}.li-10yr.spouse.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.li-10yr.child.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.li-10yr.child.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default.",
+          "ATPE has explicit portfolio, residency, identifier, age, amount and health-flow assignments from Main!179:185 and user decisions. Detailed question wording, collection, rating and other source instructions retain their separate review dispositions. ATPE 20-Year uses approved QD processing for all permitted amounts based on QD LI row 79; its earlier provisional FUW choice is superseded. Core/Expanded QD distinctions remain source evidence."
+        ],
+        "associationUnderwriting": [
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 54,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 54,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "akron-bar-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "akron-bar-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "alabama-state-bar",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "alabama-state-bar",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "american-mountain-guides-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "american-mountain-guides-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "american-osteopathic-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "american-osteopathic-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "american-society-of-acupuncturists",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "american-society-of-acupuncturists",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "atlanta-bar-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "atlanta-bar-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "bar-association-of-metropolitan-st-louis",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "bar-association-of-metropolitan-st-louis",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "dekalb-bar-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "dekalb-bar-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "ga-trial-lawyers-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "ga-trial-lawyers-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "indianapolis-bar-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "indianapolis-bar-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "kansas-bar-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "kansas-bar-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "los-angeles-county-bar-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "los-angeles-county-bar-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "louisiana-dental-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "louisiana-dental-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "ma-nurses-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "ma-nurses-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "ms-association-for-justice",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "ms-association-for-justice",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "ms-dental-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "ms-dental-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "ms-society-of-cpas",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "ms-society-of-cpas",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "maricopa-county-bar-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "maricopa-county-bar-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "missouri-society-of-cpas",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "missouri-society-of-cpas",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "national-press-club",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "national-press-club",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "new-haven-county-bar-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "new-haven-county-bar-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "orange-county-bar-association-of-ca",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "orange-county-bar-association-of-ca",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "student-osteopathic-medical-association",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "student-osteopathic-medical-association",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "us-equestrian-federation",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "us-equestrian-federation",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "usa-fencing",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          },
+          {
+            "associationKey": "usa-fencing",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 20,
+                "maximumAgeYears": 60,
+                "pathway": "QD",
+                "healthPage": "health-tele"
+              },
+              {
+                "minimumAgeYears": 61,
+                "maximumAgeYears": 64,
+                "pathway": "FUW",
+                "healthPage": "health-tele"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-10yr.journey-residency",
+      "key": "{{site}}.li-10yr.journey-residency",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N283; User approval October 20, 2026; Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N180; User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-10yr.journey-residency",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-GA",
+          "US-HI",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-LA",
+          "US-ME",
+          "US-MA",
+          "US-MI",
+          "US-MO",
+          "US-NE",
+          "US-NJ",
+          "US-OK",
+          "US-PA",
+          "US-RI",
+          "US-VA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": true,
+        "revisit": [
+          "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+        ],
+        "associationAllowedJurisdictions": {
+          "association-of-texas-professional-educators": [
+            "US-AL",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-GA",
+            "US-HI",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-ME",
+            "US-MA",
+            "US-MI",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-PA",
+            "US-RI",
+            "US-VA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ]
+        }
+      }
+    },
+    {
+      "id": "{{site}}.li-10yr.rate-modifier-policy",
+      "key": "{{site}}.li-10yr.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-10yr.rate-modifier-policy",
+      "value": {
+        "version": 1,
+        "rules": [],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-10yr.rate-input-policy",
+      "key": "{{site}}.li-10yr.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-10yr.rate-input-policy",
+      "value": {
+        "version": 1,
+        "applicantOverrides": {
+          "child": {
+            "tobacco": "ignored",
+            "rateClass": "ignored"
+          }
+        },
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO283",
+            "Main!AP283",
+            "Main!AR283"
+          ],
+          "sourceText": "3 Risk Classes:\nPreferred\nSelect\nStandard\nSelect for non smokers but use Standard if applicant identifies they have used tobacco/nicotine products in the last 12 months.\nGender, Volume and Tobacco Use",
+          "classes": [
+            "Preferred",
+            "Select",
+            "Standard"
+          ],
+          "selection": "tobacco",
+          "byTobacco": {
+            "yes": "Standard",
+            "no": "Select"
+          },
+          "provisional": false,
+          "revisit": "Full underwriting quote mapping; QD, age/amount exceptions and tobacco lookback must be reconciled separately."
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "provisional",
+          "jurisdiction": "provisional",
+          "gender": "required",
+          "tobacco": "required",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO283",
+          "Main!AP283",
+          "Main!AR283"
+        ],
+        "authority": "provisional",
+        "tobaccoLookback": {
+          "months": 12,
+          "sourceReferences": [
+            "Main!AP283"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ownership.{{site}}.li-10yr.rider-set",
+      "key": "ownership.{{site}}.li-10yr.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.li-10yr.rider-set",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    },
+    {
+      "id": "{{site}}.li-10yr.association-eligibility",
+      "key": "{{site}}.li-10yr.association-eligibility",
+      "sourceReference": "Main!R180/S180; Main!J180; User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.shared.li-10yr.association-eligibility",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "member",
+            "eligible": true,
+            "minimumAgeYears": 20,
+            "maximumAgeYears": 54,
+            "ageBounds": "replace"
+          },
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "spouse",
+            "eligible": true,
+            "minimumAgeYears": 20,
+            "maximumAgeYears": 54,
+            "ageBounds": "replace"
+          },
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "child",
+            "eligible": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.li-10yr.atpe-amounts",
+      "key": "{{site}}.li-10yr.atpe-amounts",
+      "sourceReference": "Main!H180/I180/J180; User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.shared.li-10yr.association-amounts",
+      "value": {
+        "version": 1,
+        "associationKey": "association-of-texas-professional-educators",
+        "amounts": [
+          {
+            "applicantKey": "member",
+            "amountPatternKey": "shared.range.10000-1000000-by-10000"
+          },
+          {
+            "applicantKey": "spouse",
+            "amountPatternKey": "shared.range.10000-500000-by-5000"
+          }
+        ]
+      }
+    }
+  ]
+}

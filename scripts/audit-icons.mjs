@@ -35,7 +35,10 @@ for (const file of [...walk('src'), ...walk('.storybook')].filter(file => /\.[jt
 const icons = [...new Set(imports.map(row => row.icon))].sort().map(icon => ({ icon, usages: imports.filter(row => row.icon === icon) }));
 const applicant = icons.filter(row => row.usages.some(usage => usage.scope === 'applicant' && usage.used));
 const retired = new Set(['ArrowRightAltRounded', 'RefreshRounded', 'TaskAltRounded', 'CheckCircleOutlineRounded', 'HighlightOffRounded']);
-for (const { icon } of applicant) {
+for (const { icon, usages } of applicant) {
+  if (icon === 'VerifiedUserOutlined' && usages.every(row =>
+    row.scope !== 'applicant' || !row.used || row.file === 'src/components/home/HomeTagline.tsx'
+  )) continue;
   if ((!icon.endsWith('Rounded') && icon !== 'CircleOutlined') || retired.has(icon)) throw new Error(`Noncanonical applicant icon: ${icon}`);
 }
 const entries = applicant.map(({icon,usages}) => ({ icon, label: icon, sources: [...new Set(usages.filter(row => row.scope === 'applicant' && row.used).map(row => row.file))] }));

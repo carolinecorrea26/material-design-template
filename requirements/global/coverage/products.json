@@ -1,0 +1,245 @@
+{
+  "presentationProperties": [
+    "name",
+    "definition",
+    "description",
+    "descriptionNotice",
+    "brochureUrl",
+    "coverageNote",
+    "applicantNotes",
+    "productWarning",
+    "groupPolicySitus"
+  ],
+  "products": [
+    {
+      "id": "li-term",
+      "category": "LI",
+      "content": {
+        "name": "coverage.product.li-term.name",
+        "definition": "coverage.product.li-term.definition"
+      },
+      "amounts": {
+        "adult": {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "minimum": 0,
+          "maximum": 1000000,
+          "increment": 10000
+        },
+        "child": {
+          "applicants": [
+            "child"
+          ],
+          "minimum": 10000,
+          "maximum": 10000,
+          "increment": null
+        }
+      }
+    },
+    {
+      "id": "li-10yr",
+      "category": "LI",
+      "content": {
+        "name": "coverage.product.li-10yr.name",
+        "definition": "coverage.product.li-10yr.definition",
+        "description": "coverage.product.li-10yr.description"
+      },
+      "amounts": {
+        "adult": {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "minimum": 100000,
+          "maximum": "combined-life-maximum",
+          "increment": 10000
+        },
+        "child": {
+          "applicants": [
+            "child"
+          ],
+          "minimum": 10000,
+          "maximum": 10000,
+          "increment": null
+        }
+      }
+    },
+    {
+      "id": "li-20yr",
+      "category": "LI",
+      "content": {
+        "name": "coverage.product.li-20yr.name",
+        "definition": "coverage.product.li-20yr.definition",
+        "description": "coverage.product.li-20yr.description"
+      },
+      "amounts": {
+        "adult": {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "minimum": 100000,
+          "maximum": "combined-life-maximum",
+          "increment": 10000
+        },
+        "child": {
+          "applicants": [
+            "child"
+          ],
+          "minimum": 10000,
+          "maximum": 10000,
+          "increment": null
+        }
+      }
+    },
+    {
+      "id": "li-add",
+      "category": "AD",
+      "content": {
+        "name": "coverage.product.li-add.name",
+        "definition": "coverage.product.li-add.definition"
+      }
+    },
+    {
+      "id": "di-ltd",
+      "category": "DI",
+      "content": {
+        "name": "coverage.product.di-ltd.name",
+        "definition": "coverage.product.di-ltd.definition",
+        "description": "coverage.product.di-ltd.description"
+      }
+    },
+    {
+      "id": "li-15yr",
+      "category": "LI",
+      "content": {
+        "name": "coverage.product.li-15yr.name",
+        "definition": "coverage.product.li-15yr.definition"
+      }
+    },
+    {
+      "id": "li-50plus",
+      "category": "LI",
+      "content": {
+        "name": "coverage.product.li-50plus.name",
+        "definition": "coverage.product.li-50plus.definition"
+      }
+    },
+    {
+      "id": "li-preferred",
+      "category": "LI",
+      "content": {
+        "name": "coverage.product.li-preferred.name",
+        "definition": "coverage.product.li-preferred.definition"
+      }
+    },
+    {
+      "id": "li-premier-accident",
+      "category": "AD",
+      "content": {
+        "name": "coverage.product.li-premier-accident.name",
+        "definition": "coverage.product.li-premier-accident.definition"
+      }
+    },
+    {
+      "id": "li-group-term",
+      "category": "LI",
+      "content": {
+        "name": "coverage.product.li-group-term.name",
+        "definition": "coverage.product.li-group-term.definition",
+        "description": "coverage.product.li-group-term.description"
+      }
+    },
+    {
+      "id": "di-ltd-plus",
+      "category": "DI",
+      "content": {
+        "name": "coverage.product.di-ltd-plus.name",
+        "definition": "coverage.product.di-ltd-plus.definition"
+      }
+    },
+    {
+      "id": "di-mtd",
+      "category": "DI",
+      "content": {
+        "name": "coverage.product.di-mtd.name",
+        "definition": "coverage.product.di-mtd.definition"
+      }
+    },
+    {
+      "id": "di-step-rated",
+      "category": "DI",
+      "content": {
+        "name": "coverage.product.di-step-rated.name",
+        "definition": "coverage.product.di-step-rated.definition"
+      }
+    },
+    {
+      "id": "di-level-rated",
+      "category": "DI",
+      "content": {
+        "name": "coverage.product.di-level-rated.name",
+        "definition": "coverage.product.di-level-rated.definition"
+      }
+    },
+    {
+      "id": "di-short-term",
+      "category": "DI",
+      "content": {
+        "name": "coverage.product.di-short-term.name",
+        "definition": "coverage.product.di-short-term.definition"
+      }
+    },
+    {
+      "id": "oo-professional",
+      "category": "OO",
+      "content": {
+        "name": "coverage.product.oo-professional.name",
+        "definition": "coverage.product.oo-professional.definition"
+      }
+    },
+    {
+      "id": "oo-office-overhead",
+      "category": "OO",
+      "content": {
+        "name": "coverage.product.oo-office-overhead.name",
+        "definition": "coverage.product.oo-office-overhead.definition"
+      }
+    },
+    {
+      "id": "sh-critical-illness",
+      "category": "SH",
+      "content": {
+        "name": "coverage.product.sh-critical-illness.name",
+        "definition": "coverage.product.sh-critical-illness.definition"
+      }
+    },
+    {
+      "id": "sh-hospital-money",
+      "category": "SH",
+      "content": {
+        "name": "coverage.product.sh-hospital-money.name",
+        "definition": "coverage.product.sh-hospital-money.definition"
+      }
+    },
+    {
+      "id": "sh-hospital-income",
+      "category": "SH",
+      "content": {
+        "name": "coverage.product.sh-hospital-income.name",
+        "definition": "coverage.product.sh-hospital-income.definition",
+        "description": "coverage.product.sh-hospital-income.description"
+      }
+    },
+    {
+      "id": "di-basic-protection",
+      "category": "DI",
+      "content": {
+        "name": "coverage.product.di-basic-protection.name",
+        "definition": "coverage.product.di-basic-protection.definition"
+      }
+    }
+  ]
+}

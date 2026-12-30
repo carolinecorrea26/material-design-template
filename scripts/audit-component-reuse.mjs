@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import ts from 'typescript';
 import { createHash } from 'node:crypto';
 import { bundlePath, compiledCatalog } from './catalog-parts.mjs';
+import { readGlobalInventories } from './requirement-source.mjs';
 const roots=['src/components','src/pages','src/app/sections','src/app/workflows'];
 const excluded=/\/(admin|docs|demo|dev)\/|\.(test|stories)\./;
 const files=roots.flatMap(root=>fs.readdirSync(root,{recursive:true}).map(file=>`${root}/${file}`).filter(file=>file.endsWith('.tsx')&&!excluded.test(file)&&fs.statSync(file).isFile())).filter(file=>!/^src\/pages\/(Cms|DesignSystem|MockEmailPreview|PortalAdmin|PortalRequirementsProject|PortalTemplateProject|SiteDetails|SiteFeatures)\.tsx$/.test(file));
@@ -17,7 +18,7 @@ const sources = new Set(inventory.map(row => row.file));
 const components = catalog.components.map(({key,definition}) => ({ key, name: definition.name, role: definition.role, source: definition.source, placements: definition.usages?.length ?? 0, directConsumerFiles: [...new Set((definition.usages ?? []).map(row => row.source))].sort() }));
 const uncovered = components.filter(row => !row.source.startsWith('@mui/') && !sources.has(row.source));
 if (uncovered.length) throw new Error(`Canonical sources missing from scan: ${uncovered.map(row => row.name).join(', ')}`);
-const declarations = Object.values(JSON.parse(fs.readFileSync('requirements/global/components.json','utf8'))).flat().filter(row => row?.name);
+const declarations = readGlobalInventories().components;
 const catalogNames = new Set(components.map(row => row.name));
 const report = {
   reviewedAt: '2026-11-13',

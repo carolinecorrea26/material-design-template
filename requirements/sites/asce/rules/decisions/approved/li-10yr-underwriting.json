@@ -1,0 +1,78 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.asce.li-10yr.underwriting.3",
+      "sourceReference": "docs/asce-business-decisions.md#asce.li-10yr.underwriting.3",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "approved-canonical-site-rule",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User approval in the ASCE business-decisions conversation",
+        "approvalReference": "docs/asce-business-decisions.md#approval-evidence",
+        "runtimeActivation": "pending-phase-6",
+        "readinessKey": "asce.li-10yr.underwriting.3",
+        "answer": "member ages 65–69: FUW = Fully Underwritten / normal underwriting process.",
+        "targets": [
+          {
+            "table": "underwritingBands",
+            "key": "asce.li-10yr.3",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-10yr",
+              "applicantTypeKey": "member",
+              "pathway": "FUW",
+              "minimumAge": 65,
+              "maximumAge": 69,
+              "minimumAmount": 100000,
+              "maximumAmount": 2000000,
+              "minimumAmountExclusive": false,
+              "applicantClass": null,
+              "mortalityMorbidity": null,
+              "conditionKey": null,
+              "status": "documented"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.asce.li-10yr.underwriting.7",
+      "sourceReference": "docs/asce-business-decisions.md#asce.li-10yr.underwriting.7",
+      "subjectTable": "sites",
+      "subjectKey": "asce",
+      "predicate": "approved-canonical-site-rule",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User approval in the ASCE business-decisions conversation",
+        "approvalReference": "docs/asce-business-decisions.md#approval-evidence",
+        "runtimeActivation": "pending-phase-6",
+        "readinessKey": "asce.li-10yr.underwriting.7",
+        "answer": "spouse ages 65–69: FUW = Fully Underwritten / normal underwriting process.",
+        "targets": [
+          {
+            "table": "underwritingBands",
+            "key": "asce.li-10yr.7",
+            "values": {
+              "siteKey": "asce",
+              "productKey": "li-10yr",
+              "applicantTypeKey": "spouse",
+              "pathway": "FUW",
+              "minimumAge": 65,
+              "maximumAge": 69,
+              "minimumAmount": 100000,
+              "maximumAmount": 2000000,
+              "minimumAmountExclusive": false,
+              "applicantClass": null,
+              "mortalityMorbidity": null,
+              "conditionKey": null,
+              "status": "documented"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

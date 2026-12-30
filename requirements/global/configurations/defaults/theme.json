@@ -1,0 +1,14 @@
+{
+  "configurationValues": [
+    {
+      "id": "global:theme.quoteBackground",
+      "key": "global:theme.quoteBackground",
+      "position": 0,
+      "scope": "global",
+      "siteKey": null,
+      "hostingAssociationKey": null,
+      "configurationKey": "theme.quoteBackground",
+      "value": "#f6f6ff"
+    }
+  ]
+}

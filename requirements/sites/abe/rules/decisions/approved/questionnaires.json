@@ -1,0 +1,508 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.abe-profile-financial",
+      "sourceReference": "User decision October 22, 2026: financial questionnaire is member-only on Profile, existing profileFinancialQuestionnaireSelf below Other coverage; configure Site/product/amount using latest MCR amounts, independent of Health-page completion.",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "member-profile-financial-questionnaire",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 22, 2026: financial questionnaire is member-only on Profile, existing profileFinancialQuestionnaireSelf below Other coverage; configure Site/product/amount using latest MCR amounts, independent of Health-page completion.",
+        "approvalStatus": "approved",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "selected": {
+          "version": 1,
+          "enabled": true,
+          "applicant": "member",
+          "rules": [
+            {
+              "productKeys": [
+                "di-ltd-plus",
+                "di-ltd",
+                "di-mtd"
+              ],
+              "minimumAmount": 7000,
+              "inclusive": true
+            }
+          ],
+          "sourceReferences": [
+            "SUP DI Health questions!A50",
+            "SUP DI Health questions!O50",
+            "SUP DI Health questions!U50",
+            "Financial questions!B2:B10"
+          ]
+        },
+        "sourceReferences": [
+          "SUP DI Health questions!A50",
+          "SUP DI Health questions!O50",
+          "SUP DI Health questions!U50",
+          "Financial questions!B2:B10"
+        ],
+        "placement": {
+          "page": "profile",
+          "section": "profileFinancialQuestionnaireSelf",
+          "below": "profileFinancialSelf"
+        },
+        "interpretation": "Sum selected member DI only. At $7,000 inclusive, use the existing Financial questionnaire fields on Profile. Office Overhead and spouse amounts never contribute. No health completion or QD Life gate. Site configuration can disable the form or change products/thresholds without moving it or adding a spouse form.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "abe.profile-financial-questionnaire",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.abe-cir-source-questionnaire",
+      "sourceReference": "User clarification October 23, 2026: preserve the supplied CIR questionnaire and updated Life health forms; show the separate CIR page only when the Site enables CIR health questions and that adult selects CIR. ABE does not enable the separate CIR page.",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "abe-cir-source-questionnaire",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 23, 2026: preserve the supplied CIR questionnaire and updated Life health forms; show the separate CIR page only when the Site enables CIR health questions and that adult selects CIR. ABE does not enable the separate CIR page.",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "workbook": "health_forms_questions.xlsx",
+        "workbookSha256": "039c0dd361e76f8c224e8320cef506f0d7d6e956a02f1017055bd8dcde2488a2",
+        "sourceReferences": [
+          "Main!L39",
+          "Riders!A32:D32",
+          "Riders!M32:N32",
+          "Health Questions!A46:B57",
+          "health_forms_questions.xlsx#Health questions!A98:D109"
+        ],
+        "selected": {
+          "separateCirPage": false,
+          "availableQuestionnaire": {
+            "version": 1,
+            "applicability": "site",
+            "associationKeys": [],
+            "pageId": "health-cir",
+            "whenRider": {
+              "productKey": "li-term",
+              "riderId": "cir"
+            },
+            "variants": [
+              {
+                "key": "CHR",
+                "when": {
+                  "any": [
+                    "li-term"
+                  ]
+                },
+                "items": [
+                  {
+                    "key": "health-chr-form-98",
+                    "questionFieldKey": "health-chr-form-98",
+                    "fieldKeys": [
+                      "health-chr-activities"
+                    ],
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D98",
+                      "Health Questions!B46"
+                    ]
+                  },
+                  {
+                    "key": "health-chr-form-99",
+                    "questionFieldKey": "health-chr-form-99",
+                    "fieldKeys": [],
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D99",
+                      "Health Questions!B47"
+                    ]
+                  },
+                  {
+                    "key": "health-chr-form-100",
+                    "questionFieldKey": "health-chr-form-100",
+                    "fieldKeys": [],
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D100",
+                      "Health Questions!B48"
+                    ]
+                  },
+                  {
+                    "key": "health-chr-form-101",
+                    "questionFieldKey": "health-chr-form-101",
+                    "fieldKeys": [],
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D101",
+                      "Health Questions!B49"
+                    ]
+                  },
+                  {
+                    "key": "health-chr-form-102",
+                    "questionFieldKey": "health-chr-form-102",
+                    "fieldKeys": [],
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D102",
+                      "Health Questions!B50"
+                    ]
+                  },
+                  {
+                    "key": "health-chr-form-103",
+                    "questionFieldKey": "health-chr-form-103",
+                    "fieldKeys": [],
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D103",
+                      "Health Questions!B51"
+                    ]
+                  },
+                  {
+                    "key": "health-chr-form-104",
+                    "questionFieldKey": "health-chr-form-104",
+                    "fieldKeys": [],
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D104",
+                      "Health Questions!B52"
+                    ]
+                  },
+                  {
+                    "key": "health-chr-form-105",
+                    "questionFieldKey": "health-chr-form-105",
+                    "fieldKeys": [],
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D105",
+                      "Health Questions!B53"
+                    ]
+                  },
+                  {
+                    "key": "health-chr-form-106",
+                    "questionFieldKey": "health-chr-form-106",
+                    "fieldKeys": [],
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D106",
+                      "Health Questions!B54"
+                    ]
+                  },
+                  {
+                    "key": "health-chr-form-107",
+                    "questionFieldKey": "health-chr-form-107",
+                    "fieldKeys": [],
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D107",
+                      "Health Questions!B55"
+                    ]
+                  },
+                  {
+                    "key": "health-chr-form-108",
+                    "questionFieldKey": "health-chr-form-108",
+                    "fieldKeys": [
+                      "health-chr-dwelling-other"
+                    ],
+                    "detailsAnswer": "other",
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D108",
+                      "Health Questions!B56"
+                    ]
+                  },
+                  {
+                    "key": "health-chr-form-109",
+                    "questionFieldKey": "health-chr-form-109",
+                    "fieldKeys": [],
+                    "sourceReferences": [
+                      "health_forms_questions.xlsx#Health questions!D109",
+                      "Health Questions!B57"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "health-chr-activities",
+              "label": "Activities requiring assistance or supervision",
+              "inputType": "multi-select",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "label": "Bathing",
+                  "value": "Bathing"
+                },
+                {
+                  "label": "Dressing",
+                  "value": "Dressing"
+                },
+                {
+                  "label": "Eating",
+                  "value": "Eating"
+                },
+                {
+                  "label": "Walking",
+                  "value": "Walking"
+                },
+                {
+                  "label": "Moving in/out of a bed or chair or wheel chair",
+                  "value": "Moving in/out of a bed or chair or wheel chair"
+                },
+                {
+                  "label": "Toileting",
+                  "value": "Toileting"
+                },
+                {
+                  "label": "Bowel or bladder control",
+                  "value": "Bowel or bladder control"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-dwelling-other",
+              "label": "Please specify",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300
+            },
+            {
+              "id": "health-chr-form-98",
+              "label": "Do you currently need or in the past 5 years have you needed human assistance or supervision to perform any of the following activities? Bathing, dressing, eating, walking, moving in/out of a bed or chair or wheel chair, toileting, bowel or bladder control (if \"Yes\", please circle all that apply.",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-form-99",
+              "label": "Within the past 5 years, have you been bed-ridden at your home or any other private residence for 2 weeks or more?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-form-100",
+              "label": "Within the past 5 years, have you had a fall or been diagnosed or treated by a member of the medical profession for a   fracture,  paralysis, numbness, balance problems or skin ulcers?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-form-101",
+              "label": "Within the past 5 years did you lose any part of your fingers, hands, feet or limbs due to amputation, accident, disease, or deformity; or been diagnosed or treated by a member of the medical profession for any conditions causing crippling or limited motion?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-form-102",
+              "label": "Are you now, or have you been in the past 5 years, in a wheelchair or dependent or required supportive equipment such as braces, crutches, walker, cane, back support, or splint?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-form-103",
+              "label": "Within the past 6 months, have you had or been recommended by a member of the medical profession   to have physical therapy?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-form-104",
+              "label": "Within the past 5 years, have you been evaluated, counseled, treated by a member of the medical profession or hospitalized for any problems with memory or ability to think or reason?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-form-105",
+              "label": "Within the past 5 years, have you been confined or has confinement been recommended by a member of the medical profession, to a hospital, nursing home, rehabilitation facility or extended care facility?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-form-106",
+              "label": "Have you received Medicaid benefits or any similar federal or state financial assistance within the past 5 years? (Note: Medicaid is not the same as Medicare)",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-form-107",
+              "label": "Have you received Medicare disability benefits within the past 5 years?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-form-108",
+              "label": "In what type of dwelling do you reside?",
+              "inputType": "dropdown",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "label": "Private Home",
+                  "value": "Private Home"
+                },
+                {
+                  "label": "Apartment",
+                  "value": "Apartment"
+                },
+                {
+                  "label": "Retirement Home",
+                  "value": "Retirement Home"
+                },
+                {
+                  "label": "Congregate Care Community",
+                  "value": "Congregate Care Community"
+                },
+                {
+                  "label": "Nursing Care Facility",
+                  "value": "Nursing Care Facility"
+                },
+                {
+                  "label": "Mobile Home",
+                  "value": "Mobile Home"
+                },
+                {
+                  "label": "Continuing Care/Care Community",
+                  "value": "Continuing Care/Care Community"
+                },
+                {
+                  "label": "Retirement Community",
+                  "value": "Retirement Community"
+                },
+                {
+                  "label": "Assisted Living Unit",
+                  "value": "Assisted Living Unit"
+                },
+                {
+                  "label": "Personal Care Home or an Adult Care Home",
+                  "value": "Personal Care Home or an Adult Care Home"
+                },
+                {
+                  "label": "Other",
+                  "value": "other"
+                }
+              ]
+            },
+            {
+              "id": "health-chr-form-109",
+              "label": "Within the past 5 years, have you been declined for issue, reinstatement or renewal of any type of long-term care insurance?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          ]
+        },
+        "interpretation": "ABE R28 is attached to Term Life. ABE does not show the separate CIR health page or collect its answers. The supplied CHR questionnaire remains available for a Site that enables CIR health questions; only the selecting adult participates. Underwriting flags alone do not establish a separate online questionnaire assignment. Preserve existing Life-health routing, updated health forms and other Sites' configuration."
+      }
+    }
+  ]
+}

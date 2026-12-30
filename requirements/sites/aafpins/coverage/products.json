@@ -1,0 +1,45 @@
+{
+  "products": {
+    "li-term": {
+      "name": "Traditional Term Life Insurance",
+      "brochureUrl": "https://www.aafpins.com/wp-content/uploads/2023/10/AAFP_Association-Group_Traditional_SalesSheet.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "li-10yr": {
+      "name": "10-Year Level Term Life Insurance",
+      "brochureUrl": "https://www.aafpins.com/wp-content/uploads/2023/10/AAFP_Group10-20Year_LevelTerm_SaleSheet.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "li-20yr": {
+      "name": "20-Year Level Term Life Insurance",
+      "brochureUrl": "https://www.aafpins.com/wp-content/uploads/2023/10/AAFP_Group10-20Year_LevelTerm_SaleSheet.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "di-ltd": {
+      "name": "Disability Income Insurance",
+      "brochureUrl": "https://www.aafpins.com/wp-content/uploads/2023/10/AAFP_Association-Group-Disability_SalesSheet.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "oo-office-overhead": {
+      "name": "Practice Overhead",
+      "brochureUrl": "https://www.aafpins.com/wp-content/uploads/2023/10/AAFP_PracticeOverhead_SalesSheet.pdf",
+      "groupPolicySitus": "IL"
+    }
+  },
+  "plannedRequirements": [
+    {
+      "id": "final-rate-tables",
+      "name": "Rate tables and quote classification",
+      "status": "planned",
+      "source": "Main!AN7:AS11",
+      "statement": "Map production base premiums, tobacco classes and applicable surcharges to PRASE."
+    },
+    {
+      "id": "group-forms-and-routing",
+      "name": "Application forms and routing",
+      "status": "planned",
+      "source": "Main!AA7:AA11; QD LI!X12",
+      "statement": "Validate the group application and state-specific form mappings, insurer handoff and signature requirements before production use."
+    }
+  ]
+}

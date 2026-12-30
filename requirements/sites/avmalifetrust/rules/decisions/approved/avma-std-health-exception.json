@@ -1,0 +1,70 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.avma-std-health-exception",
+      "sourceReference": "User decision October 20, 2026: retain current AVMA STD health flow provisionally",
+      "subjectTable": "sites",
+      "subjectKey": "avmalifetrust",
+      "predicate": "accepted-provisional-std-health-exception",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved-provisional-exception",
+        "authority": "User decision October 20, 2026",
+        "sourceReconciliation": "accepted-provisional-exception",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "Main!U194",
+          "Main!Z194",
+          "Main!AA194"
+        ],
+        "selected": {
+          "defaultUnderwritingPathway": "GI",
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "avma.di-short-term.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "avma.di-short-term.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ]
+        },
+        "interpretation": "Retain current guaranteed-issue processing and no health questions provisionally. Main U194 says underwriting applies but supplies no usable questionnaire instruction. This explicit user-approved exception remains flagged and does not prevent task completion.",
+        "revisitTrigger": "User supplies the missing AVMA STD form/underwriting information or approves a replacement flow",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "avma.di-short-term.journey-policy",
+            "column": "value.defaultUnderwritingPathway"
+          },
+          {
+            "table": "configurationValues",
+            "key": "avma.di-short-term.journey-policy",
+            "column": "value.questions"
+          }
+        ]
+      }
+    }
+  ]
+}

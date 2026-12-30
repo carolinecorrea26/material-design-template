@@ -1,0 +1,33 @@
+{
+  "bindings": [
+    {
+      "position": 377,
+      "key": "insurer.logo",
+      "target": "shared.insurerLogo"
+    },
+    {
+      "position": 378,
+      "key": "insurer.name",
+      "target": [
+        "home.nylCredentials.name",
+        "footer.underwrittenBy.name"
+      ]
+    },
+    {
+      "position": 379,
+      "key": "insurer.ratings",
+      "target": [
+        "home.nylCredentials.ratings",
+        "footer.ratings"
+      ]
+    },
+    {
+      "position": 380,
+      "key": "insurer.ratings-note",
+      "target": [
+        "home.nylCredentials.ratingsNote",
+        "footer.ratingsAsOf"
+      ]
+    }
+  ]
+}

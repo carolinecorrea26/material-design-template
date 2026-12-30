@@ -1,0 +1,16 @@
+{
+  "id": "asce",
+  "hostingAssociationId": "asce",
+  "key": "asce",
+  "name": "ASCE Site",
+  "displayName": "ASCE Site",
+  "status": "active",
+  "migrationStage": "QA",
+  "environment": "demo",
+  "templateType": "multi",
+  "legacyClientId": "asce",
+  "deletedAt": null,
+  "sourceReference": "prototype:sites/asce",
+  "createdAt": "2026-09-01T12:00:00.000Z",
+  "updatedAt": "2026-09-01T12:00:00.000Z"
+}

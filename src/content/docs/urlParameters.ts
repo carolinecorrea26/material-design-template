@@ -296,7 +296,7 @@ export const urlParametersAdditional: UrlParameterAdditionalEntry[] = [
     newValues: ['Opaque session identifier; not an authorization credential.'],
     newBehavior: [requirementUrlContract('mfaSessionId').behavior],
     notes: 'The MFA proof remains in the separate Site-scoped tab-local handle. No campaign configuration or Site visibility gate.',
-    sourceRefs: ['requirements/global/products.json', 'src/services/applicantSaveService.ts'],
+    sourceRefs: ['requirements/global/coverage/products/url-parameters.json', 'src/services/applicantSaveService.ts'],
   },
   {
     parameter: "variant",

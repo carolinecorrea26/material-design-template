@@ -11,7 +11,7 @@
       "id": "coverage-question-participation",
       "name": "Select questions for the selected coverage",
       "status": "confirmed",
-      "statement": "Collect the configured questions for the selected categories and applicable people. Coverage can add application-only product facts and spouse questions. Quote uses the member questions assigned to the calculator. Conditional follow-ups, including tobacco details, depend on the current answers.",
+      "statement": "Collect the configured questions for the selected categories and applicable people. Coverage can add application-only product facts and spouse questions. Quote collects member gender before category selection. Coverage uses the gender answers from Eligibility. Conditional follow-ups, including tobacco details, depend on the current answers.",
       "source": "src/config/fields/homeQuoteFields.ts; src/app/workflows/QuoteCalculator.tsx; src/app/useCoverageState.ts"
     },
     {
@@ -34,14 +34,14 @@
       "name": "Scope rider notes to their applicant election",
       "status": "confirmed",
       "statement": "A rider definition may author applicantDescriptions keyed by member, spouse or child. Coverage election controls show only the current applicant’s wording; member-only quote controls use the member wording. Generic rider description remains for shared offering overviews and riders with no scoped copy. Do not display another applicant’s amount limits inside an applicant-specific rider control.",
-      "source": "User correction November 14, 2026; src/domain/riderDescription.ts; requirements/global/products.json"
+      "source": "User correction November 14, 2026; src/domain/riderDescription.ts; requirements/global/coverage/products/riders.json"
     },
     {
       "id": "coverage-product-copy-and-verified-spouse-cap",
       "name": "Use shared product wording and informational alerts",
       "status": "confirmed",
       "statement": "Product definitions own marketing descriptions, informational product alerts and applicant-specific notes. Coverage cards use those alerts for information and show blocking election feedback through page validation. Product card estimates use the primary theme color.",
-      "source": "User prototype review December 2, 2026; src/domain/dependentPolicy.ts; src/domain/prototypeCoverageDecision.ts; src/domain/coverageHousehold.ts; requirements/global/products.json; requirements/parked/sites/asce/products.json"
+      "source": "User prototype review December 2, 2026; src/domain/dependentPolicy.ts; src/domain/prototypeCoverageDecision.ts; src/domain/coverageHousehold.ts; requirements/global/coverage/products/policies/; requirements/sites/asce/coverage/products/policies/"
     },
     {
       "id": "coverage-dependent-only-confirmation",
@@ -65,7 +65,7 @@
       "status": "confirmed",
       "statement": "Show the inline estimate summary when a product is elected, including while its rate is pending or unavailable. Recalculate from the current elections and effective rate presentation settings. The separate cart drawer can open with an empty cart.",
       "replaces": ["rule-home-quote-tool-estimated-cost-panel-uses-the-shared-totalcostsummary-component", "rule-coverage-cart-inline-cart-hidden-until-a-product-is-selected"],
-      "source": "src/components/coverage/CoverageCart.tsx; src/app/workflows/QuoteCalculator.tsx; requirements/global/presentation/coverage.json"
+      "source": "src/components/coverage/CoverageCart.tsx; src/app/workflows/QuoteCalculator.tsx; requirements/global/configurations/presentation/coverage.json"
     }
   ]
 }

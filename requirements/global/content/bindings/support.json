@@ -1,0 +1,59 @@
+{
+  "bindings": [
+    {
+      "position": 320,
+      "key": "support.title",
+      "target": "shared.support.title"
+    },
+    {
+      "position": 321,
+      "key": "support.technical-title",
+      "target": "shared.support.technicalTitle"
+    },
+    {
+      "position": 322,
+      "key": "support.technical-email-label",
+      "target": "shared.support.technicalEmailLabel"
+    },
+    {
+      "position": 323,
+      "key": "support.technical-email-address",
+      "target": "shared.support.technicalEmailAddress"
+    },
+    {
+      "position": 324,
+      "key": "support.administrator-suffix",
+      "target": "shared.support.administratorSuffix"
+    },
+    {
+      "position": 325,
+      "key": "support.call-label",
+      "target": "shared.support.callLabel"
+    },
+    {
+      "position": 326,
+      "key": "support.email-label",
+      "target": "shared.support.emailLabel"
+    },
+    {
+      "position": 327,
+      "key": "support.website-label",
+      "target": "shared.support.websiteLabel"
+    },
+    {
+      "position": 328,
+      "key": "support.application-reference",
+      "target": "shared.support.applicationReference"
+    },
+    {
+      "position": 329,
+      "key": "support.confirmation-reference",
+      "target": "shared.support.confirmationReference"
+    },
+    {
+      "position": 330,
+      "key": "support.email-subject",
+      "target": "shared.support.emailSubject"
+    }
+  ]
+}

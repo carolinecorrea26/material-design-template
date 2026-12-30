@@ -1,10 +1,10 @@
-import { isApplicationDetailPage } from './applicationDetailRequirements';
-import { isCollectionPage } from './collectionRequirements';
-import { isCoverageQuoteValidationPage } from './coverageQuoteRequirements';
-import { isEntryEligibilityPage } from './entryEligibilityRequirements';
-import { isHealthValidationPage } from './healthRequirements';
-import { isSubmissionValidationPage } from './submissionRequirements';
-import { isWorkflowValidationPage } from './workflowLibrary';
+import { isApplicationDetailPage } from './shared/applicationDetailRequirements';
+import { isCollectionPage } from './shared/collectionRequirements';
+import { isCoverageQuoteValidationPage } from './shared/coverageQuoteRequirements';
+import { isEntryEligibilityPage } from './shared/entryEligibilityRequirements';
+import { isHealthValidationPage } from './shared/healthRequirements';
+import { isSubmissionValidationPage } from './shared/submissionRequirements';
+import { isWorkflowValidationPage } from './shared/workflowLibrary';
 
 const domainAliases: Record<string, string> = {
   'client-information': 'overview', 'site-preview': 'overview',

@@ -1,0 +1,74 @@
+{
+  "siteDocuments": [
+    {
+      "id": "{{site}}.footer.termsOfUseContent",
+      "key": "{{site}}.footer.termsOfUseContent",
+      "siteKey": "{{site}}",
+      "documentKey": "footer.termsOfUseContent",
+      "position": 0,
+      "displayId": 116742127134503,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/asce.footer.termsOfUseContent"
+    },
+    {
+      "id": "{{site}}.footer.privacyNoticeContent",
+      "key": "{{site}}.footer.privacyNoticeContent",
+      "siteKey": "{{site}}",
+      "documentKey": "footer.privacyNoticeContent",
+      "position": 1,
+      "displayId": 91906338017478,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/asce.footer.privacyNoticeContent"
+    },
+    {
+      "id": "{{site}}.product.li-term.brochure",
+      "key": "{{site}}.product.li-term.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-term.brochure",
+      "position": 2,
+      "displayId": 170480215437877,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/asce.product.li-term.brochure"
+    },
+    {
+      "id": "{{site}}.product.li-10yr.brochure",
+      "key": "{{site}}.product.li-10yr.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-10yr.brochure",
+      "position": 3,
+      "displayId": 7378795593557,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/asce.product.li-10yr.brochure"
+    },
+    {
+      "id": "{{site}}.product.li-20yr.brochure",
+      "key": "{{site}}.product.li-20yr.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-20yr.brochure",
+      "position": 4,
+      "displayId": 230040706456540,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/asce.product.li-20yr.brochure"
+    },
+    {
+      "id": "{{site}}.product.li-add.brochure",
+      "key": "{{site}}.product.li-add.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-add.brochure",
+      "position": 5,
+      "displayId": 123790412645380,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/asce.product.li-add.brochure"
+    },
+    {
+      "id": "{{site}}.product.di-ltd.brochure",
+      "key": "{{site}}.product.di-ltd.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.di-ltd.brochure",
+      "position": 6,
+      "displayId": 90304672004537,
+      "providedBy": null,
+      "sourceReference": "prototype:siteDocuments/asce.product.di-ltd.brochure"
+    }
+  ]
+}

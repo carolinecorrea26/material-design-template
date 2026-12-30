@@ -40,8 +40,9 @@ describe("shared illustrated applying steps", () => {
     illustrations.forEach((image, index) => {
       const step = image.parentElement!;
       expect(step.firstElementChild).toBe(image);
-      expect(step.querySelector("h3")?.textContent).toBe(homeDefaults.applyingSteps[index].title);
-      expect(step.textContent).toContain(homeDefaults.applyingSteps[index].body);
+      expect(step.querySelector("h3.MuiTypography-subtitle2")?.textContent).toBe(homeDefaults.applyingSteps[index].title);
+      const body = step.querySelector(".MuiTypography-body2");
+      expect(body?.textContent).toContain(homeDefaults.applyingSteps[index].body);
     });
   });
 

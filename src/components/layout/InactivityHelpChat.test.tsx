@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';
-import navigationCopy from '../../../requirements/global/content/navigation.json';
+import navigationCopy from '../../../requirements/global/content/wording/navigation.json';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
 import { applicantSupportPhone } from '../../domain/configuration';
 import { supportPhoneHref, supportWebsiteHref } from '../../data/siteSupport';

@@ -1,3 +1,4 @@
+import { enrollExampleSite } from './testSites';
 import { readFileSync } from 'node:fs';
 import { freshStartSource } from '../domain/freshStartCatalog';
 import { compileSharedCatalog } from '../persistence/sharedCatalog';
@@ -9,13 +10,10 @@ import type { SelectionPolicy } from '../domain/coverageSelectionPolicy';
 // Test infrastructure only. Enrollment and all policy values come from authored
 // requirements, through the same compiler as Library and the applicant runtime.
 export const journeyCatalog = compileSharedCatalog(JSON.parse(readFileSync('public/catalog/portal.json', 'utf8')));
-export const journeySiteKeys = Object.keys(freshStartSource().fields.sites).sort();
+export const journeySiteKeys = Object.keys(freshStartSource().siteApplication).sort();
 const libraries = new Map<string, PrototypeLibrary>();
 export function journeyLibrary(key: string, source?: RequirementCatalogSource) {
-  if (source) {
-    const data = key === 'example' ? { ...journeyCatalog.data, sites: [...journeyCatalog.data.sites, { ...journeyCatalog.data.sites.find(site => site.key === 'asce')!, key, id: key }] } : journeyCatalog.data;
-    return resolvePrototypeLibrary(data, key, 'journey-test:override', source);
-  }
+  if (source) return resolvePrototypeLibrary(journeyCatalog.data, key, 'journey-test:override', source);
   if (!libraries.has(key)) libraries.set(key, resolvePrototypeLibrary(journeyCatalog.data, key, 'journey-test'));
   return libraries.get(key)!;
 }
@@ -41,6 +39,7 @@ export function journeyAssignment<T = CoverageJourneyPolicy>(source: Requirement
  * another real Site or changing any confirmed Site policy. */
 export function syntheticJourneySource() {
   const source = structuredClone(freshStartSource());
+  enrollExampleSite(source);
   source.fields.sites.example = structuredClone(source.fields.sites.asce);
   source.fields.sitePages!.example = structuredClone(source.fields.sitePages!.asce);
   source.siteProducts.example = structuredClone(source.siteProducts.asce);

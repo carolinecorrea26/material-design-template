@@ -1,0 +1,50 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.ama-mock-lookup",
+      "sourceReference": "User decisions October 20, 2026: add AMA mock lookup and ABE landing notice viewer; preserve ABE Review",
+      "subjectTable": "sites",
+      "subjectKey": "ama",
+      "predicate": "membershipLookup",
+      "status": "documented",
+      "value": {
+        "authority": "User decisions October 20, 2026: add AMA mock lookup and ABE landing notice viewer; preserve ABE Review",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "Main!R118",
+          "Main!R119"
+        ],
+        "interpretation": "Lookup on Membership continuation uses the applicant's shared name and DOB; the lookup dialog supplies DOB up front and carries it to standardized Eligibility. Persist synthetic Medical Education Number and membership result with the application. No match permits non-member entry. Real AMA integration and detailed XML remain flagged requirements outside this mock implementation.",
+        "owners": [
+          {
+            "table": "configurationValues",
+            "key": "ama.membershipLookup",
+            "column": "value",
+            "reviewedValue": {
+              "provider": "ama-mock",
+              "title": "AMA record lookup"
+            }
+          }
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "ama.membershipLookup",
+            "column": "value"
+          }
+        ],
+        "productionIntegration": {
+          "status": "flagged-requirement",
+          "completionBlocking": false,
+          "missing": [
+            "AMA API contract and credentials",
+            "Approved data mapping",
+            "Full XML work remains in the separate deferred scope"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "analyticsTags": [
+    {
+      "position": 131,
+      "id": "portal.v1/coverage/field/coverage-amount%3Ali-15yr%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-amount:li-15yr:member",
+      "label": "Coverage Amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "ama"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Coverage Amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 172,
+      "id": "portal.v1/coverage/field/coverage-applicant%3Ali-15yr%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-applicant:li-15yr:member",
+      "label": "Applicant selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "ama"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Applicant selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 215,
+      "id": "portal.v1/coverage/field/coverage-rider%3Ali-15yr%3Aadd%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-rider:li-15yr:add:member",
+      "label": "Accidental Death & Dismemberment",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "ama"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Accidental Death & Dismemberment; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 216,
+      "id": "portal.v1/coverage/field/coverage-rider%3Ali-15yr%3Awop%3Amember",
+      "pageId": "coverage",
+      "elementKey": "coverage-rider:li-15yr:wop:member",
+      "label": "Waiver of Premium Rider",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "ama"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Waiver of Premium Rider; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Product/applicant selected; eligibility and amount rules apply; Product/applicant selected; eligibility and amount rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

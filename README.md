@@ -61,7 +61,7 @@ file is the generated runtime bundle. Reviewed definitions are authored under
 [`requirements/`](requirements/), following the
 [fresh-start ownership specification](docs/requirements-spec/README.md). The section
 files listed in [`public/catalog/manifest.json`](public/catalog/manifest.json) retain
-identity records and parked evidence; they are not a second authoring source for
+identity records and historical evidence; they are not a second authoring source for
 migrated requirements.
 
 ```text
@@ -73,11 +73,10 @@ public/catalog/portal.json
 
 Edit the owning requirements source, retaining stable IDs and relationships:
 
-- Global definitions/defaults: `requirements/global/`, the shared page files in
-  `requirements/parked/`, and `requirements/mappings/`.
+- Global definitions and defaults live under `requirements/global/`, organized by [Library subject](docs/requirements-spec/README.md#folder-layout).
 - Effective-Site assignments, values, content selections and permitted overrides:
-  `requirements/parked/sites/<site>/`.
-- Retained identities and parked evidence: the catalog section files, only for
+  `requirements/sites/<site>/`.
+- Retained identities and historical evidence: the catalog section files, only for
   records that have not transferred to fresh-start ownership.
 
 Run `npm run catalog:build` for value-only JSON changes that leave generated
@@ -114,9 +113,9 @@ changing any Site's product assignments or policies.
 
 The Library's Pages and Fields tables project the same compiled requirements as
 the prototype and Storybook. Page definitions/layouts are authored in
-`requirements/parked/<page>.json`; shared fields, options and validation definitions
+`requirements/global/pages/definitions/<page>.json`; shared fields, options and validation definitions
 have their fresh-start owners under `requirements/global/`, with field details
-in `requirements/parked/field-details.json`. Mappings bind those definitions to
+in `requirements/global/fields/definitions/`. Mappings bind those definitions to
 pages/components and people. Stable table names, applicant-facing labels, field
 defaults and input metadata project from these sources into the catalog records.
 
@@ -179,7 +178,7 @@ Storybook builds.
 
 Prototype, Library and Storybook enrollment derives from the fresh-start Site source folders.
 Adding a Site requires migrating its assignments.
-Other Sites remain parked in the catalog parts. `test:fresh-start` includes the
+Other Sites are retained as historical records in the catalog parts. `test:fresh-start` includes the
 restoration cases. Application builds type-check source and stories; Vitest owns
 the focused test selection.
 See the [restoration scope and ownership](docs/requirements-spec/sites.md).
@@ -209,7 +208,7 @@ Components are grouped by responsibility. `forms` owns FieldRenderer and its inp
 Storybook owns component browsing under **Layout**, **Forms**, **Pages**, **Dialogs**, **Feedback**, **Transitions**, and **Reusable components**. Each component has one canonical record; page examples and the reuse index reference it. Portal Library retains contextual Storybook links on Pages and Fields, with no separate Components section. Existing CSF `id` values preserve deep links. Admin Center stories are excluded.
 
 Canonical component registrations, parts, roles and Storybook bindings are authored
-in `requirements/global/components.json`. The compiler reconstructs those records;
+in `requirements/global/components/registrations/`. The compiler reconstructs those records;
 `node scripts/generate-component-catalog.mjs --write-catalog` refreshes generated
 usage/example annotations from source. Run `npm run docs:abe` afterward.
 `catalog:check` rejects differences between the generated inventory, saved catalog

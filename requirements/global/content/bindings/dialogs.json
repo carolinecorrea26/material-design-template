@@ -1,0 +1,69 @@
+{
+  "bindings": [
+    {
+      "position": 208,
+      "key": "dialogs.confirmation.edit-application.title",
+      "target": "dialogs.confirmation.editApplication.title"
+    },
+    {
+      "position": 209,
+      "key": "dialogs.confirmation.edit-application.message",
+      "target": "dialogs.confirmation.editApplication.message"
+    },
+    {
+      "position": 210,
+      "key": "dialogs.send-application.send-to-applicant.title",
+      "target": "dialogs.sendApplication.sendToApplicant.title"
+    },
+    {
+      "position": 211,
+      "key": "dialogs.send-application.send-to-applicant.intro-text",
+      "target": "dialogs.sendApplication.sendToApplicant.introText"
+    },
+    {
+      "position": 212,
+      "key": "dialogs.send-application.request-edit-to-application.title",
+      "target": "dialogs.sendApplication.requestEditToApplication.title"
+    },
+    {
+      "position": 213,
+      "key": "dialogs.send-application.request-edit-to-application.intro-text",
+      "target": "dialogs.sendApplication.requestEditToApplication.introText"
+    },
+    {
+      "position": 420,
+      "key": "dialogs.send-application.default-title",
+      "target": "dialogs.sendApplication.shared.defaultTitle"
+    },
+    {
+      "position": 421,
+      "key": "dialogs.send-application.default-intro",
+      "target": "dialogs.sendApplication.shared.defaultIntro"
+    },
+    {
+      "position": 422,
+      "key": "dialogs.send-application.send",
+      "target": "dialogs.sendApplication.shared.send"
+    },
+    {
+      "position": 423,
+      "key": "dialogs.send-application.cancel",
+      "target": "dialogs.sendApplication.shared.cancel"
+    },
+    {
+      "position": 424,
+      "key": "dialogs.send-application.name",
+      "target": "dialogs.sendApplication.shared.name"
+    },
+    {
+      "position": 425,
+      "key": "dialogs.send-application.email",
+      "target": "dialogs.sendApplication.shared.email"
+    },
+    {
+      "position": 426,
+      "key": "dialogs.send-application.missing-value",
+      "target": "dialogs.sendApplication.shared.missingValue"
+    }
+  ]
+}

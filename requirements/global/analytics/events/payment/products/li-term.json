@@ -1,0 +1,78 @@
+{
+  "analyticsTags": [
+    {
+      "position": 712,
+      "id": "portal.v1/payment/field/payment-frequency%3Ali-term",
+      "pageId": "payment",
+      "elementKey": "payment-frequency:li-term",
+      "label": "Payment Frequency",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Payment Frequency; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Selected product with nonzero amount; payment information enabled; Selected product with nonzero amount; payment information enabled",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 733,
+      "id": "portal.v1/payment/field/payment-method%3Ali-term",
+      "pageId": "payment",
+      "elementKey": "payment-method:li-term",
+      "label": "Payment Method",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Payment Method; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Selected product with nonzero amount; payment information enabled; Selected product with nonzero amount; payment information enabled",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

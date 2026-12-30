@@ -1,0 +1,14 @@
+{
+  "bindings": [
+    {
+      "position": 319,
+      "key": "handoff.continue",
+      "target": "handoff.continue"
+    },
+    {
+      "position": 407,
+      "key": "handoff.image-unavailable",
+      "target": "handoff.imageUnavailable"
+    }
+  ]
+}

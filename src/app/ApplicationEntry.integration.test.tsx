@@ -1,3 +1,6 @@
+import * as devFixtures from "../dev/utils/generateFormData";
+import * as applicantSaveService from "../services/applicantSaveService";
+import { applicationRecovery } from "../content/applicationRecovery";
 import { RATE_CALCULATION_DELAY_MS } from "../config/coverageConstants";
 import { act, type ComponentType } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -7,7 +10,7 @@ import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prot
 import { applicationStorageKey, type ApplicationFormValues } from "./ApplicationFormContext";
 import { applicationSessionStorage } from "./applicationSessionStorage";
 import { applicationTimeoutKey, timeoutMilliseconds } from "./applicationTimeout";
-import asceEligibility from "../../requirements/parked/sites/asce/eligibility.json";
+import asceEligibility from "../../requirements/sites/asce/configurations/eligibility.json";
 import verificationFixture from "../../requirements/global/prototype-fixtures/verification.json";
 import { requirementText } from "../domain/requirementContent";
 import { candidateMockRatingService } from "../mock/client";
@@ -338,7 +341,7 @@ it("keeps Continue application on the resume path without renewing or clearing t
   await open("/?site=asce", true);
   const deadline = sessionStorage.getItem(applicationTimeoutKey("asce"));
   const draft = sessionStorage.getItem(applicationStorageKey("asce"));
-  await clickLink(requirementText("home.hero.secondary-cta-label"));
+  await clickLink(library.content.home.hero.secondaryCtaLabel);
   expect(router.state.location.pathname).toBe("/resume");
   expect(sessionStorage.getItem(applicationTimeoutKey("asce"))).toBe(deadline);
   expect(sessionStorage.getItem(applicationStorageKey("asce"))).toBe(draft);
@@ -358,6 +361,7 @@ it.each([false, true])("continues through Membership and Eligibility to Coverage
   expect(router.state.location.pathname, container.textContent ?? "").toBe("/eligibility");
   await fill("zip-postal-code", "10001");
   await fill("birth-date", "01/15/1990");
+  await choose("gender", "male");
   await submit("eligibility");
   expect(router.state.location.pathname, container.textContent ?? "").toBe("/coverage");
   expect(container.querySelector("#coverage-form")).not.toBeNull();
@@ -365,7 +369,6 @@ it.each([false, true])("continues through Membership and Eligibility to Coverage
   expect(container.textContent).not.toContain("Your session has timed out");
   if (campaign) {
     await act(async () => container.querySelector<HTMLInputElement>('input[name="coverage-categories"][value="LI"]')!.click());
-    await act(async () => container.querySelector<HTMLInputElement>('input[name="gender"][value="male"]')!.click());
     await act(async () => container.querySelector<HTMLInputElement>('input[name="smoker"][value="no"]')!.click());
     await act(async () => [...container.querySelectorAll<HTMLButtonElement>("button")].find(button => button.textContent?.trim() === requirementText("coverage.reveal.button"))!.click());
     const amount = document.getElementById("li-term:member-amount") as HTMLInputElement;
@@ -385,6 +388,58 @@ it.each([false, true])("continues through Membership and Eligibility to Coverage
 });
 
 it.each(["passed", "failed", "skipped"] as const)("runs the existing-insured-member TPA flow and gates the portfolio after verification is %s", async outcome => {
+  await startAsceApplication({ verification: outcome });
+  const portfolio = [...container.querySelectorAll<HTMLButtonElement>("button")].find(button => button.textContent?.trim() === requirementText("coverage.portfolio.button"));
+  const saved = JSON.parse(sessionStorage.getItem(applicationStorageKey("asce"))!);
+  expect(saved).toMatchObject({ "tpa-existing-member": true, "tpa-active-coverage": true, "tpa-verified": outcome === "passed", "tpa-portfolio-enabled": outcome === "passed" });
+  if (outcome === "passed") {
+    expect(portfolio).toBeDefined();
+    await act(async () => portfolio!.click());
+    expect(document.body.textContent).toContain(library.content.help.coveragePortfolio.title);
+    expect(document.body.textContent).toContain("$250,000");
+    expect(document.body.textContent).toContain("Term Life Insurance");
+    await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="Close drawer"]')!.click());
+  } else {
+    expect(portfolio).toBeUndefined();
+    expect(saved["tpa-submission-decision"]).toBe("manual-review");
+  }
+  await act(async () => container.querySelector<HTMLInputElement>('input[name="coverage-categories"][value="LI"]')!.click());
+  await act(async () => container.querySelector<HTMLInputElement>('input[name="smoker"][value="no"]')!.click());
+  const reveal = [...container.querySelectorAll<HTMLButtonElement>("button")].find(button => button.textContent?.trim() === requirementText("coverage.reveal.button"))!;
+  await act(async () => reveal.click());
+  const amountSelect = document.getElementById("li-term:member-amount");
+  expect(amountSelect, container.textContent ?? "").not.toBeNull();
+  await act(async () => amountSelect!.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 })));
+  const options = [...document.querySelectorAll<HTMLElement>('[role="option"]')].map(option => option.textContent?.trim());
+  expect(options).toContain("$750,000");
+  expect(options.includes("$1,000,000")).toBe(outcome !== "passed");
+  const numeric = options.map(value => Number(value?.replace(/[$,]/g, ""))).filter(Number.isFinite);
+  expect(Math.max(...numeric)).toBe(outcome === "passed" ? 750000 : 1000000);
+});
+
+type AsceHousehold = {
+  verification?: "passed" | "failed" | "skipped";
+  spouse?: boolean;
+  child?: boolean;
+  homePhone?: boolean;
+};
+
+async function choose(name: string, value?: string) {
+  const selector = value ? `input[name="${name}"][value="${value}"]` : `input[name="${name}"]`;
+  const input = document.querySelector<HTMLInputElement>(selector);
+  expect(input, `${router.state.location.pathname}: ${selector}`).toBeTruthy();
+  await act(async () => input!.click());
+  expect(input!.checked).toBe(true);
+}
+
+async function clickButton(label: string, parent: ParentNode = document) {
+  const button = [...parent.querySelectorAll<HTMLButtonElement>("button")].find(node => node.textContent?.trim() === label);
+  expect(button, label).toBeDefined();
+  await act(async () => button!.click());
+  await finishFormTransition();
+}
+
+async function startAsceApplication({ verification: outcome, spouse, child, homePhone }: AsceHousehold) {
   const facts = asceEligibility.tpa.prototypeRecords[0].facts;
   await open("/?site=asce");
   // Keep the separate synthetic-rating HTTP service deterministic while the
@@ -392,16 +447,47 @@ it.each(["passed", "failed", "skipped"] as const)("runs the existing-insured-mem
   vi.spyOn(candidateMockRatingService, "quote").mockImplementation(async () => ({ mode: "mock", premiumCents: 12000, expiresAt: Date.now() + 60000, authority: "Synthetic test rates" }));
   await clickStartApplication();
   await act(async () => container.querySelector<HTMLInputElement>('input[name="membership"][value="yes"]')!.click());
-  await fill("first-name", facts["first-name"]); await fill("last-name", facts["last-name"]);
+  await fill("first-name", outcome ? facts["first-name"] : "Jordan"); await fill("last-name", facts["last-name"]);
   await fill("email", "verified.member@example.test"); await fill("phone", "2125550123");
   expect(container.querySelector<HTMLInputElement>('input[name="phone-type"]')?.value).toBe("mobile");
+  if (homePhone) {
+    await act(async () => document.getElementById("phone-type")!.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 })));
+    await act(async () => document.querySelector<HTMLElement>('[role="option"][data-value="home"]')!.click());
+  }
   await fill("member-id", facts["member-id"]);
   await submit("membership");
   expect(router.state.location.pathname).toBe("/eligibility");
   await fill("zip-postal-code", "10001");
   const [year, month, day] = facts["birth-date"].split("-");
   await fill("birth-date", `${month}/${day}/${year}`);
+  await choose("gender", "male");
+  if (spouse) {
+    await choose("dependents", "spouse");
+    expect(container.textContent).toContain(requirementText("eligibility.note.spouse"));
+    await choose("spouse-membership", child ? "yes" : "no");
+    expect(container.querySelector('input[name="spouse-member-id"]')).toBeNull();
+    await fill("spouse-first-name", "Casey");
+    await fill("spouse-last-name", "Morgan");
+    await fill("spouse-birth-date", "05/01/1992");
+    await choose("spouse-gender", "female");
+  }
+  if (child) {
+    await choose("dependents", "child");
+    expect(container.textContent).toContain(requirementText("eligibility.note.children"));
+    await clickButton("Add Child");
+    await fill("child-first-name", "Avery");
+    await fill("child-last-name", "Morgan");
+    await fill("child-birth-date", "04/15/2015");
+    await choose("child-gender", "female");
+    await choose("child-full-time-student", "no");
+    await clickButton(requirementText("list.save"));
+    await act(async () => vi.advanceTimersByTimeAsync(400));
+  }
   await submit("eligibility");
+  if (!outcome) {
+    expect(router.state.location.pathname, container.textContent?.slice(-500)).toBe("/coverage");
+    return;
+  }
   expect(router.state.location.pathname).toBe("/eligibility");
   expect([...document.querySelectorAll('[role="dialog"]')].map(dialog => dialog.textContent).join("\n")).toContain(requirementText("eligibility.verification.address.title"));
   await fill("street-address", "100 Example Avenue"); await fill("city", "New York");
@@ -423,31 +509,223 @@ it.each(["passed", "failed", "skipped"] as const)("runs the existing-insured-mem
   await act(async () => vi.advanceTimersByTimeAsync(16));
   await finishFormTransition();
   expect(router.state.location.pathname, container.textContent ?? "").toBe("/coverage");
-  const portfolio = [...container.querySelectorAll<HTMLButtonElement>("button")].find(button => button.textContent?.trim() === requirementText("coverage.portfolio.button"));
-  const saved = JSON.parse(sessionStorage.getItem(applicationStorageKey("asce"))!);
-  expect(saved).toMatchObject({ "tpa-existing-member": true, "tpa-active-coverage": true, "tpa-verified": outcome === "passed", "tpa-portfolio-enabled": outcome === "passed" });
-  if (outcome === "passed") {
-    expect(portfolio).toBeDefined();
-    await act(async () => portfolio!.click());
-    expect(document.body.textContent).toContain(library.content.help.coveragePortfolio.title);
-    expect(document.body.textContent).toContain("$250,000");
-    expect(document.body.textContent).toContain("Term Life Insurance");
-    await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="Close drawer"]')!.click());
-  } else {
-    expect(portfolio).toBeUndefined();
-    expect(saved["tpa-submission-decision"]).toBe("manual-review");
+}
+
+type AsceElection = {
+  product: "li-term" | "di-ltd";
+  applicant: "member" | "spouse" | "child";
+  amount: number;
+};
+
+const memberTerm = { product: "li-term", applicant: "member", amount: 100000 } as const;
+const childTerm = { product: "li-term", applicant: "child", amount: 10000 } as const;
+const asceApplications: Array<{ name: string; household: AsceHousehold; elections: AsceElection[]; rider?: boolean; editMember?: boolean; editResidence?: boolean; retrySigning?: boolean }> = [
+  { name: "member", household: { homePhone: true }, elections: [memberTerm], editMember: true },
+  { name: "spouse only", household: { spouse: true }, elections: [{ product: "di-ltd", applicant: "spouse", amount: 500 }] },
+  { name: "child only with verified member Life", household: { child: true, verification: "passed" }, elections: [childTerm] },
+  { name: "family", household: { spouse: true, child: true }, elections: [memberTerm, { product: "li-term", applicant: "spouse", amount: 50000 }, childTerm] },
+  { name: "Maryland member and child", household: { child: true }, editResidence: true, retrySigning: true, elections: [memberTerm, childTerm] },
+  { name: "multiple products with CIR", household: {}, elections: [memberTerm, { product: "di-ltd", applicant: "member", amount: 1500 }], rider: true },
+];
+
+async function selectBenefit(id: string, amount: number) {
+  const select = document.getElementById(id);
+  expect(select, id).toBeTruthy();
+  await act(async () => select!.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 })));
+  const option = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(node => node.textContent?.trim() === "$" + amount.toLocaleString("en-US"));
+  expect(option, `${id}: ${amount}`).toBeTruthy();
+  await act(async () => option!.click());
+  await act(async () => vi.advanceTimersByTimeAsync(400));
+}
+
+async function checkFirstCoverage(amount: number) {
+  await act(async () => vi.advanceTimersByTimeAsync(RATE_CALCULATION_DELAY_MS));
+  const close = document.querySelector<HTMLButtonElement>(`button[aria-label="${requirementText("coverage.coverage-cart.close-coverage-requested")}"]`);
+  expect(close).toBeTruthy();
+  const drawer = close!.closest('[role="dialog"]');
+  expect(drawer?.textContent).toContain("$" + amount.toLocaleString("en-US"));
+  expect(drawer?.textContent).toContain(requirementText("coverage.estimated-cost"));
+  await act(async () => close!.click());
+  await act(async () => vi.advanceTimersByTimeAsync(400));
+}
+
+async function checkMemberChanges() {
+  await selectBenefit("li-term:member-amount", 200000);
+  await act(async () => vi.advanceTimersByTimeAsync(RATE_CALCULATION_DELAY_MS));
+  const summary = container.querySelector<HTMLButtonElement>('button[aria-label="Open coverage summary, 1 item"]');
+  expect(summary).toBeTruthy();
+  await act(async () => summary!.click());
+  const drawer = document.querySelector('[role="dialog"]')!;
+  expect(drawer.textContent).toContain("$200,000");
+  expect(drawer.textContent).not.toContain("$100,000");
+  await act(async () => drawer.querySelector<HTMLButtonElement>('button[aria-label^="Remove "]')!.click());
+  await clickButton(requirementText("coverage.coverage-cart.remove"), document.querySelector('[role="alertdialog"]')!);
+  expect(drawer.textContent).toContain(requirementText("coverage.coverage-cart.no-coverage-selected-yet"));
+  await act(async () => drawer.querySelector<HTMLButtonElement>('button[aria-label="Close requested coverage"]')!.click());
+  await act(async () => vi.advanceTimersByTimeAsync(400));
+  expect(container.querySelector<HTMLInputElement>('input[name="li-term:member-selected"]')?.checked).toBe(false);
+  await selectBenefit("li-term:member-amount", 100000);
+  await choose("li-term:member-selected");
+}
+
+async function fillSupportingFields() {
+  await act(async () => window.dispatchEvent(new CustomEvent("devtools:fillform")));
+  for (const input of container.querySelectorAll<HTMLInputElement>('input[type="radio"][value="no"]')) {
+    if (!input.checked && input.isConnected) await act(async () => input.click());
   }
-  await act(async () => container.querySelector<HTMLInputElement>('input[name="coverage-categories"][value="LI"]')!.click());
-  await act(async () => container.querySelector<HTMLInputElement>('input[name="gender"][value="male"]')!.click());
-  await act(async () => container.querySelector<HTMLInputElement>('input[name="smoker"][value="no"]')!.click());
-  const reveal = [...container.querySelectorAll<HTMLButtonElement>("button")].find(button => button.textContent?.trim() === requirementText("coverage.reveal.button"))!;
-  await act(async () => reveal.click());
-  const amountSelect = document.getElementById("li-term:member-amount");
-  expect(amountSelect, container.textContent ?? "").not.toBeNull();
-  await act(async () => amountSelect!.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 })));
-  const options = [...document.querySelectorAll<HTMLElement>('[role="option"]')].map(option => option.textContent?.trim());
-  expect(options).toContain("$750,000");
-  expect(options.includes("$1,000,000")).toBe(outcome !== "passed");
-  const numeric = options.map(value => Number(value?.replace(/[$,]/g, ""))).filter(Number.isFinite);
-  expect(Math.max(...numeric)).toBe(outcome === "passed" ? 750000 : 1000000);
-});
+}
+
+async function changeResidenceFromReview() {
+  const notice = library.client.reviewPolicy!.fraud.byJurisdiction.MD;
+  expect(container.textContent).toContain("10001");
+  expect(container.textContent).not.toContain(notice);
+  expect(notice).toBeTruthy();
+  const edit = container.querySelector<HTMLButtonElement>('button[aria-label="Edit Eligibility"]');
+  expect(edit).toBeTruthy();
+  await act(async () => edit!.click());
+  await clickButton(requirementText("review.edit.confirm"));
+  expect(router.state.location.pathname).toBe("/eligibility");
+  expect(container.textContent).toContain("AVERY MORGAN");
+  await fill("zip-postal-code", "21201");
+  await submit("eligibility");
+  expect(router.state.location.pathname).toBe("/coverage");
+  await act(async () => vi.advanceTimersByTimeAsync(RATE_CALCULATION_DELAY_MS));
+  for (const applicant of ["member", "child"]) {
+    expect(container.querySelector<HTMLInputElement>(`input[name="li-term:${applicant}-selected"]`)?.checked).toBe(true);
+  }
+  // Submit the restored forms unchanged so autofill cannot hide lost answers.
+  for (const page of ["coverage", "beneficiary", "contact", "profile"]) {
+    expect(router.state.location.pathname, container.textContent?.slice(-650)).toBe("/" + page);
+    await submit(page);
+    await act(async () => vi.advanceTimersByTimeAsync(4000));
+  }
+  expect(router.state.location.pathname, container.textContent?.slice(-500)).toBe("/review");
+  expect(container.textContent).toContain("Zip / Postal Code21201State / ProvinceMaryland");
+  expect(container.textContent).not.toContain("Zip / Postal Code10001State / ProvinceNew York");
+  expect(container.textContent).toContain(notice);
+}
+
+it.each(asceApplications)("ASCE Home to Receipt for $name", async ({ household, elections, rider, editMember, editResidence, retrySigning }) => {
+  await startAsceApplication(household);
+  // Use the prototype's form filler only for the current supporting form. Its
+  // standalone preview mode also generates synthetic answers for previous pages.
+  vi.spyOn(devFixtures, "generateFormDataUpToPage").mockImplementation((_page, current) => current ?? {});
+  const life = elections.some(item => item.product === "li-term");
+  const disability = elections.some(item => item.product === "di-ltd");
+  if (life) await choose("coverage-categories", "LI");
+  if (disability) await choose("coverage-categories", "DI");
+  expect(container.querySelector('input[name="gender"], input[name="spouse-gender"]')).toBeNull();
+  if (life) {
+    await choose("smoker", "no");
+    if (household.spouse) {
+      await choose("spouse-smoker", "no");
+    }
+  }
+  if (disability) {
+    await fill("hours-worked-per-week", "40");
+    await fill("average-monthly-income", "10000");
+    await choose("self-employed-under-one-year", "no");
+    if (household.spouse) await fill("spouse-hours-worked-per-week", "40");
+  }
+  await clickButton(requirementText("coverage.reveal.button"));
+  for (const [index, { product, applicant, amount }] of elections.entries()) {
+    const id = `${product}:${applicant}`;
+    if (applicant === "member" || (life && applicant === "spouse")) await selectBenefit(`${id}-amount`, amount);
+    await choose(`${id}-selected`);
+    if (index === 0) await checkFirstCoverage(amount);
+  }
+  if (editMember) await checkMemberChanges();
+  if (rider) await choose("li-term:cir:member-selected");
+  await act(async () => vi.advanceTimersByTimeAsync(RATE_CALCULATION_DELAY_MS));
+  await submit("coverage");
+  if (!elections.some(item => item.applicant === "member")) await clickButton(requirementText("coverage.dialog.dependent.confirm"));
+  const visited: string[] = [];
+
+  for (let step = 0; step < 15 && router.state.location.pathname !== "/receipt"; step++) {
+    const page = router.state.location.pathname.slice(1);
+    expect(visited, `${page}: ${container.textContent?.slice(-600)}`).not.toContain(page);
+    visited.push(page);
+    const handoff = () => document.querySelector<HTMLButtonElement>('[role="dialog"] button[aria-busy]');
+    if (handoff()) {
+      if (page === "docusign" && retrySigning) {
+        const draft = sessionStorage.getItem(applicationStorageKey("asce"));
+        expect(JSON.parse(draft!).coverageAmounts).toMatchObject({ "li-term:member": 100000, "li-term:child": 10000 });
+        const submission = vi.spyOn(applicantSaveService, "advanceApplicationWorkflow").mockRejectedValueOnce(new Error("temporary failure"));
+        await act(async () => handoff()!.click());
+        await finishFormTransition();
+        expect(submission).toHaveBeenCalledWith("asce", "complete-signing");
+        expect(document.querySelector('[role="dialog"] [role="alert"]')?.textContent).toContain(applicationRecovery["technical-error"].message);
+        expect(router.state.location.pathname).toBe("/docusign");
+        expect(sessionStorage.getItem(applicationStorageKey("asce"))).toBe(draft);
+      }
+      for (let i = 0; i < 3 && handoff() && router.state.location.pathname === "/" + page; i++) {
+        await act(async () => handoff()!.click());
+        await act(async () => vi.advanceTimersByTimeAsync(4000));
+      }
+      continue;
+    }
+    if (page === "beneficiary") await choose("beneficiary-information-opt-in", "no");
+    else if (page === "payment") {
+      await choose("payment-information-opt-in", "yes");
+      for (const product of new Set(elections.map(item => item.product))) {
+        expect(container.textContent).toContain(library.products.find(row => row.id === product)!.name);
+        await choose(`payment-method:${product}`, "bill-me");
+      }
+      expect(container.textContent).toContain("Estimated monthly cost");
+      expect(container.textContent).toContain(requirementText("application.ui.your-payment-information-is-collected-as-part-of-the-application-but-you-will"));
+    } else if (page === "review") {
+      if (editResidence) await changeResidenceFromReview();
+      const saved = JSON.parse(sessionStorage.getItem(applicationStorageKey("asce"))!);
+      expect(saved.gender).toBe("male");
+      if (household.spouse) expect(saved["spouse-gender"]).toBe("female");
+      expect(container.textContent).toContain("verified.member@example.test");
+      if (household.child) {
+        expect(container.textContent).toContain("Avery");
+        expect(container.textContent).toContain("04/15/2015");
+      }
+      if (household.spouse) expect(container.textContent).toContain("Casey");
+      for (const { amount } of elections) expect(container.textContent).toContain("$" + amount.toLocaleString("en-US"));
+      for (const checkbox of container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:not(:checked)')) await act(async () => checkbox.click());
+    } else {
+      if (page === "contact" && household.homePhone) {
+        const saved = JSON.parse(sessionStorage.getItem(applicationStorageKey("asce"))!);
+        expect(saved["phone-type"]).toBe("home");
+        expect(saved.phone.replace(/\D/g, "")).toBe("2125550123");
+      }
+      if (page === "profile" && editMember) {
+        await fill("social-security-number", "12345");
+        await act(async () => vi.advanceTimersByTimeAsync(900));
+        const ssn = container.querySelector<HTMLInputElement>('input[name="social-security-number"]')!;
+        expect(ssn.value.replaceAll(" ", "")).toBe("•••••");
+        await submit("profile");
+        expect(ssn.getAttribute("aria-invalid")).toBe("true");
+        expect(router.state.location.pathname).toBe("/profile");
+      }
+      await fillSupportingFields();
+    }
+    await submit(page);
+    await act(async () => vi.advanceTimersByTimeAsync(4000));
+  }
+  expect(visited).toEqual(expect.arrayContaining(["contact", "review", "payment", "docusign"]));
+  const adultLife = elections.some(row => row.product === "li-term" && row.applicant !== "child");
+  expect(visited.filter(page => page.startsWith("health-"))).toEqual(adultLife ? ["health-qd"] : []);
+  expect(router.state.location.pathname).toBe("/receipt");
+  expect(container.textContent).toContain("Confirmation number:");
+  expect(container.textContent).toMatch(/APP-[A-F0-9]{12}/);
+  const cards = [...container.querySelectorAll('article[aria-label$=" coverage decision"]')];
+  expect(cards).toHaveLength(elections.length);
+  for (const { product, applicant, amount } of elections) {
+    const name = library.products.find(row => row.id === product)!.name;
+    const card = cards.find(row => row.getAttribute("aria-label") === `${library.content.shared.applicantLabels[applicant]} coverage decision` && row.textContent?.includes(name));
+    expect(card, `${product}:${applicant}`).toBeDefined();
+    const statuses = library.content.receipt.decisionStatuses;
+    const decision = product === "li-term" && applicant !== "child" ? statuses.conditionallyApproved : statuses.fullyUnderwritten;
+    expect(card!.textContent, `${product}:${applicant}`).toContain(decision.label);
+    expect(card!.querySelector("[data-decision-description]")?.textContent).toBe(decision.description);
+    const [requested, estimate, method] = card!.querySelectorAll("dd");
+    expect(requested.textContent).toBe("$" + amount.toLocaleString("en-US"));
+    expect(estimate.textContent).toMatch(/\$[\d,]+\.\d{2}\s*\/mo/);
+    expect(method.textContent).toContain("Bill me");
+  }
+  if (rider) expect(container.textContent).toContain("Chronic Illness Rider");
+}, 120000);

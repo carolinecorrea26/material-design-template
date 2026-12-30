@@ -1,8 +1,8 @@
 import type { CoverageDefinition } from "./coverage";
 import type { ClientCoverages } from "./configuration";
 import type { CoverageCategoryId } from "../config/coverageCategories";
-import presentationConfiguration from "../../requirements/global/configurations/product-presentation.json";
-import amountConfiguration from "../../requirements/global/configurations/coverage-amount-controls.json";
+import presentationConfiguration from "../../requirements/global/configurations/settings/product-presentation.json";
+import amountConfiguration from "../../requirements/global/configurations/settings/coverage-amount-controls.json";
 import type { CoverageApplicantId } from "./coverage";
 import { getCoverageAmountChoices } from '../utils/coverageAmounts';
 import { requirementCoverageMinimumAmounts } from './requirementCoveragePolicy';

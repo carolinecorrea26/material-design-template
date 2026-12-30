@@ -3,7 +3,7 @@ import { installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolveProtot
 import { matchesLibraryProject } from '../domain/libraryProjectState';
 import { rememberSavedApplication } from '../services/applicantSaveService';
 import { getMockEmailSamples } from './mockEmail';
-import presentation from '../../requirements/global/presentation-tokens.json';
+import presentation from '../../requirements/global/configurations/presentation-tokens.json';
 import { emailTemplateRows } from '../components/docs/emailTemplateRows';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
@@ -96,6 +96,7 @@ it('keeps portal addresses on the production domain and opens prototype routes',
   expect(recovery.querySelector('a[href*="/advisor-login"]')?.textContent).toBe('https://asce.nylinsure.com?form=advisor');
   expect(new URL(recovery.querySelector<HTMLAnchorElement>('a[href*="/resume?"]')!.href).searchParams.get('flow')).toBe('advisor-recovery');
   expect(recovery.querySelector('[data-email-footer] img')).toBeNull();
+  expect(recovery.querySelector('[data-component="site-support"]')).toBeNull();
   const invitation = new DOMParser().parseFromString(samples.find(sample => sample.type === 'advisor-sent-to-applicant')!.html, 'text/html');
   expect(new URL(invitation.querySelector<HTMLAnchorElement>('a[href*="/resume?"]')!.href).searchParams.get('flow')).toBe('advisor');
   expect(invitation.querySelector('[data-component="site-support"].MuiAlert-standardInfo')).not.toBeNull();
@@ -169,7 +170,7 @@ it('uses one detached effective revision for subjects, wording, contact and foot
   ]) expect(receipt.html).toContain(copy);
   expect(messages.find(message => message.type === 'autosave')?.subject).toBe('Effective Site save subject');
   expect(messages.filter(message => message.type.endsWith('purge-reminder') && message.type !== 'advisor-purge-reminder').map(message => message.subject))
-    .toEqual(['Effective Site deletion subject', 'Effective Site deletion subject']);
+    .toEqual(['Effective Site deletion subject']);
 });
 
 it('verifies template coverage, wording and email link scope across all enrolled Sites and layouts', () => {

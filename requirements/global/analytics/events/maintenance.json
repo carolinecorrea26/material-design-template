@@ -1,0 +1,35 @@
+{
+  "analyticsTags": [
+    {
+      "position": 888,
+      "id": "portal.v1/maintenance/page/page",
+      "pageId": "maintenance",
+      "elementKey": "page",
+      "label": "maintenance",
+      "kind": "page",
+      "events": [
+        "view"
+      ],
+      "trigger": "Element becomes visible",
+      "sites": [],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the maintenance page view.",
+      "source": "prototype-definition",
+      "sourceFile": "src/app/App.tsx",
+      "condition": "Effective page availability and applicant participation rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

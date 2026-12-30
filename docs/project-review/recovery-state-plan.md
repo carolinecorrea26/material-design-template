@@ -32,10 +32,10 @@ indicator, title, message, optional guidance, actions and shared Site support.
 All redirect-page indicators use the shared 48px size. The minimal recovery header and shared
 footer surround one centered card; empty optional slots leave no blank rows.
 
-`requirements/global/content/recovery.json` owns the wording.
-`requirements/parked/<page>.json` owns each global page declaration and content
+`requirements/global/content/wording/recovery.json` owns the wording.
+`requirements/global/pages/definitions/<page>.json` owns each global page declaration and content
 placement. `resume.json` owns the inline magic-link error placement;
-the superseded standalone `link-expired` page is retired. These global parked records are
+the superseded standalone `link-expired` page is retired. These global page records are
 fresh-start authoring sources, not legacy fallbacks. Compiled output is generated.
 Library, prototype and Storybook use the same projection. ASCE inherits the global
 structure and supplies its effective branding and contacts. No separate ASCE
@@ -88,7 +88,7 @@ User variant-by-variant decisions November 15, 2026. The one shared ApplicationE
 | Maintenance | Three Site slots: `recovery.maintenance.title`, `.message`, `.guidance`; global defaults, optional guidance |
 | Session expired | Global title, explanation and guidance; existing countdown redirect unchanged |
 
-Maintenance values belong in `parked/sites/<site>/pages/maintenance.json` → `content`; ASCE inherits all three global defaults. Existing bindings project them into `pages.maintenance.title`, `.subhead` and `.recoveryGuidance`. The default adapter imports global content; ApplicationErrorState reads the same effective ComponentContentContext for direct status and incident-based presentation. Empty guidance renders no extra text row. The static recovery definitions continue to own global selection, severity, icons, actions and layout.
+Maintenance values belong in `sites/<site>/pages/maintenance.json` → `content`; ASCE inherits all three global defaults. Existing bindings project them into `pages.maintenance.title`, `.subhead` and `.recoveryGuidance`. The default adapter imports global content; ApplicationErrorState reads the same effective ComponentContentContext for direct status and incident-based presentation. Empty guidance renders no extra text row. The static recovery definitions continue to own global selection, severity, icons, actions and layout.
 
 Action labels and behavior remain global for every variant; Maintenance still has no application-navigation actions. Site identity/branding and support contacts retain their independent effective configuration. No custom return time, save guarantee, additional error component, service interception or automatic failure routing is introduced. Link/code expiry stays inline on the reviewed Resume screens; the later CHG-087 session destination applies to MFA sessions. This completes redirect copy classification; unsupported variant/action overrides are rejected.
 
@@ -107,7 +107,7 @@ November 17, 2026: all six redirect cases remain one global ApplicationErrorStat
 
 Only Maintenance title, explanation and optional guidance accept the three already approved Site copy overrides. HTTP 400/404/500, unmapped technical-error and Session expired copy/actions remain global. Effective Site identity and support contacts continue through their shared configuration. ASCE inherits defaults. Library definitions stay global; effective page/content projections carry permitted overrides. Existing ApplicationErrorState, ApplicationRecoveryActions, PageShell/FormShell and SiteSupport remain the shared owners. No wrapper or additional story variation is needed.
 
-The audit found application inactivity still marked provisional. The user confirmed **45 minutes of inactivity with a two-minute warning**, fixed globally, separately from the confirmed **30-minute Resume MFA session with a two-minute warning**. `global/configurations/application-session.json` now owns the two numeric defaults; shared validation requires positive whole minutes and warning lead time shorter than inactivity. Bindings project them into `applicationSessionPolicy` for the Library/prototype/Storybook. The existing timer reads the same global source, with no Site overrides or changed duration. The provisional hardcoded policy and duplicated legacy rule descriptions are replaced with confirmed shared recovery rules.
+The audit found application inactivity still marked provisional. The user confirmed **45 minutes of inactivity with a two-minute warning**, fixed globally, separately from the confirmed **30-minute Resume MFA session with a two-minute warning**. `global/configurations/settings/application-session.json` now owns the two numeric defaults; shared validation requires positive whole minutes and warning lead time shorter than inactivity. Bindings project them into `applicationSessionPolicy` for the Library/prototype/Storybook. The existing timer reads the same global source, with no Site overrides or changed duration. The provisional hardcoded policy and duplicated legacy rule descriptions are replaced with confirmed shared recovery rules.
 
 Before its warning opens, form activity may renew the application inactivity deadline. Once open, only the explicit Keep session active action can renew an unexpired session; activity/reload/navigation cannot extend it. Absolute deadlines survive routes/reloads/background pauses. Expiry opens the shared Session expired page once; utility pages remain usable. Resume MFA remains fixed and cannot be extended. Expired/invalid links stay on Resume, and expired phone codes stay on code entry while MFA remains active. Public recovery never reveals saved-application existence.
 

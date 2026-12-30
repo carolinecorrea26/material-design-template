@@ -1,0 +1,114 @@
+{
+  "bindings": [
+    {
+      "position": 47,
+      "key": "navigation.next",
+      "target": "navigation.next"
+    },
+    {
+      "position": 48,
+      "key": "navigation.submitting",
+      "target": "navigation.submitting"
+    },
+    {
+      "position": 49,
+      "key": "navigation.back",
+      "target": "navigation.back"
+    },
+    {
+      "position": 50,
+      "key": "navigation.menu.resume-description",
+      "target": "navigation.menuResumeDescription"
+    },
+    {
+      "position": 93,
+      "key": "navigation.progress-step-labels.getting-started",
+      "target": "navigation.progressStepLabels.getting-started"
+    },
+    {
+      "position": 94,
+      "key": "navigation.progress-step-labels.coverage-options",
+      "target": "navigation.progressStepLabels.coverage-options"
+    },
+    {
+      "position": 95,
+      "key": "navigation.progress-step-labels.profile",
+      "target": "navigation.progressStepLabels.profile"
+    },
+    {
+      "position": 96,
+      "key": "navigation.progress-step-labels.application-review",
+      "target": "navigation.progressStepLabels.application-review"
+    },
+    {
+      "position": 97,
+      "key": "navigation.progress-step-labels.esign-submit",
+      "target": "navigation.progressStepLabels.esign-submit"
+    },
+    {
+      "position": 98,
+      "key": "navigation.transition-messages.contact",
+      "target": "navigation.transitionMessages.contact"
+    },
+    {
+      "position": 99,
+      "key": "navigation.transition-messages.profile",
+      "target": "navigation.transitionMessages.profile"
+    },
+    {
+      "position": 100,
+      "key": "navigation.transition-messages.review",
+      "target": "navigation.transitionMessages.review"
+    },
+    {
+      "position": 101,
+      "key": "navigation.transition-messages.health-si",
+      "target": "navigation.transitionMessages.health-si"
+    },
+    {
+      "position": 102,
+      "key": "navigation.transition-messages.health-qd",
+      "target": "navigation.transitionMessages.health-qd"
+    },
+    {
+      "position": 103,
+      "key": "navigation.transition-messages.health-cir",
+      "target": "navigation.transitionMessages.health-cir"
+    },
+    {
+      "position": 104,
+      "key": "navigation.transition-messages.payment",
+      "target": "navigation.transitionMessages.payment"
+    },
+    {
+      "position": 105,
+      "key": "navigation.transition-messages.docusign",
+      "target": "navigation.transitionMessages.docusign"
+    },
+    {
+      "position": 106,
+      "key": "navigation.transition-messages.receipt",
+      "target": "navigation.transitionMessages.receipt"
+    },
+    {
+      "position": 107,
+      "key": "navigation.transition-defaults",
+      "target": "navigation.transitionDefaults"
+    },
+    {
+      "position": 108,
+      "key": "navigation.back-message",
+      "target": "navigation.backMessage"
+    },
+    {
+      "position": 410,
+      "key": "navigation.transition-messages.membership",
+      "target": "navigation.transitionMessages.membership"
+    },
+    {
+      "position": 427,
+      "key": "navigation.transition-messages.health-di-supp",
+      "target": "navigation.transitionMessages.health-di-supp"
+    }
+  ]
+}

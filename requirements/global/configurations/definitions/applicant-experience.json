@@ -1,0 +1,148 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "applicantExperience.membershipLookup",
+      "key": "applicantExperience.membershipLookup",
+      "position": 0,
+      "definition": {
+        "path": [
+          "applicantExperience",
+          "membershipLookup"
+        ],
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true,
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "applicantExperience.factMappings.activeMilitary.field",
+      "key": "applicantExperience.factMappings.activeMilitary.field",
+      "position": 0,
+      "definition": {
+        "path": [
+          "applicantExperience",
+          "factMappings",
+          "activeMilitary",
+          "field"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "applicantExperience.factMappings.activeMilitary.values.yes",
+      "key": "applicantExperience.factMappings.activeMilitary.values.yes",
+      "position": 0,
+      "definition": {
+        "path": [
+          "applicantExperience",
+          "factMappings",
+          "activeMilitary",
+          "values",
+          "yes"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "applicantExperience.factMappings.activeMilitary.values.no",
+      "key": "applicantExperience.factMappings.activeMilitary.values.no",
+      "position": 0,
+      "definition": {
+        "path": [
+          "applicantExperience",
+          "factMappings",
+          "activeMilitary",
+          "values",
+          "no"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "applicantExperience.membershipDisqualifications",
+      "key": "applicantExperience.membershipDisqualifications",
+      "position": 0,
+      "definition": {
+        "path": [
+          "applicantExperience",
+          "membershipDisqualifications"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "applicantExperience.eligibilityDisqualifications",
+      "key": "applicantExperience.eligibilityDisqualifications",
+      "position": 0,
+      "definition": {
+        "path": [
+          "applicantExperience",
+          "eligibilityDisqualifications"
+        ],
+        "target": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true,
+          "scope": "Global template"
+        }
+      }
+    },
+    {
+      "id": "applicantExperience.factMappings.applicantClass",
+      "key": "applicantExperience.factMappings.applicantClass",
+      "position": 0,
+      "definition": {
+        "path": [
+          "applicantExperience",
+          "factMappings",
+          "applicantClass"
+        ],
+        "metadata": {
+          "scope": "Global template",
+          "reusable": true
+        }
+      }
+    },
+    {
+      "id": "applicantExperience.factSources",
+      "key": "applicantExperience.factSources",
+      "position": 0,
+      "definition": {
+        "path": [
+          "applicantExperience",
+          "factSources"
+        ],
+        "metadata": {
+          "scope": "Global template",
+          "reusable": true
+        }
+      }
+    },
+    {
+      "id": "applicantExperience.factMappings",
+      "key": "applicantExperience.factMappings",
+      "definition": {
+        "path": [
+          "applicantExperience",
+          "factMappings"
+        ]
+      },
+      "position": 0
+    }
+  ]
+}

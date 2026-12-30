@@ -1,0 +1,32 @@
+{
+  "components": [
+    {
+      "position": 26,
+      "name": "EligibilitySections",
+      "description": "Personal information, covered applicants, spouse details and repeated children.",
+      "displayName": "Eligibility sections",
+      "registration": {
+        "source": "src/components/eligibility/EligibilitySections.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Eligibility / Sections",
+        "storyId": "pages-eligibility-your-information--default"
+      },
+      "contains": [
+        "ApplicantSectionDivider",
+        "DynamicList",
+        "EligibilityFields",
+        "FieldGrid",
+        "FieldRenderer",
+        "SectionDivider"
+      ],
+      "parts": [
+        {
+          "name": "SectionNote",
+          "kind": "native-element",
+          "sourceSymbol": "Alert",
+          "description": "Inline MUI info Alert at the authored section-note placement. The adapter supplies the effective section wording; this is not a separate component."
+        }
+      ]
+    }
+  ]
+}

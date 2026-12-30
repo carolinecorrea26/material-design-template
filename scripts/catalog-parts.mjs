@@ -1,5 +1,6 @@
 import fs from 'node:fs';
-import { compileReviewedRequirements, readRequirementSource } from './requirement-source.mjs';
+import { compileReviewedRequirements, readAnalyticsTags, readRequirementSource } from './requirement-source.mjs';
+import { compileRequirementCatalog } from '../src/domain/requirementCatalog.mjs';
 import { libraryOwners } from '../src/domain/libraryOwnership.ts';
 import { normalizedSnapshotTables } from '../src/persistence/catalogTables.ts';
 import { validateIdentityCatalog } from '../src/persistence/identityCatalog.ts';
@@ -7,7 +8,7 @@ import { normalizeSiteReferences } from '../src/domain/siteIdentity.mjs';
 
 const directory = 'public/catalog';
 export const bundlePath = `${directory}/portal.json`;
-export const analyticsRequirementsPath = 'requirements/global/admin/analytics-events.json';
+export const analyticsRequirementsPath = 'requirements/global/analytics/events/';
 const owners = Object.entries(libraryOwners);
 const ownerFor = table => owners.find(([, tables]) => tables.includes(table))?.[0];
 // File boundaries follow entity identity; Library navigation can still group them.
@@ -56,7 +57,7 @@ function readSourceParts() {
       data[table] = rows;
     }
   }
-  const { analyticsTags } = JSON.parse(fs.readFileSync(analyticsRequirementsPath, 'utf8'));
+  const analyticsTags = readAnalyticsTags();
   const tables = data;
   if (!Array.isArray(analyticsTags)) throw new Error('Missing analytics catalog');
   for (const table of new Set(normalizedSnapshotTables)) if (!Array.isArray(tables[table])) throw new Error(`Missing catalog table: ${table}`);
@@ -73,9 +74,8 @@ export function readCatalogParts() {
   return { ...catalog, data: compileReviewedRequirements(catalog.data) };
 }
 
-// Deployment enrollment follows the authored effective-Site sources. Other
-// captured sites remain parked in the part files until explicitly migrated.
-export const activeSites = Object.keys(readRequirementSource().fields.sites);
+// Deployment enrollment follows the authored Site identities.
+export const activeSites = Object.keys(readRequirementSource().siteApplication);
 
 /** The part files filtered to the active sites: the uncompiled bundle the
  * prototype, Library and Storybook load. Each consumer compiles it with the
@@ -88,7 +88,11 @@ export function activeCatalog(catalog = readSourceParts()) {
     ? rows.filter(site => activeSites.includes(site.key))
     : rows.filter(row => !(keys.has(row?.siteKey) || ids.has(row?.siteId)))]));
   validateIdentityCatalog(filtered);
-  const compiled = compileReviewedRequirements(filtered);
+  const source = readRequirementSource();
+  for (const key of activeSites) {
+    if (!source.siteApplication[key]?.records.sites?.length) throw new Error(`Missing authored Site enrollment: ${key}`);
+  }
+  const compiled = compileRequirementCatalog(filtered, source, undefined, activeSites);
   const data = { ...filtered, ...Object.fromEntries(Object.keys(identityParts).map(table => [table, compiled[table]])) };
   validateIdentityCatalog(data);
   const ruleKeys = new Set(compiled.rules.map(row => row.key));

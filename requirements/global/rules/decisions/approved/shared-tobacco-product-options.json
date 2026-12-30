@@ -1,0 +1,232 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.shared-tobacco-product-options",
+      "sourceReference": "User decision October 21, 2026: use the exact twelve source choices, remove Other, and standardize answers across Sites rather than adding an ABE override",
+      "subjectTable": "fields",
+      "subjectKey": "tobacco-products",
+      "predicate": "standardized-tobacco-product-options",
+      "status": "documented",
+      "value": {
+        "authority": "User decisions October 21, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-shared-field-interpretation",
+        "runtimeActivation": "existing-template-and-reviewed-seed",
+        "scope": [
+          "demo",
+          "abe",
+          "ama",
+          "asce",
+          "avma",
+          "csea",
+          "nso",
+          "isitrust",
+          "waepa",
+          "waepa-gi"
+        ],
+        "sourceReferences": [
+          "Smoker Question!C5",
+          "Smoker Question!C20"
+        ],
+        "selected": {
+          "fieldKeys": [
+            "tobacco-products",
+            "spouse-tobacco-products"
+          ],
+          "options": [
+            {
+              "label": "Cigarettes",
+              "value": "Cigarettes"
+            },
+            {
+              "label": "Nicotine patch",
+              "value": "Nicotine Patch"
+            },
+            {
+              "label": "Nicotine inhaler",
+              "value": "Nicotine Inhaler"
+            },
+            {
+              "label": "Nasal spray",
+              "value": "Nasal Spray"
+            },
+            {
+              "label": "Nicotine gum",
+              "value": "Nicotine Gum"
+            },
+            {
+              "label": "Nicotine lozenge",
+              "value": "Nicotine Lozenge"
+            },
+            {
+              "label": "E-Cigarettes",
+              "value": "E-Cigarettes"
+            },
+            {
+              "label": "Cigar",
+              "value": "Cigars"
+            },
+            {
+              "label": "Pipe",
+              "value": "Pipe"
+            },
+            {
+              "label": "Chewing tobacco",
+              "value": "Chewing Tobacco"
+            },
+            {
+              "label": "Snuff",
+              "value": "Snuff"
+            },
+            {
+              "label": "Betel nut",
+              "value": "Betel Nut"
+            }
+          ],
+          "assignmentScope": "global-shared-fields",
+          "abeSpecificOverride": false,
+          "legacyOther": "Preserve saved answer; current field validation requires a supported choice before proceeding",
+          "questionWordingAndApplicability": "unchanged"
+        },
+        "owners": [
+          {
+            "table": "fields",
+            "key": "tobacco-products",
+            "reviewedValue": {
+              "id": "tobacco-products",
+              "key": "tobacco-products",
+              "definition": {
+                "id": "tobacco-products",
+                "label": "Product(s) Used",
+                "inputType": "multi-select",
+                "required": true,
+                "options": [
+                  {
+                    "label": "Cigarettes",
+                    "value": "Cigarettes"
+                  },
+                  {
+                    "label": "Nicotine patch",
+                    "value": "Nicotine Patch"
+                  },
+                  {
+                    "label": "Nicotine inhaler",
+                    "value": "Nicotine Inhaler"
+                  },
+                  {
+                    "label": "Nasal spray",
+                    "value": "Nasal Spray"
+                  },
+                  {
+                    "label": "Nicotine gum",
+                    "value": "Nicotine Gum"
+                  },
+                  {
+                    "label": "Nicotine lozenge",
+                    "value": "Nicotine Lozenge"
+                  },
+                  {
+                    "label": "E-Cigarettes",
+                    "value": "E-Cigarettes"
+                  },
+                  {
+                    "label": "Cigar",
+                    "value": "Cigars"
+                  },
+                  {
+                    "label": "Pipe",
+                    "value": "Pipe"
+                  },
+                  {
+                    "label": "Chewing tobacco",
+                    "value": "Chewing Tobacco"
+                  },
+                  {
+                    "label": "Snuff",
+                    "value": "Snuff"
+                  },
+                  {
+                    "label": "Betel nut",
+                    "value": "Betel Nut"
+                  }
+                ]
+              },
+              "position": 38,
+              "displayId": 153410403779676,
+              "providedBy": null,
+              "sourceReference": "prototype:fields/tobacco-products"
+            }
+          },
+          {
+            "table": "fields",
+            "key": "spouse-tobacco-products",
+            "reviewedValue": {
+              "id": "spouse-tobacco-products",
+              "key": "spouse-tobacco-products",
+              "definition": {
+                "id": "spouse-tobacco-products",
+                "label": "Product(s) Used",
+                "inputType": "multi-select",
+                "required": true,
+                "options": [
+                  {
+                    "label": "Cigarettes",
+                    "value": "Cigarettes"
+                  },
+                  {
+                    "label": "Nicotine patch",
+                    "value": "Nicotine Patch"
+                  },
+                  {
+                    "label": "Nicotine inhaler",
+                    "value": "Nicotine Inhaler"
+                  },
+                  {
+                    "label": "Nasal spray",
+                    "value": "Nasal Spray"
+                  },
+                  {
+                    "label": "Nicotine gum",
+                    "value": "Nicotine Gum"
+                  },
+                  {
+                    "label": "Nicotine lozenge",
+                    "value": "Nicotine Lozenge"
+                  },
+                  {
+                    "label": "E-Cigarettes",
+                    "value": "E-Cigarettes"
+                  },
+                  {
+                    "label": "Cigar",
+                    "value": "Cigars"
+                  },
+                  {
+                    "label": "Pipe",
+                    "value": "Pipe"
+                  },
+                  {
+                    "label": "Chewing tobacco",
+                    "value": "Chewing Tobacco"
+                  },
+                  {
+                    "label": "Snuff",
+                    "value": "Snuff"
+                  },
+                  {
+                    "label": "Betel nut",
+                    "value": "Betel Nut"
+                  }
+                ]
+              },
+              "position": 49,
+              "displayId": 94927172112278,
+              "providedBy": null,
+              "sourceReference": "prototype:fields/spouse-tobacco-products"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "sitePolicies": [
+    {
+      "id": "{{site}}",
+      "key": "{{site}}",
+      "sourceReference": "MCR v78 Associations!A17:D17; MCR v78 Main!AE171",
+      "siteKey": "{{site}}",
+      "position": 0,
+      "definition": {
+        "associationSelection": {
+          "mode": "fixed",
+          "fixedAssociationId": "american-society-of-civil-engineers"
+        },
+        "payment": {
+          "collection": "none",
+          "methods": [],
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": false
+        }
+      }
+    }
+  ]
+}

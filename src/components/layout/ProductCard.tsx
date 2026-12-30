@@ -3,7 +3,7 @@ import { Alert, Link, Paper, Stack, Typography, type PaperProps } from "@mui/mat
 import { alpha, styled } from "@mui/material/styles";
 import QuickDecisionIndicator from "../coverage/QuickDecisionIndicator";
 import SectionHeading, { HeadingScope } from "./SectionHeading";
-import presentation from '../../../requirements/global/presentation-tokens.json';
+import presentation from '../../../requirements/global/configurations/presentation-tokens.json';
 
 const ProductSurface = styled(Paper, {
   shouldForwardProp: prop => prop !== "selected",

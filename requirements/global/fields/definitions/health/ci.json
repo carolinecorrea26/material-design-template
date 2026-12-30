@@ -1,0 +1,361 @@
+{
+  "fields": [
+    {
+      "id": "health-ci-q1",
+      "name": "Health critical illness question 1",
+      "type": "radio",
+      "label": "Are you now ill, or receiving or contemplating any medical attention or surgical treatment?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q2",
+      "name": "Health critical illness question 2",
+      "type": "radio",
+      "label": "Are you taking any kind of medication or, so far as you know, in impaired physical or mental health?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q3",
+      "name": "Health critical illness question 3",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Heart attack, heart or circulatory trouble, high blood pressure, pain or pressure in chest?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q4",
+      "name": "Health critical illness question 4",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Organ transplant?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q5",
+      "name": "Health critical illness question 5",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Stroke?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q6",
+      "name": "Health critical illness question 6",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Coma?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q7",
+      "name": "Health critical illness question 7",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Cancer, carcinoma in situ, tumor or cyst?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q8",
+      "name": "Health critical illness question 8",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Dementia or problems with memory or ability to think or reason?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q9",
+      "name": "Health critical illness question 9",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Diabetes, kidney trouble, ulcers or digestive disorder?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q10",
+      "name": "Health critical illness question 10",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Thyroid, liver or respiratory disorder?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q11",
+      "name": "Health critical illness question 11",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Alcoholism or drug habit?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q12",
+      "name": "Health critical illness question 12",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Disorder of the blood, except for HIV (Human Immunodeficiency Virus)?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q13",
+      "name": "Health critical illness question 13",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Blindness or glaucoma or partial or total loss of hearing in one or both ears; partial or total loss of speech, motor neuron disease or paralysis?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q14",
+      "name": "Health critical illness question 14",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Other health or physical impairment including: (i) Being medically diagnosed as having Acquired Immune Deficiency Syndrome (AIDS) or AIDS-related complex (ARC); immune system?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q15",
+      "name": "Health critical illness question 15",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Other health or physical impairment including: (ii) Chronic cough, persistent diarrhea, enlarged lymph glands, chronic fatigue, in the past five years?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q16",
+      "name": "Health critical illness question 16",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Other health or physical impairment including: (iii) Any other impairment?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "health-ci-q11-ca",
+      "name": "Critical Illness California substance abuse question",
+      "type": "radio",
+      "label": "During the past five years, has any person to be insured ever been medically diagnosed by a physician as having or been treated for: Substance Abuse?",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    }
+  ]
+}

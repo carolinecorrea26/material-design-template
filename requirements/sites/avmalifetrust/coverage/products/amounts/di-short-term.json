@@ -1,0 +1,47 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.di-short-term.reviewed-numeric.member.amount",
+      "key": "{{site}}.di-short-term.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H194",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-short-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.di-short-term.benefit-amount.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.di-short-term.benefit-amount.member.pattern",
+      "key": "{{site}}.di-short-term.benefit-amount.member.pattern",
+      "sourceReference": "Main!H194; Main!I194; Main!J194; Disability!A32; Disability!D32; Disability!F32",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.di-short-term.benefit-amount.member.pattern.band",
+      "key": "{{site}}.di-short-term.benefit-amount.member.pattern.band",
+      "sourceReference": "Main!H194; Main!I194; Main!J194; Disability!A32; Disability!D32; Disability!F32",
+      "amountPatternKey": "{{site}}.di-short-term.benefit-amount.member.pattern",
+      "minimum": 200,
+      "maximum": 5000,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

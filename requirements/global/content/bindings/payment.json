@@ -1,0 +1,14 @@
+{
+  "bindings": [
+    {
+      "position": 408,
+      "key": "payment.help.handling",
+      "target": "payment.help.handling"
+    },
+    {
+      "position": 409,
+      "key": "payment.notes",
+      "target": "payment.notes"
+    }
+  ]
+}

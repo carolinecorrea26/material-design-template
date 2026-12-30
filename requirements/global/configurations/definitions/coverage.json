@@ -1,0 +1,18 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "coveragePolicy.questionRequirements",
+      "key": "coveragePolicy.questionRequirements",
+      "definition": {
+        "path": [
+          "coveragePolicy",
+          "questionRequirements"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "sourceReference": "prototype:configurationDefinitions/coveragePolicy.questionRequirements"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "bindings": [
+    {
+      "position": 51,
+      "key": "home.hero.tagline",
+      "target": "home.hero.tagline"
+    },
+    {
+      "position": 52,
+      "key": "home.hero.title",
+      "target": "home.hero.title"
+    },
+    {
+      "position": 53,
+      "key": "home.hero.description",
+      "target": "home.hero.description"
+    },
+    {
+      "position": 54,
+      "key": "home.hero.cta-label",
+      "target": "home.hero.ctaLabel"
+    },
+    {
+      "position": 55,
+      "key": "home.hero.secondary-cta-label",
+      "target": "home.hero.secondaryCtaLabel"
+    },
+    {
+      "position": 56,
+      "key": "home.how-applying-works.title",
+      "target": "home.howApplyingWorks.title"
+    },
+    {
+      "position": 57,
+      "key": "home.how-applying-works.description",
+      "target": "home.howApplyingWorks.description"
+    },
+    {
+      "position": 58,
+      "key": "home.applying-steps",
+      "target": "home.applyingSteps"
+    },
+    {
+      "position": 59,
+      "key": "home.coverage-options.title",
+      "target": "home.coverageOptions.title"
+    },
+    {
+      "position": 60,
+      "key": "home.coverage-options.description",
+      "target": "home.coverageOptions.description"
+    },
+    {
+      "position": 61,
+      "key": "home.coverage-options.applicant-labels.spouse",
+      "target": "home.coverageOptions.applicantLabels.spouse"
+    },
+    {
+      "position": 62,
+      "key": "home.coverage-options.applicant-labels.child",
+      "target": "home.coverageOptions.applicantLabels.child"
+    },
+    {
+      "position": 63,
+      "key": "home.nyl-credentials.tagline",
+      "target": "home.nylCredentials.tagline"
+    },
+    {
+      "position": 64,
+      "key": "home.nyl-credentials.description",
+      "target": "home.nylCredentials.description"
+    },
+    {
+      "position": 65,
+      "key": "home.quote-section.title",
+      "target": "home.quoteSection.title"
+    },
+    {
+      "position": 66,
+      "key": "home.quote-section.description",
+      "target": "home.quoteSection.description"
+    },
+    {
+      "position": 67,
+      "key": "home.review-process-link-label",
+      "target": "home.reviewProcessLinkLabel"
+    },
+    {
+      "position": 68,
+      "key": "home.quick-decision-available-suffix",
+      "target": "home.quickDecisionAvailableSuffix"
+    },
+    {
+      "position": 69,
+      "key": "home.no-coverage-categories-message",
+      "target": "home.noCoverageCategoriesMessage"
+    },
+    {
+      "position": 70,
+      "key": "home.startup-messages",
+      "target": "home.startupMessages"
+    },
+    {
+      "position": 71,
+      "key": "home.title",
+      "target": [
+        "pages.home.title",
+        "pages.home.navTitle"
+      ]
+    },
+    {
+      "position": 374,
+      "key": "home.client-section",
+      "target": "home.clientSection"
+    },
+    {
+      "position": 375,
+      "key": "home.hero.image",
+      "target": "home.hero.image"
+    },
+    {
+      "position": 376,
+      "key": "home.landing-notice",
+      "target": "home.landingNotice"
+    }
+  ]
+}

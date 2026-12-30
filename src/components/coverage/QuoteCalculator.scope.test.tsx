@@ -66,7 +66,7 @@ it('shows the ISI AD&D dummy quote without a rating-only gender question', async
   const root = createRoot(host);
   try {
     await act(async () => root.render(<ApplicationFormProvider><ApplicationSessionProvider><MemoryRouter initialEntries={['/quote']}>
-      <QuoteCalculator open onClose={() => {}} initialEligibility={{ birthday: '1990-01-15', zipCode: '19103', state: 'PA' }} />
+      <QuoteCalculator open onClose={() => {}} initialEligibility={{ birthday: '1990-01-15', zipCode: '19103', state: 'PA', gender: 'female' }} />
     </MemoryRouter></ApplicationSessionProvider></ApplicationFormProvider>));
     await act(async () => document.querySelector<HTMLInputElement>('input[name="coverage-categories"][value="AD"]')!.click());
     expect(document.querySelector('[aria-labelledby="gender-label"]')).toBeNull();
@@ -86,16 +86,15 @@ it('reveals WAEPA estimates and hands off to Membership using only the quote fie
   const button = (name: string) => [...document.querySelectorAll('button')].find(node => node.textContent?.trim() === name)!;
   try {
     await act(async () => root.render(<ApplicationFormProvider><ApplicationSessionProvider><MemoryRouter initialEntries={['/quote']}><Routes>
-      <Route path="/quote" element={<ClientIconContext value={library.client.branding}><QuoteCalculator open onClose={() => {}} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY' }} /></ClientIconContext>} />
+      <Route path="/quote" element={<ClientIconContext value={library.client.branding}><QuoteCalculator open onClose={() => {}} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY', gender: 'female' }} /></ClientIconContext>} />
       <Route path="/membership" element={<h1>Membership handoff</h1>} />
     </Routes></MemoryRouter></ApplicationSessionProvider></ApplicationFormProvider>));
     const category = document.querySelector<HTMLInputElement>('input[name="coverage-categories"][value="LI"]');
     const lifeIcon = 'img[src="/client/waepa/icons/life.svg"]';
     expect(category?.closest('label')?.querySelector(lifeIcon)).toBeTruthy();
     await act(async () => category!.click());
-    const gender = [...document.querySelectorAll<HTMLElement>('[aria-labelledby="gender-label"] label')].find(node => node.textContent?.trim() === 'Female')!;
-    await act(async () => gender.click());
-    await act(async () => button('See my quote').click());
+    expect(document.querySelector('input[name="gender"]')).toBeNull();
+    expect(button('See my quote')).toBeUndefined();
     const resultHeading = [...document.querySelectorAll('h2,h3,h4')].find(heading => heading.parentElement?.querySelector(lifeIcon));
     expect(resultHeading).toBeDefined();
     const select = document.querySelector<HTMLInputElement>('input[name="li-group-term-selection"]')!;

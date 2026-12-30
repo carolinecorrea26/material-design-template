@@ -1,10 +1,10 @@
 import { Chip } from "@mui/material";
-import VerifiedUserRoundedIcon from "@mui/icons-material/VerifiedUserRounded";
+import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 
 export default function HomeTagline({ label, quoteFirst = false }: { label: string; quoteFirst?: boolean }) {
   return (
     <Chip
-      icon={<VerifiedUserRoundedIcon />}
+      icon={<VerifiedUserOutlinedIcon />}
       label={label}
       variant="outlined"
       sx={{
@@ -13,7 +13,6 @@ export default function HomeTagline({ label, quoteFirst = false }: { label: stri
         borderRadius: "999px",
         height: "auto",
         py: quoteFirst ? 0 : 0.5,
-        fontSize: "0.75rem",
         fontWeight: 400,
         "& .MuiChip-label": {
           px: 1.5,
@@ -21,7 +20,7 @@ export default function HomeTagline({ label, quoteFirst = false }: { label: stri
           whiteSpace: "normal",
           overflowWrap: "anywhere",
         },
-        "& .MuiChip-icon": { color: "primary.main", fontSize: "1rem" },
+        "& .MuiChip-icon": { color: "primary.main", fontSize: "1.125rem", ml: 1 },
       }}
     />
   );

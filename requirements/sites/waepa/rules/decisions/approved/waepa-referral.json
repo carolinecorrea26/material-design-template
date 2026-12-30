@@ -1,0 +1,181 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.waepa-referral",
+      "sourceReference": "Attestation Online and PDF!C125; user clarification October 20, 2026: TV, Radio, Newspaper; Membership Information for new WAEPA members; user clarification October 26, 2026: required multiselect dropdown",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "membership-referral-collection",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "Attestation Online and PDF!C125; user clarification October 20, 2026: TV, Radio, Newspaper; Membership Information for new WAEPA members; user clarification October 26, 2026: required multiselect dropdown",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "selected": {
+          "field": {
+            "id": "membership-referral-source",
+            "key": "membership-referral-source",
+            "displayId": 102125718139366,
+            "providedBy": null,
+            "sourceReference": "Attestation Online and PDF!C125; user clarification October 20, 2026: TV, Radio, Newspaper; Membership Information for new WAEPA members; user clarification October 26, 2026: required multiselect dropdown",
+            "position": 30001,
+            "definition": {
+              "id": "membership-referral-source",
+              "label": "How did you hear about WAEPA? (select all that apply)",
+              "inputType": "multi-select",
+              "required": true,
+              "options": [
+                {
+                  "value": "tv",
+                  "label": "TV"
+                },
+                {
+                  "value": "radio",
+                  "label": "Radio"
+                },
+                {
+                  "value": "newspaper",
+                  "label": "Newspaper"
+                }
+              ]
+            }
+          },
+          "status": {
+            "id": "membership-status",
+            "key": "membership-status",
+            "displayId": 26450680387523,
+            "providedBy": null,
+            "sourceReference": "Attestation Online and PDF!C125; user clarification October 20, 2026: TV, Radio, Newspaper; Membership Information for new WAEPA members; user clarification October 26, 2026: required multiselect dropdown",
+            "position": 30001,
+            "definition": {
+              "id": "membership-status",
+              "label": "Are you a current WAEPA member, or are you becoming a new member?",
+              "inputType": "radio",
+              "required": true,
+              "visibilityConditionId": "condition-membership-confirmed",
+              "options": [
+                {
+                  "value": "new",
+                  "label": "New Member"
+                },
+                {
+                  "value": "current",
+                  "label": "Current Member"
+                }
+              ]
+            }
+          },
+          "condition": {
+            "id": "condition-membership-confirmed-new",
+            "key": "condition-membership-confirmed-new",
+            "displayId": 104979479848696,
+            "providedBy": null,
+            "sourceReference": "Attestation Online and PDF!C125; user clarification October 20, 2026: TV, Radio, Newspaper; Membership Information for new WAEPA members; user clarification October 26, 2026: required multiselect dropdown",
+            "position": 30001,
+            "definition": {
+              "id": "condition-membership-confirmed-new",
+              "match": "all",
+              "conditions": [
+                {
+                  "fieldId": "membership",
+                  "operator": "equals",
+                  "value": "yes"
+                },
+                {
+                  "fieldId": "membership-status",
+                  "operator": "equals",
+                  "value": "new"
+                }
+              ]
+            }
+          },
+          "assignments": [
+            {
+              "id": "site:waepa.membership.membership-referral-source.include",
+              "key": "site:waepa.membership.membership-referral-source.include",
+              "displayId": 277923604431802,
+              "providedBy": null,
+              "sourceReference": "Attestation Online and PDF!C125; user clarification October 20, 2026: TV, Radio, Newspaper; Membership Information for new WAEPA members; user clarification October 26, 2026: required multiselect dropdown",
+              "position": 30002,
+              "scope": "site",
+              "siteKey": "waepa",
+              "clientKey": null,
+              "pageKey": "membership",
+              "fieldKey": "membership-referral-source",
+              "include": true,
+              "hidden": false,
+              "values": {
+                "visibilityConditionId": "condition-membership-waepa-new"
+              }
+            },
+            {
+              "id": "site:waepa-gi.membership.membership-referral-source.include",
+              "key": "site:waepa-gi.membership.membership-referral-source.include",
+              "displayId": 206207571902753,
+              "providedBy": null,
+              "sourceReference": "Attestation Online and PDF!C125; user clarification October 20, 2026: TV, Radio, Newspaper; Membership Information for new WAEPA members; user clarification October 26, 2026: required multiselect dropdown",
+              "position": 30002,
+              "scope": "site",
+              "siteKey": "waepa-gi",
+              "clientKey": null,
+              "pageKey": "membership",
+              "fieldKey": "membership-referral-source",
+              "include": true,
+              "hidden": false,
+              "values": {
+                "visibilityConditionId": "condition-membership-confirmed-new"
+              }
+            },
+            {
+              "id": "site:waepa-gi.membership.membership-status.include",
+              "key": "site:waepa-gi.membership.membership-status.include",
+              "displayId": 146610090702270,
+              "providedBy": null,
+              "sourceReference": "Attestation Online and PDF!C125; user clarification October 20, 2026: TV, Radio, Newspaper; Membership Information for new WAEPA members; user clarification October 26, 2026: required multiselect dropdown",
+              "position": 30001,
+              "scope": "site",
+              "siteKey": "waepa-gi",
+              "clientKey": null,
+              "pageKey": "membership",
+              "fieldKey": "membership-status",
+              "include": true,
+              "hidden": false,
+              "values": {}
+            }
+          ]
+        },
+        "sourceReferences": [
+          "Attestation Online and PDF!C125"
+        ],
+        "interpretation": "Collect TV, Radio and Newspaper selections in a required multiselect dropdown in Membership Information for new members on both WAEPA Sites. Require at least one configured choice. GI adds a required new/current status question after its existing Yes gate; this status controls referral visibility only and does not replace eligibility. Shared field placement stays standardized.",
+        "destinations": [
+          {
+            "table": "fields",
+            "key": "membership-referral-source"
+          },
+          {
+            "table": "fields",
+            "key": "membership-status"
+          },
+          {
+            "table": "conditions",
+            "key": "condition-membership-confirmed-new"
+          },
+          {
+            "table": "siteFieldConfigurations",
+            "key": "site:waepa.membership.membership-referral-source.include"
+          },
+          {
+            "table": "siteFieldConfigurations",
+            "key": "site:waepa-gi.membership.membership-referral-source.include"
+          },
+          {
+            "table": "siteFieldConfigurations",
+            "key": "site:waepa-gi.membership.membership-status.include"
+          }
+        ]
+      }
+    }
+  ]
+}

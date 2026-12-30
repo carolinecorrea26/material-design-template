@@ -1,0 +1,230 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.template.li-add.journey-policy",
+      "key": "{{site}}.template.li-add.journey-policy",
+      "sourceReference": "Main!E208:G208; Main!U208:Z208; Main!AF208:AH208",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-add.journey-policy",
+      "value": {
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "GI",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "none",
+          "methods": [],
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "healthPageByUnderwriting": {
+          "GI": null,
+          "NA": null,
+          "FUW": "health-tele"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.li-add.member.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.li-add.spouse.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-10",
+                "rating": "G-14884-0",
+                "issue": "G-14884-0",
+                "xml": "G-14884-0",
+                "pdf": "G-14884-0",
+                "portalDummy": "G-14884-10"
+              },
+              "planCode": {
+                "display": "999",
+                "rating": "999",
+                "issue": "999",
+                "xml": "999",
+                "pdf": "999",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-10",
+                "rating": "G-14884-0",
+                "issue": "G-14884-0",
+                "xml": "G-14884-0",
+                "pdf": "G-14884-0",
+                "portalDummy": "G-14884-10"
+              },
+              "planCode": {
+                "display": "999",
+                "rating": "999",
+                "issue": "999",
+                "xml": "999",
+                "pdf": "999",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Confirm graduate application attestation wording."
+        ]
+      },
+      "position": 9
+    },
+    {
+      "id": "{{site}}.template.li-add.selection-policy",
+      "key": "{{site}}.template.li-add.selection-policy",
+      "sourceReference": "Main!H208:J208",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-add.selection-policy",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": false,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 10
+    },
+    {
+      "id": "{{site}}.template.li-add.journey-residency",
+      "key": "{{site}}.template.li-add.journey-residency",
+      "sourceReference": "Main!M205",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.li-add.journey-residency",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY",
+          "US-PR"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 30
+    }
+  ]
+}

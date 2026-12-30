@@ -1,0 +1,747 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.reviewed-life-aggregate",
+      "key": "{{site}}.reviewed-life-aggregate",
+      "sourceReference": "Main!K318; Main!K319; Main!K322; Main!K323",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.coveragePolicy.lifeAggregate",
+      "value": {
+        "version": 1,
+        "groups": [
+          {
+            "key": "{{site}}.life-per-person",
+            "applicantKeys": [
+              "member",
+              "spouse",
+              "child"
+            ],
+            "productKeys": [
+              "li-term",
+              "li-50plus",
+              "li-10yr",
+              "li-20yr"
+            ],
+            "maximum": 800000
+          }
+        ]
+      },
+      "position": 0
+    },
+    {
+      "id": "rates.reviewed-presentation.{{site}}",
+      "key": "rates.reviewed-presentation.{{site}}",
+      "sourceReference": "docs/archive/step3-major-outstanding-items.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "rates.reviewed-presentation",
+      "value": {
+        "version": 1,
+        "praseConfigured": true,
+        "quoteToolEnabled": true,
+        "coverageQuoteEnabled": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.life-aggregate-participation",
+      "key": "{{site}}.life-aggregate-participation",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.coveragePolicy.lifeAggregateParticipation",
+      "value": {
+        "version": 1,
+        "mode": "configured",
+        "provisional": false,
+        "reason": "Captured aggregate rules are required",
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\""
+      }
+    },
+    {
+      "id": "ownership.{{site}}.page-participation",
+      "key": "ownership.{{site}}.page-participation",
+      "sourceReference": "Site page participation ownership, October 19, 2026",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.page-participation",
+      "value": {
+        "version": 2,
+        "source": "sitePages"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.product-availability",
+      "key": "ownership.{{site}}.product-availability",
+      "sourceReference": "Site product availability ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.product-availability",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "siteProducts"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.site-structure",
+      "key": "ownership.{{site}}.site-structure",
+      "sourceReference": "Stored field placement and template mode ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.site-structure",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "stored-structure"
+      }
+    },
+    {
+      "id": "{{site}}.combined.supplemental-di-questionnaires",
+      "key": "{{site}}.combined.supplemental-di-questionnaires",
+      "sourceReference": "User decision October 21, 2026; Health Questions!A101:B104; SUP DI Health questions!A1:A4: source supplemental DI for WAEPA/NSO QD Life + FUW Disability",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.shared.abe-source-forms.health-tele",
+      "value": {
+        "version": 1,
+        "applicability": "site",
+        "associationKeys": [],
+        "pageId": "health-di-supp",
+        "whenProcessing": "qd-life-with-fuw-disability",
+        "variants": [
+          {
+            "key": "combined-supplemental-di",
+            "when": {
+              "any": [
+                "di-ltd"
+              ]
+            },
+            "items": [
+              {
+                "key": "health-source-supp-di-contemplated-treatment",
+                "questionFieldKey": "health-source-supp-di-contemplated-treatment",
+                "fieldKeys": [
+                  "health-source-detail-month",
+                  "health-source-detail-treatment",
+                  "health-source-detail-condition",
+                  "health-source-detail-physician-hospital"
+                ],
+                "repeated": true,
+                "sourceReferences": [
+                  "Health Questions!B101"
+                ]
+              },
+              {
+                "key": "health-source-supp-di-current-treatment",
+                "questionFieldKey": "health-source-supp-di-current-treatment",
+                "fieldKeys": [
+                  "health-source-supp-di-detail-medication-treatment",
+                  "health-source-detail-dosage",
+                  "health-source-detail-frequency",
+                  "health-source-detail-reason-for-use",
+                  "health-source-detail-physician-hospital"
+                ],
+                "repeated": true,
+                "sourceReferences": [
+                  "Health Questions!B101"
+                ]
+              },
+              {
+                "key": "health-source-supp-di-condition-1",
+                "questionFieldKey": "health-source-supp-di-condition-1",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-supp-di-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "repeated": true,
+                "sourceReferences": [
+                  "Health Questions!B102"
+                ]
+              },
+              {
+                "key": "health-source-supp-di-condition-2",
+                "questionFieldKey": "health-source-supp-di-condition-2",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-supp-di-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "repeated": true,
+                "sourceReferences": [
+                  "Health Questions!B102"
+                ]
+              },
+              {
+                "key": "health-source-supp-di-condition-3",
+                "questionFieldKey": "health-source-supp-di-condition-3",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-supp-di-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "repeated": true,
+                "sourceReferences": [
+                  "Health Questions!B102"
+                ]
+              },
+              {
+                "key": "health-source-supp-di-condition-4",
+                "questionFieldKey": "health-source-supp-di-condition-4",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-supp-di-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "repeated": true,
+                "sourceReferences": [
+                  "Health Questions!B102"
+                ]
+              },
+              {
+                "key": "health-source-supp-di-drugs",
+                "questionFieldKey": "health-source-supp-di-drugs",
+                "fieldKeys": [
+                  "health-source-supp-di-detail-last-use",
+                  "health-source-detail-frequency",
+                  "health-source-detail-drug",
+                  "health-source-detail-drug-details"
+                ],
+                "repeated": true,
+                "sourceReferences": [
+                  "Health Questions!B103"
+                ]
+              },
+              {
+                "key": "health-source-supp-di-benefits",
+                "questionFieldKey": "health-source-supp-di-benefits",
+                "fieldKeys": [
+                  "health-source-detail-details"
+                ],
+                "repeated": false,
+                "sourceReferences": [
+                  "Health Questions!B104"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.senior-term.health-tele",
+      "key": "{{site}}.senior-term.health-tele",
+      "sourceReference": "MCR v78 Main!U319:V319, Main!AA319 and Health Questions!A62:B75. December 16 clarification assigns tobacco history to category selection on Coverage.",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.source-life-tele-questionnaire",
+      "value": {
+        "version": 1,
+        "applicability": "site",
+        "associationKeys": [],
+        "pageId": "health-tele",
+        "variants": [
+          {
+            "key": "life",
+            "when": {},
+            "items": [
+              {
+                "key": "health-source-tele-weight-change",
+                "questionFieldKey": "health-source-tele-weight-change",
+                "fieldKeys": [
+                  "health-source-detail-weight-change",
+                  "health-source-detail-weight-reason"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B63"
+                ]
+              },
+              {
+                "key": "health-source-tele-insurance-history",
+                "questionFieldKey": "health-source-tele-insurance-history",
+                "fieldKeys": [
+                  "health-source-detail-details"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B64"
+                ]
+              },
+              {
+                "key": "health-source-tele-benefits",
+                "questionFieldKey": "health-source-tele-benefits",
+                "fieldKeys": [
+                  "health-source-detail-details"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B64"
+                ]
+              },
+              {
+                "key": "health-source-tele-contemplated-treatment",
+                "questionFieldKey": "health-source-tele-contemplated-treatment",
+                "fieldKeys": [
+                  "health-source-detail-month",
+                  "health-source-detail-treatment",
+                  "health-source-detail-condition",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B65"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-current-treatment",
+                "questionFieldKey": "health-source-tele-current-treatment",
+                "fieldKeys": [
+                  "health-source-detail-medication",
+                  "health-source-detail-dosage",
+                  "health-source-detail-frequency",
+                  "health-source-detail-reason-for-use",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B65"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-pregnant",
+                "questionFieldKey": "health-source-tele-pregnant",
+                "fieldKeys": [
+                  "health-source-detail-due-date"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B65"
+                ],
+                "when": {
+                  "gender": "female"
+                }
+              },
+              {
+                "key": "health-source-tele-pregnancy-complications",
+                "questionFieldKey": "health-source-tele-pregnancy-complications",
+                "fieldKeys": [
+                  "health-source-detail-details"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B65"
+                ],
+                "when": {
+                  "gender": "female"
+                }
+              },
+              {
+                "key": "health-source-tele-attending-physician",
+                "sourceReferences": [
+                  "Health Questions!B66"
+                ],
+                "fieldKeys": [
+                  "health-source-detail-physician-name",
+                  "health-source-detail-physician-street",
+                  "health-source-detail-physician-street2",
+                  "health-source-detail-physician-city",
+                  "health-source-detail-physician-state",
+                  "health-source-detail-physician-zip",
+                  "health-source-detail-physician-phone",
+                  "health-source-detail-physician-ext",
+                  "health-source-detail-last-consult",
+                  "health-source-detail-consult-reason",
+                  "health-source-detail-diagnosis-results"
+                ]
+              },
+              {
+                "key": "health-source-tele-diagnostic-tests",
+                "questionFieldKey": "health-source-tele-diagnostic-tests",
+                "fieldKeys": [
+                  "health-source-detail-details"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B66"
+                ]
+              },
+              {
+                "key": "health-source-tele-condition-1",
+                "questionFieldKey": "health-source-tele-condition-1",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-condition-2",
+                "questionFieldKey": "health-source-tele-condition-2",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-condition-3",
+                "questionFieldKey": "health-source-tele-condition-3",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-condition-4",
+                "questionFieldKey": "health-source-tele-condition-4",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-condition-5",
+                "questionFieldKey": "health-source-tele-condition-5",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-condition-6",
+                "questionFieldKey": "health-source-tele-condition-6",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-condition-7",
+                "questionFieldKey": "health-source-tele-condition-7",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-condition-8",
+                "questionFieldKey": "health-source-tele-condition-8",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-condition-9",
+                "questionFieldKey": "health-source-tele-condition-9",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-condition-10",
+                "questionFieldKey": "health-source-tele-condition-10",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-condition-11",
+                "questionFieldKey": "health-source-tele-condition-11",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-condition-12",
+                "questionFieldKey": "health-source-tele-condition-12",
+                "fieldKeys": [
+                  "health-source-detail-onset",
+                  "health-source-detail-illness",
+                  "health-source-detail-symptoms",
+                  "health-source-detail-last-treatment",
+                  "health-source-detail-episodes",
+                  "health-source-detail-treatment-results",
+                  "health-source-detail-physician-hospital"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B67"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-alcohol-current",
+                "questionFieldKey": "health-source-tele-alcohol-current",
+                "fieldKeys": [
+                  "health-source-detail-alcohol-frequency",
+                  "health-source-detail-alcohol-wine",
+                  "health-source-detail-alcohol-beer",
+                  "health-source-detail-alcohol-liquor"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B72"
+                ]
+              },
+              {
+                "key": "health-source-tele-alcohol-previous",
+                "questionFieldKey": "health-source-tele-alcohol-previous",
+                "fieldKeys": [
+                  "health-source-detail-alcohol-frequency",
+                  "health-source-detail-alcohol-wine",
+                  "health-source-detail-alcohol-beer",
+                  "health-source-detail-alcohol-liquor"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B72"
+                ],
+                "when": {
+                  "answerKey": "health-source-tele-alcohol-current",
+                  "answer": "no"
+                }
+              },
+              {
+                "key": "health-source-tele-alcohol-increased",
+                "questionFieldKey": "health-source-tele-alcohol-increased",
+                "fieldKeys": [
+                  "health-source-detail-month",
+                  "health-source-detail-details"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B72"
+                ]
+              },
+              {
+                "key": "health-source-tele-sedatives",
+                "questionFieldKey": "health-source-tele-sedatives",
+                "fieldKeys": [
+                  "health-source-detail-last-use",
+                  "health-source-detail-frequency",
+                  "health-source-detail-drug",
+                  "health-source-detail-drug-details"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B72"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-drugs",
+                "questionFieldKey": "health-source-tele-drugs",
+                "fieldKeys": [
+                  "health-source-detail-last-use",
+                  "health-source-detail-frequency",
+                  "health-source-detail-drug",
+                  "health-source-detail-drug-details"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B72"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-alcohol-drug-treatment",
+                "questionFieldKey": "health-source-tele-alcohol-drug-treatment",
+                "fieldKeys": [
+                  "health-source-detail-month",
+                  "health-source-detail-details",
+                  "health-source-detail-physician-hospital-500"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B72"
+                ]
+              },
+              {
+                "key": "health-source-tele-driving",
+                "questionFieldKey": "health-source-tele-driving",
+                "fieldKeys": [
+                  "health-source-detail-month",
+                  "health-source-detail-details"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B74"
+                ],
+                "repeated": true
+              },
+              {
+                "key": "health-source-tele-crime-other",
+                "questionFieldKey": "health-source-tele-crime-other",
+                "fieldKeys": [
+                  "health-source-detail-month",
+                  "health-source-detail-details"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B74"
+                ],
+                "repeated": true,
+                "when": {
+                  "exceptJurisdictions": [
+                    "MN",
+                    "CT"
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-crime-mn-ct",
+                "questionFieldKey": "health-source-tele-crime-mn-ct",
+                "fieldKeys": [
+                  "health-source-detail-month",
+                  "health-source-detail-details"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B74"
+                ],
+                "repeated": true,
+                "when": {
+                  "jurisdictions": [
+                    "MN",
+                    "CT"
+                  ]
+                }
+              },
+              {
+                "key": "health-source-tele-family",
+                "questionFieldKey": "health-source-tele-family",
+                "fieldKeys": [
+                  "health-source-detail-family-member",
+                  "health-source-detail-family-onset",
+                  "health-source-detail-family-status"
+                ],
+                "sourceReferences": [
+                  "Health Questions!B75"
+                ]
+              }
+            ]
+          }
+        ],
+        "whenProducts": [
+          "li-50plus"
+        ]
+      }
+    }
+  ]
+}

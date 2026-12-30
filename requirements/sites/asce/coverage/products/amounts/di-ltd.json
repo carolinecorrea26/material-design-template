@@ -1,0 +1,85 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.di-ltd.reviewed-numeric.member.amount",
+      "key": "{{site}}.di-ltd.reviewed-numeric.member.amount",
+      "displayId": 101104637785088,
+      "providedBy": null,
+      "sourceReference": "Main!H169",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-ltd",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.reviewed-numeric.spouse.amount",
+      "key": "{{site}}.di-ltd.reviewed-numeric.spouse.amount",
+      "displayId": 13165416569543,
+      "providedBy": null,
+      "sourceReference": "Main!I169",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-ltd",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.pattern",
+      "key": "{{site}}.di-ltd.benefit-amount.member.pattern",
+      "displayId": 54197730182362,
+      "providedBy": null,
+      "sourceReference": "Main!H169; Main!I169; Main!J169; Disability!A11; Disability!D11; Disability!A12; Disability!D12",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.spouse.pattern",
+      "key": "{{site}}.di-ltd.benefit-amount.spouse.pattern",
+      "displayId": 78917856307919,
+      "providedBy": null,
+      "sourceReference": "Main!H169; Main!I169; Main!J169; Disability!A11; Disability!D11; Disability!A12; Disability!D12",
+      "patternKey": "coverage-amount-options",
+      "amountType": "fixed",
+      "minimum": 500,
+      "maximum": 500,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.di-ltd.benefit-amount.member.pattern.band",
+      "key": "{{site}}.di-ltd.benefit-amount.member.pattern.band",
+      "displayId": 215901500182358,
+      "providedBy": null,
+      "sourceReference": "Main!H169; Main!I169; Main!J169; Disability!A11; Disability!D11; Disability!A12; Disability!D12",
+      "amountPatternKey": "{{site}}.di-ltd.benefit-amount.member.pattern",
+      "minimum": 150,
+      "maximum": 8550,
+      "increment": 150,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

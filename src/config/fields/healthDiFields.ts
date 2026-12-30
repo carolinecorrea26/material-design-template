@@ -1,4 +1,4 @@
-import page from '../../../requirements/parked/health-di-supp.json';
+import page from '../../../requirements/global/pages/definitions/health-di-supp.json';
 import { healthPageQuestionFields, healthPageDetailMapping } from './healthPageFields';
 const summaryRenderers = { assistance: 'renderAssistanceItem', fall: 'renderFallItem', condition: 'renderSpecificItem', general: 'renderGeneralItem' } as const;
 export const createAnswerFields = (applicant: 'self' | 'spouse') => healthPageQuestionFields(page, applicant);

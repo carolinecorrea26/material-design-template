@@ -1,4 +1,4 @@
-import waepaApplication from "../../requirements/parked/sites/waepa/application.json";
+import waepaSettings from "../../requirements/sites/waepa/configurations/settings.json";
 import { describe, expect, it } from "vitest";
 import { clients } from "../config/clients";
 import { buildContent } from "../content";
@@ -74,7 +74,7 @@ describe("client TPA policies", () => {
               decision: existingMember ? "manual-review" : "auto-approve",
             });
           }
-      expect(client.theme).toMatchObject({ type: "custom", primary: waepaApplication.records.configurationValues.find(row => row.configurationKey === "theme.primary")!.value });
+      expect(client.theme).toMatchObject({ type: "custom", primary: waepaSettings.configurationValues.find(row => row.configurationKey === "theme.primary")!.value });
       expect(client.flows?.overrides?.tpaVerification).toBeDefined();
     },
   );

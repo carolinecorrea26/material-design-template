@@ -1,0 +1,200 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "products.presentation.li-premier-accident.description",
+      "key": "products.presentation.li-premier-accident.description",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-premier-accident",
+          "description"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-premier-accident",
+          "property": "description"
+        },
+        "metadata": {
+          "scope": "Global template"
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-premier-accident.name",
+      "key": "products.presentation.li-premier-accident.name",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-premier-accident",
+          "name"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-premier-accident",
+          "property": "name"
+        },
+        "metadata": {
+          "scope": "Global template"
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-premier-accident.applicants",
+      "key": "products.presentation.li-premier-accident.applicants",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-premier-accident",
+          "applicants"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-premier-accident",
+          "property": "applicants"
+        }
+      }
+    },
+    {
+      "id": "template.product-dependent-policy.li-premier-accident",
+      "key": "template.product-dependent-policy.li-premier-accident",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "fullPolicyAcceptance": "pending",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-dependent-policy",
+          "productKey": "li-premier-accident"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-outcome.li-premier-accident",
+      "key": "template.product-rate-outcome.li-premier-accident",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "li-premier-accident"
+        }
+      }
+    },
+    {
+      "id": "template.product-selection-policy.li-premier-accident",
+      "key": "template.product-selection-policy.li-premier-accident",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "li-premier-accident"
+        }
+      }
+    },
+    {
+      "id": "template.product-journey-policy.li-premier-accident",
+      "key": "template.product-journey-policy.li-premier-accident",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "li-premier-accident"
+        }
+      }
+    },
+    {
+      "id": "template.product-residency-policy.li-premier-accident",
+      "key": "template.product-residency-policy.li-premier-accident",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "li-premier-accident"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-modifier-policy.li-premier-accident",
+      "key": "template.product-rate-modifier-policy.li-premier-accident",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "li-premier-accident"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-input-policy.li-premier-accident",
+      "key": "template.product-rate-input-policy.li-premier-accident",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "li-premier-accident"
+        }
+      }
+    },
+    {
+      "id": "template.product-rider-set.li-premier-accident",
+      "key": "template.product-rider-set.li-premier-accident",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "li-premier-accident"
+        }
+      }
+    }
+  ]
+}

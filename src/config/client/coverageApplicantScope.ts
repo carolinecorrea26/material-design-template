@@ -1,4 +1,4 @@
-import peopleConfiguration from '../../../requirements/global/configurations/people.json';
+import peopleConfiguration from '../../../requirements/global/configurations/settings/people.json';
 import type { CoverageApplicantId, CoverageDefinition } from '../../domain/coverage';
 import { requirementUrlValues } from '../../domain/requirementUrlParameters';
 import { coverageCategoryParameter } from './coverageCategoryScope';

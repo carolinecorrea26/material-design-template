@@ -1,0 +1,17 @@
+{
+  "sitePolicies": [
+    {
+      "id": "{{site}}",
+      "key": "{{site}}",
+      "definition": {
+        "associationSelection": {
+          "mode": "fixed",
+          "fixedAssociationId": "waepa"
+        }
+      },
+      "position": 0,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:sitePolicies/waepa"
+    }
+  ]
+}

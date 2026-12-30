@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { clients } from "../../config/clients";
 import { getSiteDetailsPageOrder, resolveClientFields } from "../../config/resolvers";
-import { fieldCatalog } from "../../config/fields";
+import { fieldCatalog } from "../../config/fields/compatibility";
 import { getResolvedFieldRegistry } from "../../config/fields/resolvedFieldRegistry";
 import {
   getFieldDisplayType,

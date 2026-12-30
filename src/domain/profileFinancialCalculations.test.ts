@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
-import application from '../../requirements/global/application.json';
+import application from '../../requirements/global/configurations/defaults/profile.json';
 import { isProfileFinancialCalculations, profileFinancialTotal } from './profileFinancialCalculations';
 
-const policy = application.records.configurationValues.find(row => row.configurationKey === 'shared.profile.financialCalculations')!.value;
+const policy = application.configurationValues.find(row => row.configurationKey === 'shared.profile.financialCalculations')!.value;
 if (!isProfileFinancialCalculations(policy)) throw new Error('Invalid authored Profile calculations');
 const source = policy;
 

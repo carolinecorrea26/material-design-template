@@ -1,0 +1,108 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.reviewed-life-aggregate",
+      "key": "{{site}}.reviewed-life-aggregate",
+      "sourceReference": "Main!K187; Main!K188; Main!K189; Main!H187; Main!I187; Main!H190; Main!I190",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.coveragePolicy.lifeAggregate",
+      "value": {
+        "version": 1,
+        "groups": [
+          {
+            "key": "{{site}}.life-per-person",
+            "applicantKeys": [
+              "member",
+              "spouse",
+              "child"
+            ],
+            "productKeys": [
+              "li-group-term",
+              "li-10yr",
+              "li-20yr"
+            ],
+            "maximum": 2000000
+          }
+        ]
+      },
+      "position": 0
+    },
+    {
+      "id": "rates.reviewed-presentation.{{site}}",
+      "key": "rates.reviewed-presentation.{{site}}",
+      "sourceReference": "docs/archive/step3-major-outstanding-items.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "rates.reviewed-presentation",
+      "value": {
+        "version": 1,
+        "praseConfigured": true,
+        "quoteToolEnabled": true,
+        "coverageQuoteEnabled": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.life-aggregate-participation",
+      "key": "{{site}}.life-aggregate-participation",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.coveragePolicy.lifeAggregateParticipation",
+      "value": {
+        "version": 1,
+        "mode": "configured",
+        "provisional": false,
+        "reason": "Captured aggregate rules are required",
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\""
+      }
+    },
+    {
+      "id": "ownership.{{site}}.page-participation",
+      "key": "ownership.{{site}}.page-participation",
+      "sourceReference": "Site page participation ownership, October 19, 2026",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.page-participation",
+      "value": {
+        "version": 2,
+        "source": "sitePages"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.product-availability",
+      "key": "ownership.{{site}}.product-availability",
+      "sourceReference": "Site product availability ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.product-availability",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "siteProducts"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.site-structure",
+      "key": "ownership.{{site}}.site-structure",
+      "sourceReference": "Stored field placement and template mode ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.site-structure",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "stored-structure"
+      }
+    }
+  ]
+}

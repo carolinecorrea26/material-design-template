@@ -1,0 +1,294 @@
+{
+  "bindings": [
+    {
+      "position": 152,
+      "key": "page.review.title",
+      "target": "pages.review.title"
+    },
+    {
+      "position": 153,
+      "key": "page.review.subhead",
+      "target": "pages.review.subhead"
+    },
+    {
+      "position": 154,
+      "key": "page.review.nav-title",
+      "target": "pages.review.navTitle"
+    },
+    {
+      "position": 155,
+      "key": "page.docusign.title",
+      "target": "pages.docusign.title"
+    },
+    {
+      "position": 156,
+      "key": "page.docusign.subhead",
+      "target": "pages.docusign.subhead"
+    },
+    {
+      "position": 157,
+      "key": "page.docusign.nav-title",
+      "target": "pages.docusign.navTitle"
+    },
+    {
+      "position": 158,
+      "key": "page.health-si.title",
+      "target": "pages.health-si.title"
+    },
+    {
+      "position": 159,
+      "key": "page.health-si.subhead",
+      "target": "pages.health-si.subhead"
+    },
+    {
+      "position": 160,
+      "key": "page.health-si.nav-title",
+      "target": "pages.health-si.navTitle"
+    },
+    {
+      "position": 161,
+      "key": "page.health-tele.title",
+      "target": "pages.health-tele.title"
+    },
+    {
+      "position": 162,
+      "key": "page.health-tele.subhead",
+      "target": "pages.health-tele.subhead"
+    },
+    {
+      "position": 163,
+      "key": "page.health-tele.nav-title",
+      "target": "pages.health-tele.navTitle"
+    },
+    {
+      "position": 164,
+      "key": "page.health-qd.title",
+      "target": "pages.health-qd.title"
+    },
+    {
+      "position": 165,
+      "key": "page.health-qd.subhead",
+      "target": "pages.health-qd.subhead"
+    },
+    {
+      "position": 166,
+      "key": "page.health-qd.nav-title",
+      "target": "pages.health-qd.navTitle"
+    },
+    {
+      "position": 167,
+      "key": "page.health-di-supp.title",
+      "target": "pages.health-di-supp.title"
+    },
+    {
+      "position": 168,
+      "key": "page.health-di-supp.subhead",
+      "target": "pages.health-di-supp.subhead"
+    },
+    {
+      "position": 169,
+      "key": "page.health-di-supp.nav-title",
+      "target": "pages.health-di-supp.navTitle"
+    },
+    {
+      "position": 170,
+      "key": "page.health-cir.title",
+      "target": "pages.health-cir.title"
+    },
+    {
+      "position": 171,
+      "key": "page.health-cir.subhead",
+      "target": "pages.health-cir.subhead"
+    },
+    {
+      "position": 172,
+      "key": "page.health-cir.nav-title",
+      "target": "pages.health-cir.navTitle"
+    },
+    {
+      "position": 173,
+      "key": "page.payment.title",
+      "target": "pages.payment.title"
+    },
+    {
+      "position": 174,
+      "key": "page.payment.subhead",
+      "target": "pages.payment.subhead"
+    },
+    {
+      "position": 175,
+      "key": "page.payment.nav-title",
+      "target": "pages.payment.navTitle"
+    },
+    {
+      "position": 176,
+      "key": "page.receipt.title",
+      "target": "pages.receipt.title"
+    },
+    {
+      "position": 177,
+      "key": "page.receipt.subhead",
+      "target": "pages.receipt.subhead"
+    },
+    {
+      "position": 178,
+      "key": "page.receipt.nav-title",
+      "target": "pages.receipt.navTitle"
+    },
+    {
+      "position": 179,
+      "key": "page.resume.title",
+      "target": "pages.resume.title"
+    },
+    {
+      "position": 180,
+      "key": "page.resume.subhead",
+      "target": "pages.resume.subhead"
+    },
+    {
+      "position": 181,
+      "key": "page.resume.nav-title",
+      "target": "pages.resume.navTitle"
+    },
+    {
+      "position": 182,
+      "key": "page.resume-method.title",
+      "target": "pages.resume-method.title"
+    },
+    {
+      "position": 183,
+      "key": "page.resume-method.subhead",
+      "target": "pages.resume-method.subhead"
+    },
+    {
+      "position": 184,
+      "key": "page.resume-method.nav-title",
+      "target": "pages.resume-method.navTitle"
+    },
+    {
+      "position": 185,
+      "key": "page.resume-code.title",
+      "target": "pages.resume-code.title"
+    },
+    {
+      "position": 186,
+      "key": "page.resume-code.subhead",
+      "target": "pages.resume-code.subhead"
+    },
+    {
+      "position": 187,
+      "key": "page.resume-code.nav-title",
+      "target": "pages.resume-code.navTitle"
+    },
+    {
+      "position": 188,
+      "key": "page.advisor-login.title",
+      "target": "pages.advisor-login.title"
+    },
+    {
+      "position": 189,
+      "key": "page.advisor-login.subhead",
+      "target": "pages.advisor-login.subhead"
+    },
+    {
+      "position": 190,
+      "key": "page.advisor-login.nav-title",
+      "target": "pages.advisor-login.navTitle"
+    },
+    {
+      "position": 191,
+      "key": "page.mock-email-preview.title",
+      "target": "pages.mock-email-preview.title"
+    },
+    {
+      "position": 192,
+      "key": "page.mock-email-preview.nav-title",
+      "target": "pages.mock-email-preview.navTitle"
+    },
+    {
+      "position": 193,
+      "key": "page.site-details.title",
+      "target": "pages.site-details.title"
+    },
+    {
+      "position": 194,
+      "key": "page.site-details.nav-title",
+      "target": "pages.site-details.navTitle"
+    },
+    {
+      "position": 195,
+      "key": "page.design-system.title",
+      "target": "pages.design-system.title"
+    },
+    {
+      "position": 196,
+      "key": "page.design-system.nav-title",
+      "target": "pages.design-system.navTitle"
+    },
+    {
+      "position": 197,
+      "key": "page.portal-admin.title",
+      "target": "pages.portal-admin.title"
+    },
+    {
+      "position": 198,
+      "key": "page.portal-admin.nav-title",
+      "target": "pages.portal-admin.navTitle"
+    },
+    {
+      "position": 199,
+      "key": "page.cms.title",
+      "target": "pages.cms.title"
+    },
+    {
+      "position": 200,
+      "key": "page.cms.nav-title",
+      "target": "pages.cms.navTitle"
+    },
+    {
+      "position": 201,
+      "key": "page.portal-template-project.title",
+      "target": "pages.portal-template-project.title"
+    },
+    {
+      "position": 202,
+      "key": "page.portal-template-project.nav-title",
+      "target": "pages.portal-template-project.navTitle"
+    },
+    {
+      "position": 203,
+      "key": "page.portal-requirements-project.title",
+      "target": "pages.portal-requirements-project.title"
+    },
+    {
+      "position": 204,
+      "key": "page.portal-requirements-project.nav-title",
+      "target": "pages.portal-requirements-project.navTitle"
+    },
+    {
+      "position": 205,
+      "key": "page.profile.title",
+      "target": "pages.profile.title"
+    },
+    {
+      "position": 206,
+      "key": "page.profile.subhead",
+      "target": "pages.profile.subhead"
+    },
+    {
+      "position": 207,
+      "key": "page.profile.nav-title",
+      "target": "pages.profile.navTitle"
+    },
+    {
+      "position": 214,
+      "key": "page.advisor-login.section-notes.advisor-login-new",
+      "target": "pages.advisor-login.sectionNotes.advisorLoginNew"
+    },
+    {
+      "position": 215,
+      "key": "page.advisor-login.section-notes.advisor-login-saved",
+      "target": "pages.advisor-login.sectionNotes.advisorLoginSaved"
+    }
+  ]
+}

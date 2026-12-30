@@ -1,5 +1,5 @@
 import { emailBodyTextStyle } from '../../utils/emailTypography';
-import controlPresentation from '../../../requirements/global/presentation-tokens.json';
+import controlPresentation from '../../../requirements/global/configurations/presentation-tokens.json';
 import { Fragment, useId, type CSSProperties, type ReactNode } from 'react';
 import { Alert, AlertTitle, Link } from '@mui/material';
 import PhoneRounded from '@mui/icons-material/PhoneRounded';

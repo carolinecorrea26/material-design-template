@@ -1,0 +1,552 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.template.li-term.journey-residency",
+      "key": "{{site}}.template.li-term.journey-residency",
+      "sourceReference": "Main!M7; Main!N9",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.journey-residency",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-PR",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.li-term.journey-policy",
+      "key": "{{site}}.template.li-term.journey-policy",
+      "sourceReference": "Main!D9:AT9; QD LI!A12:Z12; user confirmed optional Payment remains available for QuickDecision Term Life",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.journey-policy",
+      "value": {
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "QD",
+        "healthPageByUnderwriting": {
+          "FUW": "health-tele",
+          "QD": "health-qd"
+        },
+        "underwritingByApplicant": {
+          "child": "NA"
+        },
+        "quickDecision": {
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "minimumAgeYears": 17,
+          "maximumAgeYears": 64,
+          "minimumAmount": 100000,
+          "maximumAmount": 500000,
+          "excludedJurisdictions": [
+            "CA",
+            "MN",
+            "MT",
+            "UT",
+            "VA",
+            "CA-NL",
+            "US-VI",
+            "US-AA",
+            "US-AE",
+            "US-AP"
+          ],
+          "spouseRequiresMember": true
+        },
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "optional",
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": false,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "monthly": 0.08333333333333333,
+            "quarterly": 0.25,
+            "semiannual": 0.5,
+            "annual": 1
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new",
+              "increase"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker"
+            ],
+            "attestationKey": "{{site}}.li-term.member.attestation",
+            "attestationText": "I confirm that the information I provided is accurate."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new",
+              "increase"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker"
+            ],
+            "attestationKey": "{{site}}.li-term.spouse.attestation",
+            "attestationText": "I confirm that the information I provided is accurate."
+          },
+          {
+            "applicantKey": "child",
+            "modes": [
+              "new",
+              "increase"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.li-term.child.attestation",
+            "attestationText": "I confirm that the information I provided is accurate."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-7200-0",
+                "rating": "G-7200-0",
+                "issue": "G-7200-0",
+                "xml": "G-7200-0",
+                "pdf": "G-7200-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.aafpins.r1": "R1",
+              "rider.aafpins.r1a": "R1a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-7200-0",
+                "rating": "G-7200-0",
+                "issue": "G-7200-0",
+                "xml": "G-7200-0",
+                "pdf": "G-7200-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.aafpins.r1": "R1",
+              "rider.aafpins.r1a": "R1a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-7200-0",
+                "rating": "G-7200-0",
+                "issue": "G-7200-0",
+                "xml": "G-7200-0",
+                "pdf": "G-7200-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-7200-0",
+                "rating": "G-7200-0",
+                "issue": "G-7200-0",
+                "xml": "G-7200-0",
+                "pdf": "G-7200-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "child",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-7200-0",
+                "rating": "G-7200-0",
+                "issue": "G-7200-0",
+                "xml": "G-7200-0",
+                "pdf": "G-7200-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "child",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-7200-0",
+                "rating": "G-7200-0",
+                "issue": "G-7200-0",
+                "xml": "G-7200-0",
+                "pdf": "G-7200-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Confirm product-specific form variants and underwriting handoffs before production use."
+        ]
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.li-term.selection-policy",
+      "key": "{{site}}.template.li-term.selection-policy",
+      "sourceReference": "Main!I9:J9; Main!AQ9; user confirmed child benefit bands",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.selection-policy",
+      "value": {
+        "version": 2,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [
+          {
+            "key": "rider.aafpins.r1",
+            "applicants": [
+              "member"
+            ],
+            "included": false,
+            "requires": [],
+            "incompatible": [],
+            "amountCap": {
+              "baseFraction": 1
+            },
+            "baseAmountSource": "requested-and-verified-existing",
+            "amount": {
+              "kind": "none"
+            },
+            "minimumBase": 0,
+            "maximumAge": null,
+            "excludedJurisdictions": [],
+            "amountByApplicant": {
+              "member": {
+                "kind": "rule",
+                "key": "{{site}}.li-term.rider.aafpins.r1.member.amount",
+                "default": 100000
+              }
+            }
+          },
+          {
+            "key": "rider.aafpins.r1a",
+            "applicants": [
+              "member"
+            ],
+            "included": false,
+            "requires": [],
+            "incompatible": [],
+            "minimumAge": 17,
+            "maximumAge": 63,
+            "amount": {
+              "kind": "none"
+            },
+            "minimumBase": 0,
+            "excludedJurisdictions": []
+          }
+        ],
+        "childSchedule": {
+          "bands": [
+            {
+              "minimumAgeDays": 14,
+              "maximumAgeDays": 182,
+              "amount": 1000
+            },
+            {
+              "minimumAgeDays": 183,
+              "maximumAgeDays": 9132,
+              "amount": 10000
+            }
+          ],
+          "primaryCoverageBasis": "member-only",
+          "memberMaximumFraction": 1,
+          "maximumAgeYears": 24,
+          "transitionAgeMonths": 6
+        },
+        "skipPaymentForExisting": true,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": true,
+        "revisit": [
+          "Confirm existing-policy verification for dependent and increase elections."
+        ],
+        "amountSource": "rider-amount-rules"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.li-term.rider-set",
+      "key": "{{site}}.template.li-term.rider-set",
+      "sourceReference": "Main!L9",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.rider-set",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.li-term.provisional-rate-outcome",
+      "key": "{{site}}.template.li-term.provisional-rate-outcome",
+      "sourceReference": "Main!AN9:AS9",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.provisional-rate-outcome",
+      "value": {
+        "status": "unavailable",
+        "reason": "Production premium data is unavailable.",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.li-term.reviewed-dependent-policy",
+      "key": "{{site}}.template.li-term.reviewed-dependent-policy",
+      "sourceReference": "Main!I9:J9",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.reviewed-dependent-policy",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "applicantKey": "spouse",
+            "requires": {
+              "applicantKeys": [
+                "member"
+              ],
+              "mode": "covered"
+            },
+            "memberCapMultiplier": 1,
+            "memberCapBasis": "total"
+          },
+          {
+            "applicantKey": "child",
+            "requires": {
+              "applicantKeys": [
+                "member"
+              ],
+              "mode": "covered"
+            },
+            "maximumPlans": {
+              "productKeys": [
+                "li-term",
+                "li-10yr",
+                "li-20yr"
+              ],
+              "count": 1
+            }
+          }
+        ],
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.product-eligibility-facts.li-term.child",
+      "key": "{{site}}.template.product-eligibility-facts.li-term.child",
+      "sourceReference": "Main!T9",
+      "position": 0,
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-eligibility-facts.li-term.child",
+      "value": [
+        {
+          "fact": "unmarried",
+          "equals": true
+        }
+      ]
+    }
+  ]
+}

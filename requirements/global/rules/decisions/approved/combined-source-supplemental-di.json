@@ -1,0 +1,708 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.combined-source-supplemental-di",
+      "sourceReference": "User decision October 21, 2026; Health Questions!A101:B104; SUP DI Health questions!A1:A4: source supplemental DI for WAEPA/NSO QD Life + FUW Disability",
+      "subjectTable": "pages",
+      "subjectKey": "health-di",
+      "predicate": "combined-source-supplemental-di",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 21, 2026; Health Questions!A101:B104; SUP DI Health questions!A1:A4: source supplemental DI for WAEPA/NSO QD Life + FUW Disability",
+        "approvalStatus": "approved",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "sourceReferences": [
+          "Health Questions!A101:B104",
+          "SUP DI Health questions!A1:A4"
+        ],
+        "selected": [
+          {
+            "siteKey": "waepa",
+            "key": "waepa.combined.supplemental-di-questionnaires",
+            "policy": {
+              "version": 1,
+              "applicability": "site",
+              "associationKeys": [],
+              "pageId": "health-di",
+              "whenProcessing": "qd-life-with-fuw-disability",
+              "variants": [
+                {
+                  "key": "combined-supplemental-di",
+                  "when": {
+                    "any": [
+                      "di-short-term"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "key": "health-source-supp-di-contemplated-treatment",
+                      "questionFieldKey": "health-source-supp-di-contemplated-treatment",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-treatment",
+                        "health-source-detail-condition",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B101"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-current-treatment",
+                      "questionFieldKey": "health-source-supp-di-current-treatment",
+                      "fieldKeys": [
+                        "health-source-supp-di-detail-medication-treatment",
+                        "health-source-detail-dosage",
+                        "health-source-detail-frequency",
+                        "health-source-detail-reason-for-use",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B101"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-1",
+                      "questionFieldKey": "health-source-supp-di-condition-1",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-2",
+                      "questionFieldKey": "health-source-supp-di-condition-2",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-3",
+                      "questionFieldKey": "health-source-supp-di-condition-3",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-4",
+                      "questionFieldKey": "health-source-supp-di-condition-4",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-drugs",
+                      "questionFieldKey": "health-source-supp-di-drugs",
+                      "fieldKeys": [
+                        "health-source-supp-di-detail-last-use",
+                        "health-source-detail-frequency",
+                        "health-source-detail-drug",
+                        "health-source-detail-drug-details"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B103"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-benefits",
+                      "questionFieldKey": "health-source-supp-di-benefits",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "repeated": false,
+                      "sourceReferences": [
+                        "Health Questions!B104"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "siteKey": "nso",
+            "key": "nso.combined.supplemental-di-questionnaires",
+            "policy": {
+              "version": 1,
+              "applicability": "site",
+              "associationKeys": [],
+              "pageId": "health-di",
+              "whenProcessing": "qd-life-with-fuw-disability",
+              "variants": [
+                {
+                  "key": "combined-supplemental-di",
+                  "when": {
+                    "any": [
+                      "di-ltd"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "key": "health-source-supp-di-contemplated-treatment",
+                      "questionFieldKey": "health-source-supp-di-contemplated-treatment",
+                      "fieldKeys": [
+                        "health-source-detail-month",
+                        "health-source-detail-treatment",
+                        "health-source-detail-condition",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B101"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-current-treatment",
+                      "questionFieldKey": "health-source-supp-di-current-treatment",
+                      "fieldKeys": [
+                        "health-source-supp-di-detail-medication-treatment",
+                        "health-source-detail-dosage",
+                        "health-source-detail-frequency",
+                        "health-source-detail-reason-for-use",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B101"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-1",
+                      "questionFieldKey": "health-source-supp-di-condition-1",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-2",
+                      "questionFieldKey": "health-source-supp-di-condition-2",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-3",
+                      "questionFieldKey": "health-source-supp-di-condition-3",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-condition-4",
+                      "questionFieldKey": "health-source-supp-di-condition-4",
+                      "fieldKeys": [
+                        "health-source-detail-onset",
+                        "health-source-detail-illness",
+                        "health-source-detail-symptoms",
+                        "health-source-detail-last-treatment",
+                        "health-source-supp-di-detail-episodes",
+                        "health-source-detail-treatment-results",
+                        "health-source-detail-physician-hospital"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B102"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-drugs",
+                      "questionFieldKey": "health-source-supp-di-drugs",
+                      "fieldKeys": [
+                        "health-source-supp-di-detail-last-use",
+                        "health-source-detail-frequency",
+                        "health-source-detail-drug",
+                        "health-source-detail-drug-details"
+                      ],
+                      "repeated": true,
+                      "sourceReferences": [
+                        "Health Questions!B103"
+                      ]
+                    },
+                    {
+                      "key": "health-source-supp-di-benefits",
+                      "questionFieldKey": "health-source-supp-di-benefits",
+                      "fieldKeys": [
+                        "health-source-detail-details"
+                      ],
+                      "repeated": false,
+                      "sourceReferences": [
+                        "Health Questions!B104"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "fields": [
+          {
+            "key": "health-source-supp-di-contemplated-treatment",
+            "definition": {
+              "id": "health-source-supp-di-contemplated-treatment",
+              "label": "Do you contemplate any medical or surgical treatment?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-detail-month",
+            "definition": {
+              "id": "health-source-detail-month",
+              "label": "Date (MM/YYYY)",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "format": "month-year"
+            }
+          },
+          {
+            "key": "health-source-detail-treatment",
+            "definition": {
+              "id": "health-source-detail-treatment",
+              "label": "Treatment",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-condition",
+            "definition": {
+              "id": "health-source-detail-condition",
+              "label": "Condition",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard"
+            }
+          },
+          {
+            "key": "health-source-detail-physician-hospital",
+            "definition": {
+              "id": "health-source-detail-physician-hospital",
+              "label": "Name and address of physician and hospital",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-supp-di-current-treatment",
+            "definition": {
+              "id": "health-source-supp-di-current-treatment",
+              "label": "Are you receiving any treatment or taking any medication at the present time?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-supp-di-detail-medication-treatment",
+            "definition": {
+              "id": "health-source-supp-di-detail-medication-treatment",
+              "label": "Medication/Treatment",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-dosage",
+            "definition": {
+              "id": "health-source-detail-dosage",
+              "label": "Dosage",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-frequency",
+            "definition": {
+              "id": "health-source-detail-frequency",
+              "label": "Frequency",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-reason-for-use",
+            "definition": {
+              "id": "health-source-detail-reason-for-use",
+              "label": "Reason for use of medication",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard"
+            }
+          },
+          {
+            "key": "health-source-supp-di-condition-1",
+            "definition": {
+              "id": "health-source-supp-di-condition-1",
+              "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for abnormal urine, venereal disease, or any disease/disorder of the kidneys, bladder, prostate, breast or reproductive organs?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-detail-onset",
+            "definition": {
+              "id": "health-source-detail-onset",
+              "label": "Date of onset (MM/YYYY)",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "format": "month-year"
+            }
+          },
+          {
+            "key": "health-source-detail-illness",
+            "definition": {
+              "id": "health-source-detail-illness",
+              "label": "Illness or injury",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-symptoms",
+            "definition": {
+              "id": "health-source-detail-symptoms",
+              "label": "Symptoms",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-last-treatment",
+            "definition": {
+              "id": "health-source-detail-last-treatment",
+              "label": "Last date of treatment (MM/YYYY)",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "format": "month-year"
+            }
+          },
+          {
+            "key": "health-source-supp-di-detail-episodes",
+            "definition": {
+              "id": "health-source-supp-di-detail-episodes",
+              "label": "Number of episodes",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-treatment-results",
+            "definition": {
+              "id": "health-source-detail-treatment-results",
+              "label": "Treatment and results",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-supp-di-condition-2",
+            "definition": {
+              "id": "health-source-supp-di-condition-2",
+              "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for ulcer, jaundice, chronic diarrhea, gallbladder or liver disease/disorder, or any other disease/disorder of the stomach, intestines, rectum, colon, or digestive system?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-supp-di-condition-3",
+            "definition": {
+              "id": "health-source-supp-di-condition-3",
+              "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for rheumatic/arthritic disease, fibrositis, ruptured disc, back or neck pain, knee problems, whiplash, amputation or any other disease/disorder, injury or deformity of the spine, joints, bones or muscles?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-supp-di-condition-4",
+            "definition": {
+              "id": "health-source-supp-di-condition-4",
+              "label": "During the past five years have you ever been medically diagnosed by a physician as having or been treated for abnormal blood pressure, chest pain, phlebitis, or any other disease/disorder of the heart or blood vessels?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-supp-di-drugs",
+            "definition": {
+              "id": "health-source-supp-di-drugs",
+              "label": "During the past five years have you ever used marijuana, hashish, cocaine, narcotics, hallucinogens or any other drugs not prescribed by a physician or obtained over the counter?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-supp-di-detail-last-use",
+            "definition": {
+              "id": "health-source-supp-di-detail-last-use",
+              "label": "Date of last use",
+              "inputType": "date",
+              "required": true,
+              "labelVariant": "standard"
+            }
+          },
+          {
+            "key": "health-source-detail-drug",
+            "definition": {
+              "id": "health-source-detail-drug",
+              "label": "Drug",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-detail-drug-details",
+            "definition": {
+              "id": "health-source-detail-drug-details",
+              "label": "Details",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 300,
+              "multiline": true,
+              "minRows": 2
+            }
+          },
+          {
+            "key": "health-source-supp-di-benefits",
+            "definition": {
+              "id": "health-source-supp-di-benefits",
+              "label": "Have you ever received or claimed benefits or a pension for sickness, injury or impairment or are you satisfying an elimination period?",
+              "inputType": "radio",
+              "required": true,
+              "labelVariant": "standard",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "key": "health-source-detail-details",
+            "definition": {
+              "id": "health-source-detail-details",
+              "label": "Details",
+              "inputType": "text",
+              "required": true,
+              "labelVariant": "standard",
+              "maxLength": 500,
+              "multiline": true,
+              "minRows": 2
+            }
+          }
+        ],
+        "interpretation": "For each adult on WAEPA or NSO, require the source supplemental DI questions on Health DI only when that adult has QD Life plus FUW Disability. Use native processing, independent answers and complete conditional detail records. Replace the generic DI questions for that combined applicant; Life questions keep their own approved scope. DI-only retains its existing provisional questionnaire. Unknown combined processing fails closed. PDF splitting and output remain deferred.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa.combined.supplemental-di-questionnaires",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "nso.combined.supplemental-di-questionnaires",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

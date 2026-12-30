@@ -1,5 +1,6 @@
 import { requirementText } from "../../domain/requirementContent";
 import ApplyingStepIllustration from "./ApplyingStepIllustration";
+import { homeSectionBodySx, homeSectionTextSx, homeSectionTitleSx } from "./homeQuoteSurfaceSx";
 import type { ReactNode } from "react";
 import { Box, Stack, Typography, useMediaQuery } from "@mui/material";
 import { alpha } from "@mui/material/styles";
@@ -19,6 +20,7 @@ import ApplicationPreview, {
 
 export type HowApplyingWorksPanelProps = {
   variant: "page" | "drawer";
+  fullWidth?: boolean;
   presentation?: "animated" | "static";
   onOpenApplicationReview?: () => void;
   onOpenQuickDecision?: () => void;
@@ -26,6 +28,7 @@ export type HowApplyingWorksPanelProps = {
 
 export default function HowApplyingWorksPanel({
   variant,
+  fullWidth = false,
   presentation = getApplyingWorksPresentation(),
   onOpenApplicationReview,
   onOpenQuickDecision,
@@ -39,6 +42,8 @@ export default function HowApplyingWorksPanel({
   const applyingSteps = content.home.applyingSteps;
   const isDrawer = variant === "drawer";
   const animated = !isDrawer && presentation === "animated";
+  const band = fullWidth && !isDrawer;
+  const columns = band && !animated;
   const displayedPreviewStep = useApplicationPreviewStep({
     reducedMotion: prefersReducedMotion,
     enabled: animated,
@@ -87,18 +92,25 @@ export default function HowApplyingWorksPanel({
         spacing={4}
         sx={(theme) => ({
           p: isDrawer ? 0 : { xs: 3, sm: 4, md: 5 },
-          borderRadius: isDrawer ? 0 : 3,
+          borderRadius: isDrawer || band ? 0 : 3,
+          ...(band && {
+            container: "applying / inline-size",
+            p: 0, py: "clamp(3.25rem, 7vw, 6.875rem)",
+            borderBlock: "1px solid", borderColor: alpha(theme.palette.primary.main, .1),
+            alignItems: "center",
+            "& > *": { width: "min(100% - clamp(2.25rem, 9cqi, 13.25rem), 71rem)" },
+          }),
           bgcolor: isDrawer
             ? "transparent"
             : alpha(theme.palette.secondary.main, 0.1),
         })}
       >
         {variant === "page" ? (
-          <Stack spacing={1} sx={{ textAlign: { xs: "center", md: "left" } }}>
-            <Typography variant="h2">
+          <Stack className={band ? "Home-reveal" : undefined} spacing={1} sx={{ textAlign: band ? "center" : { xs: "center", md: "left" } }}>
+            <Typography variant="h2" sx={homeSectionTitleSx}>
               {content.home.howApplyingWorks.title}
             </Typography>
-            <Typography variant="body1" color="text.secondary">
+            <Typography variant="body1" color="text.secondary" sx={homeSectionBodySx}>
               {content.home.howApplyingWorks.description}
             </Typography>
           </Stack>
@@ -119,8 +131,14 @@ export default function HowApplyingWorksPanel({
           }}
         >
           <Stack
-            spacing={isDrawer || !animated ? 4 : 1.5}
-            sx={{ order: 1, ...(!isDrawer && !animated ? { width: "100%", maxWidth: 1100 } : {}) }}
+            spacing={columns ? 0 : isDrawer || !animated ? 4 : 1.5}
+            sx={columns ? {
+              display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "clamp(2.375rem, 9cqi, 3.5rem)",
+              textAlign: "center", justifyItems: "center",
+              "@container applying (min-width: 51.25rem)": {
+                gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "clamp(1.25rem, 4cqi, 3.75rem)",
+              },
+            } : { order: 1, ...(!isDrawer && !animated ? { width: "100%", maxWidth: 1100 } : {}) }}
           >
             {applyingSteps.map((step, index) => {
               const isActive =
@@ -130,9 +148,17 @@ export default function HowApplyingWorksPanel({
               return (
                 <Box
                   key={index}
+                  className={band ? "Home-reveal" : undefined}
                   sx={(theme) => ({
                     px: animated ? 2 : 0,
-                    py: 1.75,
+                    py: columns ? 0 : 1.75,
+                    ...(columns && {
+                      maxWidth: "45ch", overflowWrap: "anywhere",
+                      "& [data-illustration]": { width: "clamp(7.375rem, 15cqi, 8.75rem)", height: "auto", aspectRatio: "4/3" },
+                      "@container applying (min-width: 51.25rem)": {
+                        "&&.Home-visible": { animationDelay: `${index * 110}ms`, animationFillMode: "backwards" },
+                      },
+                    }),
                     borderLeft: animated ? "3px solid" : 0,
                     borderColor: isActive ? "primary.main" : "transparent",
                     borderRadius: isDrawer ? 0 : "0 12px 12px 0",
@@ -146,15 +172,15 @@ export default function HowApplyingWorksPanel({
                 >
                   <Box sx={!animated ? {
                     display: "grid",
-                    gridTemplateColumns: isDrawer ? "1fr" : { xs: "1fr", sm: "160px minmax(0, 1fr)" },
+                    gridTemplateColumns: isDrawer || columns ? "1fr" : { xs: "1fr", sm: "160px minmax(0, 1fr)" },
                     alignItems: "center",
-                    gap: isDrawer ? 3 : { xs: 3, sm: 2, md: 3 },
+                    gap: columns ? 2 : isDrawer ? 3 : { xs: 3, sm: 2, md: 3 },
                   } : {}}>
                     {!animated && <ApplyingStepIllustration image={applyingWorksImages[index].image} label={applyingWorksImages[index].alt} />}
-                    <Stack spacing={1}>
+                    <Stack spacing={1} sx={isDrawer ? undefined : homeSectionTextSx}>
                     <Stack direction="row" spacing={1.5} alignItems="center" sx={!animated ? {
-                      justifyContent: isDrawer ? "center" : { xs: "center", sm: "flex-start" },
-                      textAlign: isDrawer ? "center" : { xs: "center", sm: "left" },
+                      justifyContent: isDrawer || columns ? "center" : { xs: "center", sm: "flex-start" },
+                      textAlign: isDrawer || columns ? "center" : { xs: "center", sm: "left" },
                     } : {}}>
                       <Box
                         aria-hidden="true"
@@ -179,7 +205,8 @@ export default function HowApplyingWorksPanel({
                       </Box>
                       <Typography
                         component={animated ? "h5" : "h3"}
-                        variant="h5"
+                        variant="subtitle2"
+                        sx={{ textWrap: "balance" }}
                         color={isActive ? "primary.dark" : "text.primary"}
                       >
                         {step.title}
@@ -187,9 +214,9 @@ export default function HowApplyingWorksPanel({
                     </Stack>
 
                     <Typography
-                      variant={isDrawer || !animated ? "body1" : "body2"}
+                      variant="body2"
                       color="text.secondary"
-                      sx={{ pl: animated ? 5.5 : 0 }}
+                      sx={{ pl: animated ? 5.5 : 0, ...(!isDrawer && { textWrap: "pretty" }) }}
                     >
                       {step.body}
                       {stepBodyExtra(index)}

@@ -1,9 +1,9 @@
 import { afterEach, expect, it, vi } from 'vitest';
 // A changed authored rule must reach every consumer despite a stale saved definition.
-vi.mock('../../requirements/global/application.json', async original => {
-  const module = await original<{ default: { records: { rules: Array<{ key: string; definition: Record<string, unknown> }> } } }>();
+vi.mock('../../requirements/global/rules/records/routing.json', async original => {
+  const module = await original<{ default: { rules: Array<{ key: string; definition: Record<string, unknown> }> } }>();
   const document = structuredClone(module.default);
-  document.records.rules.find(row => row.key === 'rule-application-flow-beneficiary-routing')!.definition.templates = ['single'];
+  document.rules.find(row => row.key === 'rule-application-flow-beneficiary-routing')!.definition.templates = ['single'];
   return { default: document };
 });
 import { ruleAppliesToTemplate, ruleTemplateDisplay, ruleTemplateFilterValues, validateRuleTemplates } from './ruleTemplates.mjs';
@@ -11,7 +11,7 @@ import { compileRequirementCatalog } from './requirementCatalog.mjs';
 import { freshStartSource } from './freshStartCatalog';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from './prototypeLibrary';
 import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
-import { libraryRequirementRows } from '../pages/admin/library/libraryRequirementRows';
+import { libraryRequirementRows } from '../pages/admin/library/rules/libraryRequirementRows';
 import { getFlowGateDefinition } from '../config/flowGates';
 import { confirmedRequirementBehaviors } from './requirementBehaviors';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';

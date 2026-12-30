@@ -21,7 +21,7 @@ export function compileCoveragePolicies(output, source, site, row, setConfigurat
   const document = source.siteCoveragePolicies?.[site.key];
   if (!document) return;
   const policies = parseCoveragePolicies(document, site.key);
-  const reference = `requirements/parked/sites/${site.key}/coverage-policies.json`;
+  const reference = `requirements/sites/${site.key}/coverage/policies.json`;
   const setTarget = (target, path, value) => {
     const matches = output.configurationDefinitions.filter(row => Object.entries(target).every(([key, value]) => row.definition.target?.[key] === value));
     const keys = new Set(matches.map(row => row.key));
@@ -74,11 +74,11 @@ export function compileCoveragePolicies(output, source, site, row, setConfigurat
         ]));
         const minimum = fixed ? amount.minimum : amount.minimum + Math.ceil(Math.max(0, floor - amount.minimum) / amount.increment) * amount.increment;
         if (minimum > maximum) throw new Error(`Fresh Life minimum exceeds maximum: ${product.id}/${group}`);
-        const amountReference = minimum === amount.minimum ? 'requirements/global/products.json' : `requirements/parked/sites/${site.key}/coverage.json; requirements/global/products.json`;
+        const amountReference = minimum === amount.minimum ? 'requirements/global/coverage/products.json' : `requirements/sites/${site.key}/coverage/assignments.json; requirements/global/coverage/products.json`;
         output.coverageAmountPatterns.push(row('coverageAmountPatterns', key, amountReference, { patternKey: 'coverage-amount-options', amountType: fixed ? 'fixed' : 'range', minimum, maximum, increment: amount.increment, formula: null, baseProductKey: null, baseApplicantKey: null, baseApplicantClass: null, multiplier: null }));
         if (!fixed) output.amountBands.push(row('amountBands', `${key}.band`, amountReference, { amountPatternKey: key, minimum, maximum, increment: amount.increment, conditionKey: null, position: 0 }));
         for (const applicant of amount.applicants) {
-          output.productAmountRules.push(row('productAmountRules', `${key}.${applicant}`, 'requirements/global/products.json', { productKey: product.id, applicantTypeKey: applicant, applicantClass: null, amountPatternKey: key, conditionKey: null, hostingAssociationKey: null, siteKey: site.key, position: position++ }));
+          output.productAmountRules.push(row('productAmountRules', `${key}.${applicant}`, 'requirements/global/coverage/products.json', { productKey: product.id, applicantTypeKey: applicant, applicantClass: null, amountPatternKey: key, conditionKey: null, hostingAssociationKey: null, siteKey: site.key, position: position++ }));
           if (applicant === 'child') continue;
           // A terminal FUW interval ends at the product ceiling, not a second
           // independently authored coverage maximum. QD thresholds stay intact.

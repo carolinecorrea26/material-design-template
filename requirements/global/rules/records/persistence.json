@@ -1,0 +1,50 @@
+{
+  "rules": [
+    {
+      "id": "rule-persistence-revision-revalidation",
+      "key": "rule-persistence-revision-revalidation",
+      "displayId": 267842089676125,
+      "providedBy": null,
+      "sourceReference": "Rules owner crosswalk October 20, 2026; existing implemented behavior",
+      "position": 8001,
+      "definition": {
+        "id": "rule-persistence-revision-revalidation",
+        "area": "Persistence",
+        "rule": "Revalidate saved applications after Library revision changes",
+        "behavior": "A recovered or locally remembered save whose Library revision differs requires explicit Coverage or Review completion before mock submission. Ordinary autosaves do not clear that state. The save service and applicant submission check own this client-assisted mock behavior; no warning banner is required.",
+        "ref": "scripts/applicant-saves.mjs; src/services/applicantSaveService.ts; src/app/RoutePage.tsx; src/pages/Payment.tsx",
+        "documentationStatus": "current",
+        "documentedIn": "rules",
+        "sequence": 8001,
+        "organization": {
+          "path": [
+            "application",
+            "persistence",
+            "application-recovery"
+          ],
+          "familyKey": "rules.persistence.application-recovery",
+          "effect": "persistence",
+          "ordering": "review-only"
+        },
+        "categories": [
+          "Save and resume"
+        ],
+        "dependsOn": []
+      }
+    }
+  ],
+  "ruleAssignments": [
+    {
+      "id": "rule-persistence-revision-revalidation.global",
+      "key": "rule-persistence-revision-revalidation.global",
+      "displayId": 181188667964769,
+      "providedBy": null,
+      "sourceReference": "Rules owner crosswalk October 20, 2026; existing implemented behavior",
+      "ruleKey": "rule-persistence-revision-revalidation",
+      "position": 1,
+      "scope": "global",
+      "siteKey": null,
+      "hostingAssociationKey": null
+    }
+  ]
+}

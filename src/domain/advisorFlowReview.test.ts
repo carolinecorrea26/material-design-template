@@ -1,10 +1,10 @@
 import { freshStartSource } from './freshStartCatalog';
 import { emailTemplateRows } from '../components/docs/emailTemplateRows';
 import { expect, it } from 'vitest';
-import application from '../../requirements/global/application.json';
+import application from '../../requirements/global/emails/templates.json';
 import tutorial from '../../requirements/global/tutorials/advisor.json';
 import { advisorFlow } from '../content/docs/flows/advisorFlow';
-import { storedFlowRows } from '../pages/admin/library/storedFlows';
+import { storedFlowRows } from '../pages/admin/library/flows/storedFlows';
 import { withFreshStartCatalog } from './freshStartCatalog';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
@@ -20,7 +20,7 @@ it('links the tutorial to defined flow nodes while keeping the canonical graph i
   expect(advisorFlow.edges.some(edge => edge.source === 'advisor-review' && edge.target === 'advisor-edit-dialog' && edge.condition?.startsWith('Optional'))).toBe(true);
   const rules = new Set(freshStartSource().rules!.map(rule => rule.id));
   for (const node of nodes) for (const key of node.ruleKeys ?? []) expect(rules.has(key), key).toBe(true);
-  const emails = new Set(application.records.emailTemplates.map(row => row.key));
+  const emails = new Set(application.emailTemplates.map(row => row.key));
   for (const node of nodes) for (const key of node.emailTemplateKeys ?? []) expect(emails.has(key), key).toBe(true);
   expect(advisorFlow.edges.some(edge => edge.source === 'advisor-resume-verification' && edge.target === 'advisor-review')).toBe(false);
   expect(advisorFlow.nodes.filter(node => node.flowIds?.includes('resume')).map(node => node.id)).toEqual(['advisor-saved-resume', 'advisor-resume-verification', 'advisor-esign']);
@@ -47,8 +47,8 @@ it('reconstructs the same global/ASCE graph without saved topology or superseded
 });
 
 it('projects email trigger metadata from canonical global email definitions', () => {
-  expect(emailTemplateRows).toHaveLength(application.records.emailTemplates.length);
-  for (const template of application.records.emailTemplates) {
+  expect(emailTemplateRows).toHaveLength(application.emailTemplates.length);
+  for (const template of application.emailTemplates) {
     expect(emailTemplateRows.find(row => row.type === template.key)).toMatchObject({
       ...template.definition.library, trigger: template.definition.trigger,
     });

@@ -1,6 +1,6 @@
 # Components
 
-The global template owns component definitions in [components.json](../../requirements/global/components.json). Each canonical owner has one registration (implementation source, role, canonical Storybook ID and category), its registered dependencies, and any internal exports/native elements/actions/slots. Site filters do not turn shared definitions into Site-owned copies.
+The global template owns component definitions in [components/](../../requirements/global/components/). Each canonical owner has one registration (implementation source, role, canonical Storybook ID and category), its registered dependencies, and any internal exports/native elements/actions/slots. Site filters do not turn shared definitions into Site-owned copies.
 
 `requirementComponents.mjs` reconstructs these definitions for Library, prototype and Storybook, including older catalogs with no component records. Build analysis checks each registration and dependency against the actual implementation and story. Source usage/example annotations are generated; the deployment catalog is a projection.
 
@@ -38,7 +38,7 @@ overrides, page wrappers or duplicate component stories are introduced.
 | PageTitle | Page heading, subtitle and supporting actions. |
 | PageNav | The page's Next or Submit action. |
 
-The [form transition workflow](../../requirements/global/workflows/navigation.json) owns the Next and Back loading sequence. Admin Center Library shows it under Rules, and links the Storybook Page navigation transitioning example and the Saving progress page example.
+The [form transition workflow](../../requirements/global/flows/workflows/navigation.json) owns the Next and Back loading sequence. Admin Center Library shows it under Rules, and links the Storybook Page navigation transitioning example and the Saving progress page example.
 
 ## 2. Pages and their sections
 
@@ -46,7 +46,7 @@ The [form transition workflow](../../requirements/global/workflows/navigation.js
 |---|---|---|---|
 | | Home | Starts a new application, opens Quote, or resumes a saved application. | HomeHero, AssociationIntroduction, HomeCoverageSection, UnderwriterCredentials |
 | **Getting started** | Membership | Collects membership status and applicant contact details. Creates the application record and starts autosave. | MembershipStatus, MemberInformation, AdditionalMembershipInformation |
-| | Eligibility | Collects ZIP/postal code, state, date of birth, dependent selection and eligibility responses. | EligibilitySections |
+| | Eligibility | Collects date of birth, ZIP/postal code, state, gender, dependent selection and eligibility responses. | EligibilitySections |
 | **Choose your coverage** | Coverage | Collects eligible applicants, products, amounts, riders and estimated premiums. | CoverageQuestions, ProductCatalog |
 | **Your application details** | Beneficiary | Collects beneficiary designations for the selected coverage. | BeneficiaryProductRecords |
 | | Contact | Collects applicant, mailing, business and spouse contact information. | ContactSections, ResidentialAddress, BusinessInformation (spouse fields use the shared field-section path) |

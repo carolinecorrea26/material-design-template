@@ -1,22 +1,22 @@
 import { coverageMinimumAmount } from "./coverageMinimumAmount";
-import definitions from "../../requirements/global/configurations/coverage-policy.json";
-import amountControls from "../../requirements/global/configurations/coverage-amount-controls.json";
+import definitions from "../../requirements/global/configurations/settings/coverage-policy.json";
+import amountControls from "../../requirements/global/configurations/settings/coverage-amount-controls.json";
 import { parseCoverageAssignments, type CoverageAssignment } from "./requirementCoverageValidation.mjs";
 import type { CoverageApplicantId, CoverageDefinition, CoverageRequirements } from "./coverage";
 import type { ApplicantFacts, RequirementResult } from "./coverageRequirements";
 import { numericFact } from "../utils/applicantFacts";
 import { requirementValidationMessage } from "./requirementValidations";
 import { selectedApplicationApplicants } from './applicantParticipation';
+import { authoredRequirements } from './globalRequirementSources';
 
 export const coveragePolicyConfigurationDefinitions = definitions.configurations;
 export const coverageConfigurationDefinitions = [...coveragePolicyConfigurationDefinitions, ...amountControls.configurations];
 export type { CoverageAssignment };
-const documents = import.meta.glob("../../requirements/parked/sites/*/coverage.json", { eager: true });
 
 /** Site values are separate from reusable definitions. The same projection feeds every surface. */
 export function coverageRequirementAssignments(siteKey: string): CoverageAssignment[] {
-  const module = documents[`../../requirements/parked/sites/${siteKey}/coverage.json`] as { default?: unknown } | undefined;
-  return module ? parseCoverageAssignments(module.default ?? module, coverageConfigurationDefinitions, siteKey) : [];
+  const assignments = authoredRequirements.siteCoverage[siteKey];
+  return assignments ? parseCoverageAssignments(assignments, coverageConfigurationDefinitions, siteKey) : [];
 }
 
 export function coverageRequirementValue(product: CoverageDefinition, applicant: CoverageApplicantId, id: string) {

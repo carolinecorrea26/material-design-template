@@ -6,7 +6,7 @@
       "status": "confirmed",
       "statement": "Collect the member’s residential street, city, state and ZIP/postal code even on dependent-only applications. Apartment or suite is optional by default.",
       "uses": ["applicant-owner-requirements"],
-      "source": "User decision November 13, 2026; requirements/parked/contact.json"
+      "source": "User decision November 13, 2026; requirements/global/pages/definitions/contact.json"
     },
     {
       "id": "contact-business-participation",
@@ -15,7 +15,7 @@
       "statement": "Use current offered product elections. A nonempty Site business-product list controls automatic collection and permits matching products when business address is otherwise hidden. An empty list uses Disability and Office Overhead elections. When business address is available, Business correspondence can open the address fields independently. Show member employer, same-as-home and business phone only for applicable Disability or Office Overhead elections, including spouse-only Disability. Store employment in member business fields and ignore retired spouse employer answers. A hidden correspondence question saves Home, and independently hiding correspondence still allows automatic business collection.",
       "uses": ["applicant-owner-requirements"],
       "replaces": ["contact-member-employment", "rule-contact-spouse-employer"],
-      "source": "src/domain/applicantExperience.ts; requirements/parked/contact.json"
+      "source": "src/domain/applicantExperience.ts; requirements/global/pages/definitions/contact.json"
     },
     {
       "id": "contact-same-as-home",
@@ -33,14 +33,14 @@
       "status": "confirmed",
       "statement": "Show spouse phone and email only when spouse is selected on Eligibility and participates in a selected product. Member phone/email remain in their earlier shared collection location; do not duplicate them on Contact. Spouse phone/type and email use independent answer keys and autocomplete off. Child contact fields are not collected here.",
       "uses": ["applicant-active-participation", "browser-autofill-self-only"],
-      "source": "requirements/parked/contact.json; src/utils/applicantVisibility.ts"
+      "source": "requirements/global/pages/definitions/contact.json; src/utils/applicantVisibility.ts"
     },
     {
       "id": "contact-location-carry-forward",
       "name": "Preset empty Contact location values",
       "status": "confirmed",
       "statement": "On Contact entry, copy Eligibility state-province to state and zip-postal-code to zip-code only when the destination is empty. Existing Contact edits win on return or resume. This is entry carry-forward, not an automatic update of Eligibility or live ZIP-to-state inference on Contact. Location options inherit effective Site eligible-state filtering.",
-      "source": "requirements/parked/contact.json; src/config/applicationTransitions/executeApplicationTransition.ts",
+      "source": "requirements/global/pages/definitions/contact.json; src/config/applicationTransitions/executeApplicationTransition.ts",
       "replaces": [
         "rule-contact-eligibility-address-carry-forward"
       ]

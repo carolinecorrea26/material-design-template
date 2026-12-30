@@ -26,8 +26,11 @@ describe("Site-keyed mock email previews", () => {
     expect(receipt?.siteId).toBe("isitrust");
     expect(receipt?.clientId).toBe("isitrust");
     expect(receipt?.html).toContain("Akron Bar Association");
-    const support = new DOMParser().parseFromString(receipt!.html, 'text/html');
-    expect(support.body.textContent).toContain('Please include your confirmation ID for reference when contacting support: CONF-TEST');
+    const message = new DOMParser().parseFromString(receipt!.html, "text/html");
+    expect(message.body.textContent).toContain("Confirmation number: CONF-TEST");
+    expect(message.body.textContent?.match(/CONF-TEST/g)).toHaveLength(1);
+    const contact = message.querySelector<HTMLAnchorElement>('[data-component="site-support"] a[href^="mailto:"]');
+    expect(new URL(contact!.href).searchParams.get("subject")).toContain("CONF-TEST");
   });
 
   it("generates Site-based resume links for either WAEPA Site", () => {

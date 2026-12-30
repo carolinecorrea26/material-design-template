@@ -1,0 +1,24 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.beneficiary-participation",
+      "key": "{{site}}.beneficiary-participation",
+      "sourceReference": "MCR v78 Main!AB214",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "shared.beneficiary-participation",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "productKey": "di-basic-protection",
+            "applicantKey": "member",
+            "collect": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.template.coveragePolicy.residency.di-ltd",
+      "key": "{{site}}.template.coveragePolicy.residency.di-ltd",
+      "sourceReference": "Main!M7; Main!N10",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.coveragePolicy.residency.di-ltd",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-PR",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.di-ltd.journey-policy",
+      "key": "{{site}}.template.di-ltd.journey-policy",
+      "sourceReference": "Main!D10:AT10; QD DI!A7:U7; SUP DI Health questions!A9:F9; user confirmed shared TELE for full-underwriting Disability with QuickDecision Life",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.journey-policy",
+      "value": {
+        "version": 1,
+        "applicants": [
+          "member"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "FUW",
+        "healthPageByUnderwriting": {
+          "FUW": "health-di-supp",
+          "QD": "health-qd"
+        },
+        "healthPageForPortfolio": {
+          "when": "fuw-disability-with-qd-life",
+          "pageId": "health-tele"
+        },
+        "quickDecision": {
+          "applicants": [
+            "member"
+          ],
+          "minimumAgeYears": 17,
+          "maximumAgeYears": 49,
+          "minimumAmount": 100,
+          "maximumAmount": 7500,
+          "excludedJurisdictions": [
+            "CA",
+            "ID",
+            "ME",
+            "MN",
+            "NH",
+            "VT",
+            "VA"
+          ]
+        },
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "optional",
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": false,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "monthly": 0.08333333333333333,
+            "quarterly": 0.25,
+            "semiannual": 0.5,
+            "annual": 1
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new",
+              "increase"
+            ],
+            "healthPage": "health-di-supp",
+            "financialFields": [
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [
+              "smoker"
+            ],
+            "attestationKey": "{{site}}.di-ltd.member.attestation",
+            "attestationText": "I confirm that the information I provided is accurate."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-7201-0",
+                "rating": "G-7201-0",
+                "issue": "G-7201-0",
+                "xml": "G-7201-0",
+                "pdf": "G-7201-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.aafpins.r20": "R20"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-7201-0",
+                "rating": "G-7201-0",
+                "issue": "G-7201-0",
+                "xml": "G-7201-0",
+                "pdf": "G-7201-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.aafpins.r20": "R20"
+            }
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Confirm product-specific form variants and underwriting handoffs before production use."
+        ]
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.di-ltd.selection-policy",
+      "key": "{{site}}.template.di-ltd.selection-policy",
+      "sourceReference": "Main!D10:AT10",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.selection-policy",
+      "value": {
+        "version": 2,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [
+          {
+            "key": "rider.aafpins.r20",
+            "applicants": [
+              "member"
+            ],
+            "included": false,
+            "requires": [],
+            "incompatible": [],
+            "amount": {
+              "kind": "none"
+            },
+            "minimumBase": 0,
+            "maximumAge": null,
+            "excludedJurisdictions": []
+          }
+        ],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": false,
+        "revisit": [],
+        "amountSource": "rider-amount-rules"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.di-ltd.rider-set",
+      "key": "{{site}}.template.di-ltd.rider-set",
+      "sourceReference": "Main!L10",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.rider-set",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.di-ltd.provisional-rate-outcome",
+      "key": "{{site}}.template.di-ltd.provisional-rate-outcome",
+      "sourceReference": "Main!AN10:AS10",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.provisional-rate-outcome",
+      "value": {
+        "status": "unavailable",
+        "reason": "Production premium data is unavailable.",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.di-ltd.reviewed-benefit-policy",
+      "key": "{{site}}.template.di-ltd.reviewed-benefit-policy",
+      "sourceReference": "Disability!B2:I4",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.reviewed-benefit-policy",
+      "value": {
+        "version": 2,
+        "applicants": [
+          {
+            "applicantKey": "member",
+            "applicantClass": "non-uniformed",
+            "amountRuleKey": "{{site}}.di-ltd.member.non-uniformed.amount",
+            "waitingPeriods": [
+              {
+                "key": "60-days",
+                "accidentDays": 60,
+                "sicknessDays": 60
+              },
+              {
+                "key": "90-days",
+                "accidentDays": 90,
+                "sicknessDays": 90
+              },
+              {
+                "key": "180-days",
+                "accidentDays": 180,
+                "sicknessDays": 180
+              }
+            ],
+            "benefitPeriods": [],
+            "income": {
+              "fraction": 0.6,
+              "subtractExisting": false
+            }
+          },
+          {
+            "applicantKey": "member",
+            "applicantClass": "resident",
+            "amountRuleKey": "{{site}}.di-ltd.member.resident.amount",
+            "waitingPeriods": [
+              {
+                "key": "60-days",
+                "accidentDays": 60,
+                "sicknessDays": 60
+              },
+              {
+                "key": "90-days",
+                "accidentDays": 90,
+                "sicknessDays": 90
+              },
+              {
+                "key": "180-days",
+                "accidentDays": 180,
+                "sicknessDays": 180
+              }
+            ],
+            "benefitPeriods": [],
+            "income": {
+              "fraction": 0.6,
+              "subtractExisting": false,
+              "availableWithoutIncome": 3500,
+              "requireExistingForCalculation": true
+            }
+          },
+          {
+            "applicantKey": "member",
+            "applicantClass": "uniformed-resident",
+            "amountRuleKey": "{{site}}.di-ltd.member.uniformed-resident.amount",
+            "waitingPeriods": [],
+            "benefitPeriods": []
+          },
+          {
+            "applicantKey": "member",
+            "applicantClass": "uniformed-grade-o3",
+            "amountRuleKey": "{{site}}.di-ltd.member.uniformed-grade-o3.amount",
+            "waitingPeriods": [],
+            "benefitPeriods": []
+          },
+          {
+            "applicantKey": "member",
+            "applicantClass": "uniformed-grade-o4",
+            "amountRuleKey": "{{site}}.di-ltd.member.uniformed-grade-o4.amount",
+            "waitingPeriods": [],
+            "benefitPeriods": []
+          },
+          {
+            "applicantKey": "member",
+            "applicantClass": "uniformed-grade-o4-morb",
+            "amountRuleKey": "{{site}}.di-ltd.member.uniformed-grade-o4-morb.amount",
+            "waitingPeriods": [],
+            "benefitPeriods": []
+          }
+        ],
+        "exclusiveProducts": [],
+        "provisional": false,
+        "revisit": [],
+        "amountSource": "product-amount-rules"
+      },
+      "position": 0
+    }
+  ]
+}

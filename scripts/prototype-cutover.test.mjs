@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createMockPlatform, totp } from './mock-platform.mjs';
 import { monthlyPremium, pricingFormulas } from '../src/domain/pricingFormulas.mjs';
-import pricingDocument from '../requirements/global/formulas/pricing.json';
+import pricingDocument from '../requirements/global/coverage/formulas/pricing.json';
 
 const liTermAnnual = monthlyPremium(pricingFormulas(pricingDocument), 'LI', 10000) * 12;
 import { effectiveSiteSnapshotTables, normalizedSnapshotTables } from '../src/persistence/catalogTables';

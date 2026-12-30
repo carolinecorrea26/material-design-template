@@ -1,0 +1,208 @@
+{
+  "conditions": [
+    {
+      "id": "condition-membership-ama-spouse",
+      "key": "condition-membership-ama-spouse",
+      "definition": {
+        "id": "condition-membership-ama-spouse",
+        "conditions": [
+          {
+            "fieldId": "membership",
+            "operator": "equals",
+            "value": "spouse"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 13,
+      "displayId": 237552088838261,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-membership-ama-spouse"
+    },
+    {
+      "id": "condition-membership-waepa-new",
+      "key": "condition-membership-waepa-new",
+      "definition": {
+        "id": "condition-membership-waepa-new",
+        "conditions": [
+          {
+            "fieldId": "membership",
+            "operator": "equals",
+            "value": "new"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 14,
+      "displayId": 225309667765349,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-membership-waepa-new"
+    },
+    {
+      "id": "condition-waepa-federal-active",
+      "key": "condition-waepa-federal-active",
+      "definition": {
+        "id": "condition-waepa-federal-active",
+        "conditions": [
+          {
+            "fieldId": "membership",
+            "operator": "equals",
+            "value": "new"
+          },
+          {
+            "fieldId": "waepa-attestation",
+            "operator": "equals",
+            "value": "federal-active"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 15,
+      "displayId": 31276485660274,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-waepa-federal-active"
+    },
+    {
+      "id": "condition-waepa-federal-annuitant",
+      "key": "condition-waepa-federal-annuitant",
+      "definition": {
+        "id": "condition-waepa-federal-annuitant",
+        "conditions": [
+          {
+            "fieldId": "membership",
+            "operator": "equals",
+            "value": "new"
+          },
+          {
+            "fieldId": "waepa-attestation",
+            "operator": "equals",
+            "value": "federal-annuitant"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 16,
+      "displayId": 220683954036328,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-waepa-federal-annuitant"
+    },
+    {
+      "id": "condition-waepa-associated-member",
+      "key": "condition-waepa-associated-member",
+      "definition": {
+        "id": "condition-waepa-associated-member",
+        "conditions": [
+          {
+            "fieldId": "membership",
+            "operator": "equals",
+            "value": "new"
+          },
+          {
+            "fieldId": "waepa-attestation",
+            "operator": "oneOf",
+            "value": [
+              "spouse-associate",
+              "child-associate",
+              "parent-associate",
+              "sibling-associate"
+            ]
+          }
+        ],
+        "match": "all"
+      },
+      "position": 17,
+      "displayId": 202472902657643,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-waepa-associated-member"
+    },
+    {
+      "id": "condition-membership-confirmed",
+      "key": "condition-membership-confirmed",
+      "displayId": 227306247486263,
+      "providedBy": null,
+      "sourceReference": "Attestation Online and PDF!D98; source-backed current-template adoption October 20, 2026",
+      "position": 30000,
+      "definition": {
+        "id": "condition-membership-confirmed",
+        "conditions": [
+          {
+            "fieldId": "membership",
+            "operator": "equals",
+            "value": "yes"
+          }
+        ],
+        "match": "all"
+      }
+    },
+    {
+      "id": "condition-membership-confirmed-new",
+      "key": "condition-membership-confirmed-new",
+      "displayId": 104979479848696,
+      "providedBy": null,
+      "sourceReference": "Attestation Online and PDF!C125; user clarification October 20, 2026: TV, Radio, Newspaper; Membership Information for new WAEPA members",
+      "position": 30001,
+      "definition": {
+        "id": "condition-membership-confirmed-new",
+        "match": "all",
+        "conditions": [
+          {
+            "fieldId": "membership",
+            "operator": "equals",
+            "value": "yes"
+          },
+          {
+            "fieldId": "membership-status",
+            "operator": "equals",
+            "value": "new"
+          }
+        ]
+      }
+    },
+    {
+      "id": "condition-membership-ama-valid-applicant",
+      "key": "condition-membership-ama-valid-applicant",
+      "displayId": 26114068062107,
+      "providedBy": null,
+      "sourceReference": "Attestation Online and PDF!C3; source-backed dependent labels/role guard with standardized shared Eligibility placement",
+      "position": 30010,
+      "definition": {
+        "id": "condition-membership-ama-valid-applicant",
+        "match": "all",
+        "conditions": [
+          {
+            "fieldId": "membership",
+            "operator": "oneOf",
+            "value": [
+              "physician",
+              "resident",
+              "student",
+              "retired",
+              "spouse"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "condition-membership-referral",
+      "key": "condition-membership-referral",
+      "position": 0,
+      "definition": {
+        "id": "condition-membership-referral",
+        "match": "any",
+        "conditions": [
+          {
+            "fieldId": "membership",
+            "operator": "equals",
+            "value": "new"
+          },
+          {
+            "fieldId": "membership-status",
+            "operator": "equals",
+            "value": "new"
+          }
+        ]
+      }
+    }
+  ]
+}

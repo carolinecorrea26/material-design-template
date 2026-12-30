@@ -1,0 +1,60 @@
+{
+  "siteDocuments": [
+    {
+      "id": "{{site}}.footer.termsOfUseContent",
+      "key": "{{site}}.footer.termsOfUseContent",
+      "siteKey": "{{site}}",
+      "documentKey": "footer.termsOfUseContent",
+      "position": 0,
+      "sourceReference": "prototype:siteDocuments/abe.footer.termsOfUseContent"
+    },
+    {
+      "id": "{{site}}.footer.privacyNoticeContent",
+      "key": "{{site}}.footer.privacyNoticeContent",
+      "siteKey": "{{site}}",
+      "documentKey": "footer.privacyNoticeContent",
+      "position": 1,
+      "sourceReference": "prototype:siteDocuments/abe.footer.privacyNoticeContent"
+    },
+    {
+      "id": "{{site}}.product.li-term.brochure",
+      "key": "{{site}}.product.li-term.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-term.brochure",
+      "position": 2,
+      "sourceReference": "prototype:siteDocuments/abe.product.li-term.brochure"
+    },
+    {
+      "id": "{{site}}.product.li-10yr.brochure",
+      "key": "{{site}}.product.li-10yr.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-10yr.brochure",
+      "position": 3,
+      "sourceReference": "prototype:siteDocuments/abe.product.li-10yr.brochure"
+    },
+    {
+      "id": "{{site}}.product.li-20yr.brochure",
+      "key": "{{site}}.product.li-20yr.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-20yr.brochure",
+      "position": 4,
+      "sourceReference": "prototype:siteDocuments/abe.product.li-20yr.brochure"
+    },
+    {
+      "id": "{{site}}.product.li-add.brochure",
+      "key": "{{site}}.product.li-add.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-add.brochure",
+      "position": 5,
+      "sourceReference": "prototype:siteDocuments/abe.product.li-add.brochure"
+    },
+    {
+      "id": "{{site}}.product.di-ltd.brochure",
+      "key": "{{site}}.product.di-ltd.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.di-ltd.brochure",
+      "position": 6,
+      "sourceReference": "prototype:siteDocuments/abe.product.di-ltd.brochure"
+    }
+  ]
+}

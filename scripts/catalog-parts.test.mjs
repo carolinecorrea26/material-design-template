@@ -3,7 +3,24 @@ import { expect, it } from 'vitest';
 import { activeCatalog, compiledCatalog, readCatalogParts } from './catalog-parts.mjs';
 import { validateIdentityCatalog } from '../src/persistence/identityCatalog.ts';
 import { normalizeSiteReferences } from '../src/domain/siteIdentity.mjs';
+import { readRequirementSource } from './requirement-source.mjs';
+import { freshStartSource } from '../src/domain/freshStartCatalog';
 const saved = () => JSON.parse(readFileSync('public/catalog/portal.json', 'utf8'));
+
+it('assembles the same complete requirements from the filesystem and browser modules', () => {
+  expect(freshStartSource()).toEqual(readRequirementSource());
+});
+
+it('keeps each Site’s rate settings and source file independent of its GI counterpart', () => {
+  const { configurationValues } = compiledCatalog().data;
+  for (const site of ['waepa', 'waepa-gi']) {
+    const settings = configurationValues.filter(row => row.siteKey === site && row.configurationKey === 'rates.reviewed-presentation');
+    expect(settings).toHaveLength(1);
+    expect(settings[0].key).toBe(`rates.reviewed-presentation.${site}`);
+    expect(settings[0].sourceReference).toContain(`requirements/sites/${site}/coverage/products/settings.json`);
+  }
+});
+
 it('preserves every bundled record across separate entity files', () => {
   const parts = readCatalogParts();
   expect(activeCatalog()).toEqual(saved());

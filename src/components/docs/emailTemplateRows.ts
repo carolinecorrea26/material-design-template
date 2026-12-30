@@ -1,4 +1,4 @@
-import application from '../../../requirements/global/application.json';
+import emails from '../../../requirements/global/emails/templates.json';
 import { confirmedRequirementBehaviors } from '../../domain/requirementBehaviors';
 import { requirementText } from '../../domain/requirementContent';
 import type { DatabaseSchema } from '../../persistence/types';
@@ -9,7 +9,7 @@ export type EmailRecipient = 'Advisor' | 'Applicant';
 
 export type EmailTemplateRow = {
   id: string;
-  flow: EmailFlowId;
+  flows: EmailFlowId[];
   type: MockEmailType;
   recipient: EmailRecipient;
   recipients: EmailRecipient[];
@@ -27,12 +27,12 @@ export type EmailTemplateRow = {
 const triggers = new Map(confirmedRequirementBehaviors().map(rule => [rule.id, rule]));
 
 /** Templates link to shared requirements for timing, and to shared content for subjects. */
-export const emailTemplateRows: EmailTemplateRow[] = application.records.emailTemplates.map(({ key, definition }) => {
+export const emailTemplateRows: EmailTemplateRow[] = emails.emailTemplates.map(({ key, definition }) => {
   const trigger = triggers.get(definition.trigger.rule);
   if (!trigger) throw new Error(`Unknown email trigger: ${definition.trigger.rule}`);
   return {
     ...definition.library,
-    flow: definition.library.flow as EmailFlowId,
+    flows: [definition.library.flow, ...(definition.library.additionalFlows ?? [])] as EmailFlowId[],
     type: key as MockEmailType,
     recipient: definition.recipient as EmailRecipient,
     recipients: (definition.recipientVariants ?? [definition.recipient]) as EmailRecipient[],

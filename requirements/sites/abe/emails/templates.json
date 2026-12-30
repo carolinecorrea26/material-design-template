@@ -1,0 +1,94 @@
+{
+  "siteEmailTemplates": [
+    {
+      "id": "{{site}}.autosave",
+      "key": "{{site}}.autosave",
+      "siteKey": "{{site}}",
+      "emailTemplateKey": "autosave",
+      "enabled": true,
+      "position": 0,
+      "sourceReference": "prototype:siteEmailTemplates/abe.autosave"
+    },
+    {
+      "id": "{{site}}.receipt",
+      "key": "{{site}}.receipt",
+      "siteKey": "{{site}}",
+      "emailTemplateKey": "receipt",
+      "enabled": true,
+      "position": 1,
+      "sourceReference": "prototype:siteEmailTemplates/abe.receipt"
+    },
+    {
+      "id": "{{site}}.resume-magic-link",
+      "key": "{{site}}.resume-magic-link",
+      "siteKey": "{{site}}",
+      "emailTemplateKey": "resume-magic-link",
+      "enabled": true,
+      "position": 2,
+      "sourceReference": "prototype:siteEmailTemplates/abe.resume-magic-link"
+    },
+    {
+      "id": "{{site}}.pending-reminder",
+      "key": "{{site}}.pending-reminder",
+      "siteKey": "{{site}}",
+      "emailTemplateKey": "pending-reminder",
+      "enabled": true,
+      "position": 3,
+      "sourceReference": "prototype:siteEmailTemplates/abe.pending-reminder"
+    },
+    {
+      "id": "{{site}}.purge-reminder",
+      "key": "{{site}}.purge-reminder",
+      "siteKey": "{{site}}",
+      "emailTemplateKey": "purge-reminder",
+      "enabled": true,
+      "position": 4,
+      "sourceReference": "prototype:siteEmailTemplates/abe.purge-reminder"
+    },
+    {
+      "id": "{{site}}.advisor-sent-for-signature",
+      "key": "{{site}}.advisor-sent-for-signature",
+      "siteKey": "{{site}}",
+      "emailTemplateKey": "advisor-sent-for-signature",
+      "enabled": true,
+      "position": 5,
+      "sourceReference": "prototype:siteEmailTemplates/abe.advisor-sent-for-signature"
+    },
+    {
+      "id": "{{site}}.advisor-sent-to-applicant",
+      "key": "{{site}}.advisor-sent-to-applicant",
+      "siteKey": "{{site}}",
+      "emailTemplateKey": "advisor-sent-to-applicant",
+      "enabled": true,
+      "position": 6,
+      "sourceReference": "prototype:siteEmailTemplates/abe.advisor-sent-to-applicant"
+    },
+    {
+      "id": "{{site}}.advisor-pending-reminder",
+      "key": "{{site}}.advisor-pending-reminder",
+      "siteKey": "{{site}}",
+      "emailTemplateKey": "advisor-pending-reminder",
+      "enabled": true,
+      "position": 7,
+      "sourceReference": "prototype:siteEmailTemplates/abe.advisor-pending-reminder"
+    },
+    {
+      "id": "{{site}}.advisor-edit-request",
+      "key": "{{site}}.advisor-edit-request",
+      "siteKey": "{{site}}",
+      "emailTemplateKey": "advisor-edit-request",
+      "enabled": true,
+      "position": 8,
+      "sourceReference": "prototype:siteEmailTemplates/abe.advisor-edit-request"
+    },
+    {
+      "id": "{{site}}.advisor-application-complete",
+      "key": "{{site}}.advisor-application-complete",
+      "siteKey": "{{site}}",
+      "emailTemplateKey": "advisor-application-complete",
+      "enabled": true,
+      "position": 9,
+      "sourceReference": "prototype:siteEmailTemplates/abe.advisor-application-complete"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 import { Button } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 import { Workspace, WorkspaceHeader } from "../../components/admin/AdminPrimitives";
-import LibrarySiteSelector, { useLibrarySelection } from "./library/LibrarySiteSelector";
-import AccessibilityLibrary from "./library/AccessibilityLibrary";
+import LibrarySiteSelector, { useLibrarySelection } from "./library/shared/LibrarySiteSelector";
+import AccessibilityLibrary from "./library/accessibility/AccessibilityLibrary";
 
 export default function AccessibilityWorkspace() {
   const [selection, setSelection] = useLibrarySelection();

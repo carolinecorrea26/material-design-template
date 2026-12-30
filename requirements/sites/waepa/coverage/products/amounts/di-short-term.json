@@ -1,0 +1,47 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.di-short-term.reviewed-numeric.member.amount",
+      "key": "{{site}}.di-short-term.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H380",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-short-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "waepa.di-short-term.benefit-amount.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "waepa.di-short-term.benefit-amount.member.pattern",
+      "key": "waepa.di-short-term.benefit-amount.member.pattern",
+      "sourceReference": "Main!H380; Main!I380; Main!J380; Main!O380; Disability!A58; Disability!D58; Disability!E58; Disability!F58",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "waepa.di-short-term.benefit-amount.member.pattern.band",
+      "key": "waepa.di-short-term.benefit-amount.member.pattern.band",
+      "sourceReference": "Main!H380; Main!I380; Main!J380; Main!O380; Disability!A58; Disability!D58; Disability!E58; Disability!F58",
+      "amountPatternKey": "waepa.di-short-term.benefit-amount.member.pattern",
+      "minimum": 100,
+      "maximum": 6500,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

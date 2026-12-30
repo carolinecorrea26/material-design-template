@@ -539,7 +539,7 @@ const siteRuleInventory: (Omit<RuleDefinition, "id"> & { id?: RuleDefinition["id
     area: "Coverage",
     rule: "Coverage Options featured-first sort and category fallback",
     behavior:
-      "Global category and registered-product default lists are defined in requirements/global/configurations/product-presentation.json. Category defaults are LI, AD, DI, OO, SH. Effective-site categoryOrder (or the existing categories array fallback) and productOrder override the defaults; omitted products inherit the global list. URL featured_prod moves its available product and category first. Product IDs, rather than display names, determine default order; unlisted products retain incoming order. An unavailable active category falls back to the first available category in the resolved order.",
+      "Global category and registered-product default lists are defined in requirements/global/configurations/settings/product-presentation.json. Category defaults are LI, AD, DI, OO, SH. Effective-site categoryOrder (or the existing categories array fallback) and productOrder override the defaults; omitted products inherit the global list. URL featured_prod moves its available product and category first. Product IDs, rather than display names, determine default order; unlisted products retain incoming order. An unavailable active category falls back to the first available category in the resolved order.",
     ref: "src/domain/coveragePresentation.ts; src/config/client/getActiveClientCoverages.ts; src/components/coverage/CoverageOptionsPanel.tsx; src/app/workflows/QuoteCalculator.tsx",
   },
   {

@@ -1,7 +1,7 @@
 import { getPrototypeLibrary } from "../../domain/prototypeLibrary";
 import { getEffectiveSiteConfig } from "../../repositories/sites";
 import { resolveSiteId } from "../../data/activeSite";
-import presentation from '../../../requirements/global/configurations/presentation.json';
+import presentation from '../../../requirements/global/configurations/settings/presentation.json';
 import { requirementUrlValues } from '../../domain/requirementUrlParameters';
 
 import { expressTemplate } from "./express";

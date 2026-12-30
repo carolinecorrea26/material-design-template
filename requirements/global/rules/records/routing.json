@@ -1,0 +1,491 @@
+{
+  "rules": [
+    {
+      "id": "rule-application-flow-beneficiary-routing",
+      "key": "rule-application-flow-beneficiary-routing",
+      "definition": {
+        "area": "Application flow",
+        "rule": "Beneficiary routing",
+        "behavior": "Open Beneficiary during intake when its mode and the shared beneficiary participation rule allow it. Express uses its post-approval placement.",
+        "ref": "src/config/flowGates.ts",
+        "id": "rule-application-flow-beneficiary-routing",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "application-flow",
+            "page-participation"
+          ],
+          "familyKey": "rules.application-flow.page-participation",
+          "effect": "routing",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 4003,
+        "dependsOn": [],
+        "documentedIn": "rules",
+        "execution": {
+          "kind": "page-routing",
+          "gates": [
+            {
+              "pageId": "beneficiary",
+              "gate": {
+                "kind": "selected-category",
+                "categoryIds": [
+                  "LI",
+                  "AD"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "position": 3,
+      "displayId": 108930151122453,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-application-flow-beneficiary-routing"
+    },
+    {
+      "id": "rule-application-flow-health-si-routing",
+      "key": "rule-application-flow-health-si-routing",
+      "definition": {
+        "area": "Application flow",
+        "rule": "Health SI routing",
+        "behavior": "Use the assigned Health SI route for the active election, with the captured SI gate when no Health route is resolved.",
+        "ref": "src/config/flowGates.ts",
+        "id": "rule-application-flow-health-si-routing",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "application-flow",
+            "page-participation"
+          ],
+          "familyKey": "rules.application-flow.page-participation",
+          "effect": "routing",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 4004,
+        "dependsOn": [],
+        "documentedIn": "rules",
+        "execution": {
+          "kind": "page-routing",
+          "gates": [
+            {
+              "pageId": "health-si",
+              "gate": {
+                "kind": "selected-underwriting-type",
+                "underwritingTypes": [
+                  "SI"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "position": 4,
+      "displayId": 152300161867761,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-application-flow-health-si-routing"
+    },
+    {
+      "id": "rule-application-flow-health-waepawl-routing",
+      "key": "rule-application-flow-health-waepawl-routing",
+      "definition": {
+        "area": "Application flow",
+        "rule": "Health WAEPAWL routing",
+        "behavior": "Shown when a Whole Life product with SI and UW flow is selected.",
+        "ref": "src/config/formFlow.ts",
+        "id": "rule-application-flow-health-waepawl-routing",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "application-flow",
+            "page-participation"
+          ],
+          "familyKey": "rules.application-flow.page-participation",
+          "effect": "routing",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "planned",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 6005,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 5,
+      "displayId": 166234185692990,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-application-flow-health-waepawl-routing"
+    },
+    {
+      "id": "rule-application-flow-health-tele-supp-routing",
+      "key": "rule-application-flow-health-tele-supp-routing",
+      "definition": {
+        "area": "Application flow",
+        "rule": "Health TELE SUPP routing",
+        "behavior": "Use the resolved TELE or DI SUPP route. The gates identify separate pages, with CI collected on TELE.",
+        "ref": "src/config/flowGates.ts",
+        "id": "rule-application-flow-health-tele-supp-routing",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "application-flow",
+            "page-participation"
+          ],
+          "familyKey": "rules.application-flow.page-participation",
+          "effect": "routing",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 4006,
+        "dependsOn": [],
+        "documentedIn": "rules",
+        "execution": {
+          "kind": "page-routing",
+          "gates": [
+            {
+              "pageId": "health-tele",
+              "gate": {
+                "kind": "selected-underwriting-type",
+                "underwritingTypes": [
+                  "TELE"
+                ]
+              }
+            },
+            {
+              "pageId": "health-di-supp",
+              "gate": {
+                "kind": "selected-coverage",
+                "categoryId": "DI",
+                "underwritingType": "TELE"
+              }
+            }
+          ]
+        }
+      },
+      "position": 6,
+      "displayId": 196215917651634,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-application-flow-health-tele-supp-routing"
+    },
+    {
+      "id": "rule-application-flow-health-uw-cir-routing",
+      "key": "rule-application-flow-health-uw-cir-routing",
+      "definition": {
+        "area": "Application flow",
+        "rule": "Health UW CIR routing",
+        "behavior": "Evaluate the configured CIR rider gate. Page availability and the effective rider questionnaire determine participation.",
+        "ref": "src/config/flowGates.ts",
+        "id": "rule-application-flow-health-uw-cir-routing",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "application-flow",
+            "page-participation"
+          ],
+          "familyKey": "rules.application-flow.page-participation",
+          "effect": "routing",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 6008,
+        "dependsOn": [],
+        "documentedIn": "rules",
+        "execution": {
+          "kind": "page-routing",
+          "gates": [
+            {
+              "pageId": "health-cir",
+              "gate": {
+                "kind": "selected-rider",
+                "riderId": "cir"
+              }
+            }
+          ]
+        }
+      },
+      "position": 8,
+      "displayId": 14647543322258,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-application-flow-health-uw-cir-routing"
+    },
+    {
+      "id": "rule-application-flow-health-qd-routing",
+      "key": "rule-application-flow-health-qd-routing",
+      "definition": {
+        "area": "Application flow",
+        "rule": "Health QD routing",
+        "behavior": "Use the assigned Health QD route for the active election, with the captured QD gate when no Health route is resolved.",
+        "ref": "src/config/flowGates.ts",
+        "id": "rule-application-flow-health-qd-routing",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "application-flow",
+            "page-participation"
+          ],
+          "familyKey": "rules.application-flow.page-participation",
+          "effect": "routing",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 4009,
+        "dependsOn": [],
+        "documentedIn": "rules",
+        "execution": {
+          "kind": "page-routing",
+          "gates": [
+            {
+              "pageId": "health-qd",
+              "gate": {
+                "kind": "selected-underwriting-type",
+                "underwritingTypes": [
+                  "QD"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "position": 9,
+      "displayId": 114091267530764,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-application-flow-health-qd-routing"
+    },
+    {
+      "id": "rule-application-flow-scroll-reset-on-route-change",
+      "key": "rule-application-flow-scroll-reset-on-route-change",
+      "definition": {
+        "area": "Application flow",
+        "rule": "Scroll reset on route change",
+        "behavior": "AppBody patches window.history.pushState/replaceState and listens for popstate to track the current pathname, then scrolls the window to top on every route change.",
+        "ref": "src/components/layout/AppBody.tsx",
+        "id": "rule-application-flow-scroll-reset-on-route-change",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "application-flow",
+            "page-participation"
+          ],
+          "familyKey": "rules.application-flow.page-participation",
+          "effect": "routing",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 6079,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 79,
+      "displayId": 26224740515647,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-application-flow-scroll-reset-on-route-change"
+    }
+  ],
+  "ruleAssignments": [
+    {
+      "id": "rule-application-flow-beneficiary-routing.global:*",
+      "key": "rule-application-flow-beneficiary-routing.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-application-flow-beneficiary-routing",
+      "position": 3,
+      "displayId": 215485797171351,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-application-flow-beneficiary-routing.global:*"
+    },
+    {
+      "id": "rule-application-flow-health-si-routing.global:*",
+      "key": "rule-application-flow-health-si-routing.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-application-flow-health-si-routing",
+      "position": 4,
+      "displayId": 128987289596979,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-application-flow-health-si-routing.global:*"
+    },
+    {
+      "id": "rule-application-flow-health-waepawl-routing.global:*",
+      "key": "rule-application-flow-health-waepawl-routing.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-application-flow-health-waepawl-routing",
+      "position": 5,
+      "displayId": 186997976367940,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-application-flow-health-waepawl-routing.global:*"
+    },
+    {
+      "id": "rule-application-flow-health-tele-supp-routing.global:*",
+      "key": "rule-application-flow-health-tele-supp-routing.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-application-flow-health-tele-supp-routing",
+      "position": 6,
+      "displayId": 144337943760104,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-application-flow-health-tele-supp-routing.global:*"
+    },
+    {
+      "id": "rule-application-flow-health-uw-cir-routing.global:*",
+      "key": "rule-application-flow-health-uw-cir-routing.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-application-flow-health-uw-cir-routing",
+      "position": 8,
+      "displayId": 53738966404214,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-application-flow-health-uw-cir-routing.global:*"
+    },
+    {
+      "id": "rule-application-flow-health-qd-routing.global:*",
+      "key": "rule-application-flow-health-qd-routing.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-application-flow-health-qd-routing",
+      "position": 9,
+      "displayId": 184280210988124,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-application-flow-health-qd-routing.global:*"
+    },
+    {
+      "id": "rule-application-flow-scroll-reset-on-route-change.global:*",
+      "key": "rule-application-flow-scroll-reset-on-route-change.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-application-flow-scroll-reset-on-route-change",
+      "position": 79,
+      "displayId": 265333029549939,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-application-flow-scroll-reset-on-route-change.global:*"
+    }
+  ],
+  "ruleActions": [
+    {
+      "id": "rule-application-flow-beneficiary-routing.behavior",
+      "key": "rule-application-flow-beneficiary-routing.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-application-flow-beneficiary-routing",
+      "displayId": 44771842593069,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-application-flow-beneficiary-routing.behavior"
+    },
+    {
+      "id": "rule-application-flow-health-si-routing.behavior",
+      "key": "rule-application-flow-health-si-routing.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-application-flow-health-si-routing",
+      "displayId": 2195043770417,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-application-flow-health-si-routing.behavior"
+    },
+    {
+      "id": "rule-application-flow-health-waepawl-routing.behavior",
+      "key": "rule-application-flow-health-waepawl-routing.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-application-flow-health-waepawl-routing",
+      "displayId": 136061321693052,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-application-flow-health-waepawl-routing.behavior"
+    },
+    {
+      "id": "rule-application-flow-health-tele-supp-routing.behavior",
+      "key": "rule-application-flow-health-tele-supp-routing.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-application-flow-health-tele-supp-routing",
+      "displayId": 162388319288404,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-application-flow-health-tele-supp-routing.behavior"
+    },
+    {
+      "id": "rule-application-flow-health-uw-cir-routing.behavior",
+      "key": "rule-application-flow-health-uw-cir-routing.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-application-flow-health-uw-cir-routing",
+      "displayId": 162043745825880,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-application-flow-health-uw-cir-routing.behavior"
+    },
+    {
+      "id": "rule-application-flow-health-qd-routing.behavior",
+      "key": "rule-application-flow-health-qd-routing.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-application-flow-health-qd-routing",
+      "displayId": 88030474925550,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-application-flow-health-qd-routing.behavior"
+    },
+    {
+      "id": "rule-application-flow-scroll-reset-on-route-change.behavior",
+      "key": "rule-application-flow-scroll-reset-on-route-change.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-application-flow-scroll-reset-on-route-change",
+      "displayId": 275109717142755,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-application-flow-scroll-reset-on-route-change.behavior"
+    }
+  ]
+}

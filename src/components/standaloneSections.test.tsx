@@ -1,4 +1,5 @@
 import * as categoryPresentation from '../config/coverageCategories';
+import { FieldDefinitionsContext } from './forms/FieldDefinitionsContext';
 import { ClientIconContext } from './content/ClientIconContext';
 import { ComponentContentContext } from './content/ComponentContentContext';
 import { requirementCoverageControl } from '../domain/requirementFields';
@@ -58,7 +59,7 @@ function Form({ children }: { children: (props: FormRouteRenderProps) => React.R
   return children({ navigationPending: false, control: form.control, errors: form.formState.errors, setValue: form.setValue, trigger: form.trigger,
     watchedValues: form.watch(), allFields: Object.values(fieldCatalog), pageSections: [] });
 }
-const render = (node: React.ReactNode) => renderToStaticMarkup(<MemoryRouter><ComponentContentContext value={fixture.content}><ClientIconContext value={fixture.client.branding}>{node}</ClientIconContext></ComponentContentContext></MemoryRouter>);
+const render = (node: React.ReactNode) => renderToStaticMarkup(<MemoryRouter><ComponentContentContext value={fixture.content}><FieldDefinitionsContext value={fixture.fields}><ClientIconContext value={fixture.client.branding}>{node}</ClientIconContext></FieldDefinitionsContext></ComponentContentContext></MemoryRouter>);
 
 it('renders Contact sections with no coverage answers, Site or application provider', () => {
   const html = render(<Form>{props => <ContactSections {...props} pageSections={pageSections.contact ?? []} showBusinessSection hasDiOrOo sameAsHome={false} />}</Form>);
@@ -69,6 +70,7 @@ it('renders Contact sections with no coverage answers, Site or application provi
 it('renders explicitly supplied spouse/child Eligibility sections without dependent answers', () => {
   const html = render(<Form>{props => <EligibilitySections {...props} childMode="details" collection={fixture.fieldCollections.children} pageSections={(pageSections.eligibility ?? []).filter(section => ['spouseSection', 'childSection'].includes(section.id))} />}</Form>);
   expect(html).toContain('spouse-first-name');
+  expect(html).toContain('spouse-gender');
   expect(html).toContain('Add Child');
 });
 it('renders Membership controls from supplied fields without a qualifying membership answer', () => {
@@ -87,12 +89,15 @@ function HomeSections() {
 }
 it('renders Home sections with explicit content and products', () => {
   const html = render(<HomeSections />);
-  for (const text of [fixture.content.home.quoteSection.title, fixture.content.home.quoteSection.description, 'Example Term Life', 'Example introduction', fixture.content.home.howApplyingWorks.title]) expect(html).toContain(text);
+  const heading = new DOMParser().parseFromString(html, 'text/html').querySelector('h2');
+  expect(heading?.textContent).toBe(fixture.content.home.quoteSection.title);
+  expect(heading?.querySelector('span')?.textContent).toBe('instant');
+  for (const text of [fixture.content.home.quoteSection.description, 'Example Term Life', 'Example introduction', fixture.content.home.howApplyingWorks.title]) expect(html).toContain(text);
   expect(html).toMatch(/<button\b[^>]*>Get my quote<\/button>/);
 });
 it('renders Coverage questions, cards, prices and summaries from supplied state', () => {
   const html = render(<Form>{props => <>
-    <CoverageQuestions {...props} allFields={[fieldCatalog.gender]} pageSections={[{ id: 'selfCoverageQuestions', pageId: 'coverage', fieldIds: ['gender'], applicant: 'self' }]} selectedCategories={['LI']} hasSpouse={false} availableCategories={[]} categoryProducts={[]} onCategoryToggle={() => {}} />
+    <CoverageQuestions {...props} allFields={[fieldCatalog.smoker]} pageSections={[{ id: 'selfCoverageQuestions', pageId: 'coverage', fieldIds: ['smoker'], applicant: 'self' }]} selectedCategories={['LI']} hasSpouse={false} availableCategories={[]} categoryProducts={[]} onCategoryToggle={() => {}} />
     <ProductCard controlDefinition={(id, applicant) => requirementCoverageControl(id, applicant, fixture)} coverage={product} productApplicants={{}} storedAmounts={{}} storedRiders={{}} storedRiderAmounts={{}} storedWaitingPeriods={{}} storedMaxBenefitPeriods={{}} calculatingRateKeys={new Set()} rateFrequency="monthly" frequencyCalculating={false} onToggleApplicant={() => {}} onAmountChange={() => {}} onRiderToggle={() => {}} onRiderAmountChange={() => {}} onWaitingPeriodChange={() => {}} onMaxBenefitPeriodChange={() => {}} getVisibleApplicants={applicants => applicants} calcApplicantPremium={() => 25} generateAmountChoices={() => [100000, 200000]} />
     <CoverageCart variant="drawer" entries={[]} totalMonthly={0} onClose={() => {}} onRemoveCoverage={() => {}} />
     <EstimatedRate amount={25} /><TotalCostSummary items={[{ id: product.id, name: product.name, amount: 25 }]} total={25} />

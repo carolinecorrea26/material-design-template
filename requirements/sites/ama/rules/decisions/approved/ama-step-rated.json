@@ -1,0 +1,23 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.step1.ama-step-rated",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "sites",
+      "subjectKey": "ama",
+      "predicate": "ama-step-rated",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User clarification, October 19, 2026",
+        "selected": {
+          "siteKey": "ama",
+          "productKey": "di-step-rated",
+          "sourceRow": 118,
+          "enabled": true
+        },
+        "reference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions"
+      }
+    }
+  ]
+}

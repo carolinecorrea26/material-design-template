@@ -1,0 +1,166 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-preferred.reviewed-numeric.member.amount",
+      "key": "{{site}}.li-preferred.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H124",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-preferred",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "ama.li-preferred.reviewed-numeric.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-preferred.reviewed-numeric.spouse.amount",
+      "key": "{{site}}.li-preferred.reviewed-numeric.spouse.amount",
+      "sourceReference": "Main!I124",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-preferred",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "ama.li-preferred.reviewed-numeric.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-preferred.reviewed-numeric.child.amount",
+      "key": "{{site}}.li-preferred.reviewed-numeric.child.amount",
+      "sourceReference": "Main!J124",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-preferred",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "ama.li-preferred.reviewed-numeric.child.pattern",
+      "conditionKey": null,
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "ama.li-preferred.reviewed-numeric.member.pattern",
+      "key": "ama.li-preferred.reviewed-numeric.member.pattern",
+      "sourceReference": "Main!H124",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "ama.li-preferred.reviewed-numeric.spouse.pattern",
+      "key": "ama.li-preferred.reviewed-numeric.spouse.pattern",
+      "sourceReference": "Main!I124",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "ama.li-preferred.reviewed-numeric.child.pattern",
+      "key": "ama.li-preferred.reviewed-numeric.child.pattern",
+      "sourceReference": "Main!J124",
+      "patternKey": "coverage-amount-options",
+      "amountType": "fixed",
+      "minimum": 25000,
+      "maximum": 25000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "ownership.ama.li-preferred.rider.ama.r40.all.choices.pattern",
+      "key": "ownership.ama.li-preferred.rider.ama.r40.all.choices.pattern",
+      "sourceReference": "Riders!C46",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "ownership.ama.li-preferred.rider.ama.r40.spouse.choices.pattern",
+      "key": "ownership.ama.li-preferred.rider.ama.r40.spouse.choices.pattern",
+      "sourceReference": "Riders!D46",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "ama.li-preferred.reviewed-numeric.member.pattern.band",
+      "key": "ama.li-preferred.reviewed-numeric.member.pattern.band",
+      "sourceReference": "Main!H124",
+      "amountPatternKey": "ama.li-preferred.reviewed-numeric.member.pattern",
+      "minimum": 25000,
+      "maximum": 3000000,
+      "increment": 25000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "ama.li-preferred.reviewed-numeric.spouse.pattern.band",
+      "key": "ama.li-preferred.reviewed-numeric.spouse.pattern.band",
+      "sourceReference": "Main!I124",
+      "amountPatternKey": "ama.li-preferred.reviewed-numeric.spouse.pattern",
+      "minimum": 25000,
+      "maximum": 3000000,
+      "increment": 25000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "ownership.ama.li-preferred.rider.ama.r40.all.choices.pattern.band",
+      "key": "ownership.ama.li-preferred.rider.ama.r40.all.choices.pattern.band",
+      "sourceReference": "Riders!C46",
+      "amountPatternKey": "ownership.ama.li-preferred.rider.ama.r40.all.choices.pattern",
+      "minimum": 25000,
+      "maximum": 1000000,
+      "increment": 25000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "ownership.ama.li-preferred.rider.ama.r40.spouse.choices.pattern.band",
+      "key": "ownership.ama.li-preferred.rider.ama.r40.spouse.choices.pattern.band",
+      "sourceReference": "Riders!D46",
+      "amountPatternKey": "ownership.ama.li-preferred.rider.ama.r40.spouse.choices.pattern",
+      "minimum": 25000,
+      "maximum": 1000000,
+      "increment": 1000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

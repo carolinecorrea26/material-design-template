@@ -1,0 +1,143 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.sh-hospital-income.amount.0",
+      "key": "{{site}}.sh-hospital-income.amount.0",
+      "displayId": 107119348095589,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-hospital-income.amount.0",
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-hospital-income.amount.0",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.amount.1",
+      "key": "{{site}}.sh-hospital-income.amount.1",
+      "displayId": 106019836467378,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-hospital-income.amount.1",
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-hospital-income.amount.1",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.amount.2",
+      "key": "{{site}}.sh-hospital-income.amount.2",
+      "displayId": 104920324839167,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-hospital-income.amount.2",
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-hospital-income.amount.2",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.sh-hospital-income.amount.0",
+      "key": "{{site}}.sh-hospital-income.amount.0",
+      "displayId": 177948112654276,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-hospital-income.amount.0",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.amount.1",
+      "key": "{{site}}.sh-hospital-income.amount.1",
+      "displayId": 179047624282487,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-hospital-income.amount.1",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.amount.2",
+      "key": "{{site}}.sh-hospital-income.amount.2",
+      "displayId": 180147135910698,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-hospital-income.amount.2",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.sh-hospital-income.amount.0.0",
+      "key": "{{site}}.sh-hospital-income.amount.0.0",
+      "displayId": 202341357453319,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-hospital-income.amount.0",
+      "amountPatternKey": "{{site}}.sh-hospital-income.amount.0",
+      "minimum": 500,
+      "maximum": 5000,
+      "increment": 500,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.amount.1.0",
+      "key": "{{site}}.sh-hospital-income.amount.1.0",
+      "displayId": 269411479122560,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-hospital-income.amount.1",
+      "amountPatternKey": "{{site}}.sh-hospital-income.amount.1",
+      "minimum": 500,
+      "maximum": 3000,
+      "increment": 500,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.amount.2.0",
+      "key": "{{site}}.sh-hospital-income.amount.2.0",
+      "displayId": 116579294200861,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-hospital-income.amount.2",
+      "amountPatternKey": "{{site}}.sh-hospital-income.amount.2",
+      "minimum": 250,
+      "maximum": 2000,
+      "increment": 250,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

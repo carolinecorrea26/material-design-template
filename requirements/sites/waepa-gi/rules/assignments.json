@@ -1,0 +1,16 @@
+{
+  "ruleAssignments": [
+    {
+      "id": "rule-membership-waepa-active-duty-prevents-application.site:{{site}}",
+      "key": "rule-membership-waepa-active-duty-prevents-application.site:{{site}}",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "ruleKey": "rule-membership-waepa-active-duty-prevents-application",
+      "position": 91,
+      "displayId": 149231531205874,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-membership-waepa-active-duty-prevents-application.site:waepa-gi",
+      "hostingAssociationKey": null
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "products.presentation.oo-professional.name",
+      "key": "products.presentation.oo-professional.name",
+      "position": 312,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "oo-professional",
+          "name"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "oo-professional",
+          "property": "name"
+        }
+      }
+    },
+    {
+      "id": "template.oo-professional.reviewed-benefit-policy",
+      "key": "template.oo-professional.reviewed-benefit-policy",
+      "sourceReference": "Main!H48; Main!I48; Main!J48",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "adoptedDimension": "benefits",
+          "fullPolicyAcceptance": "pending"
+        },
+        "target": {
+          "kind": "product-benefit-policy",
+          "productKey": "oo-professional"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.oo-professional.provisional-rate-outcome",
+      "key": "template.oo-professional.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "oo-professional"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.oo-professional.selection-policy",
+      "key": "template.oo-professional.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "oo-professional"
+        }
+      }
+    },
+    {
+      "id": "template.oo-professional.journey-policy",
+      "key": "template.oo-professional.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "oo-professional"
+        }
+      }
+    },
+    {
+      "id": "template.oo-professional.journey-residency",
+      "key": "template.oo-professional.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "oo-professional"
+        }
+      }
+    },
+    {
+      "id": "template.oo-professional.rate-modifier-policy",
+      "key": "template.oo-professional.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "oo-professional"
+        }
+      }
+    },
+    {
+      "id": "template.oo-professional.rate-input-policy",
+      "key": "template.oo-professional.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "oo-professional"
+        }
+      }
+    },
+    {
+      "id": "template.ownership.abe.oo-professional.rider-set",
+      "key": "template.ownership.abe.oo-professional.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "oo-professional"
+        }
+      }
+    },
+    {
+      "id": "template.shared.oo-professional.firm-member-eligibility",
+      "key": "template.shared.oo-professional.firm-member-eligibility",
+      "sourceReference": "Main!R48; user decision October 21, 2026: collect firm-member count on Coverage for ABE Professional Overhead and require 1–5",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "product-eligibility-facts",
+          "productKey": "oo-professional",
+          "applicantKey": "member"
+        }
+      }
+    }
+  ]
+}

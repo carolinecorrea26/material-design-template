@@ -1,0 +1,284 @@
+{
+  "productIdentifiers": [
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-identifier.gNumber",
+      "key": "{{site}}.sh-hospital-income.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E117",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-29346-1"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-identifier.planCode",
+      "key": "{{site}}.sh-hospital-income.reviewed-identifier.planCode",
+      "sourceReference": "Main!G117",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "kind": "planCode",
+      "definition": {
+        "primary": "303"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-step-rated.reviewed-identifier.gNumber",
+      "key": "{{site}}.di-step-rated.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E118",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "di-step-rated",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30639-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-step-rated.reviewed-identifier.planCode",
+      "key": "{{site}}.di-step-rated.reviewed-identifier.planCode",
+      "sourceReference": "Main!G118",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "di-step-rated",
+      "kind": "planCode",
+      "definition": {
+        "primary": "601"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-level-rated.reviewed-identifier.gNumber",
+      "key": "{{site}}.di-level-rated.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E119",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "di-level-rated",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30641-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-level-rated.reviewed-identifier.planCode",
+      "key": "{{site}}.di-level-rated.reviewed-identifier.planCode",
+      "sourceReference": "Main!G119",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "di-level-rated",
+      "kind": "planCode",
+      "definition": {
+        "primary": "601"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.reviewed-identifier.gNumber",
+      "key": "{{site}}.li-10yr.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E120",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30612-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.reviewed-identifier.planCode",
+      "key": "{{site}}.li-10yr.reviewed-identifier.planCode",
+      "sourceReference": "Main!G120",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "kind": "planCode",
+      "definition": {
+        "primary": "102"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-15yr.reviewed-identifier.gNumber",
+      "key": "{{site}}.li-15yr.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E121",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-15yr",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30614-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-15yr.reviewed-identifier.planCode",
+      "key": "{{site}}.li-15yr.reviewed-identifier.planCode",
+      "sourceReference": "Main!G121",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-15yr",
+      "kind": "planCode",
+      "definition": {
+        "primary": "103"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-identifier.gNumber",
+      "key": "{{site}}.li-20yr.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E122",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30615-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-identifier.planCode",
+      "key": "{{site}}.li-20yr.reviewed-identifier.planCode",
+      "sourceReference": "Main!G122",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "kind": "planCode",
+      "definition": {
+        "primary": "121"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.reviewed-identifier.gNumber",
+      "key": "{{site}}.li-term.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E123",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30616-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.reviewed-identifier.planCode",
+      "key": "{{site}}.li-term.reviewed-identifier.planCode",
+      "sourceReference": "Main!G123",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "kind": "planCode",
+      "definition": {
+        "primary": "101-a"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-preferred.reviewed-identifier.gNumber",
+      "key": "{{site}}.li-preferred.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E124",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-preferred",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30610-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-preferred.reviewed-identifier.planCode",
+      "key": "{{site}}.li-preferred.reviewed-identifier.planCode",
+      "sourceReference": "Main!G124",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-preferred",
+      "kind": "planCode",
+      "definition": {
+        "primary": "101-b"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.reviewed-identifier.gNumber",
+      "key": "{{site}}.oo-office-overhead.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E125",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "oo-office-overhead",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30682-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.reviewed-identifier.planCode",
+      "key": "{{site}}.oo-office-overhead.reviewed-identifier.planCode",
+      "sourceReference": "Main!G125",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "oo-office-overhead",
+      "kind": "planCode",
+      "definition": {
+        "primary": "603"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-premier-accident.reviewed-identifier.gNumber",
+      "key": "{{site}}.li-premier-accident.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E126",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-premier-accident",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30691-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-premier-accident.reviewed-identifier.planCode",
+      "key": "{{site}}.li-premier-accident.reviewed-identifier.planCode",
+      "sourceReference": "Main!G126",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-premier-accident",
+      "kind": "planCode",
+      "definition": {
+        "primary": "999"
+      },
+      "position": 0
+    }
+  ]
+}

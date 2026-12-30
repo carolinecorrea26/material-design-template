@@ -1,0 +1,145 @@
+{
+  "siteProducts": [
+    {
+      "id": "{{site}}--li-term--product",
+      "key": "{{site}}.li-term",
+      "sourceReference": "Main!D9",
+      "siteId": "{{siteId}}",
+      "productKey": "li-term",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}--li-10yr--product",
+      "key": "{{site}}.li-10yr",
+      "sourceReference": "Main!D7",
+      "siteId": "{{siteId}}",
+      "productKey": "li-10yr",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}--li-20yr--product",
+      "key": "{{site}}.li-20yr",
+      "sourceReference": "Main!D8",
+      "siteId": "{{siteId}}",
+      "productKey": "li-20yr",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}--di-ltd--product",
+      "key": "{{site}}.di-ltd",
+      "sourceReference": "Main!D10",
+      "siteId": "{{siteId}}",
+      "productKey": "di-ltd",
+      "enabled": true
+    },
+    {
+      "id": "{{site}}--oo-office-overhead--product",
+      "key": "{{site}}.oo-office-overhead",
+      "sourceReference": "Main!D11",
+      "siteId": "{{siteId}}",
+      "productKey": "oo-office-overhead",
+      "enabled": true
+    }
+  ],
+  "siteProductApplicants": [
+    {
+      "id": "{{site}}.li-term.member",
+      "key": "{{site}}.li-term.member",
+      "sourceReference": "Main!H9",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.spouse",
+      "key": "{{site}}.li-term.spouse",
+      "sourceReference": "Main!I9",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-term.child",
+      "key": "{{site}}.li-term.child",
+      "sourceReference": "Main!J9",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-10yr.member",
+      "key": "{{site}}.li-10yr.member",
+      "sourceReference": "Main!H7",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse",
+      "key": "{{site}}.li-10yr.spouse",
+      "sourceReference": "Main!I7",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-10yr.child",
+      "key": "{{site}}.li-10yr.child",
+      "sourceReference": "Main!J7",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-20yr.member",
+      "key": "{{site}}.li-20yr.member",
+      "sourceReference": "Main!H8",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.spouse",
+      "key": "{{site}}.li-20yr.spouse",
+      "sourceReference": "Main!I8",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-20yr.child",
+      "key": "{{site}}.li-20yr.child",
+      "sourceReference": "Main!J8",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.di-ltd.member",
+      "key": "{{site}}.di-ltd.member",
+      "sourceReference": "Main!H10",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.member",
+      "key": "{{site}}.oo-office-overhead.member",
+      "sourceReference": "Main!H11",
+      "siteKey": "{{site}}",
+      "productKey": "oo-office-overhead",
+      "applicantKey": "member",
+      "position": 0
+    }
+  ]
+}

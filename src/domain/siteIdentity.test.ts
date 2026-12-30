@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { canonicalSiteKey, normalizeSiteReferences } from './siteIdentity.mjs';
 import { siteEntities, getSite } from '../data';
-import { getLibrarySelection } from '../pages/admin/library/LibrarySiteSelector';
+import { getLibrarySelection } from '../pages/admin/library/shared/LibrarySiteSelector';
 import { resolveSiteId } from '../data/activeSite';
 
 describe('main Site identity and old references', () => {

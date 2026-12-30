@@ -1,0 +1,29 @@
+{
+  "components": [
+    {
+      "position": 33,
+      "name": "BeneficiaryProductRecords",
+      "description": "Beneficiary records per product, with add, edit and remove.",
+      "displayName": "Beneficiary product records",
+      "registration": {
+        "source": "src/components/beneficiary/BeneficiaryProductRecords.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Beneficiary / Sections",
+        "storyId": "pages-beneficiary-product-records--empty"
+      },
+      "contains": [
+        "Button",
+        "DynamicListItem",
+        "ProductCard"
+      ],
+      "parts": [
+        {
+          "name": "SectionNote",
+          "kind": "native-element",
+          "sourceSymbol": "Alert",
+          "description": "Inline MUI info Alert for the supplied product designation note; the page resolves the effective wording."
+        }
+      ]
+    }
+  ]
+}

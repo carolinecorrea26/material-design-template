@@ -1,0 +1,1096 @@
+{
+  "configurationValues": [
+    {
+      "id": "client:{{site}}.coverages.overrides.di-level-rated.applicants",
+      "key": "client:{{site}}.coverages.overrides.di-level-rated.applicants",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "products.presentation.di-level-rated.applicants",
+      "value": [
+        "member"
+      ],
+      "position": 56,
+      "sourceReference": "prototype:configurationValues/client:ama.coverages.overrides.di-level-rated.applicants"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.di-level-rated.waitingPeriodOptions",
+      "key": "client:{{site}}.coverages.overrides.di-level-rated.waitingPeriodOptions",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "products.presentation.di-level-rated.waitingPeriodOptions",
+      "value": [
+        {
+          "label": "60 days",
+          "value": "60",
+          "days": 60
+        },
+        {
+          "label": "90 days",
+          "value": "90",
+          "days": 90
+        },
+        {
+          "label": "180 days",
+          "value": "180",
+          "days": 180
+        },
+        {
+          "label": "365 days",
+          "value": "365",
+          "days": 365
+        }
+      ],
+      "position": 57,
+      "sourceReference": "prototype:configurationValues/client:ama.coverages.overrides.di-level-rated.waitingPeriodOptions"
+    },
+    {
+      "id": "{{site}}.di-level-rated.reviewed-benefit-policy",
+      "key": "{{site}}.di-level-rated.reviewed-benefit-policy",
+      "sourceReference": "Main!H119; Main!I119; Main!J119; Disability!A46; Disability!D46; Disability!E46; Disability!F46; Disability!G46; Disability!D47",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-benefit-policy.di-level-rated",
+      "value": {
+        "version": 2,
+        "applicants": [
+          {
+            "applicantKey": "member",
+            "waitingPeriods": [
+              {
+                "key": "60-days",
+                "accidentDays": 60,
+                "sicknessDays": 60
+              },
+              {
+                "key": "90-days",
+                "accidentDays": 90,
+                "sicknessDays": 90
+              },
+              {
+                "key": "180-days",
+                "accidentDays": 180,
+                "sicknessDays": 180
+              },
+              {
+                "key": "365-days",
+                "accidentDays": 365,
+                "sicknessDays": 365
+              }
+            ],
+            "benefitPeriods": [
+              "to-age-67"
+            ],
+            "applicantClass": "practicing",
+            "ageBands": [
+              {
+                "minimumAge": 17,
+                "maximumAge": 54,
+                "maximum": 15000
+              },
+              {
+                "minimumAge": 55,
+                "maximumAge": 59,
+                "maximum": 5000
+              }
+            ],
+            "income": {
+              "fraction": 0.6666666666666666,
+              "subtractExisting": true
+            },
+            "amountRuleKey": "ama.di-level-rated.reviewed-numeric.member.amount"
+          },
+          {
+            "applicantKey": "member",
+            "waitingPeriods": [
+              {
+                "key": "60-days",
+                "accidentDays": 60,
+                "sicknessDays": 60
+              },
+              {
+                "key": "90-days",
+                "accidentDays": 90,
+                "sicknessDays": 90
+              },
+              {
+                "key": "180-days",
+                "accidentDays": 180,
+                "sicknessDays": 180
+              },
+              {
+                "key": "365-days",
+                "accidentDays": 365,
+                "sicknessDays": 365
+              }
+            ],
+            "benefitPeriods": [
+              "to-age-67"
+            ],
+            "applicantClass": "resident",
+            "ageBands": [
+              {
+                "minimumAge": 17,
+                "maximumAge": 39,
+                "maximum": 5000
+              }
+            ],
+            "amountRuleKey": "ama.di-level-rated.benefit-amount.member.resident.rule"
+          }
+        ],
+        "exclusiveProducts": [
+          "di-step-rated"
+        ],
+        "provisional": false,
+        "revisit": [],
+        "aggregate": {
+          "productKeys": [
+            "di-step-rated",
+            "di-level-rated"
+          ],
+          "maximum": 15000
+        },
+        "amountSource": "product-amount-rules"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-level-rated.provisional-rate-outcome",
+      "key": "{{site}}.di-level-rated.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-rate-outcome.di-level-rated",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-level-rated.selection-policy",
+      "key": "{{site}}.di-level-rated.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-selection-policy.di-level-rated",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [
+          {
+            "key": "rider.ama.r59",
+            "applicants": [
+              "member"
+            ],
+            "included": false,
+            "minimumBase": 0,
+            "maximumAge": null,
+            "requires": [],
+            "incompatible": [],
+            "amount": {
+              "kind": "none"
+            },
+            "excludedJurisdictions": []
+          },
+          {
+            "key": "rider.ama.r4a",
+            "applicants": [
+              "member"
+            ],
+            "included": false,
+            "minimumBase": 0,
+            "maximumAge": null,
+            "requires": [],
+            "incompatible": [],
+            "amount": {
+              "kind": "none"
+            },
+            "excludedJurisdictions": []
+          },
+          {
+            "key": "rider.ama.r22",
+            "applicants": [
+              "member"
+            ],
+            "included": false,
+            "minimumBase": 3000,
+            "maximumAge": null,
+            "requires": [],
+            "incompatible": [],
+            "amount": {
+              "kind": "none"
+            },
+            "excludedJurisdictions": []
+          }
+        ],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-level-rated.journey-policy",
+      "key": "{{site}}.di-level-rated.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-journey-policy.di-level-rated",
+      "value": {
+        "underwritingByApplicant": {},
+        "version": 1,
+        "applicants": [
+          "member"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "FUW",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.52,
+            "quarterly": 0.265,
+            "monthly": 0.083
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-di-supp",
+            "financialFields": [
+              "average-monthly-income",
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "ama.di-level-rated.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-di-supp",
+            "financialFields": [
+              "average-monthly-income",
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "ama.di-level-rated.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "applicantClass": "practicing",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "applicantClass": "practicing",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "applicantClass": "practicing",
+              "waitingPeriod": "180-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "applicantClass": "practicing",
+              "waitingPeriod": "365-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "applicantClass": "resident",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "applicantClass": "resident",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "applicantClass": "resident",
+              "waitingPeriod": "180-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "applicantClass": "resident",
+              "waitingPeriod": "365-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "applicantClass": "practicing",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "applicantClass": "practicing",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "applicantClass": "practicing",
+              "waitingPeriod": "180-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "applicantClass": "practicing",
+              "waitingPeriod": "365-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "applicantClass": "resident",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "applicantClass": "resident",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "applicantClass": "resident",
+              "waitingPeriod": "180-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "applicantClass": "resident",
+              "waitingPeriod": "365-days",
+              "benefitPeriod": "to-age-67"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30641-0",
+                "rating": "G-30641-0",
+                "issue": "G-30641-0",
+                "xml": "G-30641-0",
+                "pdf": "G-30641-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "601",
+                "rating": "601",
+                "issue": "601",
+                "xml": "601",
+                "pdf": "601",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.ama.r59": "R59",
+              "rider.ama.r4a": "R4a",
+              "rider.ama.r22": "R22"
+            }
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-level-rated.journey-residency",
+      "key": "{{site}}.di-level-rated.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-residency-policy.di-level-rated",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": true,
+        "revisit": [
+          "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+          "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-level-rated.rate-modifier-policy",
+      "key": "{{site}}.di-level-rated.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-modifier-policy.di-level-rated",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "key": "member-credit",
+            "when": {
+              "membership": true
+            },
+            "effect": {
+              "kind": "multiply",
+              "value": 0.65
+            },
+            "sourceReferences": [
+              "Main!AR119"
+            ]
+          },
+          {
+            "key": "state-surcharge-1.4",
+            "when": {
+              "jurisdictions": [
+                "CA",
+                "FL"
+              ]
+            },
+            "effect": {
+              "kind": "multiply",
+              "value": 1.4
+            },
+            "sourceReferences": [
+              "Main!AR119"
+            ]
+          },
+          {
+            "key": "state-surcharge-1.2",
+            "when": {
+              "jurisdictions": [
+                "AK",
+                "AL",
+                "AZ",
+                "GA",
+                "HI",
+                "LA",
+                "MS",
+                "NM",
+                "OR",
+                "SC",
+                "TX",
+                "WA"
+              ]
+            },
+            "effect": {
+              "kind": "multiply",
+              "value": 1.2
+            },
+            "sourceReferences": [
+              "Main!AR119"
+            ]
+          },
+          {
+            "key": "non-member-fee",
+            "when": {
+              "membership": false
+            },
+            "effect": {
+              "kind": "annual-fee",
+              "value": 55
+            },
+            "sourceReferences": [
+              "Main!AR119"
+            ]
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-level-rated.rate-input-policy",
+      "key": "{{site}}.di-level-rated.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-input-policy.di-level-rated",
+      "value": {
+        "version": 1,
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO119",
+            "Main!AP119",
+            "Main!AR119"
+          ],
+          "sourceText": "n/a\nn/a\n1. State surcharges: CA & FL = 40%. States with 20 % Surcharges = AK, AL, AZ, GA, HI, LA, MS, NM, OR, SC, TX, WA 2. Non-AMA Members are also allowed to apply without being members, but are charged an annual $55 non-member \"policy fee\" that is subject to modal factors indicated in Column AH of this document. Members are granted an 35% Premium Rate Credit (not applicable to non-members).",
+          "classes": [
+            "Prototype default"
+          ],
+          "selection": "single",
+          "provisional": true,
+          "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "provisional",
+          "jurisdiction": "required",
+          "gender": "provisional",
+          "tobacco": "ignored",
+          "waitingPeriod": "provisional",
+          "benefitPeriod": "provisional",
+          "membership": "required",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO119",
+          "Main!AP119",
+          "Main!AR119"
+        ],
+        "authority": "provisional"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.di-level-rated.rider-set",
+      "key": "ownership.{{site}}.di-level-rated.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.product-rider-set.di-level-rated",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    },
+    {
+      "id": "{{site}}.di-level-rated.active-work",
+      "key": "{{site}}.di-level-rated.active-work",
+      "sourceReference": "Main!R118/R119; User decision October 20, 2026",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-eligibility-facts.di-level-rated.member",
+      "value": [
+        {
+          "fact": "activelyAtWork",
+          "equals": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import asceEligibility from "../requirements/parked/sites/asce/eligibility.json";
+import asceEligibility from "../requirements/sites/asce/configurations/eligibility.json";
 import React from 'react';
 import { Alert } from '@mui/material';
 import { Route, Routes, useLocation } from 'react-router-dom';

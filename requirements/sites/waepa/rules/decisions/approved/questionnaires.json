@@ -1,0 +1,47 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.waepa-cir-questionnaire-deferral",
+      "sourceReference": "User decision October 21, 2026: retain current WAEPA CIR health flow; flag incomplete dedicated questionnaire as nonblocking",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "cir-questionnaire-deferral",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 21, 2026: retain current WAEPA CIR health flow; flag incomplete dedicated questionnaire as nonblocking",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "deferred-by-user",
+        "completionBlocking": false,
+        "scope": [
+          "waepa"
+        ],
+        "productKeys": [
+          "li-group-term"
+        ],
+        "sourceReferences": [
+          "WAEPA CIR questions!A1",
+          "WAEPA CIR questions!B1",
+          "WAEPA CIR questions!A2",
+          "WAEPA CIR questions!B2",
+          "WAEPA CIR questions!A3",
+          "WAEPA CIR questions!B3",
+          "WAEPA CIR questions!A4",
+          "WAEPA CIR questions!B4",
+          "WAEPA CIR questions!A5",
+          "WAEPA CIR questions!B5",
+          "WAEPA CIR questions!A6",
+          "WAEPA CIR questions!B6",
+          "WAEPA CIR questions!A7",
+          "WAEPA CIR questions!B7",
+          "WAEPA CIR questions!A8",
+          "WAEPA CIR questions!B8",
+          "WAEPA CIR questions!A9"
+        ],
+        "selected": "Retain current shared Life questionnaire flow for WAEPA CIR applications provisionally. Do not activate a partial dedicated form or fabricate questions 8–10.",
+        "missingArtifact": "Complete approved WAEPA CIR questionnaire, including the missing later questions and explanation instructions",
+        "revisitTrigger": "User provides the complete CIR form or an authoritative replacement",
+        "preserved": "Approved eligibility, processing, Life question participation, rider-only controls and ABE Review"
+      }
+    }
+  ]
+}

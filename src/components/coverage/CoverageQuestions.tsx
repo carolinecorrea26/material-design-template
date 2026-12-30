@@ -7,7 +7,7 @@ import type { CoverageDefinition } from "../../domain/coverage";
 import ApplicantSectionDivider from "../layout/ApplicantSectionDivider";
 import ConditionalGroup from "../forms/ConditionalGroup";
 import SectionDivider, { FieldGroup } from "../layout/SectionDivider";
-import presentation from "../../../requirements/global/presentation-tokens.json";
+import presentation from "../../../requirements/global/configurations/presentation-tokens.json";
 import type { FormRouteRenderProps } from "../../app/RoutePage";
 import type { CoverageCategoryId } from "../../config/coverages/types";
 import type {

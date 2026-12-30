@@ -23,7 +23,7 @@ async function readMockLibraryCatalog(siteKey: string): Promise<LibraryCatalog> 
   const result = await mockRequest<LibraryCatalog>('/library/catalog', { siteKey, tables: catalogTables });
   validateSnapshotData(result.data, catalogTables);
   if (!result.revision || !Array.isArray(result.analyticsTags)) throw new Error('Invalid Library catalog response');
-  return projectLibraryCatalog(result, result.siteScope ?? result.data.sites.map(site => site.key));
+  return projectLibraryCatalog(result);
 }
 
 /** Read the shared catalog, then apply the authoritative fresh-start projection. Read failures remain failures. */
@@ -51,8 +51,8 @@ export function readLibraryIdentities() {
     const identity = { sites, associationEntities, organizations, organizationProfiles };
     validateSnapshotData(identity, identityTables);
     const source = freshStartSource();
-    const enrolled = compileApplicationSiteIdentities(identity, source, undefined, siteScope?.map(canonicalSiteKey) ?? identity.sites.map(site => site.key));
-    return { ...enrolled, sites: enrolled.sites.filter(site => Object.hasOwn(source.fields.sites, site.key)) };
+    const enrolled = compileApplicationSiteIdentities(identity, source, undefined, siteScope?.map(canonicalSiteKey));
+    return { ...enrolled, sites: enrolled.sites.filter(site => Object.hasOwn(source.siteApplication, site.key)) };
   })().finally(() => { pendingIdentities = undefined; });
 }
 

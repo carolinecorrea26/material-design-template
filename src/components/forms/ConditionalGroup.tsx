@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Box } from "@mui/material";
-import presentation from '../../../requirements/global/presentation-tokens.json';
+import presentation from '../../../requirements/global/configurations/presentation-tokens.json';
 
 type ConditionalGroupProps = {
   children: ReactNode;

@@ -149,9 +149,9 @@ test('the published catalog, admin scope, draft preview and submitted applicatio
       if (error.code === 'ENOENT') return null;
       throw error;
     }));
-    assert.equal(files.get('requirements/global/content/common.json').document['action.continue'], 'Continue application');
-    assert.equal(files.get('requirements/parked/sites/ama/pages/contact.json').document.content['contact.title'], 'Contact preferences');
-    assert.equal(files.get('requirements/global/products.json').document.products.find(product => product.id === 'li-term').amounts.adult.maximum, Number(lowerLimit));
+    assert.equal(files.get('requirements/global/content/wording/common.json').document['action.continue'], 'Continue application');
+    assert.equal(files.get('requirements/sites/ama/pages/contact.json').document.content['contact.title'], 'Contact preferences');
+    assert.equal(files.get('requirements/global/coverage/products.json').document.products.find(product => product.id === 'li-term').amounts.adult.maximum, Number(lowerLimit));
     await assert.rejects(templateSourceWrites(staged.changes.map(change => ({ ...change, previous: 'Changed by another release' })), () => null), /changed since staging/);
     const queued = await call('/template-editor', { action: 'queue', ...scope }, admin);
     assert.equal(queued.status, 'queued');

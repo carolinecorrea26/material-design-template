@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "position": 19,
+      "name": "HomeHero",
+      "description": "Multi-page and Express show the Site photograph, tagline, introduction and application actions, with a vertical calculator when quoting is selected and available. Single-page uses a compact introduction above its inline form and hides the photograph on mobile.",
+      "displayName": "Home hero",
+      "registration": {
+        "source": "src/components/home/HomeHero.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Home / Sections",
+        "storyId": "pages-home-hero--standard-quote"
+      },
+      "contains": [
+        "Button",
+        "EligibilityFields",
+        "UnderwriterCredentials"
+      ]
+    },
+    {
+      "position": 20,
+      "name": "AssociationIntroduction",
+      "description": "Association logo, tagline and introductory paragraphs.",
+      "displayName": "Association introduction",
+      "registration": {
+        "source": "src/components/home/AssociationIntroduction.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Home / Sections",
+        "storyId": "pages-home-association-introduction--default"
+      },
+      "contains": []
+    },
+    {
+      "position": 21,
+      "name": "HomeCoverageSection",
+      "description": "Coverage heading, description, category choices and product information.",
+      "displayName": "Home coverage section",
+      "registration": {
+        "source": "src/components/home/HomeCoverageSection.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Home / Sections",
+        "storyId": "pages-home-coverage-options--default"
+      },
+      "contains": [
+        "CoverageOptionsPanel"
+      ]
+    },
+    {
+      "position": 22,
+      "name": "UnderwriterCredentials",
+      "description": "Insurer logo and name with the underwriting label in the hero or full credentials and ratings in About.",
+      "displayName": "Underwriter credentials",
+      "registration": {
+        "source": "src/components/home/UnderwriterCredentials.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Home / Sections",
+        "storyId": "pages-home-new-york-life-credentials--default"
+      },
+      "contains": []
+    },
+    {
+      "position": 82,
+      "name": "ApplicationPreview",
+      "description": "Decorative homepage illustration of coverage, health, and receipt scenes; its drawn controls do not collect application answers.",
+      "displayName": "Application preview",
+      "registration": {
+        "source": "src/components/home/ApplicationPreview.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content and data display / Application illustrations",
+        "storyId": "home-applicationpreview--narrow-container"
+      },
+      "contains": [
+        "MobilePreviewFrame"
+      ]
+    }
+  ]
+}

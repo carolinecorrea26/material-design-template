@@ -1,0 +1,20 @@
+{
+  "siteDocuments": [
+    {
+      "id": "{{site}}.footer.termsOfUseContent",
+      "key": "{{site}}.footer.termsOfUseContent",
+      "siteKey": "{{site}}",
+      "documentKey": "footer.termsOfUseContent",
+      "position": 0,
+      "sourceReference": "prototype:siteDocuments/ama.footer.termsOfUseContent"
+    },
+    {
+      "id": "{{site}}.footer.privacyNoticeContent",
+      "key": "{{site}}.footer.privacyNoticeContent",
+      "siteKey": "{{site}}",
+      "documentKey": "footer.privacyNoticeContent",
+      "position": 1,
+      "sourceReference": "prototype:siteDocuments/ama.footer.privacyNoticeContent"
+    }
+  ]
+}

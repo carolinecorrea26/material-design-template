@@ -1,12 +1,19 @@
-import authored from '../../requirements/global/components.json' with { type: 'json' };
 import { libraryMetadata } from './provenance.ts';
 import { componentRoles, validateComponentStructure } from './componentCatalog.ts';
 
-export const requirementComponentDefinitions = () => Object.values(authored).flat();
+export function createComponentLookup(definitions) {
+  const metadata = new Map(definitions.map(component => [component.name, component]));
+  return name => {
+    const definition = metadata.get(name);
+    if (!definition?.displayName?.trim()) throw new Error(`Missing configured component display name: ${name}`);
+    return definition;
+  };
+}
+
 export const requirementComponentKey = name => `component-${name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}`;
 
 /** Component names identify real canonical owners; named parts stay inside those owners. */
-export function validateRequirementComponentParts(nodes, definitions = requirementComponentDefinitions()) {
+export function validateRequirementComponentParts(nodes, definitions) {
   const owners = new Map(definitions.map(definition => [definition.name, definition]));
   const visit = nodes => {
     for (const node of nodes ?? []) {

@@ -1,0 +1,313 @@
+{
+  "emailTemplates": [
+    {
+      "id": "autosave",
+      "key": "autosave",
+      "definition": {
+        "rendererKey": "autosave",
+        "source": "src/utils/mockEmail.ts",
+        "supportComponent": "site-support",
+        "library": {
+          "id": "consumer-autosave",
+          "flow": "Consumer",
+          "title": "Application saved",
+          "description": "Confirms the first successful save to the applicant in the consumer flow.",
+          "notes": "—"
+        },
+        "recipient": "Applicant",
+        "trigger": {
+          "rule": "membership-initial-autosave-email",
+          "view": "entry-eligibility"
+        },
+        "subjectContentKey": "email.autosave.subject"
+      },
+      "position": 0,
+      "displayId": 93713535416874,
+      "providedBy": null,
+      "sourceReference": "prototype:emailTemplates/autosave"
+    },
+    {
+      "id": "receipt",
+      "key": "receipt",
+      "definition": {
+        "rendererKey": "receipt",
+        "source": "src/utils/mockEmail.ts",
+        "supportComponent": "site-support",
+        "library": {
+          "id": "consumer-submitted",
+          "flow": "Consumer",
+          "additionalFlows": ["Advisor"],
+          "title": "Application submitted",
+          "description": "Confirms submission to the applicant with coverage decisions and a confirmation number for both consumer and advisor-prepared applications.",
+          "notes": "Applications that include separate application types submitted together will have a separate email and confirmation number sent per application type."
+        },
+        "recipient": "Applicant",
+        "trigger": {
+          "rule": "receipt-confirmation-email",
+          "view": "submission"
+        },
+        "subjectContentKey": "receipt.email.subject"
+      },
+      "position": 1,
+      "displayId": 220166496703980,
+      "providedBy": null,
+      "sourceReference": "prototype:emailTemplates/receipt"
+    },
+    {
+      "id": "resume-magic-link",
+      "key": "resume-magic-link",
+      "definition": {
+        "rendererKey": "resume-magic-link",
+        "source": "src/utils/mockEmail.ts",
+        "library": {
+          "id": "resume-request",
+          "flow": "Resume",
+          "title": "Application resume request",
+          "description": "Provides the one-time email link for applicant Resume or Advisor Continue. The recipient completes phone verification before reopening the application.",
+          "notes": "—"
+        },
+        "recipient": "Applicant",
+        "trigger": {
+          "rule": "resume-entry-and-privacy",
+          "view": "resume"
+        },
+        "subjectContentKey": "email.resume.subject",
+        "recipientVariants": [
+          "Applicant",
+          "Advisor"
+        ],
+        "localDelivery": "simulated-recovery-link"
+      },
+      "position": 2,
+      "displayId": 251028805545084,
+      "providedBy": null,
+      "sourceReference": "prototype:emailTemplates/resume-magic-link"
+    },
+    {
+      "id": "pending-reminder",
+      "key": "pending-reminder",
+      "definition": {
+        "rendererKey": "pending-reminder",
+        "source": "src/utils/mockEmail.ts",
+        "supportComponent": "site-support",
+        "library": {
+          "id": "consumer-pending",
+          "flow": "Consumer",
+          "title": "Application pending",
+          "description": "Reminds the applicant to finish an application that's still in progress.",
+          "notes": "—"
+        },
+        "recipient": "Applicant",
+        "trigger": {
+          "rule": "pending-application-email-reminders",
+          "view": "resume"
+        },
+        "subjectContentKey": "email.pending.subject"
+      },
+      "position": 3,
+      "displayId": 270695760652628,
+      "providedBy": null,
+      "sourceReference": "prototype:emailTemplates/pending-reminder"
+    },
+    {
+      "id": "purge-reminder",
+      "key": "purge-reminder",
+      "definition": {
+        "rendererKey": "purge-reminder",
+        "source": "src/utils/mockEmail.ts",
+        "supportComponent": "site-support",
+        "library": {
+          "id": "consumer-deleted",
+          "flow": "Consumer",
+          "title": "Application deleted",
+          "description": "Notifies the applicant that their saved application has expired and been deleted.",
+          "notes": "—"
+        },
+        "recipient": "Applicant",
+        "trigger": {
+          "rule": "consumer-deletion-notification",
+          "view": "resume"
+        },
+        "subjectContentKey": "email.purge.subject"
+      },
+      "position": 4,
+      "displayId": 259656181651472,
+      "providedBy": null,
+      "sourceReference": "prototype:emailTemplates/purge-reminder"
+    },
+    {
+      "id": "advisor-autosave",
+      "key": "advisor-autosave",
+      "definition": {
+        "rendererKey": "advisor-autosave",
+        "source": "src/utils/mockEmail.ts",
+        "library": {
+          "id": "advisor-saved-advisor",
+          "flow": "Advisor",
+          "title": "Application saved",
+          "description": "Confirms the initial save to the advisor with the applicant details, save time and original deletion deadline.",
+          "notes": "Only the saved advisor receives this message."
+        },
+        "recipient": "Advisor",
+        "trigger": {
+          "rule": "membership-initial-autosave-email",
+          "view": "entry-eligibility"
+        },
+        "subjectContentKey": "email.advisor.status.saved"
+      },
+      "position": 5,
+      "providedBy": null,
+      "sourceReference": "requirements/global/emails/templates.json#emailTemplates/advisor-autosave"
+    },
+    {
+      "id": "advisor-sent-for-signature",
+      "key": "advisor-sent-for-signature",
+      "definition": {
+        "rendererKey": "advisor-sent-for-signature",
+        "source": "src/utils/mockEmail.ts",
+        "library": {
+          "id": "advisor-sent-advisor",
+          "flow": "Advisor",
+          "title": "Application sent for signature",
+          "description": "Notifies the advisor that an application has been sent to the applicant for signature.",
+          "notes": "—"
+        },
+        "recipient": "Advisor",
+        "trigger": {
+          "rule": "advisor-handoff-and-return",
+          "view": "application-details"
+        },
+        "subjectContentKey": "email.advisor.status.sent-for-signature"
+      },
+      "position": 6,
+      "displayId": 281150477526496,
+      "providedBy": null,
+      "sourceReference": "prototype:emailTemplates/advisor-sent-for-signature"
+    },
+    {
+      "id": "advisor-sent-to-applicant",
+      "key": "advisor-sent-to-applicant",
+      "definition": {
+        "rendererKey": "advisor-sent-to-applicant",
+        "source": "src/utils/mockEmail.ts",
+        "supportComponent": "site-support",
+        "library": {
+          "id": "advisor-sent-applicant",
+          "flow": "Advisor",
+          "title": "Application sent for signature",
+          "description": "Lets the applicant know their advisor has prepared their application and it's ready to complete and sign.",
+          "notes": "Shares the saved-application layout with autosave and opens Resume to request a separate secure link."
+        },
+        "recipient": "Applicant",
+        "trigger": {
+          "rule": "advisor-handoff-and-return",
+          "view": "application-details"
+        },
+        "subjectContentKey": "email.invitation.subject"
+      },
+      "position": 7,
+      "displayId": 172203385689422,
+      "providedBy": null,
+      "sourceReference": "prototype:emailTemplates/advisor-sent-to-applicant"
+    },
+    {
+      "id": "advisor-pending-reminder",
+      "key": "advisor-pending-reminder",
+      "definition": {
+        "rendererKey": "advisor-pending-reminder",
+        "source": "src/utils/mockEmail.ts",
+        "library": {
+          "id": "advisor-pending-advisor",
+          "flow": "Advisor",
+          "title": "Application pending signature",
+          "description": "Reminds the advisor that an application is still awaiting the applicant's signature.",
+          "notes": "—"
+        },
+        "recipient": "Advisor",
+        "trigger": {
+          "rule": "pending-application-email-reminders",
+          "view": "resume"
+        },
+        "subjectContentKey": "email.advisor.status.pending-signature"
+      },
+      "position": 8,
+      "displayId": 104655132547003,
+      "providedBy": null,
+      "sourceReference": "prototype:emailTemplates/advisor-pending-reminder"
+    },
+    {
+      "id": "advisor-edit-request",
+      "key": "advisor-edit-request",
+      "definition": {
+        "rendererKey": "advisor-edit-request",
+        "source": "src/utils/mockEmail.ts",
+        "library": {
+          "id": "advisor-edit-advisor",
+          "flow": "Advisor",
+          "title": "Application edit requested",
+          "description": "Notifies the advisor that the applicant requested an edit to the application.",
+          "notes": "—"
+        },
+        "recipient": "Advisor",
+        "trigger": {
+          "rule": "review-edit-workflow",
+          "view": "submission"
+        },
+        "subjectContentKey": "email.advisor.edit-request-subject"
+      },
+      "position": 9,
+      "displayId": 87289325162295,
+      "providedBy": null,
+      "sourceReference": "prototype:emailTemplates/advisor-edit-request"
+    },
+    {
+      "id": "advisor-application-complete",
+      "key": "advisor-application-complete",
+      "definition": {
+        "rendererKey": "advisor-application-complete",
+        "source": "src/utils/mockEmail.ts",
+        "library": {
+          "id": "advisor-submitted-advisor",
+          "flow": "Advisor",
+          "title": "Application submitted",
+          "description": "Notifies the advisor that the applicant's application was submitted.",
+          "notes": "—"
+        },
+        "recipient": "Advisor",
+        "trigger": {
+          "rule": "receipt-confirmation-email",
+          "view": "submission"
+        },
+        "subjectContentKey": "email.advisor.status.submitted"
+      },
+      "position": 10,
+      "displayId": 243327918458645,
+      "providedBy": null,
+      "sourceReference": "prototype:emailTemplates/advisor-application-complete"
+    },
+    {
+      "id": "advisor-purge-reminder",
+      "key": "advisor-purge-reminder",
+      "definition": {
+        "rendererKey": "advisor-purge-reminder",
+        "source": "src/utils/mockEmail.ts",
+        "library": {
+          "id": "advisor-deleted-advisor",
+          "flow": "Advisor",
+          "title": "Application deleted",
+          "description": "Notifies the saved advisor that the incomplete application has expired, been deleted and can no longer be resumed.",
+          "notes": "Uses the original saved-application deadline."
+        },
+        "recipient": "Advisor",
+        "trigger": {
+          "rule": "advisor-deletion-notifications",
+          "view": "resume"
+        },
+        "subjectContentKey": "email.advisor.status.deleted"
+      },
+      "position": 11,
+      "providedBy": null,
+      "sourceReference": "requirements/global/emails/templates.json#emailTemplates/advisor-purge-reminder"
+    }
+  ]
+}

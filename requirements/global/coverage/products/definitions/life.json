@@ -1,0 +1,323 @@
+{
+  "products": [
+    {
+      "id": "li-term",
+      "key": "li-term",
+      "definition": {
+        "id": "li-term",
+        "code": "TL",
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "underwritingType": "FUW",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 0,
+      "displayId": 191936665927051,
+      "providedBy": null,
+      "sourceReference": "prototype:products/li-term"
+    },
+    {
+      "id": "li-10yr",
+      "key": "li-10yr",
+      "definition": {
+        "id": "li-10yr",
+        "code": "10TL",
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "underwritingType": "FUW",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 1,
+      "displayId": 165455746064555,
+      "providedBy": null,
+      "sourceReference": "prototype:products/li-10yr"
+    },
+    {
+      "id": "li-20yr",
+      "key": "li-20yr",
+      "definition": {
+        "id": "li-20yr",
+        "code": "20TL",
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "underwritingType": "FUW",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 3,
+      "displayId": 262328080199388,
+      "providedBy": null,
+      "sourceReference": "prototype:products/li-20yr"
+    },
+    {
+      "id": "li-15yr",
+      "key": "li-15yr",
+      "definition": {
+        "id": "li-15yr",
+        "code": "15TL",
+        "categoryId": "LI",
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "underwritingType": "FUW",
+        "coverageAmounts": [
+          {
+            "scope": {
+              "applicantType": "member"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 25000,
+                "max": 500000,
+                "increment": 25000
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "spouse"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 10000,
+                "max": 250000,
+                "increment": 10000
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "child"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 5000,
+                "max": 50000,
+                "increment": 5000
+              }
+            ]
+          }
+        ],
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 2,
+      "categoryKey": "LI",
+      "displayId": 89589857933696,
+      "providedBy": null,
+      "sourceReference": "prototype:products/li-15yr"
+    },
+    {
+      "id": "li-50plus",
+      "key": "li-50plus",
+      "definition": {
+        "id": "li-50plus",
+        "code": "50PLUS",
+        "categoryId": "LI",
+        "applicants": [
+          "member",
+          "spouse"
+        ],
+        "underwritingType": "GI",
+        "coverageAmounts": [
+          {
+            "scope": {
+              "applicantType": "member"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 10000,
+                "max": 100000,
+                "increment": 10000
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "spouse"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 5000,
+                "max": 50000,
+                "increment": 5000
+              }
+            ]
+          }
+        ],
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 4,
+      "categoryKey": "LI",
+      "displayId": 237695955006884,
+      "providedBy": null,
+      "sourceReference": "prototype:products/li-50plus"
+    },
+    {
+      "id": "li-preferred",
+      "key": "li-preferred",
+      "definition": {
+        "id": "li-preferred",
+        "code": "PREF",
+        "categoryId": "LI",
+        "applicants": [
+          "member",
+          "spouse"
+        ],
+        "underwritingType": "FUW",
+        "coverageAmounts": [
+          {
+            "scope": {
+              "applicantType": "member"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 50000,
+                "max": 1000000,
+                "increment": 25000
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "spouse"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 25000,
+                "max": 500000,
+                "increment": 25000
+              }
+            ]
+          }
+        ],
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 6,
+      "categoryKey": "LI",
+      "displayId": 276657631415194,
+      "providedBy": null,
+      "sourceReference": "prototype:products/li-preferred"
+    },
+    {
+      "id": "li-group-term",
+      "key": "li-group-term",
+      "definition": {
+        "id": "li-group-term",
+        "code": "GTL",
+        "categoryId": "LI",
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "underwritingType": "GI",
+        "coverageAmounts": [
+          {
+            "scope": {
+              "applicantType": "member"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 10000,
+                "max": 300000,
+                "increment": 10000
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "spouse"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 5000,
+                "max": 150000,
+                "increment": 5000
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "child"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 2000,
+                "max": 25000,
+                "increment": 1000
+              }
+            ]
+          }
+        ],
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 8,
+      "categoryKey": "LI",
+      "displayId": 91375384107157,
+      "providedBy": null,
+      "sourceReference": "prototype:products/li-group-term"
+    }
+  ]
+}

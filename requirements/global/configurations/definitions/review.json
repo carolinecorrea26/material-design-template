@@ -1,0 +1,27 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "shared.review-policy",
+      "key": "shared.review-policy",
+      "displayId": 99405782554283,
+      "providedBy": null,
+      "sourceReference": "Read & Sign!B3:B4, C80, C97; User decision October 20, 2026: physician opening only for Physician applicants",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true,
+          "fieldSurface": "reviewPolicyFields",
+          "label": "Review legal policy",
+          "group": "Review policy",
+          "scope": "Global template; effective Site policy assignment",
+          "description": "Shared legal text, jurisdiction/product/applicant conditions, notice placement and document selection. Review field definitions are global and cannot be overridden through this policy."
+        },
+        "target": {
+          "kind": "site-review-policy"
+        }
+      }
+    }
+  ]
+}

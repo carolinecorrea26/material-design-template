@@ -1,11 +1,10 @@
 import { installAnalyticsSpecifications } from '../analytics/effectiveTags';
-import { freshStartSource, withFreshStartCatalog } from '../domain/freshStartCatalog';
-import { compileApplicationSiteIdentities } from '../domain/requirementApplicationCatalog.mjs';
+import { freshStartSource } from '../domain/freshStartCatalog';
 import { canonicalSiteKey } from '../domain/siteIdentity.mjs';
 import React from "react";
 import type { Root } from "react-dom/client";
 import { resolveSiteId } from "../data/activeSite";
-import { getPrototypeLibrary, installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolvePrototypeLibrary, validatePrototypeEnvelope, type PrototypeLibrary } from "../domain/prototypeLibrary";
+import { activeCatalogSites, getPrototypeLibrary, installPrototypeLibrary, resolveCompiledPrototypeLibrary, resolvePrototypeLibrary, validatePrototypeEnvelope, type PrototypeLibrary } from "../domain/prototypeLibrary";
 import { prototypeCatalogData, PublishedCatalogMismatchError, readSharedCatalog } from '../persistence/sharedCatalog';
 import { mockRequest } from "../mock/client";
 import { portalDatabaseEnabled, portalPageInspection, portalRequest } from '../services/portalClient';
@@ -17,8 +16,7 @@ import { isTutorialPreviewLocation } from '../domain/tutorialPreviewLocation';
 export async function startPortal(root: Root, onSiteResolved?: (library: PrototypeLibrary) => void) {
   const catalog = await readSharedCatalog();
   const data = prototypeCatalogData(catalog);
-  const identities = compileApplicationSiteIdentities(data, freshStartSource(), undefined, catalog.siteScope);
-  const sourceSite = resolveSiteId(identities.sites.filter(site => site.status === 'active' && !site.deletedAt).map(site => site.key));
+  const sourceSite = resolveSiteId(activeCatalogSites(data).map(site => site.key));
   const params = new URLSearchParams(window.location.search);
   const draftId = portalDatabaseEnabled ? params.get('portalDraft') : null;
   const templateDraftId = portalDatabaseEnabled ? params.get('templateDraft') : null;
@@ -77,8 +75,7 @@ export async function startPortal(root: Root, onSiteResolved?: (library: Prototy
     const siteKey = isAdmin ? sourceSite : canonicalSiteKey(params.get('buildSite') ?? sessionStorage.getItem('previewBuildSite') ?? sourceSite);
     installPrototypeLibrary(validatePrototypeEnvelope(await mockRequest('/prototype/library', { siteKey }), siteKey));
   } else {
-    const compiled = withFreshStartCatalog(identities, sourceSite, catalog.siteScope);
-    installPrototypeLibrary(resolveCompiledPrototypeLibrary(compiled, sourceSite, catalog.revision));
+    installPrototypeLibrary(resolveCompiledPrototypeLibrary(data, sourceSite, catalog.revision));
   }
   const installed = getPrototypeLibrary();
   if (installed && !isAdmin) {

@@ -2,7 +2,7 @@ import type { DatabaseSchema, Json } from "../persistence/types";
 import type { FieldDefinition } from "../domain/fields";
 import type { HealthItem, HealthQuestionnairePolicy } from "../domain/configuredHealthQuestionnaire";
 import { libraryMetadata } from "../domain/provenance";
-import source from "./sources/health-forms-questions.json";
+import source from "../../.storybook/healthForms/health-forms-questions.json";
 
 export function applyAbeCirQuestionnaireAdoption(db: DatabaseSchema) {
   const authority = "User clarification October 23, 2026: preserve the supplied CIR questionnaire and updated Life health forms; show the separate CIR page only when the Site enables CIR health questions and that adult selects CIR. ABE does not enable the separate CIR page.";

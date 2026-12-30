@@ -1,0 +1,12 @@
+{
+  "siteDocuments": [
+    {
+      "id": "{{site}}.product.li-term.brochure",
+      "key": "{{site}}.product.li-term.brochure",
+      "sourceReference": "User request, December 11, 2026",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-term.brochure",
+      "position": 0
+    }
+  ]
+}

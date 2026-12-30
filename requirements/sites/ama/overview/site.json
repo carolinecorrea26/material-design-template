@@ -1,0 +1,15 @@
+{
+  "id": "ama",
+  "hostingAssociationId": "ama",
+  "key": "ama",
+  "name": "AMA Site",
+  "displayName": "AMA Site",
+  "status": "active",
+  "environment": "demo",
+  "templateType": "multi",
+  "legacyClientId": "ama",
+  "deletedAt": null,
+  "sourceReference": "prototype:sites/ama",
+  "createdAt": "2026-09-01T12:00:00.000Z",
+  "updatedAt": "2026-09-01T12:00:00.000Z"
+}

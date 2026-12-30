@@ -1,0 +1,378 @@
+{
+  "components": [
+    {
+      "position": 27,
+      "name": "CoverageQuestions",
+      "description": "Category questions with their member and spouse follow-ups.",
+      "displayName": "Coverage questions",
+      "registration": {
+        "source": "src/components/coverage/CoverageQuestions.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Coverage / Sections",
+        "storyId": "coverage-commerce-coveragequestions--no-category-selected"
+      },
+      "contains": [
+        "ApplicantSectionDivider",
+        "ConditionalGroup",
+        "CoverageCategorySelector",
+        "FieldGrid",
+        "FieldRenderer",
+        "SectionDivider"
+      ]
+    },
+    {
+      "position": 28,
+      "name": "ProductCatalog",
+      "description": "Product choices with coverage and rider options per applicant, and the combined cost.",
+      "displayName": "Product catalog",
+      "registration": {
+        "source": "src/components/coverage/ProductCatalog.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Coverage / Sections",
+        "storyId": "coverage-commerce-productcatalog--interactive"
+      },
+      "contains": [
+        "ApplicantSectionDivider",
+        "CategoryCard",
+        "CategoryHeader",
+        "ControlledFieldRenderer",
+        "CoverageCart",
+        "EstimatedRate",
+        "FeaturedBadge",
+        "FieldGrid",
+        "LoadingSpinner",
+        "ProductCard",
+        "ProductCostBreakdown",
+        "QuickDecisionInfoBox"
+      ]
+    },
+    {
+      "position": 29,
+      "name": "CoverageCategorySelector",
+      "description": "The available coverage categories and their current selections.",
+      "displayName": "Coverage category selector",
+      "registration": {
+        "source": "src/components/coverage/CoverageCategorySelector.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "coverage-commerce-coveragecategoryselector--default"
+      },
+      "contains": [
+        "ControlledFieldRenderer",
+        "SectionDivider"
+      ]
+    },
+    {
+      "position": 30,
+      "name": "CoverageCart",
+      "description": "Selected coverages and combined estimated cost, displayed inline or in a drawer.",
+      "displayName": "Coverage cart",
+      "registration": {
+        "source": "src/components/coverage/CoverageCart.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs",
+        "storyId": "coverage-commerce-coveragecart--empty-drawer"
+      },
+      "contains": [
+        "AppModal",
+        "EmptyState",
+        "EstimatedRate",
+        "ProductCard",
+        "RateFrequencyControl",
+        "TotalCostSummary"
+      ]
+    },
+    {
+      "position": 31,
+      "name": "CoveragePortfolioDrawer",
+      "description": "Existing coverage made available after TPA verification.",
+      "displayName": "Coverage portfolio drawer",
+      "registration": {
+        "source": "src/components/coverage/CoveragePortfolioDrawer.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs",
+        "storyId": "coverage-commerce-coverageportfoliodrawer--member-only"
+      },
+      "contains": [
+        "AppDrawer"
+      ]
+    },
+    {
+      "position": 32,
+      "name": "CoverageSelectionFeedback",
+      "description": "Cart drawer for the first addition and compact feedback for later additions.",
+      "displayName": "Coverage selection feedback",
+      "registration": {
+        "source": "src/components/coverage/CoverageSelectionFeedback.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Coverage / Sections",
+        "storyId": "coverage-commerce-productcatalog--first-product-from-empty-cart"
+      },
+      "contains": [
+        "AppDrawer",
+        "AppSnackbar"
+      ]
+    },
+    {
+      "position": 48,
+      "name": "QuoteCalculator",
+      "description": "Collects eligibility information, coverage choices and amounts used to estimate insurance costs.",
+      "displayName": "Quote calculator",
+      "registration": {
+        "source": "src/app/workflows/QuoteCalculator.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "coverage-commerce-quotecalculator--collects-eligibility",
+        "examples": [
+          {
+            "key": "home-entry",
+            "label": "Quote with answers from Home",
+            "storyId": "coverage-commerce-quotecalculator--eligibility-already-known"
+          }
+        ],
+        "templates": [
+          "multi",
+          "express"
+        ]
+      },
+      "contains": [
+        "AppDrawer",
+        "Button",
+        "CategoryHeader",
+        "ControlledFieldRenderer",
+        "CoverageCategorySelector",
+        "EmptyState",
+        "FieldGrid",
+        "FieldRenderer",
+        "RateFrequencyControl",
+        "SectionDivider"
+      ]
+    },
+    {
+      "position": 49,
+      "name": "CoverageNeedsCalculator",
+      "description": "Collects financial inputs and estimates Life and monthly Disability coverage needs in separate tabs. Life opens first.",
+      "displayName": "Coverage needs calculator",
+      "registration": {
+        "source": "src/components/coverage/CoverageNeedsCalculator.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "coverage-commerce-coverageneedscalculator--default"
+      },
+      "contains": [
+        "Button",
+        "FieldRenderer",
+        "SectionDivider"
+      ]
+    },
+    {
+      "position": 57,
+      "name": "EstimatedRate",
+      "description": "Product and summary estimates use 1rem, bold, normal text color. TotalCostSummary emphasizes only its final total amount in primary color. Inline inherits its context.",
+      "displayName": "Estimated rate",
+      "registration": {
+        "source": "src/components/coverage/EstimatedRate.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "components-estimated-rate--available"
+      },
+      "contains": [
+        "ReferenceRateTableLink"
+      ]
+    },
+    {
+      "position": 62,
+      "name": "QuickDecisionIndicator",
+      "description": "Marks coverages that support QuickDecision℠ with the configured client icon.",
+      "displayName": "Quick decision indicator",
+      "registration": {
+        "source": "src/components/coverage/QuickDecisionIndicator.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "content-quickdecision--mark-variants"
+      },
+      "contains": []
+    },
+    {
+      "position": 64,
+      "name": "CoverageOptionsPanel",
+      "description": "Shows coverage products on the homepage or in a drawer. Horizontal tabs show the selected category label and icons for the other categories.",
+      "displayName": "Coverage options panel",
+      "registration": {
+        "source": "src/components/coverage/CoverageOptionsPanel.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "coverage-commerce-coverageoptionspanel--page-variant"
+      },
+      "contains": [
+        "QuickDecisionIndicator",
+        "QuickDecisionInfoBox",
+        "Link"
+      ]
+    },
+    {
+      "position": 66,
+      "name": "EstimatorProductCard",
+      "description": "Displays a product, applicant selections, coverage amounts, and estimated cost.",
+      "displayName": "Estimator product card",
+      "registration": {
+        "source": "src/components/coverage/EstimatorProductCard.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing / Product selection",
+        "storyId": "coverage-commerce-estimatorproductcard--unselected"
+      },
+      "contains": [
+        "ControlledFieldRenderer",
+        "EstimatedRate",
+        "FeaturedBadge",
+        "FieldGrid",
+        "ProductCard"
+      ]
+    },
+    {
+      "position": 67,
+      "name": "FeaturedBadge",
+      "description": "Small \"Featured\" badge chip used on product cards to indicate featured coverage products.",
+      "displayName": "Featured badge",
+      "registration": {
+        "source": "src/components/coverage/FeaturedBadge.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "coverage-commerce-product-adornments--side-by-side"
+      },
+      "contains": []
+    },
+    {
+      "position": 69,
+      "name": "ProductCostBreakdown",
+      "description": "Itemizes reconciled quote components using shared estimate presentation and global content.",
+      "displayName": "Product cost breakdown",
+      "registration": {
+        "source": "src/components/coverage/ProductCostBreakdown.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "coverage-commerce-productcostbreakdown--monthly"
+      },
+      "contains": [
+        "EstimatedRate"
+      ]
+    },
+    {
+      "position": 70,
+      "name": "RateFrequencyControl",
+      "description": "Labeled monthly/annual control shared by quote and cart cost summaries.",
+      "displayName": "Rate frequency control",
+      "registration": {
+        "source": "src/components/coverage/RateFrequencyControl.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing / Rate frequency",
+        "storyId": "coverage-commerce-ratefrequencycontrol--interactive"
+      },
+      "contains": [
+        "RateFrequencyToggle"
+      ]
+    },
+    {
+      "position": 71,
+      "name": "RateFrequencyToggle",
+      "description": "Custom styled toggle switch for monthly/annual rate frequency display. Used in cost summary panels and quote comparison views.",
+      "displayName": "Rate frequency toggle",
+      "registration": {
+        "source": "src/components/coverage/RateFrequencyToggle.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing / Rate frequency",
+        "storyId": "coverage-commerce-ratefrequencytoggle--unchecked"
+      },
+      "contains": []
+    },
+    {
+      "position": 72,
+      "name": "TotalCostSummary",
+      "description": "Estimated cost summary with optional item breakdown and shared rate states. All costs use 1rem; item amounts use normal text color and only the final total amount uses primary color.",
+      "displayName": "Total cost summary",
+      "registration": {
+        "source": "src/components/coverage/TotalCostSummary.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "coverage-commerce-totalcostsummary--default"
+      },
+      "contains": [
+        "EstimatedRate"
+      ]
+    },
+    {
+      "position": 84,
+      "name": "CategoryCard",
+      "description": "Surface card wrapping a category header + content stack. Used on Payment, Beneficiary, and ProductCatalog pages.",
+      "displayName": "Category card",
+      "registration": {
+        "source": "src/components/layout/CategoryCard.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content and data display / Cards",
+        "storyId": "layout-categorycard--default"
+      },
+      "contains": [
+        "CategoryHeader"
+      ]
+    },
+    {
+      "position": 85,
+      "name": "CategoryHeader",
+      "description": "Semibold 1.125rem coverage category heading with an optional primary icon. Its HTML heading level follows the surrounding section.",
+      "displayName": "Category header",
+      "registration": {
+        "source": "src/components/layout/CategoryHeader.tsx",
+        "role": "shared-piece",
+        "section": "Components / Layout / Headings and dividers",
+        "storyId": "layout-categoryheader--with-icon"
+      },
+      "contains": []
+    },
+    {
+      "position": 88,
+      "name": "ProductCard",
+      "description": "Shared product container with the theme card title, optional brochure link, QD indicator, secondary description, optional bold separate-line notice and supplied flow content.",
+      "displayName": "Product card",
+      "registration": {
+        "source": "src/components/layout/ProductCard.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content and data display / Cards",
+        "storyId": "layout-productcard--unselected"
+      },
+      "contains": [
+        "Link",
+        "QuickDecisionIndicator"
+      ],
+      "parts": [
+        {
+          "name": "Product heading",
+          "kind": "native-element",
+          "sourceSymbol": "productName",
+          "description": "Semibold 1rem product heading, with optional brochure link, QD indicator and header action. Its HTML heading level follows the enclosing section."
+        },
+        {
+          "name": "Product content",
+          "kind": "slot",
+          "sourceSymbol": "children",
+          "description": "Coverage, beneficiary, payment, quote or receipt content supplied by the caller."
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "name": "ReferenceRateTableLink",
+      "description": "Candidate consumer; install in applicant pricing areas at the later cutover.",
+      "displayName": "Reference rate table link",
+      "registration": {
+        "source": "src/components/coverage/ReferenceRateTableLink.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "coverage-reference-rate-table--image"
+      },
+      "contains": [
+        "AppDrawer",
+        "Link"
+      ]
+    }
+  ]
+}

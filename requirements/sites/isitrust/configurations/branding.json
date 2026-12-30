@@ -1,0 +1,19 @@
+{
+  "brandingProfiles": [
+    {
+      "id": "site:{{site}}",
+      "key": "site:{{site}}",
+      "definition": {
+        "name": "Insurance Specialists, Inc.",
+        "acronym": "ISITRUST",
+        "logo": "/client/isitrust/logo.png",
+        "logoAlt": "ISITRUST Logo"
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:brandingProfiles/client:isitrust"
+    }
+  ]
+}

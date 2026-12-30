@@ -1,0 +1,42 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "shared.beneficiary-notes",
+      "key": "shared.beneficiary-notes",
+      "displayId": 32864510842451,
+      "providedBy": null,
+      "sourceReference": "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "site-beneficiary-notes"
+        }
+      }
+    },
+    {
+      "id": "shared.beneficiary-participation",
+      "key": "shared.beneficiary-participation",
+      "position": 11,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "label": "Beneficiary product/applicant/Association participation",
+          "description": "Optional effective-Site policy selecting collect true/false for assigned member/spouse products, optionally scoped to assigned Associations. Omitted overrides inherit the effective beneficiary-categories default. Children never collect beneficiary records. Runtime uses the resolved fixed, selected or URL Association.",
+          "scope": "Global template",
+          "group": "Beneficiary participation",
+          "defaultValue": "No override; inherit effective beneficiary-categories",
+          "usedIn": "Beneficiary page, flow routing and applicant sections",
+          "sourcePath": "requirements/global/configurations/definitions/beneficiary.json#configurationDefinitions/shared.beneficiary-participation; src/domain/beneficiaryParticipation.ts"
+        },
+        "target": {
+          "kind": "site-beneficiary-participation"
+        }
+      }
+    }
+  ]
+}

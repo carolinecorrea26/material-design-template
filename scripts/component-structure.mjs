@@ -1,4 +1,7 @@
-import { configuredComponent } from '../src/domain/componentDisplayNames.ts';
+import { createComponentLookup } from '../src/domain/requirementComponents.mjs';
+import { readGlobalInventories } from './requirement-source.mjs';
+
+export const configuredComponent = createComponentLookup(readGlobalInventories().components);
 
 export function componentStructure(row, rows, analyzer) {
   const definition = configuredComponent(row.name);

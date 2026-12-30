@@ -1,15 +1,19 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
-vi.mock('../../requirements/parked/field-details.json', async original => {
+vi.mock('../../requirements/global/fields/definitions/identity.json', async original => {
   const module = await original<{ default: { fields: Array<{ id: string; label: unknown }> } }>();
-  return { default: { ...module.default, fields: module.default.fields.map(field => field.id === 'first-name' ? { ...field, label: 'JSON given name' } : field.id === 'di-company-name' ? { ...field, label: 'JSON carrier name' } : field) } };
+  return { default: { fields: module.default.fields.map(field => field.id === 'first-name' ? { ...field, label: 'JSON given name' } : field) } };
 });
-vi.mock('../../requirements/global/option-lists.json', async original => {
+vi.mock('../../requirements/global/fields/definitions/profile/insurance.json', async original => {
+  const module = await original<{ default: { fields: Array<{ id: string; label: unknown }> } }>();
+  return { default: { fields: module.default.fields.map(field => field.id === 'di-company-name' ? { ...field, label: 'JSON carrier name' } : field) } };
+});
+vi.mock('../../requirements/global/fields/options/states-provinces.json', async original => {
   const module = await original<{ default: Record<string, Array<{ value: string; label: string }>> }>();
   return { default: { ...module.default, 'states-provinces': module.default['states-provinces'].map(option => option.value === 'NY' ? { ...option, label: 'JSON New York label' } : option) } };
 });
-vi.mock('../../requirements/global/configurations/presentation.json', async original => {
+vi.mock('../../requirements/global/configurations/settings/presentation.json', async original => {
   const module = await original<{ default: { configurations: Array<{ id: string; default: unknown }> } }>();
   return { default: { ...module.default, configurations: module.default.configurations.map(row => row.id === 'single-page-artwork' ? { ...row, default: 'clouds-cat-umbrella' } : row) } };
 });
@@ -18,8 +22,8 @@ import { freshStartSource, withFreshStartCatalog } from './freshStartCatalog';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from './prototypeLibrary';
 import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
 import { getClientPageFields } from '../config/clientFields/getClientPageFields';
-import { fieldSurfaceRows } from '../pages/admin/library/fieldSurfaceRows';
-import { configurationRows } from '../pages/admin/library/configurationRows';
+import { fieldSurfaceRows } from '../pages/admin/library/fields/fieldSurfaceRows';
+import { configurationRows } from '../pages/admin/library/configurations/configurationRows';
 import { showSinglePageArtwork } from '../config/homepagePresentation';
 import CompanyRecordExample from '../../.storybook/CompanyRecordExample';
 import { renderDisabilityCompanySummary } from '../components/profile/ProfileSections';

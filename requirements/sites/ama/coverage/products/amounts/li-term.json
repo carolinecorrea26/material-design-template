@@ -1,0 +1,86 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-term.reviewed-numeric.member.amount",
+      "key": "{{site}}.li-term.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H123",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "ama.li-term.reviewed-numeric.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.reviewed-numeric.spouse.amount",
+      "key": "{{site}}.li-term.reviewed-numeric.spouse.amount",
+      "sourceReference": "Main!I123",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "ama.li-term.reviewed-numeric.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "ama.li-term.reviewed-numeric.member.pattern",
+      "key": "ama.li-term.reviewed-numeric.member.pattern",
+      "sourceReference": "Main!H123",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "ama.li-term.reviewed-numeric.spouse.pattern",
+      "key": "ama.li-term.reviewed-numeric.spouse.pattern",
+      "sourceReference": "Main!I123",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "ama.li-term.reviewed-numeric.member.pattern.band",
+      "key": "ama.li-term.reviewed-numeric.member.pattern.band",
+      "sourceReference": "Main!H123",
+      "amountPatternKey": "ama.li-term.reviewed-numeric.member.pattern",
+      "minimum": 100000,
+      "maximum": 1000000,
+      "increment": 25000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "ama.li-term.reviewed-numeric.spouse.pattern.band",
+      "key": "ama.li-term.reviewed-numeric.spouse.pattern.band",
+      "sourceReference": "Main!I123",
+      "amountPatternKey": "ama.li-term.reviewed-numeric.spouse.pattern",
+      "minimum": 100000,
+      "maximum": 1000000,
+      "increment": 25000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

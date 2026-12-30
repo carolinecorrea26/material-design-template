@@ -1,0 +1,15 @@
+{
+  "id": "isitrust",
+  "hostingAssociationId": "isitrust",
+  "key": "isitrust",
+  "name": "ISITRUST Site",
+  "displayName": "ISITRUST Site",
+  "status": "active",
+  "environment": "demo",
+  "templateType": "multi",
+  "legacyClientId": "isitrust",
+  "deletedAt": null,
+  "sourceReference": "prototype:sites/isitrust",
+  "createdAt": "2026-09-01T12:00:00.000Z",
+  "updatedAt": "2026-09-01T12:00:00.000Z"
+}

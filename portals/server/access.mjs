@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
-import resume from '../../requirements/global/configurations/resume.json' with { type: 'json' };
+import resume from '../../requirements/global/configurations/settings/resume.json' with { type: 'json' };
 import { resumePolicy } from '../../src/domain/resumePolicy.mjs';
 import { json, RequestError } from './http.mjs';
 import { profileSummary } from './profiles.mjs';

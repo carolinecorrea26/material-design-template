@@ -8,7 +8,8 @@ import ResumeCode from './ResumeCode';
 import ResumeMethod from './ResumeMethod';
 import { applicantRecovery, rememberResumeSession, resumeSessionQuery } from '../services/applicantSaveService';
 import { installPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
-import { fieldCatalogRows } from './admin/library/fieldCatalogRows';
+import { fieldCatalogRows } from './admin/library/fields/fieldCatalogRows';
+import { requirementValidationMessage } from '../domain/requirementValidations';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const restore = vi.fn();
@@ -134,6 +135,25 @@ describe('restored resume flow', () => {
     await act(async () => root.render(<MemoryRouter key="phone" initialEntries={[sessionPath()]}><ResumeCode /></MemoryRouter>));
     expect(container.textContent).toContain('(•••)•••1234');
     expect(container.textContent).not.toContain('1111');
+  });
+  it('keeps the ASCE draft private on an incorrect code and accepts a retry in the same session', async () => {
+    vi.mocked(applicantRecovery.verify).mockRejectedValueOnce({ code: 'RESUME_CODE_INVALID', message: 'private server detail' })
+      .mockResolvedValueOnce({
+        mode: 'mock', siteKey: 'asce', applicationId: 'saved', recipient: 'member@example.invalid',
+        revision: 'test', expiresAt: Date.now() + 600000, writeCapability: 'test', requiresRevalidation: false,
+        recoveryActor: 'applicant', advisorFlow: false, resumePage: 'eligibility', values: { 'first-name': 'Avery' },
+      });
+    await act(async () => root.render(<MemoryRouter initialEntries={[sessionPath()]}><Routes>
+      <Route path="/resume-code" element={<ResumeCode />} />
+      <Route path="/eligibility" element={<p>Eligibility</p>} />
+    </Routes></MemoryRouter>));
+    await input('111111'); await submit();
+    expect(container.textContent).toContain(requirementValidationMessage('resume-code-matches'));
+    expect(container.textContent).not.toContain('private server detail');
+    expect(restore).not.toHaveBeenCalled();
+    await input('123456'); await submit();
+    expect(restore).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ values: { 'first-name': 'Avery' } }));
+    expect(container.textContent).toContain('Eligibility');
   });
   it('shows the countdown and opens the saved application as soon as verification succeeds', async () => {
     let complete!: (result: never) => void;

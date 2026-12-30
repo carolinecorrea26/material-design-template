@@ -1,0 +1,14 @@
+{
+  "bindings": [
+    {
+      "position": 150,
+      "key": "shared.cookie-banner.message",
+      "target": "shared.cookieBanner.message"
+    },
+    {
+      "position": 151,
+      "key": "shared.cookie-banner.learn-more-label",
+      "target": "shared.cookieBanner.learnMoreLabel"
+    }
+  ]
+}

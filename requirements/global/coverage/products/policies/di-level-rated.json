@@ -1,0 +1,239 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "products.presentation.di-level-rated.description",
+      "key": "products.presentation.di-level-rated.description",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "di-level-rated",
+          "description"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-level-rated",
+          "property": "description"
+        },
+        "metadata": {
+          "scope": "Global template"
+        }
+      }
+    },
+    {
+      "id": "products.presentation.di-level-rated.name",
+      "key": "products.presentation.di-level-rated.name",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "di-level-rated",
+          "name"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-level-rated",
+          "property": "name"
+        },
+        "metadata": {
+          "scope": "Global template"
+        }
+      }
+    },
+    {
+      "id": "products.presentation.di-level-rated.applicants",
+      "key": "products.presentation.di-level-rated.applicants",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "di-level-rated",
+          "applicants"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-level-rated",
+          "property": "applicants"
+        }
+      }
+    },
+    {
+      "id": "products.presentation.di-level-rated.waitingPeriodOptions",
+      "key": "products.presentation.di-level-rated.waitingPeriodOptions",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "di-level-rated",
+          "waitingPeriodOptions"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-level-rated",
+          "property": "waitingPeriodOptions"
+        }
+      }
+    },
+    {
+      "id": "template.product-benefit-policy.di-level-rated",
+      "key": "template.product-benefit-policy.di-level-rated",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "adoptedDimension": "benefits",
+          "fullPolicyAcceptance": "pending",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-benefit-policy",
+          "productKey": "di-level-rated"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-outcome.di-level-rated",
+      "key": "template.product-rate-outcome.di-level-rated",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "di-level-rated"
+        }
+      }
+    },
+    {
+      "id": "template.product-selection-policy.di-level-rated",
+      "key": "template.product-selection-policy.di-level-rated",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "di-level-rated"
+        }
+      }
+    },
+    {
+      "id": "template.product-journey-policy.di-level-rated",
+      "key": "template.product-journey-policy.di-level-rated",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "di-level-rated"
+        }
+      }
+    },
+    {
+      "id": "template.product-residency-policy.di-level-rated",
+      "key": "template.product-residency-policy.di-level-rated",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "di-level-rated"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-modifier-policy.di-level-rated",
+      "key": "template.product-rate-modifier-policy.di-level-rated",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "di-level-rated"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-input-policy.di-level-rated",
+      "key": "template.product-rate-input-policy.di-level-rated",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "di-level-rated"
+        }
+      }
+    },
+    {
+      "id": "template.product-rider-set.di-level-rated",
+      "key": "template.product-rider-set.di-level-rated",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "di-level-rated"
+        }
+      }
+    },
+    {
+      "id": "template.product-eligibility-facts.di-level-rated.member",
+      "key": "template.product-eligibility-facts.di-level-rated.member",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "Main!R118/R119; User decision October 20, 2026",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-eligibility-facts",
+          "productKey": "di-level-rated",
+          "applicantKey": "member"
+        }
+      }
+    }
+  ]
+}

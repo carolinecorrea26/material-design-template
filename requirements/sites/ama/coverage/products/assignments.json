@@ -1,0 +1,293 @@
+{
+  "siteProducts": [
+    {
+      "id": "{{site}}--li-term--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-term",
+      "enabled": true,
+      "key": "{{site}}.li-term",
+      "sourceReference": "prototype:siteProducts/ama.li-term"
+    },
+    {
+      "id": "{{site}}--li-10yr--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-10yr",
+      "enabled": true,
+      "key": "{{site}}.li-10yr",
+      "sourceReference": "prototype:siteProducts/ama.li-10yr"
+    },
+    {
+      "id": "{{site}}--li-15yr--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-15yr",
+      "enabled": true,
+      "key": "{{site}}.li-15yr",
+      "sourceReference": "prototype:siteProducts/ama.li-15yr"
+    },
+    {
+      "id": "{{site}}--li-20yr--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-20yr",
+      "enabled": true,
+      "key": "{{site}}.li-20yr",
+      "sourceReference": "prototype:siteProducts/ama.li-20yr"
+    },
+    {
+      "id": "{{site}}--li-preferred--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-preferred",
+      "enabled": true,
+      "key": "{{site}}.li-preferred",
+      "sourceReference": "prototype:siteProducts/ama.li-preferred"
+    },
+    {
+      "id": "{{site}}--li-premier-accident--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-premier-accident",
+      "enabled": true,
+      "key": "{{site}}.li-premier-accident",
+      "sourceReference": "prototype:siteProducts/ama.li-premier-accident"
+    },
+    {
+      "id": "{{site}}--di-step-rated--product",
+      "siteId": "{{siteId}}",
+      "productKey": "di-step-rated",
+      "enabled": true,
+      "key": "{{site}}.di-step-rated",
+      "sourceReference": "prototype:siteProducts/ama.di-step-rated"
+    },
+    {
+      "id": "{{site}}--di-level-rated--product",
+      "siteId": "{{siteId}}",
+      "productKey": "di-level-rated",
+      "enabled": true,
+      "key": "{{site}}.di-level-rated",
+      "sourceReference": "prototype:siteProducts/ama.di-level-rated"
+    },
+    {
+      "id": "{{site}}--oo-office-overhead--product",
+      "siteId": "{{siteId}}",
+      "productKey": "oo-office-overhead",
+      "enabled": true,
+      "key": "{{site}}.oo-office-overhead",
+      "sourceReference": "prototype:siteProducts/ama.oo-office-overhead"
+    },
+    {
+      "id": "{{site}}--sh-hospital-income--product",
+      "siteId": "{{siteId}}",
+      "productKey": "sh-hospital-income",
+      "enabled": true,
+      "key": "{{site}}.sh-hospital-income",
+      "sourceReference": "prototype:siteProducts/ama.sh-hospital-income"
+    }
+  ],
+  "siteProductApplicants": [
+    {
+      "id": "{{site}}.li-10yr.reviewed-numeric.member",
+      "key": "{{site}}.li-10yr.reviewed-numeric.member",
+      "sourceReference": "Main!H120",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.reviewed-numeric.spouse",
+      "key": "{{site}}.li-10yr.reviewed-numeric.spouse",
+      "sourceReference": "Main!I120",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-10yr.reviewed-numeric.child",
+      "key": "{{site}}.li-10yr.reviewed-numeric.child",
+      "sourceReference": "Main!J120",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-15yr.reviewed-numeric.member",
+      "key": "{{site}}.li-15yr.reviewed-numeric.member",
+      "sourceReference": "Main!H121",
+      "siteKey": "{{site}}",
+      "productKey": "li-15yr",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-15yr.reviewed-numeric.spouse",
+      "key": "{{site}}.li-15yr.reviewed-numeric.spouse",
+      "sourceReference": "Main!I121",
+      "siteKey": "{{site}}",
+      "productKey": "li-15yr",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-15yr.reviewed-numeric.child",
+      "key": "{{site}}.li-15yr.reviewed-numeric.child",
+      "sourceReference": "Main!J121",
+      "siteKey": "{{site}}",
+      "productKey": "li-15yr",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.member",
+      "key": "{{site}}.li-20yr.reviewed-numeric.member",
+      "sourceReference": "Main!H122",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.spouse",
+      "key": "{{site}}.li-20yr.reviewed-numeric.spouse",
+      "sourceReference": "Main!I122",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-numeric.child",
+      "key": "{{site}}.li-20yr.reviewed-numeric.child",
+      "sourceReference": "Main!J122",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-term.reviewed-numeric.member",
+      "key": "{{site}}.li-term.reviewed-numeric.member",
+      "sourceReference": "Main!H123",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.reviewed-numeric.spouse",
+      "key": "{{site}}.li-term.reviewed-numeric.spouse",
+      "sourceReference": "Main!I123",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-preferred.reviewed-numeric.member",
+      "key": "{{site}}.li-preferred.reviewed-numeric.member",
+      "sourceReference": "Main!H124",
+      "siteKey": "{{site}}",
+      "productKey": "li-preferred",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-preferred.reviewed-numeric.spouse",
+      "key": "{{site}}.li-preferred.reviewed-numeric.spouse",
+      "sourceReference": "Main!I124",
+      "siteKey": "{{site}}",
+      "productKey": "li-preferred",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-preferred.reviewed-numeric.child",
+      "key": "{{site}}.li-preferred.reviewed-numeric.child",
+      "sourceReference": "Main!J124",
+      "siteKey": "{{site}}",
+      "productKey": "li-preferred",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.di-step-rated.reviewed-numeric.member",
+      "key": "{{site}}.di-step-rated.reviewed-numeric.member",
+      "sourceReference": "Main!H118",
+      "siteKey": "{{site}}",
+      "productKey": "di-step-rated",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-level-rated.reviewed-numeric.member",
+      "key": "{{site}}.di-level-rated.reviewed-numeric.member",
+      "sourceReference": "Main!H119",
+      "siteKey": "{{site}}",
+      "productKey": "di-level-rated",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.reviewed-numeric.member",
+      "key": "{{site}}.oo-office-overhead.reviewed-numeric.member",
+      "sourceReference": "Main!H125",
+      "siteKey": "{{site}}",
+      "productKey": "oo-office-overhead",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.member",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.member",
+      "sourceReference": "Main!H117",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.spouse",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.spouse",
+      "sourceReference": "Main!I117",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.child",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.child",
+      "sourceReference": "Main!J117",
+      "siteKey": "{{site}}",
+      "productKey": "sh-hospital-income",
+      "applicantKey": "child",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-premier-accident.reviewed-numeric.member",
+      "key": "{{site}}.li-premier-accident.reviewed-numeric.member",
+      "sourceReference": "Main!H126",
+      "siteKey": "{{site}}",
+      "productKey": "li-premier-accident",
+      "applicantKey": "member",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-premier-accident.reviewed-numeric.spouse",
+      "key": "{{site}}.li-premier-accident.reviewed-numeric.spouse",
+      "sourceReference": "Main!I126",
+      "siteKey": "{{site}}",
+      "productKey": "li-premier-accident",
+      "applicantKey": "spouse",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-premier-accident.reviewed-numeric.child",
+      "key": "{{site}}.li-premier-accident.reviewed-numeric.child",
+      "sourceReference": "Main!J126",
+      "siteKey": "{{site}}",
+      "productKey": "li-premier-accident",
+      "applicantKey": "child",
+      "position": 2
+    }
+  ]
+}

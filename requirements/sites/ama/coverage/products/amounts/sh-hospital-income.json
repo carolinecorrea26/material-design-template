@@ -1,0 +1,125 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.member.amount",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H117",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "ama.sh-hospital-income.reviewed-numeric.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.amount",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.amount",
+      "sourceReference": "Main!I117",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "ama.sh-hospital-income.reviewed-numeric.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.child.amount",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.child.amount",
+      "sourceReference": "Main!J117",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "ama.sh-hospital-income.reviewed-numeric.child.pattern",
+      "conditionKey": null,
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "ama.sh-hospital-income.reviewed-numeric.member.pattern",
+      "key": "ama.sh-hospital-income.reviewed-numeric.member.pattern",
+      "sourceReference": "Main!H117",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "ama.sh-hospital-income.reviewed-numeric.spouse.pattern",
+      "key": "ama.sh-hospital-income.reviewed-numeric.spouse.pattern",
+      "sourceReference": "Main!I117",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "ama.sh-hospital-income.reviewed-numeric.child.pattern",
+      "key": "ama.sh-hospital-income.reviewed-numeric.child.pattern",
+      "sourceReference": "Main!J117",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "ama.sh-hospital-income.reviewed-numeric.member.pattern.band",
+      "key": "ama.sh-hospital-income.reviewed-numeric.member.pattern.band",
+      "sourceReference": "Main!H117",
+      "amountPatternKey": "ama.sh-hospital-income.reviewed-numeric.member.pattern",
+      "minimum": 100,
+      "maximum": 600,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "ama.sh-hospital-income.reviewed-numeric.spouse.pattern.band",
+      "key": "ama.sh-hospital-income.reviewed-numeric.spouse.pattern.band",
+      "sourceReference": "Main!I117",
+      "amountPatternKey": "ama.sh-hospital-income.reviewed-numeric.spouse.pattern",
+      "minimum": 100,
+      "maximum": 600,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "ama.sh-hospital-income.reviewed-numeric.child.pattern.band",
+      "key": "ama.sh-hospital-income.reviewed-numeric.child.pattern.band",
+      "sourceReference": "Main!J117",
+      "amountPatternKey": "ama.sh-hospital-income.reviewed-numeric.child.pattern",
+      "minimum": 100,
+      "maximum": 600,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

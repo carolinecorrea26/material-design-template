@@ -1,0 +1,931 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.atpe-ten-year-eligibility",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "association-age-and-spouse-amount",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026: ATPE ages 20–54; $500,000 spouse maximum; advisory spouse-to-member comparison",
+        "approvalStatus": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "li-10yr"
+        ],
+        "sourceReferences": [
+          "Main!R180",
+          "Main!S180",
+          "Main!I180"
+        ],
+        "selected": {
+          "associationKey": "association-of-texas-professional-educators",
+          "minimumAgeYears": 20,
+          "maximumAgeYears": 54,
+          "spouseMaximum": 500000,
+          "spouseToMemberComparison": "advisory",
+          "conflictingMillionDollarSpouseText": "superseded"
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-10yr.association-eligibility",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-10yr.atpe-amounts",
+            "column": "value"
+          },
+          {
+            "table": "amountBands",
+            "key": "shared.range.10000-500000-by-5000.band"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-10yr.reviewed-dependent-policy",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "reviewed-seed"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.atpe-age-name-and-underwriting",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "association-age-name-and-underwriting",
+      "status": "documented",
+      "value": {
+        "authority": "User decisions October 20, 2026: AD&D children through 19 or 26 for full-time students; Graded Benefit Life ages 18–64 and ATPE label; Group Term SI thresholds and distinct longer-flow outcomes; 10-Year and 20-Year QD with full source Life questions; 20-Year QD LI row 79 supersedes the earlier provisional FUW selection",
+        "approvalStatus": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "associationKey": "association-of-texas-professional-educators",
+        "sourceReconciliation": "approved",
+        "runtimeActivation": "reviewed-seed",
+        "selected": {
+          "eligibility": [
+            {
+              "productKey": "li-add",
+              "row": 182,
+              "rules": [
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "member",
+                  "eligible": true,
+                  "minimumAgeYears": 18,
+                  "maximumAgeYears": 64,
+                  "ageBounds": "replace"
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "spouse",
+                  "eligible": true,
+                  "minimumAgeYears": 18,
+                  "maximumAgeYears": 64,
+                  "ageBounds": "replace"
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "child",
+                  "eligible": true,
+                  "minimumAgeYears": 0,
+                  "maximumAgeYears": 19,
+                  "studentMaximumAgeYears": 26,
+                  "ageBounds": "replace"
+                }
+              ]
+            },
+            {
+              "productKey": "li-50plus",
+              "row": 185,
+              "rules": [
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "member",
+                  "eligible": true,
+                  "minimumAgeYears": 18,
+                  "maximumAgeYears": 64,
+                  "ageBounds": "replace"
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "spouse",
+                  "eligible": true,
+                  "minimumAgeYears": 18,
+                  "maximumAgeYears": 64,
+                  "ageBounds": "replace"
+                }
+              ]
+            }
+          ],
+          "underwriting": [
+            {
+              "productKey": "li-group-term",
+              "row": 179,
+              "rules": [
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "member",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 49,
+                      "maximumAmount": 250000,
+                      "pathway": "SI",
+                      "healthPage": "health-si"
+                    },
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 49,
+                      "minimumAmount": 250000,
+                      "minimumAmountExclusive": true,
+                      "pathway": "QD",
+                      "healthPage": "health-li"
+                    },
+                    {
+                      "minimumAgeYears": 50,
+                      "maximumAgeYears": 59,
+                      "maximumAmount": 150000,
+                      "pathway": "SI",
+                      "healthPage": "health-si"
+                    },
+                    {
+                      "minimumAgeYears": 50,
+                      "maximumAgeYears": 59,
+                      "minimumAmount": 150000,
+                      "minimumAmountExclusive": true,
+                      "pathway": "QD",
+                      "healthPage": "health-li"
+                    },
+                    {
+                      "minimumAgeYears": 60,
+                      "maximumAgeYears": 64,
+                      "pathway": "QD",
+                      "healthPage": "health-li"
+                    }
+                  ]
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "spouse",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 49,
+                      "maximumAmount": 250000,
+                      "pathway": "SI",
+                      "healthPage": "health-si"
+                    },
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 49,
+                      "minimumAmount": 250000,
+                      "minimumAmountExclusive": true,
+                      "pathway": "FUW",
+                      "healthPage": "health-li"
+                    },
+                    {
+                      "minimumAgeYears": 50,
+                      "maximumAgeYears": 59,
+                      "maximumAmount": 150000,
+                      "pathway": "SI",
+                      "healthPage": "health-si"
+                    },
+                    {
+                      "minimumAgeYears": 50,
+                      "maximumAgeYears": 59,
+                      "minimumAmount": 150000,
+                      "minimumAmountExclusive": true,
+                      "pathway": "FUW",
+                      "healthPage": "health-li"
+                    },
+                    {
+                      "minimumAgeYears": 60,
+                      "maximumAgeYears": 64,
+                      "pathway": "FUW",
+                      "healthPage": "health-li"
+                    }
+                  ]
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "child",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 0,
+                      "maximumAgeYears": 25,
+                      "pathway": "NA",
+                      "healthPage": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "productKey": "li-10yr",
+              "row": 180,
+              "rules": [
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "member",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 20,
+                      "maximumAgeYears": 54,
+                      "pathway": "QD",
+                      "healthPage": "health-li"
+                    }
+                  ]
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "spouse",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 20,
+                      "maximumAgeYears": 54,
+                      "pathway": "QD",
+                      "healthPage": "health-li"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "productKey": "li-20yr",
+              "row": 181,
+              "rules": [
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "member",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 20,
+                      "maximumAgeYears": 54,
+                      "pathway": "QD",
+                      "healthPage": "health-li"
+                    }
+                  ]
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "spouse",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 20,
+                      "maximumAgeYears": 54,
+                      "pathway": "QD",
+                      "healthPage": "health-li"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "productKey": "sh-critical-illness",
+              "row": 184,
+              "rules": [
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "member",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 64,
+                      "pathway": "FUW",
+                      "healthPage": "health-li"
+                    }
+                  ]
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "spouse",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 64,
+                      "pathway": "FUW",
+                      "healthPage": "health-li"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "productKey": "li-50plus",
+              "row": 185,
+              "rules": [
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "member",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 64,
+                      "pathway": "GI",
+                      "healthPage": null
+                    }
+                  ]
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "spouse",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 64,
+                      "pathway": "GI",
+                      "healthPage": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "productKey": "li-add",
+              "row": 182,
+              "rules": [
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "member",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 64,
+                      "pathway": "GI",
+                      "healthPage": null
+                    }
+                  ]
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "spouse",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 64,
+                      "pathway": "GI",
+                      "healthPage": null
+                    }
+                  ]
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "child",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 0,
+                      "maximumAgeYears": 26,
+                      "pathway": "GI",
+                      "healthPage": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "productKey": "sh-hospital-income",
+              "row": 183,
+              "rules": [
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "member",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 64,
+                      "pathway": "GI",
+                      "healthPage": null
+                    }
+                  ]
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "spouse",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 18,
+                      "maximumAgeYears": 64,
+                      "pathway": "GI",
+                      "healthPage": null
+                    }
+                  ]
+                },
+                {
+                  "associationKey": "association-of-texas-professional-educators",
+                  "applicantKey": "child",
+                  "bands": [
+                    {
+                      "minimumAgeYears": 0,
+                      "maximumAgeYears": 25,
+                      "pathway": "GI",
+                      "healthPage": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "displayName": "Graded Benefit Life",
+          "twentyYearQuickDecisionFlag": {
+            "disposition": "approved",
+            "selected": "QD",
+            "sourceReferences": [
+              "QD LI!J79",
+              "QD LI!K79",
+              "QD LI!O79",
+              "QD LI!P79"
+            ],
+            "sourceBands": {
+              "coreThrough": 500000,
+              "expandedAbove": 500000,
+              "ageRange": [
+                20,
+                54
+              ]
+            },
+            "previous": {
+              "selected": "FUW",
+              "disposition": "superseded-user-approved-provisional"
+            }
+          }
+        },
+        "sourceReferences": [
+          "Main!Q182",
+          "Main!T182",
+          "Main!D185",
+          "Main!O185",
+          "Main!P185",
+          "Main!H179",
+          "Main!I179",
+          "Main!Z180",
+          "Main!AA180",
+          "Main!Z181",
+          "QD LI!J79",
+          "QD LI!K79",
+          "QD LI!O79",
+          "QD LI!P79"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-10yr.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-20yr.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-critical-illness.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-50plus.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-add.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-hospital-income.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-add.association-eligibility",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-50plus.association-eligibility",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.atpe-portfolio",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "association-portfolio",
+      "status": "documented",
+      "value": {
+        "authority": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+        "approvalStatus": "approved",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "li-group-term",
+          "li-10yr",
+          "li-20yr",
+          "li-add",
+          "sh-hospital-income",
+          "sh-critical-illness",
+          "li-50plus"
+        ],
+        "sourceReferences": [
+          "Main!B179",
+          "Main!E179",
+          "Main!G179",
+          "Main!N179",
+          "Main!B180",
+          "Main!E180",
+          "Main!G180",
+          "Main!N180",
+          "Main!B181",
+          "Main!E181",
+          "Main!G181",
+          "Main!N181",
+          "Main!B182",
+          "Main!E182",
+          "Main!G182",
+          "Main!N182",
+          "Main!B183",
+          "Main!E183",
+          "Main!G183",
+          "Main!N183",
+          "Main!B184",
+          "Main!E184",
+          "Main!G184",
+          "Main!N184",
+          "Main!B185",
+          "Main!E185",
+          "Main!G185",
+          "Main!N185"
+        ],
+        "selected": {
+          "associationKey": "association-of-texas-professional-educators",
+          "productKeys": [
+            "li-group-term",
+            "li-10yr",
+            "li-20yr",
+            "li-add",
+            "sh-hospital-income",
+            "sh-critical-illness",
+            "li-50plus"
+          ],
+          "groupTermExclusions": [
+            "US-FL",
+            "US-MT",
+            "US-NV",
+            "US-VT"
+          ],
+          "historicalTenStateException": "superseded-by-current-ATPE-N179",
+          "otherBehaviorReview": "pending"
+        },
+        "destinations": [
+          {
+            "table": "associations",
+            "key": "association-of-texas-professional-educators"
+          },
+          {
+            "table": "siteAssociations",
+            "key": "isitrust--association-of-texas-professional-educators"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-10yr.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-20yr.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-50plus.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-add.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.di-ltd.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.di-short-term.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.oo-professional.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-critical-illness.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-hospital-income.journey-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.journey-residency",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-10yr.journey-residency",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-20yr.journey-residency",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-add.journey-residency",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-hospital-income.journey-residency",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-critical-illness.journey-residency",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-50plus.journey-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "reviewed-seed"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-sport-association-member-caps",
+      "sourceReference": "User decision October 21, 2026; Attestation Online and PDF!C86: USA Fencing/US Equestrian Federation member AD&D and Group Term Life maximum $500,000",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "association-member-amount-cap",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 21, 2026; Attestation Online and PDF!C86: USA Fencing/US Equestrian Federation member AD&D and Group Term Life maximum $500,000",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "Attestation Online and PDF!C86"
+        ],
+        "selected": [
+          {
+            "productKey": "li-add",
+            "key": "isitrust.li-add.sport-association-member-amounts",
+            "value": {
+              "version": 1,
+              "associationKeys": [
+                "usa-fencing",
+                "us-equestrian-federation"
+              ],
+              "amounts": [
+                {
+                  "applicantKey": "member",
+                  "amountPatternKey": "shared.range.50000-500000-by-50000"
+                }
+              ]
+            },
+            "minimum": 50000,
+            "increment": 50000,
+            "amountPatternKey": "shared.range.50000-500000-by-50000",
+            "band": {
+              "id": "shared.range.50000-500000-by-50000.band",
+              "key": "shared.range.50000-500000-by-50000.band",
+              "displayId": 119181122755163,
+              "providedBy": null,
+              "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+              "amountPatternKey": "shared.range.50000-500000-by-50000",
+              "minimum": 50000,
+              "maximum": 500000,
+              "increment": 50000,
+              "conditionKey": null,
+              "position": 0
+            }
+          },
+          {
+            "productKey": "li-group-term",
+            "key": "isitrust.li-group-term.sport-association-member-amounts",
+            "value": {
+              "version": 1,
+              "associationKeys": [
+                "usa-fencing",
+                "us-equestrian-federation"
+              ],
+              "amounts": [
+                {
+                  "applicantKey": "member",
+                  "amountPatternKey": "shared.range.50000-500000-by-10000"
+                }
+              ]
+            },
+            "minimum": 50000,
+            "increment": 10000,
+            "amountPatternKey": "shared.range.50000-500000-by-10000",
+            "band": {
+              "id": "shared.range.50000-500000-by-10000.band",
+              "key": "shared.range.50000-500000-by-10000.band",
+              "displayId": 1021006860079,
+              "providedBy": null,
+              "sourceReference": "User decision October 21, 2026; Attestation Online and PDF!C86: USA Fencing/US Equestrian Federation member AD&D and Group Term Life maximum $500,000",
+              "amountPatternKey": "shared.range.50000-500000-by-10000",
+              "minimum": 50000,
+              "maximum": 500000,
+              "increment": 10000,
+              "conditionKey": null,
+              "position": 0
+            }
+          }
+        ],
+        "interpretation": "USA Fencing and US Equestrian Federation member AD&D and Group Term Life each cap at $500,000, preserving the existing minimum and increment. Group Term already has this maximum in the general prototype; its explicit assignment retains the source exception independently. Spouse/child amounts, other Associations, ATPE and eligibility remain separate.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-add.sport-association-member-amounts",
+            "column": "value"
+          },
+          {
+            "table": "amountBands",
+            "key": "shared.range.50000-500000-by-50000.band"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.sport-association-member-amounts",
+            "column": "value"
+          },
+          {
+            "table": "amountBands",
+            "key": "shared.range.50000-500000-by-10000.band"
+          }
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.isitrust-group-term-tobacco-lookback",
+      "sourceReference": "Main!AD278 and Main!AD179; user decision October 21, 2026: apply source lookbacks to mock rating",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "product-association-tobacco-lookback",
+      "status": "documented",
+      "value": {
+        "authority": "Main!AD278 and Main!AD179; user decision October 21, 2026: apply source lookbacks to mock rating",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "source-adopted",
+        "runtimeActivation": "reviewed-seed",
+        "scope": [
+          "isitrust"
+        ],
+        "productKeys": [
+          "li-group-term"
+        ],
+        "sourceReferences": [
+          "Main!AD278",
+          "Main!AD179"
+        ],
+        "selected": {
+          "generalMonths": 12,
+          "atpeMonths": 24,
+          "originalAnswers": "preserved",
+          "estimates": "synthetic",
+          "atpeEstimates": "suppressed"
+        },
+        "owners": [
+          {
+            "table": "configurationDefinitions",
+            "key": "shared.li-group-term.rate-input-policy",
+            "reviewedValue": {
+              "id": "shared.li-group-term.rate-input-policy",
+              "key": "shared.li-group-term.rate-input-policy",
+              "displayId": 102709014499786,
+              "providedBy": null,
+              "sourceReference": "Main!AD278 and Main!AD179; user decision October 21, 2026: apply source lookbacks to mock rating",
+              "position": 0,
+              "definition": {
+                "path": null,
+                "metadata": {
+                  "reusable": true,
+                  "assignmentRequired": true
+                },
+                "target": {
+                  "kind": "product-rate-input-policy",
+                  "productKey": "li-group-term"
+                }
+              }
+            }
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.rate-input-policy",
+            "reviewedValue": {
+              "id": "isitrust.li-group-term.rate-input-policy",
+              "key": "isitrust.li-group-term.rate-input-policy",
+              "displayId": 217057530461714,
+              "providedBy": null,
+              "sourceReference": "docs/archive/step3-review-and-rating.md",
+              "position": 0,
+              "scope": "site",
+              "siteKey": "isitrust",
+              "clientKey": null,
+              "configurationKey": "shared.li-group-term.rate-input-policy",
+              "value": {
+                "version": 1,
+                "rateClass": {
+                  "sourceReferences": [
+                    "Main!AO278",
+                    "Main!AP278",
+                    "Main!AR278"
+                  ],
+                  "sourceText": "Smoker\nNon smoker\nMale\nFemale\nSmoker\nNon smoker\nMale\nFemale\nQD risk class structure -\nSmoker\nNon smoker\nMale\nFemale\n1. MALE / FEMALE 2. SMOKER / NON SMOKER",
+                  "classes": [
+                    "Smoker",
+                    "Non smoker"
+                  ],
+                  "selection": "tobacco",
+                  "byTobacco": {
+                    "yes": "Smoker",
+                    "no": "Non smoker"
+                  },
+                  "provisional": false,
+                  "revisit": "Full underwriting quote mapping; QD and age/amount exceptions require separate production rating reconciliation. The approved mock tobacco lookback is captured in this policy."
+                },
+                "dimensions": {
+                  "amount": "required",
+                  "applicant": "required",
+                  "age": "provisional",
+                  "jurisdiction": "provisional",
+                  "gender": "required",
+                  "tobacco": "required",
+                  "rateClass": "required"
+                },
+                "sourceReferences": [
+                  "Main!AO278",
+                  "Main!AP278",
+                  "Main!AR278",
+                  "Main!AD278",
+                  "Main!AD179"
+                ],
+                "authority": "provisional",
+                "tobaccoLookback": {
+                  "months": 12,
+                  "sourceReferences": [
+                    "Main!AD278"
+                  ],
+                  "associationOverrides": [
+                    {
+                      "associationKeys": [
+                        "association-of-texas-professional-educators"
+                      ],
+                      "months": 24,
+                      "sourceReferences": [
+                        "Main!AD179"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "interpretation": "For mock Group Term rating only, an affirmative tobacco answer becomes a nonsmoker rating input once the last-use calendar anniversary reaches 12 months, or 24 months for ATPE. The original answer/date are unchanged. Missing, invalid or future dates retain the affirmative classification. Other products/Sites keep their existing policies; health questions, underwriting, ATPE estimate suppression and unresolved production rating assumptions remain separate."
+      }
+    }
+  ]
+}

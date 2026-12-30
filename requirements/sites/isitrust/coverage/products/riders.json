@@ -1,0 +1,17 @@
+{
+  "siteRiders": [],
+  "productRiders": [
+    {
+      "id": "{{site}}.di-ltd.r4a",
+      "key": "{{site}}.di-ltd.r4a",
+      "sourceReference": "MCR v78 Main!L279, Main!O279 and Riders!A7:G7",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-ltd",
+      "riderKey": "rider.di.r4a",
+      "position": 0
+    }
+  ],
+  "riderAmountRules": []
+}

@@ -52,7 +52,7 @@ it('uses effective payment choices and annual field values instead of forcing ba
 });
 
 it('enables internal tools on every effective Site and honors an explicit off value', () => {
-  for (const site of Object.keys(freshStartSource().fields.sites)) {
+  for (const site of Object.keys(freshStartSource().siteApplication)) {
     window.history.replaceState(null, '', `/?site=${site}&dev`);
     expect(getIsDevMode()).toBe(true);
   }
@@ -60,7 +60,7 @@ it('enables internal tools on every effective Site and honors an explicit off va
   expect(getIsDevMode()).toBe(false);
 });
 it('builds applicant scenarios from each Site offering without stale products or unsupported dependents', () => {
-  for (const key of Object.keys(freshStartSource().fields.sites)) {
+  for (const key of Object.keys(freshStartSource().siteApplication)) {
     window.history.replaceState(null, '', `/?site=${key}&dev`);
     const library = resolvePrototypeLibrary(catalog.data, key, 'dev-scenarios'); installPrototypeLibrary(library);
     for (const scenario of ['member', 'member-spouse', 'member-child', 'household'] as const) {

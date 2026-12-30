@@ -1,0 +1,29 @@
+{
+  "placements": [
+    {
+      "position": 50,
+      "id": "email-messages-footer",
+      "location": "All emails › Automated-message footer",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "For applicant and advisor notification templates",
+      "keys": [
+        "email.footer.no-reply"
+      ],
+      "channel": "Email"
+    },
+    {
+      "position": 51,
+      "id": "session-warning",
+      "location": "Application inactivity warning",
+      "renderer": "src/components/feedback/SessionExpiryAlert.tsx",
+      "when": "When the shared application inactivity warning is open",
+      "keys": [
+        "interface.session-title",
+        "interface.session-description",
+        "interface.session-keep-active",
+        "interface.session-time-remaining"
+      ],
+      "channel": "Site"
+    }
+  ]
+}

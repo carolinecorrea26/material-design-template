@@ -1,0 +1,79 @@
+{
+  "bindings": [
+    {
+      "position": 390,
+      "key": "resume.error.technical",
+      "target": "resume.error.technical"
+    },
+    {
+      "position": 391,
+      "key": "resume.error.invalid-code",
+      "target": "resume.error.invalidCode"
+    },
+    {
+      "position": 392,
+      "key": "resume.feedback.link",
+      "target": "resume.feedback.link"
+    },
+    {
+      "position": 393,
+      "key": "resume.feedback.code",
+      "target": "resume.feedback.code"
+    },
+    {
+      "position": 394,
+      "key": "resume.feedback.expires-in",
+      "target": "resume.feedback.expiresIn"
+    },
+    {
+      "position": 395,
+      "key": "resume.feedback.expired",
+      "target": "resume.feedback.expired"
+    },
+    {
+      "position": 396,
+      "key": "resume.feedback.resend-link",
+      "target": "resume.feedback.resendLink"
+    },
+    {
+      "position": 397,
+      "key": "resume.feedback.resend-code",
+      "target": "resume.feedback.resendCode"
+    },
+    {
+      "position": 400,
+      "key": "resume.error.link-limit",
+      "target": "resume.error.linkLimit"
+    },
+    {
+      "position": 401,
+      "key": "resume.error.code-limit",
+      "target": "resume.error.codeLimit"
+    },
+    {
+      "position": 402,
+      "key": "resume.error.attempts-locked",
+      "target": "resume.error.attemptsLocked"
+    },
+    {
+      "position": 403,
+      "key": "resume.error.code-replaced",
+      "target": "resume.error.codeReplaced"
+    },
+    {
+      "position": 404,
+      "key": "resume.mfa.warning-title",
+      "target": "resume.mfa.warningTitle"
+    },
+    {
+      "position": 405,
+      "key": "resume.mfa.warning-message",
+      "target": "resume.mfa.warningMessage"
+    },
+    {
+      "position": 406,
+      "key": "resume.mfa.remaining",
+      "target": "resume.mfa.remaining"
+    }
+  ]
+}

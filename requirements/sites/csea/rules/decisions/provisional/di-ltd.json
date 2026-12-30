@@ -1,0 +1,751 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.csea.di-ltd.reviewed-benefit-policy",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "occupation-benefits",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "applicants": [
+            {
+              "applicantKey": "member",
+              "applicantClass": "clerical",
+              "minimum": 1000,
+              "maximum": 2000,
+              "increment": 100,
+              "amountChoices": [
+                1000,
+                1200,
+                1300,
+                1400,
+                1600,
+                1700,
+                1800,
+                1900,
+                2000
+              ],
+              "income": {
+                "fraction": 0.6,
+                "subtractExisting": false
+              },
+              "waitingPeriods": [
+                {
+                  "key": "0-day-accident-7-day-sickness",
+                  "accidentDays": 0,
+                  "sicknessDays": 7
+                }
+              ],
+              "benefitPeriods": [
+                "12-months"
+              ]
+            },
+            {
+              "applicantKey": "member",
+              "applicantClass": "non-clerical",
+              "minimum": 1100,
+              "maximum": 3400,
+              "increment": 100,
+              "income": {
+                "fraction": 0.6,
+                "subtractExisting": false
+              },
+              "waitingPeriods": [
+                {
+                  "key": "180-days",
+                  "accidentDays": 180,
+                  "sicknessDays": 180
+                }
+              ],
+              "benefitPeriods": [
+                "2-years",
+                "5-years"
+              ]
+            }
+          ],
+          "exclusiveProducts": [],
+          "provisional": true,
+          "revisit": [
+            "Office-work yes maps to clerical, no to non-clerical (Main R246). Clerical uses the supplied October 5 table schedule and 0-day Accident/7-day Sickness, 12-month period. Non-clerical retains the Disability D45 working schedule pending its table; reconcile program identity before publication.",
+            "Income cap 60% remains provisional; no existing-disability subtraction or invented collection question is applied. Occupation-specific differences await authoritative benefit table.",
+            "User supplied clerical DI and AD&D reference assets October 5, 2026; rates remain reference-only. Reconcile the provisional benefit schedule against the supplied 12-month plan before production pricing.",
+            "Spouse Accident Disability and child Outpatient Emergency Room Benefit are attached elections; document identifiers remain subject to reconciliation."
+          ]
+        },
+        "sourceReferences": [
+          "Main!R246",
+          "Disability!D45",
+          "Disability!F45",
+          "Disability!G45"
+        ],
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.reviewed-benefit-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.di-ltd.reviewed-residency",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "residency",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-NY",
+            "US-NJ",
+            "US-VT",
+            "US-PA",
+            "US-CT"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "MainM246 explicitly allows NY/NJ/VT/PA/CT; MainN246 repeats these states under exclusions. Prefer the explicit allowlist provisionally and reconcile the standard/GI row label."
+          ]
+        },
+        "sourceReferences": [
+          "Main!M246",
+          "Main!N246"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.reviewed-residency",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending"
+      }
+    },
+    {
+      "key": "provisional-decision.csea.di-ltd.provisional-reference-table",
+      "sourceReference": "docs/archive/step3-major-outstanding-items.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "reference-table",
+      "status": "documented",
+      "value": {
+        "authority": "User supplied reference table, October 5, 2026",
+        "selected": {
+          "version": 1,
+          "kind": "html-table",
+          "title": "CSEA Disability Income — Office / Clerical rates",
+          "columns": [
+            "Annual salary",
+            "Monthly benefit",
+            "Age <30",
+            "Age 30–39",
+            "Age 40–49",
+            "Age 50–59",
+            "Age 60–64**"
+          ],
+          "rows": [
+            [
+              "$22,000–$25,999",
+              "$1,000",
+              "$15.49",
+              "$19.34",
+              "$24.56",
+              "$34.23",
+              "$39.41"
+            ],
+            [
+              "$26,000–$27,499",
+              "$1,200",
+              "$18.53",
+              "$23.15",
+              "$29.42",
+              "$40.99",
+              "$47.21"
+            ],
+            [
+              "$27,500–$29,999",
+              "$1,300",
+              "$20.06",
+              "$25.06",
+              "$31.85",
+              "$44.38",
+              "$51.11"
+            ],
+            [
+              "$30,000–$32,499",
+              "$1,400",
+              "$21.58",
+              "$26.96",
+              "$34.28",
+              "$47.76",
+              "$55.01"
+            ],
+            [
+              "$35,000–$37,499",
+              "$1,600",
+              "$24.63",
+              "$30.78",
+              "$39.14",
+              "$54.53",
+              "$62.81"
+            ],
+            [
+              "$35,000–$37,499",
+              "$1,700",
+              "$26.15",
+              "$32.68",
+              "$41.57",
+              "$57.91",
+              "$66.71"
+            ],
+            [
+              "$37,500–$39,999",
+              "$1,800",
+              "$27.68",
+              "$34.59",
+              "$44.00",
+              "$61.30",
+              "$70.61"
+            ],
+            [
+              "$40,000–$42,499",
+              "$1,900",
+              "$29.20",
+              "$36.50",
+              "$46.43",
+              "$64.68",
+              "$74.51"
+            ],
+            [
+              "$42,500–$44,999",
+              "$2,000",
+              "$30.73",
+              "$38.41",
+              "$48.86",
+              "$68.07",
+              "$78.42"
+            ]
+          ],
+          "notes": [
+            "Rates current as of April 2025. All rates include $5,000 Basic AD&D Coverage.",
+            "Office or clerical work: 0-day Accident / 7-day Sickness waiting period; benefits payable up to 12 months. Pregnancy has a 7-day waiting period.",
+            "Rates are based on attained age on the first day of an insurance period and increase at a new age bracket. Notify Pearl Insurance of a job classification change immediately, within 90 days.",
+            "The supplied table repeats the $35,000–$37,499 salary band for $1,600 and $1,700 benefits; retained as supplied pending clarification. The source does not explain the ** marker or the collection frequency of the DI rate columns. No premium is calculated from this reference table.",
+            "Rates and benefits may change for an entire class. Refer to the policy brochure for eligibility, benefits, exclusions, limitations and termination provisions. Underwritten by New York Life, Policy Form GMR."
+          ],
+          "sources": [
+            {
+              "kind": "pdf",
+              "url": "/client/csea/rates/DI-Clerical.pdf",
+              "label": "Supplied DI PDF"
+            },
+            {
+              "kind": "image",
+              "url": "/client/csea/rates/DI-Clerical.png",
+              "label": "Supplied DI image"
+            }
+          ]
+        },
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "rateAsset": "User supplied PDF and image, October 5, 2026",
+        "runtimeActivation": "pending",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.provisional-reference-table",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.di-ltd.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [
+            {
+              "key": "csea.spouse-accident",
+              "applicants": [
+                "member"
+              ],
+              "included": false,
+              "minimumBase": 0,
+              "maximumAge": null,
+              "requires": [],
+              "incompatible": [],
+              "amount": {
+                "kind": "choices",
+                "values": [
+                  500,
+                  1000
+                ],
+                "default": 500
+              },
+              "excludedJurisdictions": []
+            },
+            {
+              "key": "csea.child-outpatient",
+              "applicants": [
+                "member"
+              ],
+              "included": false,
+              "minimumBase": 0,
+              "maximumAge": null,
+              "requires": [],
+              "incompatible": [],
+              "amount": {
+                "kind": "none"
+              },
+              "excludedJurisdictions": []
+            }
+          ],
+          "childSchedule": null,
+          "skipPaymentForExisting": true,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E246",
+          "Main!G246",
+          "Main!L246",
+          "Main!M246",
+          "Main!N246",
+          "Main!R246",
+          "Main!S246",
+          "Main!T246",
+          "Main!AE246",
+          "Main!AF246",
+          "Main!AG246",
+          "Main!AH246",
+          "Main!AI246"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.di-ltd.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {
+            "member": "NA"
+          },
+          "version": 1,
+          "applicants": [
+            "member"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "FUW",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "none",
+            "defaultMethod": null,
+            "defaultFrequency": null,
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": []
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [
+            {
+              "key": "spouse-accident-disability",
+              "applicantKey": "spouse",
+              "defaultSelected": true,
+              "amountChoices": [
+                500,
+                1000
+              ],
+              "fixedAmount": null,
+              "maximumAgeYears": null,
+              "attestation": "I elect accident disability coverage for my spouse.",
+              "signatureRequired": false,
+              "visitsPerYear": null
+            },
+            {
+              "key": "child-outpatient-accident",
+              "applicantKey": "child",
+              "defaultSelected": true,
+              "amountChoices": [],
+              "fixedAmount": 50,
+              "maximumAgeYears": 18,
+              "attestation": "My child(ren) is/are under age 19 as of the date of this application.",
+              "signatureRequired": false,
+              "visitsPerYear": 2
+            }
+          ],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "csea.di-ltd.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "csea.di-ltd.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "applicantClass": "clerical",
+                "waitingPeriod": "0-day-accident-7-day-sickness",
+                "benefitPeriod": "12-months"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "applicantClass": "non-clerical",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new",
+                "applicantClass": "non-clerical",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "applicantClass": "clerical",
+                "waitingPeriod": "0-day-accident-7-day-sickness",
+                "benefitPeriod": "12-months"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "applicantClass": "non-clerical",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "2-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase",
+                "applicantClass": "non-clerical",
+                "waitingPeriod": "180-days",
+                "benefitPeriod": "5-years"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-11628-0",
+                  "rating": "G-11628-0",
+                  "issue": "G-11628-0",
+                  "xml": "G-11628-0",
+                  "pdf": "G-11628-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "601",
+                  "rating": "601",
+                  "issue": "601",
+                  "xml": "601",
+                  "pdf": "601",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {
+                "csea.spouse-accident": "mock:csea.spouse-accident",
+                "csea.child-outpatient": "mock:csea.child-outpatient"
+              }
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E246",
+          "Main!G246",
+          "Main!L246",
+          "Main!M246",
+          "Main!N246",
+          "Main!R246",
+          "Main!S246",
+          "Main!T246",
+          "Main!AE246",
+          "Main!AF246",
+          "Main!AG246",
+          "Main!AH246",
+          "Main!AI246"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.csea.di-ltd.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "prototype:rate-class-assumption"
+            ],
+            "sourceText": "",
+            "classes": [
+              "Prototype default"
+            ],
+            "selection": "single",
+            "provisional": true,
+            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "provisional",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "ignored",
+            "waitingPeriod": "provisional",
+            "benefitPeriod": "provisional",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "prototype:rating-input-assumption"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "prototype:rating-input-assumption"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

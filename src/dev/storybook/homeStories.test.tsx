@@ -1,5 +1,7 @@
 import { act, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { ThemeProvider } from '@mui/material';
+import { createAppTheme } from '../../app/theme';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import { ApplicationSessionContext } from '../../app/ApplicationSessionContext';
@@ -22,16 +24,17 @@ it.each([['Default', Default, false], ['Entry notice', EntryNotice, true], ['Lan
   const container = document.createElement('div'), root = createRoot(container); document.body.append(container);
   const render = story.render as unknown as (args: object, context: object) => ReactNode;
   try {
-    await act(async () => root.render(<MemoryRouter><ApplicationSessionContext.Provider value={{ reviewSubmitted: false, advisorApplicantFlow: false, markReviewSubmitted: () => {}, setAdvisorApplicantFlow: () => {}, resetApplicationSession: () => {} }}>{render({}, { id: name, loaded: { catalog } })}</ApplicationSessionContext.Provider></MemoryRouter>));
+    await act(async () => root.render(<ThemeProvider theme={createAppTheme()}><MemoryRouter><ApplicationSessionContext.Provider value={{ reviewSubmitted: false, advisorApplicantFlow: false, markReviewSubmitted: () => {}, setAdvisorApplicantFlow: () => {}, resetApplicationSession: () => {} }}>{render({}, { id: name, loaded: { catalog } })}</ApplicationSessionContext.Provider></MemoryRouter></ThemeProvider>));
     const tagline = [...container.querySelectorAll('.MuiChip-label')].find(label => label.textContent === 'Simple • Secure • Member-only rates');
     expect(tagline).toBeDefined();
-    expect(getComputedStyle(tagline!.parentElement!).fontSize).toBe('12px');
+    expect(tagline!.closest('.MuiChip-outlined')?.querySelector('[data-testid="VerifiedUserOutlinedIcon"]')).toBeTruthy();
+    expect(getComputedStyle(tagline!.parentElement!).fontSize).toBe('14px');
     expect(getComputedStyle(tagline!.parentElement!).fontWeight).toBe('400');
     expect(container.querySelector('input[name="home-birth-date"]')).not.toBeNull();
     if (name === 'Landing notice overlay') {
       const play = LandingNotice.play as unknown as (context: { canvasElement: HTMLElement }) => Promise<void>;
       await act(async () => play({ canvasElement: container }));
-    } else await act(async () => [...container.querySelectorAll('button')].find(button => button.textContent === 'Start application here')!.click());
+    } else await act(async () => [...container.querySelectorAll('button')].find(button => button.textContent === 'Start my application')!.click());
     if (hasNotice) {
       expect(document.querySelector('[role="dialog"]')?.textContent).toContain('Example entry information');
       await act(async () => [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(button => button.textContent === 'Continue')!.click());
@@ -58,6 +61,7 @@ it('uses compiled quote eligibility in the standalone Hero without imposing a se
     };
     await enter('zip-postal-code', '10001');
     await enter('birth-date', '01/01/1930');
+    await act(async () => container.querySelector<HTMLInputElement>('input[name="home-gender"][value="female"]')!.click());
     expect(container.querySelector<HTMLInputElement>('input[name="home-state-province"]')?.value).toBe('New York');
     await act(async () => [...container.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Get my quote')!.click());
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 650)); });

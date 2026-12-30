@@ -9,7 +9,7 @@ import { bundlePath, compiledCatalog } from './catalog-parts.mjs';
 import { editDraftPageCopy, editDraftRates, isLibraryDraft } from '../src/domain/libraryDraft';
 import { createSiteBuild } from '../src/domain/siteBuild';
 import { withFreshStartCatalog } from '../src/domain/freshStartCatalog';
-import { coverageProductRows } from '../src/pages/admin/library/coverageProductRows';
+import { coverageProductRows } from '../src/pages/admin/library/coverage/coverageProductRows';
 import { resolvePrototypeLibrary } from '../src/domain/prototypeLibrary';
 import { applicablePrototypePages } from '../src/domain/buildReviewPages';
 import { effectiveSiteSnapshotTables, normalizedSnapshotTables } from '../src/persistence/catalogTables';

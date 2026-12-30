@@ -1,0 +1,91 @@
+{
+  "exclusions": [
+    {
+      "reason": "Retained wording for the former timed transitions. Applicant pages now wait for the save or load itself.",
+      "keys": [
+        "membership.loading",
+        "eligibility.loading",
+        "coverage.loading",
+        "beneficiary.loading",
+        "navigation.transition-defaults",
+        "navigation.back-message",
+        "navigation.transition-messages.membership",
+        "navigation.transition-messages.contact",
+        "navigation.transition-messages.profile",
+        "navigation.transition-messages.review",
+        "navigation.transition-messages.health-si",
+        "navigation.transition-messages.health-qd",
+        "navigation.transition-messages.health-di-supp",
+        "navigation.transition-messages.health-cir",
+        "navigation.transition-messages.payment",
+        "navigation.transition-messages.docusign",
+        "navigation.transition-messages.receipt"
+      ]
+    },
+    {
+      "reason": "Form inventory descriptions and contextual names describe implementations in the Forms Library; they are not site wording.",
+      "keys": [
+        "forms.membership.description",
+        "forms.eligibility.description",
+        "forms.coverage.description",
+        "forms.beneficiary.description",
+        "forms.contact.description",
+        "forms.profile.description",
+        "forms.review.description",
+        "forms.payment.description",
+        "forms.dividend-notices.description",
+        "forms.resume-email-request.description",
+        "forms.resume-delivery-method.description",
+        "forms.advisor-login.description",
+        "forms.docusign.description",
+        "forms.health-qd.description",
+        "forms.payment-credit-card.description",
+        "forms.member-authentication.description",
+        "forms.dividend-notices.name",
+        "forms.payment-credit-card.name",
+        "forms.member-authentication.name",
+        "forms.health-qd.name",
+        "forms.health-questionnaires.name",
+        "forms.health-questionnaires.description",
+        "forms.member-verification.description",
+        "forms.resume-code.description"
+      ]
+    },
+    {
+      "reason": "Administration, design documentation and simulator page names are not applicant or advisor site content.",
+      "keys": [
+        "page.mock-email-preview.title",
+        "page.mock-email-preview.nav-title",
+        "page.site-details.title",
+        "page.site-details.nav-title",
+        "page.design-system.title",
+        "page.design-system.nav-title",
+        "page.portal-admin.title",
+        "page.portal-admin.nav-title",
+        "page.cms.title",
+        "page.cms.nav-title",
+        "page.portal-template-project.title",
+        "page.portal-template-project.nav-title",
+        "page.portal-requirements-project.title",
+        "page.portal-requirements-project.nav-title"
+      ]
+    },
+    {
+      "reason": "Inspection labels identify form surfaces and dialogs in the Library; the site uses its actual field or dialog heading.",
+      "keys": [
+        "beneficiary.dialog.library-label",
+        "coverage.controls.label",
+        "eligibility.children.library",
+        "eligibility.verification.methods-label",
+        "eligibility.verification.questions-label",
+        "eligibility.verification.library-label",
+        "health.condition-details-modal",
+        "payment.controls-label",
+        "profile.disability.member-modal",
+        "profile.disability.spouse-modal",
+        "review.acknowledgements-label",
+        "review.policy-fields-label"
+      ]
+    }
+  ]
+}

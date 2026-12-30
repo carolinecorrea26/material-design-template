@@ -1,0 +1,40 @@
+{
+  "ruleAssignments": [
+    {
+      "id": "rule-membership-ama-spouse-displays-physician-information.site:{{site}}",
+      "key": "rule-membership-ama-spouse-displays-physician-information.site:{{site}}",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "ruleKey": "rule-membership-ama-spouse-displays-physician-information",
+      "position": 89,
+      "displayId": 247049058742648,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-membership-ama-spouse-displays-physician-information.site:ama",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "rule-coverage-ama-active-work.{{site}}",
+      "key": "rule-coverage-ama-active-work.{{site}}",
+      "displayId": 158459462650080,
+      "providedBy": null,
+      "sourceReference": "Main!R118/R119; User decision October 20, 2026",
+      "ruleKey": "rule-coverage-ama-active-work",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null
+    },
+    {
+      "id": "rule-membership-ama-category-eligibility.{{site}}",
+      "key": "rule-membership-ama-category-eligibility.{{site}}",
+      "displayId": 85794659745396,
+      "providedBy": null,
+      "sourceReference": "Attestation Online and PDF!C3; User decision October 20, 2026",
+      "ruleKey": "rule-membership-ama-category-eligibility",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "position": 0,
+      "hostingAssociationKey": null
+    }
+  ]
+}

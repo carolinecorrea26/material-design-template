@@ -1,0 +1,57 @@
+{
+  "placements": [
+    {
+      "position": 27,
+      "id": "send-shared",
+      "location": "Send application dialog › recipient and actions",
+      "component": "SendApplicationDialog",
+      "when": "When the send application or request edit dialog is open",
+      "keys": [
+        "dialogs.send-application.default-title",
+        "dialogs.send-application.default-intro",
+        "dialogs.send-application.send",
+        "dialogs.send-application.name",
+        "dialogs.send-application.email",
+        "dialogs.send-application.cancel",
+        "dialogs.send-application.missing-value"
+      ],
+      "pages": [
+        "profile",
+        "review"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 28,
+      "id": "lists",
+      "location": "Repeated records › add, edit and remove dialogs",
+      "component": "DynamicList",
+      "when": "When managing children, beneficiaries, insurance carriers or health detail records",
+      "keys": [
+        "list.add",
+        "list.edit",
+        "list.remove-title",
+        "list.updated",
+        "list.added",
+        "list.removed",
+        "list.save",
+        "list.edit-action",
+        "list.remove-named",
+        "list.remove-unnamed",
+        "list.remove-label",
+        "list.cancel",
+        "list.remove-action"
+      ],
+      "pages": [
+        "eligibility",
+        "beneficiary",
+        "profile",
+        "health-si",
+        "health-tele",
+        "health-di-supp",
+        "health-cir"
+      ],
+      "channel": "Site"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import type { ClientConfig } from "./configuration";
-import people from '../../requirements/global/configurations/people.json';
+import people from '../../requirements/global/configurations/settings/people.json';
 
 export const standardTpaLookupFields = people.configurations.find(configuration => configuration.id === 'tpa-lookup-fields')!.default as string[];
 export type TpaResolution = { existingMember: boolean; activeCoverage: boolean };

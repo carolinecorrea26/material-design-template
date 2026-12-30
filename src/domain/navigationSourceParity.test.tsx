@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';
 
 // Change the authored module once; every consumer must pick it up despite old deployment values.
-vi.mock('../../requirements/global/content/application.json', async original => {
+vi.mock('../../requirements/global/content/wording/application.json', async original => {
   const module = await original<{ default: Record<string, unknown> }>();
   return { default: { ...module.default,
     'navigation.progress-step-labels.getting-started': 'Source-owned progress heading',
@@ -11,11 +11,11 @@ vi.mock('../../requirements/global/content/application.json', async original => 
     'footer.terms-of-use-content.title': 'Source-owned legal document',
   } };
 });
-vi.mock('../../requirements/global/content/coverage.json', async original => {
+vi.mock('../../requirements/global/content/wording/coverage.json', async original => {
   const module = await original<{ default: Record<string, unknown> }>();
   return { default: { ...module.default, 'coverage.error.correct': 'Source-owned coverage correction', 'coverage.summary.starting-at': 'Source amount from {{minimum}}' } };
 });
-vi.mock('../../requirements/global/content/emails.json', async original => {
+vi.mock('../../requirements/global/content/wording/emails.json', async original => {
   const module = await original<{ default: Record<string, unknown> }>();
   return { default: { ...module.default, 'email.autosave.intro': 'Source-owned saved message for {{associationName}}.' } };
 });
@@ -23,7 +23,7 @@ vi.mock('../../requirements/global/content/emails.json', async original => {
 import { freshStartSource } from './freshStartCatalog';
 import { resolvePrototypeLibrary, installPrototypeLibrary } from './prototypeLibrary';
 import { buildGlobalTemplate } from '../dev/storybook/globalTemplate';
-import { contentRows } from '../pages/admin/library/contentRows';
+import { contentRows } from '../pages/admin/library/content/contentRows';
 import { navigationDefaults } from '../content/defaults/navigation';
 import { coverageDefaults } from '../content/defaults/coverage';
 import { footerDefaults } from '../content/defaults/footer';

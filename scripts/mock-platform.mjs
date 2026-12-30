@@ -37,7 +37,7 @@ const passwordHash = (password, salt) => pbkdf2Sync(password, salt, 210000, 32, 
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
 const passwordLifetime = 30 * 24 * 60 * 60 * 1000;
 /** Mock pricing shared with the app; PRASE is not connected. */
-const pricing = pricingFormulas(JSON.parse(readFileSync(new URL('../requirements/global/formulas/pricing.json', import.meta.url), 'utf8')));
+const pricing = pricingFormulas(JSON.parse(readFileSync(new URL('../requirements/global/coverage/formulas/pricing.json', import.meta.url), 'utf8')));
 const frequencies = pricing.frequency.factors;
 
 /** Local simulation only. It never calls PRASE, a payment processor or email. */
@@ -178,7 +178,9 @@ export function createMockPlatform({ database, prototypeTables = Object.keys(dat
       if (req.method !== 'POST' || req.headers['x-portal-mock'] !== '1') fail(405, 'Use the mock JSON API');
       const body = await requestBody(req);
       if (path === '/membership/ama-lookup') {
-        if (!['ama', 'ama-gi'].includes(body.siteKey) || !availableSite(body.siteKey)) fail(400, 'AMA mock lookup requires the AMA Site');
+        const lookup = availableSite(body.siteKey) && prototypePayload(body.siteKey)?.data.configurationValues?.find(row =>
+          row.scope === 'site' && row.siteKey === body.siteKey && row.configurationKey === 'applicantExperience.membershipLookup');
+        if (lookup?.value?.provider !== 'ama-mock') fail(400, 'AMA mock lookup requires a configured provider');
         const firstName = typeof body.firstName === 'string' ? body.firstName.trim() : '', lastName = typeof body.lastName === 'string' ? body.lastName.trim() : '';
         const birthDate = typeof body.birthDate === 'string' ? body.birthDate : '', date = new Date(`${birthDate}T00:00:00Z`);
         if (!firstName || !lastName || firstName.length > 100 || lastName.length > 100 || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== birthDate || date.getTime() > clock()) fail(400, 'Enter a valid name and date of birth');

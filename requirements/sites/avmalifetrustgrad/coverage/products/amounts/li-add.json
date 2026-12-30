@@ -1,0 +1,86 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-add.member.benefit",
+      "key": "{{site}}.li-add.member.benefit",
+      "sourceReference": "Main!H208",
+      "productKey": "li-add",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.member.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 9
+    },
+    {
+      "id": "{{site}}.li-add.spouse.benefit",
+      "key": "{{site}}.li-add.spouse.benefit",
+      "sourceReference": "Main!I208",
+      "productKey": "li-add",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.spouse.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 10
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-add.member.benefit",
+      "key": "{{site}}.li-add.member.benefit",
+      "sourceReference": "Main!H208",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": 100000,
+      "maximum": 200000,
+      "increment": 10000,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-add.spouse.benefit",
+      "key": "{{site}}.li-add.spouse.benefit",
+      "sourceReference": "Main!I208",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": 50000,
+      "maximum": 100000,
+      "increment": 10000,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-add.member.benefit.band",
+      "key": "{{site}}.li-add.member.benefit.band",
+      "sourceReference": "Main!H208",
+      "amountPatternKey": "{{site}}.li-add.member.benefit",
+      "minimum": 100000,
+      "maximum": 200000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.spouse.benefit.band",
+      "key": "{{site}}.li-add.spouse.benefit.band",
+      "sourceReference": "Main!I208",
+      "amountPatternKey": "{{site}}.li-add.spouse.benefit",
+      "minimum": 50000,
+      "maximum": 100000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

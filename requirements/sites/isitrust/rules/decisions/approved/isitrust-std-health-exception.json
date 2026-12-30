@@ -1,0 +1,71 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.isitrust-std-health-exception",
+      "sourceReference": "User decision October 20, 2026: retain current ISITRUST STD health flow as an accepted provisional exception",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "accepted-provisional-std-health-exception",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved-provisional-exception",
+        "authority": "User decision October 20, 2026",
+        "sourceReconciliation": "accepted-provisional-exception",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "Main!U281",
+          "Main!Z281",
+          "Main!AA281",
+          "Health Questions!A14:C16"
+        ],
+        "selected": {
+          "defaultUnderwritingPathway": "GI",
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": null,
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "isitrust.di-short-term.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": null,
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "isitrust.di-short-term.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ]
+        },
+        "interpretation": "Retain the current guaranteed-issue processing and no-health-question flow. Source U281 and AA281 require underwriting and EZ-3 for all ages/amounts; this explicit user-approved provisional exception takes precedence until revisited. ATPE does not offer STD.",
+        "revisitTrigger": "User approves source EZ-3 adoption or supplies corrected STD underwriting/questionnaire information",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.di-short-term.journey-policy",
+            "column": "value.defaultUnderwritingPathway"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.di-short-term.journey-policy",
+            "column": "value.questions"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "analyticsTags": [
+    {
+      "position": 709,
+      "id": "portal.v1/payment/field/payment-frequency%3Ali-group-term",
+      "pageId": "payment",
+      "elementKey": "payment-frequency:li-group-term",
+      "label": "Payment Frequency",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "avma",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Payment Frequency; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Selected product with nonzero amount; payment information enabled; Selected product with nonzero amount; payment information enabled",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 730,
+      "id": "portal.v1/payment/field/payment-method%3Ali-group-term",
+      "pageId": "payment",
+      "elementKey": "payment-method:li-group-term",
+      "label": "Payment Method",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "avma",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Payment Method; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Selected product with nonzero amount; payment information enabled; Selected product with nonzero amount; payment information enabled",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

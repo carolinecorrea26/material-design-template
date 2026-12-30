@@ -1,0 +1,139 @@
+{
+  "fields": [
+    {
+      "id": "beneficiary-information-opt-in",
+      "name": "Beneficiary information opt in",
+      "type": "radio",
+      "label": "Do you want to add beneficiary information?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "people": [
+        "self",
+        "beneficiary"
+      ]
+    },
+    {
+      "id": "beneficiary-designation",
+      "name": "Beneficiary designation",
+      "type": "tabs",
+      "people": [
+        "beneficiary"
+      ],
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "contingent",
+          "label": "Contingent"
+        }
+      ]
+    },
+    {
+      "id": "beneficiary-type",
+      "name": "Beneficiary Type",
+      "type": "radio",
+      "label": "Beneficiary Type",
+      "options": [
+        {
+          "value": "individual",
+          "label": "Individual"
+        },
+        {
+          "value": "trust",
+          "label": "Trust"
+        }
+      ],
+      "people": [
+        "beneficiary"
+      ]
+    },
+    {
+      "id": "beneficiary-relationship",
+      "name": "Beneficiary relationship",
+      "type": "dropdown",
+      "label": "Relationship",
+      "required": true,
+      "options": [
+        {
+          "value": "Spouse",
+          "label": "Spouse"
+        },
+        {
+          "value": "Child",
+          "label": "Child"
+        },
+        {
+          "value": "Parent",
+          "label": "Parent"
+        },
+        {
+          "value": "Sibling",
+          "label": "Sibling"
+        },
+        {
+          "value": "Other Relative",
+          "label": "Other Relative"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
+      ],
+      "people": [
+        "beneficiary"
+      ]
+    },
+    {
+      "id": "beneficiary-share",
+      "name": "Beneficiary share",
+      "type": "text",
+      "label": "% Share",
+      "inputMode": "numeric",
+      "required": true,
+      "format": "percent",
+      "people": [
+        "beneficiary"
+      ]
+    },
+    {
+      "id": "beneficiary-trust-name",
+      "name": "Beneficiary trust Name",
+      "type": "text",
+      "label": "Name of Trust",
+      "required": true,
+      "people": [
+        "beneficiary"
+      ]
+    },
+    {
+      "id": "beneficiary-trust-date",
+      "name": "Beneficiary trust Date",
+      "type": "date",
+      "label": "Date of Trust",
+      "required": true,
+      "people": [
+        "beneficiary"
+      ]
+    },
+    {
+      "id": "beneficiary-apply-target",
+      "name": "Beneficiary copy target coverage",
+      "type": "checkbox",
+      "label": "Apply to this coverage",
+      "people": [
+        "beneficiary"
+      ]
+    }
+  ]
+}

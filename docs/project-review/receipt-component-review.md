@@ -6,7 +6,7 @@ November 14, 2026. Global template and effective ASCE Site. CHG-074 closes the f
 
 ## Ownership and composition
 
-`requirements/parked/receipt.json` owns the page definition, component tree, content references and two ordered fieldless sections. `mappings/page-sections/receipt.json` lists confirmation and coverage decisions; the old separate application-summary and client-help section identities are removed. The controller renders the compiled sections. PageShell/FormShell own the frame; Receipt has no editable portal fields or Back/Next action.
+`requirements/global/pages/definitions/receipt.json` owns the page definition, component tree, content references and two ordered fieldless sections. `global/pages/sections/receipt.json` lists confirmation and coverage decisions; the old separate application-summary and client-help section identities are removed. The controller renders the compiled sections. PageShell/FormShell own the frame; Receipt has no editable portal fields or Back/Next action.
 
 | Area | Shared owner and behavior |
 | --- | --- |
@@ -23,7 +23,7 @@ Receipt’s three named compositions retain meaningful confirmation/document or 
 
 ## Content and MCR reconciliation
 
-Global defaults are in `global/content/receipt.json`. Effective Sites may override declared slots for payment/download guidance, next-step heading, optional underwriting note, decision labels/descriptions and confirmation-email wording. The standard ExamOne underwriting note and its wording are global defaults. ASCE inherits them without a Site content assignment. Effective overrides represent genuine provider or wording differences; the ASCE MCR remains provenance. Labels, decision identities and fallback wording retain global definitions; content selections do not create new outcome types. Decision descriptions are literal configured text. CHG-124 removes the former amount/coverage substitutions; amounts stay in separate page details and are omitted from email.
+Global defaults are in `global/content/wording/receipt.json`. Effective Sites may override declared slots for payment/download guidance, next-step heading, optional underwriting note, decision labels/descriptions and confirmation-email wording. The standard ExamOne underwriting note and its wording are global defaults. ASCE inherits them without a Site content assignment. Effective overrides represent genuine provider or wording differences; the ASCE MCR remains provenance. Labels, decision identities and fallback wording retain global definitions; content selections do not create new outcome types. Decision descriptions are literal configured text. CHG-124 removes the former amount/coverage substitutions; amounts stay in separate page details and are omitted from email.
 
 | Evidence | Current reconciliation |
 | --- | --- |
@@ -59,7 +59,7 @@ CHG-075 verification: all 66 fresh-start checks and 38 focused Receipt/decision/
 
 ## Client configuration and copy review (CHG-084)
 
-User individual decisions November 15, 2026. Receipt exposes **18 Site content slots**, inheriting global definitions/defaults. Values belong in `parked/sites/<site>/pages/receipt.json` → `content`; ASCE inherits unchanged values.
+User individual decisions November 15, 2026. Receipt exposes **18 Site content slots**, inheriting global definitions/defaults. Values belong in `sites/<site>/pages/receipt.json` → `content`; ASCE inherits unchanged values.
 
 | Slot | Site wording override |
 | --- | --- |

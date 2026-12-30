@@ -1,0 +1,143 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-premier-accident.amount.0",
+      "key": "{{site}}.li-premier-accident.amount.0",
+      "displayId": 230866834393267,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-premier-accident.amount.0",
+      "productKey": "li-premier-accident",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-premier-accident.amount.0",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-premier-accident.amount.1",
+      "key": "{{site}}.li-premier-accident.amount.1",
+      "displayId": 229767322765056,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-premier-accident.amount.1",
+      "productKey": "li-premier-accident",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-premier-accident.amount.1",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-premier-accident.amount.2",
+      "key": "{{site}}.li-premier-accident.amount.2",
+      "displayId": 233065857649689,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-premier-accident.amount.2",
+      "productKey": "li-premier-accident",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-premier-accident.amount.2",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-premier-accident.amount.0",
+      "key": "{{site}}.li-premier-accident.amount.0",
+      "displayId": 35889374728440,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-premier-accident.amount.0",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-premier-accident.amount.1",
+      "key": "{{site}}.li-premier-accident.amount.1",
+      "displayId": 36988886356651,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-premier-accident.amount.1",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-premier-accident.amount.2",
+      "key": "{{site}}.li-premier-accident.amount.2",
+      "displayId": 38088397984862,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-premier-accident.amount.2",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-premier-accident.amount.0.0",
+      "key": "{{site}}.li-premier-accident.amount.0.0",
+      "displayId": 255825223251369,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-premier-accident.amount.0",
+      "amountPatternKey": "{{site}}.li-premier-accident.amount.0",
+      "minimum": 50000,
+      "maximum": 500000,
+      "increment": 50000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-premier-accident.amount.1.0",
+      "key": "{{site}}.li-premier-accident.amount.1.0",
+      "displayId": 76604734229666,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-premier-accident.amount.1",
+      "amountPatternKey": "{{site}}.li-premier-accident.amount.1",
+      "minimum": 25000,
+      "maximum": 250000,
+      "increment": 25000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-premier-accident.amount.2.0",
+      "key": "{{site}}.li-premier-accident.amount.2.0",
+      "displayId": 200849810258899,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.li-premier-accident.amount.2",
+      "amountPatternKey": "{{site}}.li-premier-accident.amount.2",
+      "minimum": 10000,
+      "maximum": 100000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

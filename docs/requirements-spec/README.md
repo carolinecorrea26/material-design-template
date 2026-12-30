@@ -62,12 +62,12 @@ question participation and approved eligibility settings are compiled before any
 consumer resolves the site. A reviewed page does not inherit missing structure or
 content from an old saved catalog.
 
-- `requirements/parked/<page>.json` owns each reviewed page's definition and layout.
+- `requirements/global/pages/definitions/<page>.json` owns each reviewed page's definition and layout.
 - Global field IDs, field details, option lists and component/page mappings own the
   reusable inputs; site field/page files select configuration and additional fields.
-- `requirements/global/content/*.json` owns wording. `content-bindings.json` projects
+- `requirements/global/content/wording/*.json` owns wording. `content/bindings/` projects
   those keys into the existing consumer content contract without copying authoring.
-- `global/content-inventory.json` identifies shared display locations, components,
+- `global/content/inventory/` identifies shared display locations, components,
   conditions and exact exclusions for Library-only metadata. Page placements remain
   in their page JSON. A binding alone does not establish a display location. The
   Content table derives each canonical item's JSON owner, groups all usages, and
@@ -76,16 +76,16 @@ content from an old saved catalog.
 - Global configuration definitions own reusable settings and defaults; each
   effective Site supplies its assigned values and overrides. ASCE currently supplies
   the reviewed example values, not a separate template implementation.
-  `configuration-bindings.json` maps shared controls to the consumer contract.
+  `configurations/bindings.json` maps shared controls to the consumer contract.
 - Category/product order is a cross-page template configuration, with
   `featured_prod` taking precedence. Its shared definitions/defaults are in
-  `global/configurations/product-presentation.json`; the existing presentation
+  `global/configurations/settings/product-presentation.json`; the existing presentation
   resolver is shared by Home, quote tools, coverage panels/menu drawers and Coverage.
   Later-page lists inherit the same requirement during their rollout.
-- `global/products.json` owns shared product/category/rider identities, policy
-  definitions, defaults and URL contracts. Its `catalog` section uses the existing
-  relational consumer vocabulary; it is authored input, not generated output.
-  `parked/sites/<site>/products.json` owns product/applicant/rider assignments,
+- `global/coverage/products.json` owns product presentation and shared amounts.
+  `global/coverage/products/` holds category and rider definitions, defaults, policies
+  and URL contracts. Each Site’s `coverage/products.json` contains presentation overrides
+  and planned requirements. Its `coverage/products/` directory holds product/applicant/rider assignments,
   identifiers, benefit formulas/periods, dependency/selection/journey policies,
   underwriting bands and remaining amount records. `{{site}}`/`{{siteId}}` in
   assignment identities bind to the effective Site. No shared definition is
@@ -93,15 +93,23 @@ content from an old saved catalog.
   and residency/aggregate policies retain their existing fresh-start owners.
   Verification questions and the dummy portfolio are prototype fixtures.
 
-Global component registrations, canonical Storybook bindings, roles, dependency identities and internal parts are authored together in `global/components.json` (CHG-069). `requirementComponents.mjs` reconstructs this inventory even without saved component definitions. Page placements identify named parts through `partOf`; they do not create separate component records. Build analysis verifies registrations/dependencies and generates source-usage/example annotations. Library, prototype and Storybook use the same projection.
+Global component registrations, canonical Storybook bindings, roles, dependency identities and internal parts are authored together in `global/components/registrations/` (CHG-069). `requirementComponents.mjs` reconstructs this inventory even without saved component definitions. Page placements identify named parts through `partOf`; they do not create separate component records. Build analysis verifies registrations/dependencies and generates source-usage/example annotations. Library, prototype and Storybook use the same projection.
 
-`requirementCatalog.mjs` compiles these sources for both the Node catalog build and
+The [filesystem reader](../../scripts/requirement-source.mjs) and [browser reader](../../src/domain/globalRequirementSources.ts)
+pass the same relative JSON paths to [source assembly](../../src/domain/requirementSource.mjs).
+The [compiler](../../src/domain/requirementCatalog.mjs) coordinates the content, configuration and field projections.
+The [requirements checker](../../scripts/check-requirements.mjs) runs the subject checks in `scripts/requirements/`.
+The [Library tab registry](../../src/pages/admin/library/libraryDomains.ts) connects each subject to its view.
+The prototype reads installed fields through [the field accessor](../../src/config/fields/index.ts).
+Historical extraction and detached examples use [the compatibility catalog](../../src/config/fields/compatibility.ts).
+
+The compiler runs for both the Node catalog build and
 the browser. Library, prototype and Storybook resolve the same projection, including
 when loading an older saved snapshot. `public/catalog/portal.json` is a generated
 deployment bundle of uncompiled catalog data, with the cross-Site identity tables
 resolved. Consumers compile it once where they load it (`compileSharedCatalog` in
 the browser, `compiledCatalog` in Node scripts) and resolve Sites from that. Superseded authored records for the transferred pages and their
-`parked/legacy` files have been removed. Historical migration inspectors use
+older layout files have been removed. Historical migration inspectors use
 an explicit snapshot resolver so they can still compare captured evidence.
 
 The underlying product-policy records for Membership through Coverage have also
@@ -117,7 +125,7 @@ page files own definitions and layout, including explicit empty field layouts.
 `consumerKey` preserves existing runtime route identities where an earlier draft
 used a different requirement ID. Home owns its complete content object and quote
 surface field aliases; quote controls derive from shared field definitions.
-Shared wording is in `global/content/home.json`, `recovery.json` and
+Shared wording is in `global/content/wording/home.json`, `recovery.json` and
 `confirmations.json`. Recovery states/actions are in `global/recovery.json`;
 the existing confirmation retention display is a global configuration and the
 dummy advisor recipient is a prototype fixture. This moves source ownership
@@ -159,16 +167,16 @@ records participation, validation, source ownership and the prototype execution 
 All 28 page definitions now compile from fresh start. The remaining application,
 health, payment/signature/receipt, resume and advisor-login pages were transferred
 as one batch, preserving their existing participation, layouts and behavior.
-`field-details.json` binds stable runtime field IDs to shared definitions;
-`global/application.json` owns shared rules, flows, document/email definitions
-and configuration records. `parked/sites/<site>/application.json` assigns Site values,
-flows, documents and email templates. Application wording and prototype timings
+`global/fields/definitions/` binds stable runtime IDs to shared field definitions.
+`global/application.json` owns Support defaults and retirements. Other shared values live in `global/configurations/defaults/`.
+The template and each Site use the same subject directories for rules, flows,
+configurations, content and emails. Application wording and prototype timings
 also have shared JSON owners. Installed field consumers read the compiled library.
 The reconstruction check removes legacy fields, workflow and policy inputs, then
 compares all page projections across Library, prototype and Storybook.
 
 This completes page source transfer; it does not mark all business rules reviewed.
-The six flow graphs are also authored once in `global/application.json` (CHG-118).
+The six flow graphs each have a file in `global/flows/definitions/` (CHG-118).
 Consumer's Library overview (CHG-130) uses the existing application progress
 placements in `global/navigation.json` and the actual `navigation.progress-step-labels.*`
 content, not abbreviated Library table labels. Its flow definition references those
@@ -187,7 +195,7 @@ Library and compatibility diagrams project those records through `flowDefinition
 Page/component, shared-subflow, rule/workflow, email and configuration-path references
 are validated before compilation. Effective Sites supply configuration values and
 assignments; they do not duplicate shared topology. `retiredFlowKeys` removes the
-superseded ASCE TPA graph from saved projections. `global/health-routing.json` indexes
+superseded ASCE TPA graph from saved projections. `global/coverage/health-routing.json` indexes
 the five current Health routes. These declarative graphs describe the existing
 runtime policies and service boundaries; they do not introduce a graph execution engine.
 Beneficiary has since been normalized individually: it uses canonical field
@@ -210,23 +218,19 @@ Recorded amount ordering/default/lock and `amt`/`dprods` controls are connected 
 the shared projection. The dependent-only confirmation uses the shared dialog
 and is covered by the [Coverage closeout checks](sites.md#requirement-closeout).
 
-The remaining design sections below include earlier drafts and describe the target
-model for areas still to be reviewed.
+The folder layout below gives the active file locations for the shared template and each Site.
 
 > **Earlier design draft:** The sections below await review for remaining pages. Reviewed ASCE pages use the source ownership described above.
-> Field IDs are in `requirements/global/fields.json`, page components are in
-> `requirements/parked/<page>.json`, and page-section mappings are in
-> `requirements/mappings/page-sections/<page>.json`. Each field mapping lists a field once
+> Field IDs and definitions are in `requirements/global/fields/definitions/`, page components are in
+> `requirements/global/pages/definitions/<page>.json`, and page-section mappings are in
+> `requirements/global/pages/sections/<page>.json`. Each field mapping lists a field once
 > and names its people in a non-empty `people` array; it does not place the field in a
 > section or dialog. Section mappings list section IDs in order, independently of fields.
-> During migration, fields belong either to a component in
-> `requirements/mappings/components/<component>.json` or to a not-yet-migrated
-> page in `requirements/mappings/page-fields/<page>.json`. Field definitions and
-> mappings are still incomplete. These mappings do not
-> decide site membership or visibility. A missing section mapping
-> means the sections have not yet been defined, not that the page has no sections.
-> Shared component IDs are in `requirements/global/shared-components.json`, and
-> `requirements/mappings/components/<component>.json` lists its direct fields and
+> A placement connects fields to a component in
+> `requirements/global/fields/placements/components/<component>.json` or a
+> page in `requirements/global/fields/placements/pages/<page>.json`. Global placements describe participation. Site assignments select the applicable fields.
+> Shared component IDs are in `requirements/global/components/shared.json`, and
+> `requirements/global/fields/placements/components/<component>.json` lists its direct fields and
 > related pieces by component kind (`calculators`, `drawers`, or `menus`), alongside
 > direct `fields`. These kinds do not limit what can be a Storybook component.
 > Home and Eligibility each map their entry fields
@@ -280,10 +284,9 @@ accepted, not suppressed.
 
 Order of precedence, lowest to highest: **global → site**.
 
-The model leaves room for TPA, client and association layers between them. They are not built
-until a second site needs them. Site identity (the Site record and hosting association,
-association assignments, branding and support) lives in the `records` of the site's
-`parked/sites/<site>/application.json` for now.
+Each Site’s `overview/site.json` identifies its hosting Association. The `overview/`
+directory also holds Association assignments, support and links. Branding and
+settings belong to `configurations/`.
 
 ## Naming: one word per job
 
@@ -301,7 +304,7 @@ Where applicant wording lives:
 
 - **A field's own wording stays with the field:** its `label`, `helperText`, `placeholder` and
   each option's `label`.
-- **All other applicant wording is content**, in `global/content/<area>.json`, referred to by
+- **All other applicant wording is content**, in `global/content/wording/<area>.json`, referred to by
   key. Content keys are `<area>.<element>` or `<area>.<element>.<part>`, lowercase with hyphens,
   for example `membership.not-member.message`.
 
@@ -316,7 +319,7 @@ content roles the same authored fact.
 
 Validation follows the same ownership: field definitions supply required flags,
 formats, options and limits; `global/validations` describes the checks and refers
-to message keys; `global/content/validation.json` owns the shared wording once.
+to message keys; `global/content/wording/validation.json` owns the shared wording once.
 Required messages interpolate the effective field label. The Library's Validations
 view resolves these references rather than maintaining a second copy. Missing or
 malformed answers use inline field errors with the standard page summary;
@@ -330,13 +333,13 @@ anything it does not mention is inherited. The same rule applies to every kind o
 
 | Thing | Default is stated in | Values | A site overrides in |
 |---|---|---|---|
-| **Page** | `parked/pages.json`, `requirement` (until Rules are reviewed) | required · optional · none | `parked/sites/<site>/pages/<page>.json`, `requirement` (only pages that declare `siteRequirementOptions`) |
+| **Page** | `global/pages/defaults.json`, `requirement` (until Rules are reviewed) | required · optional · none | `sites/<site>/pages/<page>.json`, `requirement` (only pages that declare `siteRequirementOptions`) |
 | **Section** | the page file; on unless marked `"default": "off"` | on · off | the site's page file, `"show": true` or `false` |
-| **Field on a page** | the component or page mapping: on, or `"default": "off"` | on · off | the site's page file (`parked/sites/<site>/pages/<page>.json`): `include` or `hide` |
+| **Field on a page** | the component or page mapping: on, or `"default": "off"` | on · off | the site's page file (`sites/<site>/pages/<page>.json`): `include` or `hide` |
 | **Section note** (info alert under the section header) | the page file, the section's `note` (a content key) | text or none | the site's page file, `notes: { <section>: <content key> }` |
-| **Field required or not** | the field list, `required` | true · false | `parked/sites/<site>/fields.json` |
-| **Field wording and options** | the field list | | `parked/sites/<site>/fields.json` |
-| **Field format and length** | the field list: `format`, `minLength`, `maxLength` | shared format and positive integer limits; omitted limits impose no restriction | `parked/sites/<site>/fields.json` |
+| **Field required or not** | the field list, `required` | true · false | `sites/<site>/fields/overrides.json` |
+| **Field wording and options** | the field list | | `sites/<site>/fields/overrides.json` |
+| **Field format and length** | the field list: `format`, `minLength`, `maxLength` | shared format and positive integer limits; omitted limits impose no restriction | `sites/<site>/fields/overrides.json` |
 
 For example, Membership ID is not required by default, because ABE and WAEPA do not require it.
 ASCE overrides it to required. The five Health pages are SI, TELE, QD, DI SUPP and CIR. ASCE assigns only QD to participate; TELE owns LI/DI/CI telesupplement variants and there is no standalone CI page.
@@ -347,19 +350,17 @@ Contact's business address.
 
 ## Fields: definitions once, participation in mappings
 
-`requirements/global/fields.json` lists field IDs. Definitions currently live once in
-`requirements/parked/field-details.json` while they are reviewed. Component mappings
-reference those IDs and people; page-field mappings retain not-yet-migrated participation.
+Each field ID and its definition live together under `requirements/global/fields/definitions/`.
+Component and page placements reference those IDs and people.
 The checker derives possible page participation from these references, not an authored
 `pages` array on each field.
 
-Sections, the order of fields, which fields are off by default, and conditions are not part of
-this link. They are parked in `requirements/parked/<page>.json` (`layout`, `shownWhen`) until
-they are reviewed.
+Page layout and display conditions are in `requirements/global/pages/definitions/<page>.json`
+under `layout` and `shownWhen`. Field placements indicate which fields are off by default.
 
 To see one page, run `npm run requirements:check -- --page eligibility`.
 
-**`option-lists.json`** holds the option sets that fields share: states and provinces, coverage
+**`fields/options/`** holds the option sets that fields share: states and provinces, coverage
 categories, and tobacco products. A field says `"options": { "list": "states-provinces" }`
 instead of repeating the options.
 
@@ -367,7 +368,7 @@ instead of repeating the options.
 
 Four people can be asked or described: **`self`** (the person applying), **`spouse`**,
 **`child`** and **`beneficiary`**. On the screen they read "You," "Your Spouse," "Your
-Child(ren)" (words in `content/people.json`).
+Child(ren)" (words in `content/wording/people.json`).
 
 - A field has `people`: who it can be asked of. If it is left out, the field is for `self`.
   `first-name` is for all four, so there is one first-name field, not four.
@@ -379,7 +380,7 @@ Child(ren)" (words in `content/people.json`).
   be an object keyed by person, such as `"label": { "self": "...", "spouse": "..." }`. There is
   no separate spouse field.
 - Value derivation and cross-field copying are rules. Draft evidence remains in
-  `requirements/parked/fields.json`; the reviewed fresh-start structure authors them
+  `requirements/global/fields/prefill.json`; the reviewed fresh-start structure authors them
   under subject-based `global/rules/` files with separate applicability mappings.
 - Browser autofill (`autoComplete`) applies to `self` only.
   The shared `browser-autofill-self-only` rule records this requirement. The generic
@@ -390,26 +391,25 @@ The checker rejects a field mapping for a person its definition does not allow.
 
 ## Placing fields on a page
 
-Component/page mappings record possible participation. Section placement, field
-rendering order, and default visibility remain parked layout evidence until reviewed.
+Component and page placements record possible participation. Page layouts supply the section placement and field order.
 
 A mapping row is on by default; `"default": "off"` marks a field most sites do not ask. A site's
 page file says only what it does differently: **`include`** an off field or **`hide`** an on one,
 for example ASCE's `pages/eligibility.json` includes `full-time-student`. Wording and
-required changes go in the site's `fields.json`. A site never needs to repeat what it inherits,
+required changes go in the site's `fields/overrides.json`. A site never needs to repeat what it inherits,
 and the checker rejects an `include` of a field that is already on (or a `hide` of one already off).
 
-## Page structure (draft, Eligibility first)
+## Page structure
 
-- **Page type and step**: `parked/pages.json` gives each page a `type` (form, entry, resume,
-  advisor, error); form pages also have a `step`. Order within a type follows `global/pages.json`.
+- **Page type and step**: `global/pages/defaults.json` gives each page a `type` (form, entry, resume,
+  advisor, error); form pages also have a `step`. Order within a type follows `global/pages/index.json`.
 - **Component tree**: a page file's `components` nests PascalCase types from
-  `global/components.json`. A node can name a `mapping` (a known component) or a layout `section`.
+  `global/components/registrations/`. A node can name a `mapping` (a known component) or a layout `section`.
 - **Section notes**: a section's `note` is a content key; a site page file overrides it under `notes`.
 - **Page notes**: the page's optional `note` is a content key; a site page file can
   choose its own `note`. ASCE's profession note belongs to Membership.
 - **Validations**: `level` is `field` or `page`; `message` is a content key; `code` is an optional
-  error code from `global/error-codes.json`. When a validation runs comes from the mapping binding's `trigger` (next, inline, change).
+  error code from `global/validations/error-codes.json`. When a validation runs comes from the mapping binding's `trigger` (next, inline, change).
 - **Configuration types** also include `number` and a `string-list` with fixed `options`.
 
 ## Checking
@@ -422,67 +422,75 @@ rules, and validations. `-- --map` prints where each field may be used.
 
 ## Folder layout
 
-```text
-requirements/
-  global/                          what exists, defined once (the template)
-    pages.json                     the list of page ids, and nothing else
-    fields.json                    field IDs; definitions are currently in parked/field-details.json
-    option-lists.json              option sets that fields share (states, categories, tobacco products)
-    content/<area>.json            the words (people.json holds You / Your Spouse / Your Child(ren))
-    components.json                (parked) frame and section definitions
-    configurations/presentation.json    presentation settings and draft defaults
-    configurations/quoting.json     estimate frequency settings
-    configurations/address.json    full-list/eligible-only settings and eligible state codes
-    rules/address.json             conditional location decisions
-    rules/coverage.json            category, question and product policy decisions
-    presentation/                  display requirements, including rate states
-    workflows/                     quote entry, coverage, navigation and form behavior
-    validations/fields.json        reusable required-field check
-    validations/dates.json         reusable date-format check
-    validations/forms.json         field-definition and page callback checks
-    validations/quoting.json        quote Apply product check
-    formulas/pricing.json          mock base, rider and payment-frequency pricing
-    decisions.json                 approved business decisions about shared pages, fields and settings
-    flows/ analytics/              (later)
-  mappings/
-    components/<component>.json    component fields and related components
-    page-sections/<page>.json      section IDs in order
-    requirements/<component>.json requirement applicability, validation bindings, and shared page usage
-  parked/<page>.json               layout (sections, field order, off by default), content links, help,
-                                   behavior notes and conditions; placed when they are reviewed
-  parked/sites/
-    <site>/                        only what is different for that Site (the thirteen enrolled Sites)
-      application.json             Site identity, branding, support, documents and configuration values
-      pages/<page>.json            include or hide a field in a section; page requirement where allowed
-      fields.json                  re-word or re-option a field
-      products.json                product/applicant/rider assignments, identifiers and policies
-      coverage.json                coverage assignments
-      eligibility.json             TPA and eligibility configuration values (where the Site has them)
-      decisions.json               approved and provisional Site decisions and rule-coverage reviews
-      ...                          Site-specific evidence such as ASCE's coverage-policies.json
-```
+Start with a Library subject under `requirements/global/` for the shared template.
+For a Site assignment, use the same subject under `requirements/sites/<site>/`.
+The Site folder contains only its identity, assignments and overrides.
 
-Pages are currently IDs only. Component/page mappings establish possible field
-participation; they do not define field rendering order. Words live in `content/`.
+| Library subject | Shared authoring | Site authoring |
+| --- | --- | --- |
+| Overview | [Global Support defaults](../../requirements/global/application.json) | `overview/site.json`, `overview/associations.json`, `overview/environment-links.json`, `overview/support.json` |
+| Pages | [Page index](../../requirements/global/pages/index.json), [defaults](../../requirements/global/pages/defaults.json), `pages/definitions/<page>.json`, `pages/sections/<page>.json` | `pages/<page>.json` |
+| Forms | [Form inventory](../../requirements/global/forms/inventory.json) | Page and component assignments |
+| Fields | `fields/definitions/` by topic, `fields/options/` by list, `fields/placements/` by page or component | `fields/overrides.json` |
+| Components | `components/registrations/` by subject, `components/shared.json` for shared IDs | Shared registrations |
+| Flows | `flows/definitions/`, `flows/workflows/`, `flows/assignments.json` | `flows/assignments.json` |
+| Coverage | `coverage/products.json` for shared amounts and wording references, `coverage/products/` for definitions and policies, `coverage/formulas/` | `coverage/products.json`, `coverage/products/assignments.json`, `coverage/products/policies/<id>.json`, `coverage/assignments.json` |
+| Rules | `rules/<subject>.json`, `rules/records/`, `rules/applicability/`, `rules/decisions/` | `rules/assignments.json`, `rules/decisions/` |
+| Validations | `validations/checks/`, `validations/error-codes.json` | Field and page overrides within the shared contracts |
+| Configurations | `configurations/settings/`, `configurations/definitions/`, `configurations/defaults/`, `configurations/bindings.json` | `configurations/settings.json`, `configurations/branding.json`, `configurations/eligibility.json` |
+| Content | `content/wording/`, `content/bindings/`, `content/inventory/`, `content/documents.json` | `content/values.json`, `content/documents.json`, page and product wording |
+| Emails | [Email templates](../../requirements/global/emails/templates.json) | `emails/templates.json` |
+| Accessibility | Field properties, component registrations and page definitions | Effective field and page selections |
+| Analytics | [Events by page](../../requirements/global/analytics/events/), [planned analytics](../../requirements/global/analytics/plan.json) | Site applicability on each event |
+| Fresh-start changelog | [Change history](../../requirements/changelog.json) | Site scope on each change |
+
+The [Express contract](../../requirements/global/express.json), navigation and recovery
+are shared across subjects. `global/admin/`, `global/tutorials/` and
+`global/prototype-fixtures/` contain administration, tutorial and example data.
+The synthetic Demo Site lives under `requirements/test-sites/demo/`.
+
+For a specific event, start with its page. For example, [10-Year Term Coverage
+events](../../requirements/global/analytics/events/coverage/products/li-10yr.json)
+and [Life Health question 1](../../requirements/global/analytics/events/health-li/questions/01.json)
+are separate files. The `position` on an event, component, content binding or
+placement preserves its place in the full inventory. Each inventory uses a
+single sequence starting at zero across its files.
+
+The [module reader](../../src/domain/requirementModules.mjs) assembles relational records
+from the shared and Site folders. The compiler
+resolves Site placeholders and records the owning module for application,
+product and decision records. For ISI Trust, look up individual Association
+mappings by Association key in `coverage/products/mappings/`. Historical decision
+snapshots have their own Association mappings in `rules/decisions/mappings/`
+under `provisional/` and `evidence/`. The product evidence in
+`rules/decisions/evidence/` retains the original owner and position. The compiler
+uses these positions to preserve row order independently for each snapshot.
+
+For a Site's coverage amounts, open `coverage/products/amounts/<product>.json`.
+Each file groups the product and rider amount patterns with their bands and options.
+Patterns used across products live in `coverage/products/amounts/shared.json`.
+
+The page index lists page IDs. Page definitions own the layout and rendering order.
+Field placements list possible participation. Wording lives in `content/wording/`.
 
 ## Configurations, rules, validations, presentation and workflows
 
 Files are grouped by **subject**, not by page. Definitions are authored once;
 applicability is recorded separately. The first subjects are
-[presentation settings](../../requirements/global/configurations/presentation.json),
+[presentation settings](../../requirements/global/configurations/settings/presentation.json),
 [address rules](../../requirements/global/rules/address.json),
 [coverage rules](../../requirements/global/rules/coverage.json),
-[quote workflows](../../requirements/global/workflows/quoting.json),
-[coverage presentation](../../requirements/global/presentation/coverage.json),
-[field validations](../../requirements/global/validations/fields.json), and
-[date validations](../../requirements/global/validations/dates.json).
+[quote workflows](../../requirements/global/flows/workflows/quoting.json),
+[coverage presentation](../../requirements/global/configurations/presentation/coverage.json),
+[field validations](../../requirements/global/validations/checks/fields.json), and
+[date validations](../../requirements/global/validations/checks/dates.json).
 These are declarative requirements, not an executable engine. Field definitions
 are the exception: one generic loader (`src/domain/requirementFields.ts`) resolves
 the fields of any page or component mapping for one person — global definition,
 field details, option lists, page/person-specific labels, required and helper text —
-then applies the site's overrides from `parked/sites/<site>/fields.json`
+then applies the site's overrides from `sites/<site>/fields/overrides.json`
 (configuration, label, required, option subset). A site loads its fields from JSON
-when it has a `parked/sites/<site>` folder (the thirteen enrolled Sites); there is no site list in
+when it has a `sites/<site>` folder (the thirteen enrolled Sites); there is no site list in
 code. The page or surface still decides which fields appear and in what order, and
 names any follow-ups it places after a parent (the quote places the two tobacco
 follow-ups after tobacco use). Choice fields must name their options, an option
@@ -541,8 +549,8 @@ between keys and mapped fields.
 
 ### Applicability mappings and page review
 
-[Home applicability](../../requirements/mappings/requirements/home.json) and
-[Eligibility applicability](../../requirements/mappings/requirements/eligibility.json)
+[Home applicability](../../requirements/global/rules/applicability/home.json) and
+[Eligibility applicability](../../requirements/global/rules/applicability/eligibility.json)
 reference the same address rule without duplicating it. A mapping names its component,
 lists configuration, rule, presentation and workflow IDs, and binds validation IDs to the fields being checked:
 
@@ -569,7 +577,7 @@ distinct triggers on the same component, but not repeated at the same trigger.
 Repeating a reference across usage sites is allowed; repeating the definition is not.
 
 Shared wrappers can declare a non-empty `pages` list in their applicability mapping.
-[Form wrapper applicability](../../requirements/mappings/requirements/form-route-page.json)
+[Form wrapper applicability](../../requirements/global/rules/applicability/form-route-page.json)
 records the reviewed application-page usage of the wrapper once, without adding
 its fields or business requirements to every component definition. This page list is
 usage evidence, not application flow order or a claim that Next is always visible.
@@ -581,34 +589,34 @@ Validation bindings declare **either** explicit `fields` **or** a contextual `sc
 - `visible-fields`: displayed quote inputs participating in its question step;
   not a claim that all later contextual product controls block Apply.
 - `page`: the page-specific validation callback.
-- `quote-entry-fields`: ZIP/state/date entry only when the calculator collects entry
+- `quote-entry-fields`: date of birth, ZIP, state and gender entry only when the calculator collects entry
   itself; it does not put Home's entry fields back in the Home-opened calculator.
   Date-format checks select the date field within this scope.
 - `applicable-quote-fields`: the calculator’s current applicable quote answers at
   Apply. Home validates values collected at entry and passes them to the calculator.
-  When the calculator collects date of birth, state and ZIP, it checks those fields
+  When the calculator collects date of birth, ZIP, state and gender, it checks those fields
   before carrying the quote into the application.
 
 Scopes describe existing runtime contexts, not an executable new resolver.
 
 ### Quoting and shared Next: inventory cleanup
 
-[Quoting configurations](../../requirements/global/configurations/quoting.json) hold
-estimate frequency settings. [Quoting workflows](../../requirements/global/workflows/quoting.json) contain
+[Quoting configurations](../../requirements/global/configurations/settings/quoting.json) hold
+estimate frequency settings. [Quoting workflows](../../requirements/global/flows/workflows/quoting.json) contain
 `home-quote-entry-handoff`, `quote-estimate-path`, and
 `quote-apply-carry-forward`. The Home handoff owns entry validation. The
 Apply workflow owns the transition into Membership. Shared category, question and coverage-policy decisions are
 [coverage rules](../../requirements/global/rules/coverage.json); product reveal
-and selection are [coverage workflows](../../requirements/global/workflows/coverage.json),
-and rate display is [presentation](../../requirements/global/presentation/coverage.json).
-[Calculator applicability](../../requirements/mappings/requirements/quote-calculator.json)
+and selection are [coverage workflows](../../requirements/global/flows/workflows/coverage.json),
+and rate display is [presentation](../../requirements/global/configurations/presentation/coverage.json).
+[Calculator applicability](../../requirements/global/rules/applicability/quote-calculator.json)
 is mapped to the Home calculator.
 Display mode and collecting entry inside the calculator are call-site behavior,
 not newly invented site settings.
 
-[Form workflows](../../requirements/global/workflows/forms.json),
-[navigation workflows](../../requirements/global/workflows/navigation.json), and
-[form validations](../../requirements/global/validations/forms.json) record Next:
+[Form workflows](../../requirements/global/flows/workflows/forms.json),
+[navigation workflows](../../requirements/global/flows/workflows/navigation.json), and
+[form validations](../../requirements/global/validations/checks/forms.json) record Next:
 registered checks -> page check -> await configured save -> optional intermediate
 step -> resolve destination -> route/section transition.
 Field and page validation failures stay on the current page with errors. Save
@@ -625,14 +633,14 @@ behavior, not newly approved.
 
 ### Eligible-state presentation and shared quoting review
 
-[Address configurations](../../requirements/global/configurations/address.json)
+[Address configurations](../../requirements/global/configurations/settings/address.json)
 define `eligible-states-only` (default false) and `eligible-states` (default empty).
-[Address presentation](../../requirements/global/presentation/address.json) uses the
+[Address presentation](../../requirements/global/configurations/presentation/address.json) uses the
 full authored list when the toggle is off and the configured codes when on, preserving
 labels and order and comparing codes without a leading `US-`. The intended configuration
 requires a non-empty list when enabled; it is separate from product geographic eligibility.
 The checker validates definition shapes. ASCE's effective values are authored in
-`parked/sites/asce/eligibility.json` and compiled into applicant-experience settings;
+`sites/asce/configurations/eligibility.json` and compiled into applicant-experience settings;
 the shared settings validator rejects an enabled filter with no configured list.
 The configuration definitions retain their draft status.
 
@@ -642,10 +650,10 @@ option filter. It applies to Home entry and entry inside the calculator, without
 changing the stored field definitions. Filtering and ZIP feedback do not establish
 product geographic eligibility or guarantee submission rejection. On Multi-page
 and Express Home, both quote variants use a landing card for date of birth,
-state and ZIP and pass them to the shared drawer. The drawer owns category
+ZIP, state and gender and pass them to the shared drawer. The drawer owns category
 selection and the applicable Coverage-style questions.
 
-[Coverage applicability](../../requirements/mappings/requirements/coverage.json)
+[Coverage applicability](../../requirements/global/rules/applicability/coverage.json)
 and calculator applicability reference the same shared decisions, workflows and
 presentation. Usage belongs in mappings, not in another duplicate rule. The redundant
 `quote-rate-presentation` and `calculator-question-and-reveal-details` records were
@@ -667,13 +675,13 @@ quote, and no duplicate questions. Rider amount choices follow product policy an
 selected riders are included in the estimate. For applicable categories the tobacco
 follow-ups use Coverage's existing tobacco-use-Yes condition. For ASCE, the
 library's quote usage and both prototype quote entry paths resolve the quote
-input definitions (gender, tobacco use and its two follow-ups, income, hours,
+input definitions (tobacco use and its two follow-ups, income, hours,
 active at work, and business expenses/responsibility), their options and
 applicant mapping from fresh-start JSON. The site's quote surface still sets
 which of these inputs exist and their order, with the tobacco follow-ups after
 tobacco use. Existing category policy and Home hides still control participation;
 the mapping is not display order or an unconditional visibility rule. Quote
-eligibility inputs (ZIP, state, birth date) and product selection/amount controls
+eligibility inputs (date of birth, ZIP, state and gender) and product selection/amount controls
 now compile from fresh start too. Other real-site rollout remains out of scope. ASCE Coverage now resolves its
 reviewed fields, single self-employment question and policy overrides from the
 fresh-start JSON layer (CHG-025); see [coverage.md](coverage.md). Quote riders are
@@ -750,16 +758,15 @@ and conditional transitions remain separate, unfinished aspects. Neither subject
 file order nor requirement mapping order establishes runtime execution precedence.
 
 Related entries are grouped in files rather than stored one per file. Future ASCE
-differences belong under `parked/sites/asce/configurations`, `rules`, and `validations`;
+differences belong under `sites/asce/configurations`, `rules`, and `validations`;
 site override shapes and execution are not implemented in this initial pass. Only
 subjects with actual reviewed evidence are created; no empty subject files are needed.
 The Home-specific draft files have been replaced by the subject files above; the
 shared IDs are `state-province-from-postal-code`, `required-fields`,
 `date-value-format` and `field-definition-checks`; their current records hold status. The confirmed `home-quote-entry-handoff` ID is unchanged.
-Earlier parked behavior remains unreviewed evidence, not an additional authoritative
-definition. Applicant wording and error messages continue to belong in content.
+Applicant wording and error messages belong in `content/wording/`.
 
-## Where we are
+## Earlier review sequence
 
 Four pages are drafted. They are reviewed **one page at a time, sections first, then fields**, in
 [page-review.md](page-review.md). Content (the words) is not reviewed yet. New pages wait until
@@ -774,7 +781,7 @@ the drafted ones are agreed.
 4. Then the aspects that cut across pages: Content, Components, Products, Flows, Configurations,
    Rules, Validations, Analytics.
 
-Components are parked: [components.md](components.md) is a draft list and is not final.
+See [components.md](components.md) for the registration and reuse model.
 
 Per-page notes written so far (drafts, not yet reviewed): [membership.md](membership.md),
 [eligibility.md](eligibility.md), [coverage.md](coverage.md), [beneficiary.md](beneficiary.md).
@@ -802,7 +809,7 @@ tests remain responsible for warning, expiry and refusing renewal by field activ
 
 `useStartApplication` owns the explicit new-entry reset used by Home and quote
 Apply. Initializing a new application is separate from resuming an expired one.
-The [November 17 session policy](../../requirements/global/configurations/application-session.json)
+The [November 17 session policy](../../requirements/global/configurations/settings/application-session.json)
 now confirms the inactivity duration globally. This checkpoint covers entry integration.
 The Home → Membership → Eligibility → Coverage path was also verified in the live
 prototype browser. Full submission paths remain separate work from this entry fix.
@@ -891,14 +898,14 @@ Conditional content requirements (CHG-078): a declared content slot may specify 
 Application header copy (CHG-079): Membership, Eligibility, Coverage, Beneficiary, Contact, Profile, Review, Payment and the five Health pages share `application-header-client-copy`. Their page files declare title/introduction slots pointing to existing global content definitions/bindings. Effective Sites can override those strings without changing page assignment or behavior; ASCE inherits defaults. This permission excludes breadcrumbs, navigation, validation/verification and legal statements. The existing shared frame renders the effective header. Health QD’s full-screen image handoff overlays that frame, so its host-header values do not edit provider screens or add another header. Other copy continues to receive its page-specific review.
 
 
-Membership configuration boundaries (CHG-090): shared field mappings may declare `constraints` keyed by mapped field ID. `included: true` prevents Site hiding, `required: true` requires applicable values and disallows optional-product exceptions, and `fixedProperties` keeps listed properties equal to the global field definition for that placement. Membership applies these to its six core fields, with global email/phone validation properties fixed. Other placements keep their existing contracts. CHG-091 extends the page boundary globally: public page definitions and positions are fixed by the template. Only Beneficiary/Payment declare `siteRequirementOptions` (none, optional, required) in `parked/pages.json`; all other page requirements inherit globally. Site position changes and unsupported requirement values reject. This replaces CHG-090’s Membership-only entry flag. These declarations are enforced by the shared resolver/compiler and requirements checker and documented through the global Library rule. See [Membership audit](../project-review/membership-component-review.md).
+Membership configuration boundaries (CHG-090): shared field mappings may declare `constraints` keyed by mapped field ID. `included: true` prevents Site hiding, `required: true` requires applicable values and disallows optional-product exceptions, and `fixedProperties` keeps listed properties equal to the global field definition for that placement. Membership applies these to its six core fields, with global email/phone validation properties fixed. Other placements keep their existing contracts. CHG-091 extends the page boundary globally: public page definitions and positions are fixed by the template. Only Beneficiary/Payment declare `siteRequirementOptions` (none, optional, required) in `global/pages/defaults.json`; all other page requirements inherit globally. Site position changes and unsupported requirement values reject. This replaces CHG-090’s Membership-only entry flag. These declarations are enforced by the shared resolver/compiler and requirements checker and documented through the global Library rule. See [Membership audit](../project-review/membership-component-review.md).
 
 
-Person-scoped field participation (CHG-093): a Site page file may declare `fieldParticipation: { spouse: { hide: ["birth-date"] }, child: { include: ["active-military"] } }`. The IDs remain canonical; the scope supplies the person, and stored answer keys keep the existing person prefix. Selections validate against the primary page mapping and do not hide verification-dialog fields. Mapping `constraints.included` and `constraints.required` accept true or an explicit list of mapped people. Eligibility fixes member ZIP/state/DOB collection and requiredness; its DOB constraint targets self, leaving spouse/child selection configurable. Child student/Armed Forces questions default off; ASCE enables student only. Shared field option and eligible-state configurations are preserved.
+Person-scoped field participation (CHG-093): a Site page file may declare `fieldParticipation: { spouse: { hide: ["birth-date"] }, child: { include: ["active-military"] } }`. The IDs remain canonical; the scope supplies the person, and stored answer keys keep the existing person prefix. Selections validate against the primary page mapping and do not hide verification-dialog fields. Mapping `constraints.included` and `constraints.required` accept true or an explicit list of mapped people. Eligibility requires member DOB, ZIP, state and gender, plus gender for a selected spouse. The DOB constraint targets self, leaving spouse and child DOB configurable. Child student/Armed Forces questions default off; ASCE enables student only. Shared field option and eligible-state configurations are preserved.
 
 Coverage configuration boundaries (CHG-094): [Coverage audit](../project-review/coverage-component-review.md) inventories shared defaults, Site/product/applicant scopes, question overrides and policy checks. Shared policy definitions explicitly declare product/applicant override support. The optional cost breakdown defaults off and uses reconciled quote components; pricing policies own fees/credits rather than display amounts. Declared configuration `replaces` paths retire captured parent/descendant settings while preserving current canonical bindings. Library, prototype and synthetic Storybook assignments consume the same source.
 
-Coverage URL boundaries (CHG-095): `category` and `categories` share parsing, campaign resets and one canonical saved category key; explicit `category` takes precedence if both are present. URL `dprods` locking requires a valid product/applicant `amt`, independently of configured locks. Global URL records in `requirements/global/products.json` own Library/reference behavior and values, including supported `firstCategory` and removed `ctg`. See [Coverage URL review](../project-review/coverage-component-review.md#coverage-url-review-chg-095).
+Coverage URL boundaries (CHG-095): `category` and `categories` share parsing, campaign resets and one canonical saved category key; explicit `category` takes precedence if both are present. URL `dprods` locking requires a valid product/applicant `amt`, independently of configured locks. Global URL records in `requirements/global/coverage/products/url-parameters.json` own Library/reference behavior and values, including supported `firstCategory` and removed `ctg`. See [Coverage URL review](../project-review/coverage-component-review.md#coverage-url-review-chg-095).
 
 Coverage presentation cleanup (CHG-096): `coverage-increase-note` selects a shared additional/total message only; it does not change amount calculations or policy. Category expansion is retired globally. Optional `retiredRuleKeys` and `retiredConfigurationKeys` under `global/application.json` remove superseded rules/associations and configuration definitions/values by key or path, including aliased saved records, while rejecting active conflicting authoring. Retirement metadata is global and cannot be supplied as a Site setting. See [Coverage presentation cleanup](../project-review/coverage-component-review.md#coverage-presentation-cleanup-chg-096).
 
@@ -938,7 +945,7 @@ Shared redirect-template non-copy review (CHG-111, November 17, 2026): [configur
 Content/flow audit (CHG-112, November 17, 2026): [current review](../project-review/content-library-review.md) records the approved sequence and per-page inventory format. Unreferenced workbook content is internal archived evidence, with its old content root retired from active projections. The Admin Library reconstructs authored Fresh-start global/enrolled-Site records instead of browsing captured imports as global definitions, and workbook provenance remains internal. ASCE behavior/content/fields are preserved. Confirmed Advisor/Resume identity and signing-lifecycle decisions are recorded in the review, with the tutorial linking to the defined flow and correction requests remaining optional. The other flow reviews and page content inventories remain in progress.
 
 
-Unified Content and shared-copy ownership (CHG-115, November 17, 2026): [reviewed model](../project-review/content-library-review.md#unified-content-and-shared-wording-chg-115) presents content and documents in one inventory, with Emails as its own Library destination. Global authored values live under `requirements/global/content/`; `requirements/global/content-references.json` owns shared wording references, and `content-bindings.json` declares their consumer placements. Generated binding rows are usages, not separately authored text. Applicant labels are owned once in `content/people.json`. The same resolver/compiler supplies Library, prototype and Storybook; ASCE inherits it. Existing independent Site wording controls are retained.
+Unified Content and shared-copy ownership (CHG-115, November 17, 2026): [reviewed model](../project-review/content-library-review.md#unified-content-and-shared-wording-chg-115) presents content and documents in one inventory, with Emails as its own Library destination. Global authored values live under `requirements/global/content/`; `requirements/global/content/references.json` owns shared wording references, and `content/bindings/` declares their consumer placements. Generated binding rows are usages, not separately authored text. Applicant labels are owned once in `content/wording/people.json`. The same resolver/compiler supplies Library, prototype and Storybook; ASCE inherits it. Existing independent Site wording controls are retained.
 
 Content/flow presentation (CHG-116, November 17, 2026): [reviewed changes](../project-review/content-library-review.md#content-and-flow-readability-chg-116) order Content by shared topic and fixed page sequence, with readable page placements. Preview-only timestamp and Yes/No copy records are retired; boolean readouts use shared field choices. Flow steps expand canonical Components examples and link configured Emails, with alternatives grouped per step. Global ownership and ASCE inheritance are unchanged; no additional workflow behavior is implemented.
 

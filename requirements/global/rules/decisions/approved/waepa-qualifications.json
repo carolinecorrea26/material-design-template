@@ -1,0 +1,59 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.waepa-qualifications",
+      "sourceReference": "User clarification October 20, 2026; docs/project-review/rules-coverage-plan.md",
+      "subjectTable": "fields",
+      "subjectKey": "waepa-attestation",
+      "predicate": "membership-qualification-options",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 20, 2026",
+        "approvalStatus": "approved",
+        "selected": {
+          "options": [
+            {
+              "value": "federal-active",
+              "label": "I am a civilian federal employee of the U.S. government actively at work"
+            },
+            {
+              "value": "former-federal",
+              "label": "I am a former federal employee"
+            },
+            {
+              "value": "spouse-associate",
+              "label": "I am a spouse of a WAEPA member and want to apply as an Associate member"
+            },
+            {
+              "value": "child-associate",
+              "label": "I am an Adult Child/Step-Child of a WAEPA member and want to apply as an Associate member"
+            },
+            {
+              "value": "parent-associate",
+              "label": "I am a parent/parent-in-law of a WAEPA member and want to apply as an Associate Member"
+            },
+            {
+              "value": "sibling-associate",
+              "label": "I am a sibling of a WAEPA member and want to apply as an Associate Member"
+            }
+          ],
+          "independentAdultChildLifeEntry": true,
+          "productEligibilityRemainsSeparate": true
+        },
+        "sourceReferences": [
+          "Attestation Online and PDF!C122",
+          "Main!Q379",
+          "User six-option list October 20, 2026"
+        ],
+        "destination": {
+          "table": "fields",
+          "key": "waepa-attestation",
+          "column": "definition"
+        },
+        "scope": [
+          "waepa"
+        ]
+      }
+    }
+  ]
+}

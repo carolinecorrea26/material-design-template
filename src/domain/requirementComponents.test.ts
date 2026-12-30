@@ -1,8 +1,9 @@
 import { expect, it } from 'vitest';
-import { compileRequirementComponents, requirementComponentDefinitions, validateRequirementComponentParts } from './requirementComponents.mjs';
+import { compileRequirementComponents, validateRequirementComponentParts } from './requirementComponents.mjs';
+import { components } from './globalRequirementSources';
 
 it('reconstructs all global canonical owners without old catalog records and preserves owned parts', () => {
-  const definitions = requirementComponentDefinitions();
+  const definitions = components;
   const rows = compileRequirementComponents([], definitions);
   expect(rows).toHaveLength(definitions.length);
   const handoff = rows.find(row => row.definition.name === 'PrototypeHandoffPage')!;
@@ -15,7 +16,7 @@ it('reconstructs all global canonical owners without old catalog records and pre
 });
 
 it('replaces stale metadata, removes undeclared records and carries only generated usage annotations forward', () => {
-  const definitions = structuredClone(requirementComponentDefinitions());
+  const definitions = structuredClone(components);
   const rows = compileRequirementComponents([], definitions);
   const header = rows.find(row => row.definition.name === 'PageHeader')!;
   header.definition.description = 'Stale description';
@@ -32,20 +33,20 @@ it('replaces stale metadata, removes undeclared records and carries only generat
 });
 
 it('requires explicit part ownership and rejects unknown parts or pretending a part is an owner', () => {
-  expect(() => validateRequirementComponentParts([{ type: 'FieldGroup', partOf: 'SectionDivider' }])).not.toThrow();
-  expect(() => validateRequirementComponentParts([{ type: 'SectionNote', partOf: 'EligibilitySections' }])).not.toThrow();
-  expect(() => validateRequirementComponentParts([{ type: 'FieldGroup' }])).toThrow('Unknown fresh-start component owner');
-  expect(() => validateRequirementComponentParts([{ type: 'SectionNote', partOf: 'SectionDivider' }])).toThrow('Invalid fresh-start component part');
+  expect(() => validateRequirementComponentParts([{ type: 'FieldGroup', partOf: 'SectionDivider' }], components)).not.toThrow();
+  expect(() => validateRequirementComponentParts([{ type: 'SectionNote', partOf: 'EligibilitySections' }], components)).not.toThrow();
+  expect(() => validateRequirementComponentParts([{ type: 'FieldGroup' }], components)).toThrow('Unknown fresh-start component owner');
+  expect(() => validateRequirementComponentParts([{ type: 'SectionNote', partOf: 'SectionDivider' }], components)).toThrow('Invalid fresh-start component part');
 });
 
 it('rejects incomplete registrations, unknown dependencies, invalid parts and composition cycles', () => {
   for (const edit of [
-    (rows: ReturnType<typeof requirementComponentDefinitions>) => { rows[0].registration.storyId = ''; },
-    (rows: ReturnType<typeof requirementComponentDefinitions>) => { rows[0].contains = ['MissingOwner']; },
-    (rows: ReturnType<typeof requirementComponentDefinitions>) => { rows[0].contains = [rows[0].name]; },
-    (rows: ReturnType<typeof requirementComponentDefinitions>) => { rows[0].parts = [{ name: '', kind: 'slot', sourceSymbol: 'children', description: 'Invalid' }]; },
+    (rows: typeof components) => { rows[0].registration.storyId = ''; },
+    (rows: typeof components) => { rows[0].contains = ['MissingOwner']; },
+    (rows: typeof components) => { rows[0].contains = [rows[0].name]; },
+    (rows: typeof components) => { rows[0].parts = [{ name: '', kind: 'slot', sourceSymbol: 'children', description: 'Invalid' }]; },
   ]) {
-    const definitions = structuredClone(requirementComponentDefinitions()); edit(definitions);
+    const definitions = structuredClone(components); edit(definitions);
     expect(() => compileRequirementComponents([], definitions)).toThrow();
   }
 });

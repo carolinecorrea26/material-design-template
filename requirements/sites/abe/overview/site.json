@@ -1,0 +1,15 @@
+{
+  "id": "abe",
+  "hostingAssociationId": "abe",
+  "key": "abe",
+  "name": "ABE Site",
+  "displayName": "ABE Site",
+  "status": "active",
+  "environment": "demo",
+  "templateType": "multi",
+  "legacyClientId": "abe",
+  "deletedAt": null,
+  "sourceReference": "prototype:sites/abe",
+  "createdAt": "2026-09-01T12:00:00.000Z",
+  "updatedAt": "2026-09-01T12:00:00.000Z"
+}

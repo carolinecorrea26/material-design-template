@@ -12,7 +12,7 @@ import { templateLabels } from '../../domain/libraryProjectState';
 import { resolvePageCatalog } from '../../domain/pageCatalog';
 import { useServiceData } from '../../hooks/useServiceData';
 import { readLibraryCatalog } from '../../services/libraryCatalogService';
-import { useLibrarySelection } from './library/LibrarySiteSelector';
+import { useLibrarySelection } from './library/shared/LibrarySiteSelector';
 
 const templates = [
   { id: 'multi', name: templateLabels.multi, status: 'Current',

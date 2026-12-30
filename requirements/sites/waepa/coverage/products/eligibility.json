@@ -1,0 +1,65 @@
+{
+  "productApplicantEligibility": [
+    {
+      "id": "{{site}}.li-group-term.member",
+      "key": "{{site}}.li-group-term.member",
+      "sourceReference": "prototype:waepa.li-group-term",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "member",
+      "siteKey": "{{site}}",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-group-term.spouse",
+      "key": "{{site}}.li-group-term.spouse",
+      "sourceReference": "prototype:waepa.li-group-term",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "spouse",
+      "siteKey": "{{site}}",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-group-term.child",
+      "key": "{{site}}.li-group-term.child",
+      "sourceReference": "prototype:waepa.li-group-term",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "child",
+      "siteKey": "{{site}}",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.di-short-term.reviewed-numeric.member",
+      "key": "{{site}}.di-short-term.reviewed-numeric.member",
+      "sourceReference": "Main!H380",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.di-short-term.reviewed-numeric.spouse",
+      "key": "{{site}}.di-short-term.reviewed-numeric.spouse",
+      "sourceReference": "Main!I380",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantTypeKey": "spouse",
+      "eligible": false,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.di-short-term.reviewed-numeric.child",
+      "key": "{{site}}.di-short-term.reviewed-numeric.child",
+      "sourceReference": "Main!J380",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantTypeKey": "child",
+      "eligible": false,
+      "conditionKey": null
+    }
+  ],
+  "coverageDependencies": []
+}

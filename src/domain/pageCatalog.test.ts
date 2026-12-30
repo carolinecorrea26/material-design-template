@@ -8,10 +8,10 @@ import { getConfiguredPages, getPagePath } from "../config/pages";
 import { getActiveFormFlow, getResolvedFormFlow, getNextFormPageId, getPreviousFormPageId } from "../config/formFlow";
 import type { FormTemplate } from "../config/template/resolveTemplate";
 import express from "../../requirements/global/express.json";
-import { storedApplicationPageRows } from "../pages/admin/library/storedLibraryModel";
+import { storedApplicationPageRows } from "../pages/admin/library/shared/storedLibraryModel";
 import { getGlobalPages, getSiteDetailsPageOrder } from "../config/resolvers/resolveClientPages";
 import { resolveSitePages } from "../data/resolvers";
-import { getLibraryPages, getOrderedLibraryPages } from "../pages/admin/library/libraryInspection";
+import { getLibraryPages, getOrderedLibraryPages } from "../pages/admin/library/shared/libraryInspection";
 import { libraryRepository } from "../repositories/libraryRepository";
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 

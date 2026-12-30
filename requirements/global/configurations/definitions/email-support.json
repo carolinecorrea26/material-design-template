@@ -1,0 +1,32 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "emailSupport.supportOverride",
+      "key": "emailSupport.supportOverride",
+      "position": 0,
+      "definition": {
+        "path": [
+          "emailSupport",
+          "supportOverride"
+        ],
+        "label": "Support override",
+        "description": "Override the support phone, email or website in the Questions box on eligible applicant emails. Advisor emails omit the box.",
+        "default": {}
+      }
+    },
+    {
+      "id": "emailSupport.contactOverride",
+      "key": "emailSupport.contactOverride",
+      "position": 0,
+      "definition": {
+        "path": [
+          "emailSupport",
+          "contactOverride"
+        ],
+        "label": "Contact override",
+        "description": "Override the administrator name or acronym in the Questions box on eligible applicant emails. Advisor emails omit the box.",
+        "default": {}
+      }
+    }
+  ]
+}

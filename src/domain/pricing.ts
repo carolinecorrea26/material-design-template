@@ -1,10 +1,10 @@
-import pricingDocument from "../../requirements/global/formulas/pricing.json";
+import pricingDocument from "../../requirements/global/coverage/formulas/pricing.json";
 import type { CoverageApplicantId, CoverageDefinition, RiderDefinition } from "./coverage";
 import { categoryMonthly, monthlyPremium, premiumForFrequency, pricingFormulas, syntheticQuotePrice, type RiderCharge } from "./pricingFormulas.mjs";
 import type { MockRatingService } from './mockRating';
 import type { PaymentFrequency } from './paymentPolicy';
 
-/** Mock pricing from requirements/global/formulas/pricing.json; PRASE is not connected. */
+/** Mock pricing from requirements/global/coverage/formulas/pricing.json; PRASE is not connected. */
 const formulas = pricingFormulas(pricingDocument);
 type Priced = Pick<CoverageDefinition, "id" | "categoryId" | "riders">;
 

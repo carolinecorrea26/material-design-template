@@ -1,0 +1,88 @@
+{
+  "products": {
+    "li-group-term": {
+      "name": "Family Group Life Insurance",
+      "groupPolicySitus": "IL",
+      "applicantNotes": {
+        "child": "The member must already have or request coverage under Family Group Life to add a child."
+      }
+    },
+    "di-basic-protection": {
+      "groupPolicySitus": "IL"
+    },
+    "li-10yr": {
+      "groupPolicySitus": "IL",
+      "applicantNotes": {
+        "child": "Child coverage requires the AVMA member to be insured under this plan. The member can apply for coverage in the same application."
+      }
+    },
+    "li-20yr": {
+      "groupPolicySitus": "IL",
+      "applicantNotes": {
+        "child": "Child coverage requires the AVMA member to be insured under this plan. The member can apply for coverage in the same application."
+      }
+    },
+    "li-50plus": {
+      "name": "45+ Term Life Advanced Insurance",
+      "groupPolicySitus": "IL"
+    },
+    "li-add": {
+      "groupPolicySitus": "IL"
+    },
+    "di-ltd": {
+      "groupPolicySitus": "IL"
+    },
+    "di-ltd-plus": {
+      "name": "Student Loan Disability Insurance",
+      "groupPolicySitus": "IL"
+    },
+    "di-short-term": {
+      "groupPolicySitus": "IL"
+    },
+    "sh-critical-illness": {
+      "groupPolicySitus": "IL"
+    },
+    "oo-professional": {
+      "groupPolicySitus": "IL"
+    },
+    "sh-hospital-income": {
+      "groupPolicySitus": "IL",
+      "name": "Hospital Indemnity Insurance",
+      "productWarning": {
+        "severity": "info",
+        "presentation": "required-disclosure",
+        "message": "THIS IS A SUPPLEMENT TO HEALTH INSURANCE AND IS NOT A SUBSTITUTE FOR MAJOR MEDICAL COVERAGE. LACK OF MAJOR MEDICAL COVERAGE (OR OTHER MINIMUM ESSENTIAL COVERAGE) MAY RESULT IN AN ADDITIONAL PAYMENT WITH YOUR TAXES."
+      },
+      "coverageNote": "Coverage is subject to a pre-existing condition limitation. Please see the brochure for details.",
+      "applicantNotes": {
+        "child": "The child benefit cannot exceed the benefit of the member or spouse who is insured or applying. A child can be covered by only one parent."
+      }
+    }
+  },
+  "plannedRequirements": [
+    {
+      "id": "avma-45plus-portal-health-questions",
+      "name": "45+ Term Life health questions in the portal",
+      "productKey": "li-50plus",
+      "status": "planned",
+      "source": "MCR v78 Main!U190:X190 and AVMA Age and Amount 9.8.25, 45+ Term Life Advance (G-14884-5)",
+      "statement": "The underwriting guide assigns Simplified Issue with Tele-SNR to members and spouses ages 45 through 74. Which health questions, if any, does the member or spouse answer directly in the portal for this plan?"
+    },
+    {
+      "id": "avma-short-term-disability-portal-health-questions",
+      "name": "Short-Term Disability health questions in the portal",
+      "productKey": "di-short-term",
+      "status": "planned",
+      "source": "MCR v78 Main!E194, Main!H194 and Main!U194:X194",
+      "statement": "Short-Term Disability requires medical underwriting for members. For a standard AVMA member applying for Plan 1 or Plan 2, which health questions appear in the portal and what conditions trigger them?"
+    },
+    {
+      "id": "avma-additional-ltd-riders",
+      "name": "Own Occupation Plus submission code",
+      "status": "planned",
+      "source": "MCR v78 Main!L192, Riders!A39:H39 and Riders!A51:H51",
+      "statement": "The Riders sheet documents R33 for Own Occupation Plus. Main!L192 uses R33a. Which code does the receiving system accept for this LTD plan? Family Caregiver (R45) is marked not live and is excluded from the current offer.",
+      "productKey": "di-ltd"
+    }
+  ]
+}

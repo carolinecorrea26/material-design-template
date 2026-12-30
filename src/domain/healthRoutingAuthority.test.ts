@@ -5,7 +5,7 @@ import { freshStartSource, withFreshStartCatalog } from './freshStartCatalog';
 import { compileApplicationSiteIdentities } from './requirementApplicationCatalog.mjs';
 import { getPageDefinitions } from '../config/pages';
 import { resolveClientPages } from '../config/resolvers/resolveClientPages';
-import { getLibraryPages } from '../pages/admin/library/libraryInspection';
+import { getLibraryPages } from '../pages/admin/library/shared/libraryInspection';
 import type { SharedCatalog } from '../persistence/sharedCatalog';
 import { applicationUnderwriting } from './coverageRuntime';
 import { coverageUnlocksPage, libraryFlowContext, resolvePageParticipation, siteFlowContext } from '../config/flowGates';

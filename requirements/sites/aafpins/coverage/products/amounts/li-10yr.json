@@ -1,0 +1,134 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-10yr.member.amount",
+      "key": "{{site}}.li-10yr.member.amount",
+      "sourceReference": "Main!H7",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-10yr",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-10yr.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse.amount",
+      "key": "{{site}}.li-10yr.spouse.amount",
+      "sourceReference": "Main!I7",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-10yr",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-10yr.spouse.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.child.amount",
+      "key": "{{site}}.li-10yr.child.amount",
+      "sourceReference": "Main!AQ7; user confirmed child benefit bands",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-10yr",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-10yr.child.pattern",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-10yr.member.pattern",
+      "key": "{{site}}.li-10yr.member.pattern",
+      "sourceReference": "Main!H7",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse.pattern",
+      "key": "{{site}}.li-10yr.spouse.pattern",
+      "sourceReference": "Main!I7",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-10yr.child.pattern",
+      "key": "{{site}}.li-10yr.child.pattern",
+      "sourceReference": "Main!AQ7; user confirmed child benefit bands",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-10yr.member.pattern.band",
+      "key": "{{site}}.li-10yr.member.pattern.band",
+      "sourceReference": "Main!H7",
+      "amountPatternKey": "{{site}}.li-10yr.member.pattern",
+      "minimum": 100000,
+      "maximum": 3000000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse.pattern.band",
+      "key": "{{site}}.li-10yr.spouse.pattern.band",
+      "sourceReference": "Main!I7",
+      "amountPatternKey": "{{site}}.li-10yr.spouse.pattern",
+      "minimum": 100000,
+      "maximum": 2000000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "amountOptions": [
+    {
+      "id": "{{site}}.li-10yr.child.pattern.1000",
+      "key": "{{site}}.li-10yr.child.pattern.1000",
+      "sourceReference": "Main!AQ7; user confirmed child benefit bands",
+      "amountPatternKey": "{{site}}.li-10yr.child.pattern",
+      "value": "1000",
+      "label": "1000",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.child.pattern.10000",
+      "key": "{{site}}.li-10yr.child.pattern.10000",
+      "sourceReference": "Main!AQ7; user confirmed child benefit bands",
+      "amountPatternKey": "{{site}}.li-10yr.child.pattern",
+      "value": "10000",
+      "label": "10000",
+      "position": 1
+    }
+  ]
+}

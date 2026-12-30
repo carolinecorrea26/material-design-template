@@ -1,0 +1,27 @@
+{
+  "fields": [
+    {
+      "id": "rate-frequency",
+      "name": "Rate frequency",
+      "type": "radio",
+      "label": "Toggle between monthly and annual",
+      "options": [
+        {
+          "value": "monthly",
+          "label": "Monthly"
+        },
+        {
+          "value": "annual",
+          "label": "Annual"
+        }
+      ]
+    },
+    {
+      "id": "monthly-benefit-amount",
+      "name": "Monthly benefit amount",
+      "type": "dropdown",
+      "label": "Monthly benefit amount",
+      "options": "product-defined"
+    }
+  ]
+}

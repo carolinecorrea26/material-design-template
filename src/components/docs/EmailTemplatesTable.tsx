@@ -6,7 +6,7 @@ import type { PrototypeLibrary } from '../../domain/prototypeLibrary';
 import { LibraryProjectContext, matchesLibraryProject } from '../../domain/libraryProjectState';
 import type { DatabaseSchema } from '../../persistence/types';
 import { getMockEmailSamples } from '../../utils/mockEmail';
-import LibraryLink from '../../pages/admin/library/LibraryLink';
+import LibraryLink from '../../pages/admin/library/shared/LibraryLink';
 import AppModal from '../layout/AppModal';
 import EmailPreview from './EmailPreview';
 import { emailSiteAssignments, emailTemplateRows, type EmailRecipient, type EmailTemplateRow } from './emailTemplateRows';
@@ -38,7 +38,7 @@ export default function EmailTemplatesTable({ siteId, library, assignments }: {
   for (const row of emailTemplateRows) {
     if (!matchesLibraryProject(row, project && { ...project, state: 'All' })) continue;
     if (emailPath && row.trigger.view !== emailPath) continue;
-    if (exact ? row !== exact : query && ![row.title, row.type, row.flow, row.globalSubject, ...row.recipients].join(' ').toLowerCase().includes(query)) continue;
+    if (exact ? row !== exact : query && ![row.title, row.type, row.flows.join(' and '), row.globalSubject, ...row.recipients].join(' ').toLowerCase().includes(query)) continue;
     const group = groups.get(row.trigger.rule) ?? [];
     group.push(row);
     groups.set(row.trigger.rule, group);
@@ -81,7 +81,7 @@ export default function EmailTemplatesTable({ siteId, library, assignments }: {
           const assignment = assignmentByTemplate.get(row.type);
           const subject = previews.find(message => message.type === row.type)?.subject ?? row.globalSubject;
           return <TableRow key={row.id}>
-            <TableCell>{row.flow}</TableCell>
+            <TableCell>{row.flows.join(' and ')}</TableCell>
             <TableCell>{row.recipients.join(' or ')}</TableCell>
             <TableCell><Stack spacing={0.5}>
               {global ? <Typography variant="body2" fontWeight={600}>{row.title}</Typography> :

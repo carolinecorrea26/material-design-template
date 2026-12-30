@@ -1,4 +1,4 @@
-import peopleContent from "../../requirements/global/content/people.json";
+import peopleContent from "../../requirements/global/content/wording/people.json";
 import PersonRoundedIcon from "@mui/icons-material/PersonRounded";
 import SupervisorAccountRoundedIcon from "@mui/icons-material/SupervisorAccountRounded";
 import EscalatorWarningRoundedIcon from "@mui/icons-material/EscalatorWarningRounded";

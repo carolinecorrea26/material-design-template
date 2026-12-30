@@ -1,0 +1,19 @@
+{
+  "brandingProfiles": [
+    {
+      "id": "site:{{site}}",
+      "key": "site:{{site}}",
+      "definition": {
+        "name": "Nurses Services Organization",
+        "acronym": "NSO",
+        "logo": "/client/nso/logo.png",
+        "logoAlt": "NSO Logo"
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:brandingProfiles/client:nso"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "siteAssociations": [
+    {
+      "id": "{{site}}--american-veterinary-medical-association",
+      "key": "{{site}}--american-veterinary-medical-association",
+      "siteKey": "{{site}}",
+      "associationKey": "american-veterinary-medical-association",
+      "enabled": true,
+      "position": 2,
+      "sourceReference": "User confirmed the AVMA association for the graduate Site"
+    }
+  ]
+}

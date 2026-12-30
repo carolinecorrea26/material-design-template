@@ -1,0 +1,144 @@
+{
+  "productIdentifiers": [
+    {
+      "id": "{{site}}.li-group-term.reviewed-identifier.gNumber",
+      "key": "{{site}}.li-group-term.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E187",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-14884-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.reviewed-identifier.planCode",
+      "key": "{{site}}.li-group-term.reviewed-identifier.planCode",
+      "sourceReference": "Main!G187",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "kind": "planCode",
+      "definition": {
+        "primary": "101"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.reviewed-identifier.gNumber",
+      "key": "{{site}}.li-10yr.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E188",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-14885-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.reviewed-identifier.planCode",
+      "key": "{{site}}.li-10yr.reviewed-identifier.planCode",
+      "sourceReference": "Main!G188",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "kind": "planCode",
+      "definition": {
+        "primary": "102"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-identifier.gNumber",
+      "key": "{{site}}.li-20yr.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E189",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-14886-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.reviewed-identifier.planCode",
+      "key": "{{site}}.li-20yr.reviewed-identifier.planCode",
+      "sourceReference": "Main!G189",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "kind": "planCode",
+      "definition": {
+        "primary": "121"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-50plus.reviewed-identifier.gNumber",
+      "key": "{{site}}.li-50plus.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E190",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-50plus",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-14884-5"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-50plus.reviewed-identifier.planCode",
+      "key": "{{site}}.li-50plus.reviewed-identifier.planCode",
+      "sourceReference": "Main!G190",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-50plus",
+      "kind": "planCode",
+      "definition": {
+        "primary": "153"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.reviewed-identifier.gNumber",
+      "key": "{{site}}.sh-critical-illness.reviewed-identifier.gNumber",
+      "sourceReference": "Main!E195",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "sh-critical-illness",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-14884-6"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.reviewed-identifier.planCode",
+      "key": "{{site}}.sh-critical-illness.reviewed-identifier.planCode",
+      "sourceReference": "Main!G195",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "sh-critical-illness",
+      "kind": "planCode",
+      "definition": {
+        "primary": "305"
+      },
+      "position": 0
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { allFlows } from '../content/docs/flows';
 import navigation from '../../requirements/global/navigation.json';
-import content from '../../requirements/global/content/application.json';
+import content from '../../requirements/global/content/wording/application.json';
 import { flowStageDetail, flowStages } from './flowStages.mjs';
 import { computeFlowLayout } from '../components/docs/flows/layout';
 import { intersects, segmentCrossesRect } from '../components/docs/flows/routing';

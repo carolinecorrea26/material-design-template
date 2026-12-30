@@ -1,0 +1,26 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "prototype-handoffs",
+      "key": "prototype-handoffs",
+      "position": 0,
+      "sourceReference": "requirements/global/prototype-fixtures/handoffs.json; user DocuSign configuration review November 17, 2026",
+      "definition": {
+        "path": [
+          "prototypeHandoffs"
+        ],
+        "metadata": {
+          "label": "External prototype screens",
+          "group": "Prototype fixtures",
+          "scope": "Global template",
+          "description": "Shared ordered screen configuration for the QuickDecision℠ and DocuSign prototype handoffs. Effective Sites may replace either page sequence; an omitted page inherits its global sequence. Each sequence must contain at least one screen with alternative text and a local /prototype/ image path or placeholder. These illustrations do not configure production signing, medical questions, legal wording or completion requirements.",
+          "options": [
+            "Ordered screens: alt plus local src or placeholder; optional placeholder with an image"
+          ],
+          "usedIn": "QuickDecision℠ and DocuSign · Library · prototype · Storybook",
+          "sourcePath": "requirements/global/configurations/definitions/prototype-handoffs.json#configurationDefinitions/prototype-handoffs; requirements/global/prototype-fixtures/handoffs.json; requirements/sites/<site>/configurations/prototype-handoffs.json"
+        }
+      }
+    }
+  ]
+}

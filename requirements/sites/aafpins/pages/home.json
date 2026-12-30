@@ -1,0 +1,9 @@
+{
+  "page": "home",
+  "content": {
+    "home.hero.image": {
+      "src": "/images/heroes/parent-and-child-at-desk.png",
+      "alt": "A parent and child looking at a tablet together at a desk"
+    }
+  }
+}

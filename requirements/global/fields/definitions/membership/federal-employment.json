@@ -1,0 +1,123 @@
+{
+  "fields": [
+    {
+      "id": "waepa-declaration",
+      "label": "By submitting this application, I attest that the answers to the questions herein are true.",
+      "required": true,
+      "type": "checkbox",
+      "visibilityConditionId": "condition-membership-waepa-new",
+      "name": "Waepa declaration"
+    },
+    {
+      "id": "waepa-attestation",
+      "labelVariant": "standard",
+      "label": "I hereby attest that I am a U.S. citizen and meet one of the following qualifications:",
+      "placeholder": "Select one",
+      "required": true,
+      "options": [
+        {
+          "value": "federal-active",
+          "label": "I am a civilian federal employee of the U.S. government actively at work"
+        },
+        {
+          "value": "former-federal",
+          "label": "I am a former federal employee"
+        },
+        {
+          "value": "spouse-associate",
+          "label": "I am a spouse of a WAEPA member and want to apply as an Associate member"
+        },
+        {
+          "value": "child-associate",
+          "label": "I am an Adult Child/Step-Child of a WAEPA member and want to apply as an Associate member"
+        },
+        {
+          "value": "parent-associate",
+          "label": "I am a parent/parent-in-law of a WAEPA member and want to apply as an Associate Member"
+        },
+        {
+          "value": "sibling-associate",
+          "label": "I am a sibling of a WAEPA member and want to apply as an Associate Member"
+        }
+      ],
+      "type": "dropdown",
+      "visibilityConditionId": "condition-membership-waepa-new",
+      "name": "Waepa attestation"
+    },
+    {
+      "id": "waepa-employer",
+      "label": "I am employed by",
+      "placeholder": "Search or select agency",
+      "required": true,
+      "options": {
+        "list": "federal-employers"
+      },
+      "type": "searchable-select",
+      "visibilityConditionId": "condition-waepa-federal-active",
+      "name": "Waepa employer"
+    },
+    {
+      "id": "waepa-start-date",
+      "label": "Start Date",
+      "required": true,
+      "type": "date",
+      "visibilityConditionId": "condition-waepa-federal-active",
+      "name": "Waepa start date"
+    },
+    {
+      "id": "waepa-retired-employer",
+      "label": "I was employed by",
+      "placeholder": "Search or select agency",
+      "required": true,
+      "options": {
+        "list": "federal-employers"
+      },
+      "type": "searchable-select",
+      "visibilityConditionId": "condition-waepa-federal-annuitant",
+      "name": "Waepa retired employer"
+    },
+    {
+      "id": "waepa-retirement-date",
+      "label": "Retirement Date",
+      "required": true,
+      "type": "date",
+      "visibilityConditionId": "condition-waepa-federal-annuitant",
+      "name": "Waepa retirement date"
+    },
+    {
+      "id": "waepa-member-first-name",
+      "label": "Member First Name",
+      "required": true,
+      "autoComplete": "given-name",
+      "type": "text",
+      "visibilityConditionId": "condition-waepa-associated-member",
+      "name": "Waepa member first name"
+    },
+    {
+      "id": "waepa-member-last-name",
+      "label": "Member Last Name",
+      "required": true,
+      "autoComplete": "family-name",
+      "type": "text",
+      "visibilityConditionId": "condition-waepa-associated-member",
+      "name": "Waepa member last name"
+    },
+    {
+      "id": "waepa-member-id",
+      "label": "WAEPA Member ID",
+      "required": false,
+      "type": "text",
+      "visibilityConditionId": "condition-waepa-associated-member",
+      "name": "Waepa member ID"
+    },
+    {
+      "id": "waepa-member-middle-initial",
+      "label": "Middle initial",
+      "required": false,
+      "maxLength": 1,
+      "type": "text",
+      "visibilityConditionId": "condition-waepa-associated-member",
+      "name": "Waepa member middle initial"
+    }
+  ]
+}

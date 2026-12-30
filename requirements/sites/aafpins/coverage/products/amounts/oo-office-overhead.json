@@ -1,0 +1,47 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.oo-office-overhead.member.amount",
+      "key": "{{site}}.oo-office-overhead.member.amount",
+      "sourceReference": "Main!H11",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "oo-office-overhead",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.oo-office-overhead.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.oo-office-overhead.member.pattern",
+      "key": "{{site}}.oo-office-overhead.member.pattern",
+      "sourceReference": "Main!H11",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.oo-office-overhead.member.pattern.band",
+      "key": "{{site}}.oo-office-overhead.member.pattern.band",
+      "sourceReference": "Main!H11",
+      "amountPatternKey": "{{site}}.oo-office-overhead.member.pattern",
+      "minimum": 100,
+      "maximum": 15000,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

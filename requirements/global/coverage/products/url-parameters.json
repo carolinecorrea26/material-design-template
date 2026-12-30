@@ -1,0 +1,555 @@
+{
+  "urlParameters": [
+    {
+      "id": "form",
+      "key": "form",
+      "displayId": 186506850744266,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "parameter": "form",
+      "behavior": "From the landing URL, advisor opens Advisor Login. A valid effective page ID or display name opens that page. A valid named destination takes precedence over apply. The route preserves Site and application entry context.",
+      "status": "Migrated"
+    },
+    {
+      "id": "apply",
+      "key": "apply",
+      "displayId": 215954095068160,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "parameter": "apply",
+      "behavior": "apply=form on the landing URL opens the first enabled application page. Preserves current draft answers and normal session checks, Site context and other application entry parameters.",
+      "status": "Migrated"
+    },
+    {
+      "id": "applicant",
+      "key": "applicant",
+      "displayId": 207093415344802,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "parameter": "applicant",
+      "behavior": "Restrict the effective Site offering to supported member or member,spouse applicants. applicant=member hides the Eligibility dependent question and spouse/child availability rows. applicant=member,spouse hides Child from Eligibility and child availability rows. Coverage Information retains the allowed applicant amount rows independently of form choices. Product controls, applicable sections, cart, preview and Receipt honor the same restriction. The URL never enables people/products absent from Site assignments. Site-scoped entry context persists across routes and resume; a new category/product campaign without applicant clears an older applicant restriction. Unsupported values clear the URL restriction while retaining Site/product limits.",
+      "status": "Modified"
+    },
+    {
+      "id": "category",
+      "key": "category",
+      "displayId": 182663066127268,
+      "providedBy": null,
+      "sourceReference": "Global Coverage URL review November 16, 2026; shared runtime and confirmed user decisions",
+      "parameter": "category",
+      "behavior": "Restricts the effective Site offering to the listed categories, including comma-separated categories. categories is an equivalent alias. If both names are supplied, category takes precedence, including an empty value. Values are trimmed and case-insensitive; all clears the category restriction. Unknown or empty category scope offers no matching products rather than expanding the offering. Product and applicant restrictions still intersect. Both names start a new category campaign and clear omitted previous campaign controls. Saved entry context uses the canonical category key and persists across routes and resume.",
+      "status": "Modified"
+    },
+    {
+      "id": "categories",
+      "key": "categories",
+      "displayId": 139272639120656,
+      "providedBy": null,
+      "sourceReference": "Global Coverage URL review November 16, 2026; shared runtime and confirmed user decisions",
+      "parameter": "categories",
+      "behavior": "Equivalent alias of category, including comma-separated values, all, product intersection and campaign reset/persistence. category wins when both names are present, including an empty category. The application stores one canonical category value; this is not a separate Site setting.",
+      "status": "Migrated"
+    },
+    {
+      "id": "prods",
+      "key": "prods",
+      "displayId": 139587300858718,
+      "providedBy": null,
+      "sourceReference": "Global Coverage URL review November 16, 2026; shared runtime and confirmed user decisions",
+      "parameter": "prods",
+      "entryValidation": {
+        "requiredParameter": "category",
+        "alias": "categories",
+        "errorPage": "error-400"
+      },
+      "behavior": "Restricts display to assigned products matching the comma-separated G-numbers and any assigned products that a match requires as new coverage. Prerequisite products shown through this rule are limited to the required applicant. An entry with prods requires a nonempty category or categories value and opens the shared 400 error page if that value is missing or blank. If both names appear, category takes precedence. A matched applicant or membership variant G-number shows the product. Application answers and effective Site policy resolve eligible applicants, options and downstream identifiers. Product, category and applicant scopes intersect. Unavailable or malformed IDs never enable products. Saved application scope persists across routes and resume.",
+      "status": "Migrated"
+    },
+    {
+      "id": "dprods",
+      "key": "dprods",
+      "displayId": 178021570866978,
+      "providedBy": null,
+      "sourceReference": "Global Coverage URL review November 16, 2026; shared runtime and confirmed user decisions",
+      "parameter": "dprods",
+      "behavior": "Uses comma-separated G-numbers. Disables the listed products’ Coverage amount dropdowns only when amt supplies one valid, unambiguous, currently permitted positive amount for that product/applicant. Missing, malformed, duplicate or unavailable amt values do not create a URL-driven lock. Fixed child benefits and other applicants validate independently. This does not select coverage, enable products or waive eligibility/amount limits. Explicit Site/product/applicant amount-lock configuration remains independent.",
+      "status": "Migrated"
+    },
+    {
+      "id": "featured_prod",
+      "key": "featured_prod",
+      "displayId": 173621440327702,
+      "providedBy": null,
+      "sourceReference": "Global Coverage URL review November 16, 2026; shared runtime and confirmed user decisions",
+      "parameter": "featured_prod",
+      "behavior": "Displays a Featured chip on the listed available product on Coverage and prioritizes that product and its category across shared product/category displays. It takes precedence over firstCategory and configured ordering. It does not enable a product, change eligibility or elect coverage. Unmatched values do not change ordering; campaign presentation persists across routes and resume.",
+      "status": "Modified"
+    },
+    {
+      "id": "preselect",
+      "key": "preselect",
+      "displayId": 159512586506588,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "parameter": "preselect",
+      "behavior": "When preselect=TRUE, initially select all base products and participating applicants offered on Coverage, within effective Site, URL and eligibility constraints. Do not select optional riders or bypass validation. Apply once per application; preserve subsequent edits and restored selections.",
+      "status": "Modified"
+    },
+    {
+      "id": "qt",
+      "key": "qt",
+      "displayId": 1249304666665,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "parameter": "qt",
+      "behavior": "Not supported in the new template.",
+      "status": "Removed"
+    },
+    {
+      "id": "pmt",
+      "key": "pmt",
+      "displayId": 42070168353309,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "parameter": "pmt",
+      "behavior": "Not supported in the new template.",
+      "status": "Removed"
+    },
+    {
+      "id": "amt",
+      "key": "amt",
+      "displayId": 208095189030670,
+      "providedBy": null,
+      "sourceReference": "Global Coverage URL review November 16, 2026; shared runtime and confirmed user decisions",
+      "parameter": "amt",
+      "behavior": "Sets Coverage amount defaults for the listed G-number products using comma-separated G-number_amount pairs. Apply a specified amount only where it is currently permitted for the applicant; otherwise retain the valid configured default or minimum. Missing/malformed/duplicate values do not expand allowed choices. Defaults do not elect coverage or riders. Preserve saved editable choices; a valid dprods lock enforces its currently valid amt. Campaign values persist with the application.",
+      "status": "Migrated"
+    },
+    {
+      "id": "mrate",
+      "key": "mrate",
+      "displayId": 280653052589881,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "parameter": "mrate",
+      "behavior": "Not supported in the new template.",
+      "status": "Removed"
+    },
+    {
+      "id": "association",
+      "key": "association",
+      "displayId": 7898330249331,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "parameter": "association",
+      "behavior": "Accepts a canonical Association ID, such as akron-bar-association, from the active Site’s enabled Association assignments; arbitrary strings are rejected.\nThe resolved Association supplies the membership attestation name and can supply the displayed logo when the Site enables Association branding.\nA missing or invalid required value produces a blocking validation state instead of choosing an arbitrary Association.",
+      "status": "Migrated"
+    },
+    {
+      "id": "campaign",
+      "key": "campaign",
+      "displayId": 198300801237870,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "parameter": "campaign",
+      "behavior": "Carry the campaign code to production analytics, XML and the application PDF when those integrations are implemented. The prototype does not consume this parameter.",
+      "status": "Planned"
+    },
+    {
+      "id": "ctg",
+      "key": "ctg",
+      "displayId": 279563568773700,
+      "providedBy": null,
+      "sourceReference": "Global Coverage URL review November 16, 2026; shared runtime and confirmed user decisions",
+      "parameter": "ctg",
+      "behavior": "Legacy parameter replaced by firstCategory. ctg is ignored by the new template.",
+      "status": "Removed"
+    },
+    {
+      "id": "nc",
+      "key": "nc",
+      "displayId": 266231601818111,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "parameter": "nc",
+      "behavior": "Not supported in the new template.",
+      "status": "Removed"
+    },
+    {
+      "id": "URLClickedFrom",
+      "key": "URLClickedFrom",
+      "displayId": 197672447579978,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "parameter": "URLClickedFrom",
+      "behavior": "Identify return visits from production autosave email links when return attribution is implemented. The prototype does not consume this parameter.",
+      "status": "Planned"
+    },
+    {
+      "id": "app",
+      "key": "app",
+      "displayId": 192702022703951,
+      "providedBy": null,
+      "sourceReference": "Legacy URL inventory; user confirmation December 2, 2026",
+      "parameter": "app",
+      "behavior": "The legacy parameter has no confirmed behavior for the new template and remains inactive.",
+      "status": "Unresolved"
+    },
+    {
+      "id": "variant",
+      "key": "variant",
+      "parameter": "variant",
+      "behavior": "Home preview override. default and hero-image are supported Site configurations; welcome-back and quoteFirst are retained preview modes only. A valid URL value overrides the requested Home presentation, subject to rate/quote availability. Invalid values use the effective Site/default presentation. Does not enable products or quoting.",
+      "status": "Implemented",
+      "sourceReference": "Global Home/template URL contract; src/pages/Home.tsx; src/config/template/resolveTemplate.ts"
+    },
+    {
+      "id": "template",
+      "key": "template",
+      "parameter": "template",
+      "behavior": "Valid URL selection overrides the session and Site template and is stored for the session. Otherwise use a valid stored selection, the effective Site template and the global default, in that order.",
+      "status": "Implemented",
+      "sourceReference": "Global Home/template URL contract; src/pages/Home.tsx; src/config/template/resolveTemplate.ts"
+    },
+    {
+      "id": "flow",
+      "key": "flow",
+      "parameter": "flow",
+      "behavior": "flow=advisor identifies the applicant in an advisor-prepared application. flow=advisor-recovery identifies the advisor's own Resume retry path. Both are presentation hints. The recovery service independently validates the actor and chooses the destination after verification.",
+      "status": "Implemented",
+      "sourceReference": "Existing Review/resume advisor handoff; Review final audit November 13, 2026; src/pages/Review.tsx"
+    },
+    {
+      "id": "mfaSessionId",
+      "key": "mfaSessionId",
+      "parameter": "mfaSessionId",
+      "behavior": "Identifies the Site-scoped, tab-local verification session after delivery-method Next consumes the email link. Code and method-return URLs use the session ID; verification proof stays in the separate recovery handle. A session ID without matching tab context opens Session expired. The service validates proof, Site, recipient, deadlines and application locks independently.",
+      "status": "Implemented",
+      "sourceReference": "Global Resume URL contract; requirements/global/rules/advisor-resume.json; src/services/applicantSaveService.ts"
+    },
+    {
+      "id": "firstCategory",
+      "key": "firstCategory",
+      "parameter": "firstCategory",
+      "behavior": "Prioritizes the named available category wherever coverage categories are presented. Uses a single category ID, case-insensitive. featured_prod takes precedence, then firstCategory, then effective configured/global ordering. Unknown or unavailable categories do not expand the offering or change elections. Replaces ctg; presentation persists across routes and resume.",
+      "status": "Implemented",
+      "sourceReference": "Global Coverage URL review November 16, 2026; replaces legacy ctg"
+    }
+  ],
+  "urlParameterValues": [
+    {
+      "id": "form.advisor",
+      "key": "form.advisor",
+      "displayId": 179493061591711,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "form",
+      "value": "advisor"
+    },
+    {
+      "id": "form.pageName",
+      "key": "form.pageName",
+      "displayId": 138595459710921,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "form",
+      "value": "pageName"
+    },
+    {
+      "id": "apply.form",
+      "key": "apply.form",
+      "displayId": 161522534429759,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "apply",
+      "value": "form"
+    },
+    {
+      "id": "applicant.member",
+      "key": "applicant.member",
+      "displayId": 20038037084721,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "applicant",
+      "value": "member"
+    },
+    {
+      "id": "applicant.member,spouse",
+      "key": "applicant.member,spouse",
+      "displayId": 244532883257816,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "applicant",
+      "value": "member,spouse"
+    },
+    {
+      "id": "category.li",
+      "key": "category.li",
+      "displayId": 144150724216216,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "category",
+      "value": "li"
+    },
+    {
+      "id": "category.di",
+      "key": "category.di",
+      "displayId": 144150722723296,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "category",
+      "value": "di"
+    },
+    {
+      "id": "category.oo",
+      "key": "category.oo",
+      "displayId": 150747793439557,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "category",
+      "value": "oo"
+    },
+    {
+      "id": "category.sh",
+      "key": "category.sh",
+      "displayId": 151847301279788,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "category",
+      "value": "sh"
+    },
+    {
+      "id": "category.ad",
+      "key": "category.ad",
+      "displayId": 143051211641010,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "category",
+      "value": "ad"
+    },
+    {
+      "id": "categories.li",
+      "key": "categories.li",
+      "displayId": 63138301447256,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "categories",
+      "value": "li"
+    },
+    {
+      "id": "categories.di",
+      "key": "categories.di",
+      "displayId": 63138299954336,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "categories",
+      "value": "di"
+    },
+    {
+      "id": "categories.oo",
+      "key": "categories.oo",
+      "displayId": 69735370670597,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "categories",
+      "value": "oo"
+    },
+    {
+      "id": "categories.sh",
+      "key": "categories.sh",
+      "displayId": 70834878510828,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "categories",
+      "value": "sh"
+    },
+    {
+      "id": "categories.ad",
+      "key": "categories.ad",
+      "displayId": 62038788872050,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "categories",
+      "value": "ad"
+    },
+    {
+      "id": "prods.G-0000-0",
+      "key": "prods.G-0000-0",
+      "displayId": 277726395218590,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "prods",
+      "value": "G-0000-0"
+    },
+    {
+      "id": "dprods.G-0000-0",
+      "key": "dprods.G-0000-0",
+      "displayId": 46903164618892,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "dprods",
+      "value": "G-0000-0"
+    },
+    {
+      "id": "featured_prod.G-0000-0",
+      "key": "featured_prod.G-0000-0",
+      "displayId": 237905755686282,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "featured_prod",
+      "value": "G-0000-0"
+    },
+    {
+      "id": "preselect.TRUE",
+      "key": "preselect.TRUE",
+      "displayId": 55235234992637,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "preselect",
+      "value": "TRUE"
+    },
+    {
+      "id": "amt.G-0000-0_2000000",
+      "key": "amt.G-0000-0_2000000",
+      "displayId": 37885226661599,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "amt",
+      "value": "G-0000-0_2000000"
+    },
+    {
+      "id": "campaign.abc",
+      "key": "campaign.abc",
+      "displayId": 277825661024355,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "campaign",
+      "value": "abc"
+    },
+    {
+      "id": "URLClickedFrom.email",
+      "key": "URLClickedFrom.email",
+      "displayId": 162821545059991,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "URLClickedFrom",
+      "value": "email"
+    },
+    {
+      "id": "app.CIR",
+      "key": "app.CIR",
+      "displayId": 111896734770234,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "app",
+      "value": "CIR"
+    },
+    {
+      "id": "app.ABI",
+      "key": "app.ABI",
+      "displayId": 33831245885218,
+      "providedBy": null,
+      "sourceReference": "src/content/docs/urlParameters.ts",
+      "urlParameterKey": "app",
+      "value": "ABI"
+    },
+    {
+      "id": "variant.default",
+      "key": "variant.default",
+      "urlParameterKey": "variant",
+      "value": "default"
+    },
+    {
+      "id": "variant.hero-image",
+      "key": "variant.hero-image",
+      "urlParameterKey": "variant",
+      "value": "hero-image"
+    },
+    {
+      "id": "variant.welcome-back",
+      "key": "variant.welcome-back",
+      "urlParameterKey": "variant",
+      "value": "welcome-back"
+    },
+    {
+      "id": "variant.quoteFirst",
+      "key": "variant.quoteFirst",
+      "urlParameterKey": "variant",
+      "value": "quoteFirst"
+    },
+    {
+      "id": "template.single",
+      "key": "template.single",
+      "urlParameterKey": "template",
+      "value": "single"
+    },
+    {
+      "id": "template.express",
+      "key": "template.express",
+      "urlParameterKey": "template",
+      "value": "express"
+    },
+    {
+      "id": "template.multi",
+      "key": "template.multi",
+      "urlParameterKey": "template",
+      "value": "multi"
+    },
+    {
+      "id": "flow.advisor",
+      "key": "flow.advisor",
+      "urlParameterKey": "flow",
+      "value": "advisor",
+      "sourceReference": "Shared advisor-prepared applicant context"
+    },
+    {
+      "id": "flow.advisor-recovery",
+      "key": "flow.advisor-recovery",
+      "urlParameterKey": "flow",
+      "value": "advisor-recovery",
+      "sourceReference": "Advisor Resume retry presentation; requirements/global/rules/advisor-resume.json"
+    },
+    {
+      "id": "category.all",
+      "key": "category.all",
+      "urlParameterKey": "category",
+      "value": "all"
+    },
+    {
+      "id": "categories.all",
+      "key": "categories.all",
+      "urlParameterKey": "categories",
+      "value": "all"
+    },
+    {
+      "id": "firstCategory.li",
+      "key": "firstCategory.li",
+      "urlParameterKey": "firstCategory",
+      "value": "li"
+    },
+    {
+      "id": "firstCategory.ad",
+      "key": "firstCategory.ad",
+      "urlParameterKey": "firstCategory",
+      "value": "ad"
+    },
+    {
+      "id": "firstCategory.di",
+      "key": "firstCategory.di",
+      "urlParameterKey": "firstCategory",
+      "value": "di"
+    },
+    {
+      "id": "firstCategory.oo",
+      "key": "firstCategory.oo",
+      "urlParameterKey": "firstCategory",
+      "value": "oo"
+    },
+    {
+      "id": "firstCategory.sh",
+      "key": "firstCategory.sh",
+      "urlParameterKey": "firstCategory",
+      "value": "sh"
+    }
+  ]
+}

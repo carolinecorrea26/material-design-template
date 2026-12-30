@@ -1,0 +1,49 @@
+{
+  "siteFeatures": [
+    {
+      "id": "{{site}}.feature-health-flows",
+      "key": "{{site}}.feature-health-flows",
+      "sourceReference": "Main!U7:AG11; New UX Multi-page Requirements!E47:G47; User request, December 11, 2026",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-health-flows",
+      "enabled": true,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.feature-instant-quote",
+      "key": "{{site}}.feature-instant-quote",
+      "sourceReference": "Main!AM7:AM9; New UX Multi-page Requirements!E47:G47",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-instant-quote",
+      "enabled": true,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.feature-coverage-brochure",
+      "key": "{{site}}.feature-coverage-brochure",
+      "sourceReference": "Main!U7:AG11; New UX Multi-page Requirements!E47:G47; User request, December 11, 2026",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-coverage-brochure",
+      "enabled": true,
+      "position": 2
+    },
+    {
+      "id": "{{site}}.feature-online-payment",
+      "key": "{{site}}.feature-online-payment",
+      "sourceReference": "Main!U7:AG11; New UX Multi-page Requirements!E47:G47; User request, December 11, 2026",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-online-payment",
+      "enabled": true,
+      "position": 3
+    },
+    {
+      "id": "{{site}}.feature-online-beneficiary",
+      "key": "{{site}}.feature-online-beneficiary",
+      "sourceReference": "Main!U7:AG11; New UX Multi-page Requirements!E47:G47; User request, December 11, 2026",
+      "siteKey": "{{site}}",
+      "featureKey": "feature-online-beneficiary",
+      "enabled": true,
+      "position": 4
+    }
+  ]
+}

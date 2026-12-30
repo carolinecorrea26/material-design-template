@@ -1,20 +1,20 @@
 import { requirementText } from '../../domain/requirementContent';
-import applicationContent from '../../../requirements/global/content/application.json';
-import coverageContent from '../../../requirements/global/content/coverage.json';
-import beneficiaryContent from '../../../requirements/global/content/beneficiary.json';
-import contactContent from '../../../requirements/global/content/contact.json';
-import eligibilityContent from '../../../requirements/global/content/eligibility.json';
-import membershipContent from '../../../requirements/global/content/membership.json';
-import homeContent from '../../../requirements/global/content/home.json';
-import healthContent from "../../../requirements/global/content/health.json";
-import paymentContent from "../../../requirements/global/content/payment.json";
-import reviewContent from "../../../requirements/global/content/review.json";
-import profileContent from '../../../requirements/global/content/profile.json';
-import advisorLoginContent from '../../../requirements/global/content/advisor-login.json';
-import confirmationContent from '../../../requirements/global/content/confirmations.json';
-import receiptContent from '../../../requirements/global/content/receipt.json';
-import recoveryContent from '../../../requirements/global/content/recovery.json';
-import resumeContent from '../../../requirements/global/content/resume.json';
+import applicationContent from '../../../requirements/global/content/wording/application.json';
+import coverageContent from '../../../requirements/global/content/wording/coverage.json';
+import beneficiaryContent from '../../../requirements/global/content/wording/beneficiary.json';
+import contactContent from '../../../requirements/global/content/wording/contact.json';
+import eligibilityContent from '../../../requirements/global/content/wording/eligibility.json';
+import membershipContent from '../../../requirements/global/content/wording/membership.json';
+import homeContent from '../../../requirements/global/content/wording/home.json';
+import healthContent from "../../../requirements/global/content/wording/health.json";
+import paymentContent from "../../../requirements/global/content/wording/payment.json";
+import reviewContent from "../../../requirements/global/content/wording/review.json";
+import profileContent from '../../../requirements/global/content/wording/profile.json';
+import advisorLoginContent from '../../../requirements/global/content/wording/advisor-login.json';
+import confirmationContent from '../../../requirements/global/content/wording/confirmations.json';
+import receiptContent from '../../../requirements/global/content/wording/receipt.json';
+import recoveryContent from '../../../requirements/global/content/wording/recovery.json';
+import resumeContent from '../../../requirements/global/content/wording/resume.json';
 import type { PagesContent } from "../types";
 
 /**

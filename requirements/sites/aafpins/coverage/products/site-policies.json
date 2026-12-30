@@ -1,0 +1,17 @@
+{
+  "sitePolicies": [
+    {
+      "id": "{{site}}",
+      "key": "{{site}}",
+      "sourceReference": "Associations!A2:C2",
+      "siteKey": "{{site}}",
+      "position": 0,
+      "definition": {
+        "associationSelection": {
+          "mode": "fixed",
+          "fixedAssociationId": "mcr.association.aafp.2"
+        }
+      }
+    }
+  ]
+}

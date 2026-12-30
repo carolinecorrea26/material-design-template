@@ -1,0 +1,145 @@
+{
+  "configurationValues": [
+    {
+      "id": "client:{{site}}.coverages.categories",
+      "key": "client:{{site}}.coverages.categories",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.categories",
+      "value": [
+        "LI",
+        "DI"
+      ],
+      "position": 7,
+      "sourceReference": "prototype:configurationValues/client:waepa.coverages.categories"
+    },
+    {
+      "id": "rates.reviewed-presentation.{{site}}",
+      "key": "rates.reviewed-presentation.{{site}}",
+      "sourceReference": "docs/archive/step3-major-outstanding-items.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "rates.reviewed-presentation",
+      "value": {
+        "version": 1,
+        "praseConfigured": true,
+        "quoteToolEnabled": true,
+        "coverageQuoteEnabled": true
+      },
+      "position": 0
+    },
+    {
+      "id": "site:{{site}}.coverages.hideSmokerQuestion",
+      "key": "site:{{site}}.coverages.hideSmokerQuestion",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coverages.hideSmokerQuestion",
+      "value": true,
+      "position": 6,
+      "sourceReference": "prototype:configurationValues/site:waepa.coverages.hideSmokerQuestion"
+    },
+    {
+      "id": "site:{{site}}.coveragePolicy.aggregateNotes.LI",
+      "key": "site:{{site}}.coveragePolicy.aggregateNotes.LI",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "coveragePolicy.aggregateNotes.LI",
+      "value": {
+        "member": "The maximum available for a member is $2,000,000.",
+        "spouse": "The maximum available for a spouse is $2,000,000."
+      },
+      "position": 0,
+      "sourceReference": "prototype:configurationValues/site:waepa.coveragePolicy.aggregateNotes.LI"
+    },
+    {
+      "id": "{{site}}.life-aggregate-participation",
+      "key": "{{site}}.life-aggregate-participation",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.coveragePolicy.lifeAggregateParticipation",
+      "value": {
+        "version": 1,
+        "mode": "individual-only",
+        "provisional": true,
+        "reason": "No joint life cap established in candidate: retain individual product limits provisionally; source reconciliation required before publication",
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\""
+      }
+    },
+    {
+      "id": "ownership.{{site}}.page-participation",
+      "key": "ownership.{{site}}.page-participation",
+      "sourceReference": "Site page participation ownership, October 19, 2026",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.page-participation",
+      "value": {
+        "version": 2,
+        "source": "sitePages"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.product-availability",
+      "key": "ownership.{{site}}.product-availability",
+      "sourceReference": "Site product availability ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.product-availability",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "siteProducts"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.site-structure",
+      "key": "ownership.{{site}}.site-structure",
+      "sourceReference": "Stored field placement and template mode ownership, October 19, 2026",
+      "position": 0,
+      "configurationKey": "template.site-structure",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "value": {
+        "version": 2,
+        "source": "stored-structure"
+      }
+    },
+    {
+      "id": "{{site}}.shared.profile-financial-questionnaire",
+      "key": "{{site}}.shared.profile-financial-questionnaire",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "shared.profile-financial-questionnaire",
+      "value": {
+        "version": 1,
+        "enabled": true,
+        "applicant": "member",
+        "rules": [
+          {
+            "productKeys": [
+              "di-short-term"
+            ],
+            "minimumAmount": 5000,
+            "inclusive": false
+          }
+        ],
+        "sourceReferences": [
+          "User WAEPA correction November 19, 2026"
+        ]
+      },
+      "position": 0,
+      "sourceReference": "User WAEPA correction November 19, 2026"
+    }
+  ]
+}

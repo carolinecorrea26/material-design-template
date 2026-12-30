@@ -1,0 +1,218 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-premier-accident.reviewed-numeric.member.amount",
+      "key": "{{site}}.li-premier-accident.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H126",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-premier-accident",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-premier-accident.reviewed-numeric.spouse.amount",
+      "key": "{{site}}.li-premier-accident.reviewed-numeric.spouse.amount",
+      "sourceReference": "Main!I126",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-premier-accident",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-premier-accident.reviewed-numeric.child.amount",
+      "key": "{{site}}.li-premier-accident.reviewed-numeric.child.amount",
+      "sourceReference": "Main!J126",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-premier-accident",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.child.pattern",
+      "conditionKey": null,
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.member.pattern",
+      "key": "ama.li-premier-accident.reviewed-numeric.member.pattern",
+      "sourceReference": "Main!H126",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": 500000,
+      "maximum": 1000000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.spouse.pattern",
+      "key": "ama.li-premier-accident.reviewed-numeric.spouse.pattern",
+      "sourceReference": "Main!I126",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": 200000,
+      "maximum": 500000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.child.pattern",
+      "key": "ama.li-premier-accident.reviewed-numeric.child.pattern",
+      "sourceReference": "Main!J126",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": 50000,
+      "maximum": 150000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountOptions": [
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.member.pattern.0",
+      "key": "ama.li-premier-accident.reviewed-numeric.member.pattern.0",
+      "sourceReference": "Main!H126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.member.pattern",
+      "value": "500000",
+      "label": "500000",
+      "position": 0
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.member.pattern.1",
+      "key": "ama.li-premier-accident.reviewed-numeric.member.pattern.1",
+      "sourceReference": "Main!H126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.member.pattern",
+      "value": "750000",
+      "label": "750000",
+      "position": 1
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.member.pattern.2",
+      "key": "ama.li-premier-accident.reviewed-numeric.member.pattern.2",
+      "sourceReference": "Main!H126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.member.pattern",
+      "value": "1000000",
+      "label": "1000000",
+      "position": 2
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.0",
+      "key": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.0",
+      "sourceReference": "Main!I126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.spouse.pattern",
+      "value": "200000",
+      "label": "200000",
+      "position": 0
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.1",
+      "key": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.1",
+      "sourceReference": "Main!I126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.spouse.pattern",
+      "value": "250000",
+      "label": "250000",
+      "position": 1
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.2",
+      "key": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.2",
+      "sourceReference": "Main!I126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.spouse.pattern",
+      "value": "300000",
+      "label": "300000",
+      "position": 2
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.3",
+      "key": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.3",
+      "sourceReference": "Main!I126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.spouse.pattern",
+      "value": "375000",
+      "label": "375000",
+      "position": 3
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.4",
+      "key": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.4",
+      "sourceReference": "Main!I126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.spouse.pattern",
+      "value": "400000",
+      "label": "400000",
+      "position": 4
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.5",
+      "key": "ama.li-premier-accident.reviewed-numeric.spouse.pattern.5",
+      "sourceReference": "Main!I126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.spouse.pattern",
+      "value": "500000",
+      "label": "500000",
+      "position": 5
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.child.pattern.0",
+      "key": "ama.li-premier-accident.reviewed-numeric.child.pattern.0",
+      "sourceReference": "Main!J126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.child.pattern",
+      "value": "50000",
+      "label": "50000",
+      "position": 0
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.child.pattern.1",
+      "key": "ama.li-premier-accident.reviewed-numeric.child.pattern.1",
+      "sourceReference": "Main!J126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.child.pattern",
+      "value": "75000",
+      "label": "75000",
+      "position": 1
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.child.pattern.2",
+      "key": "ama.li-premier-accident.reviewed-numeric.child.pattern.2",
+      "sourceReference": "Main!J126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.child.pattern",
+      "value": "100000",
+      "label": "100000",
+      "position": 2
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.child.pattern.3",
+      "key": "ama.li-premier-accident.reviewed-numeric.child.pattern.3",
+      "sourceReference": "Main!J126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.child.pattern",
+      "value": "112500",
+      "label": "112500",
+      "position": 3
+    },
+    {
+      "id": "ama.li-premier-accident.reviewed-numeric.child.pattern.4",
+      "key": "ama.li-premier-accident.reviewed-numeric.child.pattern.4",
+      "sourceReference": "Main!J126",
+      "amountPatternKey": "ama.li-premier-accident.reviewed-numeric.child.pattern",
+      "value": "150000",
+      "label": "150000",
+      "position": 4
+    }
+  ]
+}

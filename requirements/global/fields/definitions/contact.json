@@ -1,0 +1,226 @@
+{
+  "fields": [
+    {
+      "id": "street-address",
+      "name": "Street address",
+      "type": "text",
+      "label": "Street Address",
+      "required": true,
+      "autoComplete": "street-address",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "apt-suite",
+      "name": "Apt suite",
+      "type": "text",
+      "label": "Apt/Suite",
+      "required": false,
+      "autoComplete": "address-line2",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "city",
+      "name": "City",
+      "type": "text",
+      "label": "City",
+      "required": true,
+      "autoComplete": "address-level2",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "state",
+      "name": "Address state",
+      "type": "searchable-select",
+      "label": "State",
+      "required": true,
+      "placeholder": "Select",
+      "options": {
+        "list": "states-provinces"
+      },
+      "autoComplete": "address-level1",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "zip-code",
+      "name": "Address zip code",
+      "type": "text",
+      "label": "Zip / Postal Code",
+      "required": true,
+      "inputMode": "text",
+      "autoComplete": "postal-code",
+      "people": [
+        "self"
+      ],
+      "format": "postal-code"
+    },
+    {
+      "id": "correspondence-to",
+      "name": "Correspondence to",
+      "type": "radio",
+      "label": "Where should we send correspondence regarding your application?",
+      "required": true,
+      "options": [
+        {
+          "value": "residential",
+          "label": "Home Address"
+        },
+        {
+          "value": "business",
+          "label": "Business Address"
+        }
+      ],
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "business-name",
+      "name": "Business name",
+      "type": "text",
+      "label": "Name of Business or Employer",
+      "required": true,
+      "autoComplete": "organization",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "business-type",
+      "name": "Business type",
+      "type": "radio",
+      "label": "Type of Business",
+      "required": true,
+      "options": [
+        {
+          "value": "sole-proprietor",
+          "label": "Sole Proprietor"
+        },
+        {
+          "value": "corporation",
+          "label": "Corporation"
+        },
+        {
+          "value": "partnership",
+          "label": "Partnership"
+        }
+      ],
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "business-address-same-as-home",
+      "name": "Business address same as home",
+      "type": "checkbox",
+      "label": "Business address is the same as home address",
+      "required": false,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "business-street-address",
+      "name": "Business street address",
+      "type": "text",
+      "label": "Business Street Address",
+      "required": true,
+      "autoComplete": "street-address",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "business-apt-suite",
+      "name": "Business apt suite",
+      "type": "text",
+      "label": "Apt/Suite",
+      "required": false,
+      "autoComplete": "address-line2",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "business-city",
+      "name": "Business city",
+      "type": "text",
+      "label": "City",
+      "required": true,
+      "autoComplete": "address-level2",
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "business-state",
+      "name": "Business state",
+      "type": "searchable-select",
+      "label": "State",
+      "required": true,
+      "placeholder": "Select",
+      "options": {
+        "list": "states-provinces"
+      },
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "business-zip-code",
+      "name": "Business zip code",
+      "type": "text",
+      "label": "Zip Code",
+      "required": true,
+      "inputMode": "text",
+      "autoComplete": "postal-code",
+      "people": [
+        "self"
+      ],
+      "format": "postal-code"
+    },
+    {
+      "id": "business-phone",
+      "name": "Business phone",
+      "type": "text",
+      "label": "Business Phone Number",
+      "required": false,
+      "format": "phone",
+      "inputMode": "tel",
+      "autoComplete": "tel",
+      "people": [
+        "self"
+      ],
+      "phoneTypeFieldId": "business-phone-type"
+    },
+    {
+      "id": "business-phone-type",
+      "name": "Business phone type",
+      "type": "dropdown",
+      "label": "Business Phone Type",
+      "required": true,
+      "options": [
+        {
+          "value": "mobile",
+          "label": "Mobile"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "business",
+          "label": "Business"
+        }
+      ],
+      "defaultValue": "mobile"
+    }
+  ]
+}

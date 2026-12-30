@@ -1,0 +1,182 @@
+{
+  "rules": [
+    {
+      "id": "rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar",
+      "key": "rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar",
+      "definition": {
+        "area": "Coverage cart",
+        "rule": "First-add drawer vs. subsequent-add snackbar",
+        "behavior": "When the user selects their very first product from a state of no selections, the Coverage added AppDrawer opens to show the full cart. For all subsequent product or applicant additions, a compact 'Added' success AppSnackbar appears instead of re-opening the drawer.",
+        "ref": "src/app/useCoverageState.ts; src/pages/Coverage.tsx; src/components/feedback/AppSnackbar.tsx",
+        "id": "rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "coverage-cart",
+            "selection-and-quote"
+          ],
+          "familyKey": "rules.coverage-cart.selection-and-quote",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Coverage selection"
+        ],
+        "sequence": 8037,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 37,
+      "displayId": 23673261845005,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar"
+    },
+    {
+      "id": "rule-coverage-cart-cart-availability",
+      "key": "rule-coverage-cart-cart-availability",
+      "definition": {
+        "area": "Coverage cart",
+        "rule": "Cart availability",
+        "behavior": "The application header shows the coverage cart on application pages except Home and Receipt, and hides it after Review has been submitted.",
+        "ref": "src/components/layout/AppHeader.tsx",
+        "id": "rule-coverage-cart-cart-availability",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "coverage-cart",
+            "selection-and-quote"
+          ],
+          "familyKey": "rules.coverage-cart.selection-and-quote",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Coverage selection"
+        ],
+        "sequence": 8038,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 38,
+      "displayId": 232024016922561,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-coverage-cart-cart-availability"
+    },
+    {
+      "id": "rule-coverage-cart-cart-badge",
+      "key": "rule-coverage-cart-cart-badge",
+      "definition": {
+        "area": "Coverage cart",
+        "rule": "Cart badge",
+        "behavior": "The cart icon displays a badge count derived from current coverage selections.",
+        "ref": "src/components/layout/AppHeader.tsx; CoverageCart.tsx",
+        "id": "rule-coverage-cart-cart-badge",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "coverage-cart",
+            "selection-and-quote"
+          ],
+          "familyKey": "rules.coverage-cart.selection-and-quote",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Coverage selection"
+        ],
+        "sequence": 8039,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 39,
+      "displayId": 226115961465269,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-coverage-cart-cart-badge"
+    }
+  ],
+  "ruleAssignments": [
+    {
+      "id": "rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar.global:*",
+      "key": "rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar",
+      "position": 37,
+      "displayId": 276210468392873,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar.global:*"
+    },
+    {
+      "id": "rule-coverage-cart-cart-availability.global:*",
+      "key": "rule-coverage-cart-cart-availability.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-coverage-cart-cart-availability",
+      "position": 38,
+      "displayId": 47381210976337,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-coverage-cart-cart-availability.global:*"
+    },
+    {
+      "id": "rule-coverage-cart-cart-badge.global:*",
+      "key": "rule-coverage-cart-cart-badge.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-coverage-cart-cart-badge",
+      "position": 39,
+      "displayId": 81990542900755,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-coverage-cart-cart-badge.global:*"
+    }
+  ],
+  "ruleActions": [
+    {
+      "id": "rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar.behavior",
+      "key": "rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar",
+      "displayId": 198902559325601,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-coverage-cart-first-add-drawer-vs-subsequent-add-snackbar.behavior"
+    },
+    {
+      "id": "rule-coverage-cart-cart-availability.behavior",
+      "key": "rule-coverage-cart-cart-availability.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-coverage-cart-cart-availability",
+      "displayId": 210381739165509,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-coverage-cart-cart-availability.behavior"
+    },
+    {
+      "id": "rule-coverage-cart-cart-badge.behavior",
+      "key": "rule-coverage-cart-cart-badge.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-coverage-cart-cart-badge",
+      "displayId": 50044667854701,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-coverage-cart-cart-badge.behavior"
+    }
+  ]
+}

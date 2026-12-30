@@ -1,0 +1,324 @@
+{
+  "productIdentifiers": [
+    {
+      "id": "li-term.planCode",
+      "key": "li-term.planCode",
+      "definition": {
+        "primary": "100"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "li-term",
+      "kind": "planCode",
+      "displayId": 98980600826250,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/li-term.planCode"
+    },
+    {
+      "id": "li-10yr.planCode",
+      "key": "li-10yr.planCode",
+      "definition": {
+        "primary": "102"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "li-10yr",
+      "kind": "planCode",
+      "displayId": 15796188855966,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/li-10yr.planCode"
+    },
+    {
+      "id": "li-15yr.planCode",
+      "key": "li-15yr.planCode",
+      "definition": {
+        "primary": "115"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "li-15yr",
+      "kind": "planCode",
+      "displayId": 92065490085267,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/li-15yr.planCode"
+    },
+    {
+      "id": "li-20yr.planCode",
+      "key": "li-20yr.planCode",
+      "definition": {
+        "primary": "121"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "li-20yr",
+      "kind": "planCode",
+      "displayId": 162829893874683,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/li-20yr.planCode"
+    },
+    {
+      "id": "li-50plus.planCode",
+      "key": "li-50plus.planCode",
+      "definition": {
+        "primary": "150"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "li-50plus",
+      "kind": "planCode",
+      "displayId": 247977908981487,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/li-50plus.planCode"
+    },
+    {
+      "id": "li-add.planCode",
+      "key": "li-add.planCode",
+      "definition": {
+        "primary": "201"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "li-add",
+      "kind": "planCode",
+      "displayId": 280637154825161,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/li-add.planCode"
+    },
+    {
+      "id": "li-preferred.planCode",
+      "key": "li-preferred.planCode",
+      "definition": {
+        "primary": "103"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "li-preferred",
+      "kind": "planCode",
+      "displayId": 145466646612447,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/li-preferred.planCode"
+    },
+    {
+      "id": "li-premier-accident.planCode",
+      "key": "li-premier-accident.planCode",
+      "definition": {
+        "primary": "202"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "li-premier-accident",
+      "kind": "planCode",
+      "displayId": 14794468113390,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/li-premier-accident.planCode"
+    },
+    {
+      "id": "li-group-term.planCode",
+      "key": "li-group-term.planCode",
+      "definition": {
+        "primary": "101"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "li-group-term",
+      "kind": "planCode",
+      "displayId": 241649231408588,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/li-group-term.planCode"
+    },
+    {
+      "id": "di-ltd-plus.planCode",
+      "key": "di-ltd-plus.planCode",
+      "definition": {
+        "primary": "602"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "di-ltd-plus",
+      "kind": "planCode",
+      "displayId": 270362233611141,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/di-ltd-plus.planCode"
+    },
+    {
+      "id": "di-ltd.planCode",
+      "key": "di-ltd.planCode",
+      "definition": {
+        "primary": "601"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "di-ltd",
+      "kind": "planCode",
+      "displayId": 135061721815088,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/di-ltd.planCode"
+    },
+    {
+      "id": "di-mtd.planCode",
+      "key": "di-mtd.planCode",
+      "definition": {
+        "primary": "604"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "di-mtd",
+      "kind": "planCode",
+      "displayId": 129282358973845,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/di-mtd.planCode"
+    },
+    {
+      "id": "di-step-rated.planCode",
+      "key": "di-step-rated.planCode",
+      "definition": {
+        "primary": "606"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "di-step-rated",
+      "kind": "planCode",
+      "displayId": 54067098058523,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/di-step-rated.planCode"
+    },
+    {
+      "id": "di-level-rated.planCode",
+      "key": "di-level-rated.planCode",
+      "definition": {
+        "primary": "607"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "di-level-rated",
+      "kind": "planCode",
+      "displayId": 212225554833079,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/di-level-rated.planCode"
+    },
+    {
+      "id": "di-short-term.planCode",
+      "key": "di-short-term.planCode",
+      "definition": {
+        "primary": "605"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "di-short-term",
+      "kind": "planCode",
+      "displayId": 70747809153181,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/di-short-term.planCode"
+    },
+    {
+      "id": "oo-professional.planCode",
+      "key": "oo-professional.planCode",
+      "definition": {
+        "primary": "603"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "oo-professional",
+      "kind": "planCode",
+      "displayId": 196964275547544,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/oo-professional.planCode"
+    },
+    {
+      "id": "oo-office-overhead.planCode",
+      "key": "oo-office-overhead.planCode",
+      "definition": {
+        "primary": "603"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "oo-office-overhead",
+      "kind": "planCode",
+      "displayId": 123176752693830,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/oo-office-overhead.planCode"
+    },
+    {
+      "id": "sh-critical-illness.planCode",
+      "key": "sh-critical-illness.planCode",
+      "definition": {
+        "primary": "701"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "sh-critical-illness",
+      "kind": "planCode",
+      "displayId": 200631162955628,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/sh-critical-illness.planCode"
+    },
+    {
+      "id": "sh-hospital-money.planCode",
+      "key": "sh-hospital-money.planCode",
+      "definition": {
+        "primary": "702"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "sh-hospital-money",
+      "kind": "planCode",
+      "displayId": 118670274733977,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/sh-hospital-money.planCode"
+    },
+    {
+      "id": "sh-hospital-income.planCode",
+      "key": "sh-hospital-income.planCode",
+      "definition": {
+        "primary": "703"
+      },
+      "position": 0,
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "productKey": "sh-hospital-income",
+      "kind": "planCode",
+      "displayId": 162245125320906,
+      "providedBy": null,
+      "sourceReference": "prototype:productIdentifiers/sh-hospital-income.planCode"
+    }
+  ]
+}

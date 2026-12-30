@@ -3,7 +3,7 @@ import { useTheme } from '@mui/material/styles';
 import { Box, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import { createAppTheme } from '../../app/theme';
 import { readSharedCatalog } from '../../persistence/sharedCatalog';
-import { resolvePrototypeLibrary } from '../../domain/prototypeLibrary';
+import { resolveCompiledPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { DocsPage, DocsSection, SwatchRow } from '../shared/DocsBlocks';
 
 function Palette() {
@@ -28,6 +28,7 @@ function Palette() {
       <SwatchRow swatches={[
         { label: 'background.default', value: theme.palette.background.default },
         { label: 'background.paper', value: theme.palette.background.paper },
+        { label: 'background.quote', value: theme.palette.background.quote },
         { label: 'divider', value: theme.palette.divider },
       ]} />
     </DocsSection>
@@ -35,7 +36,7 @@ function Palette() {
   </DocsPage>;
 }
 
-type ClientColorRow = { key: string; name: string; mode: string; brand: string; action: string };
+type ClientColorRow = { key: string; name: string; mode: string; brand: string; action: string; quote: string };
 
 function ClientColors() {
   const [rows, setRows] = useState<ClientColorRow[] | null>(null);
@@ -44,10 +45,10 @@ function ClientColors() {
     let active = true;
     readSharedCatalog().then(catalog => {
       const items = catalog.data.sites.map(site => {
-        const library = resolvePrototypeLibrary(catalog.data, site.key, catalog.revision);
+        const library = resolveCompiledPrototypeLibrary(catalog.data, site.key, catalog.revision);
         const config = library.client.theme;
         const theme = createAppTheme(config);
-        return { key: site.key, name: library.site.name.value, mode: config?.type === 'custom' ? 'Custom' : config?.preset ?? 'Default', brand: theme.palette.primary.main, action: config?.primaryAction?.main ?? theme.palette.primary.main };
+        return { key: site.key, name: library.site.name.value, mode: config?.type === 'custom' ? 'Custom' : config?.preset ?? 'Default', brand: theme.palette.primary.main, action: config?.primaryAction?.main ?? theme.palette.primary.main, quote: theme.palette.background.quote };
       });
       if (active) setRows(items);
     }).catch(() => { if (active) setFailed(true); });
@@ -57,9 +58,9 @@ function ClientColors() {
   if (!rows) return <Typography>Loading client colors…</Typography>;
   const color = (value: string) => <Stack direction="row" spacing={1} alignItems="center"><Box aria-hidden="true" sx={{ width: 20, height: 20, flexShrink: 0, bgcolor: value, borderRadius: 0.5, border: '1px solid', borderColor: 'divider' }} /><Typography variant="body2">{value}</Typography></Stack>;
   return <TableContainer><Table size="small" aria-label="Saved client and Site colors">
-    <TableHead><TableRow><TableCell>Site</TableCell><TableCell>Theme</TableCell><TableCell>Brand</TableCell><TableCell>Primary action</TableCell></TableRow></TableHead>
+    <TableHead><TableRow><TableCell>Site</TableCell><TableCell>Theme</TableCell><TableCell>Brand</TableCell><TableCell>Primary action</TableCell><TableCell>Quote background</TableCell></TableRow></TableHead>
     <TableBody>{rows.map(row => <TableRow key={row.key} data-site={row.key}>
-      <TableCell component="th" scope="row">{row.name}</TableCell><TableCell>{row.mode}</TableCell><TableCell>{color(row.brand)}</TableCell><TableCell>{color(row.action)}</TableCell>
+      <TableCell component="th" scope="row">{row.name}</TableCell><TableCell>{row.mode}</TableCell><TableCell>{color(row.brand)}</TableCell><TableCell>{color(row.action)}</TableCell><TableCell>{color(row.quote)}</TableCell>
     </TableRow>)}</TableBody>
   </Table></TableContainer>;
 }

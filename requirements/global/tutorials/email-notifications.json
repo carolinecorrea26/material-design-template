@@ -3,8 +3,19 @@
   "description": "Notification types, recipient emails and when each message is sent.",
   "types": [
     {
+      "id": "saved",
+      "label": "Application saved",
+      "description": "The advisor receives confirmation that the application has been saved.",
+      "emails": [
+        {
+          "recipient": "Advisor",
+          "templateId": "advisor-saved-advisor"
+        }
+      ]
+    },
+    {
       "id": "sent",
-      "label": "Application sent",
+      "label": "Application sent for signature",
       "description": "The advisor has sent the application to the applicant to complete and sign.",
       "emails": [
         {
@@ -18,8 +29,19 @@
       ]
     },
     {
+      "id": "edit-requested",
+      "label": "Application edit requested",
+      "description": "The applicant has requested an edit to the advisor-prepared application.",
+      "emails": [
+        {
+          "recipient": "Advisor",
+          "templateId": "advisor-edit-advisor"
+        }
+      ]
+    },
+    {
       "id": "pending",
-      "label": "Application pending",
+      "label": "Application pending signature",
       "description": "An application sent to the applicant is still pending completion and signature.",
       "emails": [
         {
@@ -31,21 +53,17 @@
     {
       "id": "deleted",
       "label": "Application deleted",
-      "description": "An incomplete advisor-prepared application has expired and been deleted. Both the advisor and applicant are notified.",
+      "description": "Only the advisor receives notice that the incomplete application has been deleted.",
       "emails": [
         {
           "recipient": "Advisor",
           "templateId": "advisor-deleted-advisor"
-        },
-        {
-          "recipient": "Applicant",
-          "templateId": "advisor-deleted-applicant"
         }
       ]
     },
     {
       "id": "completed",
-      "label": "Application completed",
+      "label": "Application submitted",
       "description": "The applicant has completed and submitted the application.",
       "emails": [
         {
@@ -55,17 +73,6 @@
         {
           "recipient": "Applicant",
           "templateId": "consumer-submitted"
-        }
-      ]
-    },
-    {
-      "id": "edit-requested",
-      "label": "Application edit requested",
-      "description": "The applicant has requested an edit to the advisor-prepared application.",
-      "emails": [
-        {
-          "recipient": "Advisor",
-          "templateId": "advisor-edit-advisor"
         }
       ]
     }

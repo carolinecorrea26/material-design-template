@@ -10,7 +10,7 @@ ASCE effective Site. Policy values, exceptions and resolved decisions are in
 | Coverage questions | `CoverageQuestions` composes the category selector, authored personal/tobacco/work-income groups, applicant dividers, conditional groups and additional product facts. Canonical fields, section order/roles, selected categories and participating applicants determine the result. Tobacco follow-ups require Yes. Child details remain on Eligibility. |
 | Product reveal | `ProductCatalog` composes product cards, applicant controls, policy-resolved amounts/options, riders, rate states and the inline `CoverageCart`. The estimate remains within product reveal. Add coverage is separate from amount defaults. |
 | Supporting surfaces | Verified portfolio action/drawer, dependent-only confirmation, first-add cart drawer and later-add feedback are explicitly placed in the page source. They reuse shared components. Portfolio access also requires the configured verification mode and current successful outcomes. |
-| Source | `requirements/parked/coverage.json` owns composition, dialogs and generated-control surfaces; `mappings/page-sections/coverage.json` owns its exact order. Global category requirements and field definitions/defaults remain shared. `parked/sites/asce/` owns assignments, values and overrides. Generated catalog/build outputs are projections. |
+| Source | `requirements/global/pages/definitions/coverage.json` owns composition, dialogs and generated-control surfaces; `global/pages/sections/coverage.json` owns its exact order. Global category requirements and field definitions/defaults remain shared. `sites/asce/` owns assignments, values and overrides. Generated catalog/build outputs are projections. |
 | Validation | Reveal validates registered applicable questions and shows inline/page errors. Next validates registered fields and product/applicant/amount/policy acceptance, configured submit alerts and combined Life limits. Confirmation follows successful validation/save. No new inline field-answer stopping rule was added. |
 | Storage | Canonical question IDs and product/applicant/rider keyed answer maps retain their bindings. Generated field aliases are definitions, not extra scalar answers. Display frequency, loading, drawers and feedback remain transient. Full contracts are recorded in the requirements checkpoint. |
 | Storybook | Whole-page examples cover interactive progression, campaign amounts, verified portfolio, unavailable/restricted entries, dependent-only confirmation and reference rates. Product examples use assigned products and supported options. Detached sections/cards receive compiled fields. A source-compiled synthetic rate assignment supplies reference-table presentation. Unsupported absent-product, OO/SH, obsolete unresolved and CIR-only examples were removed. |
@@ -33,7 +33,7 @@ this checkpoint does not claim production service or rating execution.
 
 ## Client configuration and copy review (CHG-079)
 
-User decisions November 15, 2026. Coverage uses the shared global header contract. Its declared content slots are `coverage.title` and `coverage.subhead`, with global defaults and optional effective-Site overrides under `parked/sites/<site>/pages/coverage.json` → `content`. ASCE adds no header override. Library Configurations discovers the same slots that the shared application frame, prototype and Storybook consume.
+User decisions November 15, 2026. Coverage uses the shared global header contract. Its declared content slots are `coverage.title` and `coverage.subhead`, with global defaults and optional effective-Site overrides under `sites/<site>/pages/coverage.json` → `content`. ASCE adds no header override. Library Configurations discovers the same slots that the shared application frame, prototype and Storybook consume.
 
 | Coverage copy/configuration | Ownership / client boundary |
 | --- | --- |
@@ -54,7 +54,7 @@ CHG-079 verification: all 70 fresh-start checks pass, including isolated overrid
 
 ## Non-copy configuration audit (CHG-094)
 
-November 15, 2026. Global definitions/defaults remain under `global/configurations`, canonical fields/questions and global product policies. Site assignments/overrides remain under `parked/sites/<site>/{products,coverage,coverage-policies}.json`, `fields.json` and `pages/coverage.json`. The following inventory supplements the completed copy review; it does not reopen approved ASCE values or exceptions.
+November 15, 2026. Global definitions/defaults remain under `global/configurations`, canonical fields/questions and global product policies. Site assignments/overrides remain under `sites/<site>/{products,coverage,coverage-policies}.json`, `fields.json` and `pages/coverage.json`. The following inventory supplements the completed copy review; it does not reopen approved ASCE values or exceptions.
 
 | Configuration | Global default / supported scope | Effective ASCE / boundary |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ November 15, 2026. Global definitions/defaults remain under `global/configuratio
 | Product/category/rider content | Existing shared product and content ownership | Effective values reused across Home, Coverage, quote and About Coverage. Header overrides and approved spouse-note selection retain their separate contracts |
 | Question composition | Global category-to-question map plus product/applicant participation and tobacco conditions | Supported Site show/hide/requiredness overrides are retained, as confirmed. Missing required eligibility/rating facts still block the relevant checks or rate; hiding a question does not waive policy |
 | Additional facts / self-employment | Global canonical fields; effective product policies select applicable facts | Member DI uses the approved single self-employed-under-one-year question; spouse DI retains its applicable facts. Obsolete employment/years answers do not replace the approved answer |
-| Eligibility thresholds | Product/applicant scoped supported overrides; omitted override retains product policy | Existing work hours, income, adult/child age and student values remain as recorded in `sites/asce/coverage.json` and the product assignments. No page-only duplicate limits |
+| Eligibility thresholds | Product/applicant scoped supported overrides; omitted override retains product policy | Existing work hours, income, adult/child age and student values remain as recorded in `sites/asce/coverage/assignments.json` and the product assignments. No page-only duplicate limits |
 | Residency | Assigned product residency policies plus supported excluded-state overrides | ASCE DI exclusions and spouse NH restriction remain recorded in `coverage-policies.json`; note wording does not change eligibility |
 | Amount choices | Product/applicant amount patterns, increments, income/age limits and verified in-force reductions | Existing effective choices retained; no presentation setting creates a benefit outside them |
 | Amount dropdown order | Ascending or descending; default ascending. Site or product/applicant override | Inherits ascending; order is independent of the initial amount |
@@ -110,7 +110,7 @@ November 16, 2026. Definitions, formats, precedence and readers belong to the gl
 | Entry lifecycle | Both category names reset omitted prior campaign product/applicant/order/amount/lock/preselection controls. Save one canonical category key. Plain routes retain scope; resume restores the saved application's own scope, isolated by Site. Existing out-of-scope elections are preserved for explicit correction; no silent removal. |
 | Other URL context | Association and template/advisor/navigation context retain their global contracts; tracking values do not change Coverage elections or eligibility. Removed `mrate`/`nc`/`ctg` do not restore rate, calculator or ordering behavior. CIR-only remains removed. |
 
-Library and reference documentation now read reviewed URL names, behaviors and values from `global/products.json`; no parallel editable behavior text remains for these entries. `firstCategory` is registered under its actual runtime name; retired `ctg` is identified as removed. No Site-specific URL implementation or configuration value is introduced. The existing restricted-entry Storybook example uses `categories` through the common parser, alongside canonical-category and campaign-amount examples. Shared components and page structure remain unchanged.
+Library and reference documentation now read reviewed URL names, behaviors and values from `global/coverage/products/url-parameters.json`; no parallel editable behavior text remains for these entries. `firstCategory` is registered under its actual runtime name; retired `ctg` is identified as removed. No Site-specific URL implementation or configuration value is introduced. The existing restricted-entry Storybook example uses `categories` through the common parser, alongside canonical-category and campaign-amount examples. Shared components and page structure remain unchanged.
 
 Both user decisions are resolved. Explicit all-category scope is retained when paired with a product restriction so resume cannot lose that offering.
 
@@ -132,7 +132,7 @@ CHG-096 verification: 86 Fresh-start checks and 30 focused page/example/checker 
 ## ASCE Coverage values and product notes (CHG-106)
 
 User confirmations November 17, 2026. Effective ASCE values are authored under
-`requirements/parked/sites/asce/`; shared schema, presentation and evaluation
+`requirements/sites/asce/`; shared schema, presentation and evaluation
 remain global. This supersedes the ASCE CHG-047 minimum distinction and the
 unconditional spouse-Life note-only exception.
 

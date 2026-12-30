@@ -5,10 +5,25 @@ import { createLibraryDraft, editDraftField, editDraftRates, editDraftExperience
 import { resolvePrototypeLibrary } from "./prototypeLibrary";
 import { resolveEffectiveSite } from "./effectiveSite";
 import { resolveRatePresentation } from "./ratePresentation";
+import { freshStartSource } from "./freshStartCatalog";
+import { resolvePortalDraft } from "../services/portalDrafts";
+import { readSharedCatalogFile } from "../test/sharedCatalogFile";
 
 const repository = publishedCatalogRepository();
 beforeEach(() => vi.stubGlobal("crypto", webcrypto));
 afterEach(() => vi.unstubAllGlobals());
+
+it('keeps a template preview out of the authored Site and the next draft', () => {
+  const catalog = { ...readSharedCatalogFile(), revision: 'draft-isolation' };
+  const siteKey = 'asce';
+  const home = structuredClone(freshStartSource().fields.sitePages![siteKey].home);
+  const draft = { id: 'preview', siteKey, baseRevision: catalog.revision, version: 1, updatedAt: '2026-12-01' };
+  const preview = resolvePortalDraft(catalog, siteKey, { ...draft, formTemplate: 'single' });
+  expect(preview.client.features?.defaultTemplate).toBe('single');
+  expect(freshStartSource().fields.sitePages![siteKey].home).toEqual(home);
+  const next = resolvePortalDraft(catalog, siteKey, { ...draft, version: 2, formTemplate: null });
+  expect(next.client.features?.defaultTemplate).toBe(catalog.data.sites.find(site => site.key === siteKey)?.templateType);
+});
 
 it('keeps older Site tagline rows out of both draft content editors', async () => {
   const draft = createLibraryDraft(await repository.open(), 'ama-gi');

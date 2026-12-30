@@ -1,0 +1,35 @@
+{
+  "analyticsTags": [
+    {
+      "position": 889,
+      "id": "portal.v1/session-expired/page/page",
+      "pageId": "session-expired",
+      "elementKey": "page",
+      "label": "session-expired",
+      "kind": "page",
+      "events": [
+        "view"
+      ],
+      "trigger": "Element becomes visible",
+      "sites": [],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the session-expired page view.",
+      "source": "prototype-definition",
+      "sourceFile": "src/app/App.tsx",
+      "condition": "Effective page availability and applicant participation rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

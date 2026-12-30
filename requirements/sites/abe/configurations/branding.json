@@ -1,0 +1,19 @@
+{
+  "brandingProfiles": [
+    {
+      "id": "site:{{site}}",
+      "key": "site:{{site}}",
+      "definition": {
+        "name": "American Bar Endowment",
+        "acronym": "ABE",
+        "logo": "/client/abe/logo.png",
+        "logoAlt": "ABE Logo"
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:brandingProfiles/client:abe"
+    }
+  ]
+}

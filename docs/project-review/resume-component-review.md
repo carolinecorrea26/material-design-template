@@ -8,7 +8,7 @@ days from initial save. No policy decision is deferred.
 
 ## Global ownership and shared consumers
 
-`requirements/global/configurations/resume.json` owns thirteen numeric definitions
+`requirements/global/configurations/settings/resume.json` owns thirteen numeric definitions
 and defaults, projected through `configuration-bindings.json` into `recoveryPolicy`.
 `rules/advisor-resume.json` owns lifecycle, privacy, request/attempt budgets, locks,
 return context and storage. ASCE inherits the global model. CHG-108 fixes all
@@ -16,7 +16,7 @@ thirteen numeric values globally and prohibits effective-Site overrides. The com
 rejects invalid limits and a warning threshold that does not precede MFA expiry. No other real Site is enabled.
 
 The existing three Resume pages own structure and content placement through
-`requirements/parked/{resume,resume-method,resume-code}.json`. Canonical fields own
+`requirements/global/pages/definitions/{resume,resume-method,resume-code}.json`. Canonical fields own
 requiredness, options, six-digit code validation and email formatting. Global resume
 and recovery content owns messages/actions. Library, prototype and Storybook use
 the same compiled fields, content, configurations and flow graph. The diagram reads

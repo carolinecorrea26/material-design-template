@@ -196,10 +196,10 @@
   #fast-track-life .ft-legal-text { font-size:13px; color:var(--ft-muted); overflow-wrap:anywhere; }
   #fast-track-life .ft-legal-text p { padding:0; margin:12px 0; font-size:13px; }
   #fast-track-life .ft-legal-text ul { padding-left:20px; }
-  #fast-track-life .ft-footer { display:grid; grid-template-columns:52px minmax(0,1fr); align-items:start; gap:16px; font-size:11px; padding:22px 30px; flex-shrink:0; }
+  #fast-track-life .ft-footer { display:grid; grid-template-columns:52px minmax(0,1fr); align-items:start; gap:16px; font-size:13px; padding:22px clamp(16px,3.5vw,30px); flex-shrink:0; overflow-wrap:anywhere; }
   #fast-track-life .ft-nyl-logo { width:52px; height:52px; display:block; }
-  #fast-track-life .ft-footer-links { display:flex; flex-wrap:wrap; gap:0 14px; margin-top:4px; }
-  #fast-track-life .ft-footer-links .ft-link { min-height:32px!important; font-size:11px; }
+  #fast-track-life .ft-footer-links { display:flex; flex-wrap:wrap; gap:0 16px; margin:4px 0; }
+  #fast-track-life .ft-footer-links .ft-link { min-height:32px!important; font-size:inherit; color:light-dark(#034cba,var(--ft-blue)); }
   #fast-track-life .ft-footer .ft-legal-text { font-size:11px; }
   #fast-track-life .ft-account-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; margin-top:22px; }
   #fast-track-life .ft-account-grid .ft-section { margin:0; }
@@ -352,7 +352,7 @@
     #fast-track-life .ft-summary-item button { justify-self:start; }
     #fast-track-life .ft-login-panel { padding:22px 18px; }
   }
-  @media(max-width:700px) { #fast-track-life .ft-account-grid { grid-template-columns:minmax(0,1fr); } #fast-track-life .ft-top-actions { gap:12px; } #fast-track-life .ft-footer { padding:20px 18px 76px; } #fast-track-life .ft-chat-dock { right:16px; bottom:16px; } #fast-track-life .ft-nav { padding:10px 12px; } #fast-track-life .ft-dialog-body { padding:18px; } }
+  @media(max-width:700px) { #fast-track-life .ft-account-grid { grid-template-columns:minmax(0,1fr); } #fast-track-life .ft-top-actions { gap:12px; } #fast-track-life .ft-footer { padding-bottom:80px; font-size:14px; } #fast-track-life .ft-footer-links .ft-link { min-height:40px!important; } #fast-track-life .ft-chat-dock { right:16px; bottom:16px; } #fast-track-life .ft-nav { padding:10px 12px; } #fast-track-life .ft-dialog-body { padding:18px; } }
   @media(prefers-reduced-motion:reduce) { #fast-track-life .ft-chat-dock { transition:none; } }
 </style>
 <script>
@@ -1084,7 +1084,7 @@ react/cjs/react-jsx-runtime.production.js:
   }
   function footerView() {
     const footer=fieldKit.footer;
-    return `<footer class="ft-footer"><img class="ft-nyl-logo" src="${escape(fieldKit.logo)}" alt="New York Life"><div><div>${escape(footer.underwrittenBy.label)} ${escape(footer.underwrittenBy.name)}</div><div>${escape(footer.underwrittenBy.policyForm)} · ${escape(footer.underwrittenBy.address).replaceAll('\n',', ')}</div><div class="ft-footer-links"><button class="ft-link" data-legal="terms">${footer.links.termsOfUse}</button><button class="ft-link" data-legal="privacy">${footer.links.privacyNotice}</button><button class="ft-link" data-legal="disclosures">Disclosures</button></div><div>© 2026 New York Life Insurance Company</div></div></footer>`;
+    return `<footer class="ft-footer"><img class="ft-nyl-logo" src="${escape(fieldKit.logo)}" alt="New York Life"><div><div>${escape(footer.underwrittenBy.label)} ${escape(footer.underwrittenBy.name)}</div><div>${escape(footer.underwrittenBy.policyForm)} · ${escape(footer.underwrittenBy.address).replaceAll('\n',', ')}</div><div class="ft-footer-links"><button class="ft-link" data-legal="terms">${footer.links.termsOfUse}</button><button class="ft-link" data-legal="privacy">${footer.links.privacyNotice}</button><button class="ft-link" data-legal="disclosures">Disclosures</button></div><div>© ${new Date().getFullYear()} ${escape(footer.underwrittenBy.name)}</div></div></footer>`;
   }
   function legalDocument(doc) {
     return doc.sections.map(section=>section.type==='list'?`<ul>${section.items.map(item=>`<li>${escape(item)}</li>`).join('')}</ul>`:section.type==='address'?`<p>${section.lines.map(escape).join('<br>')}</p>`:section.type==='heading'?`<h3>${escape(section.text)}</h3>`:`<p>${escape(section.text || '')}</p>`).join('');
@@ -1103,7 +1103,7 @@ react/cjs/react-jsx-runtime.production.js:
     if(state.modal==='current-application') {title='Your application so far';body=applicationDocument({id:'Not yet submitted',product:'Member term life',submitted:'—',amount:state.amount,name:val('first')+' '+val('last'),answers:{...state.answers,...Object.fromEntries(['first','last','email','phone','street','city','postal','residence','dob','memberId','sex','tobacco','phoneType','correspondence'].map(key=>[key,val(key)]))},health:{},mibSignedAt:'Not yet authorized'});}
     if(state.modal==='beneficiary') {title='Add beneficiary';body=related(field('benFirst','First Name')+field('benLast','Last Name'))+stack(field('relationship','Relationship')+field('share','% Share'))+`<p class="ft-small ft-muted" style="margin-top:12px">Primary beneficiary shares must total 100%.</p><button class="ft-link" data-action="beneficiary">${state.answers.extraBen?'Remove additional beneficiary':'Add another beneficiary'}</button>`+(state.answers.extraBen?related(field('ben2First','First Name')+field('ben2Last','Last Name'))+stack(field('relationship2','Relationship')+field('share2','% Share')):'');action='save-beneficiary';actionLabel='Save beneficiary';}
     if(state.modal==='payment') {title='Add payment information';body=radio('payment','Payment method',[['bank','Bank account'],['bill','Bill me']])+stack(select('paymentFrequency','Payment frequency',[['monthly','Monthly'],['quarterly','Quarterly'],['annual','Annual']],'monthly'))+(val('payment')==='bill'?'<p>Send billing correspondence to the address on your account.</p>':stack(field('payer','Name on Account')+field('bank','Bank Institution')+field('routing','Routing Number')+field('account','Account Number'))+check('payAuthorize',fieldKit.catalog['bank-authorization'].label));action='save-payment';actionLabel='Save payment';}
-    if(['terms','privacy','disclosures'].includes(state.modal)) {const footer=fieldKit.footer;const doc=state.modal==='terms'?footer.termsOfUseContent:footer.privacyNoticeContent;title=state.modal==='disclosures'?'Disclosures':doc.title;body=`<div class="ft-legal-text">${state.modal==='disclosures'?paragraphs(footer.legal.join('\n\n')):legalDocument(doc)}</div>`;}
+    if(['terms','privacy','disclosures'].includes(state.modal)) {const footer=fieldKit.footer;const doc=state.modal==='terms'?footer.termsOfUseContent:footer.privacyNoticeContent;title=state.modal==='disclosures'?'Disclosures':doc.title;body=`<div class="ft-legal-text">${state.modal==='disclosures'?paragraphs([...footer.legal, footer.ratings.map(({grade,source})=>grade+' '+source).join('\n'), footer.ratingsAsOf].join('\n\n')):legalDocument(doc)}</div>`;}
     return `<dialog id="ft-${activeFocus}-modal" aria-labelledby="ft-${activeFocus}-modal-title"><div class="ft-dialog-header"><h2 id="ft-${activeFocus}-modal-title">${title}</h2><button class="ft-icon-button" data-action="close-modal" aria-label="Close dialog">${icon('x')}</button></div><div class="ft-dialog-body">${body}${state.modalError?`<div class="ft-error" role="alert">${escape(state.modalError)}</div>`:''}</div><div class="ft-dialog-actions"><button class="ft-button secondary" data-action="close-modal">${action?'Cancel':'Close'}</button>${action?`<button class="ft-button" data-action="${action}">${actionLabel}</button>`:''}</div></dialog>`;
   }
   function chatDock() {

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getEffectiveSiteConfig } from "../../data/registry";
 import { homeQuotePlacements, homeQuoteFieldIds } from "./homeQuoteFields";
 import { pageFieldOrder } from "./pageFieldOrder";
-import { fieldCatalog } from ".";
+import { fieldCatalog } from "./compatibility";
 import { createMigrationDatabase } from "../../migration/fixtures";
 
 describe("Home quote placements", () => {
@@ -26,6 +26,6 @@ describe("Home quote placements", () => {
   it("respects single template, unavailable categories and hidden nicotine", () => {
     expect(homeQuotePlacements({ ...base, features: { ...base.features, defaultTemplate: "single" } }).every((p) => p.hidden)).toBe(true);
     const placements = homeQuotePlacements({ ...base, features: { defaultTemplate: "multi", homePageVariant: "quoteFirst" }, coverages: { ...base.coverages, enabled: [], hideSmokerQuestion: true } });
-    expect(placements.filter((p) => !p.hidden).map((p) => p.fieldId)).toEqual(homeQuoteFieldIds.slice(0, 3));
+    expect(placements.filter((p) => !p.hidden).map((p) => p.fieldId)).toEqual(["birth-date", "zip-postal-code", "state-province", "gender"]);
   });
 });

@@ -1,0 +1,57 @@
+{
+  "siteRiders": [
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r37",
+      "key": "ownership.{{site}}.rider.{{site}}.r37",
+      "displayId": 22633595247020,
+      "providedBy": null,
+      "sourceReference": "Main!L167",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.asce.r37",
+      "enabled": true,
+      "createdAt": "2026-10-19T00:00:00.000Z",
+      "updatedAt": "2026-10-19T00:00:00.000Z"
+    }
+  ],
+  "productRiders": [
+    {
+      "id": "ownership.{{site}}.li-term.rider.{{site}}.r37",
+      "key": "ownership.{{site}}.li-term.rider.{{site}}.r37",
+      "displayId": 12959305878436,
+      "providedBy": null,
+      "sourceReference": "Main!L167",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "riderKey": "rider.asce.r37",
+      "position": 0
+    }
+  ],
+  "riderAmountRules": [
+    {
+      "id": "ownership.{{site}}.li-term.rider.{{site}}.r37.all.choices",
+      "key": "ownership.{{site}}.li-term.rider.{{site}}.r37.all.choices",
+      "displayId": 37432554163264,
+      "providedBy": null,
+      "sourceReference": "Riders!C43",
+      "riderKey": "rider.asce.r37",
+      "baseProductKey": "li-term",
+      "applicantTypeKey": null,
+      "amountPatternKey": "ownership.{{site}}.li-term.rider.{{site}}.r37.all.choices.pattern",
+      "conditionKey": null
+    },
+    {
+      "id": "ownership.{{site}}.li-term.rider.{{site}}.r37.spouse.choices",
+      "key": "ownership.{{site}}.li-term.rider.{{site}}.r37.spouse.choices",
+      "displayId": 261937891027874,
+      "providedBy": null,
+      "sourceReference": "Riders!D43",
+      "riderKey": "rider.asce.r37",
+      "baseProductKey": "li-term",
+      "applicantTypeKey": "spouse",
+      "amountPatternKey": "ownership.{{site}}.li-term.rider.{{site}}.r37.spouse.choices.pattern",
+      "conditionKey": null
+    }
+  ]
+}

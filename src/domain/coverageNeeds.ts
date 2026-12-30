@@ -1,4 +1,4 @@
-import document from '../../requirements/global/formulas/coverage-needs.json';
+import document from '../../requirements/global/coverage/formulas/coverage-needs.json';
 import { numericFact } from '../utils/applicantFacts';
 
 const [{ life, disability, roundToDollars }] = document.formulas;

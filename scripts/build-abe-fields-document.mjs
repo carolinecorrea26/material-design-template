@@ -12,13 +12,13 @@ globalThis.localStorage = dom.window.localStorage;
 globalThis.sessionStorage = dom.window.sessionStorage;
 const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
 try {
-  const { fieldSurfaceRows } = await server.ssrLoadModule('/src/pages/admin/library/fieldSurfaceRows.ts');
-  const { fieldCatalogRows, fieldCatalogMarkdown, fieldUsageMarkdown } = await server.ssrLoadModule('/src/pages/admin/library/fieldCatalogRows.ts');
+  const { fieldSurfaceRows } = await server.ssrLoadModule('/src/pages/admin/library/fields/fieldSurfaceRows.ts');
+  const { fieldCatalogRows, fieldCatalogMarkdown, fieldUsageMarkdown } = await server.ssrLoadModule('/src/pages/admin/library/fields/fieldCatalogRows.ts');
   const { compileSharedCatalog } = await server.ssrLoadModule('/src/persistence/sharedCatalog.ts');
   const catalog = { ...compileSharedCatalog(JSON.parse(readFileSync(bundlePath, 'utf8'))), revision: 'document-export' };
   const { resolvePrototypeLibrary } = await server.ssrLoadModule('/src/domain/prototypeLibrary.ts');
   for (const site of catalog.data.sites) resolvePrototypeLibrary(catalog.data, site.key, catalog.revision);
-  const { storedApplicationPageRows } = await server.ssrLoadModule('/src/pages/admin/library/storedLibraryModel.ts');
+  const { storedApplicationPageRows } = await server.ssrLoadModule('/src/pages/admin/library/shared/storedLibraryModel.ts');
   const pages = storedApplicationPageRows(catalog, 'abe');
   const pageTable = ['| ID | Page name | Route | Flow |', '| --- | --- | --- | --- |', ...pages.map(page => `| \`${page.key}\` | ${page.definition.displayName ?? page.key} | \`${page.route}\` | ${page.flow} |`)].join('\n');
   const usages = fieldSurfaceRows(catalog, 'abe');

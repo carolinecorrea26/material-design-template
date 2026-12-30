@@ -1,6 +1,6 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { Button, Link } from "@mui/material";
+import { Box, Button, Link } from "@mui/material";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ThemeProvider } from "@mui/material/styles";
 import { createAppTheme } from "../../app/theme";
@@ -11,6 +11,7 @@ import { demoClient } from "../../config/clients/demo";
 import { amaClient } from "../../config/clients/ama";
 
 vi.mock("../../pages/Home", () => ({ default: () => <>
+  <Box data-quote sx={{ bgcolor: "background.quote" }} />
   <Button variant="contained">Primary action</Button>
   <Button variant="contained" color="secondary">Secondary action</Button>
   <Button variant="contained" color="error">Delete</Button>
@@ -54,6 +55,19 @@ it("previews WAEPA's button override while keeping other controls on its theme c
   expect(getComputedStyle(primary).getPropertyValue("--variant-containedBg")).toBe("#0d3fa5");
   expect(container.textContent).not.toContain("Secondary color tone");
   expect(container.textContent).not.toContain("Advanced colors");
+});
+
+it("previews a saved quote background and restores the global color without changing the button", async () => {
+  const client = { ...waepaClient, theme: { ...waepaClient.theme!, quoteBackground: "#ffeedd" as const } };
+  await act(async () => root.render(<ThemeConfigurationPreview client={client} />));
+  const quote = container.querySelector("[data-quote]")!;
+  const toggle = input("Override quote background");
+  expect(toggle.checked).toBe(true);
+  expect(getComputedStyle(quote).backgroundColor).toBe("rgb(255, 238, 221)");
+  await act(async () => toggle.click());
+  expect(getComputedStyle(quote).backgroundColor).toBe("rgb(246, 246, 255)");
+  expect(getComputedStyle(button("Primary action")).backgroundColor).toBe("rgb(241, 180, 53)");
+  expect(client.theme.quoteBackground).toBe("#ffeedd");
 });
 
 it("starts AMA with pill buttons and lets standard shape inherit the shared radius", async () => {

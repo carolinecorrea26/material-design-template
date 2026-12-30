@@ -1,5 +1,5 @@
 import { getPrototypeLibrary } from "../domain/prototypeLibrary";
-import optionLists from "../../requirements/global/option-lists.json";
+import optionLists from "../../requirements/global/fields/options/coverage-categories.json";
 import { requirementText } from "../domain/requirementContent";
 import { clientCategoryIcon } from "../components/content/ClientCategoryIcon";
 import LocalHospitalRoundedIcon from "@mui/icons-material/LocalHospitalRounded";

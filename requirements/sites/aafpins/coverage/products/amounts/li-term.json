@@ -1,0 +1,160 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-term.member.amount",
+      "key": "{{site}}.li-term.member.amount",
+      "sourceReference": "Main!H9",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-term.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.spouse.amount",
+      "key": "{{site}}.li-term.spouse.amount",
+      "sourceReference": "Main!I9",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-term.spouse.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.child.amount",
+      "key": "{{site}}.li-term.child.amount",
+      "sourceReference": "Main!AQ9; user confirmed child benefit bands",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-term.child.pattern",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-term.rider.aafpins.r1.member.pattern",
+      "key": "{{site}}.li-term.rider.aafpins.r1.member.pattern",
+      "sourceReference": "Riders!A2:O2; Main!L9",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-term.member.pattern",
+      "key": "{{site}}.li-term.member.pattern",
+      "sourceReference": "Main!H9",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-term.spouse.pattern",
+      "key": "{{site}}.li-term.spouse.pattern",
+      "sourceReference": "Main!I9",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-term.child.pattern",
+      "key": "{{site}}.li-term.child.pattern",
+      "sourceReference": "Main!AQ9; user confirmed child benefit bands",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-term.rider.aafpins.r1.member.pattern.band",
+      "key": "{{site}}.li-term.rider.aafpins.r1.member.pattern.band",
+      "sourceReference": "Riders!A2:O2; Main!L9",
+      "amountPatternKey": "{{site}}.li-term.rider.aafpins.r1.member.pattern",
+      "minimum": 100000,
+      "maximum": 500000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.member.pattern.band",
+      "key": "{{site}}.li-term.member.pattern.band",
+      "sourceReference": "Main!H9",
+      "amountPatternKey": "{{site}}.li-term.member.pattern",
+      "minimum": 100000,
+      "maximum": 2000000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.spouse.pattern.band",
+      "key": "{{site}}.li-term.spouse.pattern.band",
+      "sourceReference": "Main!I9",
+      "amountPatternKey": "{{site}}.li-term.spouse.pattern",
+      "minimum": 100000,
+      "maximum": 2000000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "amountOptions": [
+    {
+      "id": "{{site}}.li-term.child.pattern.1000",
+      "key": "{{site}}.li-term.child.pattern.1000",
+      "sourceReference": "Main!AQ9; user confirmed child benefit bands",
+      "amountPatternKey": "{{site}}.li-term.child.pattern",
+      "value": "1000",
+      "label": "1000",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.child.pattern.10000",
+      "key": "{{site}}.li-term.child.pattern.10000",
+      "sourceReference": "Main!AQ9; user confirmed child benefit bands",
+      "amountPatternKey": "{{site}}.li-term.child.pattern",
+      "value": "10000",
+      "label": "10000",
+      "position": 1
+    }
+  ]
+}

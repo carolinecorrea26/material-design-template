@@ -45,7 +45,7 @@ const internalDefinitions = [
 export type InternalPageId = typeof internalDefinitions[number]['id'];
 
 const sharedPages = Object.values(import.meta.glob<{ definition?: Page; position?: number }>(
-  '../../requirements/parked/*.json', { eager: true, import: 'default' },
+  '../../requirements/global/pages/definitions/*.json', { eager: true, import: 'default' },
 )).flatMap(page => page.definition && page.position !== undefined ? [{ definition: page.definition, position: page.position }] : []);
 sharedPages.sort((a, b) => a.position - b.position);
 

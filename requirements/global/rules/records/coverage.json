@@ -1,0 +1,141 @@
+{
+  "rules": [
+    {
+      "id": "rule-coverage-ama-active-work",
+      "key": "rule-coverage-ama-active-work",
+      "displayId": 20752562860560,
+      "providedBy": null,
+      "sourceReference": "Main!R118/R119; User decision October 20, 2026",
+      "position": 3000,
+      "definition": {
+        "id": "rule-coverage-ama-active-work",
+        "area": "Coverage",
+        "categories": [
+          "Applicant eligibility"
+        ],
+        "sequence": 3000,
+        "documentationStatus": "current",
+        "documentedIn": "rules",
+        "rule": "AMA disability requires actively performing occupation",
+        "behavior": "When DI is selected, ask: Are you actively at work performing the normal duties of your occupation? Yes/No replaces the DI work-hours question. No makes both AMA DI products ineligible; the standard category eligibility alert applies for one or multiple selected categories. No specific hours threshold. Stored product eligibility facts own execution; this record documents that owner.",
+        "ref": "src/migration/amaActiveWorkAdoption.ts; src/domain/effectiveSite.ts; src/domain/coverageRequirements.ts; src/components/coverage/ProductCatalog.tsx",
+        "organization": {
+          "path": [
+            "application",
+            "coverage",
+            "selection-and-quote"
+          ],
+          "familyKey": "rules.coverage.selection-and-quote",
+          "effect": "presentation",
+          "ordering": "review-only"
+        }
+      }
+    },
+    {
+      "id": "rule-coverage-coverage-amount-note",
+      "key": "rule-coverage-coverage-amount-note",
+      "definition": {
+        "area": "Coverage",
+        "rule": "Additional/total coverage message",
+        "behavior": "Show the shared amount message selected by the effective coverage-increase-note configuration. The amount policy determines the choices.",
+        "ref": "src/components/coverage/ProductCatalog.tsx",
+        "id": "rule-coverage-coverage-amount-note",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "coverage",
+            "selection-and-quote"
+          ],
+          "familyKey": "rules.coverage.selection-and-quote",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Coverage selection"
+        ],
+        "sequence": 3035,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 35,
+      "displayId": 67601765262884,
+      "providedBy": null,
+      "sourceReference": "Global Coverage configuration review; user decision November 16, 2026; src/components/coverage/ProductCatalog.tsx"
+    },
+    {
+      "id": "rule-coverage-product-policy-owners",
+      "key": "rule-coverage-product-policy-owners",
+      "displayId": 58733274336943,
+      "providedBy": null,
+      "sourceReference": "Rules owner crosswalk October 20, 2026; existing implemented behavior",
+      "position": 8002,
+      "definition": {
+        "id": "rule-coverage-product-policy-owners",
+        "area": "Coverage",
+        "rule": "Product eligibility and benefit limits use captured policies",
+        "behavior": "Product eligibility constraints, scoped Association eligibility, additional eligibility facts, structured amount assignments, benefit policies and selection/dependent policies own their respective decisions. Explicit Site/product/Association/applicant assignments determine applicability. Association residency lists and identifier roles use their dedicated captured policies. This record references those owners; individual requirements still need semantic coverage verification.",
+        "ref": "src/domain/effectiveSite.ts; src/domain/associationEligibilityPolicy.ts; src/domain/associationAmountPolicy.ts; src/domain/residencyPolicy.ts; src/domain/coverageJourneyPolicy.ts; src/domain/coveragePolicyValidation.ts; src/domain/structuredBenefitPolicy.ts; src/domain/benefitPolicy.ts; src/domain/coverageSelectionPolicy.ts; src/domain/coverageRuntime.ts",
+        "documentationStatus": "current",
+        "documentedIn": "rules",
+        "sequence": 8002,
+        "organization": {
+          "path": [
+            "application",
+            "coverage",
+            "product-policies"
+          ],
+          "familyKey": "rules.coverage.product-policies",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "categories": [
+          "Coverage selection"
+        ],
+        "dependsOn": []
+      }
+    }
+  ],
+  "ruleAssignments": [
+    {
+      "id": "rule-coverage-coverage-amount-note.global:*",
+      "key": "rule-coverage-coverage-amount-note.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-coverage-coverage-amount-note",
+      "position": 35,
+      "displayId": 191689820420714,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-coverage-coverage-amount-note.global:*"
+    },
+    {
+      "id": "rule-coverage-product-policy-owners.global",
+      "key": "rule-coverage-product-policy-owners.global",
+      "displayId": 44579911381753,
+      "providedBy": null,
+      "sourceReference": "Rules owner crosswalk October 20, 2026; existing implemented behavior",
+      "ruleKey": "rule-coverage-product-policy-owners",
+      "position": 2,
+      "scope": "global",
+      "siteKey": null,
+      "hostingAssociationKey": null
+    }
+  ],
+  "ruleActions": [
+    {
+      "id": "rule-coverage-coverage-amount-note.behavior",
+      "key": "rule-coverage-coverage-amount-note.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-coverage-coverage-amount-note",
+      "displayId": 145209940451026,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-coverage-coverage-amount-note.behavior"
+    }
+  ]
+}

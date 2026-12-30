@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { createTheme, getContrastRatio } from "@mui/material/styles";
 import LibraryTag, { libraryTagColors, libraryTagTone } from "./LibraryTag";
 import { siteMigrationStages } from "../../domain/sites";
-import presentation from "../../../requirements/global/presentation-tokens.json";
+import presentation from "../../../requirements/global/configurations/presentation-tokens.json";
 
 const theme = createTheme();
 

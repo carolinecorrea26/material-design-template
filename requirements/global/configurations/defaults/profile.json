@@ -1,0 +1,86 @@
+{
+  "configurationValues": [
+    {
+      "id": "global:shared.profile.lifeReplacementNotice",
+      "key": "global:shared.profile.lifeReplacementNotice",
+      "displayId": 272397481484700,
+      "providedBy": null,
+      "sourceReference": "User decision October 20, 2026; Legal Disclosures!A14:D14: Profile Other Coverage, NY Life replacement Yes only",
+      "position": 0,
+      "scope": "global",
+      "siteKey": null,
+      "hostingAssociationKey": null,
+      "configurationKey": "shared.profile.lifeReplacementNotice",
+      "value": {
+        "jurisdictions": [
+          "NY"
+        ],
+        "text": "It may not be in your best interest to replace existing life insurance policies or annuity contracts in connection with the purchase of a new life insurance policy, whether issued by the same or different insurance company. A replacement will occur if, as part of your purchase of a new life insurance policy, existing coverage has been, or is likely to be, lapsed, surrendered, forfeited, assigned, terminated, changed or modified into paid-up insurance or other forms of benefits, loaned against or withdrawn from, reduced in value, by use of cash values or other policy values, changed in the length of time or in the amount of insurance that would continue or continued with a stoppage or reduction in the amount of premium paid. Prior to completing a replacement transaction, you may want to contact the insurance company or agent who sold you the life insurance or annuity contract that will be replaced to help you decide whether the replacement is in your best interest.",
+        "fontSizePt": 12,
+        "bold": true
+      }
+    },
+    {
+      "id": "shared.profile.financialCalculations",
+      "key": "shared.profile.financialCalculations",
+      "configurationKey": "shared.profile.financialCalculations",
+      "scope": "global",
+      "siteKey": null,
+      "hostingAssociationKey": null,
+      "position": 0,
+      "value": {
+        "version": 1,
+        "currency": "USD",
+        "incompleteTotal": 0,
+        "calculations": [
+          {
+            "id": "sole-proprietor-net-earned-income",
+            "label": "profile.financial.net-earned-income",
+            "add": [
+              "sole-proprietor-gross-earnings"
+            ],
+            "subtract": [
+              "sole-proprietor-business-expenses"
+            ],
+            "afterField": "sole-proprietor-business-expenses",
+            "when": [
+              {
+                "field": "is-self-employed",
+                "equals": "yes"
+              },
+              {
+                "field": "is-sole-proprietor",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "professional-corporation-total-earned-income",
+            "label": "profile.financial.total-earned-income",
+            "add": [
+              "professional-corporation-annual-salary",
+              "professional-corporation-s-corp-distribution",
+              "professional-corporation-dividends",
+              "professional-corporation-bonus",
+              "professional-corporation-commission",
+              "professional-corporation-benefits-cost"
+            ],
+            "subtract": [],
+            "afterField": "professional-corporation-benefits-cost",
+            "when": [
+              {
+                "field": "is-self-employed",
+                "equals": "yes"
+              },
+              {
+                "field": "is-professional-corporation",
+                "equals": true
+              }
+            ]
+          }
+        ]
+      },
+      "sourceReference": "Master Client Requirements v78, Financial questions!A2:B10; User decision November 13, 2026"
+    }
+  ]
+}

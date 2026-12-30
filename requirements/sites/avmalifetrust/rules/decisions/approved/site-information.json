@@ -1,0 +1,22 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.step1.avma-identity",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "sites",
+      "subjectKey": "avmalifetrust",
+      "predicate": "avma-identity",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User clarification, October 19, 2026",
+        "selected": {
+          "associationKey": "avma",
+          "associationName": "AVMA LIFE Trust",
+          "tpaName": "Pearl Insurance"
+        },
+        "reference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions"
+      }
+    }
+  ]
+}

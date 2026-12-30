@@ -1,0 +1,1684 @@
+{
+  "mappings": {
+    "provisional-decision.isitrust.di-ltd.journey-policy": [
+      {
+        "position": 0,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 25,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 50,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 75,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 100,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 125,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 150,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 175,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 200,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 225,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 250,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 275,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 300,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 325,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 350,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 375,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 400,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 425,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "provisional-decision.isitrust.di-short-term.journey-policy": [
+      {
+        "position": 0,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "0-days-accident-7-days-sickness",
+          "benefitPeriod": "26-weeks"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31134-0",
+            "rating": "G-31134-0",
+            "issue": "G-31134-0",
+            "xml": "G-31134-0",
+            "pdf": "G-31134-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "401",
+            "rating": "401",
+            "issue": "401",
+            "xml": "401",
+            "pdf": "401",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 25,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association",
+          "waitingPeriod": "0-days-accident-7-days-sickness",
+          "benefitPeriod": "26-weeks"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31134-0",
+            "rating": "G-31134-0",
+            "issue": "G-31134-0",
+            "xml": "G-31134-0",
+            "pdf": "G-31134-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "401",
+            "rating": "401",
+            "issue": "401",
+            "xml": "401",
+            "pdf": "401",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "provisional-decision.isitrust.li-10yr.journey-policy": [
+      {
+        "position": 0,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 25,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 50,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 75,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 100,
+        "when": {
+          "applicantKey": "child",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 125,
+        "when": {
+          "applicantKey": "child",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "provisional-decision.isitrust.li-20yr.journey-policy": [
+      {
+        "position": 0,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 25,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 50,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 75,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 100,
+        "when": {
+          "applicantKey": "child",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 125,
+        "when": {
+          "applicantKey": "child",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "provisional-decision.isitrust.li-50plus.journey-policy": [
+      {
+        "position": 0,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31143-0",
+            "rating": "G-31143-0",
+            "issue": "G-31143-0",
+            "xml": "G-31143-0",
+            "pdf": "G-31143-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 25,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31143-0",
+            "rating": "G-31143-0",
+            "issue": "G-31143-0",
+            "xml": "G-31143-0",
+            "pdf": "G-31143-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 50,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31143-0",
+            "rating": "G-31143-0",
+            "issue": "G-31143-0",
+            "xml": "G-31143-0",
+            "pdf": "G-31143-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 75,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31143-0",
+            "rating": "G-31143-0",
+            "issue": "G-31143-0",
+            "xml": "G-31143-0",
+            "pdf": "G-31143-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "provisional-decision.isitrust.li-add.journey-policy": [
+      {
+        "position": 0,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 25,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 50,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 75,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 100,
+        "when": {
+          "applicantKey": "child",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 125,
+        "when": {
+          "applicantKey": "child",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "provisional-decision.isitrust.li-group-term.journey-policy": [
+      {
+        "position": 0,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 25,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 50,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 75,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 100,
+        "when": {
+          "applicantKey": "child",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 125,
+        "when": {
+          "applicantKey": "child",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "provisional-decision.isitrust.oo-professional.journey-policy": [
+      {
+        "position": 0,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31133-0",
+            "rating": "G-31133-0",
+            "issue": "G-31133-0",
+            "xml": "G-31133-0",
+            "pdf": "G-31133-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "403",
+            "rating": "403",
+            "issue": "403",
+            "xml": "403",
+            "pdf": "403",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 25,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31133-0",
+            "rating": "G-31133-0",
+            "issue": "G-31133-0",
+            "xml": "G-31133-0",
+            "pdf": "G-31133-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "403",
+            "rating": "403",
+            "issue": "403",
+            "xml": "403",
+            "pdf": "403",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "provisional-decision.isitrust.sh-critical-illness.journey-policy": [
+      {
+        "position": 0,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31130-0",
+            "rating": "G-31130-0",
+            "issue": "G-31130-0",
+            "xml": "G-31130-0",
+            "pdf": "G-31130-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "305",
+            "rating": "305",
+            "issue": "305",
+            "xml": "305",
+            "pdf": "305",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 23,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31130-0",
+            "rating": "G-31130-0",
+            "issue": "G-31130-0",
+            "xml": "G-31130-0",
+            "pdf": "G-31130-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "305",
+            "rating": "305",
+            "issue": "305",
+            "xml": "305",
+            "pdf": "305",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 46,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31130-0",
+            "rating": "G-31130-0",
+            "issue": "G-31130-0",
+            "xml": "G-31130-0",
+            "pdf": "G-31130-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "305",
+            "rating": "305",
+            "issue": "305",
+            "xml": "305",
+            "pdf": "305",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 69,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31130-0",
+            "rating": "G-31130-0",
+            "issue": "G-31130-0",
+            "xml": "G-31130-0",
+            "pdf": "G-31130-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "305",
+            "rating": "305",
+            "issue": "305",
+            "xml": "305",
+            "pdf": "305",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "provisional-decision.isitrust.sh-hospital-income.journey-policy": [
+      {
+        "position": 0,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 23,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 46,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 69,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 92,
+        "when": {
+          "applicantKey": "child",
+          "mode": "new",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 115,
+        "when": {
+          "applicantKey": "child",
+          "mode": "increase",
+          "associationKey": "akron-bar-association"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ]
+  }
+}

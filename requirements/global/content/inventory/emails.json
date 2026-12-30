@@ -1,0 +1,160 @@
+{
+  "placements": [
+    {
+      "position": 39,
+      "id": "applicant-email-salutation",
+      "location": "Applicant-facing emails › Salutation",
+      "when": "At the start of each applicant-facing email; use the applicant name when available",
+      "keys": [
+        "email.applicant-salutation",
+        "email.applicant-fallback"
+      ],
+      "channel": "Email",
+      "renderer": "src/utils/mockEmail.ts"
+    },
+    {
+      "position": 40,
+      "id": "advisor-email-details",
+      "location": "Advisor notification emails › Application details and login link",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "For advisor notifications and advisor recovery emails",
+      "keys": [
+        "email.advisor.status.saved",
+        "email.advisor.saved",
+        "email.advisor.association",
+        "email.advisor.applicant-name",
+        "email.advisor.applicant-email",
+        "email.advisor.sent-for-signature",
+        "email.advisor.submitted",
+        "email.advisor.scheduled-for-deletion",
+        "email.advisor.edit-requested",
+        "email.advisor.portal-intro",
+        "email.advisor.edit-request-intro",
+        "email.advisor.status.sent-for-signature",
+        "email.advisor.status.pending-signature",
+        "email.advisor.status.edit-requested",
+        "email.advisor.status.submitted",
+        "email.advisor.edit-request-subject",
+        "email.advisor.status.deleted",
+        "email.advisor.deleted",
+        "email.advisor.purged-message"
+      ],
+      "channel": "Email"
+    },
+    {
+      "position": 41,
+      "id": "advisor-email-coverage",
+      "location": "Application sent for signature email › Coverage summary",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "When the advisor notification lists requested coverage",
+      "keys": [
+        "email.advisor.coverage-heading"
+      ],
+      "channel": "Email"
+    },
+    {
+      "position": 42,
+      "id": "email-sender",
+      "location": "Email sender display name",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "For applicant and advisor notifications",
+      "keys": [
+        "email.sender-name"
+      ],
+      "channel": "Email"
+    },
+    {
+      "position": 44,
+      "id": "needs-calculator-copy",
+      "location": "Shared tools › Coverage needs calculator",
+      "component": "CoverageNeedsCalculator",
+      "when": "When the calculator opens; group headings and the estimate label follow the selected tab",
+      "keys": [
+        "coverage.needs-calculator.intro",
+        "coverage.needs-calculator.calculate",
+        "coverage.needs-calculator.no-additional-coverage",
+        "coverage.needs-calculator.monthly-result",
+        "coverage.needs-calculator.life-estimate",
+        "coverage.needs-calculator.disability-estimate",
+        "coverage.needs-calculator.life-tab",
+        "coverage.needs-calculator.disability-tab",
+        "coverage.needs-calculator.income",
+        "coverage.needs-calculator.expenses",
+        "coverage.needs-calculator.assets",
+        "coverage.needs-calculator.monthly-income",
+        "coverage.needs-calculator.monthly-expenses"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 45,
+      "id": "email-messages-common",
+      "location": "Applicant emails › Shared recovery instructions, retention notice and closing",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "Autosave, invitation and pending messages; dated notices require the original saved expiry",
+      "keys": [
+        "email.common.copy-address",
+        "email.common.closing",
+        "email.common.identity-notice",
+        "email.common.continue-label",
+        "email.common.retention-title",
+        "email.common.retention-description"
+      ],
+      "channel": "Email"
+    },
+    {
+      "position": 46,
+      "id": "email-messages-autosave",
+      "location": "Application saved email › Subject and body",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "After the first successful consumer Membership save",
+      "keys": [
+        "email.autosave.subject",
+        "email.autosave.intro",
+        "email.autosave.deadline"
+      ],
+      "channel": "Email"
+    },
+    {
+      "position": 47,
+      "id": "email-messages-invitation",
+      "location": "Application sent for signature email › Applicant invitation › Subject and body",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "When the advisor sends the prepared application",
+      "keys": [
+        "email.invitation.subject",
+        "email.invitation.intro",
+        "email.invitation.deadline"
+      ],
+      "channel": "Email"
+    },
+    {
+      "position": 48,
+      "id": "email-messages-pending",
+      "location": "Application pending email › Subject and body",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "For the configured incomplete-application reminder",
+      "keys": [
+        "email.pending.subject",
+        "email.pending.intro"
+      ],
+      "channel": "Email"
+    },
+    {
+      "position": 49,
+      "id": "email-messages-resume",
+      "location": "Resume request email › Subject, instructions and verification action",
+      "renderer": "src/utils/mockEmail.ts",
+      "when": "For an authorized secure-link request",
+      "keys": [
+        "email.resume.subject",
+        "email.resume.intro",
+        "email.resume.verify-label",
+        "email.resume.expiry",
+        "email.resume.not-requested-title",
+        "email.resume.not-requested-description"
+      ],
+      "channel": "Email"
+    }
+  ]
+}

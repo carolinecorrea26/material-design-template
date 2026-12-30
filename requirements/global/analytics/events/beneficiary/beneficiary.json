@@ -1,0 +1,360 @@
+{
+  "analyticsTags": [
+    {
+      "position": 60,
+      "id": "portal.v1/beneficiary/field/beneficiary-beneficiaryType",
+      "pageId": "beneficiary",
+      "elementKey": "beneficiary-beneficiaryType",
+      "label": "Beneficiary Type",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Beneficiary Type; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Individual or trust; primary or contingent; selected LI/AD coverage; Individual or trust; primary or contingent; selected LI/AD coverage",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 61,
+      "id": "portal.v1/beneficiary/field/beneficiary-firstName",
+      "pageId": "beneficiary",
+      "elementKey": "beneficiary-firstName",
+      "label": "First Name",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with First Name; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Individual or trust; primary or contingent; selected LI/AD coverage; Individual or trust; primary or contingent; selected LI/AD coverage",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 62,
+      "id": "portal.v1/beneficiary/field/beneficiary-information-opt-in",
+      "pageId": "beneficiary",
+      "elementKey": "beneficiary-information-opt-in",
+      "label": "Do you want to add beneficiary information?",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Do you want to add beneficiary information?; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Optional beneficiary page; Optional beneficiary page",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 63,
+      "id": "portal.v1/beneficiary/field/beneficiary-lastName",
+      "pageId": "beneficiary",
+      "elementKey": "beneficiary-lastName",
+      "label": "Last Name",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Last Name; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Individual or trust; primary or contingent; selected LI/AD coverage; Individual or trust; primary or contingent; selected LI/AD coverage",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 64,
+      "id": "portal.v1/beneficiary/field/beneficiary-relationship",
+      "pageId": "beneficiary",
+      "elementKey": "beneficiary-relationship",
+      "label": "Relationship",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Relationship; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Individual or trust; primary or contingent; selected LI/AD coverage; Individual or trust; primary or contingent; selected LI/AD coverage",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 65,
+      "id": "portal.v1/beneficiary/field/beneficiary-share",
+      "pageId": "beneficiary",
+      "elementKey": "beneficiary-share",
+      "label": "% Share",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with % Share; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Individual or trust; primary or contingent; selected LI/AD coverage; Individual or trust; primary or contingent; selected LI/AD coverage",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 66,
+      "id": "portal.v1/beneficiary/field/beneficiary-trustDate",
+      "pageId": "beneficiary",
+      "elementKey": "beneficiary-trustDate",
+      "label": "Date of Trust",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Date of Trust; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Individual or trust; primary or contingent; selected LI/AD coverage; Individual or trust; primary or contingent; selected LI/AD coverage",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 67,
+      "id": "portal.v1/beneficiary/field/beneficiary-trustName",
+      "pageId": "beneficiary",
+      "elementKey": "beneficiary-trustName",
+      "label": "Name of Trust",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Name of Trust; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Individual or trust; primary or contingent; selected LI/AD coverage; Individual or trust; primary or contingent; selected LI/AD coverage",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 73,
+      "id": "portal.v1/beneficiary/modal/beneficiary-editor",
+      "pageId": "beneficiary",
+      "elementKey": "beneficiary-editor",
+      "label": "Add / edit beneficiary modal",
+      "kind": "modal",
+      "events": [
+        "open",
+        "close",
+        "submit",
+        "validation-failed"
+      ],
+      "trigger": "Overlay / tool opens; Overlay / tool closes; Successful submission / continuation; Validation prevents continuation",
+      "sites": [
+        "abe",
+        "ama",
+        "asce",
+        "avma",
+        "nso",
+        "isitrust",
+        "waepa",
+        "waepa-gi"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track add / edit beneficiary modal interactions. Confirm placement and Site applicability before implementation.",
+      "source": "component-definition",
+      "sourceFile": "src/pages/Beneficiary.tsx",
+      "condition": "Add or edit selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import { useState, type ReactNode } from "react";
 import { Alert, Box, Link, List, ListItem, Stack, Typography } from "@mui/material";
 import FieldGrid from '../layout/FieldGrid';
 import SectionHeading, { HeadingScope } from '../layout/SectionHeading';
-import presentation from '../../../requirements/global/presentation-tokens.json';
+import presentation from '../../../requirements/global/configurations/presentation-tokens.json';
 
 import type { FormRouteRenderProps } from "../../app/RoutePage";
 import type { LegalDocContent, ReviewContent } from "../../content/types";

@@ -1,0 +1,153 @@
+{
+  "bindings": [
+    {
+      "position": 27,
+      "key": "help.how-applying-works.intro",
+      "target": "help.howApplyingWorks.intro"
+    },
+    {
+      "position": 28,
+      "key": "help.how-applying-works.steps",
+      "target": "help.howApplyingWorks.steps"
+    },
+    {
+      "position": 29,
+      "key": "help.how-applying-works.sub-drawer-titles.application-review",
+      "target": "help.howApplyingWorks.subDrawerTitles.applicationReview"
+    },
+    {
+      "position": 30,
+      "key": "help.how-applying-works.sub-drawer-titles.quick-decision",
+      "target": "help.howApplyingWorks.subDrawerTitles.quickDecision"
+    },
+    {
+      "position": 31,
+      "key": "help.application-review.title",
+      "target": "help.applicationReview.title"
+    },
+    {
+      "position": 32,
+      "key": "help.application-review.intro",
+      "target": "help.applicationReview.intro"
+    },
+    {
+      "position": 33,
+      "key": "help.application-review.requirements-intro",
+      "target": "help.applicationReview.requirementsIntro"
+    },
+    {
+      "position": 34,
+      "key": "help.application-review.what-to-expect-items",
+      "target": "help.applicationReview.whatToExpectItems"
+    },
+    {
+      "position": 35,
+      "key": "help.application-review.decision",
+      "target": "help.applicationReview.decision"
+    },
+    {
+      "position": 36,
+      "key": "help.application-review.closing-note",
+      "target": "help.applicationReview.closingNote"
+    },
+    {
+      "position": 37,
+      "key": "help.coverage-options.intro",
+      "target": "help.coverageOptions.intro"
+    },
+    {
+      "position": 38,
+      "key": "help.quick-decision.title-prefix",
+      "target": "help.quickDecision.titlePrefix"
+    },
+    {
+      "position": 39,
+      "key": "help.quick-decision.availability",
+      "target": "help.quickDecision.availability"
+    },
+    {
+      "position": 40,
+      "key": "help.quick-decision.show-more",
+      "target": "help.quickDecision.showMore"
+    },
+    {
+      "position": 41,
+      "key": "help.quick-decision.show-less",
+      "target": "help.quickDecision.showLess"
+    },
+    {
+      "position": 42,
+      "key": "help.quick-decision.intro",
+      "target": "help.quickDecision.intro"
+    },
+    {
+      "position": 43,
+      "key": "help.quick-decision.approval",
+      "target": "help.quickDecision.approval"
+    },
+    {
+      "position": 44,
+      "key": "help.quick-decision.legal",
+      "target": "help.quickDecision.legal"
+    },
+    {
+      "position": 45,
+      "key": "help.coverage-portfolio.title",
+      "target": "help.coveragePortfolio.title"
+    },
+    {
+      "position": 46,
+      "key": "help.coverage-portfolio.intro",
+      "target": "help.coveragePortfolio.intro"
+    },
+    {
+      "position": 143,
+      "key": "help.group-insurance.intro",
+      "target": "help.groupInsurance.intro"
+    },
+    {
+      "position": 144,
+      "key": "help.group-insurance.explore-title",
+      "target": "help.groupInsurance.exploreTitle"
+    },
+    {
+      "position": 145,
+      "key": "help.group-insurance.explore-items",
+      "target": "help.groupInsurance.exploreItems"
+    },
+    {
+      "position": 146,
+      "key": "help.why-asked.intro",
+      "target": "help.whyAsked.intro"
+    },
+    {
+      "position": 147,
+      "key": "help.why-asked.sections",
+      "target": "help.whyAsked.sections"
+    },
+    {
+      "position": 148,
+      "key": "help.payment-handling.intro",
+      "target": "help.paymentHandling.intro"
+    },
+    {
+      "position": 149,
+      "key": "help.payment-handling.sections",
+      "target": "help.paymentHandling.sections"
+    },
+    {
+      "position": 227,
+      "key": "help.beneficiary.what-is",
+      "target": [
+        "help.beneficiary.whatIs.paragraphs"
+      ]
+    },
+    {
+      "position": 228,
+      "key": "help.beneficiary.share",
+      "target": [
+        "help.beneficiary.percentageShare.paragraphs"
+      ]
+    }
+  ]
+}

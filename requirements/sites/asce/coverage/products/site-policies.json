@@ -1,0 +1,22 @@
+{
+  "sitePolicies": [
+    {
+      "id": "{{site}}",
+      "key": "{{site}}",
+      "definition": {
+        "associationSelection": {
+          "mode": "fixed",
+          "fixedAssociationId": "american-society-of-civil-engineers"
+        },
+        "associationBranding": {
+          "useAssociationLogo": true
+        }
+      },
+      "position": 0,
+      "siteKey": "{{site}}",
+      "displayId": 270489298677726,
+      "providedBy": null,
+      "sourceReference": "prototype:sitePolicies/asce"
+    }
+  ]
+}

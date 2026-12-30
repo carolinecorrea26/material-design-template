@@ -7,7 +7,10 @@ import { Colors } from './Colors';
 import { readSharedCatalog } from '../../persistence/sharedCatalog';
 import { readSharedCatalogFile } from '../../test/sharedCatalogFile';
 
-vi.mock('../../persistence/sharedCatalog', () => ({ readSharedCatalog: vi.fn() }));
+vi.mock('../../persistence/sharedCatalog', async original => ({
+  ...await original<typeof import('../../persistence/sharedCatalog')>(),
+  readSharedCatalog: vi.fn(),
+}));
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 it('keeps the global palette separate from saved client colors and shows every Site in the table', async () => {
@@ -20,6 +23,8 @@ it('keeps the global palette separate from saved client colors and shows every S
     await act(async () => root.render(<ThemeProvider theme={createAppTheme()}><Colors /></ThemeProvider>));
     expect(container.textContent).toContain('Global palette');
     const table = container.querySelector('table')!;
+    expect(table.textContent).toContain('Quote background');
+    expect(table.textContent).toContain('#f6f6ff');
     expect(table.querySelectorAll('tbody tr')).toHaveLength(catalog.data.sites.length);
     for (const siteKey of ['waepa', 'waepa-gi']) {
       const row = table.querySelector(`[data-site="${siteKey}"]`)!;
@@ -40,7 +45,7 @@ it('keeps the global palette separate from saved client colors and shows every S
     expect(container.textContent).not.toContain('Borders and applicant labels');
     expect(container.textContent).not.toContain('Support and next steps');
     for (const label of ['Support fill', 'Grouped content', 'Icon tint', 'Notice fill', 'Notice border', 'Status colors']) expect(container.textContent).not.toContain(label);
-    for (const label of ['primary.main', 'primary.contrastText', 'background.paper', 'divider']) expect(container.textContent).toContain(label);
+    for (const label of ['primary.main', 'primary.contrastText', 'background.paper', 'background.quote', 'divider']) expect(container.textContent).toContain(label);
   } finally { await act(async () => root.unmount()); container.remove(); }
 });
 

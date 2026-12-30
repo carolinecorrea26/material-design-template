@@ -1,0 +1,406 @@
+{
+  "configurationValues": [
+    {
+      "id": "client:{{site}}.coverages.overrides.di-short-term.underwritingType",
+      "key": "client:{{site}}.coverages.overrides.di-short-term.underwritingType",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "products.presentation.di-short-term.underwritingType",
+      "value": "QD",
+      "position": 19,
+      "sourceReference": "prototype:configurationValues/client:waepa.coverages.overrides.di-short-term.underwritingType"
+    },
+    {
+      "id": "{{site}}.di-short-term.reviewed-benefit-policy",
+      "key": "{{site}}.di-short-term.reviewed-benefit-policy",
+      "sourceReference": "Main!H380; Main!I380; Main!J380; Main!O380; Disability!A58; Disability!D58; Disability!E58; Disability!F58",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-benefit-policy.di-short-term",
+      "value": {
+        "version": 2,
+        "applicants": [
+          {
+            "applicantKey": "member",
+            "waitingPeriods": [
+              {
+                "key": "14-days",
+                "accidentDays": 14,
+                "sicknessDays": 14
+              },
+              {
+                "key": "30-days",
+                "accidentDays": 30,
+                "sicknessDays": 30
+              }
+            ],
+            "benefitPeriods": [],
+            "ageBands": [
+              {
+                "minimumAge": 18,
+                "maximumAge": 64,
+                "maximum": 6500
+              }
+            ],
+            "income": {
+              "fraction": 0.6,
+              "subtractExisting": false
+            },
+            "amountRuleKey": "waepa.di-short-term.reviewed-numeric.member.amount"
+          }
+        ],
+        "exclusiveProducts": [],
+        "provisional": true,
+        "revisit": [
+          "MainO380 allows entry through64 while DisabilityD58 describes benefits through69. Apply the Main entry-age limit; revisit existing-policy increase mode."
+        ],
+        "amountSource": "product-amount-rules"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-short-term.provisional-rate-outcome",
+      "key": "{{site}}.di-short-term.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-rate-outcome.di-short-term",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-short-term.reviewed-residency",
+      "key": "{{site}}.di-short-term.reviewed-residency",
+      "sourceReference": "Main!M380; Main!N380",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-residency-policy.di-short-term",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY",
+          "US-AA",
+          "US-AE",
+          "US-AP"
+        ],
+        "excludeActiveMilitary": true,
+        "provisional": true,
+        "revisit": [
+          "Use the pinned workbook's current restrictions provisionally. Revisit WAEPA filing approvals before publication; no future approval is inferred."
+        ]
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-short-term.selection-policy",
+      "key": "{{site}}.di-short-term.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-selection-policy.di-short-term",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-short-term.journey-policy",
+      "key": "{{site}}.di-short-term.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-journey-policy.di-short-term",
+      "value": {
+        "underwritingByApplicant": {},
+        "version": 1,
+        "applicants": [
+          "member"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "QD",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": null,
+          "defaultFrequency": "monthly",
+          "frequencyLocked": true,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "credit-card",
+              "frequencies": [
+                "monthly"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [
+              "average-monthly-income",
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "waepa.di-short-term.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-qd",
+            "financialFields": [
+              "average-monthly-income",
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "waepa.di-short-term.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30281-0",
+                "rating": "G-30281-0",
+                "issue": "G-30281-0",
+                "xml": "G-30281-0",
+                "pdf": "G-30281-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "401",
+                "rating": "401",
+                "issue": "401",
+                "xml": "401",
+                "pdf": "401",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30281-0",
+                "rating": "G-30281-0",
+                "issue": "G-30281-0",
+                "xml": "G-30281-0",
+                "pdf": "G-30281-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "401",
+                "rating": "401",
+                "issue": "401",
+                "xml": "401",
+                "pdf": "401",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+        ],
+        "healthPageByUnderwriting": {
+          "QD": "health-qd",
+          "FUW": "health-di-supp"
+        }
+      }
+    },
+    {
+      "id": "{{site}}.di-short-term.rate-modifier-policy",
+      "key": "{{site}}.di-short-term.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-modifier-policy.di-short-term",
+      "value": {
+        "version": 1,
+        "rules": [],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-short-term.rate-input-policy",
+      "key": "{{site}}.di-short-term.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-input-policy.di-short-term",
+      "value": {
+        "version": 1,
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO380",
+            "Main!AP380",
+            "Main!AR380"
+          ],
+          "sourceText": "Only one rate class\nn/a\nRates are Male / Female",
+          "classes": [
+            "Single class"
+          ],
+          "selection": "single"
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "provisional",
+          "jurisdiction": "provisional",
+          "gender": "required",
+          "tobacco": "ignored",
+          "waitingPeriod": "provisional",
+          "benefitPeriod": "ignored",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO380",
+          "Main!AP380",
+          "Main!AR380"
+        ],
+        "authority": "provisional"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.di-short-term.rider-set",
+      "key": "ownership.{{site}}.di-short-term.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.product-rider-set.di-short-term",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import type { FieldDefinition } from "../domain/fields";
 import type { HealthItem, HealthQuestionnairePolicy } from "../domain/configuredHealthQuestionnaire";
 import { isCoverageJourneyPolicy } from "../domain/coverageJourneyPolicy";
 import { libraryMetadata } from "../domain/provenance";
-import source from "./sources/health-forms-questions.json";
+import source from "../../.storybook/healthForms/health-forms-questions.json";
 
 export const abeHealthDecisionKey = "business-decision.rules-review.abe-source-health-forms";
 export function applyAbeHealthQuestionnairesAdoption(db: DatabaseSchema) {

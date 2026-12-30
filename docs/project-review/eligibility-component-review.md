@@ -19,7 +19,7 @@ The source reconstruction and inheritance checks, focused page/field/collection/
 
 ## Client configuration and copy review (CHG-078)
 
-User decisions November 15, 2026. The global Eligibility definition declares five copy slots, all inheriting `global/content/eligibility.json` defaults. ASCE inherits them and adds no copy override. Effective Site values use `parked/sites/<site>/pages/eligibility.json` → `content` → the exact source key.
+User decisions November 15, 2026. The global Eligibility definition declares five copy slots, all inheriting `global/content/wording/eligibility.json` defaults. ASCE inherits them and adds no copy override. Effective Site values use `sites/<site>/pages/eligibility.json` → `content` → the exact source key.
 
 | Eligibility item | Client configurable | Source / boundary |
 | --- | --- | --- |
@@ -45,14 +45,14 @@ CHG-088 follow-through, November 15, 2026: shared EligibilityFields no longer re
 
 ## Non-copy configuration review
 
-November 15, 2026. Global definitions/defaults are in `global/configurations/{people,address}.json`, canonical field details and the shared Eligibility mapping. Effective Site values are in `parked/sites/<site>/pages/eligibility.json`, `fields.json` and `eligibility.json`. Product eligibility stays with the global product definition plus Site product assignments; no duplicate page thresholds are added.
+November 15, 2026. Global definitions/defaults are in `global/configurations/settings/{people,address}.json`, canonical field details and the shared Eligibility mapping. Effective Site values are in `sites/<site>/pages/eligibility.json`, `fields.json` and `eligibility.json`. Product eligibility stays with the global product definition plus Site product assignments; no duplicate page thresholds are added.
 
 | Setting | Global default / supported values | Effective ASCE / boundary |
 | --- | --- | --- |
 | Page list, inclusion and order | Fixed global page list; Eligibility required at position 2 | Inherits; no Site skip/reorder option (CHG-091) |
 | People offered | Self, spouse, child; self must remain present; unique supported values | All three; offered/selected dependents govern sections and validation |
-| Member collection | ZIP, state and DOB always included and required globally | Inherits. Supported field settings, including eligible-state filtering and field labels, remain available; Site inclusion/requiredness overrides cannot remove these global member requirements |
-| Dependent collection | Spouse attestation/name/DOB and child name/DOB/gender are defaults; supported inclusion/requiredness overrides remain Site configurable | Defaults retained. Person-scoped selections can change spouse/child fields independently without changing member collection |
+| Member collection | DOB, ZIP, state and gender always included and required globally | Inherits. Supported field settings, including eligible-state filtering and field labels, remain available; Site inclusion/requiredness overrides cannot remove these global member requirements |
+| Dependent collection | Selected spouses must provide gender. Sites can configure supported spouse attestation, name and DOB fields and child name, DOB and gender fields | Defaults retained. Person-scoped selections can change spouse/child fields independently without changing member collection |
 | Postal/date validation properties | Global format, input mode and length properties | Inherits. Mapped postal and birth-date constraints reject conflicting values; valid present answers still undergo shared format checks |
 | Field labels/options | Existing shared field override contract; option subsets must be authored, nonempty and compatible with any default | ASCE spouse-membership label/yes-no configuration; other labels/options inherit |
 | Spouse membership, child gender | Included and required by default; Site inclusion/requiredness remain configurable | Inherits; spouse attestation uses the shared membership field and does not gain the Membership inline-stop exception |

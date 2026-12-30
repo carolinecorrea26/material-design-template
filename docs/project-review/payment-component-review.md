@@ -4,9 +4,9 @@ November 14, 2026 · CHG-070. Complete for the global template and effective ASC
 
 ## Ownership and source
 
-The global page at `requirements/parked/payment.json` owns three ordered sections: optional collection, payment elections and banking information. `mappings/page-sections/payment.json` owns their order. Global field definitions, `paymentControls`/`paymentBank` surfaces, content, rules, validation messages and configuration defaults compile into the same projection for Library, prototype and Storybook. Runtime product fields use those shared surfaces; they are not duplicate static page fields.
+The global page at `requirements/global/pages/definitions/payment.json` owns three ordered sections: optional collection, payment elections and banking information. `global/pages/sections/payment.json` owns their order. Global field definitions, `paymentControls`/`paymentBank` surfaces, content, rules, validation messages and configuration defaults compile into the same projection for Library, prototype and Storybook. Runtime product fields use those shared surfaces; they are not duplicate static page fields.
 
-An effective Site supplies its page requirement, assigned product payment policies and optional note content. ASCE values belong under `requirements/parked/sites/asce/`; MCR references are provenance for those values. No additional real Site is enabled. Standalone examples project source fields/sections; whole-page configuration variations compile detached source assignments through the real compiler.
+An effective Site supplies its page requirement, assigned product payment policies and optional note content. ASCE values belong under `requirements/sites/asce/`; MCR references are provenance for those values. No additional real Site is enabled. Standalone examples project source fields/sections; whole-page configuration variations compile detached source assignments through the real compiler.
 
 ## MCR and confirmed policy
 
@@ -41,7 +41,7 @@ Evidence: extracted MCR v78, `Main!AE165`, `AH165`, `AJ165` and `New UX Multi-pa
 
 PaymentSections remains a justified page composition of existing shared components. Notes and timing explanations use standard MUI alerts; no new tax, fee or page-help component is introduced. Native alerts/footnotes are registered parts of their owner, not separate component identities. TotalCostSummary's optional breakdown is a shared capability.
 
-Global wording lives in `global/content/payment.json`, shared application UI/help content and field definitions. Fixed labels, validation text and help are not implicitly Site-editable. The declared `payment.notes` content slot is Site-configurable and defaults to `[]`. Each note has a stable unique `id`, nonempty plain `text` and `productKeys`: empty means display once above the product cards; a product list means display inside each applicable selected product card. Mixed shared and product notes are supported. The compiler rejects malformed, duplicate-id and unassigned-product notes. Notes do not affect pricing. No HTML or page-specific implementation is stored in a Site.
+Global wording lives in `global/content/wording/payment.json`, shared application UI/help content and field definitions. Fixed labels, validation text and help are not implicitly Site-editable. The declared `payment.notes` content slot is Site-configurable and defaults to `[]`. Each note has a stable unique `id`, nonempty plain `text` and `productKeys`: empty means display once above the product cards; a product list means display inside each applicable selected product card. Mixed shared and product notes are supported. The compiler rejects malformed, duplicate-id and unassigned-product notes. Notes do not affect pricing. No HTML or page-specific implementation is stored in a Site.
 
 ## Validation and storage
 
@@ -68,7 +68,7 @@ Verified: 47 focused checks and all 62 fresh-start checks pass. Prototype and St
 
 ## Client configuration and copy review (CHG-082)
 
-User decision November 15, 2026. Payment retains three Site content slots: `page.payment.title`, `page.payment.subhead` and `payment.notes`. Global definitions/defaults own all three; effective values belong in `parked/sites/<site>/pages/payment.json` → `content`. ASCE inherits the header defaults and retains its shared tax note.
+User decision November 15, 2026. Payment retains three Site content slots: `page.payment.title`, `page.payment.subhead` and `payment.notes`. Global definitions/defaults own all three; effective values belong in `sites/<site>/pages/payment.json` → `content`. ASCE inherits the header defaults and retains its shared tax note.
 
 | Payment item | Owner / configurability |
 | --- | --- |
@@ -125,7 +125,7 @@ CHG-103 verification: **89 Fresh-start and 69 focused checks passed**. Checks co
 
 November 17, 2026. ASCE Payment is optional, superseding the November 14 required
 exception. Beneficiary remains optional. This is an effective-Site assignment in
-`requirements/parked/sites/asce/pages/payment.json`; the global Payment default
+`requirements/sites/asce/pages/payment.json`; the global Payment default
 remains required, with optional/required/none still supported.
 
 The existing shared Yes/No question controls collection. No permits continuation
@@ -145,8 +145,8 @@ CHG-105 verification: **89 Fresh-start and 62 focused checks passed**. ASCE proj
 
 The [Payment rules](../../requirements/global/rules/payment.json) own page
 participation, collection, default and shared choices, active answers, and
-the service boundary. The [Payment mapping](../../requirements/mappings/requirements/payment.json)
-connects the same rules, settings and [page validations](../../requirements/global/validations/payment.json)
+the service boundary. The [Payment mapping](../../requirements/global/rules/applicability/payment.json)
+connects the same rules, settings and [page validations](../../requirements/global/validations/checks/payment.json)
 to the application page. Each validation keeps its own trigger and references
 the shared wording by content key.
 

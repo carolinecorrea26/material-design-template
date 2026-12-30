@@ -1,0 +1,54 @@
+{
+  "bindings": [
+    {
+      "position": 0,
+      "key": "membership.title",
+      "target": "pages.membership.title"
+    },
+    {
+      "position": 1,
+      "key": "membership.subhead",
+      "target": "pages.membership.subhead"
+    },
+    {
+      "position": 2,
+      "key": "membership.breadcrumb",
+      "target": "pages.membership.navTitle"
+    },
+    {
+      "position": 3,
+      "key": "membership.loading",
+      "target": "pages.membership.loading"
+    },
+    {
+      "position": 415,
+      "key": "membership.page-note",
+      "target": "pages.membership.infoNote"
+    },
+    {
+      "position": 416,
+      "key": "membership.not-member.heading",
+      "target": "pages.membership.messages.notMemberHeading"
+    },
+    {
+      "position": 417,
+      "key": "membership.not-member.body",
+      "target": "pages.membership.messages.notMemberBody"
+    },
+    {
+      "position": 418,
+      "key": "membership.not-member.website",
+      "target": "pages.membership.messages.notMemberContact"
+    },
+    {
+      "position": 543,
+      "key": "membership.physician.title",
+      "target": "pages.membership.messages.associatedProfessionalTitle"
+    },
+    {
+      "position": 544,
+      "key": "membership.physician.note",
+      "target": "pages.membership.messages.associatedProfessionalNote"
+    }
+  ]
+}

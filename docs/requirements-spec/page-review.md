@@ -38,17 +38,17 @@ How to read the tables:
 
 ### Ownership and source
 
-Home is a **global template** page. `requirements/parked/home.json` owns its
+Home is a **global template** page. `requirements/global/pages/definitions/home.json` owns its
 definition, component-to-section relationships, section participation, content slots
 and complete quote/needs tool placements. `layout.sectionOrder` references the
-four-group order in `mappings/page-sections/home.json`. The compiler emits that
+four-group order in `global/pages/sections/home.json`. The compiler emits that
 composition into the shared page-section projection consumed by Home, Library and
 Storybook; it is no longer a documentation-only section list. Shared field,
 content, configuration, rule and validation definitions stay under `global/`;
-`mappings/requirements/home.json` and `quote-calculator.json` record applicability.
+`global/rules/applicability/home.json` and `quote-calculator.json` record applicability.
 
 An effective Site supplies product assignments, values, content selections and
-permitted overrides under `parked/sites/<site>/`. ASCE currently inherits the global
+permitted overrides under `sites/<site>/`. ASCE currently inherits the global
 Home content, quote-capable `default` Hero, static applying steps, multi-page template
 and no decorative artwork. `home-landing-notice` defaults off and its content is
 empty; the optional association introduction is also empty (hidden). No ASCE
@@ -61,15 +61,15 @@ The Home review established the [copy and configuration boundary](../project-rev
 
 | Section | Components and current behavior | Source/configuration |
 |---|---|---|
-| Hero | `HomeHero`: badge, heading, description, Start my application and Continue application; quote card or image. Multi-page Home can show the quote card when Site rates and quoting are enabled. Single-page Home and Sites without Home quoting use the hero image. A Site may choose image explicitly. | `global/content/home.json` supplies the shared tagline. Hero title, description and image source/alternative text are Site content slots. Sites use `home-variant` to control layout and select images from `public/images/heroes/`. |
-| How applying works | `HowApplyingWorksPanel`: heading, description, three steps, static illustrations or animated preview; application-review and QuickDecision help. | `global/content/home.json`, `global/content/help.json`, `applying-steps-presentation` (static default). |
+| Hero | `HomeHero` places the tagline, headline and description over the Site photograph. Multi-page and Express pair Start and Continue. The quote variant adds a vertical calculator alongside the photo when quoting is available. Below 820px it stacks underneath. The image variant uses the full width. | `global/content/wording/home.json` supplies the shared tagline. Hero title, description and image source/alternative text are Site content slots. Sites use `home-variant` to control layout and select images from `public/images/heroes/`. |
+| How applying works | `HowApplyingWorksPanel`: heading, description, three steps, static illustrations or animated preview; application-review and QuickDecision help. | `global/content/wording/home.json`, `global/content/wording/help.json`, `applying-steps-presentation` (static default). |
 | Coverage options | `HomeCoverageSection` / `CoverageOptionsPanel`: available category tabs, descriptions, assigned products and applicant-specific amount ranges. The Home panel and About Coverage drawer show the shared expandable QuickDecision message below the selected category description when that category includes a QuickDecision product. | Global product/category definitions and ordering; effective-Site products and policies. QuickDecision message and Show more/less wording are shared help content. |
-| About | `AssociationIntroduction` is optional and hidden when its tagline/paragraphs are empty. `UnderwriterCredentials` shows the insurer logo, name, description, ratings and dated footnote. | `home.client-section` content slot, effective branding, shared Home copy and `global/content/insurer.json`; insurer identity, logo, ratings and footnote are authored once for Home/footer. |
+| About | `AssociationIntroduction` is optional and hidden when its tagline/paragraphs are empty. `UnderwriterCredentials` shows the insurer logo, name, description, ratings and dated footnote. | `home.client-section` content slot, effective branding, shared Home copy and `global/content/wording/insurer.json`; insurer identity, logo, ratings and footnote are authored once for Home/footer. |
 
 The shared `AppShell` supplies header/menu, support, cookie notice and footer/legal
 content; those shared definitions are not duplicated as Home-owned components.
 Multi-page Home shows the marketing groups above. Single-page Home displays the
-hero image above the embedded application and omits the marketing quote card,
+compact introduction above the embedded application, hides its photograph on mobile and omits the quote form,
 actions and lower sections. Deep links still enter the requested application section. Template and `single-page-artwork` definitions retain draft status; their
 defaults and Site values now project from fresh-start configuration, including the
 existing `Site.templateType` consumer contract. Existing legacy
@@ -81,7 +81,7 @@ configuration options and are not newly enabled by this checkpoint.
 Life and Disability use the same calculator across all Sites by default. The
 [shared calculator](../../src/components/coverage/CoverageNeedsCalculator.tsx)
 uses the effective field definitions and runs the
-[global formulas](../../requirements/global/formulas/coverage-needs.json) in
+[global formulas](../../requirements/global/coverage/formulas/coverage-needs.json) in
 the browser. The Library lists them under Rules → Calculations.
 
 - A blank input contributes zero. Omit the input where doing so has the same
@@ -110,9 +110,10 @@ the thirteen monthly expense inputs.
 
 | Order | Global field | Control | Required |
 |---|---|---|---|
-| 1 | `zip-postal-code` | Text input | Yes |
-| 2 | `state-province` | Searchable list | Yes |
-| 3 | `birth-date` | Date input | Yes |
+| 1 | `birth-date` | Date input | Yes |
+| 2 | `zip-postal-code` | Text input | Yes |
+| 3 | `state-province` | Searchable list | Yes |
+| 4 | `gender` | Radio group | Yes |
 
 The prototype and standalone Hero example consume the same compiled quote field
 surface, including effective options, formats and Site overrides. Get an instant
@@ -139,7 +140,7 @@ content assigned. The retired `applicantExperience.landingNotice` catalog defini
 and saved values cannot activate this reviewed surface. Template selection
 retains URL → session setting → Site setting → global default precedence.
 
-The Home-opened calculator receives ZIP, State and Birthday internally and does
+The Home-opened calculator receives date of birth, ZIP, state and gender and does
 **not** display those fields again. Home is the only quote entry point; Membership
 has no quote helper. The shared calculator asks applicable self-only questions
 once, shows tobacco follow-ups for Yes, resolves available products/member riders
@@ -183,7 +184,7 @@ The subsequent storage audit (CHG-041) also closed:
 Global sections, field placements, content defaults and bound configuration definitions
 also reconstruct without an enrolled Site. Generated deployment/catalog and handoff
 outputs are refreshed from authoring; they are not separately edited requirements.
-Cross-client legacy regression cases are parked when their Sites are absent from the
+Cross-client legacy regression cases are skipped when their Sites are absent from the
 active bundle. Active Library checks use the deployed fresh-start projection and
 reject attempts to make superseded saved records authoritative.
 
@@ -239,7 +240,7 @@ What ASCE shows, top to bottom:
 
 ### Fresh-start storage checkpoint (CHG-042)
 
-- **Global definition:** `parked/membership.json` owns the nested frame/section composition, component field placement, order reference and explicit outcome visibility predicates. The shared compiler projects these into the same section/field conditions used by Library, prototype and Storybook. React owns rendering and style; it no longer repeats the member-information field list or guesses follow-up participation from answer spelling.
+- **Global definition:** `global/pages/definitions/membership.json` owns the nested frame/section composition, component field placement, order reference and explicit outcome visibility predicates. The shared compiler projects these into the same section/field conditions used by Library, prototype and Storybook. React owns rendering and style; it no longer repeats the member-information field list or guesses follow-up participation from answer spelling.
 - **Effective ASCE assignment:** the existing Site page/field files still select yes-no, hide Title and include the required, numeric, minimum-six-character Membership ID. Phone Type is a distinct companion binding with the same visibility as Phone; Membership inherits the shared Mobile default and preserves an existing saved selection. No other real Site is rolled out.
 - **Validation and content:** standard Next validation/save behavior comes from the shared form-route mapping. The confirmed yes/no inline exception remains isolated; other not-eligible outcomes report the page error on submission. Association-link guidance and the association-specific attestation prompt are shared content. Available field configurations, runtime option sources and association outcomes are part of the compiled field projection. Name/contact and additional-field examples use compiled placement; new/current, category and association-selection examples compile isolated synthetic assignments. The shared Name group retains only its with-Title/without-Title examples.
 - **Shared reuse:** Home and Membership use the same composition projector. Optional content can declare its enabling configuration and required properties; Home's notice no longer needs a page-specific compiler branch. Shared definitions remain global under Site filters and reconstruct without superseded page records.
@@ -256,7 +257,7 @@ page error alert; this exception does not apply to the spouse membership questio
 on Eligibility. Submission/loading states may still temporarily disable Next.
 
 The rule is defined once in `global/rules/membership.json` and assigned through
-`mappings/requirements/membership.json`. The `form-next-transition` workflow
+`global/rules/applicability/membership.json`. The `form-next-transition` workflow
 places it before submission. The `form-submit-validation` rule covers the
 shared checks that run on submission.
 
@@ -266,7 +267,7 @@ shared checks that run on submission.
 |---|---|
 | Attestation control | The shared `membership` field owns its four configurations (yes-no, new-or-current, category, association), including control type and options. ASCE selects yes-no in its field overrides. This is not duplicated as a second configuration setting. |
 | Additional fields | The component field mapping lists available fields; `member-id` is default-off. ASCE's Membership page file includes it and hides Title; its field file makes Member ID required. Additional Membership Information follows an accepted attestation. |
-| Autosave start | `membership-starts-autosave` in `global/workflows/application.json`: successful validated Membership submission and save establishes the saved application and starts autosave, for consumer and advisor-assisted applications. Later page saves use `form-next-save`. Browser caching is separate. |
+| Autosave start | `membership-starts-autosave` in `global/flows/workflows/application.json`: successful validated Membership submission and save establishes the saved application and starts autosave, for consumer and advisor-assisted applications. Later page saves use `form-next-save`. Browser caching is separate. |
 | Initial autosave email | `membership-initial-autosave-email` in `global/rules/membership.json`: triggered as soon as Membership is successfully submitted and saved. This is the actual system rule. The prototype does not execute email delivery or automatically create a mock email preview. |
 | Browser autofill | Shared `browser-autofill-self-only` rule in `global/rules/fields.json`: authored autocomplete hints for name, email, phone, addresses and birthday apply only to self/member wherever those fields appear. Dependents receive autocomplete off. This is independent of input type and keyboard mode; browser suggestions depend on availability. |
 | Abandoned leads | `abandoned-lead-nightly-batch` in `global/rules/membership.json`: successfully submitted and saved Membership makes applicant name, email and phone available. Applications still incomplete enter nightly batch files for the site's TPA. This is the actual system rule. The prototype does not execute batch processing, XML generation, scheduling or transmission. |
@@ -301,7 +302,7 @@ ASCE uses the **yes-no** configuration, re-worded to "Are you a member of the Am
 
 ## Eligibility (step: Getting started, required)
 
-What ASCE shows, top to bottom: the applicant's date of birth, ZIP and state; the question
+What ASCE shows, top to bottom: the applicant's date of birth, ZIP, state and gender, followed by the question
 about adding dependents; spouse details if Spouse is chosen; children (added one at a time) if
 Child is chosen. The global template owns three sections; dependent choices are part of self.
 
@@ -309,8 +310,8 @@ Child is chosen. The global template owns three sections; dependent choices are 
 
 | # | Section | Person | Shown when | What it holds |
 |---|---|---|---|---|
-| 1 | **self** | You | always | Date of birth, ZIP or postal code, state or province, and the question "Would you like to add dependent coverage?" (spouse, child). |
-| 2 | **spouse** | Spouse | Spouse chosen | The spouse's membership question, name and date of birth. |
+| 1 | **self** | You | always | Date of birth, ZIP or postal code, state or province, gender and the question "Would you like to add dependent coverage?" (spouse, child). |
+| 2 | **spouse** | Spouse | Spouse chosen | The spouse's membership question, name, date of birth and gender. |
 | 3 | **children** | Child | Child chosen | Children added one at a time (up to 10): name, date of birth, gender. |
 
 ASCE turns on one extra child question: full-time student. There is no child unmarried
@@ -325,7 +326,7 @@ had "Is the child unmarried?"; it was removed for every site (CHG-013).
 How these are set, the same way as every field on every page:
 
 - A field is on by default; the mapping marks it `"default": "off"` when most sites do not ask it.
-  A site's page file (`parked/sites/<site>/pages/eligibility.json`) `include`s an off field or
+  A site's page file (`sites/<site>/pages/eligibility.json`) `include`s an off field or
   `hide`s an on one. ASCE includes `full-time-student`.
 - Field IDs come from the JSON: one field asked of a person (`first-name` for spouse and child),
   not a spouse copy. Saved answer keys follow one kebab-case rule: the field ID for you, and
@@ -337,11 +338,13 @@ How these are set, the same way as every field on every page:
 | self | Date of Birth (`birth-date`) | Date | Yes | always | on |
 | self | Zip / Postal Code (`zip-postal-code`) | Text | Yes | always | on |
 | self | State / Province (`state-province`) | Searchable list of 67: states, DC, territories and Canadian provinces | Yes | always | on |
+| self | Gender (`gender`) | Male / Female | Yes | always | on |
 | self | Would you like to add dependent coverage? (`dependents`) | Checkboxes: Spouse, Child | No | always | on |
 | spouse | Is your spouse also an active member? (`membership`, spouse label; ASCE: "Is your spouse also a member of the American Society of Civil Engineers?") | Yes / No | Yes | Spouse chosen | on |
 | spouse | First Name (`first-name`) | Text | Yes | Spouse chosen | on |
 | spouse | Last Name (`last-name`) | Text | Yes | Spouse chosen | on |
 | spouse | Date of Birth (`birth-date`) | Date | Yes | Spouse chosen | on |
+| spouse | Gender (`gender`) | Male / Female | Yes | Spouse chosen | on |
 | children (each) | First Name (`first-name`) | Text | Yes | Child chosen | on |
 | children (each) | Last Name (`last-name`) | Text | Yes | Child chosen | on |
 | children (each) | Date of Birth (`birth-date`) | Date | Yes | Child chosen | on |
@@ -364,12 +367,12 @@ The profession note formerly assigned to self was moved to the Membership page (
 
 | Aspect | Where | Eligibility draft |
 |---|---|---|
-| Configuration | `parked/pages.json` | `type: form`, `step: getting-started`; order within the type follows `global/pages.json` (after Membership, before Coverage). |
-| Components | `parked/eligibility.json` `components` | FormRoutePage › ProgressStep, PageHeader, PageAlert, EligibilitySections (three authored section compositions), PageNav; MemberVerification and VerificationAddress dialogs. The self group includes dependent choices. |
-| Configurations | `global/configurations/people.json` | `site-people` (self, spouse, child), `child-list-maximum` (10), `child-collection-mode` (details / notice-only), `tpa-integration` (none / member-lookup / membership-auto-approval), lookup fields and address-before-verification. Shared defaults are global; Site values remain under `parked/sites/<site>/`. Eligible states stay in `address.json`. |
+| Configuration | `global/pages/defaults.json` | `type: form`, `step: getting-started`; order within the type follows `global/pages/index.json` (after Membership, before Coverage). |
+| Components | `global/pages/definitions/eligibility.json` `components` | FormRoutePage › ProgressStep, PageHeader, PageAlert, EligibilitySections (three authored section compositions), PageNav; MemberVerification and VerificationAddress dialogs. The self group includes dependent choices. |
+| Configurations | `global/configurations/settings/people.json` | `site-people` (self, spouse, child), `child-list-maximum` (10), `child-collection-mode` (details / notice-only), `tpa-integration` (none / member-lookup / membership-auto-approval), lookup fields and address-before-verification. Shared defaults are global; Site values remain under `sites/<site>/`. Eligible states stay in `address.json`. |
 | Rules | `global/rules/eligibility.json` | repeating-entry-list, dependents-from-site-people, applicant-disqualifying-answer, tpa-member-lookup, applicant-product-eligibility (age limits per product). Autosave on Next is the existing `form-next-save`. |
-| Validations | `global/validations/eligibility.json` | Page level, on Next: eligible-state-required, child-required, spouse-details-required, each with a content message and code `VALIDATION_FAILED`. Inline (before Next): only format checks, ZIP (`postal-code-format`) and dates of birth (`date-value-format`). Everything else on Next. |
-| Error codes | `global/error-codes.json` | The established recovery codes (`src/domain/recoveryIncident.ts`, Storybook's Error pages); a validation `code` must be one of them. |
+| Validations | `global/validations/checks/eligibility.json` | Page level, on Next: eligible-state-required, child-required, spouse-details-required, each with a content message and code `VALIDATION_FAILED`. Inline (before Next): only format checks, ZIP (`postal-code-format`) and dates of birth (`date-value-format`). Everything else on Next. |
+| Error codes | `global/validations/error-codes.json` | The established recovery codes (`src/domain/recoveryIncident.ts`, Storybook's Error pages); a validation `code` must be one of them. |
 | Ineligible | rule `applicant-disqualifying-answer` | The reason shows when Next is clicked and the page does not continue; Next is no longer disabled (CHG-017). |
 
 
@@ -377,7 +380,7 @@ The profession note formerly assigned to self was moved to the Membership page (
 
 | Area | Definition, storage and behavior |
 |---|---|
-| Section composition | `parked/eligibility.json` references the shared order mapping. Nested components own their field placements: the shared ZIP/State/Birthday group plus dependent choices, spouse attestation/name/Birthday, and the child list. The renderer consumes that composition, including notes and responsive name grids. No separate dependent-selection section or page-owned field-ID grouping remains. |
+| Section composition | `global/pages/definitions/eligibility.json` references the shared order mapping. Nested components own their field placements: the shared date of birth, ZIP, state and gender group plus dependent choices, spouse attestation/name/Birthday, and the child list. The renderer consumes that composition, including notes and responsive name grids. No separate dependent-selection section or page-owned field-ID grouping remains. |
 | Repeated children | The section's `collection` and `repeats` declare `children`, item wording, name-grid fields and the maximum configuration. The generic compiler projects the collection globally; effective Site field inclusion and maximum overrides apply afterward. ASCE includes the required full-time-student field and inherits the maximum of 10. Add/edit uses normal field checks; Next also checks saved/restored record shape, enabled fields and the effective maximum. Notice-only and unselected child sections do not validate retained child rows. |
 | Verification dialogs | The page declares address, method-control and fictional security-question surfaces. Library, prototype and detached Storybook examples use the same compiled definitions and bindings. The address fields reuse their canonical field definitions; fictional questions have one source in `global/prototype-fixtures/verification.json`. The legacy question constant now references that fixture. |
 | Covered people | The effective covered-people setting narrows dependent choices and field participation. A section requires an offered and selected person; retained selections cannot reveal an unoffered section. With only self covered, the dependent question is absent. Synthetic examples verify this without enabling another real Site. |
@@ -409,8 +412,8 @@ as AD&D, can reveal automatically. Next is hidden while the reveal action is
 showing or no eligible products are available. Membership attestation remains the sole field-answer
 inline stopping exception.
 
-The named component tree is in `parked/coverage.json`; `coverage-page-stages` is
-confirmed in `global/workflows/coverage.json` and mapped only to Coverage.
+The named component tree is in `global/pages/definitions/coverage.json`; `coverage-page-stages` is
+confirmed in `global/flows/workflows/coverage.json` and mapped only to Coverage.
 The approved question and MCR-policy decisions are implemented in the ASCE
 fresh-start JSON layer (CHG-025). The spouse maximum wording is a configurable
 section note only. Values, sources, exceptions and remaining staged scope are
@@ -486,7 +489,7 @@ It does not wire new service failures or application flows to these pages.
 | Rules | Specific error-code mappings take priority; generic technical content applies only when an error has no specific mapping. Session expiry follows the inactivity countdown reaching zero. Expired/invalid magic links land on Resume with an inline page error; no standalone expiry page or automatic request. `global/rules/recovery.json` also records resume privacy, maintenance and support. No new service failure interception is added. |
 | Validation | Utility previews collect no fields. Field/business issues remain ordinary errors within their current page. |
 | Configuration and ownership | Structure, content definitions and action contracts are global. ASCE inherits them with its effective branding/contacts. Existing session settings and workflow implementations are outside this presentation change. |
-| Content | `global/content/recovery.json` owns case wording. Operation metadata does not select payment-specific or other business-specific full-page text/actions. |
+| Content | `global/content/wording/recovery.json` owns case wording. Operation metadata does not select payment-specific or other business-specific full-page text/actions. |
 | Storage | Narrow incident metadata can supply a code and safe support reference; raw diagnostics and private payloads are excluded. Superseded page/content/component records cannot restore retired variants. |
 | Scope | Prototype screens and Library/Storybook documentation only. No new resume/autosave/payment/submission redirects or service implementation. |
 
@@ -506,7 +509,7 @@ shared owners. This adds no workflow or service wiring.
 
 Shared support refinement (CHG-055): the global component uses contact-channel icons, accessible channel names and configured MUI links. It omits the product-support heading and places the configured technical-support sentence below the divider with Send an email linked. Email-compatible output follows the same content and link styling. Error pages pair MUI document artwork with HTTP codes; CHG-056 removes the X overlay and the leading support-alert icon. Contact-channel icons remain.
 
-CHG-057: Magic-link expiry is page feedback on Resume. `global/recovery.json` owns the inline error definition, `parked/resume.json` places it with the request form, and shared content bindings project its wording into Resume. Standalone link-expired page/catalog records are retired. Session expiry remains a redirect at countdown zero.
+CHG-057: Magic-link expiry is page feedback on Resume. `global/recovery.json` owns the inline error definition, `global/pages/definitions/resume.json` places it with the request form, and shared content bindings project its wording into Resume. Standalone link-expired page/catalog records are retired. Session expiry remains a redirect at countdown zero.
 
 Expiry distinction confirmed: session inactivity countdown reaching zero redirects to Session expired. Magic-link expiry is a page error on Resume; phone-code expiry is a page error on the code-entry page with resend available. The session-expired page and existing redirect remain in place.
 
@@ -642,7 +645,7 @@ Receipt copy (CHG-084): all individual decisions are resolved. Eighteen slots pe
 
 ## Completed client copy pass — November 15, 2026
 
-CHG-076–085 classify all **28 reviewed pages**. The current template has **71 declared Site content slots**. Global definitions and defaults remain authoritative. Site content values belong in `requirements/parked/sites/<site>/pages/<page>.json`. Counts below describe page content slots, independently of supported shared field, product, legal-policy, questionnaire, image, branding, support and other configuration contracts.
+CHG-076–085 classify all **28 reviewed pages**. The current template has **71 declared Site content slots**. Global definitions and defaults remain authoritative. Site content values belong in `requirements/sites/<site>/pages/<page>.json`. Counts below describe page content slots, independently of supported shared field, product, legal-policy, questionnaire, image, branding, support and other configuration contracts.
 
 | Page | Site copy slots | Confirmed boundary |
 | --- | ---: | --- |

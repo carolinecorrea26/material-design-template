@@ -1,6 +1,6 @@
 import { Chip, type ChipProps } from "@mui/material";
 import { darken, getContrastRatio, lighten, type Theme } from "@mui/material/styles";
-import presentation from "../../../requirements/global/presentation-tokens.json";
+import presentation from "../../../requirements/global/configurations/presentation-tokens.json";
 
 type TagTone = keyof typeof presentation.tags;
 const tagTones = new Map(Object.entries(presentation.tags).flatMap(([tone, group]) =>

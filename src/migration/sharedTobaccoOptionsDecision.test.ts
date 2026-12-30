@@ -6,7 +6,7 @@ import { installPrototypeLibrary } from "../domain/prototypeLibrary";
 import { resolveSnapshotTestLibrary as resolvePrototypeLibrary } from "./snapshotTestLibrary";
 import { activeSiteMigrationScope } from "./activeSiteScope";
 import { fieldValidationChecks } from "../utils/fieldValidation";
-import { fieldCatalog } from "../config/fields";
+import { fieldCatalog } from "../config/fields/compatibility";
 import { isSectionVisible } from "../app/RoutePage";
 import { getPageSections } from "../config/pageSections";
 import { getClientPageFields } from "../config/clientFields/getClientPageFields";

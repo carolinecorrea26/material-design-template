@@ -4,7 +4,7 @@ import type { DatabaseSchema, Json } from "../persistence/types";
 import type { ConfigurationTarget } from "../persistence/types/content";
 import { libraryMetadata } from "../domain/provenance";
 import { reviewPolicyForSite } from "../content/reviewPolicies";
-import { fieldCatalog } from "../config/fields";
+import { fieldCatalog } from "../config/fields/compatibility";
 import { getEffectiveSiteConfig } from "../data/registry";
 import { activeSiteMainRows } from "./activeSiteIdentity";
 import { activeSiteMigrationScope } from "./activeSiteScope";

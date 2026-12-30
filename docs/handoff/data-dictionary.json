@@ -380,7 +380,7 @@
     },
     {
       "table": "analyticsTags",
-      "file": "requirements/global/admin/analytics-events.json",
+      "file": "requirements/global/analytics/events/",
       "rowCount": 893,
       "rowType": "AnalyticsTag",
       "properties": [
@@ -2259,7 +2259,7 @@
     {
       "table": "configurationDefinitions",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 603,
+      "rowCount": 701,
       "rowType": "ConfigurationDefinitionRow",
       "properties": [
         {
@@ -2429,7 +2429,7 @@
     {
       "table": "configurationValues",
       "file": "public/catalog/configurations/configurations.json",
-      "rowCount": 1228,
+      "rowCount": 1230,
       "rowType": "ConfigurationValueRow",
       "properties": [
         {
@@ -2711,7 +2711,7 @@
     {
       "table": "contentValues",
       "file": "public/catalog/content/content.json",
-      "rowCount": 13031,
+      "rowCount": 13005,
       "rowType": "ContentValueRow",
       "properties": [
         {
@@ -6477,7 +6477,7 @@
     {
       "table": "pageFields",
       "file": "public/catalog/fields/fields.json",
-      "rowCount": 230,
+      "rowCount": 231,
       "rowType": "PageFieldRow",
       "properties": [
         {
@@ -6952,7 +6952,7 @@
     {
       "table": "pageSectionFields",
       "file": "public/catalog/fields/fields.json",
-      "rowCount": 235,
+      "rowCount": 236,
       "rowType": "PageSectionFields",
       "properties": [
         {

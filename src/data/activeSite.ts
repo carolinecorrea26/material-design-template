@@ -1,6 +1,6 @@
 import { canonicalSiteKey } from '../domain/siteIdentity.mjs';
 import { getPrototypeLibrary } from "../domain/prototypeLibrary";
-import { siteUsesRequirementFields } from '../domain/requirementFields';
+import { authoredRequirements } from '../domain/globalRequirementSources';
 import type { ClientId } from "../types";
 import type { SiteId } from "./model";
 import {
@@ -25,7 +25,7 @@ export function resolveSiteId(availableSiteKeys?: readonly string[]): SiteId {
   if (availableSiteKeys && availableSiteKeys.length === 0) throw new Error('The shared catalog has no active Sites.');
   const available = (key: string) => availableSiteKeys
     ? availableSiteKeys.includes(key)
-    : siteUsesRequirementFields(key) || !!getSite(key);
+    : Object.hasOwn(authoredRequirements.siteApplication, key) || !!getSite(key);
   const params = new URLSearchParams(window.location.search);
   const activeBuild = getPrototypeLibrary()?.site.siteKey;
   if (activeBuild && (!availableSiteKeys || available(activeBuild))) return activeBuild;

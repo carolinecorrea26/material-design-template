@@ -1,0 +1,268 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.waepa-life-underwriting",
+      "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "life-underwriting",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 20, 2026",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "QD LI!J92",
+          "QD LI!O92"
+        ],
+        "selected": [
+          {
+            "id": "waepa.li-group-term.member.reviewed-source-1",
+            "key": "waepa.li-group-term.member.reviewed-source-1",
+            "displayId": 128393030499620,
+            "providedBy": null,
+            "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
+            "siteKey": "waepa",
+            "productKey": "li-group-term",
+            "applicantTypeKey": "member",
+            "minimumAge": 18,
+            "maximumAge": 49,
+            "minimumAmount": 0,
+            "maximumAmount": 1000000,
+            "minimumAmountExclusive": false,
+            "pathway": "QD",
+            "applicantClass": null,
+            "mortalityMorbidity": null,
+            "conditionKey": null,
+            "status": "documented"
+          },
+          {
+            "id": "waepa.li-group-term.member.reviewed-source-2",
+            "key": "waepa.li-group-term.member.reviewed-source-2",
+            "displayId": 131691565384253,
+            "providedBy": null,
+            "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
+            "siteKey": "waepa",
+            "productKey": "li-group-term",
+            "applicantTypeKey": "member",
+            "minimumAge": 18,
+            "maximumAge": 49,
+            "minimumAmount": 1000000,
+            "maximumAmount": 9007199254740991,
+            "minimumAmountExclusive": true,
+            "pathway": "FUW",
+            "applicantClass": null,
+            "mortalityMorbidity": null,
+            "conditionKey": null,
+            "status": "documented"
+          },
+          {
+            "id": "waepa.li-group-term.member.reviewed-source-3",
+            "key": "waepa.li-group-term.member.reviewed-source-3",
+            "displayId": 130592053756042,
+            "providedBy": null,
+            "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
+            "siteKey": "waepa",
+            "productKey": "li-group-term",
+            "applicantTypeKey": "member",
+            "minimumAge": 50,
+            "maximumAge": 59,
+            "minimumAmount": 0,
+            "maximumAmount": 500000,
+            "minimumAmountExclusive": false,
+            "pathway": "QD",
+            "applicantClass": null,
+            "mortalityMorbidity": null,
+            "conditionKey": null,
+            "status": "documented"
+          },
+          {
+            "id": "waepa.li-group-term.member.reviewed-source-4",
+            "key": "waepa.li-group-term.member.reviewed-source-4",
+            "displayId": 125094495614987,
+            "providedBy": null,
+            "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
+            "siteKey": "waepa",
+            "productKey": "li-group-term",
+            "applicantTypeKey": "member",
+            "minimumAge": 50,
+            "maximumAge": 59,
+            "minimumAmount": 500000,
+            "maximumAmount": 9007199254740991,
+            "minimumAmountExclusive": true,
+            "pathway": "FUW",
+            "applicantClass": null,
+            "mortalityMorbidity": null,
+            "conditionKey": null,
+            "status": "documented"
+          },
+          {
+            "id": "waepa.li-group-term.member.reviewed-source-5",
+            "key": "waepa.li-group-term.member.reviewed-source-5",
+            "displayId": 123994983986776,
+            "providedBy": null,
+            "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
+            "siteKey": "waepa",
+            "productKey": "li-group-term",
+            "applicantTypeKey": "member",
+            "minimumAge": 60,
+            "maximumAge": 69,
+            "minimumAmount": 0,
+            "maximumAmount": 9007199254740991,
+            "minimumAmountExclusive": false,
+            "pathway": "FUW",
+            "applicantClass": null,
+            "mortalityMorbidity": null,
+            "conditionKey": null,
+            "status": "documented"
+          },
+          {
+            "id": "waepa.li-group-term.spouse.reviewed-source-1",
+            "key": "waepa.li-group-term.spouse.reviewed-source-1",
+            "displayId": 270144916764457,
+            "providedBy": null,
+            "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
+            "siteKey": "waepa",
+            "productKey": "li-group-term",
+            "applicantTypeKey": "spouse",
+            "minimumAge": 18,
+            "maximumAge": 49,
+            "minimumAmount": 0,
+            "maximumAmount": 1000000,
+            "minimumAmountExclusive": false,
+            "pathway": "QD",
+            "applicantClass": null,
+            "mortalityMorbidity": null,
+            "conditionKey": null,
+            "status": "documented"
+          },
+          {
+            "id": "waepa.li-group-term.spouse.reviewed-source-2",
+            "key": "waepa.li-group-term.spouse.reviewed-source-2",
+            "displayId": 266846381879824,
+            "providedBy": null,
+            "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
+            "siteKey": "waepa",
+            "productKey": "li-group-term",
+            "applicantTypeKey": "spouse",
+            "minimumAge": 18,
+            "maximumAge": 49,
+            "minimumAmount": 1000000,
+            "maximumAmount": 9007199254740991,
+            "minimumAmountExclusive": true,
+            "pathway": "FUW",
+            "applicantClass": null,
+            "mortalityMorbidity": null,
+            "conditionKey": null,
+            "status": "documented"
+          },
+          {
+            "id": "waepa.li-group-term.spouse.reviewed-source-3",
+            "key": "waepa.li-group-term.spouse.reviewed-source-3",
+            "displayId": 267945893508035,
+            "providedBy": null,
+            "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
+            "siteKey": "waepa",
+            "productKey": "li-group-term",
+            "applicantTypeKey": "spouse",
+            "minimumAge": 50,
+            "maximumAge": 59,
+            "minimumAmount": 0,
+            "maximumAmount": 500000,
+            "minimumAmountExclusive": false,
+            "pathway": "QD",
+            "applicantClass": null,
+            "mortalityMorbidity": null,
+            "conditionKey": null,
+            "status": "documented"
+          },
+          {
+            "id": "waepa.li-group-term.spouse.reviewed-source-4",
+            "key": "waepa.li-group-term.spouse.reviewed-source-4",
+            "displayId": 273443451649090,
+            "providedBy": null,
+            "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
+            "siteKey": "waepa",
+            "productKey": "li-group-term",
+            "applicantTypeKey": "spouse",
+            "minimumAge": 50,
+            "maximumAge": 59,
+            "minimumAmount": 500000,
+            "maximumAmount": 9007199254740991,
+            "minimumAmountExclusive": true,
+            "pathway": "FUW",
+            "applicantClass": null,
+            "mortalityMorbidity": null,
+            "conditionKey": null,
+            "status": "documented"
+          },
+          {
+            "id": "waepa.li-group-term.spouse.reviewed-source-5",
+            "key": "waepa.li-group-term.spouse.reviewed-source-5",
+            "displayId": 274542963277301,
+            "providedBy": null,
+            "sourceReference": "User decision October 20, 2026; QD LI!J92/O92: WAEPA adult Life QD through age 49 up to $1 million, ages 50–59 up to $500,000; FUW otherwise within approved eligibility",
+            "siteKey": "waepa",
+            "productKey": "li-group-term",
+            "applicantTypeKey": "spouse",
+            "minimumAge": 60,
+            "maximumAge": 69,
+            "minimumAmount": 0,
+            "maximumAmount": 9007199254740991,
+            "minimumAmountExclusive": false,
+            "pathway": "FUW",
+            "applicantClass": null,
+            "mortalityMorbidity": null,
+            "conditionKey": null,
+            "status": "documented"
+          }
+        ],
+        "interpretation": "Adult Life uses QD through age 49 up to $1,000,000 and ages 50–59 up to $500,000; FUW otherwise within the separately approved eligibility and benefit limits. Both processing paths use the full source Life questionnaire.",
+        "preserved": "Adult eligibility ages 18–69, existing benefit/dependent limits, child routing, WAEPA GI and other Sites. Processing bands do not expand permitted benefits.",
+        "destinations": [
+          {
+            "table": "underwritingBands",
+            "key": "waepa.li-group-term.member.reviewed-source-1"
+          },
+          {
+            "table": "underwritingBands",
+            "key": "waepa.li-group-term.member.reviewed-source-2"
+          },
+          {
+            "table": "underwritingBands",
+            "key": "waepa.li-group-term.member.reviewed-source-3"
+          },
+          {
+            "table": "underwritingBands",
+            "key": "waepa.li-group-term.member.reviewed-source-4"
+          },
+          {
+            "table": "underwritingBands",
+            "key": "waepa.li-group-term.member.reviewed-source-5"
+          },
+          {
+            "table": "underwritingBands",
+            "key": "waepa.li-group-term.spouse.reviewed-source-1"
+          },
+          {
+            "table": "underwritingBands",
+            "key": "waepa.li-group-term.spouse.reviewed-source-2"
+          },
+          {
+            "table": "underwritingBands",
+            "key": "waepa.li-group-term.spouse.reviewed-source-3"
+          },
+          {
+            "table": "underwritingBands",
+            "key": "waepa.li-group-term.spouse.reviewed-source-4"
+          },
+          {
+            "table": "underwritingBands",
+            "key": "waepa.li-group-term.spouse.reviewed-source-5"
+          }
+        ]
+      }
+    }
+  ]
+}

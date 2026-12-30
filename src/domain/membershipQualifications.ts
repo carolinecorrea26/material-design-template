@@ -1,6 +1,6 @@
-import membership from '../../requirements/parked/membership.json';
+import membership from '../../requirements/global/pages/definitions/membership.json';
 import type { MembershipFollowUpPresentation } from './membershipFollowUpPresentation';
-import fieldDetails from '../../requirements/parked/field-details.json';
+import fieldDetails from '../../requirements/global/fields/definitions/membership/federal-employment.json';
 import { requirementText } from './requirementContent';
 import type { FieldOption } from './fields';
 

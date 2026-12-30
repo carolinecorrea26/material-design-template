@@ -1,0 +1,59 @@
+{
+  "coverageCategories": [
+    {
+      "id": "LI",
+      "key": "LI",
+      "definition": {
+        "iconKey": "LI"
+      },
+      "position": 0,
+      "displayId": 84379045171096,
+      "providedBy": null,
+      "sourceReference": "prototype:coverageCategories/LI"
+    },
+    {
+      "id": "AD",
+      "key": "AD",
+      "definition": {
+        "iconKey": "AD"
+      },
+      "position": 1,
+      "displayId": 83279532595890,
+      "providedBy": null,
+      "sourceReference": "prototype:coverageCategories/AD"
+    },
+    {
+      "id": "DI",
+      "key": "DI",
+      "definition": {
+        "iconKey": "DI"
+      },
+      "position": 2,
+      "displayId": 154747787883680,
+      "providedBy": null,
+      "sourceReference": "prototype:coverageCategories/DI"
+    },
+    {
+      "id": "OO",
+      "key": "OO",
+      "definition": {
+        "iconKey": "OO"
+      },
+      "position": 3,
+      "displayId": 161344858599941,
+      "providedBy": null,
+      "sourceReference": "prototype:coverageCategories/OO"
+    },
+    {
+      "id": "SH",
+      "key": "SH",
+      "definition": {
+        "iconKey": "SH"
+      },
+      "position": 4,
+      "displayId": 162444366440172,
+      "providedBy": null,
+      "sourceReference": "prototype:coverageCategories/SH"
+    }
+  ]
+}

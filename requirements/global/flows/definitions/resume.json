@@ -1,0 +1,653 @@
+{
+  "flows": [
+    {
+      "id": "global:*.resume",
+      "key": "global:*.resume",
+      "definition": {
+        "id": "resume",
+        "title": "Resume & Verification Flow",
+        "intro": "Recover an application through one-use email-link entry followed by phone verification within a fixed MFA session. Shared request budgets, cooldowns and application locks apply; public responses preserve saved-application privacy."
+      },
+      "position": 2,
+      "displayId": 45854880176152,
+      "providedBy": null,
+      "sourceReference": "prototype:flows/global:*.resume"
+    }
+  ],
+  "flowSteps": [
+    {
+      "id": "global:*.resume.resume-applicant-entry",
+      "key": "global:*.resume.resume-applicant-entry",
+      "definition": {
+        "id": "resume-applicant-entry",
+        "kind": "start",
+        "label": "Applicant from Home or recovery",
+        "description": "Select Continue application on Home or Resume application from a recovery page. Use the applicant’s own email.",
+        "ruleKeys": [
+          "resume-entry-and-privacy"
+        ]
+      },
+      "position": 0,
+      "flowKey": "global:*.resume",
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-invited-entry",
+      "key": "global:*.resume.resume-invited-entry",
+      "definition": {
+        "id": "resume-invited-entry",
+        "kind": "external",
+        "label": "Applicant invited by an advisor",
+        "description": "Open the advisor’s invitation. On Resume, use the applicant’s own email to request the separate secure link.",
+        "emailTemplateKeys": [
+          "advisor-sent-to-applicant"
+        ],
+        "ruleKeys": [
+          "advisor-handoff-and-return"
+        ]
+      },
+      "position": 1,
+      "flowKey": "global:*.resume",
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-advisor-entry",
+      "key": "global:*.resume.resume-advisor-entry",
+      "definition": {
+        "id": "resume-advisor-entry",
+        "kind": "page",
+        "pageId": "advisor-login",
+        "label": "Advisor Continue",
+        "description": "Identify the application with the applicant email. On Resume, enter the advisor’s own email and phone for the saved advisor identity check.",
+        "workflowKeys": [
+          "advisor-login-continue"
+        ],
+        "ruleKeys": [
+          "advisor-recovery-identity",
+          "advisor-access-stages"
+        ]
+      },
+      "position": 2,
+      "flowKey": "global:*.resume",
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-request",
+      "key": "global:*.resume.resume-request",
+      "definition": {
+        "id": "resume-request",
+        "kind": "page",
+        "pageId": "resume",
+        "label": "Request a secure email link",
+        "description": "Validate the active entry details and submit explicitly. The service applies the shared request policy.",
+        "ruleKeys": [
+          "resume-entry-and-privacy",
+          "resume-request-cooldowns"
+        ],
+        "configurationPaths": [
+          "recoveryPolicy.requestLimit",
+          "recoveryPolicy.requestWindowSeconds",
+          "recoveryPolicy.requestCooldownSeconds"
+        ]
+      },
+      "position": 3,
+      "flowKey": "global:*.resume",
+      "displayId": 84720358279887,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-request-confirmation",
+      "key": "global:*.resume.resume-request-confirmation",
+      "definition": {
+        "id": "resume-request-confirmation",
+        "kind": "action",
+        "label": "Show the shared confirmation",
+        "description": "Show one public confirmation for accepted requests. Continue to the separate secure link only when the service issues one.",
+        "ruleKeys": [
+          "resume-entry-and-privacy"
+        ]
+      },
+      "position": 4,
+      "flowKey": "global:*.resume",
+      "displayId": 137653974781879,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-link",
+      "key": "global:*.resume.resume-link",
+      "definition": {
+        "id": "resume-link",
+        "kind": "action",
+        "label": "Open the secure email link",
+        "description": "Opening the email link displays the delivery-method page. It is consumed only when Next starts verification.",
+        "emailTemplateKeys": [
+          "resume-magic-link"
+        ],
+        "ruleKeys": [
+          "resume-mfa-lifecycle",
+          "recovery-expired-access"
+        ],
+        "configurationPaths": [
+          "recoveryPolicy.linkValiditySeconds"
+        ]
+      },
+      "position": 5,
+      "flowKey": "global:*.resume",
+      "displayId": 218052992697690,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-method",
+      "key": "global:*.resume.resume-method",
+      "definition": {
+        "id": "resume-method",
+        "kind": "page",
+        "pageId": "resume-method",
+        "label": "Choose Text or Call",
+        "description": "Select Next to consume the link, start the verification session, and send the first code to the saved phone. Returning from code entry uses the same session.",
+        "ruleKeys": [
+          "resume-mfa-lifecycle",
+          "advisor-resume-content-and-storage"
+        ],
+        "configurationPaths": [
+          "recoveryPolicy.mfaValiditySeconds",
+          "recoveryPolicy.mfaWarningSeconds"
+        ]
+      },
+      "position": 6,
+      "flowKey": "global:*.resume",
+      "displayId": 5639242928607,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-code",
+      "key": "global:*.resume.resume-code",
+      "definition": {
+        "id": "resume-code",
+        "kind": "page",
+        "pageId": "resume-code",
+        "label": "Enter the phone code",
+        "description": "Enter the six-digit code. Resend replaces the code within the same session and keeps its original deadline and attempt count.",
+        "ruleKeys": [
+          "resume-mfa-lifecycle",
+          "resume-phone-code-attempts"
+        ],
+        "configurationPaths": [
+          "recoveryPolicy.codeValiditySeconds",
+          "recoveryPolicy.codeIssueLimit",
+          "recoveryPolicy.codeIssueWindowSeconds",
+          "recoveryPolicy.codeIssueCooldownSeconds"
+        ]
+      },
+      "position": 7,
+      "flowKey": "global:*.resume",
+      "displayId": 46049224120719,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-result-decision",
+      "key": "global:*.resume.resume-result-decision",
+      "definition": {
+        "id": "resume-result-decision",
+        "kind": "decision",
+        "label": "Check the verification result",
+        "description": "Use the current verification result for this actor and draft. Responses from a superseded page or verification session cannot restore answers.",
+        "ruleKeys": [
+          "resume-verification-and-return",
+          "resume-phone-code-attempts",
+          "recovery-expired-access"
+        ],
+        "configurationPaths": [
+          "recoveryPolicy.codeAttemptLimit",
+          "recoveryPolicy.codeAttemptLockSeconds"
+        ]
+      },
+      "position": 8,
+      "flowKey": "global:*.resume",
+      "displayId": 86314549568296,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-restored",
+      "key": "global:*.resume.resume-restored",
+      "definition": {
+        "id": "resume-restored",
+        "kind": "end",
+        "label": "Restore and open the authorized destination",
+        "description": "Before signing, ordinary consumer and advisor recovery return to Eligibility; a prepared-application applicant returns to Review. Once signing has started but is unfinished, applicant recovery returns to DocuSign. The service authorizes actor, lifecycle and destination; no query value grants access. Submitted applications cannot recover.",
+        "ruleKeys": [
+          "resume-verification-and-return",
+          "resume-signing-and-submission",
+          "advisor-access-stages"
+        ],
+        "configurationPaths": [
+          "recoveryPolicy.retentionDays"
+        ]
+      },
+      "position": 9,
+      "flowKey": "global:*.resume",
+      "displayId": 260456610864196,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-session-expired",
+      "key": "global:*.resume.resume-session-expired",
+      "definition": {
+        "id": "resume-session-expired",
+        "kind": "page",
+        "pageId": "session-expired",
+        "label": "Session expired",
+        "description": "After the fixed verification deadline, select Resume application to return to the applicable request path.",
+        "ruleKeys": [
+          "recovery-expired-access",
+          "advisor-resume-content-and-storage"
+        ]
+      },
+      "position": 10,
+      "flowKey": "global:*.resume",
+      "displayId": 263720880067862,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-request-ended",
+      "key": "global:*.resume.resume-request-ended",
+      "flowKey": "global:*.resume",
+      "position": 12,
+      "definition": {
+        "id": "resume-request-ended",
+        "kind": "end",
+        "label": "Public confirmation remains",
+        "description": "Keep the same confirmation when no usable link is issued. A later request follows the same request policy.",
+        "ruleKeys": [
+          "resume-entry-and-privacy"
+        ]
+      }
+    }
+  ],
+  "flowTransitions": [
+    {
+      "id": "global:*.resume.resume-e1",
+      "key": "global:*.resume.resume-e1",
+      "definition": {
+        "id": "resume-e1",
+        "source": "resume-request",
+        "target": "resume-request-confirmation"
+      },
+      "position": 0,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-request",
+      "targetStepKey": "global:*.resume.resume-request-confirmation",
+      "displayId": 72313070278603,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.resume.resume-e1"
+    },
+    {
+      "id": "global:*.resume.resume-e2",
+      "key": "global:*.resume.resume-e2",
+      "definition": {
+        "id": "resume-e2",
+        "source": "resume-request-confirmation",
+        "target": "resume-link",
+        "condition": "Link delivered when appropriate"
+      },
+      "position": 1,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-request-confirmation",
+      "targetStepKey": "global:*.resume.resume-link",
+      "displayId": 73412581906814,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.resume.resume-e2"
+    },
+    {
+      "id": "global:*.resume.resume-e3",
+      "key": "global:*.resume.resume-e3",
+      "definition": {
+        "id": "resume-e3",
+        "source": "resume-link",
+        "target": "resume-method"
+      },
+      "position": 2,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-link",
+      "targetStepKey": "global:*.resume.resume-method",
+      "displayId": 74512093535025,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.resume.resume-e3"
+    },
+    {
+      "id": "global:*.resume.resume-e4",
+      "key": "global:*.resume.resume-e4",
+      "definition": {
+        "id": "resume-e4",
+        "source": "resume-method",
+        "target": "resume-code",
+        "condition": "Text"
+      },
+      "position": 3,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-method",
+      "targetStepKey": "global:*.resume.resume-code",
+      "displayId": 75611605163236,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.resume.resume-e4"
+    },
+    {
+      "id": "global:*.resume.resume-e5",
+      "key": "global:*.resume.resume-e5",
+      "definition": {
+        "id": "resume-e5",
+        "source": "resume-method",
+        "target": "resume-code",
+        "condition": "Call"
+      },
+      "position": 4,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-method",
+      "targetStepKey": "global:*.resume.resume-code",
+      "displayId": 76711116791447,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.resume.resume-e5"
+    },
+    {
+      "id": "global:*.resume.resume-e6",
+      "key": "global:*.resume.resume-e6",
+      "definition": {
+        "id": "resume-e6",
+        "source": "resume-code",
+        "target": "resume-result-decision"
+      },
+      "position": 5,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-code",
+      "targetStepKey": "global:*.resume.resume-result-decision",
+      "displayId": 77810628419658,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.resume.resume-e6"
+    },
+    {
+      "id": "global:*.resume.resume-e7",
+      "key": "global:*.resume.resume-e7",
+      "definition": {
+        "id": "resume-e7",
+        "source": "resume-result-decision",
+        "target": "resume-restored",
+        "condition": "Successful"
+      },
+      "position": 6,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-result-decision",
+      "targetStepKey": "global:*.resume.resume-restored",
+      "displayId": 78910140047869,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.resume.resume-e7"
+    },
+    {
+      "id": "global:*.resume.resume-e8",
+      "key": "global:*.resume.resume-e8",
+      "definition": {
+        "id": "resume-e8",
+        "source": "resume-result-decision",
+        "target": "resume-code",
+        "condition": "Incorrect code; attempts remain",
+        "styleHint": "loop-back"
+      },
+      "position": 7,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-result-decision",
+      "targetStepKey": "global:*.resume.resume-code",
+      "displayId": 62417465624704,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.resume.resume-e8"
+    },
+    {
+      "id": "global:*.resume.resume-e9",
+      "key": "global:*.resume.resume-e9",
+      "definition": {
+        "id": "resume-e9",
+        "source": "resume-method",
+        "target": "resume-request",
+        "condition": "Invalid, expired or used link",
+        "styleHint": "loop-back"
+      },
+      "position": 8,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-method",
+      "targetStepKey": "global:*.resume.resume-request",
+      "displayId": 142572243213957,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-e10",
+      "key": "global:*.resume.resume-e10",
+      "definition": {
+        "id": "resume-e10",
+        "source": "resume-code",
+        "target": "resume-code",
+        "condition": "Code expired/replaced; check or request current code",
+        "styleHint": "loop-back"
+      },
+      "position": 9,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-code",
+      "targetStepKey": "global:*.resume.resume-code",
+      "displayId": 117858018150559,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-e11",
+      "key": "global:*.resume.resume-e11",
+      "definition": {
+        "id": "resume-e11",
+        "source": "resume-code",
+        "target": "resume-session-expired",
+        "condition": "MFA session expired"
+      },
+      "position": 10,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-code",
+      "targetStepKey": "global:*.resume.resume-session-expired",
+      "displayId": 115853625442273,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-e12",
+      "key": "global:*.resume.resume-e12",
+      "definition": {
+        "id": "resume-e12",
+        "source": "resume-code",
+        "target": "resume-request",
+        "condition": "Phone-code request cooldown",
+        "styleHint": "loop-back"
+      },
+      "position": 11,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-code",
+      "targetStepKey": "global:*.resume.resume-request",
+      "displayId": 108219794304474,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-e13",
+      "key": "global:*.resume.resume-e13",
+      "definition": {
+        "id": "resume-e13",
+        "source": "resume-code",
+        "target": "resume-request",
+        "condition": "Third incorrect attempt: application locked",
+        "styleHint": "loop-back"
+      },
+      "position": 12,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-code",
+      "targetStepKey": "global:*.resume.resume-request",
+      "displayId": 95993518188986,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-e14",
+      "key": "global:*.resume.resume-e14",
+      "definition": {
+        "id": "resume-e14",
+        "source": "resume-request",
+        "target": "resume-request",
+        "condition": "Link-request cooldown",
+        "styleHint": "loop-back"
+      },
+      "position": 13,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-request",
+      "targetStepKey": "global:*.resume.resume-request",
+      "displayId": 2112109281323,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-e15",
+      "key": "global:*.resume.resume-e15",
+      "definition": {
+        "id": "resume-e15",
+        "source": "resume-method",
+        "target": "resume-request",
+        "condition": "Phone-code request cooldown or application recovery lock",
+        "styleHint": "loop-back"
+      },
+      "position": 14,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-method",
+      "targetStepKey": "global:*.resume.resume-request",
+      "displayId": 266568724340384,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-e16",
+      "key": "global:*.resume.resume-e16",
+      "definition": {
+        "id": "resume-e16",
+        "source": "resume-method",
+        "target": "resume-session-expired",
+        "condition": "Existing MFA session expired"
+      },
+      "position": 15,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-method",
+      "targetStepKey": "global:*.resume.resume-session-expired",
+      "displayId": 57367240868855,
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/resume.json"
+    },
+    {
+      "id": "global:*.resume.resume-e17",
+      "key": "global:*.resume.resume-e17",
+      "definition": {
+        "id": "resume-e17",
+        "source": "resume-session-expired",
+        "target": "resume-request",
+        "condition": "Select Resume application"
+      },
+      "position": 16,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-session-expired",
+      "targetStepKey": "global:*.resume.resume-request",
+      "displayId": 266568724340385,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.resume.resume-e1"
+    },
+    {
+      "id": "global:*.resume.resume-applicant-request",
+      "key": "global:*.resume.resume-applicant-request",
+      "definition": {
+        "id": "resume-applicant-request",
+        "source": "resume-applicant-entry",
+        "target": "resume-request"
+      },
+      "position": 17,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-applicant-entry",
+      "targetStepKey": "global:*.resume.resume-request"
+    },
+    {
+      "id": "global:*.resume.resume-invited-request",
+      "key": "global:*.resume.resume-invited-request",
+      "definition": {
+        "id": "resume-invited-request",
+        "source": "resume-invited-entry",
+        "target": "resume-request"
+      },
+      "position": 18,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-invited-entry",
+      "targetStepKey": "global:*.resume.resume-request"
+    },
+    {
+      "id": "global:*.resume.resume-advisor-request",
+      "key": "global:*.resume.resume-advisor-request",
+      "definition": {
+        "id": "resume-advisor-request",
+        "source": "resume-advisor-entry",
+        "target": "resume-request"
+      },
+      "position": 19,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-advisor-entry",
+      "targetStepKey": "global:*.resume.resume-request"
+    },
+    {
+      "id": "global:*.resume.resume-advisor-retry",
+      "key": "global:*.resume.resume-advisor-retry",
+      "definition": {
+        "id": "resume-advisor-retry",
+        "source": "resume-request",
+        "target": "resume-advisor-entry",
+        "condition": "Advisor retry needs the applicant identified again",
+        "styleHint": "loop-back"
+      },
+      "position": 20,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-request",
+      "targetStepKey": "global:*.resume.resume-advisor-entry"
+    },
+    {
+      "id": "global:*.resume.resume-change-method",
+      "key": "global:*.resume.resume-change-method",
+      "definition": {
+        "id": "resume-change-method",
+        "source": "resume-code",
+        "target": "resume-method",
+        "condition": "Back to change delivery method in the same session",
+        "styleHint": "loop-back"
+      },
+      "position": 21,
+      "flowKey": "global:*.resume",
+      "sourceStepKey": "global:*.resume.resume-code",
+      "targetStepKey": "global:*.resume.resume-method"
+    },
+    {
+      "id": "global:*.resume.resume-no-link-issued",
+      "key": "global:*.resume.resume-no-link-issued",
+      "flowKey": "global:*.resume",
+      "position": 22,
+      "sourceStepKey": "global:*.resume.resume-request-confirmation",
+      "targetStepKey": "global:*.resume.resume-request-ended",
+      "definition": {
+        "id": "resume-no-link-issued",
+        "source": "resume-request-confirmation",
+        "target": "resume-request-ended",
+        "condition": "No link issued"
+      }
+    }
+  ]
+}

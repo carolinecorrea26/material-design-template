@@ -1,0 +1,13 @@
+{
+  "siteAssociations": [
+    {
+      "id": "{{site}}--waepa",
+      "key": "{{site}}--waepa",
+      "siteKey": "{{site}}",
+      "associationKey": "waepa",
+      "enabled": true,
+      "position": 29,
+      "sourceReference": "prototype:siteAssociations/{{site}}--waepa"
+    }
+  ]
+}

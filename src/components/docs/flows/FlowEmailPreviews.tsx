@@ -4,7 +4,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import EmailPreview from '../EmailPreview';
 import type { EmailTemplateRow } from '../emailTemplateRows';
 import { getMockEmailSamples } from '../../../utils/mockEmail';
-import LibraryLink from '../../../pages/admin/library/LibraryLink';
+import LibraryLink from '../../../pages/admin/library/shared/LibraryLink';
 import type { PrototypeLibrary } from '../../../domain/prototypeLibrary';
 import type { FormTemplate } from '../../../config/template/resolveTemplate';
 

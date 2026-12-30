@@ -1,0 +1,227 @@
+{
+  "fields": [
+    {
+      "id": "health-di-q1",
+      "name": "DI SUPP q1",
+      "type": "radio",
+      "label": "Do you currently need or in the past 5 years have you needed human assistance or supervision to perform any of the following activities? Bathing, dressing, eating, walking, moving in/out of a bed or chair or wheel chair, toileting, bowel or bladder control. If “Yes,” please check all that apply.",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-di-q2",
+      "name": "DI SUPP q2",
+      "type": "radio",
+      "label": "Within the past 5 years, have you had a fall or been diagnosed or treated by a member of the medical profession for a fracture, paralysis, numbness, balance problems or skin ulcers?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-di-q3",
+      "name": "DI SUPP q3",
+      "type": "radio",
+      "label": "Do you currently or in the past 5 years, have you been wheelchair-dependent or required supportive equipment such as braces, crutches, walker, cane, back support, or splint?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-di-q4",
+      "name": "DI SUPP q4",
+      "type": "radio",
+      "label": "Within the past 6 months, have you had or been recommended by a member of the medical profession to have physical therapy?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-di-q5",
+      "name": "DI SUPP q5",
+      "type": "radio",
+      "label": "Within the past 5 years, have you been evaluated, counseled, treated by a member of the medical profession or hospitalized for any problems with memory or ability to think or reason?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-di-q6",
+      "name": "DI SUPP q6",
+      "type": "radio",
+      "label": "Within the past 5 years, have you been confined or had confinement been recommended by a member of the medical profession to a hospital, nursing home, rehabilitation facility, assisted living unit or extended care facility?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-di-q7",
+      "name": "DI SUPP q7",
+      "type": "radio",
+      "label": "Within the past 5 years, have you been declined for issue, reinstatement or renewal of any type of long-term care insurance?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-di-assistance-type",
+      "name": "Assistance type",
+      "type": "dropdown",
+      "label": "Assistance Type",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "placeholder": "Select",
+      "options": [
+        {
+          "value": "bathing",
+          "label": "Bathing"
+        },
+        {
+          "value": "dressing",
+          "label": "Dressing"
+        },
+        {
+          "value": "eating",
+          "label": "Eating"
+        },
+        {
+          "value": "walking",
+          "label": "Walking"
+        },
+        {
+          "value": "moving",
+          "label": "Moving in/out of a bed or chair or wheel chair"
+        },
+        {
+          "value": "toileting",
+          "label": "Toileting"
+        },
+        {
+          "value": "bowel-bladder",
+          "label": "Bowel or bladder control"
+        }
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "health-di-fall-type",
+      "name": "Fall type or diagnosis",
+      "type": "text",
+      "label": "Fall Type/Diagnosis",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "labelVariant": "standard"
+    },
+    {
+      "id": "health-di-details",
+      "name": "Details",
+      "type": "text",
+      "label": "Details",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "multiline": true,
+      "labelVariant": "standard",
+      "minRows": 3
+    }
+  ]
+}

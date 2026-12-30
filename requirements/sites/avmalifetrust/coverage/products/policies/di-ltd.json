@@ -1,0 +1,578 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.di-ltd.reviewed-benefit-policy",
+      "key": "{{site}}.di-ltd.reviewed-benefit-policy",
+      "sourceReference": "Main!H192; Main!I192; Main!J192; Disability!A29; Disability!D29; Disability!F29; Disability!G29",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.di-ltd.reviewed-benefit-policy",
+      "value": {
+        "version": 2,
+        "applicants": [
+          {
+            "applicantKey": "member",
+            "waitingPeriods": [
+              {
+                "key": "30-days",
+                "accidentDays": 30,
+                "sicknessDays": 30
+              },
+              {
+                "key": "90-days",
+                "accidentDays": 90,
+                "sicknessDays": 90
+              },
+              {
+                "key": "180-days",
+                "accidentDays": 180,
+                "sicknessDays": 180
+              },
+              {
+                "key": "60-days",
+                "accidentDays": 60,
+                "sicknessDays": 60
+              }
+            ],
+            "benefitPeriods": [],
+            "ageBands": [
+              {
+                "minimumAge": 17,
+                "maximumAge": 49,
+                "maximum": 12500
+              },
+              {
+                "minimumAge": 50,
+                "maximumAge": 54,
+                "maximum": 9000
+              },
+              {
+                "minimumAge": 55,
+                "maximumAge": 59,
+                "maximum": 6000
+              },
+              {
+                "minimumAge": 60,
+                "maximumAge": 69,
+                "maximum": 3000
+              }
+            ],
+            "income": {
+              "fraction": 0.6,
+              "subtractExisting": false
+            },
+            "amountRuleKey": "{{site}}.di-ltd.reviewed-numeric.member.amount"
+          },
+          {
+            "applicantKey": "spouse",
+            "waitingPeriods": [
+              {
+                "key": "30-days",
+                "accidentDays": 30,
+                "sicknessDays": 30
+              }
+            ],
+            "benefitPeriods": [
+              "2-years"
+            ],
+            "ageBands": [
+              {
+                "minimumAge": 17,
+                "maximumAge": 69,
+                "maximum": 500
+              }
+            ],
+            "requireMemberCoverage": true,
+            "amountRuleKey": "{{site}}.di-ltd.reviewed-numeric.spouse.amount"
+          }
+        ],
+        "exclusiveProducts": [],
+        "provisional": true,
+        "revisit": [
+          "MainH192 lists $500 minimum; D29 and its new-applicant note establish $1000. Use $1000 for candidate new benefits; increases to existing policies need a separate mode."
+        ],
+        "amountSource": "product-amount-rules"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.provisional-rate-outcome",
+      "key": "{{site}}.di-ltd.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.di-ltd.provisional-rate-outcome",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.selection-policy",
+      "key": "{{site}}.di-ltd.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md; Main!I192, Main!L192 and Riders!C36; MCR v78 Main!L192, Main!O192 and Riders!A7:G7",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.selection-policy",
+      "value": {
+        "version": 2,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [
+          {
+            "key": "rider.avma.r32",
+            "applicants": [
+              "member"
+            ],
+            "included": false,
+            "minimumBase": 0,
+            "maximumAge": 49,
+            "requires": [],
+            "incompatible": [],
+            "amount": {
+              "kind": "rule",
+              "key": "ownership.avma.di-ltd.rider.avma.r32.all.choices",
+              "default": 100
+            },
+            "excludedJurisdictions": [],
+            "minimumAge": 17,
+            "amountCap": {
+              "baseFraction": 1,
+              "combinedMaximum": 12500,
+              "minimumNewAmount": 500
+            },
+            "requireExactElection": true
+          },
+          {
+            "key": "rider.di.r4a",
+            "applicants": [
+              "member"
+            ],
+            "included": false,
+            "minimumBase": 0,
+            "minimumAge": 17,
+            "maximumAge": 65,
+            "requires": [],
+            "incompatible": [],
+            "amount": {
+              "kind": "none"
+            },
+            "excludedJurisdictions": []
+          }
+        ],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ],
+        "amountSource": "rider-amount-rules"
+      }
+    },
+    {
+      "id": "{{site}}.di-ltd.journey-policy",
+      "key": "{{site}}.di-ltd.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.journey-policy",
+      "value": {
+        "underwritingByApplicant": {},
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "FUW",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": "bill-me",
+          "defaultFrequency": "semiannual",
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly",
+                "quarterly",
+                "semiannual"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "monthly",
+                "quarterly",
+                "semiannual"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-di-supp",
+            "financialFields": [
+              "average-monthly-income",
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.di-ltd.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-di-supp",
+            "financialFields": [
+              "average-monthly-income",
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.di-ltd.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-di-supp",
+            "financialFields": [
+              "spouse-average-monthly-income",
+              "spouse-hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.di-ltd.spouse.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-di-supp",
+            "financialFields": [
+              "spouse-average-monthly-income",
+              "spouse-hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.di-ltd.spouse.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-11",
+                "rating": "G-14884-0",
+                "issue": "G-14884-0",
+                "xml": "G-14884-0",
+                "pdf": "G-14884-0",
+                "portalDummy": "G-14884-11"
+              },
+              "planCode": {
+                "display": "601-a",
+                "rating": "601-a",
+                "issue": "601-a",
+                "xml": "601-a",
+                "pdf": "601-a",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.avma.r32": "R32",
+              "rider.di.r4a": "R4a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-11",
+                "rating": "G-14884-0",
+                "issue": "G-14884-0",
+                "xml": "G-14884-0",
+                "pdf": "G-14884-0",
+                "portalDummy": "G-14884-11"
+              },
+              "planCode": {
+                "display": "601-a",
+                "rating": "601-a",
+                "issue": "601-a",
+                "xml": "601-a",
+                "pdf": "601-a",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.avma.r32": "R32",
+              "rider.di.r4a": "R4a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new",
+              "waitingPeriod": "30-days",
+              "benefitPeriod": "2-years"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-11",
+                "rating": "G-14884-0",
+                "issue": "G-14884-0",
+                "xml": "G-14884-0",
+                "pdf": "G-14884-0",
+                "portalDummy": "G-14884-11"
+              },
+              "planCode": {
+                "display": "601-a",
+                "rating": "601-a",
+                "issue": "601-a",
+                "xml": "601-a",
+                "pdf": "601-a",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "increase",
+              "waitingPeriod": "30-days",
+              "benefitPeriod": "2-years"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-11",
+                "rating": "G-14884-0",
+                "issue": "G-14884-0",
+                "xml": "G-14884-0",
+                "pdf": "G-14884-0",
+                "portalDummy": "G-14884-11"
+              },
+              "planCode": {
+                "display": "601-a",
+                "rating": "601-a",
+                "issue": "601-a",
+                "xml": "601-a",
+                "pdf": "601-a",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-ltd.journey-residency",
+      "key": "{{site}}.di-ltd.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.coveragePolicy.residency.di-ltd",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": true,
+        "revisit": [
+          "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+          "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-ltd.rate-modifier-policy",
+      "key": "{{site}}.di-ltd.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.rate-modifier-policy",
+      "value": {
+        "version": 1,
+        "rules": [],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-ltd.rate-input-policy",
+      "key": "{{site}}.di-ltd.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.rate-input-policy",
+      "value": {
+        "version": 1,
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO192",
+            "Main!AP192",
+            "Main!AR192"
+          ],
+          "sourceText": "NA\nNA\nMember\nAge\nWaiting Period\nTobacco Use\nSpouse\nAge",
+          "classes": [
+            "Prototype default"
+          ],
+          "selection": "single",
+          "provisional": true,
+          "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "required",
+          "jurisdiction": "provisional",
+          "gender": "provisional",
+          "tobacco": "ignored",
+          "waitingPeriod": "provisional",
+          "benefitPeriod": "ignored",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO192",
+          "Main!AP192",
+          "Main!AR192"
+        ],
+        "authority": "provisional"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.di-ltd.rider-set",
+      "key": "ownership.{{site}}.di-ltd.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.di-ltd.rider-set",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    }
+  ]
+}

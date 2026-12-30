@@ -1,9 +1,22 @@
 import '@fontsource-variable/inter';
 import { createTheme, darken, alpha, type PaletteOptions } from "@mui/material/styles";
 import type { ClientThemeConfig, ThemeColorId } from "../config/clients/types";
-import controlPresentation from '../../requirements/global/presentation-tokens.json';
+import controlPresentation from '../../requirements/global/configurations/presentation-tokens.json';
+import themeDefaults from '../../requirements/global/configurations/defaults/theme.json';
+
+declare module "@mui/material/styles" {
+  interface TypeBackground {
+    quote: string;
+  }
+}
+
+export const defaultQuoteBackground = themeDefaults.configurationValues.find(row => row.configurationKey === "theme.quoteBackground")!.value;
+const hexColor = /^#[\da-f]{3}([\da-f]{3})?$/i;
 const actionPresentation = controlPresentation.controls;
 const textAnchor = 'a[href]:not(.MuiButtonBase-root, [role="button"], [role="tab"], [data-flow-node])';
+
+// Keep semantic variants, but share MUI's two heading and two body sizes.
+const mui = createTheme().typography;
 
 const presets: Record<ThemeColorId, { main: string; light: string; dark: string }> = {
   default: { main: "#0668ff", light: "#5c94ff", dark: "#034cba" },
@@ -32,16 +45,20 @@ export function createAppTheme(
   const config: ClientThemeConfig = typeof themeConfig === "string"
     ? { type: "preset", preset: themeConfig }
     : themeConfig;
-  if (config.type === "custom" && !/^#[\da-f]{3}([\da-f]{3})?$/i.test(config.primary)) {
+  if (config.type === "custom" && !hexColor.test(config.primary)) {
     throw new Error(`Invalid custom theme primary color: ${config.primary}`);
   }
 
   const primaryAction = config.primaryAction;
-  if (primaryAction && !/^#[\da-f]{3}([\da-f]{3})?$/i.test(primaryAction.main)) {
+  if (primaryAction && !hexColor.test(primaryAction.main)) {
     throw new Error(`Invalid button override color: ${primaryAction.main}`);
   }
-  const primary = config.type === "preset" ? presets[config.preset] ?? presets.default : { main: config.primary };
-  const resolvedPalette: PaletteOptions = { ...palette, primary, secondary: primary };
+  const quote = config.quoteBackground ?? defaultQuoteBackground;
+  if (!hexColor.test(quote)) {
+    throw new Error(`Invalid quote background color: ${quote}`);
+  }
+  const primary = config.type === "custom" ? { main: config.primary } : presets[config.preset ?? "default"] ?? presets.default;
+  const resolvedPalette: PaletteOptions = { ...palette, primary, secondary: primary, background: { ...palette.background, quote } };
 
   return createTheme({
     palette: resolvedPalette,
@@ -52,28 +69,23 @@ export function createAppTheme(
     typography: {
       fontFamily: '"Inter Variable", system-ui, -apple-system, "Segoe UI", Arial, sans-serif',
       h1: {
-        fontSize: "1.75rem", lineHeight: 1.2, fontWeight: 700, letterSpacing: "-0.025em",
+        fontSize: mui.h5.fontSize, lineHeight: 1.2, fontWeight: 700, letterSpacing: "-0.025em",
         textWrap: "balance",
-        // Text responds to the viewport even when the single-page form stays stacked.
-        "@media (min-width: 37.5rem)": { fontSize: "2rem" },
-        "@media (min-width: 56.25rem)": { fontSize: "2.25rem" },
       },
       h2: {
-        fontSize: "1.625rem", lineHeight: 1.25, fontWeight: 650, letterSpacing: "-0.02em",
-        "@media (min-width: 37.5rem)": { fontSize: "1.75rem" },
+        fontSize: mui.h5.fontSize, lineHeight: 1.25, fontWeight: 650, letterSpacing: "-0.02em",
       },
-      // The application title stays 24px at every breakpoint.
-      h3: { fontSize: "1.5rem", lineHeight: 1.25, fontWeight: 700, letterSpacing: "-0.02em" },
-      h4: { fontSize: "1.375rem", lineHeight: 1.3, fontWeight: 650, letterSpacing: "-0.015em" },
-      h5: { fontSize: "1.25rem", lineHeight: 1.3, fontWeight: 650 },
-      h6: { fontSize: "1.125rem", lineHeight: 1.35, fontWeight: 650 },
-      subtitle1: { fontSize: "1rem", lineHeight: 1.5, fontWeight: 400, letterSpacing: "0.01em" },
-      subtitle2: { fontSize: "1rem", lineHeight: 1.375, fontWeight: 600 },
-      body1: { fontSize: "1rem", lineHeight: 1.5, letterSpacing: "0.01em" },
-      body2: { fontSize: "0.875rem", lineHeight: 1.5, letterSpacing: "0.01em" },
-      caption: { fontSize: "0.875rem", lineHeight: 1.5, letterSpacing: "0.01em" },
-      overline: { fontSize: "0.875rem", lineHeight: 1.5, fontWeight: 600, letterSpacing: "0.06em" },
-      button: { fontSize: "0.875rem", lineHeight: 1.5, letterSpacing: "0.01em", textTransform: "none", fontWeight: actionPresentation.fontWeight },
+      h3: { fontSize: mui.h5.fontSize, lineHeight: 1.25, fontWeight: 700, letterSpacing: "-0.02em" },
+      h4: { fontSize: mui.h6.fontSize, lineHeight: 1.3, fontWeight: 650, letterSpacing: "-0.015em" },
+      h5: { fontSize: mui.h6.fontSize, lineHeight: 1.3, fontWeight: 650 },
+      h6: { lineHeight: 1.35, fontWeight: 650 },
+      subtitle1: { lineHeight: 1.5, fontWeight: 400, letterSpacing: "0.01em" },
+      subtitle2: { fontSize: mui.body1.fontSize, lineHeight: 1.375, fontWeight: 600 },
+      body1: { lineHeight: 1.5, letterSpacing: "0.01em" },
+      body2: { lineHeight: 1.5, letterSpacing: "0.01em" },
+      caption: { fontSize: mui.body2.fontSize, lineHeight: 1.5, letterSpacing: "0.01em" },
+      overline: { fontSize: mui.body2.fontSize, lineHeight: 1.5, fontWeight: 600, letterSpacing: "0.06em" },
+      button: { lineHeight: 1.5, letterSpacing: "0.01em", textTransform: "none", fontWeight: actionPresentation.fontWeight },
     },
     components: {
       MuiIconButton: {
@@ -103,7 +115,10 @@ export function createAppTheme(
         styleOverrides: { badge: ({ theme }) => ({ fontSize: theme.typography.caption.fontSize }) },
       },
       MuiToggleButton: {
-        styleOverrides: { sizeSmall: ({ theme }) => ({ fontSize: theme.typography.button.fontSize }) },
+        styleOverrides: {
+          sizeSmall: ({ theme }) => ({ fontSize: theme.typography.button.fontSize }),
+          sizeLarge: ({ theme }) => ({ fontSize: theme.typography.body1.fontSize }),
+        },
       },
       MuiTab: {
         styleOverrides: { root: ({ theme }) => ({
@@ -120,6 +135,7 @@ export function createAppTheme(
         styleOverrides: {
           root: ({ theme, ownerState }) => ({
             fontWeight: actionPresentation.fontWeight,
+            ...(ownerState.size === "large" && { fontSize: theme.typography.body1.fontSize }),
             ...(ownerState.size === "small" && { fontSize: theme.typography.button.fontSize }),
             '&.ClientHelpBanner-action': {
               color: theme.palette.getContrastText(theme.palette.primary.dark),

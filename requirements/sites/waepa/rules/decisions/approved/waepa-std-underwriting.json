@@ -1,0 +1,122 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.waepa-std-underwriting",
+      "sourceReference": "User decision October 20, 2026; QD DI!J15/O15; Main!U380/Z380/AA380: WAEPA STD QD ages 17–49, FUW ages 50–69; existing DI questions provisional for longer flow",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "std-underwriting",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "QD DI!J15",
+          "QD DI!O15",
+          "Main!U380",
+          "Main!Z380",
+          "Main!AA380"
+        ],
+        "selected": {
+          "bands": [
+            {
+              "id": "waepa.di-short-term.member.reviewed-qd",
+              "key": "waepa.di-short-term.member.reviewed-qd",
+              "displayId": 177994569813915,
+              "providedBy": null,
+              "sourceReference": "User decision October 20, 2026; QD DI!J15/O15; Main!U380/Z380/AA380: WAEPA STD QD ages 17–49, FUW ages 50–69; existing DI questions provisional for longer flow",
+              "siteKey": "waepa",
+              "productKey": "di-short-term",
+              "applicantTypeKey": "member",
+              "minimumAge": 17,
+              "maximumAge": 49,
+              "pathway": "QD",
+              "minimumAmount": 100,
+              "maximumAmount": 6500,
+              "minimumAmountExclusive": false,
+              "applicantClass": null,
+              "mortalityMorbidity": null,
+              "conditionKey": null,
+              "status": "documented"
+            },
+            {
+              "id": "waepa.di-short-term.member.reviewed-fuw",
+              "key": "waepa.di-short-term.member.reviewed-fuw",
+              "displayId": 106682378166672,
+              "providedBy": null,
+              "sourceReference": "User decision October 20, 2026; QD DI!J15/O15; Main!U380/Z380/AA380: WAEPA STD QD ages 17–49, FUW ages 50–69; existing DI questions provisional for longer flow",
+              "siteKey": "waepa",
+              "productKey": "di-short-term",
+              "applicantTypeKey": "member",
+              "minimumAge": 50,
+              "maximumAge": 69,
+              "pathway": "FUW",
+              "minimumAmount": 100,
+              "maximumAmount": 6500,
+              "minimumAmountExclusive": false,
+              "applicantClass": null,
+              "mortalityMorbidity": null,
+              "conditionKey": null,
+              "status": "documented"
+            }
+          ],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "waepa.di-short-term.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-qd",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "waepa.di-short-term.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "healthPageByUnderwriting": {
+            "QD": "health-qd",
+            "FUW": "health-di"
+          }
+        },
+        "interpretation": "Use QD at ages 17–49 and FUW at 50–69 across permitted STD amounts. QD is a processing page without a health questionnaire; FUW uses existing DI questions provisionally. Review participation follows actual health questions. Supporting QD DI evidence and this decision resolve the conflicting Main No QD flag.",
+        "preserved": "Eligibility ages 17–69, 30-hour work rule, existing amount/income limits and other Sites",
+        "questionnaireStatus": "accepted-provisional-existing-DI-questionnaire",
+        "revisitTrigger": "Corrected authoritative WAEPA STD questionnaire or underwriting instructions become available",
+        "destinations": [
+          {
+            "table": "underwritingBands",
+            "key": "waepa.di-short-term.member.reviewed-qd"
+          },
+          {
+            "table": "underwritingBands",
+            "key": "waepa.di-short-term.member.reviewed-fuw"
+          },
+          {
+            "table": "configurationValues",
+            "key": "waepa.di-short-term.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

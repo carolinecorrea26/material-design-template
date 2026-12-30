@@ -1,7 +1,7 @@
-import application from '../../requirements/test-sites/demo/application.json';
-import fields from '../../requirements/test-sites/demo/fields.json';
-import identity from '../../requirements/test-sites/demo/identity.json';
-import products from '../../requirements/test-sites/demo/products.json';
+import application from '../../requirements/test-sites/demo/overview/application.json';
+import fields from '../../requirements/test-sites/demo/fields/overrides.json';
+import identity from '../../requirements/test-sites/demo/overview/identity.json';
+import products from '../../requirements/test-sites/demo/coverage/products.json';
 import { freshStartSource } from '../domain/freshStartCatalog';
 import type { RequirementCatalogSource } from '../domain/requirementCatalog.mjs';
 import type { DatabaseSchema } from '../persistence/types';
@@ -10,6 +10,16 @@ import type { DatabaseSchema } from '../persistence/types';
 // same compiler as enrolled Sites, but are never enrolled or written to the
 // deployment bundle. Their Association and TPA identities exist only here.
 export const testSiteKeys = ['demo'] as const;
+
+/** Synthetic inheritance cases supply their own identity and choose which
+ * assignments to copy independently. */
+export function enrollExampleSite(source: RequirementCatalogSource) {
+  const identity = source.siteApplication.asce.records.sites[0];
+  source.siteApplication.example = {
+    site: 'example',
+    records: { sites: [{ ...identity, key: 'example', id: 'example' }] },
+  };
+}
 const identityTables = ['associationEntities', 'organizations', 'organizationProfiles', 'siteAssociationContexts'] as const;
 
 /** Requirements source with the test-only Sites' authored assignments added. */

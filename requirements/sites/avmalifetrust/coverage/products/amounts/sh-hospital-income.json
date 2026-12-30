@@ -1,0 +1,125 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.member.amount",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H198",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-hospital-income.reviewed-numeric.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.amount",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.amount",
+      "sourceReference": "Main!I198",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.child.amount",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.child.amount",
+      "sourceReference": "Main!J198",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "sh-hospital-income",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-hospital-income.reviewed-numeric.child.pattern",
+      "conditionKey": null,
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.member.pattern",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.member.pattern",
+      "sourceReference": "Main!H198",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.child.pattern",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.child.pattern",
+      "sourceReference": "Main!J198",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.pattern",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.pattern",
+      "sourceReference": "Main!I198",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.member.pattern.band",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.member.pattern.band",
+      "sourceReference": "Main!H198",
+      "amountPatternKey": "{{site}}.sh-hospital-income.reviewed-numeric.member.pattern",
+      "minimum": 100,
+      "maximum": 400,
+      "increment": 50,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.child.pattern.band",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.child.pattern.band",
+      "sourceReference": "Main!J198",
+      "amountPatternKey": "{{site}}.sh-hospital-income.reviewed-numeric.child.pattern",
+      "minimum": 100,
+      "maximum": 200,
+      "increment": 50,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.pattern.band",
+      "key": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.pattern.band",
+      "sourceReference": "Main!I198",
+      "amountPatternKey": "{{site}}.sh-hospital-income.reviewed-numeric.spouse.pattern",
+      "minimum": 100,
+      "maximum": 400,
+      "increment": 50,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

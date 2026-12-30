@@ -1,0 +1,55 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-term.member.amount",
+      "key": "{{site}}.li-term.member.amount",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "ama-gi.li-term.amounts",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "ama-gi.li-term.amounts",
+      "key": "ama-gi.li-term.amounts",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": null,
+      "maximum": null,
+      "increment": 50000,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountOptions": [
+    {
+      "id": "ama-gi.li-term.amounts.50000",
+      "key": "ama-gi.li-term.amounts.50000",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
+      "amountPatternKey": "ama-gi.li-term.amounts",
+      "value": "50000",
+      "label": "$50,000",
+      "position": 0
+    },
+    {
+      "id": "ama-gi.li-term.amounts.100000",
+      "key": "ama-gi.li-term.amounts.100000",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/",
+      "amountPatternKey": "ama-gi.li-term.amounts",
+      "value": "100000",
+      "label": "$100,000",
+      "position": 1
+    }
+  ],
+  "amountBands": []
+}

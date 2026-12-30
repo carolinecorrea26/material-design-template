@@ -2,7 +2,7 @@ import { requirementText } from "../../domain/requirementContent";
 import { Box, IconButton, Stack, Typography } from "@mui/material";
 import ArrowBackIosRoundedIcon from "@mui/icons-material/ArrowBackIosRounded";
 import type { ReactNode } from "react";
-import presentation from "../../../requirements/global/presentation-tokens.json";
+import presentation from "../../../requirements/global/configurations/presentation-tokens.json";
 
 type PageTitleProps = {
   title: ReactNode;

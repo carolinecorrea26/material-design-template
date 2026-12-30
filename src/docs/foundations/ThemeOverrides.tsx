@@ -61,7 +61,7 @@ export function MuiThemeOverrides() {
     },
     {
       label: 'Typography',
-      difference: 'Inter uses a Material 3-inspired hierarchy. Display and major section headlines scale with the viewport. Application titles stay at 1.5rem; body, captions and labels use a stable size and comfortable line height.',
+      difference: 'Inter uses four MUI sizes from body2, body1, h6 and h5. Homepage sections switch between these sizes together. The photographic headline scales independently.',
       example: () => <ThemeValueExample value="typography" />,
     },
     {

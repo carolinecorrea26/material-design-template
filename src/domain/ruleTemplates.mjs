@@ -1,4 +1,4 @@
-import presentation from '../../requirements/global/configurations/presentation.json' with { type: 'json' };
+import presentation from '../../requirements/global/configurations/settings/presentation.json' with { type: 'json' };
 
 /** Layout identities come from the shared application-template definition. */
 import express from '../../requirements/global/express.json' with { type: 'json' };

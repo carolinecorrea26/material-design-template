@@ -17,6 +17,16 @@ export type PrototypeLibrary = ReturnType<typeof resolvePrototypeLibrary>;
 let active: PrototypeLibrary | null = null;
 const catalogSources = new WeakMap<object, { data: EffectiveSiteData; requirements?: RequirementCatalogSource; related: Map<string, PrototypeLibrary> }>();
 export function getPrototypeLibrary(siteKey?: string) { return active && (!siteKey || active.site.siteKey === canonicalSiteKey(siteKey)) ? active : null; }
+export function activeCatalogSites(data: Pick<EffectiveSiteData, 'sites' | 'associationEntities'>) {
+  const hosts = new Map(data.associationEntities.map(host => [host.id, host.name]));
+  return data.sites.filter(site => site.status === 'active' && !site.deletedAt)
+    .map(site => ({ key: site.key, name: site.name, associationName: hosts.get(site.hostingAssociationId) }));
+}
+
+export function activePrototypeSites() {
+  const source = active && catalogSources.get(active);
+  return source ? activeCatalogSites(source.data) : [];
+}
 /** Cross-Site inspection resolves the same captured source without installing it
  * or borrowing the open prototype's Site-specific decisions. */
 export function getRelatedPrototypeLibrary(siteKey: string): PrototypeLibrary | null {
@@ -24,7 +34,7 @@ export function getRelatedPrototypeLibrary(siteKey: string): PrototypeLibrary | 
   const key = canonicalSiteKey(siteKey);
   if (active.site.siteKey === key) return active;
   const source = catalogSources.get(active);
-  if (!source || !Object.hasOwn((source.requirements ?? freshStartSource()).fields.sites, key)) return null;
+  if (!source || !Object.hasOwn((source.requirements ?? freshStartSource()).siteApplication, key)) return null;
   if (!source.data.sites.some(site => site.key === key && !site.deletedAt && site.status === 'active')) return null;
   if (!source.related.has(key)) source.related.set(key, resolvePrototypeLibrary(source.data, key, active.revision, source.requirements));
   return source.related.get(key)!;

@@ -1,0 +1,12 @@
+{
+  "sitePolicies": [
+    {
+      "id": "{{site}}",
+      "key": "{{site}}",
+      "definition": {},
+      "position": 0,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:sitePolicies/abe"
+    }
+  ]
+}

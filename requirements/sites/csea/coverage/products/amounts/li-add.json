@@ -1,0 +1,72 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-add.amount-pattern.rule",
+      "key": "{{site}}.li-add.amount-pattern.rule",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-add",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-add.amount-pattern",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-add.amount-pattern",
+      "key": "{{site}}.li-add.amount-pattern",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": 10000,
+      "maximum": 100000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountOptions": [
+    {
+      "id": "{{site}}.li-add.amount-pattern.10000",
+      "key": "{{site}}.li-add.amount-pattern.10000",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "amountPatternKey": "{{site}}.li-add.amount-pattern",
+      "value": "10000",
+      "label": "10000",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-add.amount-pattern.30000",
+      "key": "{{site}}.li-add.amount-pattern.30000",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "amountPatternKey": "{{site}}.li-add.amount-pattern",
+      "value": "30000",
+      "label": "30000",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-add.amount-pattern.50000",
+      "key": "{{site}}.li-add.amount-pattern.50000",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "amountPatternKey": "{{site}}.li-add.amount-pattern",
+      "value": "50000",
+      "label": "50000",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.li-add.amount-pattern.100000",
+      "key": "{{site}}.li-add.amount-pattern.100000",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "amountPatternKey": "{{site}}.li-add.amount-pattern",
+      "value": "100000",
+      "label": "100000",
+      "position": 3
+    }
+  ]
+}

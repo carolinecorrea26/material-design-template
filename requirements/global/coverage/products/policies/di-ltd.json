@@ -1,0 +1,447 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "products.presentation.di-ltd.name",
+      "key": "products.presentation.di-ltd.name",
+      "position": 310,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "di-ltd",
+          "name"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-ltd",
+          "property": "name"
+        }
+      }
+    },
+    {
+      "id": "coverages.overrides.di-ltd.underwritingType",
+      "key": "coverages.overrides.di-ltd.underwritingType",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "underwritingType"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-ltd",
+          "property": "underwritingType"
+        }
+      },
+      "position": 0,
+      "displayId": 11369201887503,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.underwritingType"
+    },
+    {
+      "id": "coverages.overrides.di-ltd.applicants",
+      "key": "coverages.overrides.di-ltd.applicants",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "applicants"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-ltd",
+          "property": "applicants"
+        }
+      },
+      "position": 0,
+      "displayId": 145503042709078,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.applicants"
+    },
+    {
+      "id": "coverages.overrides.di-ltd.requirements.eligibility",
+      "key": "coverages.overrides.di-ltd.requirements.eligibility",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "requirements",
+          "eligibility"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 66735865229734,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.requirements.eligibility"
+    },
+    {
+      "id": "coverages.overrides.di-ltd.requirements.benefitLimit.applicantType",
+      "key": "coverages.overrides.di-ltd.requirements.benefitLimit.applicantType",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "requirements",
+          "benefitLimit",
+          "applicantType"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 104578852579051,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.requirements.benefitLimit.applicantType"
+    },
+    {
+      "id": "coverages.overrides.di-ltd.requirements.benefitLimit.incomeFraction",
+      "key": "coverages.overrides.di-ltd.requirements.benefitLimit.incomeFraction",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "requirements",
+          "benefitLimit",
+          "incomeFraction"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 7877635405746,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.requirements.benefitLimit.incomeFraction"
+    },
+    {
+      "id": "coverages.overrides.di-ltd.requirements.benefitLimit.defaultMaximum",
+      "key": "coverages.overrides.di-ltd.requirements.benefitLimit.defaultMaximum",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "requirements",
+          "benefitLimit",
+          "defaultMaximum"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 254850796512362,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.requirements.benefitLimit.defaultMaximum"
+    },
+    {
+      "id": "coverages.overrides.di-ltd.requirements.benefitLimit.caps",
+      "key": "coverages.overrides.di-ltd.requirements.benefitLimit.caps",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "requirements",
+          "benefitLimit",
+          "caps"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 32437958739470,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.requirements.benefitLimit.caps"
+    },
+    {
+      "id": "coverages.overrides.di-ltd.waitingPeriodOptionsByApplicant.member",
+      "key": "coverages.overrides.di-ltd.waitingPeriodOptionsByApplicant.member",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "waitingPeriodOptionsByApplicant",
+          "member"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 178185083019402,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.waitingPeriodOptionsByApplicant.member"
+    },
+    {
+      "id": "coverages.overrides.di-ltd.waitingPeriodOptionsByApplicant.spouse",
+      "key": "coverages.overrides.di-ltd.waitingPeriodOptionsByApplicant.spouse",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "waitingPeriodOptionsByApplicant",
+          "spouse"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 98653230681311,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.waitingPeriodOptionsByApplicant.spouse"
+    },
+    {
+      "id": "coverages.overrides.di-ltd.maxBenefitPeriodOptionsByApplicant.member",
+      "key": "coverages.overrides.di-ltd.maxBenefitPeriodOptionsByApplicant.member",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "maxBenefitPeriodOptionsByApplicant",
+          "member"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 212661054047722,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.maxBenefitPeriodOptionsByApplicant.member"
+    },
+    {
+      "id": "coverages.overrides.di-ltd.maxBenefitPeriodOptionsByApplicant.spouse",
+      "key": "coverages.overrides.di-ltd.maxBenefitPeriodOptionsByApplicant.spouse",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "maxBenefitPeriodOptionsByApplicant",
+          "spouse"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 142295563469631,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.maxBenefitPeriodOptionsByApplicant.spouse"
+    },
+    {
+      "id": "template.di-ltd.reviewed-benefit-policy",
+      "key": "template.di-ltd.reviewed-benefit-policy",
+      "displayId": 159482454075401,
+      "providedBy": null,
+      "sourceReference": "Main!H169; Main!I169; Main!J169; Disability!A11; Disability!D11; Disability!A12; Disability!D12",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "adoptedDimension": "benefits",
+          "fullPolicyAcceptance": "pending"
+        },
+        "target": {
+          "kind": "product-benefit-policy",
+          "productKey": "di-ltd"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.di-ltd.provisional-rate-outcome",
+      "key": "template.di-ltd.provisional-rate-outcome",
+      "displayId": 77479409539749,
+      "providedBy": null,
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "di-ltd"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.di-ltd.selection-policy",
+      "key": "template.di-ltd.selection-policy",
+      "displayId": 113431181860804,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "di-ltd"
+        }
+      }
+    },
+    {
+      "id": "template.di-ltd.journey-policy",
+      "key": "template.di-ltd.journey-policy",
+      "displayId": 195292413920886,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "di-ltd"
+        }
+      }
+    },
+    {
+      "id": "template.di-ltd.rate-modifier-policy",
+      "key": "template.di-ltd.rate-modifier-policy",
+      "displayId": 212153059666222,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "di-ltd"
+        }
+      }
+    },
+    {
+      "id": "template.di-ltd.rate-input-policy",
+      "key": "template.di-ltd.rate-input-policy",
+      "displayId": 128459814776293,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "di-ltd"
+        }
+      }
+    },
+    {
+      "id": "template.di-ltd.rider-set",
+      "key": "template.di-ltd.rider-set",
+      "displayId": 139637101485947,
+      "providedBy": null,
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "di-ltd"
+        }
+      }
+    },
+    {
+      "id": "template.coveragePolicy.residency.di-ltd",
+      "key": "template.coveragePolicy.residency.di-ltd",
+      "position": 96,
+      "sourceReference": "requirements/global/configurations/settings/coverage-policy.json",
+      "definition": {
+        "path": [
+          "requirementsPolicies",
+          "coveragePolicy",
+          "residency",
+          "di-ltd"
+        ],
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "di-ltd"
+        }
+      }
+    },
+    {
+      "id": "coverages.overrides.di-ltd.brochureUrl",
+      "key": "coverages.overrides.di-ltd.brochureUrl",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "di-ltd",
+          "brochureUrl"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-ltd",
+          "property": "brochureUrl"
+        }
+      },
+      "position": 0,
+      "displayId": 23697767076226,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.di-ltd.brochureUrl"
+    },
+    {
+      "id": "template.di-ltd.provisional-reference-table",
+      "key": "template.di-ltd.provisional-reference-table",
+      "sourceReference": "docs/archive/step3-major-outstanding-items.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "authority": "User supplied reference table, October 5, 2026"
+        },
+        "target": {
+          "kind": "product-reference-rate-table",
+          "productKey": "di-ltd"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.di-ltd.provisional-billing-fee",
+      "key": "template.di-ltd.provisional-billing-fee",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rating-adjustments",
+          "productKey": "di-ltd"
+        }
+      },
+      "position": 0
+    }
+  ]
+}

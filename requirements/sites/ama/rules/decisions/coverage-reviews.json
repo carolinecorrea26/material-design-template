@@ -1,0 +1,246 @@
+{
+  "coverageReviews": [
+    {
+      "key": "coverage-review.ama.di-step-rated.active-work",
+      "sourceReference": "Main!R118; User decision October 20, 2026",
+      "subjectTable": "configurationValues",
+      "subjectKey": "ama.di-step-rated.active-work",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.ama.di-step-rated.active-work",
+        "area": "Eligibility",
+        "siteKey": "ama",
+        "productKey": "di-step-rated",
+        "applicantKey": "member",
+        "title": "Actively performing occupation",
+        "expectedBehavior": "When DI is selected, ask the approved Yes/No active-work question instead of DI work hours. No makes this DI product ineligible, using the standard category alert. No numeric hours threshold.",
+        "finding": "Approved October 20 question and eligibility policy execute from stored data; single and mixed category alerts are tested.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R118",
+          "User decision October 20, 2026"
+        ],
+        "ruleKeys": [
+          "rule-coverage-ama-active-work"
+        ],
+        "owners": [
+          {
+            "table": "configurationValues",
+            "key": "ama.di-step-rated.active-work",
+            "reviewedValue": [
+              {
+                "fact": "activelyAtWork",
+                "equals": true
+              }
+            ],
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.coverage-question-overrides",
+            "reviewedValue": {
+              "DI": {
+                "self": [
+                  "gender",
+                  "actively-at-work",
+                  "average-monthly-income",
+                  "applicant-class",
+                  "existing-step-rated-monthly-benefit",
+                  "existing-level-rated-monthly-benefit"
+                ]
+              }
+            },
+            "column": "value"
+          },
+          {
+            "table": "fields",
+            "key": "actively-at-work",
+            "reviewedValue": {
+              "id": "actively-at-work",
+              "label": "Are you actively at work performing the normal duties of your occupation?",
+              "inputType": "radio",
+              "required": true,
+              "displayName": "Actively at work",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            "column": "definition"
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/config/coverageQuestionRequirements.ts",
+          "src/pages/Coverage.tsx"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    },
+    {
+      "key": "coverage-review.ama.di-level-rated.active-work",
+      "sourceReference": "Main!R119; User decision October 20, 2026",
+      "subjectTable": "configurationValues",
+      "subjectKey": "ama.di-level-rated.active-work",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.ama.di-level-rated.active-work",
+        "area": "Eligibility",
+        "siteKey": "ama",
+        "productKey": "di-level-rated",
+        "applicantKey": "member",
+        "title": "Actively performing occupation",
+        "expectedBehavior": "When DI is selected, ask the approved Yes/No active-work question instead of DI work hours. No makes this DI product ineligible, using the standard category alert. No numeric hours threshold.",
+        "finding": "Approved October 20 question and eligibility policy execute from stored data; single and mixed category alerts are tested.",
+        "status": "verified",
+        "sourceReferences": [
+          "Main!R119",
+          "User decision October 20, 2026"
+        ],
+        "ruleKeys": [
+          "rule-coverage-ama-active-work"
+        ],
+        "owners": [
+          {
+            "table": "configurationValues",
+            "key": "ama.di-level-rated.active-work",
+            "reviewedValue": [
+              {
+                "fact": "activelyAtWork",
+                "equals": true
+              }
+            ],
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.coverage-question-overrides",
+            "reviewedValue": {
+              "DI": {
+                "self": [
+                  "gender",
+                  "actively-at-work",
+                  "average-monthly-income",
+                  "applicant-class",
+                  "existing-step-rated-monthly-benefit",
+                  "existing-level-rated-monthly-benefit"
+                ]
+              }
+            },
+            "column": "value"
+          },
+          {
+            "table": "fields",
+            "key": "actively-at-work",
+            "reviewedValue": {
+              "id": "actively-at-work",
+              "label": "Are you actively at work performing the normal duties of your occupation?",
+              "inputType": "radio",
+              "required": true,
+              "displayName": "Actively at work",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            "column": "definition"
+          }
+        ],
+        "implementationReferences": [
+          "src/domain/effectiveSite.ts",
+          "src/config/coverageQuestionRequirements.ts",
+          "src/pages/Coverage.tsx"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    },
+    {
+      "key": "coverage-review.ama.membership-category-eligibility",
+      "sourceReference": "Attestation Online and PDF!C3; User decision October 20, 2026",
+      "subjectTable": "configurationValues",
+      "subjectKey": "ama.applicant-category-eligibility",
+      "predicate": "atomic-rule-requirement-review",
+      "status": "documented",
+      "value": {
+        "id": "coverage-review.ama.membership-category-eligibility",
+        "area": "Membership",
+        "siteKey": "ama",
+        "productKey": null,
+        "applicantKey": "member",
+        "title": "Applicant type restricts available coverage categories",
+        "expectedBehavior": "Physician: all offered categories. Resident: Life, Disability and Supplemental Health. Student/Retired Physician: Life and Supplemental Health. Spouse of Physician: Life only.",
+        "finding": "User confirmed the MCR category restrictions on October 20. The captured Site policy controls category presentation and eligibility, and removes incompatible saved elections after applicant type changes.",
+        "status": "verified",
+        "sourceReferences": [
+          "Attestation Online and PDF!C3",
+          "User decision October 20, 2026"
+        ],
+        "ruleKeys": [
+          "rule-membership-ama-category-eligibility"
+        ],
+        "owners": [
+          {
+            "table": "configurationValues",
+            "key": "ama.applicant-category-eligibility",
+            "reviewedValue": {
+              "version": 1,
+              "fieldId": "membership",
+              "allowedByAnswer": {
+                "physician": [
+                  "LI",
+                  "AD",
+                  "DI",
+                  "OO",
+                  "SH"
+                ],
+                "resident": [
+                  "LI",
+                  "DI",
+                  "SH"
+                ],
+                "student": [
+                  "LI",
+                  "SH"
+                ],
+                "retired": [
+                  "LI",
+                  "SH"
+                ],
+                "spouse": [
+                  "LI"
+                ]
+              }
+            },
+            "column": "value"
+          }
+        ],
+        "implementationReferences": [
+          "src/app/useCoverageState.ts",
+          "src/domain/categoryEligibilityPolicy.ts",
+          "src/domain/effectiveSite.ts"
+        ],
+        "verificationReferences": [
+          "src/domain/requirementCoverage.test.ts"
+        ]
+      }
+    }
+  ]
+}

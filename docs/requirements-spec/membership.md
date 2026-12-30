@@ -10,17 +10,17 @@ MemberInformation in a FieldGroup, AdditionalMembershipInformation, and PageNav.
 
 | Fact | Authoritative requirements |
 |---|---|
-| Components | `requirements/parked/membership.json` |
-| Available fields | `requirements/mappings/components/membership.json` |
-| Field definitions and attestation configurations | `requirements/parked/field-details.json` |
-| ASCE field wording, attestation configuration and requiredness | `requirements/parked/sites/asce/fields.json` |
-| ASCE inclusion and page note | `requirements/parked/sites/asce/pages/membership.json` |
-| Rules and workflow applicability | `requirements/mappings/requirements/membership.json` |
+| Components | `requirements/global/pages/definitions/membership.json` |
+| Available fields | `requirements/global/fields/placements/components/membership.json` |
+| Field definitions and attestation configurations | `requirements/global/fields/definitions/` |
+| ASCE field wording, attestation configuration and requiredness | `requirements/sites/asce/fields/overrides.json` |
+| ASCE inclusion and page note | `requirements/sites/asce/pages/membership.json` |
+| Rules and workflow applicability | `requirements/global/rules/applicability/membership.json` |
 | Member-only browser autofill | `requirements/global/rules/fields.json`; mapped through the shared form wrapper |
 | Membership behavior | `requirements/global/rules/membership.json` |
-| Autosave start | `requirements/global/workflows/application.json` |
+| Autosave start | `requirements/global/flows/workflows/application.json` |
 | Nightly abandoned-lead batches | `requirements/global/rules/membership.json` |
-| Page wording and note | `requirements/global/content/membership.json` |
+| Page wording and note | `requirements/global/content/wording/membership.json` |
 
 ASCE selects the shared yes/no membership attestation, with the question “Are you
 a member of the American Society of Civil Engineers?” No immediately displays
@@ -53,7 +53,9 @@ abandoned-lead processing. Applications still incomplete at nightly batch
 preparation are included in files for the site's TPA.
 
 The initial autosave email is triggered as soon as Membership has been successfully
-validated, submitted and saved. It confirms the start of saved progress. The
+validated, submitted and saved. Only the applicant receives it in the consumer
+flow. Only the saved advisor receives it for an advisor-prepared application.
+Later saves do not repeat the notification. The
 `membership-initial-autosave-email` rule records this requirement only: there is no
 email delivery service and submission does not automatically create a mock email
 preview. Invalid, unsubmitted or unsuccessfully saved pages do not trigger it.
@@ -79,7 +81,7 @@ copy or options. The reviewed tree describes the structure; React owns rendering
 ## Fresh-start ownership (CHG-026)
 
 The page definition, route/order, main and additional field groups and nested phone
-type binding now compile from `parked/membership.json` and its mappings. The shared
+type binding now compile from `global/pages/definitions/membership.json` and its mappings. The shared
 compiler replaces old page structure instead of overlaying saved fields. Header,
 notes and help content use fresh content keys. The superseded authored records and
 legacy Membership page file have been removed; the same projection serves Library,

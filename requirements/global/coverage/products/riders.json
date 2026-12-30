@@ -1,0 +1,327 @@
+{
+  "riders": [
+    {
+      "id": "rider.asce.r37",
+      "key": "rider.asce.r37",
+      "displayId": 100999283050550,
+      "providedBy": null,
+      "sourceReference": "Main!L167",
+      "position": 0,
+      "definition": {
+        "id": "cir",
+        "name": "Chronic Illness Rider (CIR)",
+        "description": "Chronic illness coverage from $50,000 to $1,000,000 for members and $25,000 to $1,000,000 for spouses.",
+        "hasAmount": true,
+        "coverageAmounts": [
+          {
+            "scope": {
+              "applicantType": "member"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 50000,
+                "max": 1000000,
+                "increment": 50000
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "spouse"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 25000,
+                "max": 1000000,
+                "increment": 25000
+              }
+            ]
+          }
+        ],
+        "applicants": [
+          "member",
+          "spouse"
+        ],
+        "premiumFactor": 0.05
+      }
+    },
+    {
+      "id": "rider.ama.r59",
+      "key": "rider.ama.r59",
+      "sourceReference": "Main!L119",
+      "position": 0,
+      "definition": {
+        "id": "true-own-specialty",
+        "name": "True Own-Specialty Disability Definition Rider",
+        "description": "Coverage with a true own-specialty definition of disability pays full benefits if you cannot perform the work of your medical specialty even if you are gainfully employed in another occupation.",
+        "premiumFactor": 0.05
+      }
+    },
+    {
+      "id": "rider.ama.r4a",
+      "key": "rider.ama.r4a",
+      "sourceReference": "Main!L119",
+      "position": 0,
+      "definition": {
+        "id": "cola",
+        "name": "Cost of Living Adjustment (COLA)",
+        "description": "Provides that on the anniversary of a continuing disability, the monthly benefit for the next 12 months is increased to reflect changes in the CPI-U for the previous 12 months, subject to a maximum increase for a single disability.",
+        "premiumFactor": 0.05
+      }
+    },
+    {
+      "id": "rider.ama.r22",
+      "key": "rider.ama.r22",
+      "sourceReference": "Main!L119",
+      "position": 0,
+      "definition": {
+        "id": "catastrophic",
+        "name": "Catastrophic Disability Benefit",
+        "description": "Provides additional monthly benefits for certain conditions that require extra care.",
+        "premiumFactor": 0.05
+      }
+    },
+    {
+      "id": "rider.ama.r39",
+      "key": "rider.ama.r39",
+      "sourceReference": "Main!L120",
+      "position": 0,
+      "definition": {
+        "id": "add",
+        "name": "Accidental Death & Dismemberment",
+        "description": "If you die as a result of an accident, the life insurance company will double the original death benefit of your policy.",
+        "premiumFactor": 0.05
+      }
+    },
+    {
+      "id": "rider.ama.r38",
+      "key": "rider.ama.r38",
+      "sourceReference": "Main!L120",
+      "position": 0,
+      "definition": {
+        "id": "wop",
+        "name": "Waiver of Premium Rider",
+        "description": "Waives your premium payments should you become totally disabled before age 60; see brochure/certificate for details.",
+        "premiumFactor": 0.05
+      }
+    },
+    {
+      "id": "rider.ama.r40",
+      "key": "rider.ama.r40",
+      "sourceReference": "Main!L124",
+      "position": 0,
+      "definition": {
+        "id": "add",
+        "name": "Accidental Death & Dismemberment (AD&D) Rider",
+        "description": "If you die as a result of an accident, the life insurance company will double the original death benefit of your policy.",
+        "premiumFactor": 0.05
+      }
+    },
+    {
+      "id": "rider.waepa.r34",
+      "key": "rider.waepa.r34",
+      "sourceReference": "Main!L379",
+      "position": 0,
+      "definition": {
+        "id": "cir",
+        "name": "Chronic Illness Rider (CIR)",
+        "description": "Accelerate up to 50% of the portion of your life insurance subject to the Chronic Illness Rider should you be permanently unable to perform 2 out of 6 activities of daily living or require substantial care due to permanent cognitive impairment.",
+        "premiumFactor": 0.05,
+        "riderOnlyApplicants": [
+          "member",
+          "spouse"
+        ]
+      }
+    },
+    {
+      "id": "rider.waepa.r16a",
+      "key": "rider.waepa.r16a",
+      "sourceReference": "Main!L379",
+      "position": 0,
+      "definition": {
+        "id": "abi",
+        "name": "Automatic Benefit Increase Rider (ABI)",
+        "description": "Automatic benefit increase of $25,000 per year for up to 10 years, with no additional medical underwriting required. Subject to increased premium due with each annual increase.",
+        "premiumFactor": 0.05
+      }
+    },
+    {
+      "id": "rider.abe.r28",
+      "key": "rider.abe.r28",
+      "sourceReference": "Main!L39",
+      "position": 0,
+      "definition": {
+        "id": "cir",
+        "name": "Chronic Illness Rider (CIR)",
+        "description": "Accelerate up to 50% of the portion of your life insurance subject to the Chronic Illness Rider should you be permanently unable to perform 2 out of 6 activities of daily living or require substantial care due to permanent cognitive impairment.",
+        "premiumFactor": 0.05
+      }
+    },
+    {
+      "id": "rider.avma.r32",
+      "key": "rider.avma.r32",
+      "sourceReference": "Main!I192, Main!L192 and Riders!C36",
+      "position": 0,
+      "definition": {
+        "id": "fpo",
+        "name": "Future Purchase Option (FPO)",
+        "description": "Source-linked candidate rider; rates unavailable.",
+        "premiumFactor": null,
+        "applicants": [
+          "member"
+        ]
+      }
+    },
+    {
+      "id": "rider.avma.r44",
+      "key": "rider.avma.r44",
+      "sourceReference": "Main!L187",
+      "position": 0,
+      "definition": {
+        "id": "cir",
+        "name": "Chronic Illness Rider (CIR)",
+        "description": "Source-linked candidate rider; rates unavailable.",
+        "premiumFactor": null,
+        "applicants": [
+          "member",
+          "spouse"
+        ]
+      }
+    },
+    {
+      "id": "csea.spouse-accident",
+      "key": "csea.spouse-accident",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "position": 0,
+      "definition": {
+        "id": "csea.spouse-accident",
+        "name": "Accident Disability",
+        "dependentApplicant": "spouse",
+        "description": "Optional spouse Accident Disability coverage.",
+        "hasAmount": true,
+        "defaultAmount": 500,
+        "amountLabel": "Spouse Monthly Benefit",
+        "coverageAmounts": [
+          {
+            "scope": {
+              "applicantType": "member"
+            },
+            "selections": [
+              {
+                "type": "amountList",
+                "values": [
+                  500,
+                  1000
+                ]
+              }
+            ]
+          }
+        ],
+        "applicants": [
+          "member"
+        ],
+        "defaultSelected": true,
+        "premiumFactor": null
+      }
+    },
+    {
+      "id": "csea.child-outpatient",
+      "key": "csea.child-outpatient",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "position": 0,
+      "definition": {
+        "id": "csea.child-outpatient",
+        "name": "Outpatient Emergency Room Benefit",
+        "dependentApplicant": "child",
+        "description": "Optional Dependent Child(ren) Emergency Accident Benefit pays $50 for a covered outpatient accident visit for children under age 19. Limited to two visits per calendar year; includes hospital, ambulatory surgical center, urgent care or private licensed physician's office.",
+        "hasAmount": false,
+        "applicants": [
+          "member"
+        ],
+        "defaultSelected": true,
+        "premiumFactor": null
+      }
+    },
+    {
+      "id": "rider.aafpins.r1",
+      "key": "rider.aafpins.r1",
+      "sourceReference": "Riders!A2:O2; Main!L9",
+      "position": 0,
+      "definition": {
+        "id": "add",
+        "name": "Accidental Death & Dismemberment",
+        "description": "Adds a benefit for covered accidental death or dismemberment.",
+        "premiumFactor": null,
+        "applicants": [
+          "member"
+        ],
+        "hasAmount": true
+      }
+    },
+    {
+      "id": "rider.aafpins.r1a",
+      "key": "rider.aafpins.r1a",
+      "sourceReference": "Riders!A3:O3; Main!AT9",
+      "position": 0,
+      "definition": {
+        "id": "wop",
+        "name": "Waiver of Premium Option",
+        "description": "May waive premiums after a qualifying total disability.",
+        "premiumFactor": null,
+        "applicants": [
+          "member"
+        ]
+      }
+    },
+    {
+      "id": "rider.aafpins.r20",
+      "key": "rider.aafpins.r20",
+      "sourceReference": "Riders!A24:O24; Main!L10",
+      "position": 0,
+      "definition": {
+        "id": "inflation-protection",
+        "name": "Inflation Protection Option",
+        "description": "Adds inflation protection to eligible Disability Income coverage.",
+        "premiumFactor": null,
+        "applicants": [
+          "member"
+        ]
+      }
+    },
+    {
+      "id": "rider.avmalifetrustgrad.r32a",
+      "key": "rider.avmalifetrustgrad.r32a",
+      "sourceReference": "MCR v78 Main!L209, Riders!A38:B38 and Riders!G38",
+      "position": 0,
+      "definition": {
+        "id": "fpo",
+        "name": "Future Purchase Option (FPO)",
+        "description": "An optional rider for eligible members under age 50 who expect their income to grow.",
+        "premiumFactor": null,
+        "applicants": [
+          "member"
+        ],
+        "hasAmount": true,
+        "defaultAmount": 100
+      }
+    },
+    {
+      "id": "rider.di.r4a",
+      "key": "rider.di.r4a",
+      "sourceReference": "MCR v78 Riders!A7:G7",
+      "position": 0,
+      "definition": {
+        "id": "cola",
+        "name": "Cost of Living Adjustment (COLA)",
+        "description": "Optional cost of living adjustment for eligible disability coverage.",
+        "premiumFactor": null,
+        "applicants": [
+          "member"
+        ],
+        "hasAmount": false
+      }
+    }
+  ]
+}

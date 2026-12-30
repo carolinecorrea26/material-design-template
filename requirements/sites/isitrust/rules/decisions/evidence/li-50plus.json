@@ -1,0 +1,358 @@
+{
+  "decisionKey": "business-decision.rules-review.atpe-native-owners",
+  "owners": [
+    {
+      "position": 18,
+      "table": "configurationValues",
+      "key": "isitrust.li-50plus.journey-policy",
+      "column": "value",
+      "reviewedValue": {
+        "underwritingByApplicant": {},
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse"
+        ],
+        "associationChoices": [
+          {
+            "key": "akron-bar-association",
+            "label": "Akron Bar Association"
+          },
+          {
+            "key": "alabama-state-bar",
+            "label": "Alabama State Bar"
+          },
+          {
+            "key": "american-mountain-guides-association",
+            "label": "American Mountain Guides Association"
+          },
+          {
+            "key": "american-osteopathic-association",
+            "label": "American Osteopathic Association"
+          },
+          {
+            "key": "american-society-of-acupuncturists",
+            "label": "American Society of Acupuncturists"
+          },
+          {
+            "key": "atlanta-bar-association",
+            "label": "Atlanta Bar Association"
+          },
+          {
+            "key": "bar-association-of-metropolitan-st-louis",
+            "label": "Bar Association of Metropolitan St. Louis"
+          },
+          {
+            "key": "dekalb-bar-association",
+            "label": "DeKalb Bar Association"
+          },
+          {
+            "key": "ga-trial-lawyers-association",
+            "label": "GA Trial Lawyers Association"
+          },
+          {
+            "key": "indianapolis-bar-association",
+            "label": "Indianapolis Bar Association"
+          },
+          {
+            "key": "kansas-bar-association",
+            "label": "Kansas Bar Association"
+          },
+          {
+            "key": "los-angeles-county-bar-association",
+            "label": "Los Angeles County Bar Association"
+          },
+          {
+            "key": "louisiana-dental-association",
+            "label": "Louisiana Dental Association"
+          },
+          {
+            "key": "ma-nurses-association",
+            "label": "MA Nurses Association"
+          },
+          {
+            "key": "ms-association-for-justice",
+            "label": "MS Association for Justice"
+          },
+          {
+            "key": "ms-dental-association",
+            "label": "MS Dental Association"
+          },
+          {
+            "key": "ms-society-of-cpas",
+            "label": "MS Society of CPAs"
+          },
+          {
+            "key": "maricopa-county-bar-association",
+            "label": "Maricopa County Bar Association"
+          },
+          {
+            "key": "missouri-society-of-cpas",
+            "label": "Missouri Society of CPAs"
+          },
+          {
+            "key": "national-press-club",
+            "label": "National Press Club"
+          },
+          {
+            "key": "new-haven-county-bar-association",
+            "label": "New Haven County Bar Association"
+          },
+          {
+            "key": "orange-county-bar-association-of-ca",
+            "label": "Orange County Bar Association of CA"
+          },
+          {
+            "key": "student-osteopathic-medical-association",
+            "label": "Student Osteopathic Medical Association"
+          },
+          {
+            "key": "us-equestrian-federation",
+            "label": "US Equestrian Federation"
+          },
+          {
+            "key": "usa-fencing",
+            "label": "USA Fencing"
+          },
+          {
+            "key": "association-of-texas-professional-educators",
+            "label": "Association of Texas Professional Educators"
+          }
+        ],
+        "defaultUnderwritingPathway": "GI",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": "bank-account",
+          "defaultFrequency": "monthly",
+          "frequencyLocked": true,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "monthly"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "isitrust.li-50plus.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [
+              "smoker",
+              "tobacco-last-used",
+              "tobacco-products"
+            ],
+            "attestationKey": "isitrust.li-50plus.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "isitrust.li-50plus.spouse.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [
+              "spouse-smoker",
+              "spouse-tobacco-last-used",
+              "spouse-tobacco-products"
+            ],
+            "attestationKey": "isitrust.li-50plus.spouse.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default.",
+          "ATPE has explicit portfolio, residency, identifier, age, amount and health-flow assignments from Main!179:185 and user decisions. Detailed question wording, collection, rating and other source instructions retain their separate review dispositions. ATPE 20-Year uses approved QD processing for all permitted amounts based on QD LI row 79; its earlier provisional FUW choice is superseded. Core/Expanded QD distinctions remain source evidence."
+        ],
+        "associationDisplayNames": {
+          "association-of-texas-professional-educators": "Graded Benefit Life"
+        },
+        "associationUnderwriting": [
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "member",
+            "bands": [
+              {
+                "minimumAgeYears": 18,
+                "maximumAgeYears": 64,
+                "pathway": "GI",
+                "healthPage": null
+              }
+            ]
+          },
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "spouse",
+            "bands": [
+              {
+                "minimumAgeYears": 18,
+                "maximumAgeYears": 64,
+                "pathway": "GI",
+                "healthPage": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "position": 19,
+      "table": "configurationValues",
+      "key": "isitrust.li-50plus.journey-residency",
+      "column": "value",
+      "reviewedValue": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-DC",
+          "US-GA",
+          "US-KS",
+          "US-MS",
+          "US-MO",
+          "US-NE",
+          "US-NJ",
+          "US-OK",
+          "US-TN",
+          "US-VA"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": true,
+        "revisit": [
+          "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+          "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+        ],
+        "associationAllowedJurisdictions": {
+          "association-of-texas-professional-educators": [
+            "US-AL",
+            "US-AR",
+            "US-CA",
+            "US-DC",
+            "US-GA",
+            "US-KS",
+            "US-MO",
+            "US-NE",
+            "US-NJ",
+            "US-OK",
+            "US-TN",
+            "US-VA"
+          ]
+        }
+      }
+    },
+    {
+      "position": 20,
+      "table": "configurationValues",
+      "key": "isitrust.li-50plus.atpe-amounts",
+      "column": "value",
+      "reviewedValue": {
+        "version": 1,
+        "associationKey": "association-of-texas-professional-educators",
+        "amounts": [
+          {
+            "applicantKey": "member",
+            "amountPatternKey": "shared.range.5000-50000-by-5000"
+          },
+          {
+            "applicantKey": "spouse",
+            "amountPatternKey": "shared.range.5000-50000-by-5000"
+          }
+        ]
+      }
+    },
+    {
+      "position": 27,
+      "table": "configurationValues",
+      "key": "isitrust.li-50plus.association-eligibility",
+      "column": "value",
+      "reviewedValue": {
+        "version": 1,
+        "rules": [
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "member",
+            "eligible": true,
+            "minimumAgeYears": 18,
+            "maximumAgeYears": 64,
+            "ageBounds": "replace"
+          },
+          {
+            "associationKey": "association-of-texas-professional-educators",
+            "applicantKey": "spouse",
+            "eligible": true,
+            "minimumAgeYears": 18,
+            "maximumAgeYears": 64,
+            "ageBounds": "replace"
+          }
+        ]
+      }
+    }
+  ]
+}

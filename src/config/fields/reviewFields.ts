@@ -1,4 +1,4 @@
-import review from '../../../requirements/parked/review.json';
+import review from '../../../requirements/global/pages/definitions/review.json';
 import { resolveMappedFields } from '../../domain/requirementFields';
 import type { FieldDefinition } from './types';
 

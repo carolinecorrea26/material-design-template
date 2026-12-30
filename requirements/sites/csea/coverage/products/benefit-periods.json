@@ -1,0 +1,30 @@
+{
+  "benefitPeriodOptions": [
+    {
+      "id": "{{site}}.di-ltd.waiting.all.0",
+      "key": "{{site}}.di-ltd.waiting.all.0",
+      "sourceReference": "prototype:csea.di-ltd",
+      "productKey": "di-ltd",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": null,
+      "kind": "waiting",
+      "label": "90 days",
+      "value": "90",
+      "days": 90,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.waiting.all.1",
+      "key": "{{site}}.di-ltd.waiting.all.1",
+      "sourceReference": "prototype:csea.di-ltd",
+      "productKey": "di-ltd",
+      "siteKey": "{{site}}",
+      "applicantTypeKey": null,
+      "kind": "waiting",
+      "label": "180 days",
+      "value": "180",
+      "days": 180,
+      "position": 1
+    }
+  ]
+}

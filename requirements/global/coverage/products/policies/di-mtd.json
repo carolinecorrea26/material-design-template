@@ -1,0 +1,138 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "template.di-mtd.reviewed-benefit-policy",
+      "key": "template.di-mtd.reviewed-benefit-policy",
+      "sourceReference": "Main!H46; Main!I46; Main!J46; Disability!A21; Disability!D21; Disability!D22; Disability!A23; Disability!D23; Disability!F21",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "adoptedDimension": "benefits",
+          "fullPolicyAcceptance": "pending"
+        },
+        "target": {
+          "kind": "product-benefit-policy",
+          "productKey": "di-mtd"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.di-mtd.provisional-rate-outcome",
+      "key": "template.di-mtd.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "di-mtd"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.di-mtd.selection-policy",
+      "key": "template.di-mtd.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "di-mtd"
+        }
+      }
+    },
+    {
+      "id": "template.di-mtd.journey-policy",
+      "key": "template.di-mtd.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "di-mtd"
+        }
+      }
+    },
+    {
+      "id": "template.di-mtd.journey-residency",
+      "key": "template.di-mtd.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "di-mtd"
+        }
+      }
+    },
+    {
+      "id": "template.di-mtd.rate-modifier-policy",
+      "key": "template.di-mtd.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "di-mtd"
+        }
+      }
+    },
+    {
+      "id": "template.di-mtd.rate-input-policy",
+      "key": "template.di-mtd.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "di-mtd"
+        }
+      }
+    },
+    {
+      "id": "template.ownership.abe.di-mtd.rider-set",
+      "key": "template.ownership.abe.di-mtd.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "di-mtd"
+        }
+      }
+    }
+  ]
+}

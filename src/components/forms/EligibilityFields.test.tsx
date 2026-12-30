@@ -8,7 +8,7 @@ import { resolveMappedFields } from '../../domain/requirementFields';
 let root: Root;
 let container: HTMLDivElement;
 function QuoteForm() {
-  const [values, setValues] = useState<EligibilityValues>({ zipCode: '', state: '', birthday: '' });
+  const [values, setValues] = useState<EligibilityValues>({ zipCode: '', state: '', birthday: '', gender: '' });
   const [attempted, setAttempted] = useState(false);
   return <>
     <EligibilityFields values={values} attempted={attempted} onChange={next => setValues(current => ({ ...current, ...next }))} />
@@ -33,15 +33,16 @@ async function enter(id: string, value: string) {
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
 }
-it('uses Date of Birth / ZIP / State order and displays complete validation messages', async () => {
+it('uses Date of Birth / ZIP / State / Gender order and displays complete validation messages', async () => {
   expect([...container.querySelectorAll('.MuiFormHelperText-root')].filter(node => !node.textContent?.replace(/\u200b/g, '').trim())).toHaveLength(0);
   expect(container.textContent).toContain('MM/DD/YYYY');
   expect([...container.querySelectorAll('[data-analytics-field]')].map(field => field.getAttribute('data-analytics-field')))
-    .toEqual(['elig-birth-date', 'elig-zip-postal-code', 'elig-state-province']);
+    .toEqual(['elig-birth-date', 'elig-zip-postal-code', 'elig-state-province', 'elig-gender']);
   await act(async () => [...container.querySelectorAll('button')].find(button => button.textContent === 'Validate quote')!.click());
   expect(container.textContent).toContain('Zip / Postal Code is required.');
   expect(container.textContent).toContain('State / Province is required.');
   expect(container.textContent).toContain('Date of Birth is required.');
+  expect(container.textContent).toContain('Gender is required.');
 });
 it('shares inferred-State feedback and preserves a manual choice until ZIP changes', async () => {
   await enter('elig-zip-postal-code', '10001');
@@ -59,8 +60,8 @@ it('shares inferred-State feedback and preserves a manual choice until ZIP chang
   expect(container.querySelector('output')!.textContent).toBe('PA');
 });
 it('uses standard field checks and one message for configured age ineligibility', () => {
-  expect(validateEligibility({ birthday: '1990-05', state: 'NY', zipCode: '10001' }).errors.birthday).toBe('Enter a valid date.');
-  const values = { birthday: '1950-01-01', state: 'NY', zipCode: '10001' };
+  expect(validateEligibility({ birthday: '1990-05', state: 'NY', zipCode: '10001', gender: 'female' }).errors.birthday).toBe('Enter a valid date.');
+  const values = { birthday: '1950-01-01', state: 'NY', zipCode: '10001', gender: 'female' };
   const result = validateEligibility(values, { maxAge: 65 });
   expect(result.errors).toEqual({});
   expect(result.eligibilityError).toBe('Unfortunately, you are ineligible for coverage. Please contact the Administrator for more information about eligibility.');
@@ -69,7 +70,7 @@ it('uses standard field checks and one message for configured age ineligibility'
 it('allows a manual state when lookup has no available match, including eligible-only lists', async () => {
   const fields = resolveMappedFields({ component: 'eligibility' }).filter(field => ['zip-postal-code', 'state-province', 'birth-date'].includes(field.id))
     .map(field => field.id === 'state-province' ? { ...field, options: field.options?.filter(option => ['NY', 'NJ'].includes(option.value)) } : field);
-  const values = { zipCode: '90001', state: 'NY', birthday: '1990-01-01' };
+  const values = { zipCode: '90001', state: 'NY', birthday: '1990-01-01', gender: 'female' };
   const result = validateEligibility(values, { fields, eligibleStatesOnly: true, maxAge: null });
   expect(result.isValid).toBe(true);
   expect(result.eligibilityError).toBe('');
@@ -97,5 +98,5 @@ it('retains ZIP+4 and Canadian postal formatting and preserves manual selection 
   await enter('elig-state-province', 'California');
   await act(async () => [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(option => option.textContent === 'California')!.click());
   expect(container.querySelector('output')!.textContent).toBe('CA');
-  expect(validateEligibility({ zipCode: '00000', state: 'CA', birthday: '1990-01-01' }, { maxAge: null }).isValid).toBe(true);
+  expect(validateEligibility({ zipCode: '00000', state: 'CA', birthday: '1990-01-01', gender: 'female' }, { maxAge: null }).isValid).toBe(true);
 });

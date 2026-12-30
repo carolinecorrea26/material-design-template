@@ -1,0 +1,26 @@
+{
+  "supportProfiles": [
+    {
+      "id": "site:{{site}}",
+      "key": "site:{{site}}",
+      "sourceReference": "Associations!D2",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "definition": {
+        "phone": "8003258166",
+        "phoneDisplay": "(800) 325-8166",
+        "email": "insurance@aafp.org",
+        "website": "www.aafpins.com",
+        "address": {
+          "organization": "AAFP Insurance Services, Inc.",
+          "street": "11400 Tomahawk Creek Parkway, Suite 430",
+          "city": "Leawood",
+          "state": "KS",
+          "zip": "66211"
+        }
+      }
+    }
+  ]
+}

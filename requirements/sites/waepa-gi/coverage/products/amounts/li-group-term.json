@@ -1,0 +1,36 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-group-term.mcr-fixed-member-offer",
+      "key": "{{site}}.li-group-term.mcr-fixed-member-offer",
+      "sourceReference": "Main!H386",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-group-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "waepa-gi.li-group-term.mcr-fixed-member-offer.pattern",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "waepa-gi.li-group-term.mcr-fixed-member-offer.pattern",
+      "key": "waepa-gi.li-group-term.mcr-fixed-member-offer.pattern",
+      "sourceReference": "Main!H386",
+      "patternKey": "coverage-amount-options",
+      "amountType": "fixed",
+      "minimum": 100000,
+      "maximum": 100000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [],
+  "amountOptions": []
+}

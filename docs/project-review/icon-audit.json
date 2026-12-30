@@ -1,8 +1,8 @@
 {
   "scope": "All explicit MUI icon imports under src and .storybook, separated by applicant, admin, development/reference and examples/tests. Import references are source evidence, not exhaustive runtime reachability. MUI internal default glyphs are owned by their controls.",
   "summary": {
-    "applicantIcons": 50,
-    "allImportedIcons": 105,
+    "applicantIcons": 52,
+    "allImportedIcons": 106,
     "unusedImports": 0
   },
   "icons": [
@@ -13,13 +13,6 @@
           "icon": "AccessTimeRounded",
           "file": "src/components/feedback/recoveryIcons.ts",
           "line": 2,
-          "scope": "applicant",
-          "used": true
-        },
-        {
-          "icon": "AccessTimeRounded",
-          "file": "src/components/layout/AppFooter.tsx",
-          "line": 6,
           "scope": "applicant",
           "used": true
         },
@@ -145,6 +138,13 @@
           "file": "src/components/forms/Button.stories.tsx",
           "line": 4,
           "scope": "examples-and-tests",
+          "used": true
+        },
+        {
+          "icon": "ArrowForwardRounded",
+          "file": "src/components/home/HomeHero.tsx",
+          "line": 5,
+          "scope": "applicant",
           "used": true
         },
         {
@@ -603,7 +603,7 @@
         {
           "icon": "DeleteOutlineRounded",
           "file": "src/utils/mockEmail.ts",
-          "line": 19,
+          "line": 21,
           "scope": "applicant",
           "used": true
         }
@@ -703,7 +703,7 @@
         {
           "icon": "EditNotificationsRounded",
           "file": "src/utils/mockEmail.ts",
-          "line": 18,
+          "line": 20,
           "scope": "applicant",
           "used": true
         }
@@ -738,13 +738,6 @@
     {
       "icon": "EmailRounded",
       "usages": [
-        {
-          "icon": "EmailRounded",
-          "file": "src/components/layout/AppFooter.tsx",
-          "line": 5,
-          "scope": "applicant",
-          "used": true
-        },
         {
           "icon": "EmailRounded",
           "file": "src/components/layout/AssociationContactDetails.tsx",
@@ -804,7 +797,7 @@
         },
         {
           "icon": "ExpandMore",
-          "file": "src/pages/admin/library/LibrarySections.tsx",
+          "file": "src/pages/admin/library/shared/LibrarySections.tsx",
           "line": 2,
           "scope": "admin",
           "used": true
@@ -826,6 +819,13 @@
           "file": "src/components/docs/ProjectDetailPage.tsx",
           "line": 15,
           "scope": "development-and-reference",
+          "used": true
+        },
+        {
+          "icon": "ExpandMoreRounded",
+          "file": "src/components/home/HomeHero.tsx",
+          "line": 4,
+          "scope": "applicant",
           "used": true
         },
         {
@@ -1045,13 +1045,6 @@
         },
         {
           "icon": "LanguageRounded",
-          "file": "src/components/layout/AppFooter.tsx",
-          "line": 3,
-          "scope": "applicant",
-          "used": true
-        },
-        {
-          "icon": "LanguageRounded",
           "file": "src/components/layout/AssociationContactDetails.tsx",
           "line": 4,
           "scope": "applicant",
@@ -1239,7 +1232,7 @@
         {
           "icon": "MenuRounded",
           "file": "src/components/layout/AppHeader.tsx",
-          "line": 14,
+          "line": 13,
           "scope": "applicant",
           "used": true
         }
@@ -1295,7 +1288,7 @@
         },
         {
           "icon": "OpenInNewRounded",
-          "file": "src/pages/admin/library/ExpressLibraryRecords.tsx",
+          "file": "src/pages/admin/library/shared/ExpressLibraryRecords.tsx",
           "line": 2,
           "scope": "admin",
           "used": true
@@ -1332,7 +1325,7 @@
         {
           "icon": "PendingActionsRounded",
           "file": "src/utils/mockEmail.ts",
-          "line": 21,
+          "line": 23,
           "scope": "applicant",
           "used": true
         }
@@ -1415,13 +1408,6 @@
     {
       "icon": "PhoneRounded",
       "usages": [
-        {
-          "icon": "PhoneRounded",
-          "file": "src/components/layout/AppFooter.tsx",
-          "line": 4,
-          "scope": "applicant",
-          "used": true
-        },
         {
           "icon": "PhoneRounded",
           "file": "src/components/layout/AssociationContactDetails.tsx",
@@ -1513,6 +1499,18 @@
       ]
     },
     {
+      "icon": "SaveRounded",
+      "usages": [
+        {
+          "icon": "SaveRounded",
+          "file": "src/utils/mockEmail.ts",
+          "line": 17,
+          "scope": "applicant",
+          "used": true
+        }
+      ]
+    },
+    {
       "icon": "ScheduleRounded",
       "usages": [
         {
@@ -1575,7 +1573,7 @@
         {
           "icon": "SendRounded",
           "file": "src/utils/mockEmail.ts",
-          "line": 17,
+          "line": 19,
           "scope": "applicant",
           "used": true
         }
@@ -1613,7 +1611,7 @@
         {
           "icon": "ShoppingCartRounded",
           "file": "src/components/layout/AppHeader.tsx",
-          "line": 15,
+          "line": 14,
           "scope": "applicant",
           "used": true
         }
@@ -1749,10 +1747,10 @@
       ]
     },
     {
-      "icon": "VerifiedUserRounded",
+      "icon": "VerifiedUserOutlined",
       "usages": [
         {
-          "icon": "VerifiedUserRounded",
+          "icon": "VerifiedUserOutlined",
           "file": "src/components/home/HomeTagline.tsx",
           "line": 2,
           "scope": "applicant",

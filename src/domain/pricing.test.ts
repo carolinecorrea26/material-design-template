@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import pricingDocument from "../../requirements/global/formulas/pricing.json";
+import pricingDocument from "../../requirements/global/coverage/formulas/pricing.json";
 import type { CoverageDefinition } from "./coverage";
 import { baseMonthlyPremium, monthlyToFrequency, monthsPerPayment, productMonthlyPremium, quoteRiders, riderMonthlyPremium, selectedRiderCharges } from "./pricing";
 import { pricingFormulas } from "./pricingFormulas.mjs";

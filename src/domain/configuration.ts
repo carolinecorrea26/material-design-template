@@ -240,6 +240,12 @@ export type HomePageVariant =
 export type ThemeColorId = "default" | "teal" | "purple" | "dark-blue";
 
 export type ClientThemeConfig = (
+  // A Site can inherit the default palette and configure only individual surfaces.
+  | {
+      type?: never;
+      preset?: never;
+      primary?: never;
+    }
   | {
       type: "preset";
       preset: ThemeColorId;
@@ -253,6 +259,8 @@ export type ClientThemeConfig = (
 ) & {
   /** Optional filled-primary-button override; omitted buttons use the theme's primary color. */
   primaryAction?: { main: `#${string}`; tone: "light" | "dark" };
+  /** Light background behind the Home quote calculator. */
+  quoteBackground?: `#${string}`;
   /** Normal buttons use the shared shape radius unless pill is selected. */
   buttonShape?: "standard" | "pill";
 };

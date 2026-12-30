@@ -6,7 +6,7 @@ notes. Other real Sites remain outside this rollout.
 
 ## Composition and ownership
 
-`requirements/parked/beneficiary.json` declares the frame, ordered participation,
+`requirements/global/pages/definitions/beneficiary.json` declares the frame, ordered participation,
 self and spouse sections, shared PageHelp topics, add/edit modal and copy modal. Nested
 component placements and the shared section-order mapping drive rendering and
 Library documentation. `FormRoutePage` supplies progress, header, help, alerts,
@@ -66,7 +66,7 @@ CHG-067: PageHelp owns topic selection and drawer state. Beneficiary’s two glo
 
 ## Client configuration and copy review (CHG-080)
 
-User decision November 15, 2026. Beneficiary has four declared content slots in `requirements/parked/beneficiary.json#contentSlots`. Definitions/defaults remain global; effective Site overrides use `parked/sites/<site>/pages/beneficiary.json` → `content`. ASCE inherits its existing wording and retains its current product/applicant assignments.
+User decision November 15, 2026. Beneficiary has four declared content slots in `requirements/global/pages/definitions/beneficiary.json#contentSlots`. Definitions/defaults remain global; effective Site overrides use `sites/<site>/pages/beneficiary.json` → `content`. ASCE inherits its existing wording and retains its current product/applicant assignments.
 
 | Beneficiary item | Client configurable | Source / boundary |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ Designation wording is plain text, displayed as supplied through the existing pr
 
 ## Non-copy configuration audit (CHG-097)
 
-November 16, 2026. Shared definitions/defaults, validation, URL contracts and component structure remain global. Effective Site values/overrides are authored under `parked/sites/<site>/`; ASCE's reviewed values are retained.
+November 16, 2026. Shared definitions/defaults, validation, URL contracts and component structure remain global. Effective Site values/overrides are authored under `sites/<site>/`; ASCE's reviewed values are retained.
 
 | Configuration | Global / effective Site boundary |
 | --- | --- |

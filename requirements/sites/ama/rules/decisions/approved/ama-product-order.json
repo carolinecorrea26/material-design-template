@@ -1,0 +1,107 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.ama-product-order",
+      "sourceReference": "Order of Products Across Site!A25:A37; user decision October 21, 2026: AMA uses source product order; configured client order overrides the default; featured_prod prioritizes its product and category",
+      "subjectTable": "sites",
+      "subjectKey": "ama",
+      "predicate": "configured-product-presentation-order",
+      "status": "documented",
+      "value": {
+        "authority": "Order of Products Across Site!A25:A37; user decision October 21, 2026: AMA uses source product order; configured client order overrides the default; featured_prod prioritizes its product and category",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "scope": [
+          "ama"
+        ],
+        "selected": [
+          "li-20yr",
+          "li-15yr",
+          "li-10yr",
+          "li-term",
+          "li-preferred",
+          "li-premier-accident",
+          "di-step-rated",
+          "di-level-rated",
+          "oo-office-overhead",
+          "sh-hospital-income"
+        ],
+        "sourceReferences": [
+          "Order of Products Across Site!A25",
+          "Order of Products Across Site!A27",
+          "Order of Products Across Site!A28",
+          "Order of Products Across Site!A29",
+          "Order of Products Across Site!A30",
+          "Order of Products Across Site!A31",
+          "Order of Products Across Site!A32",
+          "Order of Products Across Site!A34",
+          "Order of Products Across Site!A35",
+          "Order of Products Across Site!A37"
+        ],
+        "owners": [
+          {
+            "table": "configurationDefinitions",
+            "key": "shared.coverages.productOrder",
+            "reviewedValue": {
+              "id": "shared.coverages.productOrder",
+              "key": "shared.coverages.productOrder",
+              "displayId": 129373374581816,
+              "providedBy": null,
+              "sourceReference": "Order of Products Across Site!A25:A37; user decision October 21, 2026: AMA uses source product order; configured client order overrides the default; featured_prod prioritizes its product and category",
+              "position": 0,
+              "definition": {
+                "path": [
+                  "coverages",
+                  "productOrder"
+                ],
+                "metadata": {
+                  "reusable": true,
+                  "assignmentRequired": true,
+                  "purpose": "Optional product order within each category; URL featured product/category take precedence"
+                },
+                "target": null
+              }
+            }
+          },
+          {
+            "table": "configurationValues",
+            "key": "site:ama.coverages.productOrder",
+            "reviewedValue": {
+              "id": "site:ama.coverages.productOrder",
+              "key": "site:ama.coverages.productOrder",
+              "displayId": 91912326832637,
+              "providedBy": null,
+              "sourceReference": "Order of Products Across Site!A25:A37; user decision October 21, 2026: AMA uses source product order; configured client order overrides the default; featured_prod prioritizes its product and category",
+              "position": 0,
+              "scope": "site",
+              "siteKey": "ama",
+              "clientKey": null,
+              "configurationKey": "shared.coverages.productOrder",
+              "value": [
+                "li-20yr",
+                "li-15yr",
+                "li-10yr",
+                "li-term",
+                "li-preferred",
+                "li-premier-accident",
+                "di-step-rated",
+                "di-level-rated",
+                "oo-office-overhead",
+                "sh-hospital-income"
+              ]
+            }
+          }
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "site:ama.coverages.productOrder",
+            "column": "value"
+          }
+        ],
+        "interpretation": "AMA's source order is a native Site override. Disability Pro maps to the separately approved Step/Level cards in their existing relative order. Other clients inherit the default unless configured. featured_prod moves an available requested product and category ahead of configured order; remaining products retain their configured order. Filtering, eligibility and mutually exclusive premium styles remain separate. Capture/restore featured presentation with each application's own entry context."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "productApplicantEligibility": [
+    {
+      "id": "{{site}}.di-ltd.member",
+      "key": "{{site}}.di-ltd.member",
+      "sourceReference": "prototype:csea.di-ltd",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "member",
+      "siteKey": "{{site}}",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-add.member.member",
+      "key": "{{site}}.li-add.member.member",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "siteKey": "{{site}}",
+      "productKey": "li-add",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-add.member.spouse",
+      "key": "{{site}}.li-add.member.spouse",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "siteKey": "{{site}}",
+      "productKey": "li-add",
+      "applicantTypeKey": "spouse",
+      "eligible": false,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-add.member.child",
+      "key": "{{site}}.li-add.member.child",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "siteKey": "{{site}}",
+      "productKey": "li-add",
+      "applicantTypeKey": "child",
+      "eligible": false,
+      "conditionKey": null
+    }
+  ],
+  "coverageDependencies": []
+}

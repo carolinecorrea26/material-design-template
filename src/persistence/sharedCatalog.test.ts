@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createSharedCatalogReader, prototypeCatalogData, validateSharedCatalog } from './sharedCatalog';
+import { compileSharedCatalog, compiledPrototypeCatalogData, createSharedCatalogReader, prototypeCatalogData, validateSharedCatalog } from './sharedCatalog';
 import { JsonCatalogAdapter } from './jsonCatalogAdapter';
 import { LocalStorageAdapter } from './localAdapter';
 import { createSeedDatabase } from './seed';
 import { resolveCompiledPrototypeLibrary, resolvePrototypeLibrary } from '../domain/prototypeLibrary';
-import { fieldCatalogRows } from '../pages/admin/library/fieldCatalogRows';
+import { fieldCatalogRows } from '../pages/admin/library/fields/fieldCatalogRows';
 import { createPortalDataRepository } from '../repositories/portalDataRepository';
 import { readLibraryCatalog, readLibraryIdentities } from '../services/libraryCatalogService';
-import { freshStartSource, withFreshStartCatalog } from '../domain/freshStartCatalog';
+import { freshStartSource } from '../domain/freshStartCatalog';
 import { getFieldValidationRules } from '../utils/fieldValidation';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
@@ -47,6 +47,21 @@ describe('shared JSON catalog', () => {
     expect(validate([])).toBe('Select at least one option.');
     expect(validate(['tv', 'radio'])).toBe(true);
   });
+  it('lets a Site override the Home quote background without changing other Sites', () => {
+    const data = prototypeCatalogData(validateSharedCatalog(saved()));
+    const source = freshStartSource();
+    const site = structuredClone(source.siteApplication.waepa);
+    source.siteApplication = { ...source.siteApplication, waepa: site };
+    const key = 'client:{{site}}.theme.quoteBackground';
+    site.records.configurationValues.push({
+      id: key, key, scope: 'site', siteKey: '{{site}}', hostingAssociationKey: null, position: 0,
+      configurationKey: 'theme.quoteBackground', value: '#ffeecc',
+    });
+    expect(resolvePrototypeLibrary(data, 'waepa', 'quote-theme-test', source).client.theme).toMatchObject({
+      quoteBackground: '#ffeecc', primaryAction: { main: '#f1b435', tone: 'light' },
+    });
+    expect(resolvePrototypeLibrary(data, 'asce', 'quote-theme-test', source).client.theme?.quoteBackground).toBe('#f6f6ff');
+  });
   it('loads the configured button colors and shapes from saved Site settings', () => {
     const data = prototypeCatalogData(validateSharedCatalog(saved()));
     for (const site of ['waepa', 'waepa-gi']) {
@@ -65,16 +80,35 @@ describe('shared JSON catalog', () => {
   });
 
   // A single published revision is reused for resolving each enrolled Site.
-  let compiled: ReturnType<typeof withFreshStartCatalog<ReturnType<typeof prototypeCatalogData>>> | undefined;
+  const compiled = compiledPrototypeCatalogData(catalog);
   it.each(catalog.data.sites.map(site => site.key))('resolves %s through the shared prototype projection', siteKey => {
-    compiled ??= withFreshStartCatalog(prototypeCatalogData(catalog), undefined, catalog.siteScope);
+    expect(compiled.pages).toBe(catalog.data.pages);
     const prototype = resolveCompiledPrototypeLibrary(compiled, siteKey, 'json-test');
     expect(prototype.site.siteKey).toBe(siteKey);
+    const quote = prototype.site.configuration.configurations.find(row => row.key === 'theme.quoteBackground');
+    expect(prototype.client.theme?.quoteBackground).toBe(quote!.value);
     expect(prototype.pages.some(page => page.enabled)).toBe(true);
-    const eligibilityOrder = ['birth-date', 'zip-postal-code', 'state-province'];
+    const eligibilityOrder = ['birth-date', 'zip-postal-code', 'state-province', 'gender'];
     const quoteOrder = prototype.fieldSurfaces.quoteInputs.mapping.fields.map(field => field.id).filter(key => eligibilityOrder.includes(key));
     expect(quoteOrder).toEqual(eligibilityOrder.filter(key => quoteOrder.includes(key)));
     expect(prototype.site.configuration.pages.find(page => page.key === 'eligibility')?.fields.filter(field => eligibilityOrder.includes(field.key)).map(field => field.key)).toEqual(eligibilityOrder);
+  });
+
+  it('scopes a full bundle with its dependent rows and preserves global presentation definitions', () => {
+    const file = deployed();
+    file.data.sites = file.data.sites.filter((site: { key: string }) => site.key !== 'ama-gi');
+    const scoped = compileSharedCatalog({ ...file, siteScope: ['ama-gi'] });
+    expect(scoped.data.sites.map(site => site.key)).toEqual(['ama-gi']);
+    expect(scoped.data.siteAssociations.every(row => row.siteKey === 'ama-gi')).toBe(true);
+    expect(scoped.data.siteProducts.every(row => row.siteId === 'ama-gi')).toBe(true);
+    const presentation = (current: typeof catalog) => current.data.configurationDefinitions
+      .filter(row => row.definition.target?.kind === 'product-presentation')
+      .map(row => [row.key, row.sourceReference]).sort();
+    expect(presentation(scoped)).toEqual(presentation(catalog));
+    expect(presentation(scoped).some(([, source]) => source?.includes('/sites/'))).toBe(false);
+    expect(compiledPrototypeCatalogData({ ...catalog, siteScope: ['ama-gi'] }).sites).toEqual(scoped.data.sites);
+    expect(compileSharedCatalog({ ...file, siteScope: ['asce-default'] }).data.sites.map(site => site.key)).toEqual(['asce']);
+    expect(() => compileSharedCatalog({ ...file, siteScope: ['asce-default', 'asce'] })).toThrow('Invalid catalog Site scope');
   });
 
   it('shares edited definitions across the prototype, Library and repository with one fetch', async () => {

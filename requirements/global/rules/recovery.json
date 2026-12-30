@@ -96,7 +96,7 @@
       "replaces": [
         "rule-application-session-warning"
       ],
-      "source": "User timing confirmation November 17, 2026; requirements/global/configurations/application-session.json; src/app/ApplicationSessionGuard.tsx"
+      "source": "User timing confirmation November 17, 2026; requirements/global/configurations/settings/application-session.json; src/app/ApplicationSessionGuard.tsx"
     },
     {
       "id": "application-session-expired",

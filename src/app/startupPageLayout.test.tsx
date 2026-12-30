@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
 import LoadingSpinner from '../components/feedback/LoadingSpinner';
-import insurer from '../../requirements/global/content/insurer.json';
+import insurer from '../../requirements/global/content/wording/insurer.json';
 import { homeStartupMessages, startupMessages } from './homeStartupMessages';
 
 it.each(['/resume', '/resume-method', '/resume-code', '/advisor-login', '/coverage', '/admin-center'])('shows a silent branded loader on cold entry to %s', path => {

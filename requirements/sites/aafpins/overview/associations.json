@@ -1,0 +1,13 @@
+{
+  "siteAssociations": [
+    {
+      "id": "{{site}}--mcr.association.aafp.2",
+      "key": "{{site}}--mcr.association.aafp.2",
+      "sourceReference": "Associations!A2:C2",
+      "siteKey": "{{site}}",
+      "associationKey": "mcr.association.aafp.2",
+      "enabled": true,
+      "position": 0
+    }
+  ]
+}

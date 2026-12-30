@@ -1,0 +1,1720 @@
+{
+  "mappings": {
+    "template.di-ltd.journey-policy": [
+      {
+        "position": 23,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 48,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 73,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 98,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 123,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 148,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 173,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 198,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 223,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 248,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 273,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 298,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "60-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 323,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 348,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 373,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "90-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 398,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "2-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 423,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "5-years"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      },
+      {
+        "position": 448,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "180-days",
+          "benefitPeriod": "to-age-65"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31135-0",
+            "rating": "G-31135-0",
+            "issue": "G-31135-0",
+            "xml": "G-31135-0",
+            "pdf": "G-31135-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "601",
+            "rating": "601",
+            "issue": "601",
+            "xml": "601",
+            "pdf": "601",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {
+          "rider.di.r4a": "R4a"
+        }
+      }
+    ],
+    "template.product-journey-policy.di-short-term": [
+      {
+        "position": 23,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "0-days-accident-7-days-sickness",
+          "benefitPeriod": "26-weeks"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31134-0",
+            "rating": "G-31134-0",
+            "issue": "G-31134-0",
+            "xml": "G-31134-0",
+            "pdf": "G-31134-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "401",
+            "rating": "401",
+            "issue": "401",
+            "xml": "401",
+            "pdf": "401",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 48,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation",
+          "waitingPeriod": "0-days-accident-7-days-sickness",
+          "benefitPeriod": "26-weeks"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31134-0",
+            "rating": "G-31134-0",
+            "issue": "G-31134-0",
+            "xml": "G-31134-0",
+            "pdf": "G-31134-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "401",
+            "rating": "401",
+            "issue": "401",
+            "xml": "401",
+            "pdf": "401",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "template.li-10yr.journey-policy": [
+      {
+        "position": 23,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 48,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 73,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 98,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 123,
+        "when": {
+          "applicantKey": "child",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 148,
+        "when": {
+          "applicantKey": "child",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31140-0",
+            "rating": "G-31140-0",
+            "issue": "G-31140-0",
+            "xml": "G-31140-0",
+            "pdf": "G-31140-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "102",
+            "rating": "102",
+            "issue": "102",
+            "xml": "102",
+            "pdf": "102",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "template.li-20yr.journey-policy": [
+      {
+        "position": 23,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 48,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 73,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 98,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 123,
+        "when": {
+          "applicantKey": "child",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 148,
+        "when": {
+          "applicantKey": "child",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31141-0",
+            "rating": "G-31141-0",
+            "issue": "G-31141-0",
+            "xml": "G-31141-0",
+            "pdf": "G-31141-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "121",
+            "rating": "121",
+            "issue": "121",
+            "xml": "121",
+            "pdf": "121",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "template.li-50plus.journey-policy": [
+      {
+        "position": 23,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31143-0",
+            "rating": "G-31143-0",
+            "issue": "G-31143-0",
+            "xml": "G-31143-0",
+            "pdf": "G-31143-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 48,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31143-0",
+            "rating": "G-31143-0",
+            "issue": "G-31143-0",
+            "xml": "G-31143-0",
+            "pdf": "G-31143-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 73,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31143-0",
+            "rating": "G-31143-0",
+            "issue": "G-31143-0",
+            "xml": "G-31143-0",
+            "pdf": "G-31143-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 98,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31143-0",
+            "rating": "G-31143-0",
+            "issue": "G-31143-0",
+            "xml": "G-31143-0",
+            "pdf": "G-31143-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "template.li-add.journey-policy": [
+      {
+        "position": 23,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 48,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 73,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 98,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 123,
+        "when": {
+          "applicantKey": "child",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 148,
+        "when": {
+          "applicantKey": "child",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31132-0",
+            "rating": "G-31132-0",
+            "issue": "G-31132-0",
+            "xml": "G-31132-0",
+            "pdf": "G-31132-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "201",
+            "rating": "201",
+            "issue": "201",
+            "xml": "201",
+            "pdf": "201",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "template.product-journey-policy.li-group-term": [
+      {
+        "position": 23,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 48,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 73,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 98,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 123,
+        "when": {
+          "applicantKey": "child",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 148,
+        "when": {
+          "applicantKey": "child",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31136-0",
+            "rating": "G-31136-0",
+            "issue": "G-31136-0",
+            "xml": "G-31136-0",
+            "pdf": "G-31136-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "101",
+            "rating": "101",
+            "issue": "101",
+            "xml": "101",
+            "pdf": "101",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "template.oo-professional.journey-policy": [
+      {
+        "position": 23,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31133-0",
+            "rating": "G-31133-0",
+            "issue": "G-31133-0",
+            "xml": "G-31133-0",
+            "pdf": "G-31133-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "403",
+            "rating": "403",
+            "issue": "403",
+            "xml": "403",
+            "pdf": "403",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 48,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31133-0",
+            "rating": "G-31133-0",
+            "issue": "G-31133-0",
+            "xml": "G-31133-0",
+            "pdf": "G-31133-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "403",
+            "rating": "403",
+            "issue": "403",
+            "xml": "403",
+            "pdf": "403",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "template.sh-critical-illness.journey-policy": [
+      {
+        "position": 21,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31130-0",
+            "rating": "G-31130-0",
+            "issue": "G-31130-0",
+            "xml": "G-31130-0",
+            "pdf": "G-31130-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "305",
+            "rating": "305",
+            "issue": "305",
+            "xml": "305",
+            "pdf": "305",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 44,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31130-0",
+            "rating": "G-31130-0",
+            "issue": "G-31130-0",
+            "xml": "G-31130-0",
+            "pdf": "G-31130-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "305",
+            "rating": "305",
+            "issue": "305",
+            "xml": "305",
+            "pdf": "305",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 67,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31130-0",
+            "rating": "G-31130-0",
+            "issue": "G-31130-0",
+            "xml": "G-31130-0",
+            "pdf": "G-31130-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "305",
+            "rating": "305",
+            "issue": "305",
+            "xml": "305",
+            "pdf": "305",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 90,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31130-0",
+            "rating": "G-31130-0",
+            "issue": "G-31130-0",
+            "xml": "G-31130-0",
+            "pdf": "G-31130-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "305",
+            "rating": "305",
+            "issue": "305",
+            "xml": "305",
+            "pdf": "305",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ],
+    "template.product-journey-policy.sh-hospital-income": [
+      {
+        "position": 21,
+        "when": {
+          "applicantKey": "member",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 44,
+        "when": {
+          "applicantKey": "member",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 67,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 90,
+        "when": {
+          "applicantKey": "spouse",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 113,
+        "when": {
+          "applicantKey": "child",
+          "mode": "new",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      },
+      {
+        "position": 136,
+        "when": {
+          "applicantKey": "child",
+          "mode": "increase",
+          "associationKey": "us-equestrian-federation"
+        },
+        "identifiers": {
+          "gNumber": {
+            "display": "G-31131-0",
+            "rating": "G-31131-0",
+            "issue": "G-31131-0",
+            "xml": "G-31131-0",
+            "pdf": "G-31131-0",
+            "portalDummy": null
+          },
+          "planCode": {
+            "display": "303",
+            "rating": "303",
+            "issue": "303",
+            "xml": "303",
+            "pdf": "303",
+            "portalDummy": null
+          }
+        },
+        "riderCodes": {}
+      }
+    ]
+  }
+}

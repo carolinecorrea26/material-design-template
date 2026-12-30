@@ -1,10 +1,8 @@
-import references from '../../requirements/global/content-references.json';
-import contentBindings from '../../requirements/global/content-bindings.json';
+import references from '../../requirements/global/content/references.json';
+import { authoredRequirements, contentBindings } from './globalRequirementSources';
 import { canonicalContentKey, resolveContentReferences } from './contentReferences.mjs';
-type PageContentMapping = { page?: string; content?: Record<string, string>; help?: Array<{ id: string; chip: string; title: string }> };
-const unwrap = <T,>(module: unknown) => ((module as { default?: T }).default ?? module) as T;
-const authoredContent = Object.assign({}, ...Object.values(import.meta.glob("../../requirements/global/content/*.json", { eager: true })).map(module => unwrap<Record<string, unknown>>(module))) as Record<string, unknown>;
-const pages = Object.values(import.meta.glob("../../requirements/parked/*.json", { eager: true })).map(module => unwrap<PageContentMapping>(module));
+const authoredContent = authoredRequirements.content;
+const pages = Object.values(authoredRequirements.pages);
 const interpolate = (value: string, variables: Record<string, string>) => value.replace(/\{\{([^}]+)\}\}/g, (placeholder, name: string) => variables[name] ?? placeholder);
 
 /** Shared applicant wording. Templates remain intact until their owning surface supplies values. */

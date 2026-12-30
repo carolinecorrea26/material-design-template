@@ -1,0 +1,26 @@
+{
+  "brandingProfiles": [
+    {
+      "id": "client:{{site}}",
+      "key": "client:{{site}}",
+      "definition": {
+        "name": "Worldwide Assurance for Employees of Public Agencies",
+        "acronym": "WAEPA",
+        "logo": "/client/waepa/logo.png",
+        "logoAlt": "WAEPA Logo",
+        "icons": {
+          "quickDecision": "/client/waepa/icons/quick-decision.svg",
+          "categories": {
+            "LI": "/client/waepa/icons/life.svg",
+            "DI": "/client/waepa/icons/disability.svg"
+          }
+        }
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:brandingProfiles/client:waepa"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ definition per setting with product, applicant and age-band assignments
 available under that setting. Choose a Site for its effective assignments.
 **Coverages** shows the resolved product policy, including values inherited
 through the product's assignments. Page checks live in the
-[Coverage validation definitions](../../requirements/global/validations/coverage.json)
+[Coverage validation definitions](../../requirements/global/validations/checks/coverage.json)
 and retain their reveal or Next triggers. Storybook's **Coverage → Sections →
 Product selection** uses the canonical Product catalog examples.
 
@@ -26,13 +26,14 @@ rollout statements in the historical checkpoints below describe those reviews.
 | Effective Site | Enabled products, numeric amount/age/income bounds, jurisdictions, rider/applicant assignments, chosen content, TPA mode and configured exceptions. |
 
 Global definitions live under `requirements/global/`; shared page/component mappings
-remain reusable. `requirements/parked/sites/<site>/` supplies effective-site inputs.
+remain reusable. `requirements/sites/<site>/` supplies effective-site inputs.
 The Library displays a global definition as global even when a Site filter is selected.
 No shared capability is gated on the presence of ASCE policy assignments.
 
 The product-policy inputs are fresh-start authored too: shared identities, policy
-definitions/defaults and URL contracts are in `global/products.json`; effective-Site
-assignments and policy values are in `parked/sites/<site>/products.json`. Existing
+definitions/defaults and URL contracts are in `global/coverage/products/`; effective-Site
+assignments and policy values are in `sites/<site>/coverage/products/`. The adjacent
+`products.json` files hold presentation and product-level authoring. Existing
 Life amounts, eligibility and residency/aggregate files remain authoritative for
 their reviewed values. The compiler reconstructs the product graph without old
 catalog records and preserves approved behavior. The aggregate note reads the
@@ -56,7 +57,7 @@ effective Site, not universal template defaults or separate ASCE implementations
 | Term Life | Adults ages 17–75; minimum $10,000 for either adult with or without TPA-verified existing coverage (CHG-106); $10,000 increments; maximum $1 million, reduced to $500,000 at ages 70–72 and $350,000 at 73–75. | Main!H167:I167, O167:P167; reviewed minimum/caps. |
 | 10-Year Level Term | Adults ages 18–69; $100,000–shared Life maximum; $10,000 increments. Ages 65–69 use FUW. | Main!H165:I165; approved age/UW overrides supersede summary ages. |
 | 20-Year Level Term | Adults ages 18–59; $100,000–shared Life maximum; $10,000 increments. Ages 55–59 use FUW. | Main!H166:I166; approved age/UW overrides. |
-| Combined Life | One $2 million ceiling per person across the three Life products. Coverage Next checks the combined elections plus configured verified in-force Life. No duplicate aggregate error on Review. | Main!H165:K167; `parked/sites/asce/coverage-policies.json`; approved timing. |
+| Combined Life | One $2 million ceiling per person across the three Life products. Coverage Next checks the combined elections plus configured verified in-force Life. No duplicate aggregate error on Review. | Main!H165:K167; `sites/asce/coverage/policies.json`; approved timing. |
 | Child Life | $10,000 under one Life plan only. Ages 14 days–22, extended through 24 for a full-time student. Require member Life; spouse alone does not satisfy it. | Main!J165:J167, Q165:Q167; member dependency confirmed by user. Unmarried eligibility is a note, not a collected answer. |
 | AD&D | Adult ages 17–69. Member $50,000–$500,000; spouse $50,000–$250,000, in $50,000 increments. Child $10,000, ages 15 days–24. Member coverage is required for dependent AD&D; retain its existing spouse/member amount constraint. | Main!H168:J168, O168:T168. |
 | AD&D residency | Exclude FL, NC, VT and WA; apply the product's configured residency scope. | Main!N168. |
@@ -91,7 +92,7 @@ amount-dropdown ordering.
 | `category-order` | Existing `coverages.categoryOrder`, an ordered category-code list | LI, AD, DI, OO, SH. Existing `coverages.categories` order remains a compatibility fallback when no explicit categoryOrder is assigned. |
 | `product-order` | Existing `coverages.productOrder`, an ordered product-ID list within categories | The explicit registered-product sequence in global JSON; omitted overrides inherit that list. |
 
-The definitions and defaults are in `global/configurations/product-presentation.json`.
+The definitions and defaults are in `global/configurations/settings/product-presentation.json`.
 The runtime ordering resolver reads both default lists; effective-site values keep
 the existing paths. No ASCE-specific order is assigned. Defaults are not inferred
 from product labels, so renaming/localizing a product does not reorder it.
@@ -139,7 +140,7 @@ at the appropriate site/product/applicant scope:
 | `coverage-amount-default-value` | A numeric amount when mode is `specified` | No override assigned. The JSON zero placeholder is not a zero-coverage election. |
 | `coverage-amount-locked` | Whether a configured fixed amount disables its dropdown | Supported; a valid fixed target is enforced on Coverage Next. |
 
-The fresh definitions live in `global/configurations/coverage-amount-controls.json`;
+The fresh definitions live in `global/configurations/settings/coverage-amount-controls.json`;
 the shared Coverage mapping exposes them in every Library scope as **Global template**
 definitions, with their implementation status. Site values are separate assignments.
 They do not introduce a second set of product minimums, maxima or increments.
@@ -176,7 +177,7 @@ existing names and formats; do not invent Site-specific parameters.
 | `preselect` | `TRUE` initially checks Add coverage for all offered base products and participating applicants on Coverage. | Optional riders stay separate; effective Site/entry scope, eligibility and normal validation apply. Persist the applied flag to preserve edits/resume. |
 | `ctg`, `mrate`, `nc` | Removed; not supported in the new template. | Frequency controls are configured, and removed URL behavior is not reintroduced. |
 
-Authoritative global records are `requirements/global/products.json` catalog
+Authoritative global records are in `requirements/global/coverage/products/url-parameters.json`
 `urlParameters` / `urlParameterValues`. Library and the reference documentation
 project those definitions; the documentation is not a second editable contract. A parameter's
 “Migrated” table status describes the documented contract; it does not prove a
@@ -276,13 +277,16 @@ Next is hidden while the reveal action is displayed or no eligible products are 
 This is staged navigation. Membership attestation remains the sole field-answer
 inline stopping exception.
 
-`coverage-page-stages` is confirmed in `global/workflows/coverage.json` and assigned
-only to Coverage in `mappings/requirements/coverage.json`. The Quote path links
+`coverage-page-stages` is confirmed in `global/flows/workflows/coverage.json` and assigned
+only to Coverage in `global/rules/applicability/coverage.json`. The Quote path links
 the same product reveal and election rules and ends at Apply. Coverage Next links
 the application-only checks, save and confirmation. The component tree is authored in
-`parked/coverage.json`; React still renders the page.
+`global/pages/definitions/coverage.json`; React still renders the page.
 
 ## Coverage question inventory
+
+Eligibility collects member and selected spouse gender before Coverage. Products
+use those answers for rating when applicable.
 
 The table follows current question policies and the existing shared field definitions.
 Fields are required when they participate. Spouse questions also require a selected,
@@ -291,7 +295,6 @@ participating spouse. Product controls are reviewed after these preliminary ques
 | Question / field | Control | Person | Applicable selection / condition |
 |---|---|---|---|
 | Coverage categories (`coverage-categories`) | Checkbox group | Self | Category selector when more than one category is available. |
-| Gender (`gender`) | Radio | Self, spouse | Life or Disability. |
 | Tobacco use (`smoker`) | Yes/No radio | Self, spouse | Life. |
 | Last Used (`tobacco-last-used`) | Date | Self, spouse | Life and that person's tobacco-use answer is Yes. |
 | Product(s) Used (`tobacco-products`) | Multiple selection | Self, spouse | Life and that person's tobacco-use answer is Yes. |
@@ -316,11 +319,11 @@ participating spouse. Product controls are reviewed after these preliminary ques
 
 ## Sources and shared readers
 
-- `global/configurations/coverage-policy.json`: reusable typed setting definitions.
-- `global/rules/coverage-policy.json`: reusable behavior statements, assigned by `mappings/requirements/coverage.json`.
-- `parked/sites/asce/coverage.json`: ASCE-only product/applicant assignments, age bands and MCR/user-decision provenance. These approved dimensions are compiled into the shared consumer contract before eligibility resolution.
-- `global/content/coverage-notes.json` and `parked/sites/asce/pages/coverage.json`: shared wording and the site’s spouse-section note selection.
-- `mappings/page-fields/coverage.json`: shared field participation and replacement of the obsolete two-field question, scoped to Coverage. Profile and unconfigured sites retain their own definitions.
+- `global/configurations/settings/coverage-policy.json`: reusable typed setting definitions.
+- `global/rules/coverage-policy.json`: reusable behavior statements, assigned by `global/rules/applicability/coverage.json`.
+- `sites/asce/coverage/assignments.json`: ASCE-only product/applicant assignments, age bands and MCR/user-decision provenance. These approved dimensions are compiled into the shared consumer contract before eligibility resolution.
+- `global/content/wording/coverage-notes.json` and `sites/asce/pages/coverage.json`: shared wording and the site’s spouse-section note selection.
+- `global/fields/placements/pages/coverage.json`: shared field participation and replacement of the obsolete two-field question, scoped to Coverage. Profile and unconfigured sites retain their own definitions.
 - `src/domain/requirementCoveragePolicy.ts`: shared product, eligibility, amount and submission adapters. `requirementCoverageValidation.mjs` checks assignment types, product/applicant scopes and nonoverlapping age bands from both runtime and requirements validation.
 
 The Library shows the same effective settings and source files, including compiled
@@ -342,9 +345,9 @@ decisions remain in place. No email, TPA transmission or insurer integration is 
 ## Fresh-start structure and content (CHG-026)
 
 Coverage follows the same compiler as Membership and Eligibility. The complete
-question-group order is in `parked/coverage.json`; the single self-employment
+question-group order is in `global/pages/definitions/coverage.json`; the single self-employment
 question appears once in member Work & Income, after hours and income. The source
-question-participation map is `global/coverage-questions.json`. Generated product
+question-participation map is `global/coverage/questions.json`. Generated product
 controls use the compiled member, spouse and child control surfaces from that mapping.
 
 Headers, categories, reveal/Next errors, product presentation, card/cart/rate copy,
@@ -363,7 +366,7 @@ Estimates remain fictional; no rate-accuracy review is required for the prototyp
 ## Combined Life maximum and MCR residency (CHG-027)
 
 The per-person Life ceiling is authored once in
-`parked/sites/asce/coverage-policies.json`. The MCR confirms $2,000,000 across
+`sites/asce/coverage/policies.json`. The MCR confirms $2,000,000 across
 Traditional Term Life, 10-Year Level Term Life and 20-Year Level Term Life
 (Main!H165:K167 and New UX Multi-page Requirements!X21). Member and spouse totals
 are checked independently. Global product amount definitions reference this ceiling
@@ -385,7 +388,7 @@ is removed so exclusions have one authoritative policy. Form province codes such
 as ON are normalized to CA-ON instead of US-ON. The Library and both runtime
 surfaces resolve the compiled policy.
 
-The shared ZIP/state/date-of-birth component uses the normal 16px field gap.
+The shared date of birth, ZIP, state and gender group uses the normal 16px field gap.
 The Eligibility audit (CHG-044) reserves feedback space consistently in application
 and quote contexts; helper text, inferred-state feedback and errors use that space.
 
@@ -394,7 +397,7 @@ and quote contexts; helper text, inferred-state feedback and errors use that spa
 The confirmed `coverage-tpa-portfolio-access` rule is defined once in
 `global/rules/coverage-policy.json` and mapped to Eligibility and Coverage. The
 Library shows one shared rule with both pages. ASCE selects the TPA member-lookup
-configuration in `parked/sites/asce/eligibility.json`; the shared reader resolves
+configuration in `sites/asce/configurations/eligibility.json`; the shared reader resolves
 this to coverage verification. Both the Coverage action and open drawer require
 that mode plus true existing-member, active-coverage, verified and portfolio-enabled
 outcomes. Missing outcomes, unmatched/new members, no active coverage and failed
@@ -408,7 +411,7 @@ No live TPA call is made.
 
 1. Start a new ASCE application and attest to membership. Use **Taylor Morgan**,
    Member ID **00123456**, and any valid fictional email/phone with a Phone Type.
-2. On Eligibility, enter ZIP **10001**, state **NY**, and birth date **08/26/1990**.
+2. On Eligibility, enter birth date **08/26/1990**, ZIP **10001**, state **NY** and gender **Female**.
    Click Next.
 3. Complete the address prompt, for example **100 Example Avenue, New York**.
 4. Choose security questions. Select **Albany**, **Honda Civic**, and **Oak Street**,
@@ -429,7 +432,7 @@ The CHG-031 register records CIR, Disability periods and the prototype estimate 
 
 `coverage-tpa-inforce-amounts` is the shared rule. The boolean setting
 `coverage-deduct-inforce-amount` defaults off and is assigned to ASCE's adult
-Term Life, 10/20-Year Level Life, AD&D and LTD in `parked/sites/asce/coverage.json`.
+Term Life, 10/20-Year Level Life, AD&D and LTD in `sites/asce/coverage/assignments.json`.
 The Library exposes both the behavior and these product/person assignments.
 
 After successful verification, use the structured portfolio's numeric amounts and
@@ -464,8 +467,8 @@ site/migration suites are not required for each Coverage change.
 
 | Aspect | Fresh-start source and behavior |
 |---|---|
-| Composition | `parked/coverage.json` declares all ordered placements and dialog ownership; `mappings/page-sections/coverage.json` is the exact order. Explicit roles identify category/questions, portfolio, reveal, products and inline summary. Page regions and question groups consume this projection. No section-ID classification determines question participation. |
-| Fields and controls | Category requirements are global in `global/coverage-questions.json`; effective additions/removals apply to declared question groups. Tobacco follow-ups require Yes, spouse questions require participating spouse products, and unrendered questions cannot force a reveal step. Member/spouse/child generated controls use page-owned compiled surfaces with effective field overrides. Runtime product options narrow those definitions. The Library, installed prototype and detached Storybook examples read these same fields. |
+| Composition | `global/pages/definitions/coverage.json` declares all ordered placements and dialog ownership; `global/pages/sections/coverage.json` is the exact order. Explicit roles identify category/questions, portfolio, reveal, products and inline summary. Page regions and question groups consume this projection. No section-ID classification determines question participation. |
+| Fields and controls | Category requirements are global in `global/coverage/questions.json`; effective additions/removals apply to declared question groups. Tobacco follow-ups require Yes, spouse questions require participating spouse products, and unrendered questions cannot force a reveal step. Member/spouse/child generated controls use page-owned compiled surfaces with effective field overrides. Runtime product options narrow those definitions. The Library, installed prototype and detached Storybook examples read these same fields. |
 | Ownership | All category choices and default control labels/types remain global; ASCE selects LI/AD/DI and its effective labels/configurations. Definitions reconstruct without superseded page/field/policy records. No other real Site is enabled. |
 | Reveal validation | Validate registered applicable question fields on See my coverage options; preserve inline errors and the page alert. Successful reveal saves current answers to application context before loading products. A category with no applicable preliminary questions reveals automatically. |
 | Next validation | Validate participating registered fields, require products/applicants/amounts, then run the shared product policy acceptance, configured submit alerts, combined Life maximum and relationships. Add coverage remains usable for correction. Dependent-only confirmation occurs after the shared validation/save step; Cancel remains on Coverage and Continue advances. Thresholds and exceptions stay in their existing policy sources. |

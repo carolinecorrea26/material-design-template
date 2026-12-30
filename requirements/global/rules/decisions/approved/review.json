@@ -1,0 +1,67 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.current-workbook",
+      "sourceReference": "User clarification October 20, 2026; docs/project-review/rules-coverage-plan.md",
+      "subjectTable": "configurationDefinitions",
+      "subjectKey": "ownership.shared-field-definitions",
+      "predicate": "current-mcr-review-authority",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 20, 2026",
+        "approvalStatus": "approved",
+        "selected": {
+          "name": "Master Client Requirements_09_28_2026_v78 (1).xlsx",
+          "snapshotPath": "docs/mcr/mcr-v78.json",
+          "snapshotSha256": "a93cb29e6ed20aa05b67e3bf22bb4554baf3a58ebf5d1df7b539a5466a49471a",
+          "sha256": "70071168a401dc3b7182f3769f6631cdae5178878495315f58ee920e2b9651ce",
+          "authority": "Latest MCR supplied and confirmed by the user October 20, 2026. Review current Library Sites only; user decisions and reviewed new-template interpretations take precedence over legacy workarounds.",
+          "currency": "Confirmed current by the user, October 20, 2026."
+        },
+        "sourceReferences": [
+          "Master Client Requirements_09_28_2026_v78 (1).xlsx"
+        ],
+        "scope": [
+          "abe",
+          "ama",
+          "asce",
+          "avma",
+          "csea",
+          "nso",
+          "isitrust",
+          "waepa",
+          "waepa-gi"
+        ]
+      }
+    },
+    {
+      "key": "business-decision.rules-review.custom-consent-deferral",
+      "sourceReference": "User clarification October 20, 2026; docs/project-review/rules-coverage-plan.md",
+      "subjectTable": "configurationDefinitions",
+      "subjectKey": "ownership.shared-field-definitions",
+      "predicate": "custom-consent-deferral",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 20, 2026",
+        "approvalStatus": "approved",
+        "selected": {
+          "disposition": "deferred-by-user",
+          "completionBlocking": false,
+          "missing": [
+            "Custom Consent source text",
+            "Applicable Site assignments"
+          ],
+          "revisitTrigger": "User supplies the missing information",
+          "preserveExistingReviewBehavior": true
+        },
+        "sourceReferences": [
+          "Legal Disclosures!A6",
+          "Legal Disclosures!B6",
+          "Legal Disclosures!D6",
+          "User approval October 20, 2026: defer as a flagged requirement; does not block task completion"
+        ],
+        "scope": []
+      }
+    }
+  ]
+}

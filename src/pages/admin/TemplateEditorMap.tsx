@@ -15,8 +15,8 @@ import { globalTemplateAmountTarget, templateProperties, usesTemplateAmount, typ
 import type { Page } from '../../domain/pages';
 import type { LibraryCatalog } from '../../services/libraryCatalogService';
 import type { TemplateEditorData } from '../../services/templateEditor';
-import { fieldDisplayName } from './library/fieldCatalogRows';
-import { humanize, readableValue } from './library/libraryRecordColumns';
+import { fieldDisplayName } from './library/fields/fieldCatalogRows';
+import { humanize, readableValue } from './library/shared/libraryRecordColumns';
 
 const areas = [
   { id: 'journey', name: 'Application journey', description: 'Follow what applicants see and do from the first visit through confirmation.', icon: AltRouteRoundedIcon },

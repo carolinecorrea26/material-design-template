@@ -1,0 +1,409 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "coverages.overrides.li-add.underwritingType",
+      "key": "coverages.overrides.li-add.underwritingType",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-add",
+          "underwritingType"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-add",
+          "property": "underwritingType"
+        }
+      },
+      "position": 0,
+      "displayId": 199612170487414,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-add.underwritingType"
+    },
+    {
+      "id": "coverages.overrides.li-add.applicants",
+      "key": "coverages.overrides.li-add.applicants",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-add",
+          "applicants"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-add",
+          "property": "applicants"
+        }
+      },
+      "position": 0,
+      "displayId": 253015461013739,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-add.applicants"
+    },
+    {
+      "id": "template.li-add.reviewed-dependent-policy",
+      "key": "template.li-add.reviewed-dependent-policy",
+      "displayId": 232031107840282,
+      "providedBy": null,
+      "sourceReference": "Main!I168; Main!J168",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "fullPolicyAcceptance": "pending",
+          "description": " Shared dependent-policy rules support memberCapRequiresVerifiedCoverage. When enabled for a spouse cap, only verified matching member coverage activates the cap, and verified existing spouse coverage reduces the remaining requested amount."
+        },
+        "target": {
+          "kind": "product-dependent-policy",
+          "productKey": "li-add"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.li-add.provisional-rate-outcome",
+      "key": "template.li-add.provisional-rate-outcome",
+      "displayId": 71035703970272,
+      "providedBy": null,
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "li-add"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.li-add.selection-policy",
+      "key": "template.li-add.selection-policy",
+      "displayId": 134738396212857,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "li-add"
+        }
+      }
+    },
+    {
+      "id": "template.li-add.journey-policy",
+      "key": "template.li-add.journey-policy",
+      "displayId": 231134430292507,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "li-add"
+        }
+      }
+    },
+    {
+      "id": "template.li-add.journey-residency",
+      "key": "template.li-add.journey-residency",
+      "displayId": 35662516170187,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "li-add"
+        }
+      }
+    },
+    {
+      "id": "template.li-add.rate-modifier-policy",
+      "key": "template.li-add.rate-modifier-policy",
+      "displayId": 8447130826415,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "li-add"
+        }
+      }
+    },
+    {
+      "id": "template.li-add.rate-input-policy",
+      "key": "template.li-add.rate-input-policy",
+      "displayId": 101890377245862,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "li-add"
+        }
+      }
+    },
+    {
+      "id": "template.li-add.rider-set",
+      "key": "template.li-add.rider-set",
+      "displayId": 82425647884408,
+      "providedBy": null,
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "li-add"
+        }
+      }
+    },
+    {
+      "id": "coverages.overrides.li-add.brochureUrl",
+      "key": "coverages.overrides.li-add.brochureUrl",
+      "definition": {
+        "path": [
+          "coverages",
+          "overrides",
+          "li-add",
+          "brochureUrl"
+        ],
+        "metadata": null,
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-add",
+          "property": "brochureUrl"
+        }
+      },
+      "position": 0,
+      "displayId": 83807377401365,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.overrides.li-add.brochureUrl"
+    },
+    {
+      "id": "products.presentation.li-add.name",
+      "key": "products.presentation.li-add.name",
+      "position": 114,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-add",
+          "name"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-add",
+          "property": "name"
+        },
+        "metadata": {
+          "label": "Product name",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-add.description",
+      "key": "products.presentation.li-add.description",
+      "position": 115,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-add",
+          "description"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-add",
+          "property": "description"
+        },
+        "metadata": {
+          "label": "Product description",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-add.descriptionNotice",
+      "key": "products.presentation.li-add.descriptionNotice",
+      "position": 116,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-add",
+          "descriptionNotice"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-add",
+          "property": "descriptionNotice"
+        },
+        "metadata": {
+          "label": "Product description notice (bold separate line)",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "products.presentation.li-add.applicantNotes",
+      "key": "products.presentation.li-add.applicantNotes",
+      "position": 117,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "li-add",
+          "applicantNotes"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-add",
+          "property": "applicantNotes"
+        },
+        "metadata": {
+          "label": "Applicant-specific product notes",
+          "description": "Shared product presentation definition. Effective Sites may supply wording; description notices render in bold on a separate line and applicant notes follow their applicant."
+        }
+      }
+    },
+    {
+      "id": "template.li-add.description",
+      "key": "template.li-add.description",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User clarification October 5, 2026"
+        },
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-add",
+          "property": "definition"
+        }
+      }
+    },
+    {
+      "id": "template.li-add.options",
+      "key": "template.li-add.options",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User clarification October 5, 2026"
+        },
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "li-add",
+          "property": "options"
+        }
+      }
+    },
+    {
+      "id": "template.li-add.reference-table",
+      "key": "template.li-add.reference-table",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User clarification October 5, 2026"
+        },
+        "target": {
+          "kind": "product-reference-rate-table",
+          "productKey": "li-add"
+        }
+      }
+    },
+    {
+      "id": "template.li-add.provisional-billing-fee",
+      "key": "template.li-add.provisional-billing-fee",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rating-adjustments",
+          "productKey": "li-add"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.shared.li-add.association-eligibility",
+      "key": "template.shared.li-add.association-eligibility",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "product-association-eligibility",
+          "productKey": "li-add"
+        }
+      }
+    },
+    {
+      "id": "template.shared.li-add.association-amounts",
+      "key": "template.shared.li-add.association-amounts",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "product-association-amounts",
+          "productKey": "li-add"
+        }
+      }
+    }
+  ]
+}

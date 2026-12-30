@@ -1,5 +1,5 @@
 import navigation from '../../requirements/global/navigation.json' with { type: 'json' };
-import applicationContent from '../../requirements/global/content/application.json' with { type: 'json' };
+import applicationContent from '../../requirements/global/content/wording/application.json' with { type: 'json' };
 
 /** Group existing topology using the application's canonical progress placements.
  * Explicit node references cover entry, receipt and non-page actions only. */

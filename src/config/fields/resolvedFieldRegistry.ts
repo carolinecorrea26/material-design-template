@@ -8,7 +8,7 @@ import {
   siteEntities,
 } from "../../data/registry";
 import type { Site, SiteId } from "../../data/model";
-import { fieldCatalog } from ".";
+import { fieldCatalog } from "./compatibility";
 import { pageFieldOrder } from "./pageFieldOrder";
 import type { FieldDefinition, FieldId } from "./types";
 import type { PageId } from "../../types";

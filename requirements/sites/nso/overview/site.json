@@ -1,0 +1,15 @@
+{
+  "id": "nso",
+  "hostingAssociationId": "nso",
+  "key": "nso",
+  "name": "NSO Site",
+  "displayName": "NSO Site",
+  "status": "active",
+  "environment": "demo",
+  "templateType": "multi",
+  "legacyClientId": "nso",
+  "deletedAt": null,
+  "sourceReference": "prototype:sites/nso",
+  "createdAt": "2026-09-01T12:00:00.000Z",
+  "updatedAt": "2026-09-01T12:00:00.000Z"
+}

@@ -1,0 +1,375 @@
+{
+  "rules": [
+    {
+      "id": "rule-membership-ama-spouse-displays-physician-information",
+      "key": "rule-membership-ama-spouse-displays-physician-information",
+      "definition": {
+        "area": "Membership",
+        "rule": "AMA spouse displays physician information",
+        "behavior": "When AMA membership is Spouse of Physician, display the physician information section.",
+        "ref": "src/config/conditions/conditions.ts; src/config/fields/fieldOverrides.ts; src/config/pageSections/pageSections.ts",
+        "type": "conditional",
+        "id": "rule-membership-ama-spouse-displays-physician-information",
+        "organization": {
+          "path": [
+            "application",
+            "membership",
+            "qualifications-and-follow-ups"
+          ],
+          "familyKey": "rules.membership.qualifications-and-follow-ups",
+          "effect": "eligibility",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Applicant eligibility"
+        ],
+        "sequence": 2089,
+        "dependsOn": [],
+        "documentedIn": "fields"
+      },
+      "position": 89,
+      "displayId": 108838705819041,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-membership-ama-spouse-displays-physician-information"
+    },
+    {
+      "id": "rule-membership-waepa-new-member-displays-member-information",
+      "key": "rule-membership-waepa-new-member-displays-member-information",
+      "definition": {
+        "area": "Membership",
+        "rule": "WAEPA new member displays member information",
+        "behavior": "When WAEPA membership is New Member, display the required declaration and qualification dropdown. Approved choices: I am a civilian federal employee of the U.S. government actively at work; I am a former federal employee; I am a spouse of a WAEPA member and want to apply as an Associate member; I am an Adult Child/Step-Child of a WAEPA member and want to apply as an Associate member; I am a parent/parent-in-law of a WAEPA member and want to apply as an Associate Member; I am a sibling of a WAEPA member and want to apply as an Associate Member. Former federal employee has no employer/date follow-ups. Adult Child/Step-Child Associate Member entry is allowed; the old MCR entry block is superseded by the October 20 decision. Product-specific eligibility remains separate.",
+        "ref": "fields/waepa-attestation; conditions/condition-membership-waepa-new; src/domain/membershipQualifications.ts; src/pages/Membership.tsx; src/config/fields/fieldOverrides.ts",
+        "type": "conditional",
+        "id": "rule-membership-waepa-new-member-displays-member-information",
+        "organization": {
+          "path": [
+            "application",
+            "membership",
+            "qualifications-and-follow-ups"
+          ],
+          "familyKey": "rules.membership.qualifications-and-follow-ups",
+          "effect": "eligibility",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Applicant eligibility"
+        ],
+        "sequence": 2090,
+        "dependsOn": [],
+        "documentedIn": "fields"
+      },
+      "position": 90,
+      "displayId": 31711449697612,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-membership-waepa-new-member-displays-member-information"
+    },
+    {
+      "id": "rule-membership-waepa-active-duty-prevents-application",
+      "key": "rule-membership-waepa-active-duty-prevents-application",
+      "definition": {
+        "area": "Membership",
+        "rule": "WAEPA active-duty eligibility",
+        "behavior": "Standard WAEPA assigns the active-duty answer to the shared Membership disqualification check. WAEPA GI collects the same fact and applies it through its product eligibility policy.",
+        "ref": "Attestation Online and PDF!C122/C125; Main!O386; requirements/sites/waepa/configurations/settings.json; requirements/sites/waepa-gi/coverage/products/underwriting.json; membership-submit-disqualification; applicant-product-eligibility",
+        "type": "conditional",
+        "id": "rule-membership-waepa-active-duty-prevents-application",
+        "organization": {
+          "path": [
+            "application",
+            "membership",
+            "participation-gates"
+          ],
+          "familyKey": "rules.membership.participation-gates",
+          "effect": "eligibility",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Applicant eligibility"
+        ],
+        "sequence": 2091,
+        "dependsOn": [],
+        "documentedIn": "fields"
+      },
+      "position": 91,
+      "displayId": 97456006311241,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-membership-waepa-active-duty-prevents-application"
+    },
+    {
+      "id": "rule-membership-waepa-active-federal-employee-fields",
+      "key": "rule-membership-waepa-active-federal-employee-fields",
+      "definition": {
+        "area": "Membership",
+        "rule": "WAEPA active federal employee fields",
+        "behavior": "When the WAEPA qualification is active federal employee, display employer and start-date fields.",
+        "ref": "src/config/conditions/conditions.ts; src/config/fields/fieldOverrides.ts; src/config/pageSections/pageSections.ts",
+        "type": "conditional",
+        "id": "rule-membership-waepa-active-federal-employee-fields",
+        "organization": {
+          "path": [
+            "application",
+            "membership",
+            "qualifications-and-follow-ups"
+          ],
+          "familyKey": "rules.membership.qualifications-and-follow-ups",
+          "effect": "eligibility",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Applicant eligibility"
+        ],
+        "sequence": 2092,
+        "dependsOn": [],
+        "documentedIn": "fields"
+      },
+      "position": 92,
+      "displayId": 274500667866656,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-membership-waepa-active-federal-employee-fields"
+    },
+    {
+      "id": "rule-membership-waepa-federal-annuitant-fields",
+      "key": "rule-membership-waepa-federal-annuitant-fields",
+      "definition": {
+        "area": "Membership",
+        "rule": "WAEPA federal annuitant fields",
+        "behavior": "Retained historical qualification condition: captured revisions with federal-annuitant may display retired-employer and retirement-date fields. The October 20 approved six-choice dropdown omits this separate option; current applicants choose Former Federal Employee, with no such follow-ups.",
+        "ref": "src/config/conditions/conditions.ts; src/config/fields/fieldOverrides.ts; src/config/pageSections/pageSections.ts",
+        "type": "conditional",
+        "id": "rule-membership-waepa-federal-annuitant-fields",
+        "organization": {
+          "path": [
+            "application",
+            "membership",
+            "qualifications-and-follow-ups"
+          ],
+          "familyKey": "rules.membership.qualifications-and-follow-ups",
+          "effect": "eligibility",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Applicant eligibility"
+        ],
+        "sequence": 2093,
+        "dependsOn": [],
+        "documentedIn": "fields"
+      },
+      "position": 93,
+      "displayId": 136310630737811,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-membership-waepa-federal-annuitant-fields"
+    },
+    {
+      "id": "rule-membership-waepa-associate-member-information",
+      "key": "rule-membership-waepa-associate-member-information",
+      "definition": {
+        "area": "Membership",
+        "rule": "WAEPA associate member information",
+        "behavior": "For spouse, Adult Child/Step-Child, parent/parent-in-law and sibling Associate Member qualifications, display the reusable associated-member information fields. First and last name are required; membership number is optional. The global qualification definition and condition are explicitly placed on Standard WAEPA; GI retains its accepted separate entry. This does not confer blanket product eligibility.",
+        "ref": "conditions/condition-waepa-associated-member; fields/waepa-member-first-name; fields/waepa-member-last-name; fields/waepa-member-id; src/domain/membershipQualifications.ts; src/pages/Membership.tsx; src/config/conditions/conditions.ts; src/config/fields/fieldOverrides.ts",
+        "type": "conditional",
+        "id": "rule-membership-waepa-associate-member-information",
+        "organization": {
+          "path": [
+            "application",
+            "membership",
+            "qualifications-and-follow-ups"
+          ],
+          "familyKey": "rules.membership.qualifications-and-follow-ups",
+          "effect": "eligibility",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Applicant eligibility"
+        ],
+        "sequence": 2094,
+        "dependsOn": [],
+        "documentedIn": "fields"
+      },
+      "position": 94,
+      "displayId": 108688180290273,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-membership-waepa-associate-member-information"
+    },
+    {
+      "id": "rule-membership-ama-category-eligibility",
+      "key": "rule-membership-ama-category-eligibility",
+      "displayId": 12437578184374,
+      "providedBy": null,
+      "sourceReference": "Attestation Online and PDF!C3; User decision October 20, 2026",
+      "position": 2999,
+      "definition": {
+        "id": "rule-membership-ama-category-eligibility",
+        "area": "Membership",
+        "documentationStatus": "current",
+        "documentedIn": "rules",
+        "categories": [
+          "Applicant eligibility"
+        ],
+        "sequence": 2999,
+        "rule": "AMA applicant type determines category eligibility",
+        "behavior": "The Site category eligibility policy owns the available categories for each AMA membership/applicant type. Category controls, product eligibility and saved-election reconciliation use that policy. An unanswered pre-membership quote defers this gate; the application and captured eligibility API require an answer. Changing applicant type removes incompatible coverage elections.",
+        "ref": "src/domain/categoryEligibilityPolicy.ts; src/domain/effectiveSite.ts; src/domain/coverageRuntime.ts; src/app/useCoverageState.ts; src/components/coverage/QuoteCalculator.tsx",
+        "organization": {
+          "path": [
+            "application",
+            "membership",
+            "qualifications-and-follow-ups"
+          ],
+          "familyKey": "rules.membership.qualifications-and-follow-ups",
+          "effect": "eligibility",
+          "ordering": "review-only"
+        }
+      }
+    }
+  ],
+  "ruleConditions": [
+    {
+      "id": "rule-membership-ama-spouse-displays-physician-information.condition-membership-ama-spouse",
+      "key": "rule-membership-ama-spouse-displays-physician-information.condition-membership-ama-spouse",
+      "ruleKey": "rule-membership-ama-spouse-displays-physician-information",
+      "conditionKey": "condition-membership-ama-spouse",
+      "position": 0,
+      "displayId": 221760788877546,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleConditions/rule-membership-ama-spouse-displays-physician-information.condition-membership-ama-spouse"
+    },
+    {
+      "id": "rule-membership-waepa-new-member-displays-member-information.condition-membership-waepa-new",
+      "key": "rule-membership-waepa-new-member-displays-member-information.condition-membership-waepa-new",
+      "ruleKey": "rule-membership-waepa-new-member-displays-member-information",
+      "conditionKey": "condition-membership-waepa-new",
+      "position": 0,
+      "displayId": 42560724809589,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleConditions/rule-membership-waepa-new-member-displays-member-information.condition-membership-waepa-new"
+    },
+    {
+      "id": "rule-membership-waepa-active-duty-prevents-application.condition-active-military",
+      "key": "rule-membership-waepa-active-duty-prevents-application.condition-active-military",
+      "ruleKey": "rule-membership-waepa-active-duty-prevents-application",
+      "conditionKey": "condition-active-military",
+      "position": 0,
+      "displayId": 130676611938126,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleConditions/rule-membership-waepa-active-duty-prevents-application.condition-active-military"
+    },
+    {
+      "id": "rule-membership-waepa-active-federal-employee-fields.condition-waepa-federal-active",
+      "key": "rule-membership-waepa-active-federal-employee-fields.condition-waepa-federal-active",
+      "ruleKey": "rule-membership-waepa-active-federal-employee-fields",
+      "conditionKey": "condition-waepa-federal-active",
+      "position": 0,
+      "displayId": 61148602761266,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleConditions/rule-membership-waepa-active-federal-employee-fields.condition-waepa-federal-active"
+    },
+    {
+      "id": "rule-membership-waepa-federal-annuitant-fields.condition-waepa-federal-annuitant",
+      "key": "rule-membership-waepa-federal-annuitant-fields.condition-waepa-federal-annuitant",
+      "ruleKey": "rule-membership-waepa-federal-annuitant-fields",
+      "conditionKey": "condition-waepa-federal-annuitant",
+      "position": 0,
+      "displayId": 102759216273535,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleConditions/rule-membership-waepa-federal-annuitant-fields.condition-waepa-federal-annuitant"
+    },
+    {
+      "id": "rule-membership-waepa-associate-member-information.condition-waepa-associated-member",
+      "key": "rule-membership-waepa-associate-member-information.condition-waepa-associated-member",
+      "ruleKey": "rule-membership-waepa-associate-member-information",
+      "conditionKey": "condition-waepa-associated-member",
+      "position": 0,
+      "displayId": 124547841809662,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleConditions/rule-membership-waepa-associate-member-information.condition-waepa-associated-member"
+    }
+  ],
+  "ruleActions": [
+    {
+      "id": "rule-membership-ama-spouse-displays-physician-information.behavior",
+      "key": "rule-membership-ama-spouse-displays-physician-information.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-membership-ama-spouse-displays-physician-information",
+      "displayId": 186909780746769,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-membership-ama-spouse-displays-physician-information.behavior"
+    },
+    {
+      "id": "rule-membership-waepa-new-member-displays-member-information.behavior",
+      "key": "rule-membership-waepa-new-member-displays-member-information.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-membership-waepa-new-member-displays-member-information",
+      "displayId": 255790490195666,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-membership-waepa-new-member-displays-member-information.behavior"
+    },
+    {
+      "id": "rule-membership-waepa-active-duty-prevents-application.behavior",
+      "key": "rule-membership-waepa-active-duty-prevents-application.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-membership-waepa-active-duty-prevents-application",
+      "displayId": 87637668368005,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-membership-waepa-active-duty-prevents-application.behavior"
+    },
+    {
+      "id": "rule-membership-waepa-active-federal-employee-fields.behavior",
+      "key": "rule-membership-waepa-active-federal-employee-fields.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-membership-waepa-active-federal-employee-fields",
+      "displayId": 173682135712066,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-membership-waepa-active-federal-employee-fields.behavior"
+    },
+    {
+      "id": "rule-membership-waepa-federal-annuitant-fields.behavior",
+      "key": "rule-membership-waepa-federal-annuitant-fields.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-membership-waepa-federal-annuitant-fields",
+      "displayId": 172891118161167,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-membership-waepa-federal-annuitant-fields.behavior"
+    },
+    {
+      "id": "rule-membership-waepa-associate-member-information.behavior",
+      "key": "rule-membership-waepa-associate-member-information.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-membership-waepa-associate-member-information",
+      "displayId": 15650783576241,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-membership-waepa-associate-member-information.behavior"
+    }
+  ]
+}

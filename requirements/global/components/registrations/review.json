@@ -1,0 +1,35 @@
+{
+  "components": [
+    {
+      "position": 38,
+      "name": "ReviewSections",
+      "description": "Application summary, legal disclosures and the required consents.",
+      "displayName": "Review sections",
+      "registration": {
+        "source": "src/components/review/ReviewSections.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Review / Sections",
+        "storyId": "pages-review-sections--default"
+      },
+      "contains": [
+        "AppModal",
+        "ApplicantSectionDivider",
+        "FieldGrid",
+        "FieldRenderer",
+        "LegalDocList",
+        "LegalReviewSection",
+        "Link",
+        "PrintAction",
+        "ReviewStatement"
+      ],
+      "parts": [
+        {
+          "name": "Document preview",
+          "kind": "slot",
+          "sourceSymbol": "documentPreview",
+          "description": "Caller supplies the application readout; its adapter resolves saved fields and edit targets."
+        }
+      ]
+    }
+  ]
+}

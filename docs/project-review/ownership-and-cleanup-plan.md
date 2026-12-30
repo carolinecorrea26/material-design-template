@@ -1,6 +1,6 @@
 # Runtime ownership and cleanup plan
 
-> **December 18, 2026:** the `semanticRequirements` evidence table is no longer kept. Approved and provisional decisions and rule-coverage reviews are now authored in `requirements/global/decisions.json` and `requirements/parked/sites/<site>/decisions.json`. The MCR workbook facts and the migration evidence that this plan describes as retained in `semanticRequirements` were removed; they remain in git history.
+> **December 18, 2026:** the `semanticRequirements` evidence table is no longer kept. Approved and provisional decisions and rule-coverage reviews are now authored in `requirements/global/rules/decisions/` and `requirements/sites/<site>/rules/decisions/`. The MCR workbook facts and the migration evidence that this plan describes as retained in `semanticRequirements` were removed; they remain in git history.
 
 October 13 baseline, updated October 19, 2026. The first cleanup priority is to make the stored revision boundary consistent across the Library and applicant runtime. Product projection retains explicit compatibility assertions. Applicant TPA and Association lookups now use the installed revision; the main Library selector and mock Admin identity readers use the stored catalog. Legacy authoring/reference inventories still need separate reader cleanup. Decompose those boundaries before splitting UI files or moving folders.
 

@@ -1,0 +1,189 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "products.presentation.sh-critical-illness.name",
+      "key": "products.presentation.sh-critical-illness.name",
+      "position": 313,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "sh-critical-illness",
+          "name"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "sh-critical-illness",
+          "property": "name"
+        }
+      }
+    },
+    {
+      "id": "template.sh-critical-illness.reviewed-dependent-policy",
+      "key": "template.sh-critical-illness.reviewed-dependent-policy",
+      "sourceReference": "Main!I47; Main!J47",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "fullPolicyAcceptance": "pending"
+        },
+        "target": {
+          "kind": "product-dependent-policy",
+          "productKey": "sh-critical-illness"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.sh-critical-illness.provisional-rate-outcome",
+      "key": "template.sh-critical-illness.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "sh-critical-illness"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.sh-critical-illness.selection-policy",
+      "key": "template.sh-critical-illness.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "sh-critical-illness"
+        }
+      }
+    },
+    {
+      "id": "template.sh-critical-illness.journey-policy",
+      "key": "template.sh-critical-illness.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "sh-critical-illness"
+        }
+      }
+    },
+    {
+      "id": "template.sh-critical-illness.journey-residency",
+      "key": "template.sh-critical-illness.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "sh-critical-illness"
+        }
+      }
+    },
+    {
+      "id": "template.sh-critical-illness.rate-modifier-policy",
+      "key": "template.sh-critical-illness.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "sh-critical-illness"
+        }
+      }
+    },
+    {
+      "id": "template.sh-critical-illness.rate-input-policy",
+      "key": "template.sh-critical-illness.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "sh-critical-illness"
+        }
+      }
+    },
+    {
+      "id": "template.ownership.abe.sh-critical-illness.rider-set",
+      "key": "template.ownership.abe.sh-critical-illness.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "sh-critical-illness"
+        }
+      }
+    },
+    {
+      "id": "template.shared.sh-critical-illness.association-eligibility",
+      "key": "template.shared.sh-critical-illness.association-eligibility",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "product-association-eligibility",
+          "productKey": "sh-critical-illness"
+        }
+      }
+    },
+    {
+      "id": "template.shared.sh-critical-illness.association-amounts",
+      "key": "template.shared.sh-critical-illness.association-amounts",
+      "sourceReference": "User approval October 20, 2026: add ATPE to ISITRUST with all seven ATPE products; Group Term uses current Main!N179",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "product-association-amounts",
+          "productKey": "sh-critical-illness"
+        }
+      }
+    }
+  ]
+}

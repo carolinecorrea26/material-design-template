@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Stack, Typography } from "@mui/material";
 import LibraryTag from "../../components/docs/LibraryTag";
 import { siteMigrationStages } from "../../domain/sites";
-import presentation from "../../../requirements/global/presentation-tokens.json";
+import presentation from "../../../requirements/global/configurations/presentation-tokens.json";
 
 const meta = {
   id: "admin-tags",

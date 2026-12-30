@@ -6,11 +6,11 @@ details** at `/beneficiary`.
 
 | Source | Responsibility |
 | --- | --- |
-| [Beneficiary page definition](../../requirements/parked/beneficiary.json) | Shared sections, dialogs and field placement |
+| [Beneficiary page definition](../../requirements/global/pages/definitions/beneficiary.json) | Shared sections, dialogs and field placement |
 | [Beneficiary rules](../../requirements/global/rules/beneficiary.json) | Shared participation, validation and copy behavior |
-| [Beneficiary content](../../requirements/global/content/beneficiary.json) | Shared labels, messages and product-note wording |
-| [Shared help content](../../requirements/global/content/help.json) | Beneficiary topics for contextual help |
-| [ASCE Beneficiary assignment](../../requirements/parked/sites/asce/pages/beneficiary.json) | Optional participation and product-note selections |
+| [Beneficiary content](../../requirements/global/content/wording/beneficiary.json) | Shared labels, messages and product-note wording |
+| [Shared help content](../../requirements/global/content/wording/help.json) | Beneficiary topics for contextual help |
+| [ASCE Beneficiary assignment](../../requirements/sites/asce/pages/beneficiary.json) | Optional participation and product-note selections |
 
 The optional page asks applicants whether to add beneficiaries. When collection
 is active, each applicable product and applicant needs at least one Primary

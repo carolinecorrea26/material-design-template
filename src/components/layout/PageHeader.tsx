@@ -1,7 +1,7 @@
 import { Box, Stack, type SxProps, type Theme } from "@mui/material";
 import type { ReactNode } from "react";
 import PageTitle from "./PageTitle";
-import presentation from "../../../requirements/global/presentation-tokens.json";
+import presentation from "../../../requirements/global/configurations/presentation-tokens.json";
 
 type PageHeaderProps = {
   title: ReactNode;

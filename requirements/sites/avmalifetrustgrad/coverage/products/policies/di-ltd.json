@@ -1,0 +1,365 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.template.di-ltd.journey-policy",
+      "key": "{{site}}.template.di-ltd.journey-policy",
+      "sourceReference": "Main!E209:G209; Main!U209:Z209; Main!AF209:AH209",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.di-ltd.journey-policy",
+      "value": {
+        "version": 1,
+        "applicants": [
+          "member",
+          "spouse"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "GI",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "none",
+          "methods": [],
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "healthPageByUnderwriting": {
+          "GI": null,
+          "NA": null,
+          "FUW": "health-tele"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.di-ltd.member.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "spouse",
+            "modes": [
+              "new"
+            ],
+            "healthPage": null,
+            "financialFields": [],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.di-ltd.spouse.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-00",
+                "rating": "G-14884-0",
+                "issue": "G-14884-0",
+                "xml": "G-14884-0",
+                "pdf": "G-14884-0",
+                "portalDummy": "G-14884-00"
+              },
+              "planCode": {
+                "display": "601-a",
+                "rating": "601-a",
+                "issue": "601-a",
+                "xml": "601-a",
+                "pdf": "601-a",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {
+              "rider.avmalifetrustgrad.r32a": "R32a"
+            }
+          },
+          {
+            "when": {
+              "applicantKey": "spouse",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-14884-00",
+                "rating": "G-14884-0",
+                "issue": "G-14884-0",
+                "xml": "G-14884-0",
+                "pdf": "G-14884-0",
+                "portalDummy": "G-14884-00"
+              },
+              "planCode": {
+                "display": "601-a",
+                "rating": "601-a",
+                "issue": "601-a",
+                "xml": "601-a",
+                "pdf": "601-a",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Confirm graduate application attestation wording."
+        ]
+      },
+      "position": 11
+    },
+    {
+      "id": "{{site}}.template.di-ltd.selection-policy",
+      "key": "{{site}}.template.di-ltd.selection-policy",
+      "sourceReference": "MCR v78 Main!H209, Riders!C38, and Disability!F30; AVMA Graduate Program linked Disability Income brochure, p. 4 (G-14884-0)",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.di-ltd.selection-policy",
+      "value": {
+        "version": 2,
+        "modes": [
+          "new"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": false,
+        "riderOnlyApplicants": [],
+        "riders": [
+          {
+            "key": "rider.avmalifetrustgrad.r32a",
+            "applicants": [
+              "member"
+            ],
+            "included": false,
+            "minimumBase": 0,
+            "minimumAge": 17,
+            "maximumAge": 49,
+            "requires": [],
+            "incompatible": [],
+            "excludedJurisdictions": [],
+            "amount": {
+              "kind": "rule",
+              "key": "{{site}}.di-ltd.r32a.amount",
+              "default": 100
+            },
+            "amountCap": {
+              "baseFraction": 1,
+              "combinedMaximum": 12500
+            },
+            "requireExactElection": true,
+            "underwritingLimits": {
+              "guaranteedMaximum": 2000,
+              "guaranteedCombinedMaximum": 5500,
+              "underwrittenMinimum": 500,
+              "minimumWorkHours": 20
+            }
+          }
+        ],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": false,
+        "revisit": [],
+        "amountSource": "rider-amount-rules"
+      },
+      "position": 12
+    },
+    {
+      "id": "{{site}}.template.coveragePolicy.residency.di-ltd",
+      "key": "{{site}}.template.coveragePolicy.residency.di-ltd",
+      "sourceReference": "Main!M205",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.coveragePolicy.residency.di-ltd",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY",
+          "US-PR"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 31
+    },
+    {
+      "id": "ownership.{{site}}.di-ltd.rider-set",
+      "key": "ownership.{{site}}.di-ltd.rider-set",
+      "sourceReference": "MCR v78 Main!H209:L209 and Riders!A38:H38. User confirmed Main!H209 for guaranteed acceptance.",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.di-ltd.rider-set",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    },
+    {
+      "id": "{{site}}.di-ltd.reviewed-benefit-policy",
+      "key": "{{site}}.di-ltd.reviewed-benefit-policy",
+      "sourceReference": "MCR v78 Main!H209 and Disability!D30 (D23a)",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.di-ltd.reviewed-benefit-policy",
+      "value": {
+        "version": 2,
+        "amountSource": "product-amount-rules",
+        "applicants": [
+          {
+            "applicantKey": "member",
+            "amountRuleKey": "{{site}}.di-ltd.member.benefit",
+            "ageBands": [
+              {
+                "minimumAge": 17,
+                "maximumAge": 49,
+                "maximum": 12500
+              },
+              {
+                "minimumAge": 50,
+                "maximumAge": 54,
+                "maximum": 9000
+              },
+              {
+                "minimumAge": 55,
+                "maximumAge": 59,
+                "maximum": 6000
+              },
+              {
+                "minimumAge": 60,
+                "maximumAge": 69,
+                "maximum": 3500
+              }
+            ],
+            "income": {
+              "fraction": 0.6,
+              "subtractExisting": false,
+              "availableWithoutIncome": 3500,
+              "minimumWorkHoursForHigherBenefit": 20
+            },
+            "waitingPeriods": [
+              {
+                "key": "30",
+                "accidentDays": 30,
+                "sicknessDays": 30
+              },
+              {
+                "key": "60",
+                "accidentDays": 60,
+                "sicknessDays": 60
+              },
+              {
+                "key": "90",
+                "accidentDays": 90,
+                "sicknessDays": 90
+              },
+              {
+                "key": "180",
+                "accidentDays": 180,
+                "sicknessDays": 180
+              }
+            ],
+            "benefitPeriods": []
+          },
+          {
+            "applicantKey": "spouse",
+            "amountRuleKey": "{{site}}.di-ltd.spouse.benefit",
+            "waitingPeriods": [
+              {
+                "key": "30",
+                "accidentDays": 30,
+                "sicknessDays": 30
+              }
+            ],
+            "benefitPeriods": []
+          }
+        ],
+        "exclusiveProducts": [],
+        "provisional": true,
+        "revisit": [
+          "Confirm the rules at age 60 before revising the existing $3,500 offer for ages 60–69."
+        ]
+      }
+    }
+  ]
+}

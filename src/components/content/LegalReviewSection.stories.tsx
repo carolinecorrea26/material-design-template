@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Typography } from '@mui/material';
 import LegalReviewSection from './LegalReviewSection';
 import { getContent } from '../../content';
-import reviewDefinition from '../../../requirements/parked/review.json';
+import reviewDefinition from '../../../requirements/global/pages/definitions/review.json';
 const meta = {
   id: "forms-legal-review-section",
   title: "Components/Pages/Review/Sections/Disclosures and consent", component: LegalReviewSection,

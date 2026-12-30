@@ -1,0 +1,70 @@
+{
+  "analyticsTags": [
+    {
+      "position": 713,
+      "id": "portal.v1/payment/field/payment-frequency%3Aoo-office-overhead",
+      "pageId": "payment",
+      "elementKey": "payment-frequency:oo-office-overhead",
+      "label": "Payment Frequency",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "ama"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Payment Frequency; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Selected product with nonzero amount; payment information enabled; Selected product with nonzero amount; payment information enabled",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 734,
+      "id": "portal.v1/payment/field/payment-method%3Aoo-office-overhead",
+      "pageId": "payment",
+      "elementKey": "payment-method:oo-office-overhead",
+      "label": "Payment Method",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "ama"
+      ],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Payment Method; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Selected product with nonzero amount; payment information enabled; Selected product with nonzero amount; payment information enabled",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

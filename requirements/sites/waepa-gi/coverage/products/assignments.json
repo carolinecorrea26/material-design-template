@@ -1,0 +1,23 @@
+{
+  "siteProducts": [
+    {
+      "id": "{{site}}--li-group-term--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-group-term",
+      "enabled": true,
+      "key": "{{site}}.li-group-term",
+      "sourceReference": "prototype:siteProducts/waepa-gi.li-group-term"
+    }
+  ],
+  "siteProductApplicants": [
+    {
+      "id": "{{site}}.li-group-term.member",
+      "key": "{{site}}.li-group-term.member",
+      "sourceReference": "docs/archive/step3-active-site-adoption.md#waepagi-portfolio-and-payment-decision",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantKey": "member",
+      "position": 0
+    }
+  ]
+}

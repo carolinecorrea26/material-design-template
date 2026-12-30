@@ -5,9 +5,9 @@ type ValidationBinding = { validation: string; scope?: string; trigger: string; 
 type Mapping = { component: string; pages?: string[]; validations?: ValidationBinding[] };
 type Component = { type: string; mapping?: string; components?: Component[] };
 const unwrap = <T,>(module: unknown) => ((module as { default?: T }).default ?? module) as T;
-const definitions = Object.values(import.meta.glob('../../requirements/global/validations/*.json', { eager: true })).flatMap(module => unwrap<{ validations: Definition[] }>(module).validations);
-const mappings = Object.values(import.meta.glob('../../requirements/mappings/requirements/*.json', { eager: true })).map(module => unwrap<Mapping>(module));
-const pages = Object.values(import.meta.glob('../../requirements/parked/*.json', { eager: true })).map(module => unwrap<{ page: string; components?: Component[] }>(module));
+const definitions = Object.values(import.meta.glob('../../requirements/global/validations/checks/*.json', { eager: true })).flatMap(module => unwrap<{ validations: Definition[] }>(module).validations);
+const mappings = Object.values(import.meta.glob('../../requirements/global/rules/applicability/*.json', { eager: true })).map(module => unwrap<Mapping>(module));
+const pages = Object.values(import.meta.glob('../../requirements/global/pages/definitions/*.json', { eager: true })).map(module => unwrap<{ page: string; components?: Component[] }>(module));
 
 /** Checks reference copy by key; the rendered wording has one content owner. */
 export function requirementValidationMessage(id: string, variables: Record<string, string> = {}) {

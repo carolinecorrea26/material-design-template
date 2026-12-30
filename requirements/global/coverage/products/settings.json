@@ -1,0 +1,379 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "coverages.categories",
+      "key": "coverages.categories",
+      "definition": {
+        "path": [
+          "coverages",
+          "categories"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 1385238319242,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coverages.categories"
+    },
+    {
+      "id": "applicantClassifications",
+      "key": "applicantClassifications",
+      "definition": {
+        "path": [
+          "applicantClassifications"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 238616811837954,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/applicantClassifications"
+    },
+    {
+      "id": "coveragePolicy.categoryMaxAggregate",
+      "key": "coveragePolicy.categoryMaxAggregate",
+      "definition": {
+        "path": [
+          "coveragePolicy",
+          "categoryMaxAggregate"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 199474361933236,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coveragePolicy.categoryMaxAggregate"
+    },
+    {
+      "id": "coveragePolicy.aggregateNotes.LI",
+      "key": "coveragePolicy.aggregateNotes.LI",
+      "definition": {
+        "path": [
+          "coveragePolicy",
+          "aggregateNotes",
+          "LI"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 221678871040310,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coveragePolicy.aggregateNotes.LI"
+    },
+    {
+      "id": "coveragePolicy.aggregateNotes.AD",
+      "key": "coveragePolicy.aggregateNotes.AD",
+      "definition": {
+        "path": [
+          "coveragePolicy",
+          "aggregateNotes",
+          "AD"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 229375451490792,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coveragePolicy.aggregateNotes.AD"
+    },
+    {
+      "id": "coveragePolicy.aggregateNotes.DI",
+      "key": "coveragePolicy.aggregateNotes.DI",
+      "definition": {
+        "path": [
+          "coveragePolicy",
+          "aggregateNotes",
+          "DI"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 186494497444638,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coveragePolicy.aggregateNotes.DI"
+    },
+    {
+      "id": "coveragePolicy.aggregateNotes.OO",
+      "key": "coveragePolicy.aggregateNotes.OO",
+      "definition": {
+        "path": [
+          "coveragePolicy",
+          "aggregateNotes",
+          "OO"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 188693522338835,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coveragePolicy.aggregateNotes.OO"
+    },
+    {
+      "id": "coveragePolicy.aggregateNotes.SH",
+      "key": "coveragePolicy.aggregateNotes.SH",
+      "definition": {
+        "path": [
+          "coveragePolicy",
+          "aggregateNotes",
+          "SH"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 220579355768974,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/coveragePolicy.aggregateNotes.SH"
+    },
+    {
+      "id": "field-collections",
+      "key": "field-collections",
+      "displayId": 267261207667295,
+      "providedBy": null,
+      "sourceReference": "Stored field collection upgrade",
+      "position": 279,
+      "definition": {
+        "path": [
+          "fieldCollections"
+        ],
+        "metadata": null
+      }
+    },
+    {
+      "id": "rates.reviewed-presentation",
+      "key": "rates.reviewed-presentation",
+      "displayId": 5848539609394,
+      "providedBy": null,
+      "sourceReference": "docs/archive/step3-major-outstanding-items.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User clarification, October 2, 2026",
+          "runtimeActivation": "pending"
+        },
+        "target": {
+          "kind": "site-rate-presentation"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.page-participation",
+      "key": "template.page-participation",
+      "displayId": 203423128460753,
+      "providedBy": null,
+      "sourceReference": "Site page participation ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "Site page participation ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "site-page-participation"
+        }
+      }
+    },
+    {
+      "id": "ownership.shared-field-definitions",
+      "key": "ownership.shared-field-definitions",
+      "displayId": 109661043205863,
+      "providedBy": null,
+      "sourceReference": "Shared field control/format ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "Shared field control/format ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "field-definition-ownership"
+        }
+      }
+    },
+    {
+      "id": "template.product-availability",
+      "key": "template.product-availability",
+      "displayId": 109536944857611,
+      "providedBy": null,
+      "sourceReference": "Site product availability ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "Site product availability ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "site-product-availability"
+        }
+      }
+    },
+    {
+      "id": "template.site-structure",
+      "key": "template.site-structure",
+      "displayId": 243663360974677,
+      "providedBy": null,
+      "sourceReference": "Stored field placement and template mode ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "Stored field placement and template mode ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "site-structure-ownership"
+        }
+      }
+    },
+    {
+      "id": "template.coveragePolicy.lifeAggregate",
+      "key": "template.coveragePolicy.lifeAggregate",
+      "position": 94,
+      "sourceReference": "requirements/global/configurations/settings/coverage-policy.json",
+      "definition": {
+        "path": [
+          "requirementsPolicies",
+          "coveragePolicy",
+          "lifeAggregate"
+        ],
+        "target": {
+          "kind": "site-life-aggregate"
+        }
+      }
+    },
+    {
+      "id": "template.coveragePolicy.lifeAggregateParticipation",
+      "key": "template.coveragePolicy.lifeAggregateParticipation",
+      "position": 95,
+      "sourceReference": "requirements/global/configurations/settings/coverage-policy.json",
+      "definition": {
+        "path": [
+          "requirementsPolicies",
+          "coveragePolicy",
+          "lifeAggregateParticipation"
+        ],
+        "target": {
+          "kind": "site-life-aggregate-participation"
+        }
+      }
+    },
+    {
+      "id": "shared.profile-financial-questionnaire",
+      "key": "shared.profile-financial-questionnaire",
+      "position": 0,
+      "definition": {
+        "target": {
+          "kind": "site-financial-questionnaire"
+        },
+        "metadata": {
+          "reusable": true,
+          "label": "Financial questionnaire applicability",
+          "description": "Optional effective-Site member-product thresholds. The enabled financial-questionnaire feature and a matching active member product are required. No policy assignment retains assigned financial question-set applicability.",
+          "group": "Profile policy",
+          "scope": "Global template",
+          "usedIn": "Profile and application preview",
+          "options": "enabled; member product groups; minimumAmount >= 0; inclusive/exclusive threshold"
+        }
+      },
+      "sourceReference": "requirements/global/rules/profile.json#profile-financial-questionnaire-applicability; User Profile review November 13, 2026"
+    },
+    {
+      "id": "coverages.productOrder",
+      "key": "coverages.productOrder",
+      "position": 0,
+      "definition": {
+        "path": [
+          "coverages",
+          "productOrder"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "coveragePolicy.questionOverrides",
+      "key": "coveragePolicy.questionOverrides",
+      "position": 0,
+      "definition": {
+        "path": [
+          "coveragePolicy",
+          "questionOverrides"
+        ],
+        "metadata": {
+          "authority": "Main!R118/R119; User decision October 20, 2026",
+          "scope": "Global template"
+        }
+      }
+    },
+    {
+      "id": "template.site-category-eligibility",
+      "key": "template.site-category-eligibility",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "Attestation Online and PDF!C3; User decision October 20, 2026",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "site-category-eligibility"
+        }
+      }
+    },
+    {
+      "id": "coverages.hideSmokerQuestion",
+      "key": "coverages.hideSmokerQuestion",
+      "position": 0,
+      "definition": {
+        "path": [
+          "coverages",
+          "hideSmokerQuestion"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    },
+    {
+      "id": "template.shared.abe-source-forms.health-tele",
+      "key": "template.shared.abe-source-forms.health-tele",
+      "sourceReference": "User decisions October 22, 2026: use MCR CI questions and health_forms_questions for forms and corresponding questions. CI has its own Health page; smoker stays on Coverage and is excluded from CI forms. Supplemental DI uses the supplied workbook on the existing DI Health page.",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "site-health-questionnaires"
+        }
+      }
+    },
+    {
+      "id": "template.source-life-tele-questionnaire",
+      "key": "template.source-life-tele-questionnaire",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "site-health-questionnaires"
+        }
+      }
+    }
+  ]
+}

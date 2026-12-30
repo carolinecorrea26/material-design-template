@@ -1,0 +1,185 @@
+{
+  "fields": [
+    {
+      "id": "payment-information-opt-in",
+      "name": "Payment information opt in",
+      "type": "radio",
+      "label": "Do you want to add payment information?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "payment-method",
+      "name": "Payment method",
+      "type": "radio",
+      "label": "Payment Method",
+      "options": [
+        {
+          "value": "bill-me",
+          "label": "Bill me"
+        },
+        {
+          "value": "bank-account",
+          "label": "Bank account"
+        },
+        {
+          "value": "credit-card",
+          "label": "Credit card"
+        }
+      ],
+      "people": [
+        "self"
+      ],
+      "required": true
+    },
+    {
+      "id": "payment-frequency",
+      "name": "Payment frequency",
+      "type": "dropdown",
+      "label": "Payment Frequency",
+      "placeholder": "Select frequency",
+      "options": [
+        {
+          "value": "monthly",
+          "label": "Monthly"
+        },
+        {
+          "value": "quarterly",
+          "label": "Quarterly"
+        },
+        {
+          "value": "semiannually",
+          "label": "Semiannually"
+        },
+        {
+          "value": "annually",
+          "label": "Annually"
+        }
+      ],
+      "people": [
+        "self"
+      ],
+      "required": true
+    },
+    {
+      "id": "payment-shared-method",
+      "name": "Payment shared method",
+      "type": "radio",
+      "label": "Payment method for all products",
+      "required": true,
+      "options": [
+        {
+          "value": "bill-me",
+          "label": "Bill me"
+        },
+        {
+          "value": "bank-account",
+          "label": "Bank account"
+        },
+        {
+          "value": "credit-card",
+          "label": "Credit card"
+        }
+      ],
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "payment-shared-frequency",
+      "name": "Payment shared frequency",
+      "type": "dropdown",
+      "label": "Payment frequency for all products",
+      "required": true,
+      "placeholder": "Select frequency",
+      "options": [
+        {
+          "value": "monthly",
+          "label": "Monthly"
+        },
+        {
+          "value": "quarterly",
+          "label": "Quarterly"
+        },
+        {
+          "value": "semiannually",
+          "label": "Semiannually"
+        },
+        {
+          "value": "annually",
+          "label": "Annually"
+        }
+      ],
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "bank-name-on-account",
+      "name": "Bank name on account",
+      "type": "text",
+      "label": "Name on Account",
+      "required": true,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "bank-institution",
+      "name": "Bank institution",
+      "type": "text",
+      "label": "Bank Institution",
+      "required": true,
+      "people": [
+        "self"
+      ]
+    },
+    {
+      "id": "bank-routing-number",
+      "name": "Bank routing number",
+      "type": "number",
+      "label": "Routing Number",
+      "required": true,
+      "inputMode": "numeric",
+      "people": [
+        "self"
+      ],
+      "minLength": 9,
+      "maxLength": 9
+    },
+    {
+      "id": "bank-account-number",
+      "name": "Bank account number",
+      "type": "number",
+      "label": "Account Number",
+      "required": true,
+      "inputMode": "numeric",
+      "people": [
+        "self"
+      ],
+      "maxLength": 17
+    },
+    {
+      "id": "bank-authorization",
+      "name": "Bank authorization",
+      "type": "checkbox",
+      "label": "I authorize recurring payments from this bank account.",
+      "required": true,
+      "people": [
+        "self"
+      ]
+    }
+  ]
+}

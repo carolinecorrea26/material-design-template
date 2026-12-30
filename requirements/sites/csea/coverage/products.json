@@ -1,0 +1,13 @@
+{
+  "products": {},
+  "plannedRequirements": [
+    {
+      "id": "csea-clerical-disability-rate-chart",
+      "productKey": "di-ltd",
+      "name": "Clerical Disability rate chart",
+      "status": "planned",
+      "source": "CSEA DI-Clerical rate chart, April 2025; MCR v78 Main!AE246 and AC247",
+      "statement": "Which salary ranges correspond to the $1,600 and $1,700 monthly benefits? What does ** on the age 60–64 column mean? What pay period does one listed premium cover?"
+    }
+  ]
+}

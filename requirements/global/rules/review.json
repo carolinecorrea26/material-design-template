@@ -71,21 +71,21 @@
       "status": "confirmed",
       "statement": "After the shared active-field checks, rerun Coverage submission validation against the current elections. Resolve the residence-dependent Review wording and any applicant-type consent prerequisite, then check the active legal block fields. Stop before saving when a check fails.",
       "uses": ["form-submit-validation", "review-jurisdiction-and-consent", "review-policy-fields"],
-      "source": "src/pages/Review.tsx; src/app/RoutePage.tsx; requirements/global/validations/forms.json"
+      "source": "src/pages/Review.tsx; src/app/RoutePage.tsx; requirements/global/validations/checks/forms.json"
     },
     {
       "id": "review-important-notice-viewer",
       "name": "Open the applicable Important Notice in the shared legal viewer",
       "status": "confirmed",
       "statement": "Each IMPORTANT NOTICE reference in Review legal text opens the existing AppModal and LegalDocList viewer with a configured document. The shared policy selects the standard notice, the standard notice plus New Mexico protected-person/abuse-information paragraphs for NM, or the Virginia document for VA. Shared PrintAction prints only the displayed notice; Close returns to Review without changing acknowledgement answers. Document definitions, link token and jurisdiction defaults are global; the effective Site selects/overrides its Review policy. No separate page, read-tracking field or acknowledgement is introduced. This confirms implementation and supersedes the October 20 notice-viewer deferral. Electronic Consent Important Notice references open the same jurisdiction-selected document; its New York Life Online Privacy Notice references open the existing shared Footer Privacy Notice in that same viewer. Section-specific link tokens leave the generic IMPORTANT NOTICE warning heading as plain text. No Privacy Notice wording is duplicated.",
-      "source": "User decision November 13, 2026; Master Client Requirements v78, Read & Sign!B142:B162 and B187; requirements/global/content/review-notices.json"
+      "source": "User decision November 13, 2026; Master Client Requirements v78, Read & Sign!B142:B162 and B187; requirements/global/content/wording/review-notices.json"
     },
     {
       "id": "review-configuration-boundaries",
       "name": "Validate legal policy assignments against the effective Site",
       "status": "confirmed",
       "statement": "Legal policy assignments may select supported wording, predicates, placements and documents. Explicit products and product/applicant pairs must be assigned to the effective Site; Associations must be enabled for it. Policy fields must reference the shared policy-field surface, including inactive blocks. Applicant-type prerequisites must reference collected fields and valid options. Reject unknown filters and duplicate active field bindings. Use current URL-filtered elections, the canonical Association context and normalized residence code. Membership attestation and retained unrelated Association answers do not establish Association identity. Existing coverage-mode predicates retain their established context and default to new.",
-      "source": "User Review field decision November 16, 2026; requirements/mappings/page-fields/review.json; requirements/global/application.json#shared.review-policy; src/config/reviewExperience.ts; src/domain/reviewPolicy.ts"
+      "source": "User Review field decision November 16, 2026; requirements/global/fields/placements/pages/review.json; requirements/global/configurations/defaults/review-policy.json#shared.review-policy; src/config/reviewExperience.ts; src/domain/reviewPolicy.ts"
     }
   ]
 }

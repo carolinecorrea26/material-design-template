@@ -1,0 +1,298 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.category-work-hours-collection",
+      "sourceReference": "User clarification October 21, 2026: work hours apply to DI/OO category selection unless explicitly required more broadly; WAEPA collects only for DI",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "category-work-hours-collection",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 21, 2026: work hours apply to DI/OO category selection unless explicitly required more broadly; WAEPA collects only for DI",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "existing-template",
+        "scope": [
+          "isitrust",
+          "waepa"
+        ],
+        "selected": [
+          {
+            "siteKey": "isitrust",
+            "categories": [
+              "DI",
+              "OO"
+            ],
+            "sourceReference": "Attestation Online and PDF!C86"
+          },
+          {
+            "siteKey": "waepa",
+            "categories": [
+              "DI"
+            ],
+            "sourceReference": "Attestation Online and PDF!C122"
+          }
+        ],
+        "page": "coverage",
+        "owners": [
+          {
+            "table": "fields",
+            "key": "hours-worked-per-week",
+            "reviewedValue": {
+              "id": "hours-worked-per-week",
+              "key": "hours-worked-per-week",
+              "definition": {
+                "id": "hours-worked-per-week",
+                "label": "# Hours You Work/Week",
+                "inputType": "number",
+                "required": true,
+                "inputMode": "numeric"
+              },
+              "position": 41,
+              "displayId": 243420340737281,
+              "providedBy": null,
+              "sourceReference": "prototype:fields/hours-worked-per-week"
+            }
+          },
+          {
+            "table": "configurationDefinitions",
+            "key": "coveragePolicy.questionRequirements",
+            "reviewedValue": {
+              "id": "coveragePolicy.questionRequirements",
+              "key": "coveragePolicy.questionRequirements",
+              "definition": {
+                "path": [
+                  "coveragePolicy",
+                  "questionRequirements"
+                ],
+                "metadata": null,
+                "target": null
+              },
+              "position": 0,
+              "displayId": 80725055034549,
+              "providedBy": null,
+              "sourceReference": "prototype:configurationDefinitions/coveragePolicy.questionRequirements"
+            }
+          },
+          {
+            "table": "configurationValues",
+            "key": "global:*.coveragePolicy.questionRequirements",
+            "reviewedValue": {
+              "id": "global:*.coveragePolicy.questionRequirements",
+              "key": "global:*.coveragePolicy.questionRequirements",
+              "scope": "global",
+              "clientKey": null,
+              "siteKey": null,
+              "configurationKey": "coveragePolicy.questionRequirements",
+              "value": {
+                "LI": {
+                  "self": [
+                    "gender",
+                    "smoker",
+                    "tobacco-last-used",
+                    "tobacco-products"
+                  ],
+                  "spouse": [
+                    "spouse-gender",
+                    "spouse-smoker",
+                    "spouse-tobacco-last-used",
+                    "spouse-tobacco-products"
+                  ]
+                },
+                "AD": {},
+                "DI": {
+                  "self": [
+                    "gender",
+                    "average-monthly-income",
+                    "hours-worked-per-week"
+                  ],
+                  "spouse": [
+                    "spouse-gender",
+                    "spouse-average-monthly-income",
+                    "spouse-hours-worked-per-week"
+                  ]
+                },
+                "OO": {
+                  "self": [
+                    "hours-worked-per-week",
+                    "monthly-business-expenses",
+                    "business-expense-responsibility"
+                  ]
+                },
+                "SH": {
+                  "self": [
+                    "smoker",
+                    "tobacco-last-used",
+                    "tobacco-products"
+                  ],
+                  "spouse": [
+                    "spouse-smoker",
+                    "spouse-tobacco-last-used",
+                    "spouse-tobacco-products"
+                  ]
+                }
+              },
+              "position": 0,
+              "displayId": 128864945337776,
+              "providedBy": null,
+              "sourceReference": "prototype:configurationValues/global:*.coveragePolicy.questionRequirements"
+            }
+          },
+          {
+            "table": "pageFields",
+            "key": "coverage.hours-worked-per-week",
+            "reviewedValue": {
+              "id": "coverage.hours-worked-per-week",
+              "key": "coverage.hours-worked-per-week",
+              "pageKey": "coverage",
+              "fieldKey": "hours-worked-per-week",
+              "position": 5,
+              "displayId": 135142515384192,
+              "providedBy": null,
+              "sourceReference": "prototype:pageFields/coverage.hours-worked-per-week"
+            }
+          },
+          {
+            "table": "pageSectionFields",
+            "key": "coverage.selfCoverageWorkIncome.hours-worked-per-week",
+            "reviewedValue": {
+              "id": "coverage.selfCoverageWorkIncome.hours-worked-per-week",
+              "key": "coverage.selfCoverageWorkIncome.hours-worked-per-week",
+              "displayId": 148184583967797,
+              "providedBy": null,
+              "sourceReference": "prototype:pageSections/coverage.selfCoverageWorkIncome",
+              "sectionKey": "coverage.selfCoverageWorkIncome",
+              "fieldKey": "hours-worked-per-week",
+              "position": 0
+            }
+          },
+          {
+            "table": "siteFieldConfigurations",
+            "key": "isitrust.home.hours-worked-per-week.placement",
+            "reviewedValue": {
+              "id": "isitrust.home.hours-worked-per-week.placement",
+              "key": "isitrust.home.hours-worked-per-week.placement",
+              "scope": "site",
+              "clientKey": null,
+              "siteKey": "isitrust",
+              "pageKey": "home",
+              "fieldKey": "hours-worked-per-week",
+              "position": 10006,
+              "include": null,
+              "hidden": false,
+              "values": {},
+              "displayId": 206094866455811,
+              "providedBy": null,
+              "sourceReference": "prototype:siteFieldConfigurations/isitrust.home.hours-worked-per-week.placement"
+            }
+          },
+          {
+            "table": "siteFieldConfigurations",
+            "key": "waepa.home.hours-worked-per-week.placement",
+            "reviewedValue": {
+              "id": "waepa.home.hours-worked-per-week.placement",
+              "key": "waepa.home.hours-worked-per-week.placement",
+              "scope": "site",
+              "clientKey": null,
+              "siteKey": "waepa",
+              "pageKey": "home",
+              "fieldKey": "hours-worked-per-week",
+              "position": 10006,
+              "include": null,
+              "hidden": false,
+              "values": {},
+              "displayId": 271220571917672,
+              "providedBy": null,
+              "sourceReference": "prototype:siteFieldConfigurations/waepa.home.hours-worked-per-week.placement"
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "waepa.di-short-term.0",
+            "reviewedValue": {
+              "id": "waepa.di-short-term.0",
+              "key": "waepa.di-short-term.0",
+              "displayId": 191993085777557,
+              "providedBy": null,
+              "sourceReference": "prototype:waepa.di-short-term; work eligibility: Main!R380",
+              "productKey": "di-short-term",
+              "siteKey": "waepa",
+              "applicantTypeKey": "member",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 18,
+              "maximumAgeYears": 64,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": 30
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "isitrust.di-ltd.0",
+            "reviewedValue": {
+              "id": "isitrust.di-ltd.0",
+              "key": "isitrust.di-ltd.0",
+              "displayId": 38348169702147,
+              "providedBy": null,
+              "sourceReference": "Main!O279; other dimensions: prototype:isitrust.di-ltd; work eligibility: Main!R279",
+              "productKey": "di-ltd",
+              "siteKey": "isitrust",
+              "applicantTypeKey": "member",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 18,
+              "maximumAgeYears": 59,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": 20
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "isitrust.oo-professional.0",
+            "reviewedValue": {
+              "id": "isitrust.oo-professional.0",
+              "key": "isitrust.oo-professional.0",
+              "displayId": 172819273448517,
+              "providedBy": null,
+              "sourceReference": "Main!O280; other dimensions: prototype:isitrust.oo-professional; work eligibility: Main!R280",
+              "productKey": "oo-professional",
+              "siteKey": "isitrust",
+              "applicantTypeKey": "member",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 18,
+              "maximumAgeYears": 59,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": 20
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "isitrust.di-short-term.0",
+            "reviewedValue": {
+              "id": "isitrust.di-short-term.0",
+              "key": "isitrust.di-short-term.0",
+              "displayId": 156027210905830,
+              "providedBy": null,
+              "sourceReference": "Main!O281; other dimensions: prototype:isitrust.di-short-term; work eligibility: Main!R281",
+              "productKey": "di-short-term",
+              "siteKey": "isitrust",
+              "applicantTypeKey": "member",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 18,
+              "maximumAgeYears": 64,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": 20
+            }
+          }
+        ],
+        "sourceReferences": [
+          "Attestation Online and PDF!C86",
+          "Attestation Online and PDF!C122"
+        ],
+        "supersedes": {
+          "previousAnswer": "Collect hours for every ISITRUST member",
+          "replacement": "DI/OO category collection; do not add all-product Eligibility collection"
+        },
+        "interpretation": "Retain the shared member weekly-hours field on Coverage for DI/OO category selection. WAEPA currently offers only DI from those categories. Source collection text is reconciled under this explicit correction, without changing product minimums, spouse requirements, captured application answers, standalone Quote, or separately sourced product exceptions such as AVMA Term Life. A client instruction explicitly requiring broader collection would need its own assignment."
+      }
+    }
+  ]
+}

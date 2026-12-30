@@ -1,0 +1,38 @@
+{
+  "sitePolicies": [
+    {
+      "id": "{{site}}",
+      "key": "{{site}}",
+      "definition": {
+        "associationSelection": {
+          "mode": "fixed",
+          "fixedAssociationId": "waepa"
+        },
+        "payment": {
+          "collection": "required",
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "credit-card",
+              "frequencies": [
+                "monthly"
+              ]
+            }
+          ],
+          "defaultMethod": null,
+          "defaultFrequency": "monthly",
+          "frequencyLocked": true,
+          "synchronizeAcrossProducts": true
+        }
+      },
+      "position": 0,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:sitePolicies/waepa-gi"
+    }
+  ]
+}

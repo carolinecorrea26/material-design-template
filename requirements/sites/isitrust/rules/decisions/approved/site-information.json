@@ -1,0 +1,34 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.step1.isitrust-program-contact",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "clients",
+      "subjectKey": "isitrust",
+      "predicate": "program-contact-source",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "Accepted MCR-first program-contact reconciliation, October 19, 2026",
+        "sourceReference": "Associations!D387",
+        "previousSupport": {
+          "phone": "8884741959",
+          "phoneDisplay": "888-474-1959 (Sales)",
+          "email": "sales@isidirect.com",
+          "website": "www.isi1959.com",
+          "address": {
+            "street": "2964 Peachtree Road NW, Ste. 105",
+            "city": "Atlanta",
+            "state": "Georgia",
+            "zip": "30305"
+          }
+        },
+        "destination": {
+          "table": "supportProfiles",
+          "key": "client:isitrust"
+        },
+        "purpose": "Program administrator; separate sales/help purposes retained"
+      }
+    }
+  ]
+}

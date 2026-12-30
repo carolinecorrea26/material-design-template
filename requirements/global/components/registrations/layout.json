@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "position": 61,
+      "name": "QuickDecisionExplainer",
+      "description": "Explains the QuickDecision℠ process and possible outcomes.",
+      "displayName": "Quick decision explainer",
+      "registration": {
+        "source": "src/components/content/QuickDecisionExplainer.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "content-quickdecision--drawer-explainer-content"
+      },
+      "contains": [
+        "Link"
+      ]
+    },
+    {
+      "position": 63,
+      "name": "QuickDecisionInfoBox",
+      "description": "Shared product-driven QuickDecision℠ information notice with disclosure controls and optional one-second reveal attention; honors reduced motion and configured artwork.",
+      "displayName": "Quick decision info box",
+      "registration": {
+        "source": "src/components/content/QuickDecisionInfoBox.tsx",
+        "role": "shared-piece",
+        "section": "Components / Coverage and pricing",
+        "storyId": "content-quickdecision--info-box-inline-collapse"
+      },
+      "contains": [
+        "QuickDecisionExplainer"
+      ]
+    },
+    {
+      "position": 87,
+      "name": "MobilePreviewFrame",
+      "description": "Presentation-only mobile viewport shared by previews with otherwise unrelated data and interaction models.",
+      "displayName": "Mobile preview frame",
+      "registration": {
+        "source": "src/components/layout/MobilePreviewFrame.tsx",
+        "role": "shared-piece",
+        "section": "Components / Content and data display / Application illustrations",
+        "storyId": "layout-mobilepreviewframe--default"
+      },
+      "contains": []
+    },
+    {
+      "position": 103,
+      "name": "LegalReviewSection",
+      "description": "Shared disclosure heading, bordered content surface and print action. Copy and print behavior are supplied.",
+      "displayName": "Legal review section",
+      "registration": {
+        "source": "src/components/content/LegalReviewSection.tsx",
+        "role": "shared-piece",
+        "section": "Components / Pages / Review / Sections",
+        "storyId": "forms-legal-review-section--default"
+      },
+      "contains": [
+        "PrintAction"
+      ],
+      "parts": [
+        {
+          "name": "Disclosure content",
+          "kind": "slot",
+          "sourceSymbol": "children",
+          "description": "Supplied legal statement, native notice blocks or electronic disclosure."
+        },
+        {
+          "name": "Print",
+          "kind": "action",
+          "sourceSymbol": "onPrint",
+          "description": "Shared PrintAction prints this disclosure only; an explicit caller override is available for previews."
+        }
+      ]
+    }
+  ]
+}

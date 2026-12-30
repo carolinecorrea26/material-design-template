@@ -13,9 +13,8 @@ import type { FieldDefinition, FieldOption } from "../../config/fields/types";
 import { deriveStateProvinceFromZipOrPostalCode } from "../../utils/zipToStateProvince";
 import { calculateAge } from "../../utils/calculateAge";
 
-export type EligibilityValues = { birthday: string; zipCode: string; state: string };
+export type EligibilityValues = { birthday: string; zipCode: string; state: string; gender: string };
 export type EligibilityPresentation = { fields?: FieldDefinition[]; eligibleStatesOnly?: boolean; maxAge?: number | null };
-const defaultQuoteEligibilityFields = resolveMappedFields({ component: "eligibility" }).filter(field => ["birth-date", "zip-postal-code", "state-province"].includes(field.id));
 type QuoteProps = EligibilityPresentation & {
   values: EligibilityValues;
   onChange: (next: Partial<EligibilityValues>) => void;
@@ -28,10 +27,11 @@ type ApplicationProps = EligibilityPresentation & {
   fields: FieldDefinition[];
 };
 const emptyStateOptions: FieldOption[] = [];
-const fieldKeys = { birthday: "birth-date", zipCode: "zip-postal-code", state: "state-province" } as const;
-const valueKeys = { "birth-date": "birthday", "zip-postal-code": "zipCode", "state-province": "state" } as const;
+const fieldKeys = { birthday: "birth-date", zipCode: "zip-postal-code", state: "state-province", gender: "gender" } as const;
+const valueKeys = { "birth-date": "birthday", "zip-postal-code": "zipCode", "state-province": "state", gender: "gender" } as const;
+const defaultQuoteEligibilityFields = resolveMappedFields({ component: "eligibility" }).filter(field => Object.hasOwn(valueKeys, field.id));
 
-/** Shared Date of Birth / ZIP / State group for application Eligibility and quote tools.
+/** Shared personal information group for application Eligibility and quote tools.
  * The form adapter preserves application registration; the controlled adapter
  * preserves quote-owned values. Both use the same derivation, feedback and layout.
  */
@@ -42,6 +42,7 @@ export default function EligibilityFields(props: QuoteProps | ApplicationProps) 
   const values = quote?.values ?? {
     zipCode: String(application?.form.watchedValues["zip-postal-code"] ?? ""),
     state: String(application?.form.watchedValues["state-province"] ?? ""),
+    gender: String(application?.form.watchedValues.gender ?? ""),
     birthday: String(application?.form.watchedValues["birth-date"] ?? ""),
   };
   const onChange = quote?.onChange;

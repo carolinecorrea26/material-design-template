@@ -31,11 +31,12 @@ it('retains enrolled Site links and canonicalizes supported Site and client alia
 });
 
 it.each(['site=demo', 'site=abe', 'site=missing-site', 'client=csea'])('ignores unavailable entry %s and stale saved Site identities', query => {
+  const scoped = available.filter(key => key !== 'abe' && key !== 'csea');
   sessionStorage.setItem('activeSiteId', 'abe');
   sessionStorage.setItem('activeClientId', 'csea');
   window.history.replaceState(null, '', `/?${query}`);
-  expect(resolveSiteId(available)).toBe(available[0]);
-  expect(sessionStorage.getItem('activeSiteId')).toBe(available[0]);
+  expect(resolveSiteId(scoped)).toBe(scoped[0]);
+  expect(sessionStorage.getItem('activeSiteId')).toBe(scoped[0]);
 });
 
 it('retains an available saved Site and follows a different catalog without a real-Site allowlist', () => {
@@ -46,7 +47,7 @@ it('retains an available saved Site and follows a different catalog without a re
   expect(resolveSiteId(['synthetic-second', 'synthetic-first'])).toBe('synthetic-first');
 });
 
-it('does not substitute a parked Site when the catalog has no active Sites', () => {
+it('rejects an empty active Site list', () => {
   expect(() => resolveSiteId([])).toThrow('no active Sites');
   expect(sessionStorage.getItem('activeSiteId')).toBeNull();
 });

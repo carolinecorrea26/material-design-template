@@ -214,7 +214,7 @@ async function runEditorQueue(db, hosted) {
     commit: id => {
       run('git', ['add', '--update', '--', 'requirements', 'public/catalog', 'docs']);
       // A Site override may create a new Contact assignment file.
-      run('git', ['add', '--', 'requirements/parked/sites']);
+      run('git', ['add', '--', 'requirements/sites']);
       run('git', ['commit', '-m', `Template Editor draft ${id}`]);
       return output('git', ['rev-parse', 'HEAD']);
     },

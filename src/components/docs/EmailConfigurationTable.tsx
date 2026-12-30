@@ -2,7 +2,7 @@ import libraryLabels from '../../../requirements/global/admin/library.json';
 import { resolveCompiledPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { resolveSiteSupportContact } from '../../data/siteSupport';
 import { compileLibraryCatalog, type LibraryCatalog } from '../../services/libraryCatalogService';
-import { humanize, readableValue } from '../../pages/admin/library/libraryRecordColumns';
+import { humanize, readableValue } from '../../pages/admin/library/shared/libraryRecordColumns';
 import BrowseTable, { type BrowseColumn } from './BrowseTable';
 
 const { labels } = libraryLabels;

@@ -1,0 +1,23 @@
+{
+  "underwritingBands": [
+    {
+      "id": "{{site}}.li-group-term.gi-member",
+      "key": "{{site}}.li-group-term.gi-member",
+      "sourceReference": "Main!O386/U386",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "pathway": "GI",
+      "minimumAge": 18,
+      "maximumAge": 39,
+      "minimumAmount": 100000,
+      "maximumAmount": 100000,
+      "minimumAmountExclusive": false,
+      "mortalityMorbidity": null,
+      "conditionKey": null,
+      "evaluation": "age-and-amount",
+      "status": "documented"
+    }
+  ]
+}

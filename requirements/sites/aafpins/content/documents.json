@@ -1,0 +1,44 @@
+{
+  "siteDocuments": [
+    {
+      "id": "{{site}}.product.li-term.brochure",
+      "key": "{{site}}.product.li-term.brochure",
+      "sourceReference": "User request, December 11, 2026",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-term.brochure",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.product.li-10yr.brochure",
+      "key": "{{site}}.product.li-10yr.brochure",
+      "sourceReference": "User request, December 11, 2026",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-10yr.brochure",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.product.li-20yr.brochure",
+      "key": "{{site}}.product.li-20yr.brochure",
+      "sourceReference": "User request, December 11, 2026",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-20yr.brochure",
+      "position": 2
+    },
+    {
+      "id": "{{site}}.product.di-ltd.brochure",
+      "key": "{{site}}.product.di-ltd.brochure",
+      "sourceReference": "User request, December 11, 2026",
+      "siteKey": "{{site}}",
+      "documentKey": "product.di-ltd.brochure",
+      "position": 3
+    },
+    {
+      "id": "{{site}}.product.oo-office-overhead.brochure",
+      "key": "{{site}}.product.oo-office-overhead.brochure",
+      "sourceReference": "User request, December 11, 2026",
+      "siteKey": "{{site}}",
+      "documentKey": "product.oo-office-overhead.brochure",
+      "position": 4
+    }
+  ]
+}

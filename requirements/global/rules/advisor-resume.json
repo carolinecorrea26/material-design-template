@@ -8,7 +8,7 @@
       "uses": [
         "effective-site-configuration-resolution"
       ],
-      "source": "User Advisor configuration decision November 17, 2026; User Advisor copy decision November 15, 2026; Advisor final audit November 13, 2026; requirements/parked/advisor-login.json"
+      "source": "User Advisor configuration decision November 17, 2026; User Advisor copy decision November 15, 2026; Advisor final audit November 13, 2026; requirements/global/pages/definitions/advisor-login.json"
     },
     {
       "id": "advisor-handoff-and-return",
@@ -130,13 +130,13 @@
     },
     {
       "id": "advisor-deletion-notifications",
-      "name": "Notify the advisor and applicant when an advisor-prepared application is deleted",
+      "name": "Notify only the advisor when an advisor-prepared application is deleted",
       "status": "confirmed",
-      "statement": "At the original retention deadline, end recovery for the incomplete advisor-prepared application. Notify both the saved advisor and the applicant. Use the shared advisor status format with the deletion timestamp and Site-scoped Advisor Login link. The applicant version reuses the consumer deletion wording, salutation and footer, and directs them to their saved advisor when available. It omits Apply, Start and Resume actions. The consumer deletion email keeps its new-application action. Local examples preview both notifications; delivery requires the application service.",
+      "statement": "At the original retention deadline, end recovery for the incomplete advisor-prepared application. Notify only the saved advisor after deletion. Show the deletion time and Site-specific Advisor Portal link. Include the sent time only if the advisor had sent the application for signature. Do not send the applicant a deletion email. Delivery requires the application service.",
       "uses": [
         "resume-retention-and-limits"
       ],
-      "source": "User advisor/applicant purge-notification instruction November 18, 2026; requirements/global/application.json; requirements/global/content/emails.json"
+      "source": "User advisor email recipient update December 29, 2026; requirements/global/emails/templates.json; requirements/global/content/wording/emails.json"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Pages
 
-The global template defines 28 application, recovery and advisor pages in [the page inventory](../../requirements/global/pages.json). Page structure lives in `requirements/parked/<page>.json`; defaults are in `requirements/parked/pages.json`. Effective assignments and overrides live in `requirements/parked/sites/<site>/pages/`. ASCE is the first effective Site; this inventory does not enable other real Sites.
+The global template defines 28 application, recovery and advisor pages in [the page inventory](../../requirements/global/pages/index.json). Page structure lives in `requirements/global/pages/definitions/<page>.json`; defaults are in `requirements/global/pages/defaults.json`. Effective assignments and overrides live in `requirements/sites/<site>/pages/`. ASCE is the first effective Site; this inventory does not enable other real Sites.
 
 Page requirements are `required`, `optional` or `none`. The effective Site inherits global defaults and overrides only what differs. ASCE beneficiaries are optional. For Health, ASCE enables only QD; SI, TELE, DI SUPP and CIR remain disabled. See [the Health contract](../project-review/health-component-review.md).
 
@@ -10,7 +10,7 @@ Page requirements are `required`, `optional` or `none`. The effective Site inher
 |---|---|---|---|
 | | Home | `/` | Starts a new application, opens Quote, or resumes a saved application. |
 | **Getting started** | Membership | `/membership` | Collects membership status and applicant contact details. Creates the application record and starts autosave. |
-| | Eligibility | `/eligibility` | Collects ZIP/postal code, state, date of birth, dependent selection and eligibility responses. |
+| | Eligibility | `/eligibility` | Collects date of birth, ZIP/postal code, state, gender, dependent selection and eligibility responses. |
 | **Choose your coverage** | Coverage | `/coverage` | Collects eligible applicants, products, amounts, riders and estimated premiums. |
 | **Your application details** | Beneficiary | `/beneficiary` | Collects beneficiary designations for the selected coverage. |
 | | Contact | `/contact` | Collects applicant, mailing, business and spouse contact information. |

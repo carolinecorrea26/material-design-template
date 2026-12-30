@@ -1,0 +1,248 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.ama-premium-style",
+      "sourceReference": "User decision October 20, 2026; Attestation Online and PDF!C3: one AMA premium style per application, retaining separate Coverage cards",
+      "subjectTable": "sites",
+      "subjectKey": "ama",
+      "predicate": "premium-style-exclusive",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 20, 2026; Attestation Online and PDF!C3: one AMA premium style per application, retaining separate Coverage cards",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReferences": [
+          "Attestation Online and PDF!C3"
+        ],
+        "selected": "One premium style per application, including different applicants; the applicant must remove the other style before continuing. Preserve both Coverage cards and saved answers.",
+        "owners": [
+          {
+            "table": "configurationValues",
+            "key": "ama.di-step-rated.reviewed-benefit-policy",
+            "column": "value",
+            "reviewedValue": {
+              "version": 2,
+              "applicants": [
+                {
+                  "applicantKey": "member",
+                  "waitingPeriods": [
+                    {
+                      "key": "60-days",
+                      "accidentDays": 60,
+                      "sicknessDays": 60
+                    },
+                    {
+                      "key": "90-days",
+                      "accidentDays": 90,
+                      "sicknessDays": 90
+                    },
+                    {
+                      "key": "180-days",
+                      "accidentDays": 180,
+                      "sicknessDays": 180
+                    },
+                    {
+                      "key": "365-days",
+                      "accidentDays": 365,
+                      "sicknessDays": 365
+                    }
+                  ],
+                  "benefitPeriods": [
+                    "to-age-67"
+                  ],
+                  "applicantClass": "practicing",
+                  "ageBands": [
+                    {
+                      "minimumAge": 17,
+                      "maximumAge": 54,
+                      "maximum": 15000
+                    },
+                    {
+                      "minimumAge": 55,
+                      "maximumAge": 59,
+                      "maximum": 5000
+                    }
+                  ],
+                  "income": {
+                    "fraction": 0.6666666666666666,
+                    "subtractExisting": true
+                  },
+                  "amountRuleKey": "ama.di-step-rated.reviewed-numeric.member.amount"
+                },
+                {
+                  "applicantKey": "member",
+                  "waitingPeriods": [
+                    {
+                      "key": "60-days",
+                      "accidentDays": 60,
+                      "sicknessDays": 60
+                    },
+                    {
+                      "key": "90-days",
+                      "accidentDays": 90,
+                      "sicknessDays": 90
+                    },
+                    {
+                      "key": "180-days",
+                      "accidentDays": 180,
+                      "sicknessDays": 180
+                    },
+                    {
+                      "key": "365-days",
+                      "accidentDays": 365,
+                      "sicknessDays": 365
+                    }
+                  ],
+                  "benefitPeriods": [
+                    "to-age-67"
+                  ],
+                  "applicantClass": "resident",
+                  "ageBands": [
+                    {
+                      "minimumAge": 17,
+                      "maximumAge": 39,
+                      "maximum": 5000
+                    }
+                  ],
+                  "amountRuleKey": "ama.di-step-rated.benefit-amount.member.resident.rule"
+                }
+              ],
+              "exclusiveProducts": [
+                "di-level-rated"
+              ],
+              "provisional": false,
+              "revisit": [],
+              "aggregate": {
+                "productKeys": [
+                  "di-step-rated",
+                  "di-level-rated"
+                ],
+                "maximum": 15000
+              },
+              "amountSource": "product-amount-rules"
+            }
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.di-level-rated.reviewed-benefit-policy",
+            "column": "value",
+            "reviewedValue": {
+              "version": 2,
+              "applicants": [
+                {
+                  "applicantKey": "member",
+                  "waitingPeriods": [
+                    {
+                      "key": "60-days",
+                      "accidentDays": 60,
+                      "sicknessDays": 60
+                    },
+                    {
+                      "key": "90-days",
+                      "accidentDays": 90,
+                      "sicknessDays": 90
+                    },
+                    {
+                      "key": "180-days",
+                      "accidentDays": 180,
+                      "sicknessDays": 180
+                    },
+                    {
+                      "key": "365-days",
+                      "accidentDays": 365,
+                      "sicknessDays": 365
+                    }
+                  ],
+                  "benefitPeriods": [
+                    "to-age-67"
+                  ],
+                  "applicantClass": "practicing",
+                  "ageBands": [
+                    {
+                      "minimumAge": 17,
+                      "maximumAge": 54,
+                      "maximum": 15000
+                    },
+                    {
+                      "minimumAge": 55,
+                      "maximumAge": 59,
+                      "maximum": 5000
+                    }
+                  ],
+                  "income": {
+                    "fraction": 0.6666666666666666,
+                    "subtractExisting": true
+                  },
+                  "amountRuleKey": "ama.di-level-rated.reviewed-numeric.member.amount"
+                },
+                {
+                  "applicantKey": "member",
+                  "waitingPeriods": [
+                    {
+                      "key": "60-days",
+                      "accidentDays": 60,
+                      "sicknessDays": 60
+                    },
+                    {
+                      "key": "90-days",
+                      "accidentDays": 90,
+                      "sicknessDays": 90
+                    },
+                    {
+                      "key": "180-days",
+                      "accidentDays": 180,
+                      "sicknessDays": 180
+                    },
+                    {
+                      "key": "365-days",
+                      "accidentDays": 365,
+                      "sicknessDays": 365
+                    }
+                  ],
+                  "benefitPeriods": [
+                    "to-age-67"
+                  ],
+                  "applicantClass": "resident",
+                  "ageBands": [
+                    {
+                      "minimumAge": 17,
+                      "maximumAge": 39,
+                      "maximum": 5000
+                    }
+                  ],
+                  "amountRuleKey": "ama.di-level-rated.benefit-amount.member.resident.rule"
+                }
+              ],
+              "exclusiveProducts": [
+                "di-step-rated"
+              ],
+              "provisional": false,
+              "revisit": [],
+              "aggregate": {
+                "productKeys": [
+                  "di-step-rated",
+                  "di-level-rated"
+                ],
+                "maximum": 15000
+              },
+              "amountSource": "product-amount-rules"
+            }
+          }
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "ama.di-step-rated.reviewed-benefit-policy",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "ama.di-level-rated.reviewed-benefit-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

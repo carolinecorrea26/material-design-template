@@ -1,0 +1,139 @@
+{
+  "bindings": [
+    {
+      "position": 125,
+      "key": "receipt.decision-statuses.fully-underwritten.label",
+      "target": "receipt.decisionStatuses.fullyUnderwritten.label"
+    },
+    {
+      "position": 126,
+      "key": "receipt.decision-statuses.fully-underwritten.description",
+      "target": "receipt.decisionStatuses.fullyUnderwritten.description"
+    },
+    {
+      "position": 127,
+      "key": "receipt.decision-statuses.conditionally-approved.label",
+      "target": "receipt.decisionStatuses.conditionallyApproved.label"
+    },
+    {
+      "position": 128,
+      "key": "receipt.decision-statuses.conditionally-approved.description",
+      "target": "receipt.decisionStatuses.conditionallyApproved.description"
+    },
+    {
+      "position": 129,
+      "key": "receipt.decision-statuses.referred.label",
+      "target": "receipt.decisionStatuses.referred.label"
+    },
+    {
+      "position": 130,
+      "key": "receipt.decision-statuses.referred.description",
+      "target": "receipt.decisionStatuses.referred.description"
+    },
+    {
+      "position": 131,
+      "key": "receipt.decision-statuses.soft-declined.label",
+      "target": "receipt.decisionStatuses.softDeclined.label"
+    },
+    {
+      "position": 132,
+      "key": "receipt.decision-statuses.soft-declined.description",
+      "target": "receipt.decisionStatuses.softDeclined.description"
+    },
+    {
+      "position": 133,
+      "key": "receipt.decision-statuses.database-unavailable.label",
+      "target": "receipt.decisionStatuses.databaseUnavailable.label"
+    },
+    {
+      "position": 134,
+      "key": "receipt.decision-statuses.database-unavailable.description",
+      "target": "receipt.decisionStatuses.databaseUnavailable.description"
+    },
+    {
+      "position": 135,
+      "key": "receipt.documents-note",
+      "target": "receipt.documentsNote"
+    },
+    {
+      "position": 136,
+      "key": "receipt.confirmation-number-label",
+      "target": "receipt.confirmationNumberLabel"
+    },
+    {
+      "position": 137,
+      "key": "receipt.document-download-labels.application",
+      "target": "receipt.documentDownloadLabels.application"
+    },
+    {
+      "position": 138,
+      "key": "receipt.document-download-labels.payment",
+      "target": "receipt.documentDownloadLabels.payment"
+    },
+    {
+      "position": 139,
+      "key": "receipt.coverage-decisions.title",
+      "target": "receipt.coverageDecisions.title"
+    },
+    {
+      "position": 140,
+      "key": "receipt.coverage-decisions.description",
+      "target": "receipt.coverageDecisions.description"
+    },
+    {
+      "position": 141,
+      "key": "receipt.coverage-decisions.no-selections-message",
+      "target": "receipt.coverageDecisions.noSelectionsMessage"
+    },
+    {
+      "position": 142,
+      "key": "receipt.what-happens-next.title",
+      "target": "receipt.whatHappensNext.title"
+    },
+    {
+      "position": 216,
+      "key": "receipt.payment-notice",
+      "target": "receipt.paymentNotice"
+    },
+    {
+      "position": 318,
+      "key": "receipt.decision-label",
+      "target": "receipt.decision-label"
+    },
+    {
+      "position": 411,
+      "key": "receipt.email.subject",
+      "target": "receipt.email.subject"
+    },
+    {
+      "position": 412,
+      "key": "receipt.email.title",
+      "target": "receipt.email.title"
+    },
+    {
+      "position": 413,
+      "key": "receipt.email.intro",
+      "target": "receipt.email.intro"
+    },
+    {
+      "position": 414,
+      "key": "receipt.underwriting-note",
+      "target": "receipt.underwritingNote"
+    },
+    {
+      "position": 430,
+      "key": "receipt.email.summary",
+      "target": "receipt.email.summary"
+    },
+    {
+      "position": 431,
+      "key": "receipt.email.closing",
+      "target": "receipt.email.closing"
+    },
+    {
+      "position": 432,
+      "key": "receipt.email.signature",
+      "target": "receipt.email.signature"
+    }
+  ]
+}

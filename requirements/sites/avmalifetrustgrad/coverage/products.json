@@ -1,0 +1,144 @@
+{
+  "products": {
+    "li-group-term": {
+      "name": "Family Group Life",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-FGL-BRO.pdf",
+      "groupPolicySitus": "AL"
+    },
+    "li-10yr": {
+      "name": "10-Year Level Term Life Insurance",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-LTL-BRO.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "li-20yr": {
+      "name": "20-Year Level Term Life Insurance",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-LTL-BRO.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "li-add": {
+      "name": "Large Scale Accidental Death and Dismemberment Insurance",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMALIFE-ADD-BRO.pdf",
+      "groupPolicySitus": "AL"
+    },
+    "di-ltd": {
+      "name": "Long-Term Disability",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-DI-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "Guaranteed Acceptance allows up to $5,500 per month in combined member Long-Term Disability and Future Purchase Option benefits. Eligible members can choose up to $2,000 of the rider, subject to the elected LTD amount and the combined limit. LTD can reach $5,500 without the rider when work hours, earnings and age support the higher amount. Eligible members working at least 20 hours per week may apply for higher amounts with full underwriting. For members under age 50, LTD plus FPO cannot exceed $12,500 per month, and FPO cannot exceed the elected LTD amount."
+    },
+    "di-ltd-plus": {
+      "name": "Student Loan Disability Income (Supplemental Disability)",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-SDI-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "The monthly benefit cannot exceed the required monthly loan payment, rounded up to the next $100. Loan details are required. The 10-year plan and amounts above $500 require financial statements. The statement requirement is waived for the 5-year plan at $500 or less during the first 60 days after graduation."
+    },
+    "di-short-term": {
+      "name": "Short-Term Disability",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-FGL-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "Guaranteed Acceptance limit of $500 per month. Higher amounts for applicants working at least 20 hours per week depend on age and average monthly income."
+    },
+    "sh-critical-illness": {
+      "name": "Critical Illness",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-CI-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "The Guaranteed Acceptance limits are $10,000 for the member and $5,000 for the spouse. Higher limits are subject to satisfactory evidence of insurability."
+    },
+    "oo-professional": {
+      "name": "Professional Overhead Expense",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-POE-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "Guaranteed Acceptance limit of $300 per month. Higher amounts for applicants working at least 20 hours per week depend on eligible monthly business expenses."
+    },
+    "sh-hospital-income": {
+      "name": "Hospital Indemnity Insurance",
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-HIP-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "coverageNote": "Child eligibility through age 25 requires unmarried status. The graduate records also describe extended eligibility for qualifying honorably discharged children through age 29."
+    },
+    "di-basic-protection": {
+      "brochureUrl": "https://avmainsuranceservices.com/Downloads/AVMA/Brochures/AVMA-FGL-BRO.pdf",
+      "groupPolicySitus": "AL",
+      "definition": "Includes decreasing term life insurance, accidental death and dismemberment coverage, and an annual $600 rabies prophylaxis benefit, including titers."
+    }
+  },
+  "plannedRequirements": [
+    {
+      "id": "basic-protection-package",
+      "name": "Basic Protection Package production assignments",
+      "status": "planned",
+      "source": "MCR v78 Main!C214:AC214, Main!AF214, Main!AN214, Graduate program brochure",
+      "statement": "Package-only campaign links show the required Graduate LTD product. Verify production form mapping for GMA-GI L/H 1 as amended by GMA-JI-L and obtain the approved attestation and rate evidence."
+    },
+    {
+      "id": "family-group-life-chronic-illness-rider",
+      "name": "Family Group Life Chronic Illness Rider",
+      "status": "planned",
+      "source": "Main!C205:AA205; Riders!A50:H50",
+      "statement": "Confirm applicant-specific base thresholds and health questions for R44 before enabling the rider."
+    },
+    {
+      "id": "level-term-processing",
+      "name": "10-Year and 20-Year Level Term processing",
+      "status": "planned",
+      "source": "Main!C206:AA207",
+      "statement": "Confirm final rates and downstream form and signature assignments, including the non-QuickDecision Term Life form combination in Main!AA206:AA207."
+    },
+    {
+      "id": "large-scale-add-amounts",
+      "name": "Large Scale AD&D amount schedule",
+      "status": "planned",
+      "source": "Main!C208:AA208",
+      "statement": "Confirm the member $100,000–$200,000 schedule where the captured cell also includes BPP wording."
+    },
+    {
+      "id": "long-term-disability-and-riders",
+      "name": "Long-Term Disability age-60 floor and other riders",
+      "status": "planned",
+      "source": "MCR v78 Main!H205, Main!H209:L209, Disability!A30, Disability!D30, Riders!A7:G7, Riders!A39:H39",
+      "statement": "Confirm the guaranteed-issue floor at age 60 and which pathways permit COLA (R4a) and Own Occupation Plus (R33)."
+    },
+    {
+      "id": "student-loan-disability",
+      "name": "Student Loan Disability Income evidence",
+      "status": "planned",
+      "source": "Main!C210:AA210",
+      "statement": "Confirm the form for loan details, the required financial statements, and how loan repayment is verified and applied as a cap."
+    },
+    {
+      "id": "short-term-disability",
+      "name": "Short-Term Disability formula",
+      "status": "planned",
+      "source": "Main!C211:AA211",
+      "statement": "Confirm the age and income formula and the above-guaranteed-acceptance monthly maximum at 20 or more work hours."
+    },
+    {
+      "id": "professional-overhead-expense",
+      "name": "Professional Overhead Expense calculations",
+      "status": "planned",
+      "source": "Main!C213:AA213",
+      "statement": "Confirm the eligible expense percentage, the above-guaranteed-acceptance calculation, and paired waiting and benefit periods."
+    },
+    {
+      "id": "critical-illness-spouse",
+      "name": "Critical Illness spouse processing",
+      "status": "planned",
+      "source": "Main!C212:AA212",
+      "statement": "Confirm the spouse underwriting route above $5,000, questionnaire participation, and the spouse-to-member benefit cap."
+    },
+    {
+      "id": "hospital-indemnity-child-evidence",
+      "name": "Hospital Indemnity child evidence",
+      "status": "planned",
+      "source": "Main!C215:AA215",
+      "statement": "Confirm the unmarried attestation and evidence for the age extension through 29 for honorably discharged applicants."
+    },
+    {
+      "id": "graduate-production-assignments",
+      "name": "Graduate rate, legal and service assignments",
+      "status": "planned",
+      "source": "Main!C205:AA215; Graduate product plan",
+      "statement": "Confirm access to rate tables, approved Read & Sign copy, and production form and integration assignments."
+    }
+  ]
+}

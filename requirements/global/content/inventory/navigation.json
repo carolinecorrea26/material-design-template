@@ -1,0 +1,154 @@
+{
+  "placements": [
+    {
+      "position": 8,
+      "id": "footer",
+      "location": "Site footer",
+      "component": "AppFooter",
+      "when": "When the site footer is displayed",
+      "keys": [
+        "footer.administered-by-label",
+        "footer.underwritten-by.label",
+        "footer.underwritten-by.policy-form",
+        "footer.underwritten-by.address",
+        "insurer.logo",
+        "insurer.name",
+        "footer.links.terms-of-use",
+        "footer.links.privacy-notice",
+        "footer.links.disclosures"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 67,
+      "id": "footer-disclosures",
+      "location": "Site footer › Disclosures dialog",
+      "component": "AppFooter",
+      "when": "After opening Disclosures",
+      "keys": [
+        "footer.legal",
+        "insurer.ratings",
+        "insurer.ratings-note"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 9,
+      "id": "terms",
+      "location": "Site footer › Terms of Use dialog",
+      "component": "AppFooter",
+      "when": "After opening Terms of Use",
+      "keys": [
+        "footer.terms-of-use-content.title",
+        "footer.terms-of-use-content.sections",
+        "footer.terms-of-use-content.revision"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 10,
+      "id": "privacy",
+      "location": "Privacy Notice dialog opened from the footer, cookie notice, or SSN help",
+      "component": "AppFooter",
+      "when": "After opening Privacy Notice",
+      "keys": [
+        "footer.privacy-notice-content.title",
+        "footer.privacy-notice-content.sections"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 11,
+      "id": "cookie",
+      "location": "Fixed cookie notice at the bottom of the application viewport",
+      "component": "CookieDialog",
+      "when": "Until the cookie notice is dismissed",
+      "keys": [
+        "shared.cookie-banner.message",
+        "shared.cookie-banner.learn-more-label"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 12,
+      "id": "application-menu-resume",
+      "location": "Application menu › Continue Saved Application",
+      "component": "AppMenu",
+      "when": "When the application menu is open",
+      "keys": [
+        "navigation.menu.resume-description"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 13,
+      "id": "progress",
+      "location": "Application progress",
+      "component": "ProgressStep",
+      "when": "When the application progress navigation is displayed",
+      "keys": [
+        "navigation.progress-step-labels.getting-started",
+        "navigation.progress-step-labels.coverage-options",
+        "navigation.progress-step-labels.profile",
+        "navigation.progress-step-labels.application-review",
+        "navigation.progress-step-labels.esign-submit"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 57,
+      "id": "progress-accessibility",
+      "location": "Progress navigation and section editing",
+      "renderer": "src/components/navigation/ProgressStep.tsx",
+      "when": "When progress breadcrumbs or editable completed sections are rendered",
+      "keys": [
+        "interface.go-to-step",
+        "interface.breadcrumbs"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 58,
+      "id": "routed-progress-saved",
+      "location": "Application page save confirmation",
+      "component": "ProgressSavedSnackbar",
+      "when": "After successful forward navigation to the next application page",
+      "templates": [
+        "multi",
+        "express"
+      ],
+      "keys": [
+        "recovery.progress-saved"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 59,
+      "id": "embedded-progress-saved",
+      "location": "Embedded application section save confirmation",
+      "renderer": "src/components/layout/SinglePageSections.tsx",
+      "when": "After successful forward navigation to the next embedded application section",
+      "templates": [
+        "single"
+      ],
+      "keys": [
+        "recovery.progress-saved"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 60,
+      "id": "section-edit-label",
+      "location": "Completed section edit button",
+      "renderer": "src/components/navigation/StepEditButton.tsx",
+      "when": "When a completed section may be edited",
+      "templates": [
+        "single"
+      ],
+      "keys": [
+        "interface.edit-step"
+      ],
+      "channel": "Site"
+    }
+  ]
+}

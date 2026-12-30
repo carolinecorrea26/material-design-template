@@ -1,0 +1,453 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.di-ltd.reviewed-benefit-policy",
+      "key": "{{site}}.di-ltd.reviewed-benefit-policy",
+      "sourceReference": "Main!H279; Main!I279; Main!J279; Disability!A69; Disability!D69; Disability!E69; Disability!F69; Disability!G69",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.di-ltd.reviewed-benefit-policy",
+      "value": {
+        "version": 2,
+        "applicants": [
+          {
+            "applicantKey": "member",
+            "waitingPeriods": [
+              {
+                "key": "60-days",
+                "accidentDays": 60,
+                "sicknessDays": 60
+              },
+              {
+                "key": "90-days",
+                "accidentDays": 90,
+                "sicknessDays": 90
+              },
+              {
+                "key": "180-days",
+                "accidentDays": 180,
+                "sicknessDays": 180
+              }
+            ],
+            "benefitPeriods": [
+              "2-years",
+              "5-years",
+              "to-age-65"
+            ],
+            "ageBands": [
+              {
+                "minimumAge": 18,
+                "maximumAge": 54,
+                "maximum": 12000
+              },
+              {
+                "minimumAge": 55,
+                "maximumAge": 59,
+                "maximum": 10000
+              }
+            ],
+            "income": {
+              "fraction": 0.7,
+              "subtractExisting": false
+            },
+            "amountRuleKey": "{{site}}.di-ltd.reviewed-numeric.member.amount"
+          }
+        ],
+        "exclusiveProducts": [],
+        "provisional": true,
+        "revisit": [
+          "MainH279/DisabilityE69 say annual earned income, but the explicit E69 formula uses average monthly earnings. Use 70% of monthly earnings provisionally."
+        ],
+        "amountSource": "product-amount-rules"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.provisional-rate-outcome",
+      "key": "{{site}}.di-ltd.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.di-ltd.provisional-rate-outcome",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-ltd.selection-policy",
+      "key": "{{site}}.di-ltd.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md; MCR v78 Main!L279, Main!O279 and Riders!A7:G7",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.selection-policy",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [
+          {
+            "key": "rider.di.r4a",
+            "applicants": [
+              "member"
+            ],
+            "included": false,
+            "minimumBase": 0,
+            "minimumAge": 18,
+            "maximumAge": 59,
+            "requires": [],
+            "incompatible": [],
+            "amount": {
+              "kind": "none"
+            },
+            "excludedJurisdictions": []
+          }
+        ],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-ltd.journey-policy",
+      "key": "{{site}}.di-ltd.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.journey-policy",
+      "value": {
+        "underwritingByApplicant": {},
+        "version": 1,
+        "applicants": [
+          "member"
+        ],
+        "associationChoices": [
+          {
+            "key": "akron-bar-association",
+            "label": "Akron Bar Association"
+          },
+          {
+            "key": "alabama-state-bar",
+            "label": "Alabama State Bar"
+          },
+          {
+            "key": "american-mountain-guides-association",
+            "label": "American Mountain Guides Association"
+          },
+          {
+            "key": "american-osteopathic-association",
+            "label": "American Osteopathic Association"
+          },
+          {
+            "key": "american-society-of-acupuncturists",
+            "label": "American Society of Acupuncturists"
+          },
+          {
+            "key": "atlanta-bar-association",
+            "label": "Atlanta Bar Association"
+          },
+          {
+            "key": "bar-association-of-metropolitan-st-louis",
+            "label": "Bar Association of Metropolitan St. Louis"
+          },
+          {
+            "key": "dekalb-bar-association",
+            "label": "DeKalb Bar Association"
+          },
+          {
+            "key": "ga-trial-lawyers-association",
+            "label": "GA Trial Lawyers Association"
+          },
+          {
+            "key": "indianapolis-bar-association",
+            "label": "Indianapolis Bar Association"
+          },
+          {
+            "key": "kansas-bar-association",
+            "label": "Kansas Bar Association"
+          },
+          {
+            "key": "los-angeles-county-bar-association",
+            "label": "Los Angeles County Bar Association"
+          },
+          {
+            "key": "louisiana-dental-association",
+            "label": "Louisiana Dental Association"
+          },
+          {
+            "key": "ma-nurses-association",
+            "label": "MA Nurses Association"
+          },
+          {
+            "key": "ms-association-for-justice",
+            "label": "MS Association for Justice"
+          },
+          {
+            "key": "ms-dental-association",
+            "label": "MS Dental Association"
+          },
+          {
+            "key": "ms-society-of-cpas",
+            "label": "MS Society of CPAs"
+          },
+          {
+            "key": "maricopa-county-bar-association",
+            "label": "Maricopa County Bar Association"
+          },
+          {
+            "key": "missouri-society-of-cpas",
+            "label": "Missouri Society of CPAs"
+          },
+          {
+            "key": "national-press-club",
+            "label": "National Press Club"
+          },
+          {
+            "key": "new-haven-county-bar-association",
+            "label": "New Haven County Bar Association"
+          },
+          {
+            "key": "orange-county-bar-association-of-ca",
+            "label": "Orange County Bar Association of CA"
+          },
+          {
+            "key": "student-osteopathic-medical-association",
+            "label": "Student Osteopathic Medical Association"
+          },
+          {
+            "key": "us-equestrian-federation",
+            "label": "US Equestrian Federation"
+          },
+          {
+            "key": "usa-fencing",
+            "label": "USA Fencing"
+          }
+        ],
+        "defaultUnderwritingPathway": "FUW",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": null,
+          "defaultFrequency": "monthly",
+          "frequencyLocked": true,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "monthly"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-di-supp",
+            "financialFields": [
+              "average-monthly-income",
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.di-ltd.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-di-supp",
+            "financialFields": [
+              "average-monthly-income",
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "{{site}}.di-ltd.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default.",
+          "ATPE has explicit portfolio, residency, identifier, age, amount and health-flow assignments from Main!179:185 and user decisions. Detailed question wording, collection, rating and other source instructions retain their separate review dispositions. ATPE 20-Year uses approved QD processing for all permitted amounts based on QD LI row 79; its earlier provisional FUW choice is superseded. Core/Expanded QD distinctions remain source evidence."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-ltd.journey-residency",
+      "key": "{{site}}.di-ltd.journey-residency",
+      "sourceReference": "Master Client Requirements_09_28_2026_v78 (1).xlsx#Main!N279; User approval October 20, 2026",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.coveragePolicy.residency.di-ltd",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-GA",
+          "US-HI",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MS",
+          "US-NE",
+          "US-NJ",
+          "US-OK",
+          "US-PA",
+          "US-RI",
+          "US-TN",
+          "US-VA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": true,
+        "revisit": [
+          "The v78 product exclusions are approved. Mainland US plus DC remains the existing provisional country scope; Canadian, territory and foreign availability still requires separate evidence."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-ltd.rate-modifier-policy",
+      "key": "{{site}}.di-ltd.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.rate-modifier-policy",
+      "value": {
+        "version": 1,
+        "rules": [],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.di-ltd.rate-input-policy",
+      "key": "{{site}}.di-ltd.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.di-ltd.rate-input-policy",
+      "value": {
+        "version": 1,
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO279",
+            "Main!AP279",
+            "Main!AR279"
+          ],
+          "sourceText": "NONE - RATES ARE UNISEX & UNISMOKER\nn/a\nNo variations other than the available Plan Options: 1. Normal Retirement age / 2. 5 Year Duration / 3. 2 Year Duration",
+          "classes": [
+            "Single class"
+          ],
+          "selection": "single"
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "required",
+          "jurisdiction": "provisional",
+          "gender": "ignored",
+          "tobacco": "ignored",
+          "waitingPeriod": "provisional",
+          "benefitPeriod": "provisional",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO279",
+          "Main!AP279",
+          "Main!AR279"
+        ],
+        "authority": "provisional"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.di-ltd.rider-set",
+      "key": "ownership.{{site}}.di-ltd.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.di-ltd.rider-set",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    }
+  ]
+}

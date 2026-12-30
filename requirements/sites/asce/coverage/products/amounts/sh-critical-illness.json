@@ -1,0 +1,143 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.sh-critical-illness.amount.0",
+      "key": "{{site}}.sh-critical-illness.amount.0",
+      "displayId": 180828366757717,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-critical-illness.amount.0",
+      "productKey": "sh-critical-illness",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-critical-illness.amount.0",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.amount.1",
+      "key": "{{site}}.sh-critical-illness.amount.1",
+      "displayId": 179728855129506,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-critical-illness.amount.1",
+      "productKey": "sh-critical-illness",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-critical-illness.amount.1",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.amount.2",
+      "key": "{{site}}.sh-critical-illness.amount.2",
+      "displayId": 178629343501295,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-critical-illness.amount.2",
+      "productKey": "sh-critical-illness",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-critical-illness.amount.2",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.sh-critical-illness.amount.0",
+      "key": "{{site}}.sh-critical-illness.amount.0",
+      "displayId": 173004190682366,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-critical-illness.amount.0",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.amount.1",
+      "key": "{{site}}.sh-critical-illness.amount.1",
+      "displayId": 174103702310577,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-critical-illness.amount.1",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.amount.2",
+      "key": "{{site}}.sh-critical-illness.amount.2",
+      "displayId": 170805167425944,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-critical-illness.amount.2",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.sh-critical-illness.amount.0.0",
+      "key": "{{site}}.sh-critical-illness.amount.0.0",
+      "displayId": 207135171119543,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-critical-illness.amount.0",
+      "amountPatternKey": "{{site}}.sh-critical-illness.amount.0",
+      "minimum": 10000,
+      "maximum": 100000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.amount.1.0",
+      "key": "{{site}}.sh-critical-illness.amount.1.0",
+      "displayId": 274205292788784,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-critical-illness.amount.1",
+      "amountPatternKey": "{{site}}.sh-critical-illness.amount.1",
+      "minimum": 5000,
+      "maximum": 50000,
+      "increment": 5000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.amount.2.0",
+      "key": "{{site}}.sh-critical-illness.amount.2.0",
+      "displayId": 262110584112013,
+      "providedBy": null,
+      "sourceReference": "prototype:asce.sh-critical-illness.amount.2",
+      "amountPatternKey": "{{site}}.sh-critical-illness.amount.2",
+      "minimum": 5000,
+      "maximum": 25000,
+      "increment": 5000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

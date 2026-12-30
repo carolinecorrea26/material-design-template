@@ -446,12 +446,16 @@ it('reviews matching revisions, stages UAT, schedules production and rolls back 
 });
 
 it('looks up synthetic AMA records without changing application eligibility or storing applicant names', async () => {
-  const client = await api();
+  const configurationValues = ['ama', 'ama-gi', 'new-site'].map(siteKey => ({
+    siteKey, scope: 'site', configurationKey: 'applicantExperience.membershipLookup', value: { provider: 'ama-mock' },
+  }));
+  const client = await api({ database: { ...database, sites: [...database.sites, { id: 'new-site', key: 'new-site' }], configurationValues } });
   const identity = { siteKey: 'ama', firstName: 'Taylor', lastName: 'Morgan', birthDate: '1980-05-04' };
   const result = await client.request('/membership/ama-lookup', identity);
   expect(result.status).toBe(200);
   expect(result.data).toMatchObject({ mode: 'mock', provider: 'ama-mock', status: 'matched', isMember: true, identity: { firstName: 'Taylor', lastName: 'Morgan', birthDate: '1980-05-04' } });
   expect((await client.request('/membership/ama-lookup', { ...identity, siteKey: 'ama-gi' })).data).toEqual(result.data);
+  expect((await client.request('/membership/ama-lookup', { ...identity, siteKey: 'new-site' })).data).toEqual(result.data);
   expect(result.data.medicalEducationNumber).toMatch(/^MOCK-ME-\d{10}$/);
   expect((await client.request('/membership/ama-lookup', identity)).data).toEqual(result.data);
   expect((await client.request('/membership/ama-lookup', { ...identity, firstName: 'Nonmember' })).data).toMatchObject({ status: 'matched', isMember: false });

@@ -1,0 +1,192 @@
+{
+  "bindings": [
+    {
+      "position": 217,
+      "key": "beneficiary.title",
+      "target": [
+        "pages.beneficiary.title"
+      ]
+    },
+    {
+      "position": 218,
+      "key": "beneficiary.subhead",
+      "target": [
+        "pages.beneficiary.subhead"
+      ]
+    },
+    {
+      "position": 219,
+      "key": "beneficiary.breadcrumb",
+      "target": [
+        "pages.beneficiary.navTitle"
+      ]
+    },
+    {
+      "position": 220,
+      "key": "beneficiary.loading",
+      "target": [
+        "navigation.transitionMessages.beneficiary"
+      ]
+    },
+    {
+      "position": 221,
+      "key": "beneficiary.error.missing",
+      "target": [
+        "beneficiary.missingBeneficiaryError"
+      ]
+    },
+    {
+      "position": 222,
+      "key": "beneficiary.no-products",
+      "target": [
+        "beneficiary.noApplicantProductsMessage"
+      ]
+    },
+    {
+      "position": 223,
+      "key": "beneficiary.full",
+      "target": [
+        "beneficiary.noMoreOnlineMessage"
+      ]
+    },
+    {
+      "position": 224,
+      "key": "beneficiary.dialog.edit-title",
+      "target": [
+        "dialogs.beneficiary.editTitle"
+      ]
+    },
+    {
+      "position": 225,
+      "key": "beneficiary.apply.title",
+      "target": [
+        "dialogs.beneficiary.applyToOthersTitle"
+      ]
+    },
+    {
+      "position": 226,
+      "key": "beneficiary.apply.prompt",
+      "target": [
+        "dialogs.beneficiary.applyToOthersPrompt"
+      ]
+    },
+    {
+      "position": 272,
+      "key": "beneficiary.apply.error-empty",
+      "target": "beneficiary.apply.error-empty"
+    },
+    {
+      "position": 273,
+      "key": "beneficiary.dialog.save",
+      "target": "beneficiary.dialog.save"
+    },
+    {
+      "position": 274,
+      "key": "beneficiary.designation.remaining",
+      "target": "beneficiary.designation.remaining"
+    },
+    {
+      "position": 275,
+      "key": "beneficiary.designation.remaining-one",
+      "target": "beneficiary.designation.remaining-one"
+    },
+    {
+      "position": 276,
+      "key": "beneficiary.error.no-unassigned-share",
+      "target": "beneficiary.error.no-unassigned-share"
+    },
+    {
+      "position": 277,
+      "key": "beneficiary.share.remaining",
+      "target": "beneficiary.share.remaining"
+    },
+    {
+      "position": 278,
+      "key": "beneficiary.help.what-is",
+      "target": "beneficiary.help.what-is"
+    },
+    {
+      "position": 279,
+      "key": "beneficiary.help.share",
+      "target": "beneficiary.help.share"
+    },
+    {
+      "position": 280,
+      "key": "beneficiary.designation.primary",
+      "target": "beneficiary.designation.primary"
+    },
+    {
+      "position": 281,
+      "key": "beneficiary.designation.contingent",
+      "target": "beneficiary.designation.contingent"
+    },
+    {
+      "position": 282,
+      "key": "beneficiary.note.replaces-prior",
+      "target": "beneficiary.note.replaces-prior"
+    },
+    {
+      "position": 283,
+      "key": "beneficiary.note.new-insurance",
+      "target": "beneficiary.note.new-insurance"
+    },
+    {
+      "position": 284,
+      "key": "beneficiary.dialog.add-title",
+      "target": [
+        "dialogs.beneficiary.addTitle",
+        "beneficiary.dialog.add-title"
+      ]
+    },
+    {
+      "position": 285,
+      "key": "beneficiary.apply.confirm",
+      "target": "beneficiary.apply.confirm"
+    },
+    {
+      "position": 286,
+      "key": "beneficiary.apply.cancel",
+      "target": "beneficiary.apply.cancel"
+    },
+    {
+      "position": 287,
+      "key": "beneficiary.individual-label",
+      "target": "beneficiary.individual-label"
+    },
+    {
+      "position": 288,
+      "key": "beneficiary.dialog.library-label",
+      "target": "beneficiary.dialog.library-label"
+    },
+    {
+      "position": 289,
+      "key": "beneficiary.trust-label",
+      "target": "beneficiary.trust-label"
+    },
+    {
+      "position": 290,
+      "key": "beneficiary.dialog.cancel",
+      "target": "beneficiary.dialog.cancel"
+    },
+    {
+      "position": 291,
+      "key": "beneficiary.error.designation-full",
+      "target": "beneficiary.error.designation-full"
+    },
+    {
+      "position": 292,
+      "key": "beneficiary.error.trust-exists",
+      "target": "beneficiary.error.trust-exists"
+    },
+    {
+      "position": 293,
+      "key": "beneficiary.error.one-trust",
+      "target": "beneficiary.error.one-trust"
+    },
+    {
+      "position": 294,
+      "key": "beneficiary.error.individual-exists",
+      "target": "beneficiary.error.individual-exists"
+    }
+  ]
+}

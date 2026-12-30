@@ -5,7 +5,7 @@ import { Box } from "@mui/material";
 import EligibilityFields, { type EligibilityValues } from "./EligibilityFields";
 
 /**
- * EligibilityFields is a shared Date of Birth, ZIP and State group used by Eligibility, the Home page's
+ * EligibilityFields is a shared Date of Birth, ZIP, State and Gender group used by Eligibility, the Home page's
  * quote entry card and inside QuoteCalculator's eligibility-collection step.
  * ZIP auto-derives State (deriveStateProvinceFromZipOrPostalCode); editing
  * ZIP again re-derives it, but a manual State edit isn't overwritten until
@@ -24,7 +24,7 @@ const meta = {
 export default meta;
 
 function EligibilityDemo({
-  initialValues = { birthday: "", zipCode: "", state: "" },
+  initialValues = { birthday: "", zipCode: "", state: "", gender: "" },
   attempted = false,
   eligibilityError,
 }: {
@@ -51,7 +51,7 @@ export const Default: StoryObj = {
 
 export const ZipAutoDerivesState: StoryObj = {
   name: "ZIP auto-derives State (try editing ZIP)",
-  render: () => <EligibilityDemo initialValues={{ birthday: "", zipCode: "10001", state: "NY" }} />,
+  render: () => <EligibilityDemo initialValues={{ birthday: "", zipCode: "10001", state: "NY", gender: "female" }} />,
   parameters: { standalone: true,
     docs: {
       description: {
@@ -71,7 +71,7 @@ export const AgeIneligible: StoryObj = {
   name: "Ineligible applicant",
   render: () => (
     <EligibilityDemo
-      initialValues={{ birthday: "1940-01-01", zipCode: "10001", state: "NY" }}
+      initialValues={{ birthday: "1940-01-01", zipCode: "10001", state: "NY", gender: "female" }}
       attempted
       eligibilityError={requirementValidationMessage("applicant-ineligible")}
     />

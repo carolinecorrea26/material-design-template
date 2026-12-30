@@ -1,0 +1,75 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.template.coveragePolicy.lifeAggregate",
+      "key": "{{site}}.template.coveragePolicy.lifeAggregate",
+      "sourceReference": "Main!H205:I205; Main!K205:K207",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.coveragePolicy.lifeAggregate",
+      "value": {
+        "version": 1,
+        "groups": [
+          {
+            "key": "{{site}}.life-per-person",
+            "applicantKeys": [
+              "member"
+            ],
+            "productKeys": [
+              "li-group-term",
+              "li-10yr",
+              "li-20yr"
+            ],
+            "maximum": 2000000
+          },
+          {
+            "key": "{{site}}.life-spouse",
+            "applicantKeys": [
+              "spouse"
+            ],
+            "productKeys": [
+              "li-group-term",
+              "li-10yr",
+              "li-20yr"
+            ],
+            "maximum": 1000000
+          }
+        ]
+      },
+      "position": 24
+    },
+    {
+      "id": "{{site}}.template.coveragePolicy.lifeAggregateParticipation",
+      "key": "{{site}}.template.coveragePolicy.lifeAggregateParticipation",
+      "sourceReference": "Main!H205:I205; Main!K205:K207",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.coveragePolicy.lifeAggregateParticipation",
+      "value": {
+        "version": 1,
+        "mode": "configured",
+        "provisional": false,
+        "reason": "Graduate Life portfolio limits"
+      },
+      "position": 25
+    },
+    {
+      "id": "{{site}}.rates.reviewed-presentation",
+      "key": "{{site}}.rates.reviewed-presentation",
+      "sourceReference": "Graduate rate access and premiums are unconfirmed",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "rates.reviewed-presentation",
+      "value": {
+        "version": 1,
+        "praseConfigured": false,
+        "quoteToolEnabled": false,
+        "coverageQuoteEnabled": false
+      },
+      "position": 26
+    }
+  ]
+}

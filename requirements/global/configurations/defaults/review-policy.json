@@ -1,0 +1,97 @@
+{
+  "configurationValues": [
+    {
+      "id": "global:shared.review-policy",
+      "key": "global:shared.review-policy",
+      "configurationKey": "shared.review-policy",
+      "scope": "global",
+      "siteKey": null,
+      "hostingAssociationKey": null,
+      "position": 0,
+      "value": {
+        "version": 1,
+        "blocks": [
+          {
+            "key": "connecticut-underwritten-notice",
+            "title": "Connecticut notice",
+            "paragraphs": [
+              "REVIEW THE ANSWERS ON THIS APPLICATION CAREFULLY. IF ANY OF YOUR ANSWERS ARE INCORRECT OR UNTRUE, EVEN IF UNINTENTIONAL, THE COMPANY MAY HAVE THE RIGHT TO DENY BENEFITS OR RESCIND YOUR COVERAGE IF THE MISREPRESENTATION IS DEEMED TO BE MATERIAL."
+            ],
+            "fields": [],
+            "placement": "before-member-signature",
+            "when": {
+              "jurisdictions": [
+                "CT"
+              ],
+              "underwritingFlag": true
+            },
+            "sourceReferences": [
+              "Read & Sign!B118",
+              "Read & Sign!B119",
+              "User decision November 13, 2026: also immediately above member Review acknowledgement"
+            ]
+          },
+          {
+            "key": "supplemental-health-attestation",
+            "title": "Supplemental health attestation",
+            "paragraphs": [
+              "I HEREBY ATTEST THAT I AM PURCHASING THIS POLICY AS A SUPPLEMENT TO MY HEALTH COVERAGE, WHICH MEETS THE FEDERAL REQUIREMENT OF MINIMUM ESSENTIAL COVERAGE."
+            ],
+            "fields": [],
+            "placement": "before-signature",
+            "fontSizePt": 14,
+            "when": {
+              "categories": [
+                "SH"
+              ]
+            },
+            "sourceReferences": [
+              "Read & Sign!B115:B116"
+            ]
+          }
+        ],
+        "premiumContributionStatement": "PLEASE READ CAREFULLY THE STATEMENTS BELOW\n\nI understand that payment of a premium contribution for insurance does not mean that there is any coverage in force before the effective date as specified by New York Life.",
+        "importantNotice": {
+          "defaultDocument": "standard",
+          "byJurisdiction": {
+            "NM": "new-mexico",
+            "VA": "virginia"
+          }
+        },
+        "documentLinks": [
+          {
+            "text": "IMPORTANT NOTICE",
+            "section": "read-and-sign",
+            "document": "important-notice"
+          },
+          {
+            "text": "Important Notice",
+            "section": "electronic-consent",
+            "document": "important-notice"
+          },
+          {
+            "text": "New York Life Online Privacy Notice",
+            "section": "electronic-consent",
+            "document": "privacy-notice"
+          }
+        ],
+        "underwritingFlag": {
+          "rules": [
+            {
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "categories": [
+                "LI",
+                "DI",
+                "OO"
+              ]
+            }
+          ]
+        }
+      },
+      "sourceReference": "Shared Read & Sign default, Master Client Requirements v78; existing confirmed consent/authorization decisions. Effective Sites may assign a policy override."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "products": {
+    "li-term": {
+      "groupPolicySitus": "AL"
+    },
+    "li-50plus": {
+      "groupPolicySitus": "AL",
+      "name": "Senior Term Life Insurance"
+    },
+    "li-add": {
+      "groupPolicySitus": "AL"
+    },
+    "di-ltd": {
+      "groupPolicySitus": "AL"
+    },
+    "li-10yr": {
+      "groupPolicySitus": "AL"
+    },
+    "li-20yr": {
+      "groupPolicySitus": "AL"
+    }
+  }
+}

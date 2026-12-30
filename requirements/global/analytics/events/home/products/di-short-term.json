@@ -1,0 +1,72 @@
+{
+  "analyticsTags": [
+    {
+      "position": 593,
+      "id": "portal.v1/home/field/quote-amount%3Adi-short-term",
+      "pageId": "home",
+      "elementKey": "quote-amount:di-short-term",
+      "label": "Group Short Term Disability Insurance amount",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "isitrust",
+        "waepa"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Group Short Term Disability Insurance amount; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Quote drawer open; Quote product selected",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    },
+    {
+      "position": 614,
+      "id": "portal.v1/home/field/quote-selection%3Adi-short-term",
+      "pageId": "home",
+      "elementKey": "quote-selection:di-short-term",
+      "label": "Group Short Term Disability Insurance selection",
+      "kind": "field",
+      "events": [
+        "change"
+      ],
+      "trigger": "Selection or input changes; values excluded",
+      "sites": [
+        "isitrust",
+        "waepa"
+      ],
+      "status": "proposed",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track interaction with Group Short Term Disability Insurance selection; never collect the entered value.",
+      "source": "prototype-definition",
+      "sourceFile": "src/config/fields/inspectionInventory.ts",
+      "condition": "Quote drawer open; Quote results shown",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

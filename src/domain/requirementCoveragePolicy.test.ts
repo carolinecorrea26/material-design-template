@@ -8,11 +8,11 @@ import { coverageFactFieldIds } from "../config/fields/coverageFactFields";
 import { getCategoryQuestionFieldIds } from "../config/coverageQuestionRequirements";
 import { coverageConfigurationDefinitions, coverageRequirementAssignments, applyRequirementCoveragePolicy, requirementCoverageAmounts, requirementCoverageSubmitAlert } from "./requirementCoveragePolicy";
 import { parseCoverageAssignments } from "./requirementCoverageValidation.mjs";
-import { configurationRows } from "../pages/admin/library/configurationRows";
+import { configurationRows } from "../pages/admin/library/configurations/configurationRows";
 import { freshStartSource } from './freshStartCatalog';
-import { libraryRequirementRows } from "../pages/admin/library/libraryRequirementRows";
-import { fieldSurfaceRows } from "../pages/admin/library/fieldSurfaceRows";
-import { storedLibraryRows } from "../pages/admin/library/storedLibraryModel";
+import { libraryRequirementRows } from "../pages/admin/library/rules/libraryRequirementRows";
+import { fieldSurfaceRows } from "../pages/admin/library/fields/fieldSurfaceRows";
+import { storedLibraryRows } from "../pages/admin/library/shared/storedLibraryModel";
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const catalog = { ...validateSharedCatalog(readSharedCatalogFile()), revision: "test:coverage-json" };

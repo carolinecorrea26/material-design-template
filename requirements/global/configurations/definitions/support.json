@@ -1,0 +1,87 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "features.virtualAssistantEnabled",
+      "key": "features.virtualAssistantEnabled",
+      "definition": {
+        "path": [
+          "features",
+          "virtualAssistantEnabled"
+        ],
+        "metadata": {
+          "label": "Show the virtual assistant",
+          "group": "Support",
+          "description": "Enables the virtual assistant launcher and its inactivity behavior. On by default for all Sites.",
+          "scope": "Global template"
+        },
+        "target": null
+      },
+      "position": 0
+    },
+    {
+      "id": "features.inactivityHelpSeconds",
+      "key": "features.inactivityHelpSeconds",
+      "definition": {
+        "path": [
+          "features",
+          "inactivityHelpSeconds"
+        ],
+        "metadata": {
+          "label": "Virtual assistant inactivity delay (seconds)",
+          "group": "Support",
+          "description": "Whole seconds of inactivity in a visible tab before the virtual assistant opens automatically. The automatic prompt appears at most once per Site per browser tab. A Site can set zero to keep the launcher manual.",
+          "scope": "Global template"
+        },
+        "target": null
+      },
+      "position": 0
+    },
+    {
+      "id": "features.chat",
+      "key": "features.chat",
+      "definition": {
+        "path": [
+          "features",
+          "chat"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 273759357987610,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/features.chat"
+    },
+    {
+      "id": "features.chatUrl",
+      "key": "features.chatUrl",
+      "definition": {
+        "path": [
+          "features",
+          "chatUrl"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 103482757491363,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/features.chatUrl"
+    },
+    {
+      "id": "features.scheduleUrl",
+      "key": "features.scheduleUrl",
+      "position": 0,
+      "definition": {
+        "path": [
+          "features",
+          "scheduleUrl"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": null
+      }
+    }
+  ]
+}

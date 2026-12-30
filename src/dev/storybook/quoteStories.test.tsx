@@ -25,7 +25,7 @@ it('runs the shared election check and continues from Quote to Membership', asyn
     await act(async () => root.render(<MemoryRouter>{render({}, { id: 'quote-handoff', loaded: { catalog } })}</MemoryRouter>));
     expect(document.querySelector('input[name="qc-birth-date"]')).toBeNull();
     await select('input[name="coverage-categories"][value="LI"]');
-    await select('input[name="gender"][value="female"]');
+    expect(document.querySelector('input[name="gender"]')).toBeNull();
     await select('input[name="smoker"][value="no"]');
     await clickButton('See my quote');
     await clickButton('Apply for coverage');

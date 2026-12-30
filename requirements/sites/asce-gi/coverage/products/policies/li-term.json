@@ -1,0 +1,205 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.template.li-term.rider-set",
+      "key": "{{site}}.template.li-term.rider-set",
+      "sourceReference": "MCR v78 Main!L171, AT171",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.rider-set",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.li-term.selection-policy",
+      "key": "{{site}}.template.li-term.selection-policy",
+      "sourceReference": "MCR v78 Main!H171:L171; Read & Sign!C30",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.selection-policy",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": false,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.li-term.journey-residency",
+      "key": "{{site}}.template.li-term.journey-residency",
+      "sourceReference": "MCR v78 Main!M171:N171",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.journey-residency",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "CA-AB",
+          "US-AZ",
+          "US-AR",
+          "CA-BC",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-LA",
+          "US-ME",
+          "CA-MB",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "CA-NB",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "CA-NL",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "CA-NT",
+          "CA-NS",
+          "CA-NU",
+          "US-OH",
+          "US-OK",
+          "CA-ON",
+          "US-OR",
+          "US-PA",
+          "CA-PE",
+          "US-PR",
+          "US-RI",
+          "CA-SK",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY",
+          "CA-YT"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.template.li-term.journey-policy",
+      "key": "{{site}}.template.li-term.journey-policy",
+      "sourceReference": "MCR v78 Main!D171:G171, R171:AB171 and AE171; Attestation Online and PDF!C10",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.journey-policy",
+      "value": {
+        "version": 1,
+        "applicants": [
+          "member"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "GI",
+        "healthPageByUnderwriting": {
+          "GI": null
+        },
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "none",
+          "methods": [],
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": false
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-10500-1",
+                "rating": "G-10500-1",
+                "issue": "G-10500-1",
+                "xml": "G-10500-1",
+                "pdf": "G-10500-1",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Verify the production filing and submission mapping for GMA-GI L/H1."
+        ]
+      },
+      "position": 0
+    }
+  ]
+}

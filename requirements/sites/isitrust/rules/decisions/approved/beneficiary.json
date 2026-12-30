@@ -1,0 +1,306 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.beneficiary-notes.isitrust",
+      "sourceReference": "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "beneficiary-designation-notes",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "selected": {
+          "version": 1,
+          "notes": [
+            {
+              "productKeys": [
+                "li-10yr"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to new insurance issued on the basis of this application. If you currently have insurance and wish to change your beneficiary, contact the Plan Administrator for the proper form",
+              "sourceReferences": [
+                "Beneficiary Note!C2",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            },
+            {
+              "productKeys": [
+                "li-20yr"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to new insurance issued on the basis of this application. If you currently have insurance and wish to change your beneficiary, contact the Plan Administrator for the proper form",
+              "sourceReferences": [
+                "Beneficiary Note!C2",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            },
+            {
+              "productKeys": [
+                "li-50plus"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to all life insurance under this insurance plan and, if I am already covered under the plan, I hereby revoke any prior beneficiary designation.",
+              "sourceReferences": [
+                "Beneficiary Note!C3",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            },
+            {
+              "productKeys": [
+                "li-add"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to all life insurance under this insurance plan and, if I am already covered under the plan, I hereby revoke any prior beneficiary designation.",
+              "sourceReferences": [
+                "Beneficiary Note!C3",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            },
+            {
+              "productKeys": [
+                "li-group-term"
+              ],
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "text": "I make the following beneficiary designation with respect to all life insurance under this insurance plan and, if I am already covered under the plan, I hereby revoke any prior beneficiary designation.",
+              "sourceReferences": [
+                "Beneficiary Note!C3",
+                "User decision October 20, 2026; Beneficiary Note!C2:C3/C6: apply the common notes to current Sites with CSEA's dedicated AD&D wording; child automatic beneficiaries and PDF scope remain separate"
+              ]
+            }
+          ]
+        },
+        "sourceReferences": [
+          "Beneficiary Note!A2:C3"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.beneficiary-notes",
+            "column": "value"
+          }
+        ],
+        "preserved": "Automatic child beneficiaries, collection/percentage validation, existing CSEA provisional product identity and deferred PDF work; ABE Review is unchanged"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.beneficiary-participation",
+      "sourceReference": "User decision October 20, 2026: apply Main!AB126/AB278 adult restrictions and dedicated ATPE Main!AB182/AB184/AB185 participation flags; suppress general ISITRUST AD&D per AB282",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "beneficiary-participation",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 20, 2026: apply Main!AB126/AB278 adult restrictions and dedicated ATPE Main!AB182/AB184/AB185 participation flags; suppress general ISITRUST AD&D per AB282",
+        "approvalStatus": "approved",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReconciliation": "approved",
+        "selected": [
+          {
+            "siteKey": "ama",
+            "policy": {
+              "version": 1,
+              "rules": [
+                {
+                  "productKey": "li-premier-accident",
+                  "applicantKey": "spouse",
+                  "collect": false
+                }
+              ]
+            }
+          },
+          {
+            "siteKey": "isitrust",
+            "policy": {
+              "version": 1,
+              "rules": [
+                {
+                  "productKey": "li-add",
+                  "applicantKey": "member",
+                  "associationKeys": [
+                    "akron-bar-association",
+                    "alabama-state-bar",
+                    "american-mountain-guides-association",
+                    "american-osteopathic-association",
+                    "american-society-of-acupuncturists",
+                    "atlanta-bar-association",
+                    "bar-association-of-metropolitan-st-louis",
+                    "dekalb-bar-association",
+                    "ga-trial-lawyers-association",
+                    "indianapolis-bar-association",
+                    "kansas-bar-association",
+                    "los-angeles-county-bar-association",
+                    "louisiana-dental-association",
+                    "ma-nurses-association",
+                    "ms-association-for-justice",
+                    "ms-dental-association",
+                    "ms-society-of-cpas",
+                    "maricopa-county-bar-association",
+                    "missouri-society-of-cpas",
+                    "national-press-club",
+                    "new-haven-county-bar-association",
+                    "orange-county-bar-association-of-ca",
+                    "student-osteopathic-medical-association",
+                    "us-equestrian-federation",
+                    "usa-fencing"
+                  ],
+                  "collect": false
+                },
+                {
+                  "productKey": "li-add",
+                  "applicantKey": "spouse",
+                  "associationKeys": [
+                    "akron-bar-association",
+                    "alabama-state-bar",
+                    "american-mountain-guides-association",
+                    "american-osteopathic-association",
+                    "american-society-of-acupuncturists",
+                    "atlanta-bar-association",
+                    "bar-association-of-metropolitan-st-louis",
+                    "dekalb-bar-association",
+                    "ga-trial-lawyers-association",
+                    "indianapolis-bar-association",
+                    "kansas-bar-association",
+                    "los-angeles-county-bar-association",
+                    "louisiana-dental-association",
+                    "ma-nurses-association",
+                    "ms-association-for-justice",
+                    "ms-dental-association",
+                    "ms-society-of-cpas",
+                    "maricopa-county-bar-association",
+                    "missouri-society-of-cpas",
+                    "national-press-club",
+                    "new-haven-county-bar-association",
+                    "orange-county-bar-association-of-ca",
+                    "student-osteopathic-medical-association",
+                    "us-equestrian-federation",
+                    "usa-fencing"
+                  ],
+                  "collect": false
+                },
+                {
+                  "productKey": "li-group-term",
+                  "applicantKey": "spouse",
+                  "associationKeys": [
+                    "akron-bar-association",
+                    "alabama-state-bar",
+                    "american-mountain-guides-association",
+                    "american-osteopathic-association",
+                    "american-society-of-acupuncturists",
+                    "atlanta-bar-association",
+                    "bar-association-of-metropolitan-st-louis",
+                    "dekalb-bar-association",
+                    "ga-trial-lawyers-association",
+                    "indianapolis-bar-association",
+                    "kansas-bar-association",
+                    "los-angeles-county-bar-association",
+                    "louisiana-dental-association",
+                    "ma-nurses-association",
+                    "ms-association-for-justice",
+                    "ms-dental-association",
+                    "ms-society-of-cpas",
+                    "maricopa-county-bar-association",
+                    "missouri-society-of-cpas",
+                    "national-press-club",
+                    "new-haven-county-bar-association",
+                    "orange-county-bar-association-of-ca",
+                    "student-osteopathic-medical-association",
+                    "us-equestrian-federation",
+                    "usa-fencing"
+                  ],
+                  "collect": false
+                },
+                {
+                  "productKey": "li-add",
+                  "applicantKey": "member",
+                  "associationKeys": [
+                    "association-of-texas-professional-educators"
+                  ],
+                  "collect": false
+                },
+                {
+                  "productKey": "sh-critical-illness",
+                  "applicantKey": "member",
+                  "associationKeys": [
+                    "association-of-texas-professional-educators"
+                  ],
+                  "collect": true
+                },
+                {
+                  "productKey": "li-50plus",
+                  "applicantKey": "member",
+                  "associationKeys": [
+                    "association-of-texas-professional-educators"
+                  ],
+                  "collect": false
+                },
+                {
+                  "productKey": "li-add",
+                  "applicantKey": "spouse",
+                  "associationKeys": [
+                    "association-of-texas-professional-educators"
+                  ],
+                  "collect": false
+                },
+                {
+                  "productKey": "sh-critical-illness",
+                  "applicantKey": "spouse",
+                  "associationKeys": [
+                    "association-of-texas-professional-educators"
+                  ],
+                  "collect": true
+                },
+                {
+                  "productKey": "li-50plus",
+                  "applicantKey": "spouse",
+                  "associationKeys": [
+                    "association-of-texas-professional-educators"
+                  ],
+                  "collect": false
+                }
+              ]
+            }
+          }
+        ],
+        "sourceReferences": [
+          "Main!AB126",
+          "Main!AB278",
+          "Main!AB182",
+          "Main!AB184",
+          "Main!AB185",
+          "Main!AB282"
+        ],
+        "interpretation": "Apply explicit source selection flags through reusable Site/product/applicant/Association rules. ATPE CI participates despite its SH category; ATPE AD&D and Graded Benefit Life do not. General Group Term spouse and AMA dependent Premier Accident spouse do not select beneficiaries. No automatic-beneficiary statement is invented. Existing child rules and other product/applicant collection remain separate.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "ama.beneficiary-participation",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.beneficiary-participation",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

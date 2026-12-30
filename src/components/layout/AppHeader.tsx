@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useLocation } from "react-router-dom";
 
 import {
@@ -9,11 +9,11 @@ import {
   LinearProgress,
   Stack,
   Toolbar,
-  Typography,
 } from "@mui/material";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import ShoppingCartRoundedIcon from "@mui/icons-material/ShoppingCartRounded";
 import AppMenu from "./AppMenu";
+import HeaderBrand from "./HeaderBrand";
 import AppDrawer from "../layout/AppDrawer";
 import { getConfiguredPages, getPagePath } from "../../config/pages";
 import { getFormProgressPercent, isFormPage } from "../../config/formFlow";
@@ -44,7 +44,6 @@ export default function AppHeader({
   // Utility variants (advisorLogin, advisorSend, resumeEmailCode) show logo only.
   const showMenu = variant === "applicationForm" || variant === "homepage";
 
-  const [imageError, setImageError] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const [summarySource, setSummarySource] = useState<
@@ -59,8 +58,6 @@ export default function AppHeader({
   const summaryBadgeCount = useCoverageCartBadge();
 
   const { pathname } = useLocation();
-
-  useEffect(() => setImageError(false), [effectiveBranding.logo]);
 
   const normalizedPath =
     pathname.length > 1 && pathname.endsWith("/")
@@ -100,7 +97,6 @@ export default function AppHeader({
           backgroundColor: "background.paper",
           borderBottom: "none",
           boxShadow: "none",
-          pt: 2,
         }}
       >
         <Toolbar
@@ -108,9 +104,8 @@ export default function AppHeader({
             width: "100%",
             marginLeft: "auto",
             marginRight: "auto",
-            minHeight: "40px !important",
+            minHeight: "auto !important",
             px: { xs: 2, sm: 3, md: 4 },
-            gap: 1,
             alignItems: "stretch",
             flexDirection: "column",
           }}
@@ -118,42 +113,18 @@ export default function AppHeader({
           <Box
             sx={{
               width: "100%",
+              minHeight: 56,
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
               gap: 2,
             }}
           >
-            <Box sx={{ display: "flex", alignItems: "center", minWidth: 0 }}>
-              {imageError ? (
-                <Typography
-                  variant="h6"
-                  noWrap
-                  sx={{ cursor: variant === 'recovery' ? 'default' : 'pointer' }}
-                  onClick={variant === 'recovery' ? undefined : () => void router.navigate(getPagePath("home"))}
-                >
-                  {effectiveBranding.name}
-                </Typography>
-              ) : (
-                <Box
-                  component="img"
-                  src={effectiveBranding.logo}
-                  alt={effectiveBranding.logoAlt}
-                  onError={() => setImageError(true)}
-                  onClick={variant === 'recovery' ? undefined : () => void router.navigate(getPagePath("home"))}
-                  sx={{
-                    height: "auto",
-                    width: "auto",
-                    maxWidth: { xs: 200, sm: 250 },
-                    maxHeight: 35,
-                    display: "block",
-                    cursor: variant === 'recovery' ? 'default' : 'pointer',
-                  }}
-                />
-              )}
-            </Box>
+            <HeaderBrand branding={effectiveBranding}
+              onClick={variant === 'recovery' ? undefined : () => void router.navigate(getPagePath("home"))} />
 
-            <Box sx={{ ml: "auto", minWidth: 0, textAlign: "right" }}>
+            {/* Align the 18px menu glyph with the gutter while keeping its 44px target. */}
+            <Box sx={{ ml: "auto", flexShrink: 0, mr: showMenu ? "-13px" : 0 }}>
               <Stack direction="row" spacing={0.75} alignItems="center">
                 {showSummaryIcon && (
                   <IconButton
@@ -169,7 +140,7 @@ export default function AppHeader({
                       setIsSummaryOpen(true);
                     }}
                     size="small"
-                    sx={{ borderRadius: 1, gap: 0.5 }}
+                    sx={{ width: 44, height: 44, borderRadius: 1, gap: 0.5 }}
                   >
                     <Badge
                       badgeContent={summaryBadgeCount}
@@ -184,6 +155,7 @@ export default function AppHeader({
                 {showMenu && (
                   <IconButton
                     aria-label="Open application navigation menu"
+                    sx={{ width: 44, height: 44 }}
                     onClick={() => setIsMenuOpen(true)}
                     size="small"
                   >
@@ -207,7 +179,6 @@ export default function AppHeader({
                     md: "calc(100% + 64px)",
                   },
                   mx: { xs: -2, sm: -3, md: -4 },
-                  mt: 2,
                   "& .MuiLinearProgress-bar": {
                     bgcolor: "primary.main",
                   },

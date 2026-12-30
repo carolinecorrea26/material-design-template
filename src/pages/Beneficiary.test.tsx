@@ -3,6 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import Beneficiary from "./Beneficiary";
+import { buildDocumentSections } from "../components/content/applicationDocumentSections";
 import { installPrototypeLibrary, resolvePrototypeLibrary } from "../domain/prototypeLibrary";
 import type { DatabaseSchema } from "../persistence/types";
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
@@ -52,6 +53,72 @@ it("restores Edit fields, changes allocations and preserves independent saved pr
   await render(); await act(async () => button("Remove", container).click());
   expect((form.values.beneficiaries as Record<string, unknown>)["li-10yr:member"]).toEqual([]);
 });
+it.each(["primary", "contingent"])("saves a new %s trust and includes the active designations on Review", async designation => {
+  prepare();
+  const primary = designation === "contingent" ? [person("one", 100)] : [];
+  form.values = { ...form.values, coverageSelections: ["li-10yr"], beneficiaries: { "li-10yr:member": primary } };
+  await render();
+  await act(async () => button("Add Beneficiary", container).click());
+  if (designation === "contingent") await act(async () => button("Contingent", dialog()).click());
+  await act(async () => dialog().querySelector<HTMLInputElement>('input[value="trust"]')!.click());
+  for (const [name, value] of [["trustName", "Morgan Trust"], ["trustDate", "01/15/2001"]]) {
+    const input = dialog().querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+  await act(async () => dialog().querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(form.values.beneficiaries).toMatchObject({
+    "li-10yr:member": [...primary, { designation, beneficiaryType: "trust", trustName: "Morgan Trust", trustDate: "2001-01-15" }],
+  });
+  const entries = buildDocumentSections(form.values).flatMap(section => section.groups.flatMap(group => group.entries));
+  const summary = entries.find(entry => String(entry.value).includes("Morgan Trust"));
+  expect(summary?.value).toContain(designation === "primary" ? "Primary: Morgan Trust" : "Contingent: Morgan Trust");
+  if (designation === "contingent") expect(summary?.value).toContain("Existing Beneficiary (Sibling, 100%)");
+});
+
+it("prevents mixing trusts and individuals and adding a second Primary trust", async () => {
+  prepare();
+  const primary = { id: "trust", designation: "primary", beneficiaryType: "trust", trustName: "Morgan Trust", trustDate: "2001-01-15", share: 0 };
+  form.values = { ...form.values, beneficiaries: { "li-10yr:member": [primary] } };
+  await render();
+  await act(async () => button("Add Beneficiary", container).click());
+  await act(async () => button("Primary", dialog()).click());
+  expect(dialog().querySelector<HTMLInputElement>('input[name="firstName"]')?.disabled).toBe(true);
+  await act(async () => dialog().querySelector<HTMLInputElement>('input[value="trust"]')!.click());
+  expect(dialog().querySelector<HTMLInputElement>('input[name="trustName"]')?.disabled).toBe(true);
+  expect(dialog().querySelector('[role="alert"]')).not.toBeNull();
+  expect(form.values.beneficiaries).toEqual({ "li-10yr:member": [primary] });
+});
+
+it("discards unsaved changes to a beneficiary allocation", async () => {
+  prepare(); await render();
+  await act(async () => button("Edit", container).click());
+  await act(async () => button("100%", dialog()).click());
+  expect(dialog().querySelector<HTMLInputElement>('[name="share"]')?.value).toBe("100");
+  await act(async () => button("Cancel", dialog()).click());
+  expect(form.values.beneficiaries).toEqual({ "li-10yr:member": [person("a")] });
+  await act(async () => button("Edit", container).click());
+  expect(dialog().querySelector<HTMLInputElement>('[name="share"]')?.value).toBe("50");
+});
+
+it.each([
+  { limit: "ten individuals", records: Array.from({ length: 10 }, (_, i) => person(String(i), 5)) },
+  { limit: "100 percent", records: [person("one", 100)] },
+  { limit: "one trust", records: [{ id: "trust", designation: "primary", beneficiaryType: "trust", trustName: "Family trust", trustDate: "2000-01-01", share: 0 }] },
+])("closes Add for the product at $limit in both designations", async ({ records }) => {
+  prepare();
+  const contingent = records.map(row => ({ ...row, id: "c-" + row.id, designation: "contingent" }));
+  form.values = { ...form.values, beneficiaries: { "li-10yr:member": [...records, ...contingent] } };
+  await render();
+  const additions = () => [...container.querySelectorAll("button")].filter(node => node.textContent === "Add Beneficiary");
+  expect(additions()).toHaveLength(1);
+  form.values = { ...form.values, beneficiaries: { "li-10yr:member": records } };
+  await render();
+  expect(additions()).toHaveLength(2);
+});
+
 it("submits saved beneficiary collections without adding dialog inputs as page answers", async () => {
   prepare();
   form.saveApplication.mockReset();
@@ -193,7 +260,7 @@ it("keeps Primary keyboard reachable when editing a saved Contingent after Prima
   expect(records["li-10yr:member"][0]).toMatchObject({ id: "backup", designation: "primary" });
 });
 
-it("copies a new beneficiary with separate IDs and blocks an incompatible target", async () => {
+it.each(["Sibling", "Other"])("copies a new %s beneficiary with separate IDs and blocks an incompatible target", async relationship => {
   prepare(); form.values = { ...form.values, coverageSelections: ["li-10yr", "li-20yr", "li-term"], productApplicants: { "li-10yr": ["member"], "li-20yr": ["member"], "li-term": ["member"] }, coverageAmounts: { "li-10yr:member": 100000, "li-20yr:member": 100000, "li-term:member": 100000 }, beneficiaries: { "li-20yr:member": [{ id: "trust", designation: "primary", beneficiaryType: "trust", trustName: "Existing trust", trustDate: "2000-01-01", share: 0 }] } }; await render();
   await act(async () => button("Add Beneficiary", container).click());
   for (const [name, value] of [["firstName", "New"], ["lastName", "Beneficiary"]]) await act(async () => {
@@ -202,7 +269,7 @@ it("copies a new beneficiary with separate IDs and blocks an incompatible target
     input.dispatchEvent(new Event("input", { bubbles: true }));
   });
   await act(async () => (dialog().querySelector('[role="combobox"]') as HTMLElement).dispatchEvent(new MouseEvent("mousedown", { bubbles: true })));
-  await act(async () => ([...document.querySelectorAll('[role="option"]')].find(option => option.textContent === "Sibling") as HTMLElement).click());
+  await act(async () => ([...document.querySelectorAll('[role="option"]')].find(option => option.textContent === relationship) as HTMLElement).click());
   await act(async () => button("100%", dialog()).click());
   await act(async () => (dialog().querySelector("form") as HTMLFormElement).dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
   const targets = [...dialog().querySelectorAll('input[type="checkbox"]')] as HTMLInputElement[];
@@ -210,8 +277,8 @@ it("copies a new beneficiary with separate IDs and blocks an incompatible target
   expect(targets.find(target => !target.disabled)!.checked).toBe(true);
   await act(async () => button("Apply to Selected", dialog()).click());
   const saved = form.values.beneficiaries as Record<string, Array<Record<string, unknown>>>;
-  expect(saved["li-10yr:member"][0]).toMatchObject({ firstName: "New", relationship: "Sibling", share: 100 });
-  expect(saved["li-term:member"][0]).toMatchObject({ firstName: "New", relationship: "Sibling", share: 100 });
+  expect(saved["li-10yr:member"][0]).toMatchObject({ firstName: "New", relationship, share: 100 });
+  expect(saved["li-term:member"][0]).toMatchObject({ firstName: "New", relationship, share: 100 });
   expect(saved["li-term:member"][0].id).not.toBe(saved["li-10yr:member"][0].id);
   expect(saved["li-term:member"][0]).not.toBe(saved["li-10yr:member"][0]);
   expect(saved["li-20yr:member"]).toHaveLength(1); expect(saved["li-20yr:member"][0].id).toBe("trust");

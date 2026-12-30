@@ -1,0 +1,36 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-term.member.amount",
+      "key": "{{site}}.li-term.member.amount",
+      "sourceReference": "MCR v78 Main!H171:O171; user confirmed $100,000 for ages 17–49, December 11, 2026",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "hostingAssociationKey": null,
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "asce-gi.li-term.member.fixed",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "asce-gi.li-term.member.fixed",
+      "key": "asce-gi.li-term.member.fixed",
+      "sourceReference": "MCR v78 Main!H171:O171; user confirmed $100,000 for ages 17–49, December 11, 2026",
+      "patternKey": "coverage-amount-options",
+      "amountType": "fixed",
+      "minimum": 100000,
+      "maximum": 100000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [],
+  "amountOptions": []
+}

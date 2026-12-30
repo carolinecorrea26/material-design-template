@@ -79,21 +79,16 @@ import { evaluateConditionDefinition } from "../../config/conditions/evaluateCon
 import { withRequirementFields } from "../../domain/requirementFields";
 import { quoteFollowUps } from "./quoteFollowUps";
 
-type EstimateGender = "male" | "female" | "";
 type EstimateYesNo = "yes" | "no" | "";
 
-export type QuoteCalculatorInitialValues = {
-  birthday: string;
-  zipCode: string;
-  state: string;
-};
+export type QuoteCalculatorInitialValues = EligibilityValues;
 
 type QuoteCalculatorProps = {
   open: boolean;
   onClose: () => void;
   title?: string;
   /**
-   * When provided, DOB/ZIP/State fields are shown inside the calculator
+   * When provided, Personal information fields are shown inside the calculator
    * in a standalone example. Home passes its collected values via initialEligibility.
    */
   collectEligibility?: boolean;
@@ -139,6 +134,7 @@ export default function QuoteCalculator({
       birthday: initialEligibility?.birthday ?? String(values["birth-date"] ?? ""),
       zipCode: initialEligibility?.zipCode ?? String(values["zip-postal-code"] ?? ""),
       state: initialEligibility?.state ?? String(values["state-province"] ?? ""),
+      gender: initialEligibility?.gender ?? String(values.gender ?? ""),
     },
   );
   const [eligibilityAttempted, setEligibilityAttempted] = useState(false);
@@ -168,7 +164,7 @@ export default function QuoteCalculator({
   }
   const quoteInputFields = questionFieldsFor(selectedCategories);
   const needsAdditionalFields = quoteInputFields.length > 0;
-  const gender = String(inputValues.gender ?? '') as EstimateGender;
+  const gender = collectEligibility ? eligibilityValues.gender : initialEligibility?.gender ?? String(values.gender ?? "");
   const smoker = String(inputValues.smoker ?? '') as EstimateYesNo;
   const avgIncome = String(inputValues['average-monthly-income'] ?? '').replace(/[^0-9]/g, '');
   const hoursPerWeek = String(inputValues['hours-worked-per-week'] ?? '');
@@ -218,7 +214,7 @@ export default function QuoteCalculator({
   }));
   const coverageWaitingPeriods = Object.fromEntries([...ratePeriods].flatMap(([key, periods]) => periods.waiting ? [[key, periods.waiting]] : []));
   const coverageMaxBenefitPeriods = Object.fromEntries([...ratePeriods].flatMap(([key, periods]) => periods.benefit ? [[key, periods.benefit]] : []));
-  const quoteFacts = { ...values, ...activeInputValues,
+  const quoteFacts = { ...values, ...activeInputValues, gender,
     "birth-date": collectEligibility ? eligibilityValues.birthday : initialEligibility?.birthday ?? values["birth-date"],
     "state-province": collectEligibility ? eligibilityValues.state : initialEligibility?.state ?? values["state-province"],
     "hours-worked-per-week": quoteInputFields.some(field => field.id === "hours-worked-per-week") ? hoursPerWeek : values["hours-worked-per-week"], "average-monthly-income": avgIncome, "monthly-business-expenses": monthlyExpenses, "business-expense-responsibility": responsibilityPct,
@@ -445,7 +441,7 @@ export default function QuoteCalculator({
         birthday: effectiveBirthday,
         zipCode: effectiveZip,
         state: effectiveState,
-        gender: quoteInputFields.some(field => field.id === "gender") ? gender : "",
+        gender,
         smoker: quoteInputFields.some(field => field.id === "smoker") ? smoker : "",
         averageMonthlyIncome: quoteInputFields.some(field => field.id === "average-monthly-income") ? avgIncome : "",
         hoursWorkedPerWeek: quoteInputFields.some(field => field.id === "hours-worked-per-week") ? hoursPerWeek : "",
@@ -502,11 +498,11 @@ export default function QuoteCalculator({
           />
         )}
 
-        {/* ── Additional fields grouped by section (gender/smoker=Personal, income/hours=Work, expenses=Business) ── */}
+        {/* ── Additional fields grouped by section (smoker=Personal, income/hours=Work, expenses=Business) ── */}
         {needsAdditionalFields && selectedCategories.length > 0 && (
             <FieldGrid>
               {quoteInputFields.map((field, index) => {
-                const section = (id: string) => ['gender', 'smoker', 'tobacco-last-used', 'tobacco-products'].includes(id) ? sectionLabels.personalDetails : ['average-monthly-income', 'hours-worked-per-week', 'actively-at-work'].includes(id) ? sectionLabels.workAndIncome : sectionLabels.businessDetails;
+                const section = (id: string) => ['smoker', 'tobacco-last-used', 'tobacco-products'].includes(id) ? sectionLabels.personalDetails : ['average-monthly-income', 'hours-worked-per-week', 'actively-at-work'].includes(id) ? sectionLabels.workAndIncome : sectionLabels.businessDetails;
                 return <FieldGrid key={field.id}>
                   {(index === 0 || section(quoteInputFields[index - 1].id) !== section(field.id)) && <SectionDivider label={section(field.id)} variant="subsection" />}
                   <FieldRenderer field={field} onValueChange={handleQuoteFieldChange} control={quoteInputForm.control} errors={fieldsAttempted ? Object.fromEntries(Object.entries(fieldErrors).map(([id, message]) => [id, { type: 'validate', message }])) : {}} />

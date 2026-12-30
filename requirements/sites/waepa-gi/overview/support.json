@@ -1,0 +1,26 @@
+{
+  "supportProfiles": [
+    {
+      "id": "site:{{site}}",
+      "key": "site:{{site}}",
+      "definition": {
+        "phone": "8003683484",
+        "phoneDisplay": "800-368-3484",
+        "phoneHours": "M-Th 8:30am - 6:30pm, F 8:30am - 5:00pm, ET",
+        "email": "info@waepa.org",
+        "website": "waepa.org",
+        "address": {
+          "street": "433 Park Ave",
+          "city": "Falls Church",
+          "state": "Virginia",
+          "zip": "22046"
+        }
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "sourceReference": "Associations!D346"
+    }
+  ]
+}

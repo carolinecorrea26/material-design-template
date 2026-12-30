@@ -1,0 +1,93 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.gi-certification-and-csea-payroll",
+      "sourceReference": "User decision October 21, 2026; Read & Sign!B24:C24/B122:C122: WAEPA GI certification and current CSEA DI payroll authorization",
+      "subjectTable": "pages",
+      "subjectKey": "review",
+      "predicate": "gi-certification-and-csea-payroll",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 21, 2026; Read & Sign!B24:C24/B122:C122: WAEPA GI certification and current CSEA DI payroll authorization",
+        "approvalStatus": "approved",
+        "runtimeActivation": "reviewed-seed",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "selected": [
+          {
+            "siteKey": "waepa-gi",
+            "key": "waepa-gi.review-policy",
+            "block": {
+              "key": "guaranteed-issue-certification",
+              "title": "Guaranteed issue certification",
+              "paragraphs": [
+                "I certify that I meet the following criteria:\n- Cannot exceed $100k in guaranteed issue coverage\n- Under age 40\n- Never been declined or withdrawn a WAEPA application\n\n-Offer not available to anyone whose most recent application or increase was a guaranteed issue offer (member must have undergone medical underwriting on most recent increase or their initial application).                                                                                                      ﾠ                                                                                                                                                                                                                                                                          I request the group insurance shown above. I am under age 40 and to the best of my knowledge and belief: (a) I am eligible for such insurance; and (b) the statements I have made are true and complete.\n                                                                                                                                                                                                                                                                                       I understand that insurance will become effective following receipt of my application provided (a) the application is received by the Plan Administrator within my 60 day response window (b) the initial contribution is paid in a timely manner; (c) I have never previously been declined for this coverage nor have I withdrawn a request for coverage; (d) I have never previously accepted a WAEPA guaranteed issue offer.ﾠ I understand that the beneficiary will be in accord with the group policy until such time as I name a different beneficiary.ﾠ"
+              ],
+              "fields": [],
+              "placement": "before-review",
+              "appearance": "info",
+              "when": {
+                "applicant": "member",
+                "products": [
+                  "li-group-term"
+                ]
+              },
+              "sourceReferences": [
+                "Read & Sign!B24",
+                "Read & Sign!C24"
+              ]
+            }
+          },
+          {
+            "siteKey": "csea",
+            "key": "csea.review-policy",
+            "block": {
+              "key": "csea-disability-payroll-authorization",
+              "title": "Payroll deduction authorization",
+              "paragraphs": [
+                "TO THE FISCAL OFFICER OF MY EMPLOYER: I am a member of, or have applied for membership in, CSEA and thereby authorize you to deduct from my salary each payroll period the necessary amounts for payment of CSEA Membership Dues and premiums for any CSEA member-only insurance plans and/or benefit programs that I have voluntarily elected.\n\nCoverage is only effective if you meet eligibility requirements and will become effective after your first payroll deduction is received. Payroll deductions typically begin within 2 to 4 pay periods. You will receive notification of your effective date of coverage from Pearl Insurance."
+              ],
+              "fields": [],
+              "placement": "after-electronic-consent",
+              "when": {
+                "applicant": "member",
+                "products": [
+                  "di-ltd"
+                ]
+              },
+              "sourceReferences": [
+                "Read & Sign!B122",
+                "Read & Sign!C122"
+              ]
+            }
+          }
+        ],
+        "sourceReferences": [
+          "Read & Sign!B24",
+          "Read & Sign!C24",
+          "Read & Sign!B122",
+          "Read & Sign!C122"
+        ],
+        "interpretation": "WAEPA GI uses the complete source certification in an informational blue notice above Read & Sign, covered by the existing signature consent; no separate eligibility answers are added. Current CSEA Disability uses C122 below Electronic Consent online. Retain the separate California payroll clause and ABE's accepted Review. Detailed PDF remains deferred.",
+        "flaggedRequirement": {
+          "key": "csea-standalone-add-payroll-applicability",
+          "completionBlocking": false,
+          "status": "awaiting-source-identity",
+          "revisitTrigger": "Resolve standalone CSEA AD&D source identity and payroll applicability",
+          "currentBehavior": "No unsupported AD&D assignment of C122"
+        },
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "waepa-gi.review-policy",
+            "column": "value.blocks"
+          },
+          {
+            "table": "configurationValues",
+            "key": "csea.review-policy",
+            "column": "value.blocks"
+          }
+        ]
+      }
+    }
+  ]
+}

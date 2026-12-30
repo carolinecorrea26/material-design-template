@@ -1,0 +1,116 @@
+{
+  "productIdentifiers": [
+    {
+      "id": "{{site}}.li-term.mcr.gNumber",
+      "key": "{{site}}.li-term.mcr.gNumber",
+      "sourceReference": "Main!E318",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30330-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.mcr.planCode",
+      "key": "{{site}}.li-term.mcr.planCode",
+      "sourceReference": "Main!G318",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "kind": "planCode",
+      "definition": {
+        "primary": "101"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-50plus.mcr.gNumber",
+      "key": "{{site}}.li-50plus.mcr.gNumber",
+      "sourceReference": "Main!E319",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-50plus",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30334-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-50plus.mcr.planCode",
+      "key": "{{site}}.li-50plus.mcr.planCode",
+      "sourceReference": "Main!G319",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-50plus",
+      "kind": "planCode",
+      "definition": {
+        "primary": "153"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.mcr.gNumber",
+      "key": "{{site}}.li-10yr.mcr.gNumber",
+      "sourceReference": "Main!E322",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-10yr",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30332-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-10yr.mcr.planCode",
+      "key": "{{site}}.li-10yr.mcr.planCode",
+      "sourceReference": "Main!G322",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-10yr",
+      "kind": "planCode",
+      "definition": {
+        "primary": "102"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.mcr.gNumber",
+      "key": "{{site}}.li-20yr.mcr.gNumber",
+      "sourceReference": "Main!E323",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-20yr",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30333-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-20yr.mcr.planCode",
+      "key": "{{site}}.li-20yr.mcr.planCode",
+      "sourceReference": "Main!G323",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-20yr",
+      "kind": "planCode",
+      "definition": {
+        "primary": "121"
+      },
+      "position": 0
+    }
+  ]
+}

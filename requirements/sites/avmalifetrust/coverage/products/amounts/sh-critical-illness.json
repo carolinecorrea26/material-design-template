@@ -1,0 +1,86 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.sh-critical-illness.reviewed-numeric.member.amount",
+      "key": "{{site}}.sh-critical-illness.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H195",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "sh-critical-illness",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-critical-illness.reviewed-numeric.member.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.reviewed-numeric.spouse.amount",
+      "key": "{{site}}.sh-critical-illness.reviewed-numeric.spouse.amount",
+      "sourceReference": "Main!I195",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "sh-critical-illness",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.sh-critical-illness.reviewed-numeric.spouse.pattern",
+      "conditionKey": null,
+      "position": 1
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.sh-critical-illness.reviewed-numeric.spouse.pattern",
+      "key": "{{site}}.sh-critical-illness.reviewed-numeric.spouse.pattern",
+      "sourceReference": "Main!I195",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.reviewed-numeric.member.pattern",
+      "key": "{{site}}.sh-critical-illness.reviewed-numeric.member.pattern",
+      "sourceReference": "Main!H195",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.sh-critical-illness.reviewed-numeric.spouse.pattern.band",
+      "key": "{{site}}.sh-critical-illness.reviewed-numeric.spouse.pattern.band",
+      "sourceReference": "Main!I195",
+      "amountPatternKey": "{{site}}.sh-critical-illness.reviewed-numeric.spouse.pattern",
+      "minimum": 10000,
+      "maximum": 100000,
+      "increment": 5000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.sh-critical-illness.reviewed-numeric.member.pattern.band",
+      "key": "{{site}}.sh-critical-illness.reviewed-numeric.member.pattern.band",
+      "sourceReference": "Main!H195",
+      "amountPatternKey": "{{site}}.sh-critical-illness.reviewed-numeric.member.pattern",
+      "minimum": 10000,
+      "maximum": 100000,
+      "increment": 5000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

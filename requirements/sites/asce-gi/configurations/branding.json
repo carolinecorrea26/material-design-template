@@ -1,0 +1,19 @@
+{
+  "brandingProfiles": [
+    {
+      "id": "site:{{site}}",
+      "key": "site:{{site}}",
+      "sourceReference": "MCR v78 Associations!A17:D17; existing ASCE logo",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "definition": {
+        "name": "American Society of Civil Engineers",
+        "acronym": "ASCE",
+        "logo": "/client/asce/logo.png",
+        "logoAlt": "American Society of Civil Engineers logo"
+      }
+    }
+  ]
+}

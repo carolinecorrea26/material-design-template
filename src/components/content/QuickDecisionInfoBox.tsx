@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Box, Typography, useMediaQuery } from "@mui/material";
 import { alpha, keyframes } from "@mui/material/styles";
-import controlPresentation from '../../../requirements/global/presentation-tokens.json';
+import controlPresentation from '../../../requirements/global/configurations/presentation-tokens.json';
 import QuickDecisionIcon from "../coverage/QuickDecisionIcon";
 import { useComponentContent } from './ComponentContentContext';
 import QuickDecisionDrawerContent, {

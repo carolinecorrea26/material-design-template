@@ -1,0 +1,37 @@
+{
+  "analyticsTags": [
+    {
+      "position": 892,
+      "id": "portal.v1/health-di-supp/page/page",
+      "pageId": "health-di-supp",
+      "elementKey": "page",
+      "label": "health-di-supp",
+      "kind": "page",
+      "events": [
+        "view",
+        "submit",
+        "validation-failed"
+      ],
+      "trigger": "Element becomes visible; Form passes validation and attempts to continue; Validation prevents continuation",
+      "sites": [],
+      "status": "local-hook",
+      "permittedProperties": [
+        "siteKey",
+        "template",
+        "revision"
+      ],
+      "description": "Track the health-di-supp page and its validation and continuation attempts.",
+      "source": "prototype-definition",
+      "sourceFile": "src/app/RoutePage.tsx",
+      "condition": "Effective page availability and applicant participation rules apply",
+      "adobe": {
+        "mapping": null,
+        "status": "not-configured"
+      },
+      "contentsquare": {
+        "mapping": null,
+        "status": "not-configured"
+      }
+    }
+  ]
+}

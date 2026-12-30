@@ -1,0 +1,19 @@
+{
+  "brandingProfiles": [
+    {
+      "id": "client:{{site}}",
+      "key": "client:{{site}}",
+      "definition": {
+        "name": "American Medical Association",
+        "acronym": "AMA",
+        "logo": "/client/ama/logo.png",
+        "logoAlt": "AMA Logo"
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "sourceReference": "prototype:brandingProfiles/client:ama"
+    }
+  ]
+}

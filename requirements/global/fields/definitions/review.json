@@ -1,0 +1,40 @@
+{
+  "fields": [
+    {
+      "id": "review-consent",
+      "name": "Review consent",
+      "type": "checkbox",
+      "label": "I confirm that I have reviewed and understand the above material. I consent to the use of electronic signature and delivery of electronic records.",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "dividend-acknowledgement",
+      "name": "Dividend acknowledgement",
+      "type": "checkbox",
+      "label": "I attest to having read the above information",
+      "required": true
+    },
+    {
+      "id": "dividend-first-name",
+      "name": "Dividend first name",
+      "type": "text",
+      "label": "First Name"
+    },
+    {
+      "id": "dividend-last-name",
+      "name": "Dividend last name",
+      "type": "text",
+      "label": "Last Name"
+    },
+    {
+      "id": "dividend-birth-date",
+      "name": "Dividend birth date",
+      "type": "date",
+      "label": "Date of Birth"
+    }
+  ]
+}

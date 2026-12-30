@@ -1,0 +1,222 @@
+{
+  "productApplicantEligibility": [
+    {
+      "id": "{{site}}.li-term.member",
+      "key": "{{site}}.li-term.member",
+      "sourceReference": "Main!H9",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-term.spouse",
+      "key": "{{site}}.li-term.spouse",
+      "sourceReference": "Main!I9",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "spouse",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-term.child",
+      "key": "{{site}}.li-term.child",
+      "sourceReference": "Main!J9",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "child",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-10yr.member",
+      "key": "{{site}}.li-10yr.member",
+      "sourceReference": "Main!H7",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse",
+      "key": "{{site}}.li-10yr.spouse",
+      "sourceReference": "Main!I7",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "spouse",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-10yr.child",
+      "key": "{{site}}.li-10yr.child",
+      "sourceReference": "Main!J7",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "child",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-20yr.member",
+      "key": "{{site}}.li-20yr.member",
+      "sourceReference": "Main!H8",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-20yr.spouse",
+      "key": "{{site}}.li-20yr.spouse",
+      "sourceReference": "Main!I8",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantTypeKey": "spouse",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-20yr.child",
+      "key": "{{site}}.li-20yr.child",
+      "sourceReference": "Main!J8",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantTypeKey": "child",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.di-ltd.member",
+      "key": "{{site}}.di-ltd.member",
+      "sourceReference": "Main!H10",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.di-ltd.spouse",
+      "key": "{{site}}.di-ltd.spouse",
+      "sourceReference": "Main!I10",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "spouse",
+      "eligible": false,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.di-ltd.child",
+      "key": "{{site}}.di-ltd.child",
+      "sourceReference": "Main!J10",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantTypeKey": "child",
+      "eligible": false,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.member",
+      "key": "{{site}}.oo-office-overhead.member",
+      "sourceReference": "Main!H11",
+      "siteKey": "{{site}}",
+      "productKey": "oo-office-overhead",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.spouse",
+      "key": "{{site}}.oo-office-overhead.spouse",
+      "sourceReference": "Main!I11",
+      "siteKey": "{{site}}",
+      "productKey": "oo-office-overhead",
+      "applicantTypeKey": "spouse",
+      "eligible": false,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.child",
+      "key": "{{site}}.oo-office-overhead.child",
+      "sourceReference": "Main!J11",
+      "siteKey": "{{site}}",
+      "productKey": "oo-office-overhead",
+      "applicantTypeKey": "child",
+      "eligible": false,
+      "conditionKey": null
+    }
+  ],
+  "coverageDependencies": [
+    {
+      "id": "{{site}}.li-term.spouse",
+      "key": "{{site}}.li-term.spouse",
+      "sourceReference": "Main!I9",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "spouse",
+      "requiresApplicantKey": "member",
+      "categoryKey": "LI",
+      "sameProduct": true
+    },
+    {
+      "id": "{{site}}.li-term.child",
+      "key": "{{site}}.li-term.child",
+      "sourceReference": "Main!J9",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "child",
+      "requiresApplicantKey": "member",
+      "categoryKey": "LI",
+      "sameProduct": true
+    },
+    {
+      "id": "{{site}}.li-10yr.spouse",
+      "key": "{{site}}.li-10yr.spouse",
+      "sourceReference": "Main!I7",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "spouse",
+      "requiresApplicantKey": "member",
+      "categoryKey": "LI",
+      "sameProduct": true
+    },
+    {
+      "id": "{{site}}.li-10yr.child",
+      "key": "{{site}}.li-10yr.child",
+      "sourceReference": "Main!J7",
+      "siteKey": "{{site}}",
+      "productKey": "li-10yr",
+      "applicantTypeKey": "child",
+      "requiresApplicantKey": "member",
+      "categoryKey": "LI",
+      "sameProduct": true
+    },
+    {
+      "id": "{{site}}.li-20yr.spouse",
+      "key": "{{site}}.li-20yr.spouse",
+      "sourceReference": "Main!I8",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantTypeKey": "spouse",
+      "requiresApplicantKey": "member",
+      "categoryKey": "LI",
+      "sameProduct": true
+    },
+    {
+      "id": "{{site}}.li-20yr.child",
+      "key": "{{site}}.li-20yr.child",
+      "sourceReference": "Main!J8",
+      "siteKey": "{{site}}",
+      "productKey": "li-20yr",
+      "applicantTypeKey": "child",
+      "requiresApplicantKey": "member",
+      "categoryKey": "LI",
+      "sameProduct": true
+    }
+  ]
+}

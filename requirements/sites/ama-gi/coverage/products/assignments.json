@@ -1,0 +1,40 @@
+{
+  "siteProducts": [
+    {
+      "id": "{{site}}--li-term--product",
+      "key": "{{site}}.li-term",
+      "siteId": "{{siteId}}",
+      "productKey": "li-term",
+      "enabled": true,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+    },
+    {
+      "id": "{{site}}--di-short-term--product",
+      "key": "{{site}}.di-short-term",
+      "siteId": "{{siteId}}",
+      "productKey": "di-short-term",
+      "enabled": true,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+    }
+  ],
+  "siteProductApplicants": [
+    {
+      "id": "{{site}}.li-term.member",
+      "key": "{{site}}.li-term.member",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantKey": "member",
+      "position": 0,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+    },
+    {
+      "id": "{{site}}.di-short-term.member",
+      "key": "{{site}}.di-short-term.member",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantKey": "member",
+      "position": 0,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+    }
+  ]
+}

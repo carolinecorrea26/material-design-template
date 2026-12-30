@@ -13,6 +13,7 @@ import { avmaClient } from "../../config/clients/avma";
 import type { ProductContentBlock } from "../../config/clients/types";
 import { getSiteDetailsPageOrder } from "../../config/resolvers";
 import { buildContent } from "../index";
+import { getRelatedPrototypeLibrary } from "../../domain/prototypeLibrary";
 import type { SiteContent } from "../types";
 import {
   homeDefaults,
@@ -659,11 +660,12 @@ const externalEntries: CmsEntry[] = [
     "Image",
     "Home - Hero Section",
     "Default homepage variant",
-    "—",
+    homeDefaults.hero.image.src,
     (siteId) => {
-      const variant = resolveSiteFeatures(siteId)?.homePageVariant ?? "default";
-      return variant === "hero-image" || variant === "welcome-back"
-        ? contentFor(siteId).home.hero.image.src
+      const library = getRelatedPrototypeLibrary(siteId);
+      const variant = library?.client.features?.homePageVariant ?? resolveSiteFeatures(siteId)?.homePageVariant;
+      return variant !== "quoteFirst"
+        ? (library?.content.home ?? homeDefaults).hero.image.src
         : "—";
     },
     "application-patterns-application-page-template--standard-form-page",

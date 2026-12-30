@@ -1,0 +1,244 @@
+{
+  "bindings": [
+    {
+      "position": 495,
+      "key": "interface.session-title",
+      "target": "shared.interfaceMessages.session-title"
+    },
+    {
+      "position": 496,
+      "key": "interface.session-description",
+      "target": "shared.interfaceMessages.session-description"
+    },
+    {
+      "position": 497,
+      "key": "interface.session-keep-active",
+      "target": "shared.interfaceMessages.session-keep-active"
+    },
+    {
+      "position": 498,
+      "key": "interface.session-time-remaining",
+      "target": "shared.interfaceMessages.session-time-remaining"
+    },
+    {
+      "position": 499,
+      "key": "interface.help-call",
+      "target": "shared.interfaceMessages.help-call"
+    },
+    {
+      "position": 500,
+      "key": "interface.help-chat",
+      "target": "shared.interfaceMessages.help-chat"
+    },
+    {
+      "position": 501,
+      "key": "interface.help-link",
+      "target": "shared.interfaceMessages.help-link"
+    },
+    {
+      "position": 502,
+      "key": "interface.help-schedule",
+      "target": "shared.interfaceMessages.help-schedule"
+    },
+    {
+      "position": 503,
+      "key": "interface.help-schedule-title",
+      "target": "shared.interfaceMessages.help-schedule-title"
+    },
+    {
+      "position": 504,
+      "key": "interface.help-schedule-close",
+      "target": "shared.interfaceMessages.help-schedule-close"
+    },
+    {
+      "position": 505,
+      "key": "interface.inactivity-help-prompt",
+      "target": "shared.interfaceMessages.inactivity-help-prompt"
+    },
+    {
+      "position": 506,
+      "key": "interface.inactivity-help-open",
+      "target": "shared.interfaceMessages.inactivity-help-open"
+    },
+    {
+      "position": 507,
+      "key": "interface.inactivity-help-title",
+      "target": "shared.interfaceMessages.inactivity-help-title"
+    },
+    {
+      "position": 508,
+      "key": "interface.inactivity-help-close",
+      "target": "shared.interfaceMessages.inactivity-help-close"
+    },
+    {
+      "position": 509,
+      "key": "interface.inactivity-help-coverage",
+      "target": "shared.interfaceMessages.inactivity-help-coverage"
+    },
+    {
+      "position": 510,
+      "key": "interface.inactivity-help-eligibility",
+      "target": "shared.interfaceMessages.inactivity-help-eligibility"
+    },
+    {
+      "position": 511,
+      "key": "interface.inactivity-help-eligibility-description",
+      "target": "shared.interfaceMessages.inactivity-help-eligibility-description"
+    },
+    {
+      "position": 512,
+      "key": "interface.inactivity-help-site-help",
+      "target": "shared.interfaceMessages.inactivity-help-site-help"
+    },
+    {
+      "position": 513,
+      "key": "interface.inactivity-help-specialist",
+      "target": "shared.interfaceMessages.inactivity-help-specialist"
+    },
+    {
+      "position": 514,
+      "key": "interface.inactivity-help-representative",
+      "target": "shared.interfaceMessages.inactivity-help-representative"
+    },
+    {
+      "position": 515,
+      "key": "interface.inactivity-help-support",
+      "target": "shared.interfaceMessages.inactivity-help-support"
+    },
+    {
+      "position": 516,
+      "key": "interface.assistant-support-open",
+      "target": "shared.interfaceMessages.assistant-support-open"
+    },
+    {
+      "position": 517,
+      "key": "interface.assistant-support-closed",
+      "target": "shared.interfaceMessages.assistant-support-closed"
+    },
+    {
+      "position": 518,
+      "key": "interface.assistant-page-topics",
+      "target": "shared.interfaceMessages.assistant-page-topics"
+    },
+    {
+      "position": 519,
+      "key": "interface.assistant-coverage-intro",
+      "target": "shared.interfaceMessages.assistant-coverage-intro"
+    },
+    {
+      "position": 520,
+      "key": "interface.assistant-plan-brochure",
+      "target": "shared.interfaceMessages.assistant-plan-brochure"
+    },
+    {
+      "position": 521,
+      "key": "interface.assistant-select-plan",
+      "target": "shared.interfaceMessages.assistant-select-plan"
+    },
+    {
+      "position": 522,
+      "key": "interface.assistant-eligible-applicants",
+      "target": "shared.interfaceMessages.assistant-eligible-applicants"
+    },
+    {
+      "position": 523,
+      "key": "interface.assistant-standard-criteria",
+      "target": "shared.interfaceMessages.assistant-standard-criteria"
+    },
+    {
+      "position": 524,
+      "key": "interface.assistant-association-criteria",
+      "target": "shared.interfaceMessages.assistant-association-criteria"
+    },
+    {
+      "position": 525,
+      "key": "interface.assistant-association-age-replacement",
+      "target": "shared.interfaceMessages.assistant-association-age-replacement"
+    },
+    {
+      "position": 526,
+      "key": "interface.assistant-association-unavailable",
+      "target": "shared.interfaceMessages.assistant-association-unavailable"
+    },
+    {
+      "position": 527,
+      "key": "interface.assistant-no-plan-criteria",
+      "target": "shared.interfaceMessages.assistant-no-plan-criteria"
+    },
+    {
+      "position": 528,
+      "key": "interface.assistant-minimum-age-days",
+      "target": "shared.interfaceMessages.assistant-minimum-age-days"
+    },
+    {
+      "position": 529,
+      "key": "interface.assistant-minimum-age-years",
+      "target": "shared.interfaceMessages.assistant-minimum-age-years"
+    },
+    {
+      "position": 530,
+      "key": "interface.assistant-maximum-age-years",
+      "target": "shared.interfaceMessages.assistant-maximum-age-years"
+    },
+    {
+      "position": 531,
+      "key": "interface.assistant-student-maximum-age",
+      "target": "shared.interfaceMessages.assistant-student-maximum-age"
+    },
+    {
+      "position": 532,
+      "key": "interface.assistant-minimum-work-hours",
+      "target": "shared.interfaceMessages.assistant-minimum-work-hours"
+    },
+    {
+      "position": 533,
+      "key": "interface.assistant-site-help-resume-description",
+      "target": "shared.interfaceMessages.assistant-site-help-resume-description"
+    },
+    {
+      "position": 534,
+      "key": "interface.assistant-site-help-resume-action",
+      "target": "shared.interfaceMessages.assistant-site-help-resume-action"
+    },
+    {
+      "position": 535,
+      "key": "interface.assistant-site-help-email-description",
+      "target": "shared.interfaceMessages.assistant-site-help-email-description"
+    },
+    {
+      "position": 536,
+      "key": "interface.assistant-site-help-message-description",
+      "target": "shared.interfaceMessages.assistant-site-help-message-description"
+    },
+    {
+      "position": 537,
+      "key": "interface.assistant-site-help-issue-label",
+      "target": "shared.interfaceMessages.assistant-site-help-issue-label"
+    },
+    {
+      "position": 538,
+      "key": "interface.assistant-site-help-preview-action",
+      "target": "shared.interfaceMessages.assistant-site-help-preview-action"
+    },
+    {
+      "position": 539,
+      "key": "interface.assistant-site-help-preview-status",
+      "target": "shared.interfaceMessages.assistant-site-help-preview-status"
+    },
+    {
+      "position": 540,
+      "key": "interface.edit-step",
+      "target": "shared.interfaceMessages.edit-step"
+    },
+    {
+      "position": 541,
+      "key": "interface.go-to-step",
+      "target": "shared.interfaceMessages.go-to-step"
+    },
+    {
+      "position": 542,
+      "key": "interface.breadcrumbs",
+      "target": "shared.interfaceMessages.breadcrumbs"
+    }
+  ]
+}

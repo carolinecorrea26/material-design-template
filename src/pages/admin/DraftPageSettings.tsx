@@ -6,6 +6,8 @@ import { freshStartSource } from '../../domain/freshStartCatalog';
 import { editDraftMembershipQuestion, editDraftMemberId, editDraftPageCopy, editDraftPageSetting, type LibraryDraft } from '../../domain/libraryDraft';
 import type { Json } from '../../persistence/types';
 import { BuilderText } from './SiteBuilderIdentityFields';
+import HeroImagePicker from '../../components/docs/HeroImagePicker';
+import { isRequirementImage } from '../../domain/requirementPagePresentation.mjs';
 
 type Props = { draft: LibraryDraft; update: (edit: () => LibraryDraft) => void };
 
@@ -61,11 +63,12 @@ function MembershipOptions({ draft, update, question, memberId, included }: Prop
   </Stack>;
 }
 
-function CopySlot({ initial, label, kind, optional, onSave }: {
+function CopySlot({ initial, label, kind, optional, hero, onSave }: {
   initial: Json;
   label: string;
   kind?: 'image' | 'notice' | 'notes';
   optional?: boolean;
+  hero: boolean;
   onSave: (value: Json) => void;
 }) {
   const [value, setValue] = useState(initial);
@@ -73,6 +76,8 @@ function CopySlot({ initial, label, kind, optional, onSave }: {
   const pairs = kind === 'image' ? [['src', 'Image path or HTTPS URL'], ['alt', 'Image description']]
     : kind === 'notice' ? [['title', 'Notice title'], ['text', 'Notice message']] : [];
   return <Stack spacing={1}>
+    {hero && isRequirementImage(initial) && <HeroImagePicker current={initial} value={text('src')}
+      onChange={({ src, alt }) => setValue({ src, alt })} />}
     {pairs.length ? pairs.map(([key, name]) => <BuilderText key={key} field={{ id: `copy-${key}`, label: name, inputType: 'text', required: true, multiline: key === 'text' }}
       value={text(key)} onChange={next => setValue(previous => ({ ...(previous && typeof previous === 'object' && !Array.isArray(previous) ? previous : {}), [key]: next }))} />)
       : <BuilderText field={{ id: 'page-copy-edit', label, inputType: 'text', multiline: true, required: !optional }} value={String(value ?? '')} onChange={setValue} />}
@@ -143,7 +148,8 @@ export default function DraftPageSettings({ draft, update, page }: Props & { pag
         <MenuItem value="">Choose page copy</MenuItem>
         {slots.map(([key, value]) => <MenuItem value={key} key={key}>{value.name}</MenuItem>)}
       </TextField>
-      {slot && copy !== undefined && <CopySlot key={slotKey} initial={copy} label={slot.name} kind={slot.kind} optional={slot.optional} onSave={value => update(() => editDraftPageCopy(draft, page.key, slotKey, value))} />}
+      {slot && copy !== undefined && <CopySlot key={slotKey} initial={copy} label={slot.name} kind={slot.kind} optional={slot.optional}
+        hero={slotKey === 'home.hero.image'} onSave={value => update(() => editDraftPageCopy(draft, page.key, slotKey, value))} />}
       {slot && copy === undefined && <Alert severity="info">This copy is unavailable in the current draft.</Alert>}
     </>}
     {!settings.length && !slots.length && !question && <Typography color="text.secondary">This page uses the shared template settings.</Typography>}

@@ -1,0 +1,134 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.li-group-term.member.benefit",
+      "key": "{{site}}.li-group-term.member.benefit",
+      "sourceReference": "Main!H205",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-group-term.member.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.spouse.benefit",
+      "key": "{{site}}.li-group-term.spouse.benefit",
+      "sourceReference": "Main!I205",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "spouse",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-group-term.spouse.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.li-group-term.child.benefit",
+      "key": "{{site}}.li-group-term.child.benefit",
+      "sourceReference": "Main!J205",
+      "productKey": "li-group-term",
+      "applicantTypeKey": "child",
+      "applicantClass": null,
+      "amountPatternKey": "{{site}}.li-group-term.child.benefit",
+      "conditionKey": null,
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "position": 2
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "{{site}}.li-group-term.member.benefit",
+      "key": "{{site}}.li-group-term.member.benefit",
+      "sourceReference": "Main!H205",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": 100000,
+      "maximum": 2000000,
+      "increment": 10000,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-group-term.spouse.benefit",
+      "key": "{{site}}.li-group-term.spouse.benefit",
+      "sourceReference": "Main!I205",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": 50000,
+      "maximum": 1000000,
+      "increment": 10000,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "{{site}}.li-group-term.child.benefit",
+      "key": "{{site}}.li-group-term.child.benefit",
+      "sourceReference": "Main!J205",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": 5000,
+      "maximum": 10000,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "{{site}}.li-group-term.member.benefit.band",
+      "key": "{{site}}.li-group-term.member.benefit.band",
+      "sourceReference": "Main!H205",
+      "amountPatternKey": "{{site}}.li-group-term.member.benefit",
+      "minimum": 100000,
+      "maximum": 2000000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.spouse.benefit.band",
+      "key": "{{site}}.li-group-term.spouse.benefit.band",
+      "sourceReference": "Main!I205",
+      "amountPatternKey": "{{site}}.li-group-term.spouse.benefit",
+      "minimum": 50000,
+      "maximum": 1000000,
+      "increment": 10000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "amountOptions": [
+    {
+      "id": "{{site}}.li-group-term.child.benefit.option.0",
+      "key": "{{site}}.li-group-term.child.benefit.option.0",
+      "sourceReference": "Main!J205",
+      "amountPatternKey": "{{site}}.li-group-term.child.benefit",
+      "value": "5000",
+      "label": "5000",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.child.benefit.option.1",
+      "key": "{{site}}.li-group-term.child.benefit.option.1",
+      "sourceReference": "Main!J205",
+      "amountPatternKey": "{{site}}.li-group-term.child.benefit",
+      "value": "10000",
+      "label": "10000",
+      "position": 1
+    }
+  ]
+}

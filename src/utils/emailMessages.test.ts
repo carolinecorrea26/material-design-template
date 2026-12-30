@@ -71,3 +71,28 @@ it('renders revised JSON projection copy, escapes variables and uses shared word
   }
   for (const email of samples) expect(parse(email.html).querySelector('footer')?.textContent).toContain('Configured automated footer.');
 });
+
+it('recognizes saved advisor contact details even when the entry mode is absent', async () => {
+  await sendAutosaveMockEmail({ ...fixture.application, 'advisor-phone': '2125550100' });
+  expect(localStorage.getItem('mockEmail:previews')).toBeNull();
+  await sendAutosaveMockEmail({ ...fixture.application, 'advisor-email': 'agent@example.test' });
+  expect(JSON.parse(localStorage.getItem('mockEmail:previews')!)).toMatchObject([
+    { type: 'advisor-autosave', toEmail: 'agent@example.test' },
+  ]);
+});
+
+it('addresses the initial advisor save only to the saved advisor and never falls back to the applicant', async () => {
+  const values = { ...fixture.application, 'advisor-flow-type': 'new', 'advisor-email': 'agent@example.test' };
+  await sendAutosaveMockEmail({ ...values, 'advisor-email': '' });
+  expect(localStorage.getItem('mockEmail:previews')).toBeNull();
+  await sendAutosaveMockEmail(values);
+  const stored = JSON.parse(localStorage.getItem('mockEmail:previews')!);
+  expect(stored).toMatchObject([{ type: 'advisor-autosave', toEmail: values['advisor-email'], subject: 'Application saved' }]);
+  const message = parse(stored[0].html);
+  expect(message.body.textContent).toContain(values.email);
+  expect(message.body.textContent).not.toContain('Sent for signature');
+  expect(message.querySelector('[data-component="site-support"]')).toBeNull();
+  const example = parse(getMockEmailSamples('asce').find(email => email.type === 'advisor-autosave')!.html);
+  expect(example.body.textContent).toContain('Scheduled for deletion');
+  expect(example.body.textContent).not.toContain('Sent for signature');
+});

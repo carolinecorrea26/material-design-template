@@ -1,5 +1,5 @@
 import { requirementAnswerKey } from "../../domain/requirementFields";
-import { fieldCatalog } from "./index";
+import { fieldCatalog } from "./compatibility";
 export const childMapping = {
   fields: [
     fieldCatalog["child-first-name"],

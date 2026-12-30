@@ -1,0 +1,29 @@
+{
+  "fields": [
+    {
+      "id": "verification-method",
+      "name": "Verification method",
+      "type": "radio",
+      "label": "Choose how to provide verification",
+      "required": true,
+      "options": [
+        {
+          "value": "text",
+          "label": "Send text code"
+        },
+        {
+          "value": "voice",
+          "label": "Send voice code"
+        },
+        {
+          "value": "security-questions",
+          "label": "Answer security questions"
+        },
+        {
+          "value": "skip",
+          "label": "Skip member verification and apply"
+        }
+      ]
+    }
+  ]
+}

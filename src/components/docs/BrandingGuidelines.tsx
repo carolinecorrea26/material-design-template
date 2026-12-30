@@ -55,17 +55,11 @@ export const BrandingGuidelines = () => (
 
     <DocsSection title="Hero image display">
       <Typography variant="body2" color="text.secondary">
-        Hero images render at a maximum width of <strong>500px</strong>, with
-        automatic height and a <strong>32px</strong> corner radius. They are
-        used only by the <code>hero-image</code> and <code>welcome-back</code>{" "}
-        home-page variants. Images must retain enough contrast and whitespace
-        for their surrounding text treatment and must have appropriate text
-        alternatives when they convey information.
+        The photo fills the space beside the Home calculator or the full width of the image hero.
+        Check the crop at different widths and choose an image that keeps faces clear of the headline.
+        Each photo needs a description for people using screen readers.
       </Typography>
-      <SourceNote>
-        src/pages/Home.tsx — hero rendering; CMS documentation — actual image
-        and copy values
-      </SourceNote>
+      <SourceNote>src/components/home/HomeHero.tsx · Home hero image content</SourceNote>
     </DocsSection>
 
     <DocsSection title="Hero typography and copy fit">
@@ -79,29 +73,21 @@ export const BrandingGuidelines = () => (
 
     <DocsSection title="Single-page branding">
       <Typography variant="body2" color="text.secondary">
-        The single-page hero fills a 800px maximum container without a background panel;
-        the form remains at 800px. The heading uses 2.5rem type and 1.15 line height.
-        Effective association branding supplies the member acronym and association name.
-        Hero images and the separate quote tool are omitted. The default is hero text only.
-        Set <code>features.singlePageArtwork</code> to <code>clouds-cat-umbrella</code>
-        to show theme-colored clouds, rain and the desktop umbrella/cat scene. The primary
-        cloud occupies reserved space above the hero. Artwork is decorative, noninteractive,
-        hidden from assistive technology and respects reduced motion. The umbrella/cat
-        appears at viewport widths of 1200px or more. Multi-page ignores this setting.
+        Single-page shows a compact, full-width photo on desktop. On narrow screens, only the introductory
+        text appears above the application form. The theme preview shows the desktop photo at a reduced size.
       </Typography>
-      <SourceNote>src/pages/Home.tsx; src/config/homepagePresentation.ts; src/components/home/HeroClouds.tsx; src/components/home/FormUmbrella.tsx</SourceNote>
+      <SourceNote>src/pages/Home.tsx · src/components/home/HomeHero.tsx</SourceNote>
     </DocsSection>
 
     <DocsSection title="Custom color themes">
       <Typography variant="body2" color="text.secondary">
-        Clients can configure the full color palette, including primary, semantic, background and text colors. Review all interactive states and text/surface contrast together using the Branding &amp; Design preview.
+        Clients can set the primary color, primary button color and quote background. Choose a light calculator background and check the contrast of labels and actions.
       </Typography>
     </DocsSection>
 
     <Alert severity="info" sx={{ maxWidth: 800 }}>
-      Add or edit the actual logo, hero image, headings, and copy in the CMS
-      documentation. Use this Storybook page to validate how those values will
-      be displayed.
+      Compare photos with the Site logo and copy in Site Builder’s Application theme preview.
+      To save a selection in a Site draft, open Home, select Hero image, choose the photo and apply the copy.
     </Alert>
   </DocsPage>
 );

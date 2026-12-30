@@ -10,7 +10,7 @@ import {
   type ConfigurationScope,
 } from "../../content/docs/configurations";
 import type { ResolutionStatus } from "./types";
-import quoting from '../../../requirements/global/configurations/quoting.json';
+import quoting from '../../../requirements/global/configurations/settings/quoting.json';
 
 export type ConfigurableKind = "client" | "global";
 

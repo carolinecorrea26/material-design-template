@@ -1,0 +1,32 @@
+{
+  "productIdentifiers": [
+    {
+      "id": "{{site}}.li-group-term.gNumber.mcr",
+      "key": "{{site}}.li-group-term.gNumber.mcr",
+      "sourceReference": "Main!E386",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-group-term",
+      "kind": "gNumber",
+      "definition": {
+        "primary": "G-30280-0"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-group-term.planCode.mcr",
+      "key": "{{site}}.li-group-term.planCode.mcr",
+      "sourceReference": "Main!G386",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-group-term",
+      "kind": "planCode",
+      "definition": {
+        "primary": "101"
+      },
+      "position": 0
+    }
+  ]
+}

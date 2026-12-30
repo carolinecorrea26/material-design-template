@@ -12,8 +12,8 @@ const documents = <T,>(modules: Record<string, unknown>) => Object.entries(modul
 
 /** Page documentation includes explicitly placed shared components, even when rendered by a page template. */
 export function declaredPageComponents(pageKey: string) {
-  const pages = documents<Page>(import.meta.glob('../../requirements/parked/*.json', { eager: true }));
-  const shared = documents<{ components: Array<{ id: string; implementation: string }> }>(import.meta.glob('../../requirements/global/shared-components.json', { eager: true }))[0].document.components;
+  const pages = documents<Page>(import.meta.glob('../../requirements/global/pages/definitions/*.json', { eager: true }));
+  const shared = documents<{ components: Array<{ id: string; implementation: string }> }>(import.meta.glob('../../requirements/global/components/shared.json', { eager: true }))[0].document.components;
   const names = new Set<string>();
   const visit = (nodes: ComponentNode[]) => nodes.forEach(node => {
     names.add(shared.find(component => component.id === (node.mapping ?? node.type))?.implementation ?? node.partOf ?? node.type);
@@ -25,13 +25,13 @@ export function declaredPageComponents(pageKey: string) {
 
 /** Library documentation of confirmed requirements; this does not execute rules or integrations. */
 export function confirmedRequirementBehaviors(pageKeys?: string[]) {
-  const pages = documents<Page>(import.meta.glob("../../requirements/parked/*.json", { eager: true }));
-  const mappings = documents<Mapping>(import.meta.glob("../../requirements/mappings/requirements/*.json", { eager: true }));
-  const childrenByComponent = new Map(documents<ComponentMapping>(import.meta.glob("../../requirements/mappings/components/*.json", { eager: true }))
+  const pages = documents<Page>(import.meta.glob("../../requirements/global/pages/definitions/*.json", { eager: true }));
+  const mappings = documents<Mapping>(import.meta.glob("../../requirements/global/rules/applicability/*.json", { eager: true }));
+  const childrenByComponent = new Map(documents<ComponentMapping>(import.meta.glob("../../requirements/global/fields/placements/components/*.json", { eager: true }))
     .map(({ document }) => [document.component, [...(document.calculators ?? []), ...(document.drawers ?? []), ...(document.menus ?? [])]]));
   const definitions = [
     ...documents<{ rules: Behavior[] }>(import.meta.glob("../../requirements/global/rules/*.json", { eager: true })).flatMap(({ path, document }) => document.rules.map(record => ({ ...record, kind: "rule", path, family: path.split('/').at(-1)!.replace('.json', '') }))),
-    ...documents<{ workflows: Behavior[] }>(import.meta.glob("../../requirements/global/workflows/*.json", { eager: true })).flatMap(({ path, document }) => document.workflows.map(record => ({ ...record, kind: "workflow", path, family: path.split('/').at(-1)!.replace('.json', '') }))),
+    ...documents<{ workflows: Behavior[] }>(import.meta.glob("../../requirements/global/flows/workflows/*.json", { eager: true })).flatMap(({ path, document }) => document.workflows.map(record => ({ ...record, kind: "workflow", path, family: path.split('/').at(-1)!.replace('.json', '') }))),
   ];
   const result = new Map<string, typeof definitions[number] & { pages: string[] }>();
   const selected = (pageKeys ?? pages.map(({ document }) => document.page)).filter(page => pages.some(({ document }) => document.page === page));

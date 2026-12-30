@@ -1,0 +1,35 @@
+{
+  "productApplicantEligibility": [
+    {
+      "id": "{{site}}.li-term.member",
+      "key": "{{site}}.li-term.member",
+      "sourceReference": "MCR v78 Main!H171:J171",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-term.spouse",
+      "key": "{{site}}.li-term.spouse",
+      "sourceReference": "MCR v78 Main!H171:J171",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "spouse",
+      "eligible": false,
+      "conditionKey": null
+    },
+    {
+      "id": "{{site}}.li-term.child",
+      "key": "{{site}}.li-term.child",
+      "sourceReference": "MCR v78 Main!H171:J171",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "child",
+      "eligible": false,
+      "conditionKey": null
+    }
+  ],
+  "coverageDependencies": []
+}

@@ -1,0 +1,81 @@
+{
+  "siteRiders": [
+    {
+      "id": "{{site}}.rider.aafpins.r1",
+      "key": "{{site}}.rider.aafpins.r1",
+      "sourceReference": "Riders!A2:O2; Main!L9",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.aafpins.r1",
+      "enabled": true,
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "{{site}}.rider.aafpins.r1a",
+      "key": "{{site}}.rider.aafpins.r1a",
+      "sourceReference": "Riders!A3:O3; Main!AT9",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.aafpins.r1a",
+      "enabled": true,
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "{{site}}.rider.aafpins.r20",
+      "key": "{{site}}.rider.aafpins.r20",
+      "sourceReference": "Riders!A24:O24; Main!L10",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.aafpins.r20",
+      "enabled": true,
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    }
+  ],
+  "productRiders": [
+    {
+      "id": "{{site}}.li-term.rider.aafpins.r1",
+      "key": "{{site}}.li-term.rider.aafpins.r1",
+      "sourceReference": "Riders!A2:O2; Main!L9",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "riderKey": "rider.aafpins.r1",
+      "position": 0
+    },
+    {
+      "id": "{{site}}.li-term.rider.aafpins.r1a",
+      "key": "{{site}}.li-term.rider.aafpins.r1a",
+      "sourceReference": "Riders!A3:O3; Main!AT9",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "riderKey": "rider.aafpins.r1a",
+      "position": 1
+    },
+    {
+      "id": "{{site}}.di-ltd.rider.aafpins.r20",
+      "key": "{{site}}.di-ltd.rider.aafpins.r20",
+      "sourceReference": "Riders!A24:O24; Main!L10",
+      "siteKey": "{{site}}",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "productKey": "di-ltd",
+      "riderKey": "rider.aafpins.r20",
+      "position": 0
+    }
+  ],
+  "riderAmountRules": [
+    {
+      "id": "{{site}}.li-term.rider.aafpins.r1.member.amount",
+      "key": "{{site}}.li-term.rider.aafpins.r1.member.amount",
+      "sourceReference": "Riders!A2:O2; Main!L9",
+      "riderKey": "rider.aafpins.r1",
+      "baseProductKey": "li-term",
+      "applicantTypeKey": "member",
+      "amountPatternKey": "{{site}}.li-term.rider.aafpins.r1.member.pattern",
+      "conditionKey": null
+    }
+  ]
+}

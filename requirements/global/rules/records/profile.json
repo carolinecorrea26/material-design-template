@@ -1,0 +1,88 @@
+{
+  "rules": [
+    {
+      "id": "rule-profile-conditional-follow-up-fields",
+      "key": "rule-profile-conditional-follow-up-fields",
+      "definition": {
+        "area": "Profile",
+        "rule": "Conditional follow-up groups",
+        "behavior": "The shared ConditionalGroup presents configured child fields when the controlling condition is satisfied and collapses them when it is no longer satisfied. Field and section definitions own the controlling conditions and follow-up membership.",
+        "ref": "src/pages/Profile.tsx; src/components/forms/ConditionalGroup.tsx",
+        "type": "conditional",
+        "id": "rule-profile-conditional-follow-up-fields",
+        "organization": {
+          "path": [
+            "application",
+            "profile",
+            "profile"
+          ],
+          "familyKey": "rules.profile.profile",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Applicant eligibility"
+        ],
+        "sequence": 4058,
+        "dependsOn": [],
+        "documentedIn": "fields"
+      },
+      "position": 58,
+      "displayId": 168405202916973,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-profile-conditional-follow-up-fields"
+    }
+  ],
+  "ruleConditions": [
+    {
+      "id": "rule-profile-conditional-follow-up-fields.condition-member-has-drivers-license",
+      "key": "rule-profile-conditional-follow-up-fields.condition-member-has-drivers-license",
+      "ruleKey": "rule-profile-conditional-follow-up-fields",
+      "conditionKey": "condition-member-has-drivers-license",
+      "position": 0,
+      "displayId": 76444603547017,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleConditions/rule-profile-conditional-follow-up-fields.condition-member-has-drivers-license"
+    },
+    {
+      "id": "rule-profile-conditional-follow-up-fields.condition-spouse-has-drivers-license",
+      "key": "rule-profile-conditional-follow-up-fields.condition-spouse-has-drivers-license",
+      "ruleKey": "rule-profile-conditional-follow-up-fields",
+      "conditionKey": "condition-spouse-has-drivers-license",
+      "position": 1,
+      "displayId": 256884590950208,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleConditions/rule-profile-conditional-follow-up-fields.condition-spouse-has-drivers-license"
+    }
+  ],
+  "ruleAssignments": [
+    {
+      "id": "rule-profile-conditional-follow-up-fields.global:*",
+      "key": "rule-profile-conditional-follow-up-fields.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-profile-conditional-follow-up-fields",
+      "position": 58,
+      "displayId": 266504662017791,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-profile-conditional-follow-up-fields.global:*"
+    }
+  ],
+  "ruleActions": [
+    {
+      "id": "rule-profile-conditional-follow-up-fields.behavior",
+      "key": "rule-profile-conditional-follow-up-fields.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-profile-conditional-follow-up-fields",
+      "displayId": 121633819083905,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-profile-conditional-follow-up-fields.behavior"
+    }
+  ]
+}

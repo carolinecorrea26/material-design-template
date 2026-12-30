@@ -1,0 +1,37 @@
+{
+  "products": {
+    "li-term": {
+      "groupPolicySitus": "IL"
+    },
+    "li-10yr": {
+      "groupPolicySitus": "IL"
+    },
+    "li-20yr": {
+      "groupPolicySitus": "IL"
+    },
+    "li-50plus": {
+      "groupPolicySitus": "IL"
+    },
+    "li-add": {
+      "groupPolicySitus": "IL"
+    },
+    "di-ltd-plus": {
+      "groupPolicySitus": "IL"
+    },
+    "di-ltd": {
+      "groupPolicySitus": "IL"
+    },
+    "di-mtd": {
+      "groupPolicySitus": "IL"
+    },
+    "sh-critical-illness": {
+      "groupPolicySitus": "IL"
+    },
+    "oo-professional": {
+      "groupPolicySitus": "IL"
+    },
+    "sh-hospital-money": {
+      "groupPolicySitus": "IL"
+    }
+  }
+}

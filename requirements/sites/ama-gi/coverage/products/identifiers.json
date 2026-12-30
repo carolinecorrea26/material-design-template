@@ -1,0 +1,60 @@
+{
+  "productIdentifiers": [
+    {
+      "id": "{{site}}.li-term.planCode",
+      "key": "{{site}}.li-term.planCode",
+      "definition": {
+        "primary": "101"
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "kind": "planCode",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+    },
+    {
+      "id": "{{site}}.li-term.gNumber",
+      "key": "{{site}}.li-term.gNumber",
+      "definition": {
+        "primary": "G-30610-0"
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "kind": "gNumber",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+    },
+    {
+      "id": "{{site}}.di-short-term.planCode",
+      "key": "{{site}}.di-short-term.planCode",
+      "definition": {
+        "primary": "601-a"
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "kind": "planCode",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+    },
+    {
+      "id": "{{site}}.di-short-term.gNumber",
+      "key": "{{site}}.di-short-term.gNumber",
+      "definition": {
+        "primary": "G-30639-0"
+      },
+      "position": 0,
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "kind": "gNumber",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+    }
+  ]
+}

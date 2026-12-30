@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Box, type SxProps, type Theme } from "@mui/material";
-import presentation from '../../../requirements/global/presentation-tokens.json';
+import presentation from '../../../requirements/global/configurations/presentation-tokens.json';
 
 export type FieldGridColumns =
   | "equal"

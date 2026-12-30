@@ -2,6 +2,8 @@ import { validateRuleTemplates } from './ruleTemplates.mjs';
 import { normalizedSnapshotTables } from '../persistence/catalogTables.ts';
 import { libraryMetadata } from './provenance.ts';
 import { validateFlowDefinitions } from './flowDefinitions.mjs';
+import { canonicalSiteKey } from './siteIdentity.mjs';
+import { recordSource } from './requirementModules.mjs';
 
 const identity = row => row.key ?? row.id;
 const tables = new Set(['sites', 'siteEnvironmentLinks', 'siteAssociations', 'configurationDefinitions', 'configurationValues', 'conditions', 'rules', 'ruleAssignments', 'ruleConditions', 'ruleActions', 'rulePredicates', 'structuredRuleActions', 'ruleFlags', 'flagDefinitions', 'flagRules', 'flows', 'siteFlows', 'flowSteps', 'flowTransitions', 'brandingProfiles', 'supportProfiles', 'documentDefinitions', 'siteDocuments', 'emailTemplates', 'siteEmailTemplates', 'contentEntries', 'contentValues']);
@@ -46,19 +48,29 @@ export function validateApplicationCatalog(document, scope) {
 /** Enroll authored Site identities before resolving their product and page
  * assignments. Client/association identities retain their existing owners. */
 export function compileApplicationSiteIdentities(data, source, selectedSite, siteScope) {
-  const output = { ...data, sites: siteScope ? data.sites.filter(site => siteScope.includes(site.key)) : [...data.sites] };
+  const scope = siteScope && new Set(siteScope.map(canonicalSiteKey));
+  const output = { ...data, sites: scope ? data.sites.filter(site => scope.has(site.key)) : [...data.sites] };
   for (const [key, document] of Object.entries(source.siteApplication)) {
-    if (selectedSite && key !== selectedSite || siteScope && !siteScope.includes(key) || !source.fields.sites[key] || !document.records.sites?.length) continue;
+    if (selectedSite && key !== selectedSite || scope && !scope.has(key)) continue;
     const records = validateApplicationCatalog(document, 'site');
-    if (document.site !== key || records.sites.length !== 1) throw new Error(`Invalid authored Site enrollment: ${key}`);
+    if (document.site !== key || records.sites?.length !== 1) throw new Error(`Invalid authored Site enrollment: ${key}`);
     const site = records.sites[0];
     // Authored identities own enrollment. Callers supply an explicit Site scope
     // for restricted snapshots; saved Site rows do not define that scope.
-    if (!selectedSite && !data.associationEntities.some(client => client.id === site.hostingAssociationId)) continue;
-    if (site.key !== key || site.id !== key || !data.associationEntities.some(client => client.id === site.hostingAssociationId) || !['single', 'multi'].includes(site.templateType) || output.sites.some(row => row.id === site.id && row.key !== key)) throw new Error(`Invalid authored Site identity: ${key}`);
-    output.sites = [...output.sites.filter(row => row.key !== key), { ...libraryMetadata('sites', key), ...structuredClone(site), sourceReference: `requirements/parked/sites/${key}/application.json#sites/${key}` }];
+    if (!data.associationEntities.some(client => client.id === site.hostingAssociationId)) {
+      throw new Error(`Unavailable hosting Association: ${site.hostingAssociationId} for Site ${key}`);
+    }
+    if (site.key !== key || site.id !== key || !['single', 'multi'].includes(site.templateType) || output.sites.some(row => row.id === site.id && row.key !== key)) throw new Error(`Invalid authored Site identity: ${key}`);
+    output.sites = [...output.sites.filter(row => row.key !== key), { ...libraryMetadata('sites', key), ...structuredClone(site), sourceReference: recordSource(document, 'sites', site) }];
   }
-  return output;
+  if (!siteScope) return output;
+  // A scoped snapshot must keep the Site identities and their dependent
+  // rows together, including links addressed by ID instead of key.
+  const keys = new Set(output.sites.map(site => site.key));
+  const ids = new Set(output.sites.map(site => site.id));
+  return Object.fromEntries(Object.entries(output).map(([table, rows]) => [table, rows.filter(row =>
+    (!row.siteKey || keys.has(row.siteKey)) && (!row.siteId || ids.has(row.siteId))
+  )]));
 }
 
 export function compileApplicationCatalog(data, source, sites) {
@@ -110,10 +122,10 @@ export function compileApplicationCatalog(data, source, sites) {
       return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, resolve(item, base?.[key])]));
     };
     const value = resolve(record.value, defaults[0]?.value);
-    return inherited ? { ...record, value, sourceReference: `${record.sourceReference ?? ''}; inherited from requirements/global/application.json#configurationValues/${identity(defaults[0])}` } : record;
+    return inherited ? { ...record, value, sourceReference: `${record.sourceReference ?? ''}; inherited from ${recordSource(source.application, 'configurationValues', defaults[0])}` } : record;
   };
   const authoredKeys = new Map();
-  const merge = (table, records, reference) => {
+  const merge = (table, records, document) => {
     if (!Array.isArray(output[table])) return;
     if (records.some(row => retired.has(row.ruleKey))) throw new Error(`Assignment to retired application rule: ${table}`);
     if ((table === 'contentEntries' || table === 'contentValues') && records.some(row => retiredContent(table === 'contentEntries' ? identity(row) : row.contentKey))) throw new Error('Assignment to retired application content');
@@ -126,21 +138,23 @@ export function compileApplicationCatalog(data, source, sites) {
       keys.add(key);
     }
     authoredKeys.set(table, previous);
-    output[table] = [...output[table].filter(row => !keys.has(identity(row))), ...records.map(authored => {
+    output[table] = [...output[table].filter(row => !keys.has(identity(row))), ...records.map((authored, index) => {
       const record = table === 'configurationValues' ? resolveDefault(authored) : authored;
-      return { ...libraryMetadata(table, identity(record)), ...structuredClone(record), sourceReference: `${reference}#${table}/${identity(record)}${record.sourceReference ? `; ${record.sourceReference}` : ''}` };
+      const reference = recordSource(document, table, document.records[table][index], record);
+      const sourceReference = [reference, record.sourceReference].filter(Boolean).join('; ');
+      return { ...libraryMetadata(table, identity(record)), ...structuredClone(record), sourceReference };
     })];
   };
   // A reviewed graph owns its complete topology, including the absence of old nodes/edges.
   const ownedFlows = new Set(globalRecords.flows?.map(identity) ?? []);
   for (const table of ['flowSteps', 'flowTransitions']) output[table] = output[table].filter(row => !ownedFlows.has(row.flowKey));
-  for (const [table, rows] of Object.entries(globalRecords)) merge(table, rows, 'requirements/global/application.json');
+  for (const [table, rows] of Object.entries(globalRecords)) merge(table, rows, source.application);
   for (const site of sites) {
     const document = source.siteApplication[site.key];
     if (!document) continue;
     if (document.records.siteFlows?.some(row => retiredFlows.has(row.flowKey))) throw new Error('Site assignments cannot restore retired flow graphs');
     if (document.records.configurationValues?.some(row => globalOnlyKeys.has(row.configurationKey))) throw new Error(`Global-only application configuration cannot be overridden: ${site.key}`);
-    for (const [table, rows] of Object.entries(validateApplicationCatalog(document, 'site'))) merge(table, instantiate(rows, site), `requirements/parked/sites/${site.key}/application.json`);
+    for (const [table, rows] of Object.entries(validateApplicationCatalog(document, 'site'))) merge(table, instantiate(rows, site), document);
   }
   // Retire by semantic key or path so aliased captured definitions and values
   // cannot restore a removed setting in Library, prototype or Storybook.

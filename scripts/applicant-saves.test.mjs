@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { createApplicantSaves } from './applicant-saves.mjs';
 import { resumePolicy } from '../src/domain/resumePolicy.mjs';
 
-const defaults = resumePolicy(JSON.parse(readFileSync('requirements/global/configurations/resume.json', 'utf8')));
+const defaults = resumePolicy(JSON.parse(readFileSync('requirements/global/configurations/settings/resume.json', 'utf8')));
 const directories = [];
 afterEach(() => { for (const path of directories.splice(0)) rmSync(path, { recursive: true, force: true }); });
 function setup(policy = {}) {
@@ -48,6 +48,40 @@ it('restores a household across restart, rotates writes and consumes MFA once', 
   expect(() => client.save({ ...scope(saved), writeCapability: saved.writeCapability })).toThrow('capability');
   expect(client.save({ ...scope(restored), writeCapability: restored.writeCapability }).applicationId).toBe(saved.applicationId);
 });
+it('restores the ASCE household, product elections, CIR and unfinished allocation after a rejected code and retry', () => {
+  const client = setup();
+  const values = {
+    email: 'member@example.invalid', phone: '2125550123', 'first-name': 'Jordan',
+    dependents: ['spouse', 'child'], 'spouse-first-name': 'Casey',
+    children: [{ 'child-first-name': 'Avery', 'child-birth-date': '2015-04-15' }],
+    coverageSelections: ['li-term', 'di-ltd'],
+    productApplicants: { 'li-term': ['member', 'spouse', 'child'], 'di-ltd': ['member'] },
+    coverageAmounts: { 'li-term:member': 100000, 'li-term:spouse': 50000, 'li-term:child': 10000, 'di-ltd:member': 1500 },
+    coverageRiders: { 'li-term:cir:member': true }, coverageRiderAmounts: { 'li-term:cir:member': 100000 },
+    'beneficiary-information-opt-in': 'yes',
+    beneficiaries: { 'li-term:member': [{ id: 'one', designation: 'primary', beneficiaryType: 'individual', firstName: 'Alex', lastName: 'Lee', relationship: 'Other', share: 60 }] },
+  };
+  const saved = client.save({ values });
+  client.restart();
+  const challenge = client.issue(client.link(saved));
+  expect(failure(() => client.verify({ ...challenge, code: wrongCode(challenge.code) })).code).toBe('RESUME_CODE_INVALID');
+  const restored = client.verify(challenge);
+  expect(restored.applicationId).toBe(saved.applicationId);
+  expect(restored.values).toEqual(values);
+});
+
+it('rejects an outstanding ASCE consumer link after signing without disclosing the application', () => {
+  const client = setup(), saved = client.save();
+  workflow(client, saved, 'start-signing');
+  const link = client.link(saved);
+  workflow(client, saved, 'complete-signing');
+  expect(failure(() => client.issue(link)).code).toBe('RESUME_LINK_INVALID');
+  expect(client.request('/applicant/resume/request', scope(saved))).toEqual(
+    client.request('/applicant/resume/request', { ...scope(saved), recipient: 'unknown@example.invalid' }),
+  );
+  expect(client.messages(saved)).toEqual([]);
+});
+
 it('normalizes historical Site identity without changing applicant answers', () => {
   const client = setup(), saved = client.save();
   const stored = JSON.parse(readFileSync(client.statePath, 'utf8'));

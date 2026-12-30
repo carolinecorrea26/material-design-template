@@ -1,0 +1,12 @@
+{
+  "yes-no": [
+    {
+      "value": "yes",
+      "label": "Yes"
+    },
+    {
+      "value": "no",
+      "label": "No"
+    }
+  ]
+}

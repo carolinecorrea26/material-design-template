@@ -1,0 +1,251 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.template.li-term.rider-set",
+      "key": "{{site}}.template.li-term.rider-set",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.rider-set",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      },
+      "position": 0,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+    },
+    {
+      "id": "{{site}}.template.li-term.selection-policy",
+      "key": "{{site}}.template.li-term.selection-policy",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.selection-policy",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": false,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+    },
+    {
+      "id": "{{site}}.template.li-term.journey-residency",
+      "key": "{{site}}.template.li-term.journey-residency",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.journey-residency",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AK",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DE",
+          "US-DC",
+          "US-FL",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-ME",
+          "US-MD",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-MO",
+          "US-MT",
+          "US-NE",
+          "US-NV",
+          "US-NH",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-NC",
+          "US-ND",
+          "US-OH",
+          "US-OK",
+          "US-OR",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-UT",
+          "US-VT",
+          "US-VA",
+          "US-WA",
+          "US-WV",
+          "US-WI",
+          "US-WY"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": false,
+        "revisit": []
+      },
+      "position": 0,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+    },
+    {
+      "id": "{{site}}.template.li-term.provisional-rate-outcome",
+      "key": "{{site}}.template.li-term.provisional-rate-outcome",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.provisional-rate-outcome",
+      "value": {
+        "status": "unavailable",
+        "reason": "Production premium tables are not supplied; prototype rating remains fictional.",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+    },
+    {
+      "id": "{{site}}.template.li-term.rate-modifier-policy",
+      "key": "{{site}}.template.li-term.rate-modifier-policy",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.rate-modifier-policy",
+      "value": {
+        "version": 1,
+        "rules": [],
+        "provisional": true,
+        "revisit": [
+          "Production rating integration and premium tables remain outside this prototype."
+        ]
+      },
+      "position": 0,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+    },
+    {
+      "id": "{{site}}.template.li-term.rate-input-policy",
+      "key": "{{site}}.template.li-term.rate-input-policy",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.rate-input-policy",
+      "value": {
+        "version": 1,
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "ignored",
+          "gender": "ignored",
+          "tobacco": "ignored",
+          "jurisdiction": "ignored",
+          "membership": "ignored"
+        },
+        "sourceReferences": [
+          "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+        ],
+        "authority": "provisional"
+      },
+      "position": 0,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+    },
+    {
+      "id": "{{site}}.template.li-term.journey-policy",
+      "key": "{{site}}.template.li-term.journey-policy",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.li-term.journey-policy",
+      "value": {
+        "version": 1,
+        "applicants": [
+          "member"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "GI",
+        "healthPageByUnderwriting": {
+          "GI": null
+        },
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "none",
+          "methods": [],
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": false
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.5,
+            "quarterly": 0.25,
+            "monthly": 0.08333333333333333
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30610-0",
+                "rating": "G-30610-0",
+                "issue": "G-30610-0",
+                "xml": "G-30610-0",
+                "pdf": "G-30610-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "101",
+                "rating": "101",
+                "issue": "101",
+                "xml": "101",
+                "pdf": "101",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Submission and rating are prototype demonstrations; production service mapping requires review."
+        ]
+      },
+      "position": 0,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026"
+    }
+  ]
+}

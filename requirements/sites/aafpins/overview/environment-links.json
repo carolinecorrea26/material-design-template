@@ -1,0 +1,52 @@
+{
+  "siteEnvironmentLinks": [
+    {
+      "id": "aafpins-preview",
+      "key": "aafpins-preview",
+      "siteKey": "{{site}}",
+      "environment": "uat-sandbox",
+      "linkType": "launch",
+      "label": "AAFP UAT Sandbox",
+      "url": "https://site2ux2preview.nylinsure2.com/",
+      "active": true,
+      "position": 0,
+      "sourceReference": "User request, December 15, 2026"
+    },
+    {
+      "id": "aafpins-uat",
+      "key": "aafpins-uat",
+      "siteKey": "{{site}}",
+      "environment": "test",
+      "linkType": "launch",
+      "label": "AAFP UAT",
+      "url": "https://aafpinspreview.nylinsure2.com",
+      "active": true,
+      "position": 1,
+      "sourceReference": "User request, December 15, 2026"
+    },
+    {
+      "id": "aafpins-pre-production",
+      "key": "aafpins-pre-production",
+      "siteKey": "{{site}}",
+      "environment": "pre-production",
+      "linkType": "launch",
+      "label": "AAFP pre-production",
+      "url": "https://aafpins.nylinsure2.com",
+      "active": true,
+      "position": 2,
+      "sourceReference": "User request, December 15, 2026"
+    },
+    {
+      "id": "aafpins-production",
+      "key": "aafpins-production",
+      "siteKey": "{{site}}",
+      "environment": "production",
+      "linkType": "launch",
+      "label": "AAFP production",
+      "url": "https://aafpins.nylinsure.com",
+      "active": true,
+      "position": 3,
+      "sourceReference": "User request, December 15, 2026"
+    }
+  ]
+}

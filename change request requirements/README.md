@@ -7,7 +7,7 @@ The **GitHub** documents are the original files from `portal` commit `20bc01a`. 
 | UAT item | Requirement | Source | Review notes |
 | --- | --- | --- | --- |
 | 2 | [Single-page template](single-page-template-requirements.pdf) | GitHub | Use SP-01 through SP-04 for the CR to be created. |
-| 3 | [Email templates](email-template-requirements.pdf) | GitHub | Use the existing 2027 project and Jira ticket. |
+| 3 | [Global email template requirements](email-template-requirements.pdf) | Revised from GitHub | Use the existing 2027 project and Jira ticket. The [shared specification](../docs/requirements-spec/email-templates.md) covers all 12 templates, including both Resume recipients. |
 | 4 | [State and ZIP prefill](state-zip-prefill-requirements.pdf) | GitHub | ZIP-01 through ZIP-05 cover lookup, validation and manual selection. |
 | 5 | [Zeis API prefill and campaign copy](zeis-api-prefill-requirements.pdf) | New | Proposed contract for `a_origin=zg`. Confirm the API mapping and campaign wording. |
 | 6 | [Landing page Learn More button](landing-page-learn-more-requirements.pdf) | New | Remove the standalone button. Verify the coverage heading and review link separately. |

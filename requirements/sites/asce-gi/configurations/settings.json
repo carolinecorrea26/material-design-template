@@ -1,0 +1,53 @@
+{
+  "configurationValues": [
+    {
+      "id": "{{site}}.licenseInfo",
+      "key": "{{site}}.licenseInfo",
+      "sourceReference": "MCR v78 Associations!A17:D17",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "licenseInfo",
+      "value": [
+        "CA Agency License # 0F76076",
+        "AR Agency License # 100106280"
+      ],
+      "position": 0
+    },
+    {
+      "id": "{{site}}.review-policy",
+      "key": "{{site}}.review-policy",
+      "sourceReference": "MCR v78 Read & Sign!C30 and Main!U171",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "shared.review-policy",
+      "value": {
+        "version": 1,
+        "underwritingFlag": {
+          "rules": []
+        },
+        "fraud": {
+          "$default": true
+        },
+        "blocks": {
+          "$default": true
+        },
+        "authorization": {
+          "$default": true
+        },
+        "consent": {
+          "$default": true
+        },
+        "premiumContributionStatement": "I understand that insurance will become effective on the date my application is received provided (a) it is received by the Plan Administrator within the “Limited Time Offer” period indicated; (b) the initial contribution is paid in a timely manner; (c) I am not confined or incapacitated on the date insurance would otherwise take effect; (d) I have never previously been declined for this coverage; and (e) I am not currently insured under the requested plan.  I understand that the beneficiary will be in accord with the group policy until I name a different beneficiary.",
+        "importantNotice": {
+          "$default": true
+        },
+        "documentLinks": {
+          "$default": true
+        }
+      },
+      "position": 0
+    }
+  ]
+}

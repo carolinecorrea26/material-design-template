@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { pageSections } from "./pageSections";
-import { fieldCatalog } from "../fields";
+import { fieldCatalog } from "../fields/compatibility";
 import type { PageId } from "../../types";
 
 /**

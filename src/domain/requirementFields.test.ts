@@ -1,23 +1,21 @@
 import { describe, expect, it } from "vitest";
-import fieldIds from "../../requirements/global/fields.json";
-import fieldDetails from "../../requirements/parked/field-details.json";
-import optionLists from "../../requirements/global/option-lists.json";
-import quoteMapping from "../../requirements/mappings/components/quote-calculator.json";
-import coverageMapping from "../../requirements/mappings/page-fields/coverage.json";
-import membershipMapping from "../../requirements/mappings/components/membership.json";
-import eligibilityMapping from "../../requirements/mappings/components/eligibility.json";
-import asceFields from "../../requirements/parked/sites/asce/fields.json";
-import asceMembershipPage from "../../requirements/parked/sites/asce/pages/membership.json";
-import contactMapping from "../../requirements/mappings/page-fields/contact.json";
-import paymentMapping from "../../requirements/mappings/page-fields/payment.json";
-import healthSiMapping from "../../requirements/mappings/page-fields/health-si.json";
-import healthTeleMapping from "../../requirements/mappings/page-fields/health-tele.json";
-import healthDiMapping from "../../requirements/mappings/page-fields/health-di-supp.json";
-import healthCirMapping from "../../requirements/mappings/page-fields/health-cir.json";
-import advisorMapping from "../../requirements/mappings/page-fields/advisor-login.json";
-import resumeMapping from "../../requirements/mappings/page-fields/resume.json";
-import resumeMethodMapping from "../../requirements/mappings/page-fields/resume-method.json";
-import resumeCodeMapping from "../../requirements/mappings/page-fields/resume-code.json";
+import { fieldIds, fieldDetails, fieldSources, optionLists } from './globalRequirementSources';
+import quoteMapping from "../../requirements/global/fields/placements/components/quote-calculator.json";
+import coverageMapping from "../../requirements/global/fields/placements/pages/coverage.json";
+import membershipMapping from "../../requirements/global/fields/placements/components/membership.json";
+import eligibilityMapping from "../../requirements/global/fields/placements/components/eligibility.json";
+import asceFields from "../../requirements/sites/asce/fields/overrides.json";
+import asceMembershipPage from "../../requirements/sites/asce/pages/membership.json";
+import contactMapping from "../../requirements/global/fields/placements/pages/contact.json";
+import paymentMapping from "../../requirements/global/fields/placements/pages/payment.json";
+import healthSiMapping from "../../requirements/global/fields/placements/pages/health-si.json";
+import healthTeleMapping from "../../requirements/global/fields/placements/pages/health-tele.json";
+import healthDiMapping from "../../requirements/global/fields/placements/pages/health-di-supp.json";
+import healthCirMapping from "../../requirements/global/fields/placements/pages/health-cir.json";
+import advisorMapping from "../../requirements/global/fields/placements/pages/advisor-login.json";
+import resumeMapping from "../../requirements/global/fields/placements/pages/resume.json";
+import resumeMethodMapping from "../../requirements/global/fields/placements/pages/resume-method.json";
+import resumeCodeMapping from "../../requirements/global/fields/placements/pages/resume-code.json";
 import { readSharedCatalogFile } from "../test/sharedCatalogFile";
 import type { FieldDefinition } from "./fields";
 import { resolveEffectiveSite } from "./effectiveSite";
@@ -27,7 +25,7 @@ const catalog = readSharedCatalogFile();
 
 const quote = { component: "quote-calculator" } as const;
 const quoteInputIds = ["birth-date", "zip-postal-code", "state-province", "gender", "smoker", "tobacco-last-used", "tobacco-products", "average-monthly-income", "hours-worked-per-week", "actively-at-work", "monthly-business-expenses", "business-expense-responsibility"];
-const source = () => structuredClone({ fieldIds, fieldDetails, optionLists, mappings: [quoteMapping, coverageMapping], sites: { asce: asceFields } }) as RequirementFieldSource & {
+const source = () => structuredClone({ fieldIds, fieldDetails, fieldSources, optionLists, mappings: [quoteMapping, coverageMapping], sites: { asce: asceFields } }) as RequirementFieldSource & {
   fieldIds: { fields: Array<{ id: string }> }; fieldDetails: { fields: Detail[] }; optionLists: Record<string, Array<{ value: string; label: string }>>;
   mappings: Array<{ fields: Array<{ field: string; people: string[] }> }>; sites: Record<string, { fields: Record<string, unknown> }>;
 };
@@ -137,12 +135,13 @@ describe("requirement field loader", () => {
     data.sites.example = { fields: { 'birth-date': { required: { spouse: false, child: false } } } };
     data.sitePages = { example: { eligibility: { fieldParticipation: { spouse: { hide: ['birth-date', 'membership'] }, child: { hide: ['gender'], include: ['active-military', 'full-time-student'] } } } } };
     const fields = (person: 'self' | 'spouse' | 'child' = 'self') => resolveMappedFields({ component: 'eligibility' }, { source: data, siteId: 'example', page: 'eligibility', person });
-    for (const id of ['birth-date', 'zip-postal-code', 'state-province']) expect(fields().find(field => field.id === id)?.required).toBe(true);
+    for (const id of ['birth-date', 'zip-postal-code', 'state-province', 'gender']) expect(fields().find(field => field.id === id)?.required).toBe(true);
     expect(fields('spouse').some(field => field.id === 'birth-date' || field.id === 'membership')).toBe(false);
+    expect(fields('spouse').find(field => field.id === 'gender')?.required).toBe(true);
     expect(fields('child').find(field => field.id === 'birth-date')?.required).toBe(false);
     expect(fields('child').some(field => field.id === 'gender')).toBe(false);
     expect(fields('child').filter(field => ['active-military', 'full-time-student'].includes(field.id)).map(field => field.id)).toEqual(['full-time-student', 'active-military']);
-    for (const id of ['birth-date', 'zip-postal-code', 'state-province']) {
+    for (const id of ['birth-date', 'zip-postal-code', 'state-province', 'gender']) {
       const original = data.sitePages!.example.eligibility;
       for (const assignment of [{ hide: [id] }, { fieldParticipation: { self: { hide: [id] } } }]) {
         data.sitePages!.example.eligibility = assignment;
@@ -457,10 +456,10 @@ describe("site page include and hide", () => {
 
   it("resolves ASCE's reviewed Eligibility fields for each person", () => {
     const resolve = (person: "self" | "spouse" | "child") => resolveMappedFields(eligibility, { siteId: "asce", person, page: "eligibility" });
-    expect(resolve("self").map(field => field.id)).toEqual(["birth-date", "zip-postal-code", "state-province", "dependents"]);
+    expect(resolve("self").map(field => field.id)).toEqual(["birth-date", "zip-postal-code", "state-province", "gender", "dependents"]);
     expect(resolve("spouse").map(field => [field.id, field.label, field.required])).toEqual([
       ["membership", "Is your spouse also a member of the American Society of Civil Engineers?", true],
-      ["first-name", "First Name", true], ["last-name", "Last Name", true], ["birth-date", "Date of Birth", true],
+      ["first-name", "First Name", true], ["last-name", "Last Name", true], ["birth-date", "Date of Birth", true], ["gender", "Gender", true],
     ]);
     expect(resolve("child").map(field => field.id)).toEqual(["first-name", "last-name", "birth-date", "gender", "full-time-student"]);
   });

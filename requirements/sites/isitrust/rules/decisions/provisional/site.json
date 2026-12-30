@@ -1,0 +1,208 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.isitrust.st-louis-affiliation",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "association-affiliation",
+      "status": "documented",
+      "value": {
+        "authority": "User explicitly kept pending, October 19, 2026",
+        "associationKey": "bar-association-of-metropolitan-st-louis",
+        "selected": "Preserve existing assignment provisionally",
+        "revisit": true,
+        "sourceReconciliation": "pending",
+        "reference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions"
+      }
+    },
+    {
+      "key": "provisional-decision.isitrust.critical-illness-stage2",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "critical-illness-stage2",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Stage 2 requirements are incomplete; retain this existing product with the recorded numeric choices and ages, and preserve other existing candidate terms provisionally.",
+        "selected": {
+          "enabled": true,
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "minimum": 5000,
+          "maximum": 100000,
+          "increment": 5000,
+          "minimumAgeYears": 18,
+          "maximumAgeYears": 64,
+          "remainingTerms": "existing-candidate-provisional"
+        },
+        "sourceReferences": [
+          "Main!D286",
+          "Main!H286",
+          "Main!I286",
+          "Main!J286",
+          "Main!O286",
+          "Main!P286"
+        ],
+        "destinations": [
+          {
+            "table": "productApplicantEligibility",
+            "key": "isitrust.sh-critical-illness.provisional-amount.member",
+            "column": "eligible"
+          },
+          {
+            "table": "productAmountRules",
+            "key": "isitrust.sh-critical-illness.provisional-amount.member",
+            "column": "amountPatternKey"
+          },
+          {
+            "table": "amountBands",
+            "key": "isitrust.sh-critical-illness.provisional-amount.member.pattern.band",
+            "column": "maximum"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "isitrust.sh-critical-illness.reviewed-age.member",
+            "column": "maximumAgeYears"
+          },
+          {
+            "table": "productApplicantEligibility",
+            "key": "isitrust.sh-critical-illness.provisional-amount.spouse",
+            "column": "eligible"
+          },
+          {
+            "table": "productAmountRules",
+            "key": "isitrust.sh-critical-illness.provisional-amount.spouse",
+            "column": "amountPatternKey"
+          },
+          {
+            "table": "amountBands",
+            "key": "isitrust.sh-critical-illness.provisional-amount.spouse.pattern.band",
+            "column": "maximum"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "isitrust.sh-critical-illness.reviewed-age.spouse",
+            "column": "maximumAgeYears"
+          },
+          {
+            "table": "productApplicantEligibility",
+            "key": "isitrust.sh-critical-illness.provisional-amount.child",
+            "column": "eligible"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.isitrust.base-premiums",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "base-premiums",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Base premiums are missing or unverified. Return an unavailable rate with no price; preserve source rate material for later integration.",
+        "selected": {
+          "status": "unavailable",
+          "displayPrice": null,
+          "prototypePriceFallback": false
+        },
+        "sourceReferences": [],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-10yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-20yr.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-50plus.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-add.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.li-group-term.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.di-ltd.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.di-short-term.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.oo-professional.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-critical-illness.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "isitrust.sh-hospital-income.provisional-rate-outcome",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.isitrust.life-aggregate-participation",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "isitrust",
+      "predicate": "life-aggregate-participation",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "mode": "individual-only",
+          "provisional": true,
+          "reason": "No joint life cap established in candidate: retain individual product limits provisionally; source reconciliation required before publication",
+          "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\""
+        },
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "isitrust.life-aggregate-participation",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "fields": [
+    {
+      "id": "physician-first-name",
+      "name": "Physician first name",
+      "type": "text",
+      "label": "Physician First Name",
+      "autoComplete": "off",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "physician-last-name",
+      "name": "Physician last name",
+      "type": "text",
+      "label": "Physician Last Name",
+      "autoComplete": "off",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "physician-phone",
+      "name": "Physician phone",
+      "type": "text",
+      "label": "Physician Phone Number",
+      "format": "phone",
+      "inputMode": "tel",
+      "autoComplete": "off",
+      "showPhoneTypeSelector": false,
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "medical-facility-name",
+      "name": "Medical facility name",
+      "type": "text",
+      "label": "Medical Facility Name",
+      "autoComplete": "off",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "medical-facility-street-address",
+      "name": "Medical facility street address",
+      "type": "text",
+      "label": "Street Address",
+      "autoComplete": "off",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "medical-facility-apt-suite",
+      "name": "Medical facility apt suite",
+      "type": "text",
+      "label": "Apt/Suite",
+      "autoComplete": "off",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "medical-city",
+      "name": "Medical city",
+      "type": "text",
+      "label": "City",
+      "autoComplete": "off",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "medical-state",
+      "name": "Medical state",
+      "type": "searchable-select",
+      "label": "State",
+      "placeholder": "Select",
+      "options": {
+        "list": "states-provinces"
+      },
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "autoComplete": "off"
+    },
+    {
+      "id": "medical-zip-code",
+      "name": "Medical zip code",
+      "type": "text",
+      "label": "Zip Code",
+      "inputMode": "text",
+      "autoComplete": "off",
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "format": "postal-code"
+    }
+  ]
+}

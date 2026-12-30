@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { riderDescription } from './riderDescription';
 import { validateProductCatalog } from './requirementProductCatalog.mjs';
 import { journeyLibrary } from '../test/journeyFixtures';
-import products from '../../requirements/global/products.json';
+import { freshStartSource } from './freshStartCatalog';
 
 it('uses the effective CIR threshold for each applicant and Site', () => {
   const cir = (site: string, product: string) => journeyLibrary(site).products.find(row => row.id === product)!.riders!.find(rider => rider.id === 'cir')!;
@@ -18,7 +18,7 @@ it('uses the effective CIR threshold for each applicant and Site', () => {
   expect(riderDescription(abe, 'member')).toBe(abe.description);
 });
 it('rejects unsupported applicants or empty scoped wording in source definitions', () => {
-  const changed = structuredClone(products);
+  const changed = structuredClone(freshStartSource().products);
   Object.assign(changed.catalog.riders[0].definition, { applicantDescriptions: { invalid: 'Unsupported' } });
   expect(() => validateProductCatalog(changed.catalog, 'global')).toThrow('Invalid rider applicant descriptions');
 });

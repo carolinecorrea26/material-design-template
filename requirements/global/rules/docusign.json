@@ -5,7 +5,7 @@
       "name": "Use the external signing step",
       "status": "confirmed",
       "statement": "Send the saved application and required signer context to the configured electronic-signing provider, following the shared external handoff.",
-      "source": "requirements/parked/docusign.json; requirements/global/prototype-fixtures/handoffs.json; requirements/parked/sites/asce/prototype-handoffs.json; src/components/feedback/PrototypeHandoffPage.tsx"
+      "source": "requirements/global/pages/definitions/docusign.json; requirements/global/prototype-fixtures/handoffs.json; requirements/sites/asce/configurations/prototype-handoffs.json; src/components/feedback/PrototypeHandoffPage.tsx"
     },
     {
       "id": "docusign-shared-document-content",
@@ -52,7 +52,7 @@
         "signing-evidence-integrity",
         "recovery-technical-failure"
       ],
-      "source": "User DocuSign decision November 14, 2026; requirements/global/workflows/application.json#external-provider-handoff"
+      "source": "User DocuSign decision November 14, 2026; requirements/global/flows/workflows/application.json#external-provider-handoff"
     }
   ]
 }

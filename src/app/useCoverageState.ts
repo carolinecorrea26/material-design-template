@@ -99,7 +99,6 @@ export function useCoverageState() {
 
   // ── Category needs ─────────────────────────────────────────────────────
   const {
-    needsGender: categoryNeedsGender,
     needsSmoker: categoryNeedsSmoker,
     needsDi: categoryNeedsDi,
     needsOo: categoryNeedsOo,
@@ -649,7 +648,6 @@ export function useCoverageState() {
     // Category state
     availableCategories,
     selectedCategories,
-    categoryNeedsGender,
     categoryNeedsSmoker,
     categoryNeedsDi,
     categoryNeedsOo,

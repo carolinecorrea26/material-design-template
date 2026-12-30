@@ -1,0 +1,1081 @@
+{
+  "configurationValues": [
+    {
+      "id": "client:{{site}}.coverages.overrides.oo-office-overhead.applicants",
+      "key": "client:{{site}}.coverages.overrides.oo-office-overhead.applicants",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "products.presentation.oo-office-overhead.applicants",
+      "value": [
+        "member"
+      ],
+      "position": 60,
+      "sourceReference": "prototype:configurationValues/client:ama.coverages.overrides.oo-office-overhead.applicants"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.oo-office-overhead.waitingPeriodOptions",
+      "key": "client:{{site}}.coverages.overrides.oo-office-overhead.waitingPeriodOptions",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "products.presentation.oo-office-overhead.waitingPeriodOptions",
+      "value": [
+        {
+          "label": "30 days",
+          "value": "30",
+          "days": 30
+        },
+        {
+          "label": "60 days",
+          "value": "60",
+          "days": 60
+        },
+        {
+          "label": "90 days",
+          "value": "90",
+          "days": 90
+        }
+      ],
+      "position": 61,
+      "sourceReference": "prototype:configurationValues/client:ama.coverages.overrides.oo-office-overhead.waitingPeriodOptions"
+    },
+    {
+      "id": "client:{{site}}.coverages.overrides.oo-office-overhead.maxBenefitPeriodOptions",
+      "key": "client:{{site}}.coverages.overrides.oo-office-overhead.maxBenefitPeriodOptions",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "products.presentation.oo-office-overhead.maxBenefitPeriodOptions",
+      "value": [
+        {
+          "label": "6 months",
+          "value": "6"
+        },
+        {
+          "label": "12 months",
+          "value": "12"
+        },
+        {
+          "label": "24 months",
+          "value": "24"
+        },
+        {
+          "label": "36 months",
+          "value": "36"
+        }
+      ],
+      "position": 62,
+      "sourceReference": "prototype:configurationValues/client:ama.coverages.overrides.oo-office-overhead.maxBenefitPeriodOptions"
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.reviewed-benefit-policy",
+      "key": "{{site}}.oo-office-overhead.reviewed-benefit-policy",
+      "sourceReference": "Main!H125; Main!I125; Main!J125; Overhead Expense!C2; Overhead Expense!E2; Overhead Expense!F2",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-benefit-policy.oo-office-overhead",
+      "value": {
+        "version": 2,
+        "applicants": [
+          {
+            "applicantKey": "member",
+            "waitingPeriods": [
+              {
+                "key": "30-days",
+                "accidentDays": 30,
+                "sicknessDays": 30
+              },
+              {
+                "key": "60-days",
+                "accidentDays": 60,
+                "sicknessDays": 60
+              },
+              {
+                "key": "90-days",
+                "accidentDays": 90,
+                "sicknessDays": 90
+              }
+            ],
+            "benefitPeriods": [
+              "6-months",
+              "12-months",
+              "24-months",
+              "36-months"
+            ],
+            "ageBands": [
+              {
+                "minimumAge": 17,
+                "maximumAge": 59,
+                "maximum": 20000
+              }
+            ],
+            "amountRuleKey": "ama.oo-office-overhead.reviewed-numeric.member.amount"
+          }
+        ],
+        "exclusiveProducts": [],
+        "provisional": true,
+        "revisit": [
+          "MainH125 says $1000 increments; Overhead Expense C2 says $100. Prefer Main provisionally."
+        ],
+        "amountSource": "product-amount-rules"
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.provisional-rate-outcome",
+      "key": "{{site}}.oo-office-overhead.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "scope": "site",
+      "hostingAssociationKey": null,
+      "siteKey": "{{site}}",
+      "configurationKey": "template.product-rate-outcome.oo-office-overhead",
+      "value": {
+        "status": "unavailable",
+        "reason": "Authoritative base premiums are not supplied",
+        "provisional": true,
+        "revisit": true
+      },
+      "position": 0
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.selection-policy",
+      "key": "{{site}}.oo-office-overhead.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-selection-policy.oo-office-overhead",
+      "value": {
+        "version": 1,
+        "modes": [
+          "new",
+          "increase"
+        ],
+        "amountMeaning": "resulting-total",
+        "existingPolicyRequired": true,
+        "riderOnlyApplicants": [],
+        "riders": [],
+        "childSchedule": null,
+        "skipPaymentForExisting": false,
+        "skipPaymentForChildOnly": false,
+        "healthForRiderOnly": false,
+        "provisional": true,
+        "revisit": [
+          "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+          "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+          "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+          "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.journey-policy",
+      "key": "{{site}}.oo-office-overhead.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-journey-policy.oo-office-overhead",
+      "value": {
+        "underwritingByApplicant": {},
+        "version": 1,
+        "applicants": [
+          "member"
+        ],
+        "associationChoices": [],
+        "defaultUnderwritingPathway": "FUW",
+        "membershipRequired": true,
+        "ageBasis": "age-last-birthday-on-application-date",
+        "payment": {
+          "collection": "required",
+          "defaultMethod": null,
+          "defaultFrequency": null,
+          "frequencyLocked": false,
+          "synchronizeAcrossProducts": true,
+          "methods": [
+            {
+              "method": "bank-account",
+              "frequencies": [
+                "monthly"
+              ]
+            },
+            {
+              "method": "bill-me",
+              "frequencies": [
+                "quarterly",
+                "semiannual",
+                "annual"
+              ]
+            }
+          ]
+        },
+        "billing": {
+          "annualFactors": {
+            "annual": 1,
+            "semiannual": 0.52,
+            "quarterly": 0.265,
+            "monthly": 0.083
+          },
+          "feePerCollection": {
+            "bank-account": 0,
+            "credit-card": 0,
+            "bill-me": 0
+          },
+          "annualCredit": 0,
+          "currency": "USD"
+        },
+        "dependentElections": [],
+        "questions": [
+          {
+            "applicantKey": "member",
+            "modes": [
+              "new"
+            ],
+            "healthPage": "health-di-supp",
+            "financialFields": [
+              "monthly-business-expenses",
+              "business-expense-responsibility",
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "ama.oo-office-overhead.member.new.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          },
+          {
+            "applicantKey": "member",
+            "modes": [
+              "increase"
+            ],
+            "healthPage": "health-di-supp",
+            "financialFields": [
+              "monthly-business-expenses",
+              "business-expense-responsibility",
+              "hours-worked-per-week"
+            ],
+            "tobaccoFields": [],
+            "attestationKey": "ama.oo-office-overhead.member.increase.attestation",
+            "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+          }
+        ],
+        "mappings": [
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "30-days",
+              "benefitPeriod": "6-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "30-days",
+              "benefitPeriod": "12-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "30-days",
+              "benefitPeriod": "24-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "30-days",
+              "benefitPeriod": "36-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "6-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "12-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "24-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "36-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "6-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "12-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "24-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "new",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "36-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "30-days",
+              "benefitPeriod": "6-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "30-days",
+              "benefitPeriod": "12-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "30-days",
+              "benefitPeriod": "24-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "30-days",
+              "benefitPeriod": "36-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "6-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "12-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "24-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "60-days",
+              "benefitPeriod": "36-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "6-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "12-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "24-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          },
+          {
+            "when": {
+              "applicantKey": "member",
+              "mode": "increase",
+              "waitingPeriod": "90-days",
+              "benefitPeriod": "36-months"
+            },
+            "identifiers": {
+              "gNumber": {
+                "display": "G-30682-0",
+                "rating": "G-30682-0",
+                "issue": "G-30682-0",
+                "xml": "G-30682-0",
+                "pdf": "G-30682-0",
+                "portalDummy": null
+              },
+              "planCode": {
+                "display": "603",
+                "rating": "603",
+                "issue": "603",
+                "xml": "603",
+                "pdf": "603",
+                "portalDummy": null
+              }
+            },
+            "riderCodes": {}
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+          "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+          "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+          "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.journey-residency",
+      "key": "{{site}}.oo-office-overhead.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-residency-policy.oo-office-overhead",
+      "value": {
+        "version": 1,
+        "allowedJurisdictions": [
+          "US-AL",
+          "US-AZ",
+          "US-AR",
+          "US-CA",
+          "US-CO",
+          "US-CT",
+          "US-DC",
+          "US-GA",
+          "US-HI",
+          "US-ID",
+          "US-IL",
+          "US-IN",
+          "US-IA",
+          "US-KS",
+          "US-KY",
+          "US-MA",
+          "US-MI",
+          "US-MN",
+          "US-MS",
+          "US-NE",
+          "US-NJ",
+          "US-NM",
+          "US-NY",
+          "US-ND",
+          "US-OK",
+          "US-PA",
+          "US-RI",
+          "US-SC",
+          "US-TN",
+          "US-VA",
+          "US-WV",
+          "US-WI"
+        ],
+        "excludeActiveMilitary": false,
+        "provisional": true,
+        "revisit": [
+          "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+          "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.rate-modifier-policy",
+      "key": "{{site}}.oo-office-overhead.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-modifier-policy.oo-office-overhead",
+      "value": {
+        "version": 1,
+        "rules": [
+          {
+            "key": "member-credit",
+            "when": {
+              "membership": true
+            },
+            "effect": {
+              "kind": "multiply",
+              "value": 0.65
+            },
+            "sourceReferences": [
+              "Main!AR125"
+            ]
+          },
+          {
+            "key": "non-member-fee",
+            "when": {
+              "membership": false
+            },
+            "effect": {
+              "kind": "annual-fee",
+              "value": 45
+            },
+            "sourceReferences": [
+              "Main!AR125"
+            ]
+          }
+        ],
+        "provisional": true,
+        "revisit": [
+          "Synthetic base prices; volume discounts without supplied percentages remain zero; child flat premiums and modifier ordering require source reconciliation before publication"
+        ]
+      }
+    },
+    {
+      "id": "{{site}}.oo-office-overhead.rate-input-policy",
+      "key": "{{site}}.oo-office-overhead.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "configurationKey": "template.product-rate-input-policy.oo-office-overhead",
+      "value": {
+        "version": 1,
+        "rateClass": {
+          "sourceReferences": [
+            "Main!AO125",
+            "Main!AP125",
+            "Main!AR125"
+          ],
+          "sourceText": "Age=attained age on the first day of any insurance period\nn/a\nNon-AMA Members are also allowed to apply without being members, but are charged an annual $45 non-member \"policy fee\" that is subject to modal factors indicated in Column AH of this document. Members are granted an 35% Premium Rate Credit (not applicable to non-members).",
+          "classes": [
+            "Prototype default"
+          ],
+          "selection": "single",
+          "provisional": true,
+          "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+        },
+        "dimensions": {
+          "amount": "required",
+          "applicant": "required",
+          "age": "required",
+          "jurisdiction": "provisional",
+          "gender": "provisional",
+          "tobacco": "ignored",
+          "waitingPeriod": "provisional",
+          "benefitPeriod": "provisional",
+          "membership": "required",
+          "rateClass": "required"
+        },
+        "sourceReferences": [
+          "Main!AO125",
+          "Main!AP125",
+          "Main!AR125"
+        ],
+        "authority": "provisional"
+      }
+    },
+    {
+      "id": "ownership.{{site}}.oo-office-overhead.rider-set",
+      "key": "ownership.{{site}}.oo-office-overhead.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "position": 0,
+      "configurationKey": "template.product-rider-set.oo-office-overhead",
+      "value": {
+        "version": 2,
+        "source": "productRiders"
+      }
+    }
+  ]
+}

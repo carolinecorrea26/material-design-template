@@ -1,0 +1,185 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.step1.waepa-program-contact",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "clients",
+      "subjectKey": "waepa",
+      "predicate": "program-contact-source",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "Accepted MCR-first program-contact reconciliation, October 19, 2026",
+        "sourceReference": "Associations!D346",
+        "previousSupport": {
+          "phone": "8003683484",
+          "phoneDisplay": "800-368-3484",
+          "phoneHours": "M-Th 8:30am - 6:30pm, F 8:30am - 5:00pm, ET",
+          "email": "support@waepa.org",
+          "website": "waepa.org",
+          "address": {
+            "street": "2806 N. Parham Road, Suite 200",
+            "city": "Richmond",
+            "state": "Virginia",
+            "zip": "23294"
+          }
+        },
+        "destination": {
+          "table": "supportProfiles",
+          "key": "client:waepa"
+        },
+        "purpose": "Program administrator; separate sales/help purposes retained"
+      }
+    },
+    {
+      "key": "business-decision.step1.waepa-contact",
+      "sourceReference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "waepa-contact",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User clarification, October 19, 2026",
+        "selected": {
+          "siteKeys": [
+            "waepa",
+            "waepa-gi"
+          ],
+          "hideBusinessAddress": true,
+          "hideCorrespondence": true
+        },
+        "reference": "docs/project-review/ownership-and-cleanup-plan.md#october-19-user-decisions"
+      }
+    },
+    {
+      "key": "business-decision.rules-review.waepa-contact-products",
+      "sourceReference": "User decisions October 20, 2026; Main!R379:R380: retain telephone on Membership; show business address for STD and hide it for Life-only applications",
+      "subjectTable": "sites",
+      "subjectKey": "waepa",
+      "predicate": "contact-product-applicability",
+      "status": "documented",
+      "value": {
+        "authority": "User decisions October 20, 2026; Main!R379:R380: retain telephone on Membership; show business address for STD and hide it for Life-only applications",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "scope": [
+          "waepa"
+        ],
+        "selected": {
+          "phonePage": "membership",
+          "selfPhoneOnContact": false,
+          "businessAddressProducts": [
+            "di-short-term"
+          ],
+          "businessAddressForLifeOnly": false,
+          "correspondenceQuestion": false
+        },
+        "sourceReferences": [
+          "Main!R379",
+          "Main!R380"
+        ],
+        "supersedes": {
+          "decisionKey": "business-decision.step1.waepa-contact",
+          "only": "Standard WAEPA business-address hiding when STD is selected",
+          "preserved": "WAEPA GI hiding and Standard Life-only hiding; existing correspondence choice remains hidden"
+        },
+        "owners": [
+          {
+            "table": "configurationValues",
+            "key": "site:waepa.applicantExperience.contact.businessAddressProducts",
+            "column": "value",
+            "reviewedValue": [
+              "di-short-term"
+            ]
+          },
+          {
+            "table": "configurationValues",
+            "key": "site:waepa.applicantExperience.contact.hideBusinessAddress",
+            "column": "value",
+            "reviewedValue": true
+          },
+          {
+            "table": "configurationValues",
+            "key": "site:waepa.applicantExperience.contact.hideCorrespondence",
+            "column": "value",
+            "reviewedValue": true
+          },
+          {
+            "table": "fields",
+            "key": "phone",
+            "column": "definition",
+            "reviewedValue": {
+              "id": "phone",
+              "label": "Phone Number",
+              "inputType": "text",
+              "required": true,
+              "format": "phone",
+              "autoComplete": "tel",
+              "inputMode": "tel"
+            }
+          },
+          {
+            "table": "pageFields",
+            "key": "membership.phone",
+            "reviewedValue": {
+              "id": "membership.phone",
+              "key": "membership.phone",
+              "pageKey": "membership",
+              "fieldKey": "phone",
+              "position": 5,
+              "displayId": 22121833097077,
+              "providedBy": null,
+              "sourceReference": "prototype:pageFields/membership.phone"
+            }
+          },
+          {
+            "table": "pageSectionFields",
+            "key": "membership.default.phone",
+            "reviewedValue": {
+              "id": "membership.default.phone",
+              "key": "membership.default.phone",
+              "displayId": 125313533138831,
+              "providedBy": null,
+              "sourceReference": "prototype:pageSections/membership.default",
+              "sectionKey": "membership.default",
+              "fieldKey": "phone",
+              "position": 5
+            }
+          }
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "site:waepa.applicantExperience.contact.businessAddressProducts",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "site:waepa.applicantExperience.contact.hideBusinessAddress",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "site:waepa.applicantExperience.contact.hideCorrespondence",
+            "column": "value"
+          },
+          {
+            "table": "fields",
+            "key": "phone",
+            "column": "definition"
+          },
+          {
+            "table": "pageFields",
+            "key": "membership.phone"
+          },
+          {
+            "table": "pageSectionFields",
+            "key": "membership.default.phone"
+          }
+        ]
+      }
+    }
+  ]
+}

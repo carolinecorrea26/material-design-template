@@ -1,0 +1,23 @@
+{
+  "underwritingBands": [
+    {
+      "id": "{{site}}.li-term.gi-member",
+      "key": "{{site}}.li-term.gi-member",
+      "sourceReference": "MCR v78 Main!H171:O171; user confirmed $100,000 for ages 17–49, December 11, 2026; MCR v78 Main!U171",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "pathway": "GI",
+      "minimumAge": 17,
+      "maximumAge": 49,
+      "minimumAmount": 100000,
+      "maximumAmount": 100000,
+      "minimumAmountExclusive": false,
+      "mortalityMorbidity": null,
+      "conditionKey": null,
+      "evaluation": "age-and-amount",
+      "status": "documented"
+    }
+  ]
+}

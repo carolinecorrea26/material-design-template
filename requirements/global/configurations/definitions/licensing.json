@@ -1,0 +1,19 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "licenseInfo",
+      "key": "licenseInfo",
+      "definition": {
+        "path": [
+          "licenseInfo"
+        ],
+        "metadata": null,
+        "target": null
+      },
+      "position": 0,
+      "displayId": 268629419206456,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationDefinitions/licenseInfo"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "benefitPeriodOptions": [
+    {
+      "id": "{{site}}.di-short-term.waiting",
+      "key": "{{site}}.di-short-term.waiting",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantTypeKey": null,
+      "value": "30-days",
+      "label": "30 days",
+      "days": 30,
+      "position": 0,
+      "kind": "waiting"
+    },
+    {
+      "id": "{{site}}.di-short-term.benefit",
+      "key": "{{site}}.di-short-term.benefit",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantTypeKey": null,
+      "value": "12-months",
+      "label": "12 months",
+      "days": null,
+      "position": 0,
+      "kind": "benefit"
+    }
+  ]
+}

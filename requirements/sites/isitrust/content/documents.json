@@ -1,0 +1,100 @@
+{
+  "siteDocuments": [
+    {
+      "id": "{{site}}.footer.termsOfUseContent",
+      "key": "{{site}}.footer.termsOfUseContent",
+      "siteKey": "{{site}}",
+      "documentKey": "footer.termsOfUseContent",
+      "position": 0,
+      "sourceReference": "prototype:siteDocuments/isitrust.footer.termsOfUseContent"
+    },
+    {
+      "id": "{{site}}.footer.privacyNoticeContent",
+      "key": "{{site}}.footer.privacyNoticeContent",
+      "siteKey": "{{site}}",
+      "documentKey": "footer.privacyNoticeContent",
+      "position": 1,
+      "sourceReference": "prototype:siteDocuments/isitrust.footer.privacyNoticeContent"
+    },
+    {
+      "id": "{{site}}.product.li-group-term.brochure",
+      "key": "{{site}}.product.li-group-term.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-group-term.brochure",
+      "position": 2,
+      "sourceReference": "ISI Trust prototype review, December 9, 2026"
+    },
+    {
+      "id": "{{site}}.product.li-50plus.brochure",
+      "key": "{{site}}.product.li-50plus.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-50plus.brochure",
+      "position": 3,
+      "sourceReference": "ISI Trust prototype review, December 9, 2026"
+    },
+    {
+      "id": "{{site}}.product.li-10yr.brochure",
+      "key": "{{site}}.product.li-10yr.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-10yr.brochure",
+      "position": 4,
+      "sourceReference": "ISI Trust prototype review, December 9, 2026"
+    },
+    {
+      "id": "{{site}}.product.li-20yr.brochure",
+      "key": "{{site}}.product.li-20yr.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-20yr.brochure",
+      "position": 5,
+      "sourceReference": "ISI Trust prototype review, December 9, 2026"
+    },
+    {
+      "id": "{{site}}.product.li-add.brochure",
+      "key": "{{site}}.product.li-add.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.li-add.brochure",
+      "position": 6,
+      "sourceReference": "ISI Trust prototype review, December 9, 2026"
+    },
+    {
+      "id": "{{site}}.product.di-ltd.brochure",
+      "key": "{{site}}.product.di-ltd.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.di-ltd.brochure",
+      "position": 7,
+      "sourceReference": "ISI Trust prototype review, December 9, 2026"
+    },
+    {
+      "id": "{{site}}.product.di-short-term.brochure",
+      "key": "{{site}}.product.di-short-term.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.di-short-term.brochure",
+      "position": 8,
+      "sourceReference": "ISI Trust prototype review, December 9, 2026"
+    },
+    {
+      "id": "{{site}}.product.oo-professional.brochure",
+      "key": "{{site}}.product.oo-professional.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.oo-professional.brochure",
+      "position": 9,
+      "sourceReference": "ISI Trust prototype review, December 9, 2026"
+    },
+    {
+      "id": "{{site}}.product.sh-critical-illness.brochure",
+      "key": "{{site}}.product.sh-critical-illness.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.sh-critical-illness.brochure",
+      "position": 10,
+      "sourceReference": "ISI Trust prototype review, December 9, 2026"
+    },
+    {
+      "id": "{{site}}.product.sh-hospital-income.brochure",
+      "key": "{{site}}.product.sh-hospital-income.brochure",
+      "siteKey": "{{site}}",
+      "documentKey": "product.sh-hospital-income.brochure",
+      "position": 11,
+      "sourceReference": "ISI Trust prototype review, December 9, 2026"
+    }
+  ]
+}

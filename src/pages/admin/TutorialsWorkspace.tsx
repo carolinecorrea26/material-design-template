@@ -11,9 +11,10 @@ import AdminSiteSelector from '../../components/admin/AdminSiteSelector';
 import { tutorials, expressAdvisorTutorial, tutorialSectionSteps, tutorialApplicationAccess, tutorialSiteDetails, type TutorialDefinition, type TutorialStep, type TutorialPreview } from '../../domain/tutorials';
 import { resolveSiteId } from '../../data/activeSite';
 import { canonicalSiteKey } from '../../domain/siteIdentity.mjs';
-import { resolvePrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
+import { resolveCompiledPrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
 import { readSharedCatalog } from '../../persistence/sharedCatalog';
 import { createDocumentPdf } from '../../utils/documentPdf';
+import { tutorialNotifications } from '../../domain/tutorialNotifications';
 import { useServiceData } from '../../hooks/useServiceData';
 import TutorialLivePage from './tutorials/TutorialLivePage';
 import TutorialEmailPreview from './tutorials/TutorialEmailPreview';
@@ -55,7 +56,7 @@ export function SelectedTutorial({ tutorial, siteId, embedded = false }: { tutor
     const catalog = await readSharedCatalog();
     const site = catalog.data.sites.find(item => item.key === siteId && item.status === 'active' && !item.deletedAt);
     if (!site) throw new Error('This Site is unavailable in the tutorial catalog.');
-    const library = resolvePrototypeLibrary(catalog.data, siteId, catalog.revision);
+    const library = resolveCompiledPrototypeLibrary(catalog.data, siteId, catalog.revision);
     return { library, site: tutorialSiteDetails(site, library) };
   }, [siteId]);
   if (error) return <Alert severity="error" action={<Button onClick={refresh}>Retry</Button>}>{error.message}</Alert>;
@@ -105,6 +106,11 @@ function TutorialActions({ tutorial, site, library, embedded }: {
         const applicable = tutorialSectionSteps(tutorial, section, library);
         return applicable.length || section.id === 'notifications' || section.id === 'troubleshooting'
           ? [{ text: section.title, heading: true }, { text: section.description },
+            ...(section.id === 'notifications' ? tutorialNotifications.types.flatMap(group => [
+              { text: group.label, heading: true },
+              ...group.emails.map(({ recipient, template }) => ({ text: `${recipient} email. ${template.description}` })),
+              ...[...new Set(group.emails.map(({ template }) => template.whenSent))].map(text => ({ text })),
+            ]) : []),
             ...applicable.flatMap(step => [{ text: step.title, heading: true }, ...step.paragraphs.map(text => ({ text }))])]
           : [];
       }),

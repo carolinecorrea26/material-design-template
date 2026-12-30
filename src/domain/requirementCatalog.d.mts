@@ -5,7 +5,7 @@ export type RequirementPage = {
   businessPolicy?: { employerCoverageCategories: string[]; businessCorrespondenceValue: string; hiddenCorrespondenceValue: string };
   components?: RequirementComponent[];
   content?: Record<string, string[]>;
-  contentSlots?: Record<string, { name: string; optional?: boolean; kind?: 'image' | 'notice' | 'notes'; assetDirectory?: string; requiredWhen?: { configuration: string; properties?: string[]; equals?: string | boolean } }>;
+  contentSlots?: Record<string, { name: string; optional?: boolean; kind?: 'image' | 'notice' | 'notes'; assetDirectory?: string; imageOptions?: Array<{ src: string; alt: string }>; requiredWhen?: { configuration: string; properties?: string[]; equals?: string | boolean } }>;
   page: string;
   fieldMapping?: RequirementMapping;
   /** Suppress conditional follow-ups when their same-page controlling questions are unavailable. */
@@ -74,6 +74,7 @@ export type RequirementCatalogSource = {
   contentReferences?: Record<string, string>;
   content: Record<string, unknown>;
   contentBindings: Record<string, string | string[]>;
+  contentBindingSources: Record<string, string>;
   coverageQuestions: unknown;
   siteEligibility: Record<string, {
     configurations: { "tpa-integration": string; "eligible-states-only": boolean; "eligible-states": string[] };
@@ -83,7 +84,7 @@ export type RequirementCatalogSource = {
   siteCoveragePolicies: Record<string, unknown>;
   configurations: Array<{ id: string; status: string; type: string; default?: unknown; options?: string[]; replaces?: string[]; runtimeValues?: Record<string, string>; minimum?: number; maximum?: number; policyKey?: string; productApplicantOverrides?: boolean; globalOnly?: boolean }>;
   verification: { failureAnswer: string; questions: Array<{ id: string; question: string; options: string[] }> };
-  products: { catalog: Record<string, Array<Record<string, unknown>>>; products: Array<{ id: string; category: string; content: Partial<Record<string, string>>; amounts?: Record<string, { applicants: string[]; minimum: number; maximum: number | string; increment: number | null }> }> };
+  products: { presentationProperties: string[]; catalog: Record<string, Array<Record<string, unknown>>>; products: Array<{ id: string; category: string; content: Partial<Record<string, string>>; amounts?: Record<string, { applicants: string[]; minimum: number; maximum: number | string; increment: number | null }> }> };
   siteProducts: Record<string, { catalog?: Record<string, Array<Record<string, unknown>>>; plannedRequirements?: Array<{ id: string; name: string; productKey?: string; status: 'planned'; source: string; statement: string }>; categories?: Record<string, { name?: string; description?: string }>; products: Record<string, { name?: string; description?: string; descriptionNotice?: string; applicantNotes?: Partial<Record<'member' | 'spouse' | 'child', string>>; brochureUrl?: string; groupPolicySitus?: string; productWarning?: import("./configuration").CoverageProductWarning }> }>;
   configurationBindings: Record<string, string>;
   /** Approved and provisional decisions and rule-coverage reviews; Site files carry `site`. */

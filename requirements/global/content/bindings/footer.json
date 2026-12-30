@@ -1,0 +1,69 @@
+{
+  "bindings": [
+    {
+      "position": 109,
+      "key": "footer.administered-by-label",
+      "target": "footer.administeredByLabel"
+    },
+    {
+      "position": 110,
+      "key": "footer.underwritten-by.label",
+      "target": "footer.underwrittenBy.label"
+    },
+    {
+      "position": 111,
+      "key": "footer.underwritten-by.policy-form",
+      "target": "footer.underwrittenBy.policyForm"
+    },
+    {
+      "position": 112,
+      "key": "footer.underwritten-by.address",
+      "target": "footer.underwrittenBy.address"
+    },
+    {
+      "position": 113,
+      "key": "footer.legal",
+      "target": "footer.legal"
+    },
+    {
+      "position": 114,
+      "key": "footer.links.terms-of-use",
+      "target": "footer.links.termsOfUse"
+    },
+    {
+      "position": 115,
+      "key": "footer.links.privacy-notice",
+      "target": "footer.links.privacyNotice"
+    },
+    {
+      "position": 116,
+      "key": "footer.terms-of-use-content.title",
+      "target": "footer.termsOfUseContent.title"
+    },
+    {
+      "position": 117,
+      "key": "footer.terms-of-use-content.sections",
+      "target": "footer.termsOfUseContent.sections"
+    },
+    {
+      "position": 118,
+      "key": "footer.terms-of-use-content.revision",
+      "target": "footer.termsOfUseContent.revision"
+    },
+    {
+      "position": 119,
+      "key": "footer.privacy-notice-content.title",
+      "target": "footer.privacyNoticeContent.title"
+    },
+    {
+      "position": 120,
+      "key": "footer.privacy-notice-content.sections",
+      "target": "footer.privacyNoticeContent.sections"
+    },
+    {
+      "position": 545,
+      "key": "footer.links.disclosures",
+      "target": "footer.links.disclosures"
+    }
+  ]
+}

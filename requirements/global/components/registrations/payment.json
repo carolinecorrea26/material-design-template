@@ -1,0 +1,43 @@
+{
+  "components": [
+    {
+      "position": 39,
+      "name": "PaymentSections",
+      "description": "Payment elections, banking fields and cost display.",
+      "displayName": "Payment sections",
+      "registration": {
+        "source": "src/components/payment/PaymentSections.tsx",
+        "role": "page-section",
+        "section": "Components / Pages / Payment / Sections",
+        "storyId": "pages-payment-sections--default"
+      },
+      "contains": [
+        "CategoryCard",
+        "FieldGrid",
+        "FieldRenderer",
+        "ProductCard",
+        "SectionDivider"
+      ],
+      "parts": [
+        {
+          "name": "Shared payment elections",
+          "kind": "slot",
+          "sourceSymbol": "sharedControls",
+          "description": "Explicit shared controls; page resolves common choices and policy."
+        },
+        {
+          "name": "Product costs",
+          "kind": "slot",
+          "sourceSymbol": "costs",
+          "description": "Caller supplies rate summaries or reference tables within each ProductCard."
+        },
+        {
+          "name": "Payment notes",
+          "kind": "slot",
+          "sourceSymbol": "notes",
+          "description": "Configured page-level notes, with per-product notes inside matching cards. Empty notes are hidden. Notes describe taxes or fees; this slot does not calculate or charge them."
+        }
+      ]
+    }
+  ]
+}

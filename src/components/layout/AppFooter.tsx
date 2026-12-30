@@ -1,15 +1,12 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Box, Link, Stack, Typography } from "@mui/material";
-import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
-import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
-import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
-import AccessTimeRoundedIcon from "@mui/icons-material/AccessTimeRounded";
 import type { ClientConfig } from "../../config/clients/types";
 import { getContent } from "../../content";
-import AppModal from "../layout/AppModal";
+import { supportPhoneHref, supportWebsiteHref } from "../../data/siteSupport";
+import { requirementText } from "../../domain/requirementContent";
+import AppModal from "./AppModal";
 import LegalDocList from "../content/LegalDocList";
-import { getFormTemplate } from "../../config/template/resolveTemplate";
-import PrintAction from '../content/PrintAction';
+import PrintAction from "../content/PrintAction";
 import { openPrivacyNoticeEvent, privacyNoticeContentId } from "../../app/privacyNotice";
 
 type AppFooterProps = {
@@ -17,296 +14,103 @@ type AppFooterProps = {
 };
 
 export default function AppFooter({ client }: AppFooterProps) {
-  const [showTermsOfUse, setShowTermsOfUse] = useState(false);
-  const [showPrivacyNotice, setShowPrivacyNotice] = useState(false);
-  const content = getContent();
-  const footerContent = content.footer;
+  const { footer, shared } = getContent();
+  const { links, underwrittenBy } = footer;
+  const [active, setActive] = useState<keyof typeof links | null>(null);
+  const close = () => setActive(null);
 
   useEffect(() => {
-    const handleOpenPrivacyNotice = () => setShowPrivacyNotice(true);
-    window.addEventListener(openPrivacyNoticeEvent, handleOpenPrivacyNotice);
-
-    return () => {
-      window.removeEventListener(
-        openPrivacyNoticeEvent,
-        handleOpenPrivacyNotice,
-      );
-    };
+    const openPrivacy = () => setActive("privacyNotice");
+    window.addEventListener(openPrivacyNoticeEvent, openPrivacy);
+    return () => window.removeEventListener(openPrivacyNoticeEvent, openPrivacy);
   }, []);
 
+  // The administrator's number can differ from the applicant help line.
+  const { address, website, email, phone, phoneDisplay, phoneHours } = client.support;
+  const locality = [address?.city, [address?.state, address?.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  const administrator = [
+    client.branding.name, address?.organization,
+    [address?.street, locality].filter(Boolean).join(", "),
+    ...(client.licenseInfo ?? []),
+  ].filter(Boolean).join(" · ");
+
+  const documents = [
+    { key: "termsOfUse", id: "footer-terms-print", doc: footer.termsOfUseContent },
+    { key: "privacyNotice", id: privacyNoticeContentId, doc: footer.privacyNoticeContent },
+    { key: "disclosures", id: "footer-disclosures-print", doc: null },
+  ] as const;
+
   return (
-    <Box
-      component="footer"
-      sx={{
-        mt: 4,
-        py: 4,
-        px: { xs: 2, sm: 3, md: 4 },
-        color: "text.secondary",
-      }}
-    >
-      <Box
-        sx={{
-          width: "100%",
-          maxWidth: getFormTemplate() === "single" ? 800 : 1200,
-          px: getFormTemplate() === "single" ? { xs: 2, sm: 3, md: 4 } : 0,
-          marginLeft: "auto",
-          marginRight: "auto",
-          display: "grid",
-          gridTemplateColumns: {
-            sm: "1fr",
-            md: "1fr minmax(0, 1fr)",
-            lg: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr)",
-          },
-          gap: 2,
-        }}
-      >
-        {/* Column 1: Administered by (client-specific) */}
-        <Box>
-          <Stack spacing={1}>
-            <Typography variant="subtitle2" component="h2" sx={{ mb: 1 }}>
-              {footerContent.administeredByLabel}
-            </Typography>
-
-            <Typography variant="caption" color="text.secondary">
-              {client.branding.name}
-              {client.support.address?.organization && (
-                <>
-                  <br />
-                  {client.support.address.organization}
-                </>
-              )}
-              {client.support.address?.street && (
-                <>
-                  <br />
-                  {client.support.address.street}
-                </>
-              )}
-              {client.support.address?.city && (
-                <>
-                  <br />
-                  {client.support.address.city}
-                  {client.support.address.state &&
-                    `, ${client.support.address.state}`}
-                  {client.support.address.zip &&
-                    ` ${client.support.address.zip}`}
-                </>
-              )}
-            </Typography>
-
-            <Stack sx={{ mt: 2 }} spacing={0.75}>
-              {client.support.website && (
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <LanguageRoundedIcon
-                    sx={{ fontSize: 16, color: "text.secondary" }}
-                  />
-                  <Link
-                    href={/^https?:\/\//i.test(client.support.website) ? client.support.website : `https://${client.support.website}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="caption"
-                  >
-                    {client.support.website}
-                  </Link>
-                </Stack>
-              )}
-
-              {client.support.email && (
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <EmailRoundedIcon
-                    sx={{ fontSize: 16, color: "text.secondary" }}
-                  />
-                  <Link
-                    href={`mailto:${client.support.email}`}
-                    variant="caption"
-                  >
-                    {client.support.email}
-                  </Link>
-                </Stack>
-              )}
-
-              {(client.support.phoneDisplay ?? client.support.phone) && (
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <PhoneRoundedIcon
-                    sx={{ fontSize: 16, color: "text.secondary" }}
-                  />
-                  <Link
-                    href={`tel:${client.support.phone}`}
-                    variant="caption"
-                  >
-                    {client.support.phoneDisplay ?? client.support.phone}
-                  </Link>
-                </Stack>
-              )}
-
-              {client.support.phoneHours && (
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <AccessTimeRoundedIcon
-                    sx={{ fontSize: 16, color: "text.secondary" }}
-                  />
-                  <Typography variant="caption" color="text.secondary">
-                    {client.support.phoneHours}
-                  </Typography>
-                </Stack>
-              )}
-            </Stack>
-
-            {client.licenseInfo && client.licenseInfo.length > 0 && (
-              <Typography variant="body1" color="text.secondary" sx={{ mt: 2 }}>
-                {client.licenseInfo.map((line, i) => (
-                  <span key={i}>
-                    {line}
-                    {i < client.licenseInfo!.length - 1 && <br />}
-                  </span>
-                ))}
-              </Typography>
-            )}
-          </Stack>
-        </Box>
-
-        {/* Column 2: Underwritten by (global NYL content) */}
-        <Box>
-          <Stack spacing={1}>
-            <Typography variant="subtitle2" component="h2" sx={{ mb: 1 }}>
-              {footerContent.underwrittenBy.label}
-            </Typography>
-
-            <Typography variant="caption" color="text.secondary">
-              {footerContent.underwrittenBy.name}
-              <br />
-              {footerContent.underwrittenBy.policyForm}
-              <br />
-              {footerContent.underwrittenBy.address
-                .split("\n")
-                .map((line, i) => (
-                  <span key={i}>
-                    {line}
-                    {i <
-                      footerContent.underwrittenBy.address.split("\n").length -
-                        1 && <br />}
-                  </span>
-                ))}
-            </Typography>
-
-            <Box sx={{ mt: 2 }}>
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                sx={{ whiteSpace: "nowrap" }}
-              >
-                <Link
-                  href="#"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    setShowTermsOfUse(true);
-                  }}
-                  sx={{ cursor: "pointer" }}
-                >
-                  {footerContent.links.termsOfUse}
-                </Link>
-                {" · "}
-                <Link
-                  href="#"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    setShowPrivacyNotice(true);
-                  }}
-                  sx={{ cursor: "pointer" }}
-                >
-                  {footerContent.links.privacyNotice}
-                </Link>
-              </Typography>
-            </Box>
-
-            {/* NYL ratings logo — global, not client-configurable */}
-            <Box
-              sx={{
-                mt: 2,
-                display: "flex",
-                gap: 3,
-                alignItems: "flex-start",
-              }}
-            >
-              <Box sx={{ flexShrink: 0 }}>
-                <Box
-                  component="img"
-                  src={content.shared.insurerLogo.src}
-                  alt={content.shared.insurerLogo.alt}
-                  sx={{ height: 50, width: "auto" }}
-                />
-              </Box>
-
-              <Box>
-                <Typography variant="caption">
-                  {footerContent.ratings.map(({ grade, source }, i) => (
-                    <span key={grade}>
-                      {i > 0 && <br />}
-                      <Box component="span" sx={{ fontWeight: 700 }}>
-                        {grade}
-                      </Box>{" "}
-                      {source}
-                    </span>
-                  ))}
-                </Typography>
-
-                <Typography
-                  variant="caption"
-                  sx={{ display: "block", mt: 1 }}
-                >
-                  <sup>1</sup>{" "}
-                  {footerContent.ratingsAsOf}
-                </Typography>
-              </Box>
-            </Box>
-          </Stack>
-        </Box>
-
-        {/* Column 3: Legal disclosures */}
-        <Box>
-          <Stack spacing={2}>
-            {footerContent.legal.map((text, i) => (
-              <Typography key={i} variant="caption" color="text.secondary">
-                {text}
-              </Typography>
-            ))}
-          </Stack>
-        </Box>
+    <Box component="footer" sx={{
+      mt: 4, borderTop: 1, borderColor: "divider", color: "text.secondary",
+      display: "grid", gridTemplateColumns: "52px minmax(0, 1fr)", alignItems: "start", gap: 2,
+      px: "clamp(1rem, 3.5vw, 1.875rem)", py: "1.375rem",
+      typography: "caption", overflowWrap: "anywhere",
+      "& a": { display: "inline-flex", alignItems: "center", minHeight: 32, color: "primary.dark", textDecoration: "underline", textUnderlineOffset: "3px" },
+      // Leave room beside the text for the fixed help launcher, or below it on phones.
+      "@media (width > 43.75rem)": { pr: "6rem" },
+      "@media (max-width: 43.75rem)": {
+        pb: "calc(4rem + var(--chat-bottom-gap, 16px))",
+        "& a": { minHeight: 40 },
+      },
+    }}>
+      <Box component="img" src={shared.insurerLogo.src} alt={shared.insurerLogo.alt}
+        sx={{ width: 52, height: 52, objectFit: "contain" }} />
+      <Box>
+        <Box>{underwrittenBy.label} {underwrittenBy.name}</Box>
+        <Box>{underwrittenBy.policyForm} · {underwrittenBy.address.replaceAll("\n", ", ")}</Box>
+        <Stack direction="row" useFlexGap flexWrap="wrap" sx={{ columnGap: 2, my: .5 }}>
+          {documents.map(({ key }) => (
+            <Link key={key} variant="inherit" href="#" aria-haspopup="dialog" onClick={event => {
+              event.preventDefault();
+              setActive(key);
+            }}>
+              {links[key]}
+            </Link>
+          ))}
+        </Stack>
+        <Box>{footer.administeredByLabel} {administrator}</Box>
+        <Stack direction="row" useFlexGap flexWrap="wrap" alignItems="center" sx={{ columnGap: 2 }}>
+          {website && (
+            <Link variant="inherit" href={supportWebsiteHref(website)} target="_blank" rel="noopener noreferrer">
+              {website}
+            </Link>
+          )}
+          {email && (
+            <Link variant="inherit" href={`mailto:${email}`}>
+              <span>{email.split(/(?=@)/).map((part, index) => (
+                <Fragment key={index}>{index > 0 && <wbr />}{part}</Fragment>
+              ))}</span>
+            </Link>
+          )}
+          {phone && <Link variant="inherit" href={supportPhoneHref(phone)}>{phoneDisplay ?? phone}</Link>}
+          {phoneHours && <span>{phoneHours}</span>}
+        </Stack>
+        <Box sx={{ mt: .5 }}>© {new Date().getFullYear()} {underwrittenBy.name}</Box>
       </Box>
 
-      {/* Terms of Use modal */}
-      <AppModal
-        open={showTermsOfUse}
-        onClose={() => setShowTermsOfUse(false)}
-        title={footerContent.termsOfUseContent.title}
-        maxWidth={700}
-        footerActions={<PrintAction targetId="footer-terms-print" />}
-        actions={[
-          {
-            label: "Close",
-            onClick: () => setShowTermsOfUse(false),
-            variant: "contained",
-          },
-        ]}
-      >
-        <Box id="footer-terms-print" aria-label={footerContent.termsOfUseContent.title}><LegalDocList doc={footerContent.termsOfUseContent} /></Box>
-      </AppModal>
-
-      {/* Privacy Notice modal */}
-      <AppModal
-        open={showPrivacyNotice}
-        onClose={() => setShowPrivacyNotice(false)}
-        title={footerContent.privacyNoticeContent.title}
-        maxWidth={700}
-        footerActions={<PrintAction targetId={privacyNoticeContentId} />}
-        actions={[
-          {
-            label: "Close",
-            onClick: () => setShowPrivacyNotice(false),
-            variant: "contained",
-          },
-        ]}
-      >
-        <Box id={privacyNoticeContentId} aria-label={footerContent.privacyNoticeContent.title}><LegalDocList doc={footerContent.privacyNoticeContent} /></Box>
-      </AppModal>
+      {documents.map(({ key, id, doc }) => {
+        const title = doc?.title ?? links[key];
+        return (
+          <AppModal key={key} open={active === key} onClose={close} title={title} maxWidth={700}
+            footerActions={<PrintAction targetId={id} />}
+            actions={[{ label: requirementText("action.close"), onClick: close, variant: "contained" }]}>
+            <Box id={id} aria-label={title}>
+              {doc ? <LegalDocList doc={doc} /> : (
+                <Stack spacing={2}>
+                  {footer.legal.map((text, index) => <Typography key={index}>{text}</Typography>)}
+                  <Box>
+                    {footer.ratings.map(({ grade, source }) => (
+                      <Typography key={grade} variant="body2"><strong>{grade}</strong> {source}</Typography>
+                    ))}
+                    <Typography variant="caption" color="text.secondary"><sup>1</sup> {footer.ratingsAsOf}</Typography>
+                  </Box>
+                </Stack>
+              )}
+            </Box>
+          </AppModal>
+        );
+      })}
     </Box>
   );
 }

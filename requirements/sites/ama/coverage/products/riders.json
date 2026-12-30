@@ -1,0 +1,301 @@
+{
+  "siteRiders": [
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r59",
+      "key": "ownership.{{site}}.rider.{{site}}.r59",
+      "sourceReference": "Main!L119",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.ama.r59",
+      "enabled": true
+    },
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r4a",
+      "key": "ownership.{{site}}.rider.{{site}}.r4a",
+      "sourceReference": "Main!L119",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.ama.r4a",
+      "enabled": true
+    },
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r22",
+      "key": "ownership.{{site}}.rider.{{site}}.r22",
+      "sourceReference": "Main!L119",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.ama.r22",
+      "enabled": true
+    },
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r39",
+      "key": "ownership.{{site}}.rider.{{site}}.r39",
+      "sourceReference": "Main!L120",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.ama.r39",
+      "enabled": true
+    },
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r38",
+      "key": "ownership.{{site}}.rider.{{site}}.r38",
+      "sourceReference": "Main!L120",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.ama.r38",
+      "enabled": true
+    },
+    {
+      "id": "ownership.{{site}}.rider.{{site}}.r40",
+      "key": "ownership.{{site}}.rider.{{site}}.r40",
+      "sourceReference": "Main!L124",
+      "siteId": "{{siteId}}",
+      "riderKey": "rider.ama.r40",
+      "enabled": true
+    }
+  ],
+  "productRiders": [
+    {
+      "id": "ownership.{{site}}.di-level-rated.rider.{{site}}.r59",
+      "key": "ownership.{{site}}.di-level-rated.rider.{{site}}.r59",
+      "sourceReference": "Main!L119",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-level-rated",
+      "riderKey": "rider.ama.r59",
+      "position": 0
+    },
+    {
+      "id": "ownership.{{site}}.di-level-rated.rider.{{site}}.r4a",
+      "key": "ownership.{{site}}.di-level-rated.rider.{{site}}.r4a",
+      "sourceReference": "Main!L119",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-level-rated",
+      "riderKey": "rider.ama.r4a",
+      "position": 1
+    },
+    {
+      "id": "ownership.{{site}}.di-level-rated.rider.{{site}}.r22",
+      "key": "ownership.{{site}}.di-level-rated.rider.{{site}}.r22",
+      "sourceReference": "Main!L119",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-level-rated",
+      "riderKey": "rider.ama.r22",
+      "position": 2
+    },
+    {
+      "id": "ownership.{{site}}.di-step-rated.rider.{{site}}.r59",
+      "key": "ownership.{{site}}.di-step-rated.rider.{{site}}.r59",
+      "sourceReference": "Main!L118",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-step-rated",
+      "riderKey": "rider.ama.r59",
+      "position": 0
+    },
+    {
+      "id": "ownership.{{site}}.di-step-rated.rider.{{site}}.r4a",
+      "key": "ownership.{{site}}.di-step-rated.rider.{{site}}.r4a",
+      "sourceReference": "Main!L118",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-step-rated",
+      "riderKey": "rider.ama.r4a",
+      "position": 1
+    },
+    {
+      "id": "ownership.{{site}}.di-step-rated.rider.{{site}}.r22",
+      "key": "ownership.{{site}}.di-step-rated.rider.{{site}}.r22",
+      "sourceReference": "Main!L118",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-step-rated",
+      "riderKey": "rider.ama.r22",
+      "position": 2
+    },
+    {
+      "id": "ownership.{{site}}.li-10yr.rider.{{site}}.r39",
+      "key": "ownership.{{site}}.li-10yr.rider.{{site}}.r39",
+      "sourceReference": "Main!L120",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-10yr",
+      "riderKey": "rider.ama.r39",
+      "position": 0
+    },
+    {
+      "id": "ownership.{{site}}.li-10yr.rider.{{site}}.r38",
+      "key": "ownership.{{site}}.li-10yr.rider.{{site}}.r38",
+      "sourceReference": "Main!L120",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-10yr",
+      "riderKey": "rider.ama.r38",
+      "position": 1
+    },
+    {
+      "id": "ownership.{{site}}.li-15yr.rider.{{site}}.r39",
+      "key": "ownership.{{site}}.li-15yr.rider.{{site}}.r39",
+      "sourceReference": "Main!L121",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-15yr",
+      "riderKey": "rider.ama.r39",
+      "position": 0
+    },
+    {
+      "id": "ownership.{{site}}.li-15yr.rider.{{site}}.r38",
+      "key": "ownership.{{site}}.li-15yr.rider.{{site}}.r38",
+      "sourceReference": "Main!L121",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-15yr",
+      "riderKey": "rider.ama.r38",
+      "position": 1
+    },
+    {
+      "id": "ownership.{{site}}.li-20yr.rider.{{site}}.r39",
+      "key": "ownership.{{site}}.li-20yr.rider.{{site}}.r39",
+      "sourceReference": "Main!L122",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-20yr",
+      "riderKey": "rider.ama.r39",
+      "position": 0
+    },
+    {
+      "id": "ownership.{{site}}.li-20yr.rider.{{site}}.r38",
+      "key": "ownership.{{site}}.li-20yr.rider.{{site}}.r38",
+      "sourceReference": "Main!L122",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-20yr",
+      "riderKey": "rider.ama.r38",
+      "position": 1
+    },
+    {
+      "id": "ownership.{{site}}.li-preferred.rider.{{site}}.r40",
+      "key": "ownership.{{site}}.li-preferred.rider.{{site}}.r40",
+      "sourceReference": "Main!L124",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-preferred",
+      "riderKey": "rider.ama.r40",
+      "position": 0
+    },
+    {
+      "id": "ownership.{{site}}.li-preferred.rider.{{site}}.r38",
+      "key": "ownership.{{site}}.li-preferred.rider.{{site}}.r38",
+      "sourceReference": "Main!L124",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-preferred",
+      "riderKey": "rider.ama.r38",
+      "position": 1
+    },
+    {
+      "id": "ownership.{{site}}.li-term.rider.{{site}}.r38",
+      "key": "ownership.{{site}}.li-term.rider.{{site}}.r38",
+      "sourceReference": "Main!L123",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "li-term",
+      "riderKey": "rider.ama.r38",
+      "position": 0
+    }
+  ],
+  "riderAmountRules": [
+    {
+      "id": "ownership.ama.li-10yr.rider.ama.r39.all.choices",
+      "key": "ownership.ama.li-10yr.rider.ama.r39.all.choices",
+      "sourceReference": "Riders!C45",
+      "riderKey": "rider.ama.r39",
+      "baseProductKey": "li-10yr",
+      "applicantTypeKey": null,
+      "amountPatternKey": "ownership.ama.li-10yr.rider.ama.r39.all.choices.pattern",
+      "conditionKey": null
+    },
+    {
+      "id": "ownership.ama.li-10yr.rider.ama.r39.spouse.choices",
+      "key": "ownership.ama.li-10yr.rider.ama.r39.spouse.choices",
+      "sourceReference": "Riders!D45",
+      "riderKey": "rider.ama.r39",
+      "baseProductKey": "li-10yr",
+      "applicantTypeKey": "spouse",
+      "amountPatternKey": "ownership.ama.li-10yr.rider.ama.r39.spouse.choices.pattern",
+      "conditionKey": null
+    },
+    {
+      "id": "ownership.ama.li-15yr.rider.ama.r39.all.choices",
+      "key": "ownership.ama.li-15yr.rider.ama.r39.all.choices",
+      "sourceReference": "Riders!C45",
+      "riderKey": "rider.ama.r39",
+      "baseProductKey": "li-15yr",
+      "applicantTypeKey": null,
+      "amountPatternKey": "ownership.ama.li-15yr.rider.ama.r39.all.choices.pattern",
+      "conditionKey": null
+    },
+    {
+      "id": "ownership.ama.li-15yr.rider.ama.r39.spouse.choices",
+      "key": "ownership.ama.li-15yr.rider.ama.r39.spouse.choices",
+      "sourceReference": "Riders!D45",
+      "riderKey": "rider.ama.r39",
+      "baseProductKey": "li-15yr",
+      "applicantTypeKey": "spouse",
+      "amountPatternKey": "ownership.ama.li-15yr.rider.ama.r39.spouse.choices.pattern",
+      "conditionKey": null
+    },
+    {
+      "id": "ownership.ama.li-20yr.rider.ama.r39.all.choices",
+      "key": "ownership.ama.li-20yr.rider.ama.r39.all.choices",
+      "sourceReference": "Riders!C45",
+      "riderKey": "rider.ama.r39",
+      "baseProductKey": "li-20yr",
+      "applicantTypeKey": null,
+      "amountPatternKey": "ownership.ama.li-20yr.rider.ama.r39.all.choices.pattern",
+      "conditionKey": null
+    },
+    {
+      "id": "ownership.ama.li-20yr.rider.ama.r39.spouse.choices",
+      "key": "ownership.ama.li-20yr.rider.ama.r39.spouse.choices",
+      "sourceReference": "Riders!D45",
+      "riderKey": "rider.ama.r39",
+      "baseProductKey": "li-20yr",
+      "applicantTypeKey": "spouse",
+      "amountPatternKey": "ownership.ama.li-20yr.rider.ama.r39.spouse.choices.pattern",
+      "conditionKey": null
+    },
+    {
+      "id": "ownership.ama.li-preferred.rider.ama.r40.all.choices",
+      "key": "ownership.ama.li-preferred.rider.ama.r40.all.choices",
+      "sourceReference": "Riders!C46",
+      "riderKey": "rider.ama.r40",
+      "baseProductKey": "li-preferred",
+      "applicantTypeKey": null,
+      "amountPatternKey": "ownership.ama.li-preferred.rider.ama.r40.all.choices.pattern",
+      "conditionKey": null
+    },
+    {
+      "id": "ownership.ama.li-preferred.rider.ama.r40.spouse.choices",
+      "key": "ownership.ama.li-preferred.rider.ama.r40.spouse.choices",
+      "sourceReference": "Riders!D46",
+      "riderKey": "rider.ama.r40",
+      "baseProductKey": "li-preferred",
+      "applicantTypeKey": "spouse",
+      "amountPatternKey": "ownership.ama.li-preferred.rider.ama.r40.spouse.choices.pattern",
+      "conditionKey": null
+    }
+  ]
+}

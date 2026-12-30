@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { homeDefaults } from "../defaults";
 import { cmsEntries } from "./cmsEntries";
 import { siteEntities } from "../../data";
+import { installPrototypeLibrary, resolvePrototypeLibrary } from "../../domain/prototypeLibrary";
+import { validateSharedCatalog } from "../../persistence/sharedCatalog";
+import { readSharedCatalogFile } from "../../test/sharedCatalogFile";
 
 describe("cmsEntries", () => {
   it("represents each legal document as a single CMS item", () => {
@@ -96,9 +99,17 @@ describe("cmsEntries", () => {
   it("uses only rendered asset values for conditional client content", () => {
     const heroImage = cmsEntries.find((entry) => entry.id === "home-hero-image");
 
-    expect(heroImage?.globalValue).toBe("—");
-    expect(heroImage?.effectiveValue("demo")).toBe("/images/heroes/family-at-home.png");
-    expect(heroImage?.effectiveValue("isitrust")).toBe("—");
+    expect(heroImage?.globalValue).toBe(homeDefaults.hero.image.src);
+    expect(heroImage?.effectiveValue("demo")).toBe(homeDefaults.hero.image.src);
+    const catalog = validateSharedCatalog(readSharedCatalogFile());
+    installPrototypeLibrary(resolvePrototypeLibrary(catalog.data, "asce", "cms-hero"));
+    try {
+      expect(heroImage?.overridden("asce")).toBe(false);
+      expect(heroImage?.effectiveValue("ama")).toBe("/images/heroes/clinician-with-stethoscope.png");
+      expect(heroImage?.effectiveValue("isitrust")).toBe("/images/heroes/family-at-home.png");
+    } finally {
+      installPrototypeLibrary(null);
+    }
     expect(cmsEntries.some((entry) => entry.globalValue.includes("enabled per client"))).toBe(false);
   });
 

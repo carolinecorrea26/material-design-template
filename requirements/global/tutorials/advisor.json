@@ -30,7 +30,7 @@
     "membership": {
       "title": "Confirm membership",
       "paragraphs": [
-        "Complete Membership before continuing. The questions shown come from the selected Site’s configuration."
+        "Complete Membership before continuing. The questions shown come from the selected Site’s configuration. Only the advisor receives the initial save email."
       ],
       "actor": "Advisor",
       "preview": {
@@ -420,7 +420,7 @@
       ]
     },
     "pending-advisor": {
-      "title": "Advisor pending notification",
+      "title": "Application pending signature",
       "actor": "Advisor",
       "paragraphs": [
         "The advisor’s pending notification identifies the application and applicant email. Reopen it through Continue on advisor entry if follow-up or changes are needed."
@@ -433,12 +433,12 @@
       ]
     },
     "deletion": {
-      "title": "Application deletion notification",
-      "actor": "Applicant",
+      "title": "Application deleted",
+      "actor": "Advisor",
       "paragraphs": [
-        "The deletion notification explains that the incomplete advisor-prepared application has expired and been deleted. The applicant can contact their saved advisor for help with next steps."
+        "Only the advisor receives the deletion notice. The application can no longer be recovered."
       ],
-      "emailType": "advisor-applicant-purge-reminder",
+      "emailType": "advisor-purge-reminder",
       "activeUser": "Neither",
       "accessStage": "Unavailable",
       "flowNodeIds": [

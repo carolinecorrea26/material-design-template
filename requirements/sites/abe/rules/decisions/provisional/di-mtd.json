@@ -1,0 +1,631 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.abe.di-mtd.benefit-calculation",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "benefit-calculation",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issues": [
+          "ABE calculation rows use .6666 while Main describes 66 2/3%; keep calculation precision provisionally.",
+          "D21 uses <=7500 for the individual cap and D22 uses <7500 for the aggregate; preserve each threshold separately.",
+          "D21/D23 are marked removed from the old portal, but active Main44–46 still reference D17; retain these working formulas for revisit."
+        ],
+        "selected": {
+          "version": 1,
+          "applicants": [
+            {
+              "applicantKey": "member",
+              "minimum": 100,
+              "maximum": 12000,
+              "increment": 100,
+              "waitingPeriods": [
+                {
+                  "key": "14-days",
+                  "accidentDays": 14,
+                  "sicknessDays": 14
+                },
+                {
+                  "key": "30-days",
+                  "accidentDays": 30,
+                  "sicknessDays": 30
+                },
+                {
+                  "key": "60-days",
+                  "accidentDays": 60,
+                  "sicknessDays": 60
+                },
+                {
+                  "key": "90-days",
+                  "accidentDays": 90,
+                  "sicknessDays": 90
+                },
+                {
+                  "key": "180-days",
+                  "accidentDays": 180,
+                  "sicknessDays": 180
+                }
+              ],
+              "benefitPeriods": [],
+              "ageBands": [
+                {
+                  "minimumAge": 17,
+                  "maximumAge": 64,
+                  "maximum": 12000
+                }
+              ],
+              "income": {
+                "fraction": 0.6,
+                "tiers": [
+                  {
+                    "threshold": 7500,
+                    "inclusive": true,
+                    "fraction": 0.6666
+                  }
+                ],
+                "subtractExisting": false
+              },
+              "retirement": {
+                "minimum": 1000,
+                "maximum": 3500
+              }
+            },
+            {
+              "applicantKey": "spouse",
+              "minimum": 100,
+              "maximum": 5000,
+              "increment": 100,
+              "waitingPeriods": [
+                {
+                  "key": "90-days",
+                  "accidentDays": 90,
+                  "sicknessDays": 90
+                },
+                {
+                  "key": "180-days",
+                  "accidentDays": 180,
+                  "sicknessDays": 180
+                }
+              ],
+              "benefitPeriods": [],
+              "ageBands": [
+                {
+                  "minimumAge": 17,
+                  "maximumAge": 64,
+                  "maximum": 5000
+                }
+              ],
+              "income": {
+                "fraction": 0.6666,
+                "subtractExisting": false
+              },
+              "requireMemberCoverage": true,
+              "memberBenefitMultiplier": 9
+            }
+          ],
+          "exclusiveProducts": [],
+          "provisional": true,
+          "revisit": [
+            "ABE calculation rows use .6666 while Main describes 66 2/3%; keep calculation precision provisionally.",
+            "D21 uses <=7500 for the individual cap and D22 uses <7500 for the aggregate; preserve each threshold separately.",
+            "D21/D23 are marked removed from the old portal, but active Main44–46 still reference D17; retain these working formulas for revisit."
+          ],
+          "aggregate": {
+            "productKeys": [
+              "di-ltd",
+              "di-ltd-plus",
+              "di-mtd"
+            ],
+            "maximum": 12000,
+            "spouseMaximum": 5000,
+            "spouseIncomeFraction": 0.6666,
+            "compareMemberTotal": true,
+            "income": {
+              "fraction": 0.6,
+              "threshold": 7500,
+              "lowerFraction": 0.6666,
+              "thresholdInclusive": false
+            },
+            "excludeRetirement": true
+          }
+        },
+        "sourceReferences": [
+          "Main!H46",
+          "Main!I46",
+          "Main!J46",
+          "Disability!A21",
+          "Disability!D21",
+          "Disability!D22",
+          "Disability!A23",
+          "Disability!D23",
+          "Disability!F21"
+        ],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "abe.di-mtd.reviewed-benefit-policy",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.abe.di-mtd.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "product-selection-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "modes": [
+            "new",
+            "increase"
+          ],
+          "amountMeaning": "resulting-total",
+          "existingPolicyRequired": true,
+          "riderOnlyApplicants": [],
+          "riders": [],
+          "childSchedule": null,
+          "skipPaymentForExisting": false,
+          "skipPaymentForChildOnly": false,
+          "healthForRiderOnly": false,
+          "provisional": true,
+          "revisit": [
+            "Existing-policy verification requires a service; a supplied verification fact is candidate input only. Resulting-total amount semantics are provisional for increase mode.",
+            "Preserve current rider assignments provisionally. Unspecified rider caps, dependencies and incompatibilities require product document review; empty lists are explicit working choices.",
+            "Mock verification replaces the caller boolean at the journey boundary. Real policy lookup and effective-date/billing acceptance await integration.",
+            "Added source-linked CIR, WOP, AD&D, CAT and AVMA FPO caps are candidate rules; unresolved rider definitions remain explicitly provisional."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E46",
+          "Main!G46",
+          "Main!L46",
+          "Main!M46",
+          "Main!N46",
+          "Main!R46",
+          "Main!S46",
+          "Main!T46",
+          "Main!AE46",
+          "Main!AF46",
+          "Main!AG46",
+          "Main!AH46",
+          "Main!AI46"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "abe.di-mtd.selection-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.abe.di-mtd.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "product-journey-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "underwritingByApplicant": {},
+          "version": 1,
+          "applicants": [
+            "member",
+            "spouse"
+          ],
+          "associationChoices": [],
+          "defaultUnderwritingPathway": "TELE",
+          "membershipRequired": true,
+          "ageBasis": "age-last-birthday-on-application-date",
+          "payment": {
+            "collection": "optional",
+            "defaultMethod": "bank-account",
+            "defaultFrequency": "monthly",
+            "frequencyLocked": false,
+            "synchronizeAcrossProducts": true,
+            "methods": [
+              {
+                "method": "bank-account",
+                "frequencies": [
+                  "monthly"
+                ]
+              },
+              {
+                "method": "bill-me",
+                "frequencies": [
+                  "quarterly",
+                  "semiannual",
+                  "annual"
+                ]
+              }
+            ]
+          },
+          "billing": {
+            "annualFactors": {
+              "annual": 1,
+              "semiannual": 0.5,
+              "quarterly": 0.25,
+              "monthly": 0.08333333333333333
+            },
+            "feePerCollection": {
+              "bank-account": 0,
+              "credit-card": 0,
+              "bill-me": 0
+            },
+            "annualCredit": 0,
+            "currency": "USD"
+          },
+          "dependentElections": [],
+          "questions": [
+            {
+              "applicantKey": "member",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "abe.di-mtd.member.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "member",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "average-monthly-income",
+                "hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "abe.di-mtd.member.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "new"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "spouse-average-monthly-income",
+                "spouse-hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "abe.di-mtd.spouse.new.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            },
+            {
+              "applicantKey": "spouse",
+              "modes": [
+                "increase"
+              ],
+              "healthPage": "health-di",
+              "financialFields": [
+                "spouse-average-monthly-income",
+                "spouse-hours-worked-per-week"
+              ],
+              "tobaccoFields": [],
+              "attestationKey": "abe.di-mtd.spouse.increase.attestation",
+              "attestationText": "Provisional mock attestation: I confirm the information supplied for this application is accurate. Replace with the approved product attestation before publication."
+            }
+          ],
+          "mappings": [
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29902-0",
+                  "rating": "G-29902-0",
+                  "issue": "G-29902-0",
+                  "xml": "G-29902-0",
+                  "pdf": "G-29902-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "401",
+                  "rating": "401",
+                  "issue": "401",
+                  "xml": "401",
+                  "pdf": "401",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "member",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29902-0",
+                  "rating": "G-29902-0",
+                  "issue": "G-29902-0",
+                  "xml": "G-29902-0",
+                  "pdf": "G-29902-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "401",
+                  "rating": "401",
+                  "issue": "401",
+                  "xml": "401",
+                  "pdf": "401",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "new"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29902-0",
+                  "rating": "G-29902-0",
+                  "issue": "G-29902-0",
+                  "xml": "G-29902-0",
+                  "pdf": "G-29902-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "401",
+                  "rating": "401",
+                  "issue": "401",
+                  "xml": "401",
+                  "pdf": "401",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            },
+            {
+              "when": {
+                "applicantKey": "spouse",
+                "mode": "increase"
+              },
+              "identifiers": {
+                "gNumber": {
+                  "display": "G-29902-0",
+                  "rating": "G-29902-0",
+                  "issue": "G-29902-0",
+                  "xml": "G-29902-0",
+                  "pdf": "G-29902-0",
+                  "portalDummy": null
+                },
+                "planCode": {
+                  "display": "401",
+                  "rating": "401",
+                  "issue": "401",
+                  "xml": "401",
+                  "pdf": "401",
+                  "portalDummy": null
+                }
+              },
+              "riderCodes": {}
+            }
+          ],
+          "provisional": true,
+          "revisit": [
+            "Use current ISI association list, all enabled plans for each association and common identifiers provisionally. ATPE is not enabled; no ATPE exception is silently applied.",
+            "Membership is an explicit applicant declaration for candidate acceptance, not a verified external membership service. Age is last birthday on application date; revisit source-specific age conventions.",
+            "Reuse current health fields without adding medical rejection criteria. Health pathway, financial/tobacco triggers and synthetic attestation require current product-specific question/document review.",
+            "PRASE unavailable remains a null premium. Non-AMA modal factors use pro rata annual fractions, fees and credits are zero; WAEPA card conflict uses the agreed mock card option. Existing billing remains unchanged only after policy verification.",
+            "Submission is a mock-coverage-v1 role mapping, not insurer XML/PDF service certification. Unspecified roles use the primary identifier provisionally; portal dummy identifiers never enter issue/rating/XML/PDF by default."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E46",
+          "Main!G46",
+          "Main!L46",
+          "Main!M46",
+          "Main!N46",
+          "Main!R46",
+          "Main!S46",
+          "Main!T46",
+          "Main!AE46",
+          "Main!AF46",
+          "Main!AG46",
+          "Main!AH46",
+          "Main!AI46"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "abe.di-mtd.journey-policy",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.abe.di-mtd.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "product-residency-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "revisit": true,
+        "selected": {
+          "version": 1,
+          "allowedJurisdictions": [
+            "US-AL",
+            "US-AK",
+            "US-AZ",
+            "US-AR",
+            "US-CA",
+            "US-CO",
+            "US-CT",
+            "US-DE",
+            "US-DC",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-ID",
+            "US-IL",
+            "US-IN",
+            "US-IA",
+            "US-KS",
+            "US-KY",
+            "US-LA",
+            "US-ME",
+            "US-MD",
+            "US-MA",
+            "US-MI",
+            "US-MN",
+            "US-MS",
+            "US-MO",
+            "US-MT",
+            "US-NE",
+            "US-NJ",
+            "US-NM",
+            "US-NY",
+            "US-NC",
+            "US-ND",
+            "US-OK",
+            "US-OR",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-SD",
+            "US-TN",
+            "US-TX",
+            "US-UT",
+            "US-VA",
+            "US-WA",
+            "US-WV",
+            "US-WI",
+            "US-WY"
+          ],
+          "excludeActiveMilitary": false,
+          "provisional": true,
+          "revisit": [
+            "Mainland US plus DC only provisionally; Canadian/territory/foreign address behavior needs source review. Main N exclusions parsed after explicit spelling repairs: VTVA → VT/VA, MV → MT, TE → TN, YT → UT, Louisisana → Louisiana. Revisit those repairs.",
+            "ASCE spouse-only NH restriction is persisted in applicantExcludedJurisdictions; no source country or military status is inferred."
+          ]
+        },
+        "sourceReferences": [
+          "Main!E46",
+          "Main!G46",
+          "Main!L46",
+          "Main!M46",
+          "Main!N46",
+          "Main!R46",
+          "Main!S46",
+          "Main!T46",
+          "Main!AE46",
+          "Main!AF46",
+          "Main!AG46",
+          "Main!AH46",
+          "Main!AI46"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "serviceDestination": "mock-coverage-v1",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "abe.di-mtd.journey-residency",
+            "column": "value"
+          }
+        ]
+      }
+    },
+    {
+      "key": "provisional-decision.abe.di-mtd.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "rate-input-policy",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "rateClass": {
+            "sourceReferences": [
+              "Main!AO46",
+              "Main!AP46",
+              "Main!AR46"
+            ],
+            "sourceText": "N/A\nn/a\nRates Vary By:\n- Attained Age\n- Member Status - member/spouse\n- Waiting Period (60/90/180 days) - no 60 day waiting period for spouses",
+            "classes": [
+              "Prototype default"
+            ],
+            "selection": "single",
+            "provisional": true,
+            "revisit": "No complete quote-class mapping adopted; synthetic mock assumption only. Source text retained for reconciliation."
+          },
+          "dimensions": {
+            "amount": "required",
+            "applicant": "required",
+            "age": "required",
+            "jurisdiction": "provisional",
+            "gender": "provisional",
+            "tobacco": "ignored",
+            "waitingPeriod": "provisional",
+            "benefitPeriod": "provisional",
+            "rateClass": "required"
+          },
+          "sourceReferences": [
+            "Main!AO46",
+            "Main!AP46",
+            "Main!AR46"
+          ],
+          "authority": "provisional"
+        },
+        "sourceReferences": [
+          "Main!AO46",
+          "Main!AP46",
+          "Main!AR46"
+        ],
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "revisit": true,
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "abe.di-mtd.rate-input-policy",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

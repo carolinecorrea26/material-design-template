@@ -1,0 +1,17 @@
+{
+  "configurationValues": [
+    {
+      "id": "global.field-surfaces",
+      "key": "global.field-surfaces",
+      "displayId": 55087997345581,
+      "providedBy": null,
+      "sourceReference": "Stored field surface upgrade",
+      "position": 455,
+      "configurationKey": "field-surfaces",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "value": {}
+    }
+  ]
+}

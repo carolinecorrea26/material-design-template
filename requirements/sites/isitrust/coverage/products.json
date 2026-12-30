@@ -1,0 +1,68 @@
+{
+  "products": {
+    "li-group-term": {
+      "name": "Group Term Life Insurance",
+      "brochureUrl": "https://www.isi1959.com/documents/new%20brochures/ISI-Standard-Issue-Term-Life-Product-Description_NYL_Final.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "li-50plus": {
+      "name": "Group Graded Benefit Term Life Insurance",
+      "definition": "Group graded benefit term life coverage for eligible applicants ages 18 through 64.",
+      "brochureUrl": "https://www.isi1959.com/documents/new%20brochures/Graded-Benefit-Term-Life-Insurance-Product-Summary-August-2024.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "li-10yr": {
+      "name": "Group 10-Year Level Term Life Insurance",
+      "brochureUrl": "https://www.isi1959.com/documents/ISI_NYL_10YR_LT_GEN_Product_Summary_March-2024.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "li-20yr": {
+      "name": "Group 20-Year Level Term Life Insurance",
+      "brochureUrl": "https://www.isi1959.com/documents/ISI_NYL_20YR_LT_GEN_Product_Summary_March-2024.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "li-add": {
+      "name": "Group Accidental Death & Dismemberment Insurance",
+      "brochureUrl": "https://www.isi1959.com/documents/new%20brochures/ISI-ADD-Product-Description_Final.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "di-ltd": {
+      "name": "Group Long Term Disability Insurance",
+      "brochureUrl": "https://www.isi1959.com/documents/new%20brochures/ISI-Standard-Issue-LTD-Product-Description_NYL_Final.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "di-short-term": {
+      "name": "Group Short Term Disability Insurance",
+      "brochureUrl": "https://www.isi1959.com/documents/ISI-NYL-Short-Term-Disability-Insurance.1).pdf",
+      "groupPolicySitus": "IL"
+    },
+    "oo-professional": {
+      "name": "Business Overhead Insurance",
+      "brochureUrl": "https://www.isi1959.com/documents/new%20brochures/ISI-Standard-Issue-BOE-Product-Description_NYL_Final.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "sh-critical-illness": {
+      "name": "Critical Illness",
+      "brochureUrl": "https://www.isi1959.com/documents/ISI_NYL_CRT_ILL_0424_v4_kw_052124.pdf",
+      "groupPolicySitus": "IL"
+    },
+    "sh-hospital-income": {
+      "name": "Hospital Indemnity Insurance",
+      "brochureUrl": "https://www.isi1959.com/documents/ISI-HIP-Product-Summary-March-2024.pdf",
+      "groupPolicySitus": "IL",
+      "applicantNotes": {
+        "child": "The member must already have coverage or be applying when requesting coverage for a child."
+      }
+    }
+  },
+  "plannedRequirements": [
+    {
+      "id": "isi-ltd-rider-activation",
+      "name": "ISI Trust Future Purchase Option rider code",
+      "status": "planned",
+      "source": "MCR v78 Main!L279 and Riders!A52:H52; G-31135-0 signed Policy Rider 7, Schedule, Future Purchase Option",
+      "statement": "Signed Policy Rider 7 confirms the Future Purchase Option for coverage effective on or after February 1, 2024. Applicants under age 50 can request $500 to $4,000 in $100 increments, subject to medical underwriting. The option cannot exceed the monthly benefit, and the combined total cannot exceed $12,000. The portal code still needs confirmation. Main!L279 uses R46 and the Riders tab uses R46 for IEEE Chronic Illness.",
+      "productKey": "di-ltd"
+    }
+  ]
+}

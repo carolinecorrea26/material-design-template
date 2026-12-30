@@ -1,0 +1,114 @@
+{
+  "fields": [
+    {
+      "id": "health-si-q1",
+      "name": "Health SI q1",
+      "type": "radio",
+      "label": "Are you now taking any prescribed medication or receiving or contemplating any medical attention or surgical treatment?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-si-q2",
+      "name": "Health SI q2",
+      "type": "radio",
+      "label": "During the past five years, have you ever been medically diagnosed by a physician as having or been treated for: heart or circulatory trouble, elevated blood pressure, chest pain or pressure, gynecological or genitourinary disorders, ulcers, cancer, diabetes, mental or nervous disorder or psychotherapeutic treatment, epilepsy, respiratory disorder, kidney or liver disorder, including hepatitis, enlarged lymph nodes or immunodeficiency disorder, thyroid disorder, blood disorder, albumin, blood, pus or sugar in urine, back trouble/disorder, bone or joint disorder, arthritis, varicose veins, or unexplained weight loss?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-si-q3",
+      "name": "Health SI q3",
+      "type": "radio",
+      "label": "During the past five years have you ever been counseled, treated or hospitalized for the use of alcohol or drugs?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-si-q4",
+      "name": "Health SI q4",
+      "type": "radio",
+      "label": "Are you now pregnant?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "health-si-q5",
+      "name": "Health SI q5",
+      "type": "radio",
+      "label": "Are you now disabled, or applied or applying for, or receiving any disability or Workers’ Compensation benefits or a waiver of premium for life or health insurance?",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    }
+  ]
+}

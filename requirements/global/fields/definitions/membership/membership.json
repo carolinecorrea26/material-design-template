@@ -1,0 +1,191 @@
+{
+  "fields": [
+    {
+      "id": "membership-referral-source",
+      "required": true,
+      "visibilityConditionId": "condition-membership-referral",
+      "type": "multi-select",
+      "label": "How did you hear about WAEPA? (select all that apply)",
+      "options": [
+        {
+          "value": "tv",
+          "label": "TV"
+        },
+        {
+          "value": "radio",
+          "label": "Radio"
+        },
+        {
+          "value": "newspaper",
+          "label": "Newspaper"
+        }
+      ],
+      "name": "Membership referral source"
+    },
+    {
+      "id": "membership-status",
+      "label": "Are you a current WAEPA member, or are you becoming a new member?",
+      "required": true,
+      "visibilityConditionId": "condition-membership-confirmed",
+      "options": [
+        {
+          "value": "new",
+          "label": "New Member"
+        },
+        {
+          "value": "current",
+          "label": "Current Member"
+        }
+      ],
+      "type": "radio",
+      "name": "Membership status"
+    },
+    {
+      "id": "applicant-class",
+      "name": "Applicant class",
+      "type": "dropdown",
+      "label": "Applicant class",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "options": [
+        {
+          "value": "practicing",
+          "label": "Practicing"
+        },
+        {
+          "value": "resident",
+          "label": "Resident"
+        }
+      ]
+    },
+    {
+      "id": "abe-member-id",
+      "label": "Membership ID",
+      "required": false,
+      "people": [
+        "self"
+      ],
+      "type": "text",
+      "name": "Membership ID"
+    },
+    {
+      "id": "avma-vet-college",
+      "label": "What veterinary college did you attend?",
+      "required": true,
+      "people": [
+        "self"
+      ],
+      "type": "text",
+      "name": "What veterinary college did you attend?"
+    },
+    {
+      "id": "avma-graduation-year",
+      "label": "Year of Graduation",
+      "required": true,
+      "inputMode": "numeric",
+      "people": [
+        "self"
+      ],
+      "type": "text",
+      "name": "Year of Graduation"
+    },
+    {
+      "id": "avma-occupation",
+      "label": "Occupation",
+      "required": true,
+      "helperText": "Please specify type of practice or other occupation if not practicing.",
+      "people": [
+        "self"
+      ],
+      "type": "text",
+      "name": "Occupation"
+    },
+    {
+      "id": "csea-occupation-group",
+      "label": "Are you solely engaged in office or clerical work?",
+      "required": true,
+      "options": [
+        {
+          "label": "Yes (Group 1 Clerical)",
+          "value": "group-1-clerical"
+        },
+        {
+          "label": "No (Group 2 Non-Clerical)",
+          "value": "group-2-non-clerical"
+        }
+      ],
+      "people": [
+        "self"
+      ],
+      "type": "radio",
+      "name": "Are you solely engaged in office or clerical work?"
+    },
+    {
+      "id": "nurse-type",
+      "label": "Nurse Type",
+      "required": true,
+      "visibilityConditionId": "condition-membership-confirmed",
+      "options": [
+        {
+          "value": "rn",
+          "label": "RN"
+        },
+        {
+          "value": "lpn",
+          "label": "LPN"
+        },
+        {
+          "value": "other-nurse-professional",
+          "label": "Other Nurse Professional Type"
+        }
+      ],
+      "people": [
+        "self"
+      ],
+      "type": "dropdown",
+      "name": "Nurse Type"
+    },
+    {
+      "id": "unmarried",
+      "name": "Unmarried dependent child",
+      "label": "Is this child unmarried?",
+      "type": "radio",
+      "required": true,
+      "people": [
+        "child"
+      ],
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes"
+        },
+        {
+          "label": "No",
+          "value": "no"
+        }
+      ]
+    },
+    {
+      "id": "honorably-discharged-service-member",
+      "name": "Child honorably discharged service member",
+      "label": "Was the child honorably discharged from active or reserve military service?",
+      "type": "radio",
+      "required": false,
+      "people": [
+        "child"
+      ],
+      "options": [
+        {
+          "label": "Yes",
+          "value": "yes"
+        },
+        {
+          "label": "No",
+          "value": "no"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "products": [
+    {
+      "id": "oo-professional",
+      "key": "oo-professional",
+      "definition": {
+        "id": "oo-professional",
+        "code": "OO",
+        "categoryId": "OO",
+        "requirements": {
+          "eligibility": [
+            {
+              "applicantType": "member",
+              "minimumWorkHoursPerWeek": 40
+            }
+          ]
+        },
+        "applicants": [
+          "member"
+        ],
+        "underwritingType": "FUW",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          },
+          {
+            "id": "benefit-option",
+            "type": "benefit-option",
+            "choices": []
+          },
+          {
+            "id": "waiting-period",
+            "type": "waiting-period",
+            "choices": []
+          }
+        ]
+      },
+      "position": 15,
+      "categoryKey": "OO",
+      "displayId": 1670256760589,
+      "providedBy": null,
+      "sourceReference": "prototype:products/oo-professional"
+    },
+    {
+      "id": "oo-office-overhead",
+      "key": "oo-office-overhead",
+      "definition": {
+        "id": "oo-office-overhead",
+        "code": "OO",
+        "categoryId": "OO",
+        "requirements": {
+          "eligibility": [
+            {
+              "applicantType": "member",
+              "minimumWorkHoursPerWeek": 40
+            }
+          ]
+        },
+        "applicants": [
+          "member"
+        ],
+        "underwritingType": "FUW",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          },
+          {
+            "id": "benefit-option",
+            "type": "benefit-option",
+            "choices": []
+          },
+          {
+            "id": "waiting-period",
+            "type": "waiting-period",
+            "choices": []
+          }
+        ]
+      },
+      "position": 16,
+      "categoryKey": "OO",
+      "displayId": 13721451571717,
+      "providedBy": null,
+      "sourceReference": "prototype:products/oo-office-overhead"
+    }
+  ]
+}

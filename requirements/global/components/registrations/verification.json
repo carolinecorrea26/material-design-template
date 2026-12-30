@@ -1,0 +1,37 @@
+{
+  "components": [
+    {
+      "position": 55,
+      "name": "MemberVerification",
+      "description": "Identity verification drawer opened when the TPA finds an existing member with active coverage.",
+      "displayName": "Member verification",
+      "registration": {
+        "source": "src/components/verification/MemberVerification.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs",
+        "storyId": "coverage-commerce-memberverification--interactive"
+      },
+      "contains": [
+        "AppModal",
+        "Button",
+        "FieldRenderer"
+      ]
+    },
+    {
+      "position": 56,
+      "name": "VerificationAddress",
+      "description": "Collects a residential address before configured member verification.",
+      "displayName": "Verification address",
+      "registration": {
+        "source": "src/components/verification/VerificationAddress.tsx",
+        "role": "shared-piece",
+        "section": "Components / Feedback and overlays / Dialogs and drawers / Application dialogs",
+        "storyId": "coverage-commerce-memberverification--address-before-verification"
+      },
+      "contains": [
+        "AddressFields",
+        "AppModal"
+      ]
+    }
+  ]
+}

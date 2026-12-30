@@ -1,0 +1,323 @@
+{
+  "fields": [
+    {
+      "id": "height-feet",
+      "name": "Height feet",
+      "type": "number",
+      "label": "Height (Feet)",
+      "inputMode": "numeric",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "maxLength": 1,
+      "minimum": 3,
+      "maximum": 8
+    },
+    {
+      "id": "height-inches",
+      "name": "Height inches",
+      "type": "number",
+      "label": "Inches",
+      "inputMode": "numeric",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "maxLength": 2,
+      "minimum": 0,
+      "maximum": 11
+    },
+    {
+      "id": "weight-lbs",
+      "name": "Weight lbs",
+      "type": "number",
+      "label": "Weight (lbs.)",
+      "inputMode": "numeric",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "maxLength": 3
+    },
+    {
+      "id": "weight-12-months-ago-lbs",
+      "name": "Weight 12 months ago lbs",
+      "type": "number",
+      "label": "Weight 12 Mos. Ago",
+      "inputMode": "numeric",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "maxLength": 3,
+      "underwritingVariants": {
+        "default": {
+          "hidden": true
+        },
+        "QD": {
+          "hidden": false
+        }
+      }
+    },
+    {
+      "id": "social-security-number",
+      "name": "Social security number",
+      "type": "text",
+      "label": "Social Security Number",
+      "placeholder": "XXX-XX-XXXX",
+      "format": "ssn",
+      "inputMode": "numeric",
+      "autoComplete": "off",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "marital-status",
+      "name": "Marital status",
+      "type": "dropdown",
+      "label": "Marital Status",
+      "placeholder": "Select",
+      "required": true,
+      "options": [
+        {
+          "value": "single",
+          "label": "Single"
+        },
+        {
+          "value": "married",
+          "label": "Married"
+        },
+        {
+          "value": "domestic-partner",
+          "label": "**Domestic Partner"
+        },
+        {
+          "value": "civil-union",
+          "label": "**Civil Union"
+        },
+        {
+          "value": "divorced",
+          "label": "Divorced"
+        },
+        {
+          "value": "widowed",
+          "label": "Widowed"
+        }
+      ],
+      "people": [
+        "self"
+      ],
+      "helperTextWhen": {
+        "values": [
+          "domestic-partner",
+          "civil-union"
+        ],
+        "marker": "**",
+        "text": "Domestic partnership or civil union status is determined by state law. Your partner will be referred to as \"Spouse\" throughout the application."
+      }
+    },
+    {
+      "id": "has-drivers-license",
+      "name": "Has drivers license",
+      "type": "radio",
+      "label": {
+        "spouse": "Does your spouse have a valid driver's license?",
+        "self": "Do you have a valid driver's license?"
+      },
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "underwritingVariants": {
+        "default": {
+          "hidden": true
+        },
+        "QD": {
+          "hidden": false
+        }
+      }
+    },
+    {
+      "id": "intend-live-outside-us",
+      "name": "Intend live outside us",
+      "type": "radio",
+      "label": {
+        "spouse": "Does your spouse intend to reside outside the U.S. or Canada within the next 12 months?",
+        "self": "Do you intend to live outside the United States?"
+      },
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "underwritingVariants": {
+        "default": {
+          "hidden": true
+        },
+        "QD": {
+          "label": "Do you intend to reside outside the U.S. or Canada for more than six months?",
+          "hidden": false
+        }
+      }
+    },
+    {
+      "id": "travel-outside-us-six-months",
+      "name": "Travel outside us six months",
+      "type": "radio",
+      "label": {
+        "spouse": "Does your spouse intend to travel outside the U.S. or Canada within the next 12 months?",
+        "self": "Will you travel outside the U.S. for 6+ months in the next year?"
+      },
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "drivers-license-number",
+      "name": "Drivers license number",
+      "type": "text",
+      "label": {
+        "spouse": "Spouse Driver's License Number",
+        "self": "Driver's License Number"
+      },
+      "autoComplete": "off",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "maxLength": 30,
+      "format": "alphanumeric",
+      "underwritingVariants": {
+        "default": {
+          "hidden": true
+        },
+        "QD": {
+          "hidden": false
+        }
+      }
+    },
+    {
+      "id": "drivers-license-state",
+      "name": "Drivers license state",
+      "type": "searchable-select",
+      "label": {
+        "spouse": "Spouse Driver's License State",
+        "self": "Driver's License State"
+      },
+      "placeholder": "Select",
+      "required": true,
+      "options": {
+        "list": "states-provinces"
+      },
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "underwritingVariants": {
+        "default": {
+          "hidden": true
+        },
+        "QD": {
+          "hidden": false
+        }
+      }
+    },
+    {
+      "id": "outside-us-months",
+      "name": "Outside us months",
+      "type": "number",
+      "label": "How long (months)?",
+      "inputMode": "numeric",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "underwritingVariants": {
+        "QD": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "outside-us-country",
+      "name": "Outside us country",
+      "type": "dropdown",
+      "label": "Country",
+      "placeholder": "Select",
+      "required": true,
+      "options": {
+        "list": "countries"
+      },
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "underwritingVariants": {
+        "default": {
+          "hidden": true
+        },
+        "QD": {
+          "hidden": false
+        }
+      }
+    },
+    {
+      "id": "travel-outside-us-country",
+      "name": "Travel outside us country",
+      "type": "dropdown",
+      "label": "Country",
+      "placeholder": "Select",
+      "required": true,
+      "options": {
+        "list": "countries"
+      },
+      "people": [
+        "self",
+        "spouse"
+      ]
+    }
+  ]
+}

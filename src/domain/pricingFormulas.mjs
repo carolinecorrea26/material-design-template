@@ -1,4 +1,4 @@
-// Shared by the prototype and the mock platform so both price from requirements/global/formulas.
+// Shared by the prototype and the mock platform so both price from requirements/global/coverage/formulas.
 const finite = value => typeof value === 'number' && Number.isFinite(value) && value >= 0;
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const rateShape = value => object(value) && ['per-thousand', 'percent-of-amount'].includes(value.basis) && finite(value.rate) && Object.keys(value).length === 2;

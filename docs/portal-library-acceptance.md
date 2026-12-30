@@ -65,7 +65,7 @@ Verified CSEA Pages at 2054×1167: narrow left tab rail, Pages content alongside
 ## Regression check locations
 
 - `src/pages/admin/libraryNavigation.test.ts`: navigation, rich previews, search placement, scope and field link behavior.
-- `src/pages/admin/library/storedLibraryModel.test.ts`: page order, active Site/page field parity, scoped membership fields, child collection behavior and internal-page exclusions.
+- `src/pages/admin/library/shared/storedLibraryModel.test.ts`: page order, active Site/page field parity, scoped membership fields, child collection behavior and internal-page exclusions.
 - `src/data/model.test.ts`: CSEA's Site template assignment.
 - `src/domain/prototypeLibrary.test.ts`: persisted CSEA single-page configuration and suppressed calculated pricing.
 - `src/utils/fieldValidation.test.ts`: validation descriptions and executable form checks share the same source.

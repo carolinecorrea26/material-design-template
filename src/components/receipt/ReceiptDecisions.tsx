@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import SectionHeading, { HeadingScope } from '../layout/SectionHeading';
-import presentation from '../../../requirements/global/presentation-tokens.json';
+import presentation from '../../../requirements/global/configurations/presentation-tokens.json';
 /** Product decisions and their coverage/payment details, with shared support aligned alongside. */
 export default function ReceiptDecisions({ title, description, children, support }: { title: string; description: string; children: ReactNode; support?: ReactNode }) {
   return <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} alignItems="flex-start">

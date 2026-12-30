@@ -1,0 +1,24 @@
+{
+  "bindings": [
+    {
+      "position": 295,
+      "key": "contact.title",
+      "target": "pages.contact.title"
+    },
+    {
+      "position": 296,
+      "key": "contact.subhead",
+      "target": "pages.contact.subhead"
+    },
+    {
+      "position": 297,
+      "key": "contact.breadcrumb",
+      "target": "pages.contact.navTitle"
+    },
+    {
+      "position": 419,
+      "key": "contact.section.business",
+      "target": "pages.contact.messages.businessHeading"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import { buildGlobalTemplate } from "../dev/storybook/globalTemplate";
 import { getCoverageAmountChoices } from "../utils/coverageAmounts";
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
-const catalog = { ...validateSharedCatalog(readSharedCatalogFile()), revision: "test:asce-next-rules" };
+const catalog = { ...validateSharedCatalog(readSharedCatalogFile()), revision: "test:asce-next-rules", siteScope: ["asce"] };
 const library = resolvePrototypeLibrary(catalog.data, "asce", catalog.revision);
 const base = { membership: "yes", "birth-date": "1990-01-01", "spouse-birth-date": "1990-01-01", "state-province": "NY", dependents: ["spouse"], gender: "male", smoker: "no", "spouse-gender": "female", "spouse-smoker": "no" };
 const life = (a: number, b: number) => ({ ...base, coverageSelections: ["li-10yr", "li-20yr"], productApplicants: { "li-10yr": ["member"], "li-20yr": ["member"] }, coverageAmounts: { "li-10yr:member": a, "li-20yr:member": b } });
@@ -71,6 +71,44 @@ describe("ASCE confirmed Coverage Next and residency rules", () => {
       expect(resolveNormalizedResidency(library.site, product.id, person, { jurisdiction }).allowed, `${person}/${jurisdiction}`).toBe(expected);
       expect(resolveApplicationCoverage(product, person, { ...values, "state-province": state }, library.products).selectable, `${person}/${state}`).toBe(expected);
     }
+  });
+
+  it.each([
+    { monthly: 1666, hours: 30, short: "no", maximum: 0 },
+    { monthly: 1667, hours: 30, short: "no", maximum: 900 },
+    { monthly: 10000, hours: 29, short: "no", maximum: 0 },
+    { monthly: 10000, hours: 30, short: "no", maximum: 6000 },
+    { monthly: 10000, hours: 30, short: "yes", maximum: 1050 },
+    { monthly: 30000, hours: 30, short: "no", maximum: 8550 },
+  ])("checks DI at $monthly monthly, $hours hours, self-employed under one year $short", ({ monthly, hours, short, maximum }) => {
+    const product = library.products.find(row => row.id === "di-ltd")!;
+    const result = resolveApplicationCoverage(product, "member", {
+      ...base, dependents: [], "hours-worked-per-week": String(hours), "average-monthly-income": String(monthly),
+      "self-employed-under-one-year": short,
+    }, library.products);
+    expect(result.selectable).toBe(maximum > 0);
+    if (maximum) {
+      expect(result.amounts.at(-1)).toBe(maximum);
+      expect(result.amounts).not.toContain(0);
+    }
+    if (short === "yes") {
+      expect(result.waitingPeriod.requiredValue).toBe("90-days");
+      expect(result.benefitPeriod.requiredValue).toBe("5-years");
+    }
+  });
+
+  it.each(["spouse", "child"] as const)("blocks %s Term Life when the member has no qualifying coverage", applicant => {
+    const values = {
+      ...base, dependents: [applicant], children: [{ "child-birth-date": "2015-04-15" }],
+      coverageSelections: ["li-term"], productApplicants: { "li-term": [applicant] },
+      coverageAmounts: { [`li-term:${applicant}`]: applicant === "child" ? 10000 : 50000 },
+    };
+    const error = validateApplicationCoverages(library.products, values, { deferProfileUnderwriting: true });
+    expect(error).toMatch(applicant === "spouse" ? /no benefit amount is available/i : /requires|required primary/i);
+    expect(validateApplicationCoverages(library.products, {
+      ...values, productApplicants: { "li-term": ["member", applicant] },
+      coverageAmounts: { ...values.coverageAmounts, "li-term:member": 100000 },
+    }, { deferProfileUnderwriting: true })).toBeUndefined();
   });
 
   it("shows the same source policies in the Storybook template", () => {

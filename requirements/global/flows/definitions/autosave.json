@@ -1,0 +1,352 @@
+{
+  "flows": [
+    {
+      "id": "global:*.autosave",
+      "key": "global:*.autosave",
+      "definition": {
+        "id": "autosave",
+        "title": "Autosave & Persistence Flow",
+        "intro": "After successful Membership saving establishes the application, later submitted portal pages validate and save before advancing. Validation, technical errors and session expiry have distinct outcomes. Browser caching and external-provider field-level persistence are separate. Resume links and email delivery use the configured shared lifecycle; no live service is implied."
+      },
+      "position": 3,
+      "displayId": 5899090999861,
+      "providedBy": null,
+      "sourceReference": "prototype:flows/global:*.autosave"
+    }
+  ],
+  "flowSteps": [
+    {
+      "id": "global:*.autosave.autosave-start",
+      "key": "global:*.autosave.autosave-start",
+      "definition": {
+        "id": "autosave-start",
+        "kind": "start",
+        "label": "Membership establishes the application",
+        "description": "The first successful Membership save notifies the applicant for a consumer application or the advisor for an advisor-prepared application. Later saves do not repeat this notification.",
+        "emailTemplateKeys": [
+          "autosave",
+          "advisor-autosave"
+        ],
+        "ruleKeys": ["membership-initial-autosave-email"],
+        "workflowKeys": [
+          "membership-starts-autosave"
+        ]
+      },
+      "position": 0,
+      "flowKey": "global:*.autosave",
+      "displayId": 243802296759100,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.autosave.autosave-start"
+    },
+    {
+      "id": "global:*.autosave.autosave-validate",
+      "key": "global:*.autosave.autosave-validate",
+      "flowKey": "global:*.autosave",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/autosave.json",
+      "position": 1,
+      "definition": {
+        "id": "autosave-validate",
+        "kind": "decision",
+        "label": "Validate submitted page",
+        "description": "Follow the shared field and page checks.",
+        "ruleKeys": [
+          "form-submit-validation"
+        ],
+        "workflowKeys": [
+          "form-next-transition"
+        ]
+      }
+    },
+    {
+      "id": "global:*.autosave.autosave-correct",
+      "key": "global:*.autosave.autosave-correct",
+      "flowKey": "global:*.autosave",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/autosave.json",
+      "position": 2,
+      "definition": {
+        "id": "autosave-correct",
+        "kind": "action",
+        "label": "Correct the current page",
+        "description": "Preserve answers and show correctable validation on the current page. No save or successful-save feedback occurs until validation succeeds."
+      }
+    },
+    {
+      "id": "global:*.autosave.autosave-page-submission",
+      "key": "global:*.autosave.autosave-page-submission",
+      "definition": {
+        "id": "autosave-page-submission",
+        "kind": "action",
+        "label": "Save page answers",
+        "description": "Follow the configured save path for this form.",
+        "ruleKeys": [
+          "form-transition-loading"
+        ],
+        "workflowKeys": [
+          "form-next-save"
+        ]
+      },
+      "position": 3,
+      "flowKey": "global:*.autosave",
+      "displayId": 213948122871742,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.autosave.autosave-page-submission"
+    },
+    {
+      "id": "global:*.autosave.autosave-outcome-decision",
+      "key": "global:*.autosave.autosave-outcome-decision",
+      "definition": {
+        "id": "autosave-outcome-decision",
+        "kind": "decision",
+        "label": "Save outcome?",
+        "description": "Use the result of the configured save path."
+      },
+      "position": 4,
+      "flowKey": "global:*.autosave",
+      "displayId": 87647514013537,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.autosave.autosave-outcome-decision"
+    },
+    {
+      "id": "global:*.autosave.autosave-confirmed",
+      "key": "global:*.autosave.autosave-confirmed",
+      "definition": {
+        "id": "autosave-confirmed",
+        "kind": "end",
+        "label": "Continue to the next step",
+        "description": "Follow the shared continuation, including any page confirmation. Show progress feedback on arrival.",
+        "ruleKeys": [
+          "form-navigation-destination",
+          "recovery-transient-notifications"
+        ],
+        "workflowKeys": [
+          "form-next-transition"
+        ]
+      },
+      "position": 5,
+      "flowKey": "global:*.autosave",
+      "displayId": 154469377686897,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.autosave.autosave-confirmed"
+    },
+    {
+      "id": "global:*.autosave.autosave-failure-summary",
+      "key": "global:*.autosave.autosave-failure-summary",
+      "definition": {
+        "id": "autosave-failure-summary",
+        "kind": "page",
+        "label": "Shared technical Error page",
+        "description": "A service-signaled technical failure preserves current answers and opens the shared Error page, honoring any specific error-code mapping. No successful-save feedback or special autosave failure alert is shown.",
+        "pageId": "technical-error",
+        "flowIds": [
+          "resume"
+        ],
+        "ruleKeys": [
+          "recovery-technical-failure",
+          "recovery-start-new"
+        ]
+      },
+      "position": 6,
+      "flowKey": "global:*.autosave",
+      "displayId": 84469359031067,
+      "providedBy": null,
+      "sourceReference": "prototype:flowSteps/global:*.autosave.autosave-failure-summary"
+    },
+    {
+      "id": "global:*.autosave.autosave-expired",
+      "key": "global:*.autosave.autosave-expired",
+      "flowKey": "global:*.autosave",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/autosave.json",
+      "position": 7,
+      "definition": {
+        "id": "autosave-expired",
+        "kind": "page",
+        "label": "Session expired",
+        "description": "Application inactivity or an expired save session uses the shared expiration page. Recovery follows the shared Resume rules.",
+        "pageId": "session-expired",
+        "flowIds": [
+          "resume"
+        ],
+        "ruleKeys": [
+          "recovery-start-new"
+        ]
+      }
+    },
+    {
+      "id": "global:*.autosave.autosave-local-failure",
+      "key": "global:*.autosave.autosave-local-failure",
+      "flowKey": "global:*.autosave",
+      "position": 8,
+      "definition": {
+        "id": "autosave-local-failure",
+        "kind": "action",
+        "label": "Local simulated save failure",
+        "description": "A rejected local save without a service incident retains the current form, shared technical-error wording and current answers. Retry uses the same validation/save path; do not introduce a new redirect or a specialized autosave alert."
+      }
+    }
+  ],
+  "flowTransitions": [
+    {
+      "id": "global:*.autosave.autosave-e1",
+      "key": "global:*.autosave.autosave-e1",
+      "definition": {
+        "id": "autosave-e1",
+        "source": "autosave-start",
+        "target": "autosave-validate"
+      },
+      "position": 0,
+      "flowKey": "global:*.autosave",
+      "sourceStepKey": "global:*.autosave.autosave-start",
+      "targetStepKey": "global:*.autosave.autosave-validate",
+      "displayId": 152676423779129,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.autosave.autosave-e1"
+    },
+    {
+      "id": "global:*.autosave.autosave-invalid",
+      "key": "global:*.autosave.autosave-invalid",
+      "flowKey": "global:*.autosave",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/autosave.json",
+      "position": 1,
+      "definition": {
+        "id": "autosave-invalid",
+        "source": "autosave-validate",
+        "target": "autosave-correct",
+        "condition": "Invalid"
+      },
+      "sourceStepKey": "global:*.autosave.autosave-validate",
+      "targetStepKey": "global:*.autosave.autosave-correct"
+    },
+    {
+      "id": "global:*.autosave.autosave-retry",
+      "key": "global:*.autosave.autosave-retry",
+      "flowKey": "global:*.autosave",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/autosave.json",
+      "position": 2,
+      "definition": {
+        "id": "autosave-retry",
+        "source": "autosave-correct",
+        "target": "autosave-validate",
+        "condition": "Correct and submit again",
+        "styleHint": "loop-back"
+      },
+      "sourceStepKey": "global:*.autosave.autosave-correct",
+      "targetStepKey": "global:*.autosave.autosave-validate"
+    },
+    {
+      "id": "global:*.autosave.autosave-valid",
+      "key": "global:*.autosave.autosave-valid",
+      "flowKey": "global:*.autosave",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/autosave.json",
+      "position": 3,
+      "definition": {
+        "id": "autosave-valid",
+        "source": "autosave-validate",
+        "target": "autosave-page-submission",
+        "condition": "Valid"
+      },
+      "sourceStepKey": "global:*.autosave.autosave-validate",
+      "targetStepKey": "global:*.autosave.autosave-page-submission"
+    },
+    {
+      "id": "global:*.autosave.autosave-e2",
+      "key": "global:*.autosave.autosave-e2",
+      "definition": {
+        "id": "autosave-e2",
+        "source": "autosave-page-submission",
+        "target": "autosave-outcome-decision"
+      },
+      "position": 4,
+      "flowKey": "global:*.autosave",
+      "sourceStepKey": "global:*.autosave.autosave-page-submission",
+      "targetStepKey": "global:*.autosave.autosave-outcome-decision",
+      "displayId": 149377888894496,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.autosave.autosave-e2"
+    },
+    {
+      "id": "global:*.autosave.autosave-e3",
+      "key": "global:*.autosave.autosave-e3",
+      "definition": {
+        "id": "autosave-e3",
+        "source": "autosave-outcome-decision",
+        "target": "autosave-confirmed",
+        "condition": "Save complete, or no save required"
+      },
+      "position": 5,
+      "flowKey": "global:*.autosave",
+      "sourceStepKey": "global:*.autosave.autosave-outcome-decision",
+      "targetStepKey": "global:*.autosave.autosave-confirmed",
+      "displayId": 150477400522707,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.autosave.autosave-e3"
+    },
+    {
+      "id": "global:*.autosave.autosave-e4",
+      "key": "global:*.autosave.autosave-e4",
+      "definition": {
+        "id": "autosave-e4",
+        "source": "autosave-outcome-decision",
+        "target": "autosave-failure-summary",
+        "condition": "Technical failure"
+      },
+      "position": 6,
+      "flowKey": "global:*.autosave",
+      "sourceStepKey": "global:*.autosave.autosave-outcome-decision",
+      "targetStepKey": "global:*.autosave.autosave-failure-summary",
+      "displayId": 155974958663762,
+      "providedBy": null,
+      "sourceReference": "prototype:flowTransitions/global:*.autosave.autosave-e4"
+    },
+    {
+      "id": "global:*.autosave.autosave-expiry",
+      "key": "global:*.autosave.autosave-expiry",
+      "flowKey": "global:*.autosave",
+      "providedBy": null,
+      "sourceReference": "requirements/global/flows/definitions/autosave.json",
+      "position": 7,
+      "definition": {
+        "id": "autosave-expiry",
+        "source": "autosave-outcome-decision",
+        "target": "autosave-expired",
+        "condition": "Session expired"
+      },
+      "sourceStepKey": "global:*.autosave.autosave-outcome-decision",
+      "targetStepKey": "global:*.autosave.autosave-expired"
+    },
+    {
+      "id": "global:*.autosave.autosave-local-error",
+      "key": "global:*.autosave.autosave-local-error",
+      "flowKey": "global:*.autosave",
+      "position": 8,
+      "sourceStepKey": "global:*.autosave.autosave-outcome-decision",
+      "targetStepKey": "global:*.autosave.autosave-local-failure",
+      "definition": {
+        "id": "autosave-local-error",
+        "source": "autosave-outcome-decision",
+        "target": "autosave-local-failure",
+        "condition": "Local failure without a service incident"
+      }
+    },
+    {
+      "id": "global:*.autosave.autosave-local-retry",
+      "key": "global:*.autosave.autosave-local-retry",
+      "flowKey": "global:*.autosave",
+      "position": 9,
+      "sourceStepKey": "global:*.autosave.autosave-local-failure",
+      "targetStepKey": "global:*.autosave.autosave-validate",
+      "definition": {
+        "id": "autosave-local-retry",
+        "source": "autosave-local-failure",
+        "target": "autosave-validate",
+        "condition": "Retry",
+        "styleHint": "loop-back"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "productApplicantEligibility": [
+    {
+      "id": "{{site}}.li-term.member",
+      "key": "{{site}}.li-term.member",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+    },
+    {
+      "id": "{{site}}.li-term.spouse",
+      "key": "{{site}}.li-term.spouse",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "spouse",
+      "eligible": false,
+      "conditionKey": null,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+    },
+    {
+      "id": "{{site}}.li-term.child",
+      "key": "{{site}}.li-term.child",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "child",
+      "eligible": false,
+      "conditionKey": null,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+    },
+    {
+      "id": "{{site}}.di-short-term.member",
+      "key": "{{site}}.di-short-term.member",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantTypeKey": "member",
+      "eligible": true,
+      "conditionKey": null,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+    },
+    {
+      "id": "{{site}}.di-short-term.spouse",
+      "key": "{{site}}.di-short-term.spouse",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantTypeKey": "spouse",
+      "eligible": false,
+      "conditionKey": null,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+    },
+    {
+      "id": "{{site}}.di-short-term.child",
+      "key": "{{site}}.di-short-term.child",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantTypeKey": "child",
+      "eligible": false,
+      "conditionKey": null,
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+    }
+  ],
+  "coverageDependencies": []
+}

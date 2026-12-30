@@ -6,7 +6,7 @@ import ApplicationPageExample, { type ApplicationPageScenario } from '../../dev/
 import { readSharedCatalog, type SharedCatalog } from '../../persistence/sharedCatalog';
 import { getPrototypeLibrary } from '../../domain/prototypeLibrary';
 import { monthlyPremium, pricingFormulas } from '../../domain/pricingFormulas.mjs';
-import pricingDocument from "../../../requirements/global/formulas/pricing.json";
+import pricingDocument from "../../../requirements/global/coverage/formulas/pricing.json";
 
 const formulas = pricingFormulas(pricingDocument);
 const estimate: ComponentProps<typeof ApplicationPageExample>['quote'] = async request => {
@@ -18,11 +18,11 @@ const estimate: ComponentProps<typeof ApplicationPageExample>['quote'] = async r
 
 /**
  * QuoteCalculator is a self-contained drawer quote tool (it wraps its own
- * AppDrawer, unlike ProductCatalog which is fully prop-driven) — category
- * selection → eligibility → coverage questions → per-product estimate →
+ * AppDrawer, unlike ProductCatalog which is fully prop-driven) — eligibility
+ * → category selection → coverage questions → per-product estimate →
  * "Apply" hands off to the Membership page through ApplicationFormContext. Triggered
  * from the Home page. `collectEligibility` toggles
- * whether DOB/ZIP/State fields are collected inside the drawer itself
+ * whether date of birth, ZIP, state and gender are collected inside the drawer itself
  * (standalone) versus assumed already known and passed via
  * `initialEligibility` (Home page trigger, where a card collects them
  * first).
@@ -51,7 +51,7 @@ function QuoteCalculatorDemo(
   );
 }
 
-const answersFromHome = { birthday: '1990-05-14', zipCode: '10001', state: 'NY' };
+const answersFromHome = { birthday: '1990-05-14', zipCode: '10001', state: 'NY', gender: 'female' };
 function quoteExample(capability: ApplicationPageScenario['capability'], collectEligibility: boolean): NonNullable<StoryObj['render']> {
   return (_args, context) =>
     <ApplicationPageExample key={context.id} catalog={context.loaded.catalog as SharedCatalog}

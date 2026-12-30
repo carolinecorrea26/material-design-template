@@ -6,7 +6,7 @@
       "status": "confirmed",
       "statement": "TELE hosts Life, Disability and Critical Illness (CI) questions and their configured combinations. Use the global TELE set when no questionnaire is assigned, except that an active CI election requires an assigned source questionnaire. CI uses the TELE page. Group corresponding questions from the member and spouse when both participate.",
       "uses": ["health-questionnaire-selection", "health-answer-and-details"],
-      "source": "requirements/parked/health-tele.json; src/domain/configuredHealthQuestionnaire.ts; src/config/healthFollowUps.ts",
+      "source": "requirements/global/pages/definitions/health-tele.json; src/domain/configuredHealthQuestionnaire.ts; src/config/healthFollowUps.ts",
       "replaces": [
         "health-life-questionnaire",
         "health-ci-questionnaire",
@@ -19,7 +19,7 @@
       "status": "confirmed",
       "statement": "Simplified Issue has five standard questions. Their follow-ups use the shared condition-details collection for onset, condition or treatment, and physician or facility information.",
       "uses": ["health-participation-and-storage", "health-answer-and-details"],
-      "source": "requirements/parked/health-si.json; src/config/flowGates.ts; src/config/healthFollowUps.ts"
+      "source": "requirements/global/pages/definitions/health-si.json; src/config/flowGates.ts; src/config/healthFollowUps.ts"
     },
     {
       "id": "health-di-questionnaire",
@@ -27,7 +27,7 @@
       "status": "confirmed",
       "statement": "DI SUPP needs an explicit product or portfolio route. Use the assigned questionnaire when it matches. The global set has seven questions covering assistance, falls or diagnoses, condition details, and general text.",
       "uses": ["health-participation-and-storage", "health-questionnaire-selection", "health-answer-and-details"],
-      "source": "requirements/parked/health-di-supp.json; src/domain/configuredHealthQuestionnaire.ts; src/config/healthFollowUps.ts",
+      "source": "requirements/global/pages/definitions/health-di-supp.json; src/domain/configuredHealthQuestionnaire.ts; src/config/healthFollowUps.ts",
       "replaces": [
         "rule-application-flow-health-di-supp-routing"
       ]
@@ -38,7 +38,7 @@
       "status": "confirmed",
       "statement": "CIR requires an available Site page, an active adult rider election and the effective rider questionnaire. The assigned questionnaire defines the order, activities, dwelling follow-ups and required fields.",
       "uses": ["health-participation-and-storage", "health-questionnaire-selection"],
-      "source": "requirements/parked/health-cir.json; src/config/flowGates.ts; src/domain/configuredHealthQuestionnaire.ts",
+      "source": "requirements/global/pages/definitions/health-cir.json; src/config/flowGates.ts; src/domain/configuredHealthQuestionnaire.ts",
       "replaces": ["rule-application-flow-health-qd-cir-routing"]
     },
     {
@@ -87,7 +87,7 @@
       "status": "confirmed",
       "statement": "QuickDecision℠ owns its external questionnaire, state variations and validation. Live outcomes require verified provider results. Review statements follow the separate product-based underwriting flag.",
       "uses": ["review-jurisdiction-and-consent"],
-      "source": "User external handoff request November 10, 2026; confirmed Review policy CHG-061; Master Client Requirements v78, SUP DI Health questions!A19:F19; requirements/parked/sites/asce/coverage-policies.json; requirements/parked/sites/asce/prototype-handoffs.json"
+      "source": "User external handoff request November 10, 2026; confirmed Review policy CHG-061; Master Client Requirements v78, SUP DI Health questions!A19:F19; requirements/sites/asce/coverage/policies.json; requirements/sites/asce/configurations/prototype-handoffs.json"
     },
     {
       "id": "health-prototype-qd-outcome",

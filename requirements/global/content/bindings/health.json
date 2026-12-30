@@ -1,0 +1,24 @@
+{
+  "bindings": [
+    {
+      "position": 356,
+      "key": "health.question-title",
+      "target": "health.question-title"
+    },
+    {
+      "position": 357,
+      "key": "health.details-label",
+      "target": "health.details-label"
+    },
+    {
+      "position": 358,
+      "key": "health.condition-details-modal",
+      "target": "health.condition-details-modal"
+    },
+    {
+      "position": 369,
+      "key": "health.condition-details-label",
+      "target": "health.condition-details-label"
+    }
+  ]
+}

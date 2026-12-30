@@ -6,7 +6,7 @@ const meta = {
   id: "pages-eligibility-your-information",
   title: "Components/Pages/Eligibility/Sections/Your information",
   component: EligibilitySections,
-  parameters: { standalone: true, catalog: { position: 1 }, layout: "fullscreen", docs: { description: { component: "The Eligibility page's ZIP/postal code, State/Province date-of-birth and dependent-coverage choices. Uses the same EligibilityFields group and reserved ZIP-to-state/error feedback as the Home quote card and quote tool." } } },
+  parameters: { standalone: true, catalog: { position: 1 }, layout: "fullscreen", docs: { description: { component: "The member enters date of birth, ZIP or postal code, state or province and gender before choosing dependent coverage. The Home quote card and quote calculator share these fields and their validation." } } },
 } satisfies Meta<typeof EligibilitySections>;
 export default meta;
 

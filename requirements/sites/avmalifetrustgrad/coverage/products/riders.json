@@ -1,0 +1,28 @@
+{
+  "siteRiders": [],
+  "productRiders": [
+    {
+      "id": "{{site}}.di-ltd.r32a",
+      "key": "{{site}}.di-ltd.r32a",
+      "sourceReference": "MCR v78 Main!H209, Riders!C38, and Disability!F30; AVMA Graduate Program linked Disability Income brochure, p. 4 (G-14884-0)",
+      "scope": "site",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-ltd",
+      "riderKey": "rider.avmalifetrustgrad.r32a",
+      "position": 0
+    }
+  ],
+  "riderAmountRules": [
+    {
+      "id": "{{site}}.di-ltd.r32a.amount",
+      "key": "{{site}}.di-ltd.r32a.amount",
+      "sourceReference": "MCR v78 Main!H209, Riders!C38, and Disability!F30; AVMA Graduate Program linked Disability Income brochure, p. 4 (G-14884-0)",
+      "riderKey": "rider.avmalifetrustgrad.r32a",
+      "baseProductKey": "di-ltd",
+      "applicantTypeKey": null,
+      "amountPatternKey": "{{site}}.di-ltd.r32a.amount.pattern",
+      "conditionKey": null
+    }
+  ]
+}

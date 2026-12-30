@@ -1,0 +1,31 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.qd-state-variation-document-deferral",
+      "sourceReference": "User decision October 20, 2026: flag unavailable QD variation document as nonblocking; retain current behavior",
+      "subjectTable": "questionSets",
+      "subjectKey": "mcr.health-questions",
+      "predicate": "qd-source-document-deferral",
+      "status": "documented",
+      "value": {
+        "approvalStatus": "approved",
+        "authority": "User decision October 20, 2026",
+        "sourceReconciliation": "deferred-by-user",
+        "completionBlocking": false,
+        "sourceReferences": [
+          "Health Questions!A4",
+          "Health Questions!B4"
+        ],
+        "selected": "Retain current state-specific behavior; do not infer unavailable document content",
+        "terminology": {
+          "formCode": "GMA-JI-L",
+          "meaning": "Quick Decision health questionnaire",
+          "authority": "User clarification October 21, 2026",
+          "scope": "Form identity only; no missing-full-Life-form deferral or new questionnaire routing is approved by this clarification"
+        },
+        "missingArtifact": "Jet Issue State Variations Updated Sep,2018.docx",
+        "revisitTrigger": "User provides the linked QD state variation document or a replacement authoritative source"
+      }
+    }
+  ]
+}

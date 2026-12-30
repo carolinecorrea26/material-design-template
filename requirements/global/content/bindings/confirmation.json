@@ -1,0 +1,44 @@
+{
+  "bindings": [
+    {
+      "position": 72,
+      "key": "confirmation.advisor.title",
+      "target": "pages.advisor-send-confirmation.title"
+    },
+    {
+      "position": 73,
+      "key": "confirmation.advisor.subhead",
+      "target": "pages.advisor-send-confirmation.subhead"
+    },
+    {
+      "position": 74,
+      "key": "confirmation.advisor.nav-title",
+      "target": "pages.advisor-send-confirmation.navTitle"
+    },
+    {
+      "position": 75,
+      "key": "confirmation.edit.title",
+      "target": "pages.application-edit-confirmation.title"
+    },
+    {
+      "position": 76,
+      "key": "confirmation.edit.subhead",
+      "target": "pages.application-edit-confirmation.subhead"
+    },
+    {
+      "position": 77,
+      "key": "confirmation.edit.nav-title",
+      "target": "pages.application-edit-confirmation.navTitle"
+    },
+    {
+      "position": 398,
+      "key": "confirmation.advisor.deadline-unavailable",
+      "target": "confirmations.advisor.deadlineUnavailable"
+    },
+    {
+      "position": 399,
+      "key": "confirmation.edit.recipient-unavailable",
+      "target": "pages.application-edit-confirmation.recipientUnavailable"
+    }
+  ]
+}

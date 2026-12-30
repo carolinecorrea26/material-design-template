@@ -1,0 +1,18 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "field-surfaces",
+      "key": "field-surfaces",
+      "displayId": 44158004410138,
+      "providedBy": null,
+      "sourceReference": "Stored field surface upgrade",
+      "position": 278,
+      "definition": {
+        "path": [
+          "fieldSurfaces"
+        ],
+        "metadata": null
+      }
+    }
+  ]
+}

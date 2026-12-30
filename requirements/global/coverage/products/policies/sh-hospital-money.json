@@ -1,0 +1,155 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "template.sh-hospital-money.reviewed-dependent-policy",
+      "key": "template.sh-hospital-money.reviewed-dependent-policy",
+      "sourceReference": "Main!I49; Main!J49",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "fullPolicyAcceptance": "pending"
+        },
+        "target": {
+          "kind": "product-dependent-policy",
+          "productKey": "sh-hospital-money"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.sh-hospital-money.provisional-rate-outcome",
+      "key": "template.sh-hospital-money.provisional-rate-outcome",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "sh-hospital-money"
+        }
+      },
+      "position": 0
+    },
+    {
+      "id": "template.sh-hospital-money.selection-policy",
+      "key": "template.sh-hospital-money.selection-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "sh-hospital-money"
+        }
+      }
+    },
+    {
+      "id": "template.sh-hospital-money.journey-policy",
+      "key": "template.sh-hospital-money.journey-policy",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "sh-hospital-money"
+        }
+      }
+    },
+    {
+      "id": "template.sh-hospital-money.journey-residency",
+      "key": "template.sh-hospital-money.journey-residency",
+      "sourceReference": "docs/archive/step3-journey-adoption.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "sh-hospital-money"
+        }
+      }
+    },
+    {
+      "id": "template.sh-hospital-money.rate-modifier-policy",
+      "key": "template.sh-hospital-money.rate-modifier-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "sh-hospital-money"
+        }
+      }
+    },
+    {
+      "id": "template.sh-hospital-money.rate-input-policy",
+      "key": "template.sh-hospital-money.rate-input-policy",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "sh-hospital-money"
+        }
+      }
+    },
+    {
+      "id": "template.ownership.abe.sh-hospital-money.rider-set",
+      "key": "template.ownership.abe.sh-hospital-money.rider-set",
+      "sourceReference": "User-confirmed relational rider ownership, October 19, 2026",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "sh-hospital-money"
+        }
+      }
+    },
+    {
+      "id": "template.shared.sh-hospital-money.child-service-age-extension",
+      "key": "template.shared.sh-hospital-money.child-service-age-extension",
+      "sourceReference": "User decision October 21, 2026: adopt later effective ABE adult Life ages and workbook dependent ages, including Hospital Money's honorable-discharge extension; retain DI spouse 30-hour minimum; retain the existing child eligibility informational note only",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "reusable": true,
+          "assignmentRequired": true
+        },
+        "target": {
+          "kind": "product-eligibility-facts",
+          "productKey": "sh-hospital-money",
+          "applicantKey": "child"
+        }
+      }
+    }
+  ]
+}

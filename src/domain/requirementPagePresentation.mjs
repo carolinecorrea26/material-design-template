@@ -23,8 +23,8 @@ function validateMembershipFollowUp(presentation, page) {
 
 /** Semantic section composition shared by the compiler and standalone previews.
  * React owns styling; requirements own order, component membership and participation. */
-export function requirementPageSections(page, sectionOrders = {}) {
-  validateRequirementComponentParts(page.components);
+export function requirementPageSections(page, sectionOrders, components) {
+  validateRequirementComponentParts(page.components, components);
   const policy = page.businessPolicy;
   if (policy && (!Array.isArray(policy.employerCoverageCategories) || !policy.employerCoverageCategories.length || policy.employerCoverageCategories.some(category => typeof category !== 'string' || !/^[A-Z]{2}$/.test(category)) || new Set(policy.employerCoverageCategories).size !== policy.employerCoverageCategories.length || typeof policy.businessCorrespondenceValue !== 'string' || !policy.businessCorrespondenceValue.trim())) throw new Error(`Invalid fresh-start business policy: ${page.page}`);
   const sections = page.layout.sections;

@@ -1,0 +1,45 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.di-short-term.member.amount",
+      "key": "{{site}}.di-short-term.member.amount",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-short-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "amountPatternKey": "ama-gi.di-short-term.amounts",
+      "conditionKey": null,
+      "position": 0
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "ama-gi.di-short-term.amounts",
+      "key": "ama-gi.di-short-term.amounts",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+      "patternKey": "coverage-amount-options",
+      "amountType": "set",
+      "minimum": null,
+      "maximum": null,
+      "increment": 1000,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountOptions": [
+    {
+      "id": "ama-gi.di-short-term.amounts.1000",
+      "key": "ama-gi.di-short-term.amounts.1000",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/",
+      "amountPatternKey": "ama-gi.di-short-term.amounts",
+      "value": "1000",
+      "label": "$1,000",
+      "position": 0
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import FlowNodeShell from "./FlowNodeShell";
 import { navigateToPageAnchor } from "./navigateToPageAnchor";
 import type { FlowNodeComponentProps } from "./types";
 import { useLocation, useNavigate } from "react-router-dom";
-import { libraryHref } from "../../../../pages/admin/library/LibraryLink";
+import { libraryHref } from "../../../../pages/admin/library/shared/LibraryLink";
 
 export default function PageFlowNode({ data }: FlowNodeComponentProps) {
   const { label, description, pageId } = data;

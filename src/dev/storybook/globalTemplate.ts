@@ -6,8 +6,8 @@ import questionnaireExamples from '../../../requirements/global/prototype-fixtur
 import { isHealthQuestionnairePolicy, type HealthQuestionnairePolicy } from '../../domain/configuredHealthQuestionnaire';
 import type { ReviewBlock } from '../../domain/reviewPolicy';
 import { resolveCompiledPrototypeLibrary, resolvePrototypeLibrary, type PrototypeLibrary } from '../../domain/prototypeLibrary';
-import { prototypeCatalogData, type SharedCatalog } from '../../persistence/sharedCatalog';
-import { withFreshStartCatalog, freshStartSource } from '../../domain/freshStartCatalog';
+import { compiledPrototypeCatalogData, prototypeCatalogData, type SharedCatalog } from '../../persistence/sharedCatalog';
+import { freshStartSource } from '../../domain/freshStartCatalog';
 import type { FieldOption } from '../../domain/fields';
 
 export type HomeExampleConfiguration = { clientSection?: HomeContent['clientSection']; landingNotice?: HomeContent['landingNotice']; showLandingNotice?: boolean };
@@ -50,7 +50,7 @@ const cache = new WeakMap<SharedCatalog, PrototypeLibrary[]>();
 export function templateSourceLibraries(catalog: SharedCatalog) {
   let libraries = cache.get(catalog);
   if (!libraries) {
-    const data = withFreshStartCatalog(prototypeCatalogData(catalog), undefined, catalog.siteScope);
+    const data = compiledPrototypeCatalogData(catalog);
     libraries = data.sites.map(site => resolveCompiledPrototypeLibrary(data, site.key, 'storybook:global-template'));
     cache.set(catalog, libraries);
   }

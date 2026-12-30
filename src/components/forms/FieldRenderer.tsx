@@ -34,7 +34,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 import LockRoundedIcon from "@mui/icons-material/LockRounded";
 import { findFieldOption, getLabelVariant } from "../../domain/fields";
 import type { FieldDefinition, FieldOption } from "../../config/fields/types";
-import { fieldCatalog } from "../../config/fields";
+import { getFieldDefinition } from "../../config/fields";
 import { FieldDefinitionsContext } from "./FieldDefinitionsContext";
 import SelectionGroup from "./SelectionGroup";
 import RadioSelectionGroup from "./RadioSelectionGroup";
@@ -975,7 +975,8 @@ function FieldRendererInput({
 
   if (field.format === "phone") {
     const typeId = getPhoneTypeFieldId(field);
-    const typeField = field.showPhoneTypeSelector === false ? undefined : (relatedFields ?? Object.values(fieldCatalog)).find(definition => definition.id === typeId);
+    const typeField = field.showPhoneTypeSelector === false ? undefined
+      : relatedFields ? relatedFields.find(definition => definition.id === typeId) : getFieldDefinition(typeId);
     if (field.showPhoneTypeSelector !== false && !typeField) throw new Error(`Missing configured phone type field: ${typeId}`);
     const common = { field, hideLabel, margin, hasError: Boolean(errors[field.id]), helperText: resolvedHelperText };
     return <Controller name={field.id} control={control} rules={validationRules} render={({ field: number }) => {

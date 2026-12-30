@@ -1,0 +1,461 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.abe-eligibility-ages",
+      "sourceReference": "User decision October 21, 2026: adopt later effective ABE adult Life ages and workbook dependent ages, including Hospital Money's honorable-discharge extension; retain DI spouse 30-hour minimum; retain the existing child eligibility informational note only",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "source-eligibility-adoption",
+      "status": "documented",
+      "value": {
+        "authority": "User decision October 21, 2026: adopt later effective ABE adult Life ages and workbook dependent ages, including Hospital Money's honorable-discharge extension; retain DI spouse 30-hour minimum; retain the existing child eligibility informational note only",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "scope": [
+          "abe"
+        ],
+        "sourceReferences": [
+          "Main!O40",
+          "Main!P40",
+          "Main!O41",
+          "Main!P41",
+          "Main!Q39",
+          "Main!T39",
+          "Main!Q40",
+          "Main!T40",
+          "Main!Q41",
+          "Main!T41",
+          "Main!Q43",
+          "Main!T43",
+          "Main!Q49",
+          "Main!T49",
+          "Main!S44",
+          "Main!S45",
+          "Main!S46"
+        ],
+        "owners": [
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.li-10yr.member.journey-eligibility",
+            "reviewedValue": {
+              "id": "abe.li-10yr.member.journey-eligibility",
+              "key": "abe.li-10yr.member.journey-eligibility",
+              "displayId": 270052365963190,
+              "providedBy": null,
+              "sourceReference": "docs/archive/step3-journey-adoption.md; ABE source review: Main!O40",
+              "siteKey": "abe",
+              "productKey": "li-10yr",
+              "applicantTypeKey": "member",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 69,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.li-10yr.spouse.journey-eligibility",
+            "reviewedValue": {
+              "id": "abe.li-10yr.spouse.journey-eligibility",
+              "key": "abe.li-10yr.spouse.journey-eligibility",
+              "displayId": 254576953311319,
+              "providedBy": null,
+              "sourceReference": "docs/archive/step3-journey-adoption.md; ABE source review: Main!P40",
+              "siteKey": "abe",
+              "productKey": "li-10yr",
+              "applicantTypeKey": "spouse",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 69,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.li-20yr.member.journey-eligibility",
+            "reviewedValue": {
+              "id": "abe.li-20yr.member.journey-eligibility",
+              "key": "abe.li-20yr.member.journey-eligibility",
+              "displayId": 70584432519323,
+              "providedBy": null,
+              "sourceReference": "docs/archive/step3-journey-adoption.md; ABE source review: Main!O41",
+              "siteKey": "abe",
+              "productKey": "li-20yr",
+              "applicantTypeKey": "member",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 59,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.li-20yr.spouse.journey-eligibility",
+            "reviewedValue": {
+              "id": "abe.li-20yr.spouse.journey-eligibility",
+              "key": "abe.li-20yr.spouse.journey-eligibility",
+              "displayId": 40486590879862,
+              "providedBy": null,
+              "sourceReference": "docs/archive/step3-journey-adoption.md; ABE source review: Main!P41",
+              "siteKey": "abe",
+              "productKey": "li-20yr",
+              "applicantTypeKey": "spouse",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 59,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.li-term.child.journey-eligibility",
+            "reviewedValue": {
+              "id": "abe.li-term.child.journey-eligibility",
+              "key": "abe.li-term.child.journey-eligibility",
+              "displayId": 241391795512574,
+              "providedBy": null,
+              "sourceReference": "docs/archive/step3-journey-adoption.md; ABE source review: Main!Q39; Main!T39",
+              "siteKey": "abe",
+              "productKey": "li-term",
+              "applicantTypeKey": "child",
+              "minimumAgeDays": 14,
+              "minimumAgeYears": 0,
+              "maximumAgeYears": 26,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.li-10yr.child.journey-eligibility",
+            "reviewedValue": {
+              "id": "abe.li-10yr.child.journey-eligibility",
+              "key": "abe.li-10yr.child.journey-eligibility",
+              "displayId": 64670310038578,
+              "providedBy": null,
+              "sourceReference": "docs/archive/step3-journey-adoption.md; ABE source review: Main!Q40; Main!T40",
+              "siteKey": "abe",
+              "productKey": "li-10yr",
+              "applicantTypeKey": "child",
+              "minimumAgeDays": 14,
+              "minimumAgeYears": 0,
+              "maximumAgeYears": 26,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.li-20yr.child.journey-eligibility",
+            "reviewedValue": {
+              "id": "abe.li-20yr.child.journey-eligibility",
+              "key": "abe.li-20yr.child.journey-eligibility",
+              "displayId": 49999593081105,
+              "providedBy": null,
+              "sourceReference": "docs/archive/step3-journey-adoption.md; ABE source review: Main!Q41; Main!T41",
+              "siteKey": "abe",
+              "productKey": "li-20yr",
+              "applicantTypeKey": "child",
+              "minimumAgeDays": 14,
+              "minimumAgeYears": 0,
+              "maximumAgeYears": 26,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.li-add.child.journey-eligibility",
+            "reviewedValue": {
+              "id": "abe.li-add.child.journey-eligibility",
+              "key": "abe.li-add.child.journey-eligibility",
+              "displayId": 194539156404075,
+              "providedBy": null,
+              "sourceReference": "docs/archive/step3-journey-adoption.md; ABE source review: Main!Q43; Main!T43",
+              "siteKey": "abe",
+              "productKey": "li-add",
+              "applicantTypeKey": "child",
+              "minimumAgeDays": 0,
+              "minimumAgeYears": 0,
+              "maximumAgeYears": 26,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.sh-hospital-money.child.journey-eligibility",
+            "reviewedValue": {
+              "id": "abe.sh-hospital-money.child.journey-eligibility",
+              "key": "abe.sh-hospital-money.child.journey-eligibility",
+              "displayId": 251053506906235,
+              "providedBy": null,
+              "sourceReference": "docs/archive/step3-journey-adoption.md; ABE source review: Main!Q49; Main!T49",
+              "siteKey": "abe",
+              "productKey": "sh-hospital-money",
+              "applicantTypeKey": "child",
+              "minimumAgeDays": 0,
+              "minimumAgeYears": 0,
+              "maximumAgeYears": 25,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": null
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.di-ltd-plus.reviewed-age.spouse",
+            "reviewedValue": {
+              "id": "abe.di-ltd-plus.reviewed-age.spouse",
+              "key": "abe.di-ltd-plus.reviewed-age.spouse",
+              "displayId": 49737641743283,
+              "providedBy": null,
+              "sourceReference": "Main!P44; ABE source review: Main!S44",
+              "productKey": "di-ltd-plus",
+              "siteKey": "abe",
+              "applicantTypeKey": "spouse",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 64,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": 30
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.di-ltd.reviewed-age.spouse",
+            "reviewedValue": {
+              "id": "abe.di-ltd.reviewed-age.spouse",
+              "key": "abe.di-ltd.reviewed-age.spouse",
+              "displayId": 205234377322076,
+              "providedBy": null,
+              "sourceReference": "Main!P45; ABE source review: Main!S45",
+              "productKey": "di-ltd",
+              "siteKey": "abe",
+              "applicantTypeKey": "spouse",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 64,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": 30
+            }
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "abe.di-mtd.reviewed-age.spouse",
+            "reviewedValue": {
+              "id": "abe.di-mtd.reviewed-age.spouse",
+              "key": "abe.di-mtd.reviewed-age.spouse",
+              "displayId": 149477380750539,
+              "providedBy": null,
+              "sourceReference": "Main!P46; ABE source review: Main!S46",
+              "productKey": "di-mtd",
+              "siteKey": "abe",
+              "applicantTypeKey": "spouse",
+              "minimumAgeDays": null,
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 64,
+              "studentMaximumAgeYears": null,
+              "minimumWorkHours": 30
+            }
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.sh-hospital-money.child-service-age-extension",
+            "reviewedValue": {
+              "id": "abe.sh-hospital-money.child-service-age-extension",
+              "key": "abe.sh-hospital-money.child-service-age-extension",
+              "displayId": 86295206323848,
+              "providedBy": null,
+              "sourceReference": "User decision October 21, 2026: adopt later effective ABE adult Life ages and workbook dependent ages, including Hospital Money's honorable-discharge extension; retain DI spouse 30-hour minimum; retain the existing child eligibility informational note only",
+              "position": 0,
+              "scope": "site",
+              "siteKey": "abe",
+              "clientKey": null,
+              "configurationKey": "shared.sh-hospital-money.child-service-age-extension",
+              "value": [
+                {
+                  "fact": "honorablyDischargedServiceMember",
+                  "extendsMaximumAgeTo": 29
+                }
+              ]
+            }
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.field-collections",
+            "reviewedValue": {
+              "id": "abe.field-collections",
+              "key": "abe.field-collections",
+              "displayId": 230028629927925,
+              "providedBy": null,
+              "sourceReference": "User decision October 21, 2026: adopt later effective ABE adult Life ages and workbook dependent ages, including Hospital Money's honorable-discharge extension; retain DI spouse 30-hour minimum; retain the existing child eligibility informational note only",
+              "position": 0,
+              "scope": "site",
+              "siteKey": "abe",
+              "clientKey": null,
+              "configurationKey": "field-collections",
+              "value": {
+                "children": {
+                  "pageKey": "eligibility",
+                  "sectionId": "childSection",
+                  "storageName": "children",
+                  "label": "Child",
+                  "maxItems": 10,
+                  "fields": [
+                    {
+                      "fieldKey": "child-first-name",
+                      "valueKey": "firstName",
+                      "grid": true
+                    },
+                    {
+                      "fieldKey": "child-last-name",
+                      "valueKey": "lastName",
+                      "grid": true
+                    },
+                    {
+                      "fieldKey": "child-birth-date",
+                      "valueKey": "birthDate",
+                      "grid": false
+                    },
+                    {
+                      "fieldKey": "child-gender",
+                      "valueKey": "gender",
+                      "grid": false
+                    },
+                    {
+                      "fieldKey": "child-full-time-student",
+                      "valueKey": "fullTimeStudent",
+                      "childConstraint": "studentMaximumAgeYears"
+                    },
+                    {
+                      "fieldKey": "child-honorably-discharged-service-member",
+                      "valueKey": "honorablyDischargedServiceMember"
+                    }
+                  ]
+                },
+                "selfDisabilityCompanies": {
+                  "pageKey": "profile",
+                  "sectionId": "profileFinancialSelf",
+                  "storageName": "selfDisabilityCompanies",
+                  "label": "Company",
+                  "maxItems": 10,
+                  "fields": [
+                    {
+                      "fieldKey": "di-company-name",
+                      "valueKey": "company"
+                    },
+                    {
+                      "fieldKey": "di-company-monthly-benefit",
+                      "valueKey": "monthlyBenefitAmount"
+                    },
+                    {
+                      "fieldKey": "di-company-benefit-period",
+                      "valueKey": "benefitPeriod"
+                    },
+                    {
+                      "fieldKey": "di-company-waiting-period",
+                      "valueKey": "waitingPeriod"
+                    }
+                  ]
+                },
+                "spouseDisabilityCompanies": {
+                  "pageKey": "profile",
+                  "sectionId": "profileFinancialSpouse",
+                  "storageName": "spouseDisabilityCompanies",
+                  "label": "Company",
+                  "maxItems": 10,
+                  "fields": [
+                    {
+                      "fieldKey": "di-company-name",
+                      "valueKey": "company"
+                    },
+                    {
+                      "fieldKey": "di-company-monthly-benefit",
+                      "valueKey": "monthlyBenefitAmount"
+                    },
+                    {
+                      "fieldKey": "di-company-benefit-period",
+                      "valueKey": "benefitPeriod"
+                    },
+                    {
+                      "fieldKey": "di-company-waiting-period",
+                      "valueKey": "waitingPeriod"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "table": "siteFieldConfigurations",
+            "key": "site:abe.eligibility.child-honorably-discharged-service-member.include",
+            "reviewedValue": {
+              "id": "site:abe.eligibility.child-honorably-discharged-service-member.include",
+              "key": "site:abe.eligibility.child-honorably-discharged-service-member.include",
+              "displayId": 161366152516884,
+              "providedBy": null,
+              "sourceReference": "User decision October 21, 2026: adopt later effective ABE adult Life ages and workbook dependent ages, including Hospital Money's honorable-discharge extension; retain DI spouse 30-hour minimum; retain the existing child eligibility informational note only",
+              "position": 30011,
+              "scope": "site",
+              "siteKey": "abe",
+              "clientKey": null,
+              "pageKey": "eligibility",
+              "fieldKey": "child-honorably-discharged-service-member",
+              "include": true,
+              "hidden": null,
+              "values": {}
+            }
+          },
+          {
+            "table": "fields",
+            "key": "child-honorably-discharged-service-member",
+            "reviewedValue": {
+              "id": "child-honorably-discharged-service-member",
+              "key": "child-honorably-discharged-service-member",
+              "displayId": 239529310988075,
+              "providedBy": null,
+              "sourceReference": "User decision October 21, 2026: adopt later effective ABE adult Life ages and workbook dependent ages, including Hospital Money's honorable-discharge extension; retain DI spouse 30-hour minimum; retain the existing child eligibility informational note only",
+              "position": 30011,
+              "definition": {
+                "id": "child-honorably-discharged-service-member",
+                "label": "Was the child honorably discharged from active or reserve military service?",
+                "inputType": "radio",
+                "options": [
+                  {
+                    "label": "Yes",
+                    "value": "yes"
+                  },
+                  {
+                    "label": "No",
+                    "value": "no"
+                  }
+                ],
+                "required": true
+              }
+            }
+          },
+          {
+            "table": "pageSectionFields",
+            "key": "eligibility.childSection.child-honorably-discharged-service-member",
+            "reviewedValue": {
+              "id": "eligibility.childSection.child-honorably-discharged-service-member",
+              "key": "eligibility.childSection.child-honorably-discharged-service-member",
+              "displayId": 29348059944945,
+              "providedBy": null,
+              "sourceReference": "User decision October 21, 2026: adopt later effective ABE adult Life ages and workbook dependent ages, including Hospital Money's honorable-discharge extension; retain DI spouse 30-hour minimum; retain the existing child eligibility informational note only",
+              "sectionKey": "eligibility.childSection",
+              "fieldKey": "child-honorably-discharged-service-member",
+              "position": 30011
+            }
+          }
+        ],
+        "interpretation": "Inclusive completed-year upper bounds; 14 completed days for Life children. Hospital Money requires honorable discharge only for ages 26–29 and never accepts age 30. Unmarried-child wording remains the existing child-section note, with no additional answer or eligibility fact. User clarification retains the DI spouse 30-hour minimum in Main S44–S46. This decision supersedes only those provisional facets; underwriting/QD ages, amounts, other products and other Sites retain separate owners."
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "coverageAmountPatterns": [
+    {
+      "id": "ownership.{{site}}.li-term.rider.{{site}}.r37.all.choices.pattern",
+      "key": "ownership.{{site}}.li-term.rider.{{site}}.r37.all.choices.pattern",
+      "displayId": 243014434671098,
+      "providedBy": null,
+      "sourceReference": "Riders!C43",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "ownership.{{site}}.li-term.rider.{{site}}.r37.spouse.choices.pattern",
+      "key": "ownership.{{site}}.li-term.rider.{{site}}.r37.spouse.choices.pattern",
+      "displayId": 60466708935088,
+      "providedBy": null,
+      "sourceReference": "Riders!D43",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "ownership.{{site}}.li-term.rider.{{site}}.r37.all.choices.pattern.band",
+      "key": "ownership.{{site}}.li-term.rider.{{site}}.r37.all.choices.pattern.band",
+      "displayId": 200699177682618,
+      "providedBy": null,
+      "sourceReference": "Riders!C43",
+      "amountPatternKey": "ownership.{{site}}.li-term.rider.{{site}}.r37.all.choices.pattern",
+      "minimum": 50000,
+      "maximum": 1000000,
+      "increment": 50000,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "ownership.{{site}}.li-term.rider.{{site}}.r37.spouse.choices.pattern.band",
+      "key": "ownership.{{site}}.li-term.rider.{{site}}.r37.spouse.choices.pattern.band",
+      "displayId": 56441417703598,
+      "providedBy": null,
+      "sourceReference": "Riders!D43",
+      "amountPatternKey": "ownership.{{site}}.li-term.rider.{{site}}.r37.spouse.choices.pattern",
+      "minimum": 25000,
+      "maximum": 1000000,
+      "increment": 25000,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

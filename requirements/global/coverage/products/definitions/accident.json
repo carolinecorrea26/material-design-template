@@ -1,0 +1,97 @@
+{
+  "products": [
+    {
+      "id": "li-add",
+      "key": "li-add",
+      "definition": {
+        "id": "li-add",
+        "code": "ADD",
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "underwritingType": "NA",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 5,
+      "displayId": 148491919104408,
+      "providedBy": null,
+      "sourceReference": "prototype:products/li-add"
+    },
+    {
+      "id": "li-premier-accident",
+      "key": "li-premier-accident",
+      "definition": {
+        "id": "li-premier-accident",
+        "code": "PA",
+        "categoryId": "AD",
+        "coverageAmounts": [
+          {
+            "scope": {
+              "applicantType": "member"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 50000,
+                "max": 500000,
+                "increment": 50000
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "spouse"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 25000,
+                "max": 250000,
+                "increment": 25000
+              }
+            ]
+          },
+          {
+            "scope": {
+              "applicantType": "child"
+            },
+            "selections": [
+              {
+                "type": "range",
+                "min": 10000,
+                "max": 100000,
+                "increment": 10000
+              }
+            ]
+          }
+        ],
+        "applicants": [
+          "member",
+          "spouse",
+          "child"
+        ],
+        "underwritingType": "NA",
+        "options": [
+          {
+            "id": "amount",
+            "type": "amount",
+            "choices": []
+          }
+        ]
+      },
+      "position": 7,
+      "categoryKey": "AD",
+      "displayId": 95364612348919,
+      "providedBy": null,
+      "sourceReference": "prototype:products/li-premier-accident"
+    }
+  ]
+}

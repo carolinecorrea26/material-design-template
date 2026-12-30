@@ -1,0 +1,218 @@
+{
+  "configurationDefinitions": [
+    {
+      "id": "products.presentation.di-short-term.description",
+      "key": "products.presentation.di-short-term.description",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "di-short-term",
+          "description"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-short-term",
+          "property": "description"
+        },
+        "metadata": {
+          "scope": "Global template"
+        }
+      }
+    },
+    {
+      "id": "products.presentation.di-short-term.underwritingType",
+      "key": "products.presentation.di-short-term.underwritingType",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "di-short-term",
+          "underwritingType"
+        ],
+        "metadata": {
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-short-term",
+          "property": "underwritingType"
+        }
+      }
+    },
+    {
+      "id": "products.presentation.di-short-term.name",
+      "key": "products.presentation.di-short-term.name",
+      "position": 0,
+      "definition": {
+        "path": [
+          "products",
+          "presentation",
+          "di-short-term",
+          "name"
+        ],
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-short-term",
+          "property": "name"
+        },
+        "metadata": {
+          "scope": "Global template"
+        }
+      }
+    },
+    {
+      "id": "template.product-benefit-policy.di-short-term",
+      "key": "template.product-benefit-policy.di-short-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "adoptedDimension": "benefits",
+          "fullPolicyAcceptance": "pending",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-benefit-policy",
+          "productKey": "di-short-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-outcome.di-short-term",
+      "key": "template.product-rate-outcome.di-short-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-outcome",
+          "productKey": "di-short-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-residency-policy.di-short-term",
+      "key": "template.product-residency-policy.di-short-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "fullPolicyAcceptance": "pending",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-residency-policy",
+          "productKey": "di-short-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-selection-policy.di-short-term",
+      "key": "template.product-selection-policy.di-short-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-selection-policy",
+          "productKey": "di-short-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-journey-policy.di-short-term",
+      "key": "template.product-journey-policy.di-short-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "provisional": true,
+          "revisit": true,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-journey-policy",
+          "productKey": "di-short-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-modifier-policy.di-short-term",
+      "key": "template.product-rate-modifier-policy.di-short-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-modifier-policy",
+          "productKey": "di-short-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-rate-input-policy.di-short-term",
+      "key": "template.product-rate-input-policy.di-short-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "version": 1,
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rate-input-policy",
+          "productKey": "di-short-term"
+        }
+      }
+    },
+    {
+      "id": "template.product-rider-set.di-short-term",
+      "key": "template.product-rider-set.di-short-term",
+      "position": 0,
+      "definition": {
+        "path": null,
+        "metadata": {
+          "authority": "User-confirmed relational rider ownership, October 19, 2026",
+          "scope": "Global template"
+        },
+        "target": {
+          "kind": "product-rider-set",
+          "productKey": "di-short-term"
+        }
+      }
+    },
+    {
+      "id": "products.presentation.di-short-term.brochureUrl",
+      "key": "products.presentation.di-short-term.brochureUrl",
+      "position": 0,
+      "definition": {
+        "target": {
+          "kind": "product-presentation",
+          "productKey": "di-short-term",
+          "property": "brochureUrl"
+        },
+        "metadata": {
+          "reusable": true,
+          "scope": "Global template",
+          "label": "Disability coverage details URL"
+        }
+      },
+      "sourceReference": "User AMA-GI product links November 19, 2026"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
-import bindings from '../../requirements/global/configuration-bindings.json';
+import bindings from '../../requirements/global/configurations/bindings.json';
 import { getPrototypeLibrary } from './prototypeLibrary';
 
 type Configuration = { id: string; default?: unknown };
-const definitions = Object.values(import.meta.glob('../../requirements/global/configurations/*.json', { eager: true })).flatMap(module => ((module as { default: { configurations: Configuration[] } }).default).configurations);
+const definitions = Object.values(import.meta.glob('../../requirements/global/configurations/settings/*.json', { eager: true })).flatMap(module => ((module as { default: { configurations: Configuration[] } }).default).configurations);
 
 /** The installed fresh projection owns effective values; detached examples use
  * the same authored global default. No legacy configuration fills a missing value. */

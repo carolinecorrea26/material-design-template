@@ -1,0 +1,114 @@
+{
+  "provisional": [
+    {
+      "key": "provisional-decision.csea.identity",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "identity",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Main row 246 is labeled CSEA GI although its dependent benefits match standard CSEA cross-sheet evidence.",
+        "selected": {
+          "sourceRow": 246,
+          "productKey": "di-ltd",
+          "gNumber": "G-11628-0",
+          "planCode": "601",
+          "siteVariant": "standard"
+        },
+        "sourceReferences": [
+          "Main!B246",
+          "Main!E246",
+          "Main!G246",
+          "Main!O246"
+        ],
+        "destinations": [
+          {
+            "table": "productIdentifiers",
+            "key": "csea.di-ltd.provisional-identity.gNumber",
+            "column": "definition"
+          },
+          {
+            "table": "productIdentifiers",
+            "key": "csea.di-ltd.provisional-identity.planCode",
+            "column": "definition"
+          },
+          {
+            "table": "eligibilityConstraints",
+            "key": "csea.di-ltd.0",
+            "column": "maximumAgeYears"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.csea.base-premiums",
+      "sourceReference": "docs/step3-provisional-decisions.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "base-premiums",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "adoptedOn": "2026-10-02",
+        "sourceReconciliation": "deferred",
+        "revisit": true,
+        "issue": "Base premiums are missing or unverified. Return an unavailable rate with no price; preserve source rate material for later integration.",
+        "selected": {
+          "status": "unavailable",
+          "displayPrice": null,
+          "prototypePriceFallback": false
+        },
+        "sourceReferences": [],
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.li-add.provisional-rate-outcome",
+            "column": "value"
+          },
+          {
+            "table": "configurationValues",
+            "key": "csea.di-ltd.provisional-rate-outcome",
+            "column": "value"
+          }
+        ],
+        "runtimeActivation": "pending",
+        "reference": "docs/step3-provisional-decisions.md"
+      }
+    },
+    {
+      "key": "provisional-decision.csea.life-aggregate-participation",
+      "sourceReference": "docs/archive/step3-review-and-rating.md",
+      "subjectTable": "sites",
+      "subjectKey": "csea",
+      "predicate": "life-aggregate-participation",
+      "status": "documented",
+      "value": {
+        "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\"",
+        "selected": {
+          "version": 1,
+          "mode": "individual-only",
+          "provisional": true,
+          "reason": "No joint life cap established in candidate: retain individual product limits provisionally; source reconciliation required before publication",
+          "authority": "User, October 2, 2026: \"these can all be ignored for now (take whatever value if a value is needed and note in docs it needs to be revisited)\""
+        },
+        "revisit": true,
+        "sourceReconciliation": "deferred",
+        "runtimeActivation": "pending",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "csea.life-aggregate-participation",
+            "column": "value"
+          }
+        ]
+      }
+    }
+  ]
+}

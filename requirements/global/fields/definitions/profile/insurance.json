@@ -1,0 +1,262 @@
+{
+  "fields": [
+    {
+      "id": "has-other-life-insurance",
+      "name": "Has other life insurance",
+      "type": "radio",
+      "label": {
+        "spouse": "Does your spouse have other life insurance in force?",
+        "self": "Do you have other life insurance in force?"
+      },
+      "helperText": {
+        "spouse": "If your spouse has life insurance in-force with New York Life or another carrier, select \"Yes\"",
+        "self": "If you have life insurance in-force with New York Life or another carrier, select \"Yes\""
+      },
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "coverageCategories": [
+        "LI"
+      ]
+    },
+    {
+      "id": "existing-life-insurance-amount",
+      "name": "Existing life insurance amount",
+      "type": "text",
+      "label": "Total life insurance amount",
+      "helperText": "You can find your current coverage amount in your recent statement from your carrier.",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "coverageCategories": [
+        "LI"
+      ]
+    },
+    {
+      "id": "is-replacing-life-insurance",
+      "name": "Is replacing life insurance",
+      "type": "radio",
+      "label": "Is the life insurance applied for intended to replace, discontinue, or change an existing life insurance policy or annuity contract?",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "coverageCategories": [
+        "LI"
+      ]
+    },
+    {
+      "id": "has-pending-life-insurance-applications",
+      "name": "Has pending life insurance applications",
+      "type": "radio",
+      "label": {
+        "spouse": "Does your spouse have other life insurance applications pending?",
+        "self": "Do you have other life insurance applications pending?"
+      },
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "coverageCategories": [
+        "LI"
+      ]
+    },
+    {
+      "id": "pending-life-insurance-amount",
+      "name": "Pending life insurance amount",
+      "type": "text",
+      "label": "Amount",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "floating",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "coverageCategories": [
+        "LI"
+      ]
+    },
+    {
+      "id": "pending-life-insurance-company",
+      "name": "Pending life insurance company",
+      "type": "text",
+      "label": "Company",
+      "labelVariant": "floating",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "coverageCategories": [
+        "LI"
+      ]
+    },
+    {
+      "id": "has-disability-insurance",
+      "name": "Has disability insurance",
+      "type": "radio",
+      "label": {
+        "spouse": "Does your spouse now have or is your spouse now applying for any other insurance which provides benefits if they are unable to work because of a disability?",
+        "self": "Do you now have or are you now applying for any other insurance which provides benefits if you are unable to work because of a disability?"
+      },
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "coverageCategories": [
+        "DI"
+      ]
+    },
+    {
+      "id": "is-replacing-disability-insurance",
+      "name": "Is replacing disability insurance",
+      "type": "radio",
+      "label": "Will this disability coverage replace any other company's coverage?",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "labelVariant": "standard",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "coverageCategories": [
+        "DI"
+      ]
+    },
+    {
+      "id": "disability-replacement-amount",
+      "name": "Disability replacement amount",
+      "type": "text",
+      "label": "Replacement amount",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "floating",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ],
+      "coverageCategories": [
+        "DI"
+      ]
+    },
+    {
+      "id": "di-company-name",
+      "name": "DI company name",
+      "type": "text",
+      "label": "Company",
+      "labelVariant": "floating",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "di-company-monthly-benefit",
+      "name": "DI company monthly benefit",
+      "type": "text",
+      "label": "Monthly Benefit Amount",
+      "format": "currency",
+      "inputMode": "numeric",
+      "labelVariant": "floating",
+      "required": true,
+      "helperText": "You can find your current coverage amount in your recent statement from your carrier.",
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "di-company-benefit-period",
+      "name": "DI company benefit period",
+      "type": "text",
+      "label": "Benefit Period",
+      "placeholder": "Age 65 or older, 1–5 years, etc.",
+      "labelVariant": "floating",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ]
+    },
+    {
+      "id": "di-company-waiting-period",
+      "name": "DI company waiting period",
+      "type": "text",
+      "label": "Waiting Period",
+      "placeholder": "30 days, 60 days, etc.",
+      "labelVariant": "floating",
+      "required": true,
+      "people": [
+        "self",
+        "spouse"
+      ]
+    }
+  ]
+}

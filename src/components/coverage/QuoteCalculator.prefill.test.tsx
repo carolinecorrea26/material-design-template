@@ -66,13 +66,13 @@ it.each([
   installPrototypeLibrary(library);
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
   await act(async () => root!.render(<ApplicationFormProvider><ApplicationSessionProvider><MemoryRouter initialEntries={['/quote']}><Navigation /><Routes>
-    <Route path="/quote" element={<QuoteCalculator open onClose={() => {}} collectEligibility={collectEligibility} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY' }} />} />
+    <Route path="/quote" element={<QuoteCalculator open onClose={() => {}} collectEligibility={collectEligibility} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY', gender: 'female' }} />} />
     <Route path="/membership" element={<Membership />} />
     <Route path="/coverage" element={<Coverage />} />
   </Routes></MemoryRouter></ApplicationSessionProvider></ApplicationFormProvider>));
   const category = document.querySelector<HTMLInputElement>('input[name="coverage-categories"][value="LI"]');
   if (category) await act(async () => category.click());
-  await act(async () => radio('gender', 'Female').click());
+  expect(document.querySelector('input[name="gender"]')).toBeNull();
   await act(async () => radio('smoker', 'No').click());
   expect(document.body.textContent).not.toContain('Last Used');
   await act(async () => radio('smoker', 'Yes').click());
@@ -108,11 +108,13 @@ it.each([
 }, 120000);
 
 it.each([
-  { site: 'asce', product: 'li-term', radios: { gender: 'Female', smoker: 'No' }, inputs: {} },
-  { site: 'asce', product: 'di-ltd', radios: { gender: 'Female' }, inputs: { 'average-monthly-income': '9000', 'hours-worked-per-week': '45' } },
+  { site: 'asce', product: 'li-term', radios: { smoker: 'No' }, inputs: {} },
+  { site: 'asce', product: 'di-ltd', radios: {}, inputs: { 'average-monthly-income': '9000', 'hours-worked-per-week': '45' } },
+  { site: 'asce', product: 'di-ltd', radios: {}, inputs: { 'average-monthly-income': '30000', 'hours-worked-per-week': '30' } },
+  { site: 'asce', product: 'li-add', radios: {}, inputs: {} },
   { site: 'abe', product: 'oo-professional', radios: {}, inputs: { 'hours-worked-per-week': '45', 'monthly-business-expenses': '4000', 'business-expense-responsibility': '75' } },
-  { site: 'avmalifetrust', product: 'li-group-term', radios: { gender: 'Female', smoker: 'No' }, inputs: {} },
-])("pre-fills $site/$product quote answers in the actual application controls", async ({ site, product, radios, inputs }) => {
+  { site: 'avmalifetrust', product: 'li-group-term', radios: { smoker: 'No' }, inputs: {} },
+])("pre-fills $site/$product quote answers (case %$) in the actual application controls", async ({ site, product, radios, inputs }) => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   vi.useFakeTimers();
   vi.stubGlobal('requestAnimationFrame', () => 0);
@@ -127,31 +129,51 @@ it.each([
   </Routes></MemoryRouter></ApplicationSessionProvider></ApplicationFormProvider>));
   await type(labeledInput(getSurfaceField('quoteInputs', 'birth-date')!.label), '01151990');
   await type(labeledInput(getSurfaceField('quoteInputs', 'zip-postal-code')!.label), '10001');
+  const gender = document.querySelector<HTMLInputElement>('input[name="qc-gender"][value="female"]')!;
+  const firstCategory = document.querySelector('input[name="coverage-categories"]');
+  if (firstCategory) expect(gender.compareDocumentPosition(firstCategory) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  await act(async () => gender.click());
   const category = getPrototypeLibrary()!.products.find(item => item.id === product)!.categoryId;
   const categoryInput = document.querySelector<HTMLInputElement>(`input[name="coverage-categories"][value="${category}"]`);
   if (categoryInput) await act(async () => categoryInput.click());
-  if (site === 'abe') expect(document.querySelector('[aria-labelledby="gender-label"]')).toBeNull();
+  expect(document.querySelector('input[name="gender"]')).toBeNull();
   for (const [field, choice] of Object.entries(radios)) {
     if (choice) await act(async () => radio(field, choice).click());
+  }
+  if (inputs['average-monthly-income'] === '30000') {
+    await act(async () => button('See my quote').click());
+    expect(document.querySelector('input[name="di-ltd-selection"]')).toBeNull();
+    expect(labeledInput(getSurfaceField('quoteInputs', 'average-monthly-income')!.label).getAttribute('aria-invalid')).toBe('true');
+    expect(labeledInput(getSurfaceField('quoteInputs', 'hours-worked-per-week')!.label).getAttribute('aria-invalid')).toBe('true');
   }
   for (const [field, value] of Object.entries(inputs)) {
     if (value) await type(labeledInput(getSurfaceField('quoteInputs', field)!.label), value);
   }
-  await act(async () => button('See my quote').click());
+  if (product === 'li-add') expect(button('See my quote')).toBeUndefined();
+  else await act(async () => button('See my quote').click());
   await act(async () => { await vi.advanceTimersByTimeAsync(1100); });
   if (site === 'abe') expect(document.querySelector('input[name="firm-member-count"]')).toBeNull();
   if (site === 'avmalifetrust') expect(document.querySelector('input[name="hours-worked-per-week"]')).toBeNull();
   const select = document.querySelector<HTMLInputElement>(`input[type="checkbox"][name="${product}-selection"]`);
   expect(select).not.toBeNull();
   expect(select!.disabled).toBe(false);
+  const capped = product === 'di-ltd' && inputs['average-monthly-income'] === '30000';
+  if (capped) {
+    await act(async () => document.getElementById('di-ltd-member-amount')!.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })));
+    const options = [...document.querySelectorAll<HTMLElement>('[role="option"]')];
+    expect(Math.max(...options.map(option => Number(option.textContent?.replace(/[^0-9]/g, ''))))).toBe(8550);
+    await act(async () => options.find(option => option.textContent?.trim() === '$8,550')!.click());
+  }
   await act(async () => select!.click());
   await act(async () => button('Apply for coverage').click());
-  expect(currentValues()).toMatchObject({ 'birth-date': '1990-01-15', 'zip-postal-code': '10001', 'state-province': 'NY', ...inputs, ...Object.fromEntries(Object.entries(radios).filter(([, value]) => value).map(([field, value]) => [field, value!.toLowerCase()])), coverageSelections: [product], productApplicants: { [product]: ['member'] } });
+  expect(currentValues()).toMatchObject({ 'birth-date': '1990-01-15', 'zip-postal-code': '10001', 'state-province': 'NY', gender: 'female', ...inputs, ...Object.fromEntries(Object.entries(radios).filter(([, value]) => value).map(([field, value]) => [field, value!.toLowerCase()])), coverageSelections: [product], productApplicants: { [product]: ['member'] } });
   await act(async () => button('Inspect Eligibility').click());
   expect(labeledInput('Date of birth').value).toBe('01/15/1990');
   expect(labeledInput('ZIP').value).toBe('10001');
   expect(document.querySelector<HTMLInputElement>('input[name="state-province"]')?.value).toBe('New York');
+  expect(radio('gender', 'Female').querySelector<HTMLInputElement>('input')?.checked).toBe(true);
   await act(async () => button('Inspect Coverage').click());
+  expect(document.querySelector('input[name="gender"]')).toBeNull();
   for (const [field, choice] of Object.entries(radios)) {
     if (choice) expect(radio(field, choice).querySelector<HTMLInputElement>('input[type="radio"]')?.checked).toBe(true);
   }
@@ -160,6 +182,7 @@ it.each([
   }
   if (site === 'abe') expect(currentValues()['firm-member-count']).toBeUndefined();
   expect(currentValues().coverageAmounts[`${product}:member`]).toBeGreaterThan(0);
+  if (capped) expect(currentValues().coverageAmounts['di-ltd:member']).toBe(8550);
   await act(async () => button('Inspect Contact').click());
   expect(labeledInput('ZIP').value).toBe('10001');
   expect(document.querySelector<HTMLInputElement>('input[name="state"]')?.value).toBe('New York');
@@ -173,14 +196,16 @@ it('offers member riders, prices them, and restores them on Coverage after Apply
   window.history.replaceState(null, '', '/?site=asce');
   installPrototypeLibrary(resolvePrototypeLibrary(structuredClone(catalogData), 'asce', 'test:quote-riders'));
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
-  await act(async () => root!.render(<ApplicationFormProvider><ApplicationSessionProvider><MemoryRouter initialEntries={['/quote']}><Navigation /><Routes>
-    <Route path="/quote" element={<QuoteCalculator open onClose={() => {}} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY' }} />} />
+  const close = vi.fn();
+  const renderQuote = (open: boolean) => act(async () => root!.render(<ApplicationFormProvider><ApplicationSessionProvider><MemoryRouter initialEntries={['/quote']}><Navigation /><Routes>
+    <Route path="/quote" element={<QuoteCalculator open={open} onClose={close} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY', gender: 'female' }} />} />
     <Route path="/membership" element={<Membership />} />
     <Route path="/coverage" element={<Coverage />} />
   </Routes></MemoryRouter></ApplicationSessionProvider></ApplicationFormProvider>));
+  await renderQuote(true);
   const category = document.querySelector<HTMLInputElement>('input[name="coverage-categories"][value="LI"]');
   if (category) await act(async () => category.click());
-  await act(async () => radio('gender', 'Female').click());
+  expect(document.querySelector('input[name="gender"]')).toBeNull();
   await act(async () => radio('smoker', 'No').click());
   await act(async () => button('See my quote').click());
   await act(async () => { await vi.advanceTimersByTimeAsync(1100); });
@@ -203,6 +228,15 @@ it('offers member riders, prices them, and restores them on Coverage after Apply
   await act(async () => [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(option => option.textContent?.trim() === '$100,000')!.click());
   await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
   expect(document.body.textContent).not.toBe(totalBefore);
+  await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="Close drawer"]')!.click());
+  expect(close).toHaveBeenCalledOnce();
+  await renderQuote(false);
+  await act(async () => { await vi.advanceTimersByTimeAsync(500); });
+  expect(document.querySelector('input[name="li-term-selection"]')).toBeNull();
+  await renderQuote(true);
+  expect(document.querySelector('input[name="gender"]')).toBeNull();
+  expect(document.querySelector<HTMLInputElement>('input[name="li-term-selection"]')?.checked).toBe(true);
+  expect(document.querySelector<HTMLInputElement>('input[name="li-term-cir-member-selected"]')?.checked).toBe(true);
   await act(async () => button('Apply for coverage').click());
   expect(currentValues().coverageRiders).toEqual({ 'li-term:cir:member': true });
   expect(currentValues().coverageRiderAmounts).toEqual({ 'li-term:cir:member': 100000 });
@@ -222,12 +256,12 @@ it("requires a current product selection before Apply from the quote drawer", as
   const onClose = vi.fn();
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
   await act(async () => root!.render(<ApplicationFormProvider><ApplicationSessionProvider><MemoryRouter initialEntries={['/quote']}><Navigation /><Routes>
-    <Route path="/quote" element={<QuoteCalculator open onClose={onClose} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY' }} />} />
+    <Route path="/quote" element={<QuoteCalculator open onClose={onClose} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY', gender: 'female' }} />} />
     <Route path="/membership" element={<Membership />} />
   </Routes></MemoryRouter></ApplicationSessionProvider></ApplicationFormProvider>));
   const category = document.querySelector<HTMLInputElement>('input[name="coverage-categories"][value="LI"]');
   if (category) await act(async () => category.click());
-  await act(async () => radio('gender', 'Female').click());
+  expect(document.querySelector('input[name="gender"]')).toBeNull();
   await act(async () => radio('smoker', 'No').click());
   await act(async () => button('See my quote').click());
   const accident = document.querySelector<HTMLInputElement>('input[name="coverage-categories"][value="AD"]')!;
@@ -257,11 +291,11 @@ it("does not require application self-employment answers before quote selection 
   const onClose = vi.fn();
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
   await act(async () => root!.render(<ApplicationFormProvider><ApplicationSessionProvider><MemoryRouter initialEntries={['/quote']}><Navigation /><Routes>
-    <Route path="/quote" element={<QuoteCalculator open onClose={onClose} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY' }} />} />
+    <Route path="/quote" element={<QuoteCalculator open onClose={onClose} initialEligibility={{ birthday: '1990-01-15', zipCode: '10001', state: 'NY', gender: 'female' }} />} />
     <Route path="/membership" element={<Membership />} />
   </Routes></MemoryRouter></ApplicationSessionProvider></ApplicationFormProvider>));
   await act(async () => document.querySelector<HTMLInputElement>('input[name="coverage-categories"][value="DI"]')!.click());
-  await act(async () => radio('gender', 'Female').click());
+  expect(document.querySelector('input[name="gender"]')).toBeNull();
   await type(labeledInput(getSurfaceField('quoteInputs', 'average-monthly-income')!.label), '9000');
   await type(labeledInput(getSurfaceField('quoteInputs', 'hours-worked-per-week')!.label), '45');
   await act(async () => button('See my quote').click());

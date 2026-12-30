@@ -12,26 +12,26 @@ import { isRatePresentationPolicy } from '../../../domain/ratePresentation';
 import { resolveIntakeFormFlow } from '../../../config/formFlow';
 import { resolveCompiledPrototypeLibrary } from '../../../domain/prototypeLibrary';
 import library from '../../../../requirements/global/admin/library.json';
-import navigation from '../../../../requirements/global/workflows/navigation.json';
+import navigation from '../../../../requirements/global/flows/workflows/navigation.json';
 import formRules from '../../../../requirements/global/rules/forms.json';
 import PageNav from '../../../components/navigation/PageNav';
 import { Transitioning as PageNavTransitioningStory } from '../../../components/navigation/PageNav.stories';
-import { formTransitionExamples } from './workflowStoryExamples';
+import { formTransitionExamples } from './shared/workflowStoryExamples';
 import { ruleAppliesToTemplate, supportedRuleTemplates } from '../../../domain/ruleTemplates.mjs';
-import { libraryRequirementRows } from './libraryRequirementRows';
-import resumeSettings from '../../../../requirements/global/configurations/resume.json';
-import sessionSettings from '../../../../requirements/global/configurations/application-session.json';
-import { childLimitPath, eligibilityConfigurationPaths } from './entryEligibilityRequirements';
-import { contactConfigurationPaths, profileConfigurationPaths, profileDisabilityCapacityKey } from './applicationDetailRequirements';
-import { effectiveHealthPages, healthDetailLimitKey, isHealthPage } from './healthRequirements';
-import { contentProjectionKey, reviewPresentationKey, signingPreviewPath } from './submissionRequirements';
+import { libraryRequirementRows } from './rules/libraryRequirementRows';
+import resumeSettings from '../../../../requirements/global/configurations/settings/resume.json';
+import sessionSettings from '../../../../requirements/global/configurations/settings/application-session.json';
+import { childLimitPath, eligibilityConfigurationPaths } from './shared/entryEligibilityRequirements';
+import { contactConfigurationPaths, profileConfigurationPaths, profileDisabilityCapacityKey } from './shared/applicationDetailRequirements';
+import { effectiveHealthPages, healthDetailLimitKey, isHealthPage } from './shared/healthRequirements';
+import { contentProjectionKey, reviewPresentationKey, signingPreviewPath } from './shared/submissionRequirements';
 import { resolveReviewLegalSections } from '../../../config/reviewExperience';
 import { healthRoutingRows } from '../../../content/docs/flows/healthRouting';
-import { homeNoticePath, resumeConfigurationPaths, sessionConfigurationPaths } from './workflowLibrary';
-import { readableValue } from './libraryRecordColumns';
-import { configurationRows } from './configurationRows';
-import { urlParameterRows } from './UrlParametersLibrary';
-import { coverageProductRows } from './coverageProductRows';
+import { homeNoticePath, resumeConfigurationPaths, sessionConfigurationPaths } from './shared/workflowLibrary';
+import { readableValue } from './shared/libraryRecordColumns';
+import { configurationRows } from './configurations/configurationRows';
+import { urlParameterRows } from './configurations/UrlParametersLibrary';
+import { coverageProductRows } from './coverage/coverageProductRows';
 import { libraryTemplateNames, matchesLibraryProject, templateLabels } from '../../../domain/libraryProjectState';
 import express from '../../../../requirements/global/express.json';
 import { readSharedCatalogFile } from '../../../test/sharedCatalogFile';
@@ -43,10 +43,14 @@ describe('Library requirements ownership and relationships', () => {
     const { data } = projectLibraryCatalog(catalog);
     const rows = libraryRequirementRows({ ...catalog, data }, 'all');
     const globals = rows.filter(row => row.requirementsJson && row.dataset === 'rules' && row.status === 'Confirmed requirement; declarative');
-    const authored = ['rules', 'workflows'].flatMap(kind => readdirSync(`requirements/global/${kind}`).flatMap(file => {
-      const records = JSON.parse(readFileSync(`requirements/global/${kind}/${file}`, 'utf8'))[kind] as Array<{ id: string; status: string }>;
-      return records.filter(record => record.status === 'confirmed').map(record => record.id);
-    }));
+    const folders = { rules: 'rules', workflows: 'flows/workflows' };
+    const authored = Object.entries(folders).flatMap(([kind, path]) => {
+      const folder = `requirements/global/${path}`;
+      return readdirSync(folder).filter(file => file.endsWith('.json')).flatMap(file => {
+        const records = JSON.parse(readFileSync(`${folder}/${file}`, 'utf8'))[kind] as Array<{ id: string; status: string }>;
+        return records.filter(record => record.status === 'confirmed').map(record => record.id);
+      });
+    });
     expect(globals.map(row => row.key).sort()).toEqual(authored.sort());
     expect(globals.every(row => row.site === 'Global template')).toBe(true);
     expect(rows.filter(row => row.requirementsJson && row.dataset === 'rules' && row.status === 'Planned').every(row => row.site !== 'Global template')).toBe(true);
@@ -101,7 +105,7 @@ describe('Library requirements ownership and relationships', () => {
       site: 'Global template',
       status: 'Confirmed requirement; declarative',
       hierarchy: ['application', 'Navigation and layout', 'Workflows'],
-      implementation: 'requirements/global/workflows/navigation.json',
+      implementation: 'requirements/global/flows/workflows/navigation.json',
       pages: expect.arrayContaining(['membership', 'eligibility']),
     })]);
     expect(global[0].pages).not.toContain('receipt');
@@ -183,7 +187,7 @@ describe('Library requirements ownership and relationships', () => {
   });
   it('derives collection settings from canonical Site page assignments despite stale saved values', () => {
     const rows = configurationRows(catalog, 'asce');
-    expect(rows.find(row => row.key === 'pages.requirements.beneficiary')).toMatchObject({ owner: 'configurations', scope: 'Global template', values: 'Default: Optional', source: 'requirements/parked/pages.json#pages/beneficiary' });
+    expect(rows.find(row => row.key === 'pages.requirements.beneficiary')).toMatchObject({ owner: 'configurations', scope: 'Global template', values: 'Default: Optional', source: 'requirements/global/pages/defaults.json#pages/beneficiary' });
     expect(rows.find(row => row.key === 'pages.requirements.payment')).toMatchObject({ owner: 'configurations', values: 'Optional\nDefault: Required' });
     const changed = structuredClone(catalog);
     changed.data.sitePages.find(row => row.siteKey === 'asce' && row.pageKey === 'payment')!.requirement = 'none';
@@ -282,7 +286,7 @@ describe('Library requirements ownership and relationships', () => {
       scope: 'Global template',
       group: 'Eligibility by product',
       productAssignments: expect.arrayContaining([expect.objectContaining({ siteKey: 'asce', applicants: 'Member, Spouse', value: '30' })]),
-      valueSource: expect.stringContaining('/asce/coverage.json'),
+      valueSource: expect.stringContaining('/asce/coverage/assignments.json'),
     })]);
     expect(configurations.find(row => row.referenceKey === 'coverage-verified-existing-minimum-amount')?.group).toBe('Coverage product/applicant policy');
   });

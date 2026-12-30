@@ -4,8 +4,8 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { keyframes } from '@mui/material/styles';
-import insurer from '../../../requirements/global/content/insurer.json';
-import interfaceCopy from '../../../requirements/global/content/application-ui.json';
+import insurer from '../../../requirements/global/content/wording/insurer.json';
+import interfaceCopy from '../../../requirements/global/content/wording/application-ui.json';
 
 const minimumMessageDurationMs = 2200;
 const readingTimePerCharacterMs = 75;

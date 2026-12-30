@@ -8,7 +8,7 @@ import { freshStartSource } from "../domain/freshStartCatalog";
 import { isApplicantExperience, showContactBusinessSection } from "../domain/applicantExperience";
 import { getClientPageFields } from "../config/clientFields/getClientPageFields";
 import { validateSharedCatalog } from "../persistence/sharedCatalog";
-import { fieldSurfaceRows } from './admin/library/fieldSurfaceRows';
+import { fieldSurfaceRows } from './admin/library/fields/fieldSurfaceRows';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 
 const form = vi.hoisted(() => ({ values: { coverageSelections: ["di-short-term"], productApplicants: { "di-short-term": ["member"] }, "correspondence-to": "business", "business-address-same-as-home": true }, setPageValues: vi.fn(), saveApplication: vi.fn() }));

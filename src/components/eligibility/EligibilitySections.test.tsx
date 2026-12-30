@@ -87,7 +87,7 @@ it("derives again when ZIP changes, including after ZIP is cleared and re-entere
 
 it("renders Date of Birth, ZIP and State through the same group used by quotes", () => {
   expect([...container.querySelectorAll('[data-analytics-field]')].map(field => field.getAttribute('data-analytics-field')))
-    .toEqual(['birth-date', 'zip-postal-code', 'state-province', 'dependents']);
-  for (const id of ['birth-date', 'zip-postal-code', 'state-province']) for (const helper of container.querySelectorAll(`[data-analytics-field="${id}"] .MuiFormHelperText-root`)) expect(helper.textContent?.trim()).toBeTruthy();
+    .toEqual(['birth-date', 'zip-postal-code', 'state-province', 'gender', 'dependents']);
+  for (const id of ['birth-date', 'zip-postal-code', 'state-province', 'gender']) for (const helper of container.querySelectorAll(`[data-analytics-field="${id}"] .MuiFormHelperText-root`)) expect(helper.textContent?.trim()).toBeTruthy();
   expect(container.querySelector('[data-analytics-field="birth-date"] .MuiFormHelperText-root')?.textContent).toContain('MM/DD/YYYY');
 });

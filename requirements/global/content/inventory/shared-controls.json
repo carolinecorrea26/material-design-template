@@ -1,0 +1,46 @@
+{
+  "placements": [
+    {
+      "position": 29,
+      "id": "print",
+      "location": "Legal document › Print action",
+      "component": "PrintAction",
+      "when": "When a printable disclosure is open",
+      "keys": [
+        "document.print"
+      ],
+      "pages": [
+        "review"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 30,
+      "id": "membership-status",
+      "location": "Membership information",
+      "component": "MembershipStatus",
+      "when": "According to membership status and assigned association",
+      "keys": [
+        "membership.not-member.message",
+        "membership.association.link-missing",
+        "membership.association.link-invalid",
+        "membership.association.link-required"
+      ],
+      "pages": [
+        "membership"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 38,
+      "id": "print-footer",
+      "location": "Site footer › legal disclosure › Print action",
+      "component": "PrintAction",
+      "when": "When Terms of Use or Privacy Notice is open",
+      "keys": [
+        "document.print"
+      ],
+      "channel": "Site"
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest';
 import { getPhoneTypeFieldId, validatePhoneFieldBindings } from './phoneFields';
-import { fieldCatalog } from '../config/fields';
+import { fieldCatalog } from '../config/fields/compatibility';
 import { validateSharedCatalog } from '../persistence/sharedCatalog';
 import { resolvePrototypeLibrary } from './prototypeLibrary';
 import { withFreshStartCatalog } from './freshStartCatalog';
-import { pageCatalogRows } from '../pages/admin/library/pageCatalogRows';
+import { pageCatalogRows } from '../pages/admin/library/pages/pageCatalogRows';
 import { readSharedCatalogFile } from '../test/sharedCatalogFile';
 const saved = () => readSharedCatalogFile();
 it('defaults companion IDs to the individual number field and rejects reused bindings', () => {

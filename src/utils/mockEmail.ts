@@ -2,9 +2,9 @@ import { emailExampleTimeline, type EmailExampleKind } from '../domain/emailExam
 import { emailBodyCss, emailTypography } from './emailTypography';
 import { getPagePath } from '../config/pages';
 import { getSitePagePrototypeUrl } from '../config/sitePrototype';
-import controlPresentation from '../../requirements/global/presentation-tokens.json';
+import controlPresentation from '../../requirements/global/configurations/presentation-tokens.json';
 const actionPresentation = controlPresentation.controls;
-import insurer from '../../requirements/global/content/insurer.json';
+import insurer from '../../requirements/global/content/wording/insurer.json';
 import { buildContent } from '../content';
 import { requirementText } from '../domain/requirementContent';
 import { createElement } from 'react';
@@ -14,6 +14,8 @@ import { emailAlertPresentation, emailAlertTitleStyle } from './emailAlertPresen
 import WarningAmberRounded from '@mui/icons-material/WarningAmberRounded';
 import { Alert, AlertTitle } from '@mui/material';
 import CheckCircleRounded from '@mui/icons-material/CheckCircleRounded';
+import SaveRounded from '@mui/icons-material/SaveRounded';
+import { advisorRecipient } from '../domain/advisorFlow';
 import SendRounded from '@mui/icons-material/SendRounded';
 import EditNotificationsRounded from '@mui/icons-material/EditNotificationsRounded';
 import DeleteOutlineRounded from '@mui/icons-material/DeleteOutlineRounded';
@@ -31,6 +33,7 @@ import { applicationCoverageName } from '../domain/coverageRuntime';
 import { getOrderedDecisionEntries } from './coverageDecisions';
 import libraryLabels from '../../requirements/global/admin/library.json';
 import advisorExample from '../../requirements/global/prototype-fixtures/advisor.json';
+import { emailTemplates } from '../../requirements/global/emails/templates.json';
 import emailExampleMetadata from '../../requirements/global/prototype-fixtures/email-metadata.json';
 import receiptEmailExample from '../../requirements/global/prototype-fixtures/receipt-email.json';
 import type { ApplicationFormValues } from "../app/ApplicationFormContext";
@@ -61,7 +64,7 @@ export type MockEmailType =
   | "advisor-edit-request"
   | "advisor-application-complete"
   | "advisor-purge-reminder"
-  | "advisor-applicant-purge-reminder";
+  | "advisor-autosave";
 
 export type MockEmailPreview = {
   id: string;
@@ -220,6 +223,7 @@ function getStoredMockEmails(): MockEmailPreview[] {
     return parsedValue.flatMap((value) => {
       if (!value || typeof value !== "object") return [];
       const preview = value as Partial<MockEmailPreview>;
+      if (!preview.type || !emailTemplates.some(template => template.key === preview.type)) return [];
       if (typeof preview.siteId === "string") {
         return [preview as MockEmailPreview];
       }
@@ -412,10 +416,10 @@ function getNoReplyHtml(payload: ReturnType<typeof getClientEmailPayload>, inclu
   </div></footer>`;
 }
 
-type AdvisorEmailStatus = 'submitted' | 'sent-for-signature' | 'edit-requested' | 'pending-signature' | 'deleted';
+type AdvisorEmailStatus = 'saved' | 'submitted' | 'sent-for-signature' | 'edit-requested' | 'pending-signature' | 'deleted';
 function getAdvisorStatusIconHtml(status: AdvisorEmailStatus) {
   const isComplete = status === 'submitted';
-  const Icon = { submitted: CheckCircleRounded, 'sent-for-signature': SendRounded, 'edit-requested': EditNotificationsRounded, 'pending-signature': PendingActionsRounded, deleted: DeleteOutlineRounded }[status];
+  const Icon = { saved: SaveRounded, submitted: CheckCircleRounded, 'sent-for-signature': SendRounded, 'edit-requested': EditNotificationsRounded, 'pending-signature': PendingActionsRounded, deleted: DeleteOutlineRounded }[status];
   return renderToStaticMarkup(createElement(Icon, {
     'aria-hidden': true,
     style: { display: 'block', width: 22, height: 22, fill: 'currentColor', flex: '0 0 auto', color: isComplete ? theme.palette.success.main : theme.palette.primary.main },
@@ -502,16 +506,12 @@ function buildResumeMagicLinkEmailHtml(siteId?: SiteId, values: ApplicationFormV
     `,
   });
 }
-function buildPurgeReminderEmailHtml(siteId: SiteId, advisorPrepared: boolean, library: PrototypeLibrary | undefined, preview: EmailExample) {
-  const payload = getClientEmailPayload(siteId, { ...receiptEmailExample.application, ...(advisorPrepared ? { 'advisor-email': advisorExample.email } : {}) }, undefined, library, preview);
+function buildPurgeReminderEmailHtml(siteId: SiteId, library: PrototypeLibrary | undefined, preview: EmailExample) {
+  const payload = getClientEmailPayload(siteId, receiptEmailExample.application, undefined, library, preview);
   const copy = payload.content.shared.emailPurge;
   const rawText = (key: string) => requirementText(key, { associationName: payload.associationName, retentionDays: String(getResumePolicy().retentionDays) }, copy);
   const text = (key: string) => escapeHtml(rawText(key));
-  const advisorEmail = getStringValue(payload.applicationValues, 'advisor-email');
-  const nextSteps = advisorPrepared ? `
-    <p style="${emailBodyCss} margin:0 0 20px;">${text('advisor-next-step')}</p>
-    ${advisorEmail ? `<p style="${emailBodyCss} margin:0 0 20px;"><a href="mailto:${escapeHtml(advisorEmail)}" style="color:${theme.palette.primary.main}; font-weight:${actionPresentation.fontWeight}; text-decoration:none;">${text('advisor-contact-label')}</a></p>` : ''}
-  ` : `
+  const nextSteps = `
     <p style="${emailBodyCss} margin:0 0 20px;">${text('start-new')}</p>
     ${getButtonHtml(rawText('apply-label'), payload.startUrl)}
     <p style="${emailBodyCss} margin:0 0 10px;">${text('copy-address')}</p>
@@ -538,17 +538,19 @@ function buildAdvisorEmailHtml(options: {
   payload: ReturnType<typeof getClientEmailPayload>;
 }) {
   const today = new Date();
+  const isSaved = options.status === 'saved';
   const isDeleted = options.status === 'deleted';
   const timeline = emailExampleTimeline(isDeleted ? 'deleted' : 'advisor', getResumePolicy().retentionDays, today.getTime());
   const sentDate = new Date(timeline.sentAt);
-  const purgeDate = new Date(timeline.deletedAt ?? timeline.expiresAt);
+  const purgeDate = isSaved ? emailDeadline(options.payload) : new Date(timeline.deletedAt ?? timeline.expiresAt);
   const editRequestDate = new Date(timeline.editRequestedAt);
   const text = (key: string) => advisorEmailText(options.payload, key);
   const details = [
     [text('applicant-name'), getDisplayName(getStringValue(options.payload.applicationValues, 'first-name'), getStringValue(options.payload.applicationValues, 'last-name'))],
-    [text('applicant-email'), MOCK_APPLICANT_EMAIL],
-    [text('sent-for-signature'), formatMockDateTime(sentDate)],
-    ...(isDeleted ? [[text('deleted'), formatMockDateTime(purgeDate)]] : options.includeSubmissionDate ? [[text('submitted'), formatMockDateTime(today)]] : [[text('scheduled-for-deletion'), formatMockDateTime(purgeDate)]]),
+    [text('applicant-email'), getStringValue(options.payload.applicationValues, 'email')],
+    isSaved ? [text('saved'), formatMockDateTime(today)] : [text('sent-for-signature'), formatMockDateTime(sentDate)],
+    ...(options.includeSubmissionDate ? [[text('submitted'), formatMockDateTime(today)]]
+      : purgeDate ? [[text(isDeleted ? 'deleted' : 'scheduled-for-deletion'), formatMockDateTime(purgeDate)]] : []),
     ...(options.includeEditRequested ? [[text('edit-requested'), formatMockDateTime(editRequestDate)]] : []),
     [text('association'), options.payload.associationName],
   ];
@@ -572,6 +574,16 @@ function buildAdvisorEmailHtml(options: {
       ${getNoReplyHtml(options.payload, false)}
     `,
   });
+}
+
+function advisorSavedEmail(payload: ReturnType<typeof getClientEmailPayload>, toEmail: string, id: string): MockEmailPreview {
+  const subject = advisorEmailText(payload, 'status.saved');
+  return {
+    id, type: 'advisor-autosave', clientId: payload.clientId, siteId: payload.siteId,
+    fromName: payload.content.shared.emailSenderName, fromEmail: MOCK_FROM_EMAIL, toEmail,
+    subject, createdAt: new Date().toISOString(),
+    html: buildAdvisorEmailHtml({ title: subject, status: 'saved', payload }),
+  };
 }
 
 function getAdvisorCoverageRows(payload: ReturnType<typeof getClientEmailPayload>, library = getPrototypeLibrary(payload.siteId)): [string, string][] {
@@ -647,7 +659,7 @@ function getAlwaysVisibleMockEmails(siteId: SiteId = getActiveSite().id, library
       toEmail: MOCK_APPLICANT_EMAIL,
       subject: payload.content.shared.emailPurge.subject,
       createdAt: now,
-      html: buildPurgeReminderEmailHtml(siteId, false, library, preview),
+      html: buildPurgeReminderEmailHtml(siteId, library, preview),
     },
     {
       id: "sample-receipt",
@@ -677,6 +689,7 @@ function getAlwaysVisibleMockEmails(siteId: SiteId = getActiveSite().id, library
       createdAt: now,
       html: buildResumeMagicLinkEmailHtml(siteId, receiptEmailExample.application, 'Applicant', library, preview),
     },
+    advisorSavedEmail(sampleApplicantPayload, MOCK_ADVISOR_EMAIL, 'advisor-autosave'),
     {
       id: "advisor-sent-for-signature",
       type: "advisor-sent-for-signature",
@@ -762,12 +775,6 @@ function getAlwaysVisibleMockEmails(siteId: SiteId = getActiveSite().id, library
       subject: advisorEmailText(payload, 'status.deleted'), createdAt: now,
       html: buildAdvisorEmailHtml({ title: advisorEmailText(payload, 'status.deleted'), status: 'deleted', payload: advisorApplicationPayload }),
     },
-    {
-      id: 'advisor-applicant-purge-reminder', type: 'advisor-applicant-purge-reminder', clientId: payload.clientId, siteId: payload.siteId,
-      fromName: payload.content.shared.emailSenderName, fromEmail: MOCK_FROM_EMAIL, toEmail: MOCK_APPLICANT_EMAIL,
-      subject: payload.content.shared.emailPurge.subject, createdAt: now,
-      html: buildPurgeReminderEmailHtml(siteId, true, library, preview),
-    },
   ];
 }
 
@@ -825,6 +832,12 @@ export async function sendAutosaveMockEmail(values: ApplicationFormValues) {
   if (!hasRecipientEmail(values)) return;
 
   const payload = getApplicationEmailPayload(values);
+  const recipient = advisorRecipient(values);
+  // Saved applications may retain the advisor's contact details without the entry mode.
+  if (values['advisor-flow-type'] || recipient || values['advisor-phone']) {
+    if (recipient) saveMockEmailPreview(advisorSavedEmail(payload, recipient, getGeneratedMockEmailId('advisor-autosave')));
+    return;
+  }
 
   saveMockEmailPreview({
     id: getGeneratedMockEmailId("autosave"),

@@ -1,0 +1,82 @@
+{
+  "siteFlows": [
+    {
+      "id": "global:*.consumer",
+      "key": "global:*.consumer",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "flowKey": "global:*.consumer",
+      "flowId": "consumer",
+      "position": 0,
+      "displayId": 171336723407982,
+      "providedBy": null,
+      "sourceReference": "prototype:siteFlows/global:*.consumer"
+    },
+    {
+      "id": "global:*.advisor",
+      "key": "global:*.advisor",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "flowKey": "global:*.advisor",
+      "flowId": "advisor",
+      "position": 1,
+      "displayId": 105443556312714,
+      "providedBy": null,
+      "sourceReference": "prototype:siteFlows/global:*.advisor"
+    },
+    {
+      "id": "global:*.resume",
+      "key": "global:*.resume",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "flowKey": "global:*.resume",
+      "flowId": "resume",
+      "position": 2,
+      "displayId": 35542340517145,
+      "providedBy": null,
+      "sourceReference": "prototype:siteFlows/global:*.resume"
+    },
+    {
+      "id": "global:*.autosave",
+      "key": "global:*.autosave",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "flowKey": "global:*.autosave",
+      "flowId": "autosave",
+      "position": 3,
+      "displayId": 235902397715220,
+      "providedBy": null,
+      "sourceReference": "prototype:siteFlows/global:*.autosave"
+    },
+    {
+      "id": "global:*.quote",
+      "key": "global:*.quote",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "flowKey": "global:*.quote",
+      "flowId": "quote",
+      "position": 4,
+      "displayId": 100266032971202,
+      "providedBy": null,
+      "sourceReference": "prototype:siteFlows/global:*.quote"
+    },
+    {
+      "id": "global:*.tpaVerification",
+      "key": "global:*.tpaVerification",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "flowKey": "global:*.tpaVerification",
+      "flowId": "tpaVerification",
+      "position": 5,
+      "displayId": 270193333297306,
+      "providedBy": null,
+      "sourceReference": "prototype:siteFlows/global:*.tpaVerification"
+    }
+  ]
+}

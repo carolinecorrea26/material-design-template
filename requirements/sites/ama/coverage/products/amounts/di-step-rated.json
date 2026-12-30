@@ -1,0 +1,86 @@
+{
+  "productAmountRules": [
+    {
+      "id": "{{site}}.di-step-rated.reviewed-numeric.member.amount",
+      "key": "{{site}}.di-step-rated.reviewed-numeric.member.amount",
+      "sourceReference": "Main!H118",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-step-rated",
+      "applicantTypeKey": "member",
+      "applicantClass": "practicing",
+      "amountPatternKey": "ama.di-step-rated.benefit-amount.member.practicing.pattern",
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "{{site}}.di-step-rated.benefit-amount.member.resident.rule",
+      "key": "{{site}}.di-step-rated.benefit-amount.member.resident.rule",
+      "sourceReference": "Main!H118; Main!I118; Main!J118; Disability!A46; Disability!D46; Disability!E46; Disability!F46; Disability!G46; Disability!D47",
+      "siteKey": "{{site}}",
+      "hostingAssociationKey": null,
+      "productKey": "di-step-rated",
+      "applicantTypeKey": "member",
+      "applicantClass": "resident",
+      "amountPatternKey": "ama.di-step-rated.benefit-amount.member.resident.pattern",
+      "conditionKey": null,
+      "position": 1
+    }
+  ],
+  "coverageAmountPatterns": [
+    {
+      "id": "ama.di-step-rated.benefit-amount.member.practicing.pattern",
+      "key": "ama.di-step-rated.benefit-amount.member.practicing.pattern",
+      "sourceReference": "Main!H118; Main!I118; Main!J118; Disability!A46; Disability!D46; Disability!E46; Disability!F46; Disability!G46; Disability!D47",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    },
+    {
+      "id": "ama.di-step-rated.benefit-amount.member.resident.pattern",
+      "key": "ama.di-step-rated.benefit-amount.member.resident.pattern",
+      "sourceReference": "Main!H118; Main!I118; Main!J118; Disability!A46; Disability!D46; Disability!E46; Disability!F46; Disability!G46; Disability!D47",
+      "patternKey": "coverage-amount-options",
+      "amountType": "range",
+      "minimum": null,
+      "maximum": null,
+      "increment": null,
+      "formula": null,
+      "baseProductKey": null,
+      "baseApplicantKey": null,
+      "baseApplicantClass": null,
+      "multiplier": null
+    }
+  ],
+  "amountBands": [
+    {
+      "id": "ama.di-step-rated.benefit-amount.member.practicing.pattern.band",
+      "key": "ama.di-step-rated.benefit-amount.member.practicing.pattern.band",
+      "sourceReference": "Main!H118; Main!I118; Main!J118; Disability!A46; Disability!D46; Disability!E46; Disability!F46; Disability!G46; Disability!D47",
+      "amountPatternKey": "ama.di-step-rated.benefit-amount.member.practicing.pattern",
+      "minimum": 100,
+      "maximum": 15000,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    },
+    {
+      "id": "ama.di-step-rated.benefit-amount.member.resident.pattern.band",
+      "key": "ama.di-step-rated.benefit-amount.member.resident.pattern.band",
+      "sourceReference": "Main!H118; Main!I118; Main!J118; Disability!A46; Disability!D46; Disability!E46; Disability!F46; Disability!G46; Disability!D47",
+      "amountPatternKey": "ama.di-step-rated.benefit-amount.member.resident.pattern",
+      "minimum": 100,
+      "maximum": 5000,
+      "increment": 100,
+      "conditionKey": null,
+      "position": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "underwritingBands": [
+    {
+      "id": "{{site}}.li-term.gi-member",
+      "key": "{{site}}.li-term.gi-member",
+      "siteKey": "{{site}}",
+      "productKey": "li-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "pathway": "GI",
+      "minimumAge": 17,
+      "maximumAge": 39,
+      "minimumAmount": 50000,
+      "maximumAmount": 100000,
+      "minimumAmountExclusive": false,
+      "mortalityMorbidity": null,
+      "conditionKey": null,
+      "status": "documented",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D130:P130; https://amainsure.com/insurance-products/life-insurance/medical-student-term-life/medical-student-term-life-coverage/"
+    },
+    {
+      "id": "{{site}}.di-short-term.gi-member",
+      "key": "{{site}}.di-short-term.gi-member",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantTypeKey": "member",
+      "applicantClass": null,
+      "pathway": "GI",
+      "minimumAge": 17,
+      "maximumAge": 39,
+      "minimumAmount": 1000,
+      "maximumAmount": 1000,
+      "minimumAmountExclusive": false,
+      "mortalityMorbidity": null,
+      "conditionKey": null,
+      "status": "documented",
+      "sourceReference": "User AMA-GI enrollment and confirmations November 19, 2026; Main!D129:P129; https://amainsure.com/insurance-products/physician-disability-insurance/medical-student-insurance/medical-student-coverage/"
+    }
+  ]
+}

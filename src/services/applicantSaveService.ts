@@ -1,4 +1,4 @@
-import products from '../../requirements/global/products.json';
+import { requirementUrlContract } from '../domain/requirementUrlParameters';
 import { mockRequest } from '../mock/client';
 import { getPrototypeLibrary } from '../domain/prototypeLibrary';
 import { canonicalSiteKey, formerSiteKeys, normalizeSiteReferences } from '../domain/siteIdentity.mjs';
@@ -29,7 +29,7 @@ export type MfaChallenge = { sessionId: string; mfaToken: string; sessionExpires
 export type ResumeSession = MfaDetails & Omit<MfaChallenge, 'expiresAt'> & { codeExpiresAt: number; advisorFlow: boolean };
 export type ResumeMessage = { id: string; kind: 'link' | 'code'; applicationId: string; recipient: string; url?: string; code?: string; expiresAt: number; method?: string };
 export type ApplicationSavePage = 'membership' | 'coverage' | 'review';
-export const resumeMfaParameter = products.catalog.urlParameters.find(row => row.parameter === 'mfaSessionId')!.parameter;
+export const resumeMfaParameter = requirementUrlContract('mfaSessionId').parameter;
 const previewPrefix = () => (typeof window !== 'undefined' && isTutorialPreviewLocation(window.location) ? 'tutorial-preview:' : '') + expressStoragePrefix();
 const expressRecoveryScope = (): Record<string, string> => expressStoragePrefix() ? { template: expressTemplate } : {};
 const recoveryLinkScope = (): Record<string, string> => {

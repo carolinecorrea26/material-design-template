@@ -7,8 +7,8 @@ import type { ResolvedFieldSurface } from "../../domain/fieldSurfaces";
 /** Inspection-only inventory: never feeds page rendering, validation, or persistence.
  * Includes conditional and repeated inputs in addition to the flat runtime registry.
  */
-import { fieldCatalog } from ".";
-import { getQuoteQuestionFieldIds, homeQuoteFieldIds } from "./homeQuoteFields";
+import { fieldCatalog } from "./compatibility";
+import { getQuoteQuestionFieldIds, homeQuoteFieldIds, quoteEntryFieldIds } from "./homeQuoteFields";
 import { getNeedsCalculatorTabs } from "./needsCalculatorFields";
 import { getPageCategory } from "../resolvers/resolveClientPages";
 import { childMapping } from "./eligibilityListFields";
@@ -206,7 +206,7 @@ export function getSiteFieldInventory(siteId: string, library?: PrototypeLibrary
   for (let index = result.length - 1; index >= 0; index--) {
     const row = result[index];
     if (row.pageId === "home" && homeQuoteFieldIds.some(id => id === row.field.id)) {
-      if (!homeQuoteEnabled || !homeQuoteFieldIds.slice(0, 3).some(id => id === row.field.id)) result.splice(index, 1);
+      if (!homeQuoteEnabled || !quoteEntryFieldIds.has(row.field.id)) result.splice(index, 1);
       else {
         const jsonField = quoteJsonFields.find(field => field.id === row.field.id);
         if (jsonField) Object.assign(row, { field: jsonField, status: "requirements-json" });
@@ -214,7 +214,7 @@ export function getSiteFieldInventory(siteId: string, library?: PrototypeLibrary
     }
   }
   const quoteQuestions = new Set(getQuoteQuestionFieldIds(client, products.map(p => p.categoryId), library ?? null));
-  for (const id of homeQuoteFieldIds.slice(3)) {
+  for (const id of homeQuoteFieldIds) {
     if (!quoteQuestions.has(id)) continue;
     const surfaceField = surface("quoteInputs")?.mapping.fields.find(field => field.id === id);
     const jsonField = quoteJsonFields.find(field => field.id === id);

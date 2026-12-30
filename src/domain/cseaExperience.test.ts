@@ -14,8 +14,8 @@ import { quoteEligibilityPresentation } from '../app/sections/ConfiguredEligibil
 import { filterEligibleStateOptions } from './applicantExperience';
 import { freshStartSource } from './freshStartCatalog';
 import { journeyCatalog, journeyLibrary } from '../test/journeyFixtures';
-import cseaEligibility from '../../requirements/parked/sites/csea/eligibility.json';
-import cseaFields from '../../requirements/parked/sites/csea/fields.json';
+import cseaEligibility from '../../requirements/sites/csea/configurations/eligibility.json';
+import cseaFields from '../../requirements/sites/csea/fields/overrides.json';
 import type { FieldDefinition } from './fields';
 const library = journeyLibrary('csea');
 const di = library.products.find(p => p.id === 'di-ltd')!;
@@ -94,7 +94,7 @@ it('keeps Library draft choices Site-scoped and applies authored Site edits with
   expect(JSON.stringify(journeyCatalog.data)).toBe(before);
   // Draft rows stay detached from the authored projection (see libraryDraft.test).
   expect(resolvePrototypeLibrary(JSON.parse(JSON.stringify(edited.data)), 'csea', 'prototype:edited').client.applicantExperience?.eligibleStates).toEqual(eligibleStates);
-  const source = freshStartSource();
+  const source = structuredClone(freshStartSource());
   source.siteEligibility.csea = { configurations: { ...source.siteEligibility.csea.configurations, 'eligible-states': ['NY','NJ'] } };
   expect(journeyLibrary('csea', source).client.applicantExperience?.eligibleStates).toEqual(['NY','NJ']);
   expect(library.client.applicantExperience?.eligibleStates).toEqual(eligibleStates);

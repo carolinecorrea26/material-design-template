@@ -1,0 +1,40 @@
+{
+  "siteProducts": [
+    {
+      "id": "{{site}}--li-add--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-add",
+      "enabled": true,
+      "key": "{{site}}.li-add",
+      "sourceReference": "prototype:siteProducts/csea.li-add"
+    },
+    {
+      "id": "{{site}}--di-ltd--product",
+      "siteId": "{{siteId}}",
+      "productKey": "di-ltd",
+      "enabled": true,
+      "key": "{{site}}.di-ltd",
+      "sourceReference": "prototype:siteProducts/csea.di-ltd"
+    }
+  ],
+  "siteProductApplicants": [
+    {
+      "id": "{{site}}.di-ltd.member",
+      "key": "{{site}}.di-ltd.member",
+      "siteKey": "{{site}}",
+      "productKey": "di-ltd",
+      "applicantKey": "member",
+      "position": 0,
+      "sourceReference": "prototype:siteProductApplicants/csea.di-ltd.member"
+    },
+    {
+      "id": "{{site}}.li-add.member",
+      "key": "{{site}}.li-add.member",
+      "sourceReference": "User clarification October 5, 2026; supplied AD&D rate table",
+      "siteKey": "{{site}}",
+      "productKey": "li-add",
+      "applicantKey": "member",
+      "position": 0
+    }
+  ]
+}

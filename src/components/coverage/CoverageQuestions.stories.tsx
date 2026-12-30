@@ -79,12 +79,12 @@ export const NoCategorySelected: StoryObj = {
 };
 
 export const LifeInsuranceSelected: StoryObj = {
-  name: "Life (gender + tobacco questions)",
+  name: "Life (tobacco questions)",
   render: () => <CoverageQuestionsDemo selectedCategories={["LI"]} />,
 };
 
 export const DisabilitySelected: StoryObj = {
-  name: "Disability (gender + work-income questions)",
+  name: "Disability (work and income questions)",
   render: () => <CoverageQuestionsDemo selectedCategories={["DI"]} />,
 };
 

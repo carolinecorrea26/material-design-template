@@ -30,6 +30,8 @@ it.each([
     await act(async () => root.render(<MemoryRouter><ApplicationSessionContext.Provider value={{ reviewSubmitted: false, advisorApplicantFlow: false, markReviewSubmitted: () => {}, setAdvisorApplicantFlow: () => {}, resetApplicationSession: () => {} }}>{render({}, { id: name, loaded: { catalog } })}</ApplicationSessionContext.Provider></MemoryRouter>));
     expect(container.querySelector('[name="zip-postal-code"]')).not.toBeNull();
     expect(!!container.querySelector('[data-analytics-field="dependents"]')).toBe(dependents);
+    expect(container.querySelector('[name="gender"]')).not.toBeNull();
+    expect(!!container.querySelector('[name="spouse-gender"]')).toBe(spouse);
     expect(!!container.querySelector('[name="spouse-first-name"]')).toBe(spouse);
     expect(container.textContent?.includes('Add Child')).toBe(children);
     if (name === 'Member') {

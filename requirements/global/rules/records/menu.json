@@ -1,0 +1,66 @@
+{
+  "rules": [
+    {
+      "id": "rule-application-menu-menu-tools",
+      "key": "rule-application-menu-menu-tools",
+      "definition": {
+        "area": "Application menu",
+        "rule": "Menu tools",
+        "behavior": "Menu provides Continue Saved Application, How Applying Works, About Coverage, Needs Calculator, About QuickDecision℠ and client Contact information. Each help tool opens within the shared AppDrawer. The Back button returns to the previous drawer view. How Applying Works and About Coverage render their shared panels in 'drawer' mode.",
+        "ref": "src/components/layout/AppMenu.tsx; src/components/home/HowApplyingWorksPanel.tsx; src/components/coverage/CoverageOptionsPanel.tsx",
+        "id": "rule-application-menu-menu-tools",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "application-menu",
+            "application-menu"
+          ],
+          "familyKey": "rules.application-menu.application-menu",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Navigation"
+        ],
+        "sequence": 8087,
+        "dependsOn": [],
+        "documentedIn": "rules"
+      },
+      "position": 87,
+      "displayId": 173202040876861,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-application-menu-menu-tools"
+    }
+  ],
+  "ruleAssignments": [
+    {
+      "id": "rule-application-menu-menu-tools.global:*",
+      "key": "rule-application-menu-menu-tools.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-application-menu-menu-tools",
+      "position": 87,
+      "displayId": 28375179232589,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-application-menu-menu-tools.global:*"
+    }
+  ],
+  "ruleActions": [
+    {
+      "id": "rule-application-menu-menu-tools.behavior",
+      "key": "rule-application-menu-menu-tools.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-application-menu-menu-tools",
+      "displayId": 9615378462901,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-application-menu-menu-tools.behavior"
+    }
+  ]
+}

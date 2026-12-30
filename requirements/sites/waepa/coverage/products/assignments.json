@@ -1,0 +1,58 @@
+{
+  "siteProducts": [
+    {
+      "id": "{{site}}--li-group-term--product",
+      "siteId": "{{siteId}}",
+      "productKey": "li-group-term",
+      "enabled": true,
+      "key": "{{site}}.li-group-term",
+      "sourceReference": "prototype:siteProducts/waepa.li-group-term"
+    },
+    {
+      "id": "{{site}}--di-short-term--product",
+      "siteId": "{{siteId}}",
+      "productKey": "di-short-term",
+      "enabled": true,
+      "key": "{{site}}.di-short-term",
+      "sourceReference": "prototype:siteProducts/waepa.di-short-term"
+    }
+  ],
+  "siteProductApplicants": [
+    {
+      "id": "{{site}}.li-group-term.member",
+      "key": "{{site}}.li-group-term.member",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantKey": "member",
+      "position": 0,
+      "sourceReference": "prototype:siteProductApplicants/waepa.li-group-term.member"
+    },
+    {
+      "id": "{{site}}.li-group-term.spouse",
+      "key": "{{site}}.li-group-term.spouse",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantKey": "spouse",
+      "position": 1,
+      "sourceReference": "prototype:siteProductApplicants/waepa.li-group-term.spouse"
+    },
+    {
+      "id": "{{site}}.li-group-term.child",
+      "key": "{{site}}.li-group-term.child",
+      "siteKey": "{{site}}",
+      "productKey": "li-group-term",
+      "applicantKey": "child",
+      "position": 2,
+      "sourceReference": "prototype:siteProductApplicants/waepa.li-group-term.child"
+    },
+    {
+      "id": "{{site}}.di-short-term.reviewed-numeric.member",
+      "key": "{{site}}.di-short-term.reviewed-numeric.member",
+      "sourceReference": "Main!H380",
+      "siteKey": "{{site}}",
+      "productKey": "di-short-term",
+      "applicantKey": "member",
+      "position": 0
+    }
+  ]
+}

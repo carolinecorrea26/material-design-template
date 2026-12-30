@@ -1,0 +1,101 @@
+{
+  "placements": [
+    {
+      "position": 33,
+      "id": "eligibility-errors",
+      "location": "Eligibility validation",
+      "component": "EligibilitySections",
+      "when": "When dependent information is incomplete",
+      "keys": [
+        "eligibility.error.child-required",
+        "eligibility.error.spouse-details"
+      ],
+      "pages": [
+        "eligibility"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 34,
+      "id": "field-validation",
+      "location": "Form fields › validation feedback",
+      "component": "FieldRenderer",
+      "when": "When an entered field value fails validation",
+      "keys": [
+        "validation.field.required",
+        "validation.field.select-one",
+        "validation.field.available-options",
+        "validation.field.available-option",
+        "validation.field.maximum-length",
+        "validation.field.postal-code",
+        "validation.field.email",
+        "validation.field.phone",
+        "validation.field.ssn",
+        "validation.field.percent",
+        "validation.field.month-year",
+        "validation.field.date",
+        "validation.field.number",
+        "validation.field.minimum-length",
+        "validation.field.digits",
+        "validation.field.alphanumeric",
+        "validation.field.numeric-range"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 35,
+      "id": "collection-validation",
+      "location": "Repeated records › validation feedback",
+      "component": "DynamicList",
+      "when": "When a collection has unfinished edits",
+      "keys": [
+        "validation.collection.review"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 36,
+      "id": "health-assignment-error",
+      "location": "Health questionnaire validation",
+      "component": "HealthQuestionList",
+      "when": "When selected Critical Illness coverage has no assigned TELE questionnaire",
+      "keys": [
+        "validation.health.ci-unassigned"
+      ],
+      "pages": [
+        "health-tele"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 63,
+      "id": "eligibility-no-products",
+      "location": "Eligibility and Coverage page validation",
+      "component": "FormRoutePage",
+      "when": "All participating applicants are definitively ineligible for all offered products",
+      "keys": [
+        "eligibility.no-eligible-products"
+      ],
+      "pages": [
+        "eligibility",
+        "coverage"
+      ],
+      "channel": "Site"
+    },
+    {
+      "position": 64,
+      "id": "coverage-joint-spouse-validation",
+      "location": "Coverage election validation",
+      "renderer": "src/domain/requirementCoveragePolicy.ts",
+      "when": "On Coverage or Review Next when a joint election falls below the configured member amount required for spouse coverage",
+      "keys": [
+        "coverage.alert.joint-spouse-benefit"
+      ],
+      "pages": [
+        "coverage",
+        "review"
+      ],
+      "channel": "Site"
+    }
+  ]
+}

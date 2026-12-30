@@ -1,0 +1,240 @@
+{
+  "rules": [
+    {
+      "id": "rule-fields-format-driven-auto-formatting",
+      "key": "rule-fields-format-driven-auto-formatting",
+      "definition": {
+        "area": "Fields",
+        "rule": "Format-driven auto-formatting",
+        "behavior": "FieldRenderer live-formats input as the user types based on field.format: currency ('$1,234'), percent, phone (parenthesized area code), ssn (dashes, with all but the most-recently-typed digit masked for ~800ms), and month-year. The date input type is also formatted inline.",
+        "ref": "src/components/forms/FieldRenderer.tsx",
+        "id": "rule-fields-format-driven-auto-formatting",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "fields",
+            "fields"
+          ],
+          "familyKey": "rules.fields.fields",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Field behavior"
+        ],
+        "sequence": 4081,
+        "dependsOn": [],
+        "documentedIn": "fields"
+      },
+      "position": 81,
+      "displayId": 92739979959663,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-fields-format-driven-auto-formatting"
+    },
+    {
+      "id": "rule-fields-auto-label-variant-for-long-labels",
+      "key": "rule-fields-auto-label-variant-for-long-labels",
+      "definition": {
+        "area": "Fields",
+        "rule": "Auto label variant for long labels",
+        "behavior": "FieldRenderer auto-selects a 'standard' (external) label instead of the default 'floating' label when field.label is 40+ characters, to avoid clipping, unless field.labelVariant is explicitly set.",
+        "ref": "src/components/forms/FieldRenderer.tsx",
+        "id": "rule-fields-auto-label-variant-for-long-labels",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "fields",
+            "fields"
+          ],
+          "familyKey": "rules.fields.fields",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Field behavior"
+        ],
+        "sequence": 4082,
+        "dependsOn": [],
+        "documentedIn": "fields"
+      },
+      "position": 82,
+      "displayId": 65159240920040,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-fields-auto-label-variant-for-long-labels"
+    },
+    {
+      "id": "rule-fields-phone-type-selector",
+      "key": "rule-fields-phone-type-selector",
+      "definition": {
+        "area": "Fields",
+        "rule": "Phone type selector",
+        "behavior": "Phone-format fields render an inline Mobile/Home/Business type selector tied to a sibling field (field.phoneTypeFieldId, default '<field.id>-type'), unless field.showPhoneTypeSelector is false.",
+        "ref": "src/components/forms/FieldRenderer.tsx",
+        "id": "rule-fields-phone-type-selector",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "fields",
+            "fields"
+          ],
+          "familyKey": "rules.fields.fields",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Field behavior"
+        ],
+        "sequence": 4083,
+        "dependsOn": [],
+        "documentedIn": "fields"
+      },
+      "position": 83,
+      "displayId": 91476067922324,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-fields-phone-type-selector"
+    },
+    {
+      "id": "rule-fields-auto-search-select-for-long-option-lists",
+      "key": "rule-fields-auto-search-select-for-long-option-lists",
+      "definition": {
+        "area": "Fields",
+        "rule": "Auto search-select for long option lists",
+        "behavior": "FieldRenderer renders a field configured as inputType: 'dropdown' using the searchable-select (MUI Autocomplete) component instead of a plain Select once field.options has 10 or more entries, so long lists (e.g. US states) are searchable rather than requiring a long scroll. Fields already explicitly set to 'searchable-select' are unaffected.",
+        "ref": "src/components/forms/FieldRenderer.tsx",
+        "id": "rule-fields-auto-search-select-for-long-option-lists",
+        "type": "behavioral",
+        "organization": {
+          "path": [
+            "application",
+            "fields",
+            "fields"
+          ],
+          "familyKey": "rules.fields.fields",
+          "effect": "presentation",
+          "ordering": "review-only"
+        },
+        "documentationStatus": "current",
+        "categories": [
+          "Field behavior"
+        ],
+        "sequence": 4084,
+        "dependsOn": [],
+        "documentedIn": "fields"
+      },
+      "position": 84,
+      "displayId": 189504025172351,
+      "providedBy": null,
+      "sourceReference": "prototype:rules/rule-fields-auto-search-select-for-long-option-lists"
+    }
+  ],
+  "ruleAssignments": [
+    {
+      "id": "rule-fields-format-driven-auto-formatting.global:*",
+      "key": "rule-fields-format-driven-auto-formatting.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-fields-format-driven-auto-formatting",
+      "position": 81,
+      "displayId": 36805695055485,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-fields-format-driven-auto-formatting.global:*"
+    },
+    {
+      "id": "rule-fields-auto-label-variant-for-long-labels.global:*",
+      "key": "rule-fields-auto-label-variant-for-long-labels.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-fields-auto-label-variant-for-long-labels",
+      "position": 82,
+      "displayId": 67058406890438,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-fields-auto-label-variant-for-long-labels.global:*"
+    },
+    {
+      "id": "rule-fields-phone-type-selector.global:*",
+      "key": "rule-fields-phone-type-selector.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-fields-phone-type-selector",
+      "position": 83,
+      "displayId": 49401120469884,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-fields-phone-type-selector.global:*"
+    },
+    {
+      "id": "rule-fields-auto-search-select-for-long-option-lists.global:*",
+      "key": "rule-fields-auto-search-select-for-long-option-lists.global:*",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "ruleKey": "rule-fields-auto-search-select-for-long-option-lists",
+      "position": 84,
+      "displayId": 196623209362187,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleAssignments/rule-fields-auto-search-select-for-long-option-lists.global:*"
+    }
+  ],
+  "ruleActions": [
+    {
+      "id": "rule-fields-format-driven-auto-formatting.behavior",
+      "key": "rule-fields-format-driven-auto-formatting.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-fields-format-driven-auto-formatting",
+      "displayId": 235786636581227,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-fields-format-driven-auto-formatting.behavior"
+    },
+    {
+      "id": "rule-fields-auto-label-variant-for-long-labels.behavior",
+      "key": "rule-fields-auto-label-variant-for-long-labels.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-fields-auto-label-variant-for-long-labels",
+      "displayId": 5668502588194,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-fields-auto-label-variant-for-long-labels.behavior"
+    },
+    {
+      "id": "rule-fields-phone-type-selector.behavior",
+      "key": "rule-fields-phone-type-selector.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-fields-phone-type-selector",
+      "displayId": 280451817451942,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-fields-phone-type-selector.behavior"
+    },
+    {
+      "id": "rule-fields-auto-search-select-for-long-option-lists.behavior",
+      "key": "rule-fields-auto-search-select-for-long-option-lists.behavior",
+      "definition": {
+        "kind": "rule-documentation",
+        "version": 2
+      },
+      "position": 0,
+      "ruleKey": "rule-fields-auto-search-select-for-long-option-lists",
+      "displayId": 65249483243403,
+      "providedBy": null,
+      "sourceReference": "prototype:ruleActions/rule-fields-auto-search-select-for-long-option-lists.behavior"
+    }
+  ]
+}

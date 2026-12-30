@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "id": "condition-advisor-new-application",
+      "key": "condition-advisor-new-application",
+      "definition": {
+        "id": "condition-advisor-new-application",
+        "conditions": [
+          {
+            "fieldId": "advisor-flow-type",
+            "operator": "equals",
+            "value": "new"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 11,
+      "displayId": 57347697340293,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-advisor-new-application"
+    },
+    {
+      "id": "condition-advisor-saved-application",
+      "key": "condition-advisor-saved-application",
+      "definition": {
+        "id": "condition-advisor-saved-application",
+        "conditions": [
+          {
+            "fieldId": "advisor-flow-type",
+            "operator": "equals",
+            "value": "saved"
+          }
+        ],
+        "match": "all"
+      },
+      "position": 12,
+      "displayId": 152040263421764,
+      "providedBy": null,
+      "sourceReference": "prototype:conditions/condition-advisor-saved-application"
+    }
+  ]
+}

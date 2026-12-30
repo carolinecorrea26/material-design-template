@@ -13,15 +13,20 @@ and WAEPA Guaranteed Issue share WAEPA. AMA and AMA-GI share AMA. ASCE and
 ASCE GI share the American Society of Civil Engineers. Each Site keeps its own product and rule assignments and template layout selection. The
 AVMA Life Trust (`avmalifetrust`) and AVMA Life Trust Graduate
 (`avmalifetrustgrad`) share AVMA. The former `avma` Site key remains an alias for
-AVMA Life Trust. The [graduate product plan](../../requirements/parked/planned-sites/avmalifetrustgrad.md)
+AVMA Life Trust. The [graduate product plan](../../requirements/sites/avmalifetrustgrad/coverage/plan.md)
 records the verified Graduate package rules and the remaining product decisions.
 
 The global template owns page structure, fields, components, rules, defaults and
 URL contracts. Each Site's assignments and supported overrides live under
-`requirements/parked/sites/<site>/`. Library, prototype and Storybook consume the
+`requirements/sites/<site>/`. Library, prototype and Storybook consume the
 same compiled projection. No Site has its own page implementation.
 
-For settings bound by `global/configuration-bindings.json`, the compiler emits
+Each Site's `overview/site.json` establishes enrollment. Its ID and key must
+match the folder name and its hosting Association must exist in the catalog.
+The optional `fields/overrides.json` only records changes to shared field
+definitions. Omitting it leaves the Site enrolled with inherited field defaults.
+
+For settings bound by `global/configurations/bindings.json`, the compiler emits
 one global default and a Site value only where the Site source explicitly
 assigns one. The effective value retains the assignment's source path. An
 explicit assignment can match the global default and still has independent
@@ -67,7 +72,7 @@ AAFP Insurance (`aafpins`) uses the shared multipage template. MCR `Main!7:11`
 provides its three family life plans and two member-only disability products.
 The Site assigns the Disability Income classifications in `Disability!B2:I4`
 and the six-month child benefit transition confirmed on December 11, 2026.
-[AAFP Insurance product assignments](../../requirements/parked/sites/aafpins/products.json)
+[AAFP Insurance product assignments](../../requirements/sites/aafpins/coverage/products/assignments.json)
 
 ASCE GI (`asce-gi`) uses the shared single-page template. MCR v78 `Main!171`
 provides the member-only Traditional Term Life Insurance plan, group policy
@@ -79,12 +84,12 @@ quotes. Review uses the offer and initial-contribution disclosure in MCR
 `Read & Sign!C30`. The supplied FAQ confirms the $100,000 offer for members
 under 50 and lists a January 8, 2026 response deadline. The local prototype
 uses that FAQ. A production offer needs current dates and verification of the
-GMA-GI L/H1 submission mapping. [ASCE GI product assignments](../../requirements/parked/sites/asce-gi/products.json) [ASCE GI offer FAQ](https://asceinsurance.com/Downloads/ASCE/251997-ASCE-GI-OFFER-FAQ.pdf)
+GMA-GI L/H1 submission mapping. [ASCE GI product assignments](../../requirements/sites/asce-gi/coverage/products/assignments.json) [ASCE GI offer FAQ](https://asceinsurance.com/Downloads/ASCE/251997-ASCE-GI-OFFER-FAQ.pdf)
 
 The following items still require policy or source evidence.
 
 | Scope | Pending decision or evidence |
 | --- | --- |
-| AVMA Life Trust Graduate | The Basic Protection Package requires a new member election of at least $1,000 per month in Graduate Long-Term Disability and carries no separate amount election. Package-only campaign links show the required member LTD election. Guaranteed acceptance caps FPO at $2,000 and combined LTD and FPO at $5,500, including LTD alone. Full underwriting caps combined LTD and FPO at $12,500 per month for eligible members under age 50. The Site register tracks outstanding production assignments and other product decisions. [Graduate requirements](../../requirements/parked/planned-sites/avmalifetrustgrad.md) |
+| AVMA Life Trust Graduate | The Basic Protection Package requires a new member election of at least $1,000 per month in Graduate Long-Term Disability and carries no separate amount election. Package-only campaign links show the required member LTD election. Guaranteed acceptance caps FPO at $2,000 and combined LTD and FPO at $5,500, including LTD alone. Full underwriting caps combined LTD and FPO at $12,500 per month for eligible members under age 50. The Site register tracks outstanding production assignments and other product decisions. [Graduate requirements](../../requirements/sites/avmalifetrustgrad/coverage/plan.md) |
 | CSEA Disability | Both supplied PDF copies contain the same clerical rate table with the same $35,000–$37,499 band for $1,600 and $1,700 benefits. An authoritative correction is needed for the bands, the meaning of the two asterisks beside ages 60–64 and the period covered by each quoted premium. Payment is collected through payroll deduction. [Supplied clerical rate table](../../public/client/csea/rates/DI-Clerical.pdf) |
 | All enrolled Sites | The [MCR v78 reconciliation](../project-review/mcr-v78-site-reconciliation.md) records the product findings for the 12 sites outside Graduate and the decisions that remain open. Full clause-by-clause source disposition remains tracked in [Audit AU-01](../project-review/full-project-audit.md#remaining-audit-work). |

@@ -10,7 +10,7 @@ const identityFields = ['id', 'key', 'siteKey', 'siteId', 'hostingAssociationKey
 const testIdentity = new RegExp(`^(?:client:|site:|association-context\\.|tpa-)?(?:${testSiteKeys.join('|')})(?:[.:]|--|$)`);
 
 it('keeps test-only Sites out of enrollment and the deployment bundle', () => {
-  for (const key of testSiteKeys) expect(Object.keys(freshStartSource().fields.sites)).not.toContain(key);
+  for (const key of testSiteKeys) expect(Object.keys(freshStartSource().siteApplication)).not.toContain(key);
   const leaked = Object.entries(catalog.data).flatMap(([table, rows]) => (rows as unknown as Record<string, unknown>[])
     .filter(row => identityFields.some(field => typeof row[field] === 'string' && testIdentity.test(row[field] as string)))
     .map(row => `${table}/${String(row.key ?? row.id)}`));

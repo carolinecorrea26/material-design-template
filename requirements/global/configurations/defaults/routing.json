@@ -1,0 +1,27 @@
+{
+  "configurationValues": [
+    {
+      "id": "global.routing.gates",
+      "key": "global.routing.gates",
+      "scope": "global",
+      "hostingAssociationKey": null,
+      "siteKey": null,
+      "configurationKey": "routing.gates",
+      "value": {
+        "version": 2,
+        "source": "rules",
+        "ruleKeys": [
+          "rule-application-flow-beneficiary-routing",
+          "rule-application-flow-health-si-routing",
+          "rule-application-flow-health-qd-routing",
+          "rule-application-flow-health-tele-supp-routing",
+          "rule-application-flow-health-uw-cir-routing"
+        ]
+      },
+      "position": 0,
+      "displayId": 81718224336530,
+      "providedBy": null,
+      "sourceReference": "prototype:configurationValues/global.routing.gates"
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+{
+  "approved": [
+    {
+      "key": "business-decision.rules-review.abe-mcr-processing",
+      "sourceReference": "User clarification October 21, 2026: use Master Client Requirements_09_28_2026_v78 (1) for limits and amounts; otherwise eligible requests outside QD limits route to FUW. Append the Supplemental Health note within the existing Read and Sign section, not separately.",
+      "subjectTable": "sites",
+      "subjectKey": "abe",
+      "predicate": "mcr-processing-and-inline-attestation",
+      "status": "documented",
+      "value": {
+        "authority": "User clarification October 21, 2026: use Master Client Requirements_09_28_2026_v78 (1) for limits and amounts; otherwise eligible requests outside QD limits route to FUW. Append the Supplemental Health note within the existing Read and Sign section, not separately.",
+        "approvalStatus": "approved",
+        "sourceReconciliation": "approved-new-template-interpretation",
+        "runtimeActivation": "reviewed-seed",
+        "workbook": "Master Client Requirements_09_28_2026_v78 (1).xlsx",
+        "workbookSha256": "70071168a401dc3b7182f3769f6631cdae5178878495315f58ee920e2b9651ce",
+        "sourceReferences": [
+          "QD LI!D6",
+          "QD LI!J6",
+          "QD LI!K6",
+          "QD LI!N6",
+          "QD LI!O6",
+          "QD LI!P6",
+          "QD LI!D7",
+          "QD LI!J7",
+          "QD LI!K7",
+          "QD LI!N7",
+          "QD LI!O7",
+          "QD LI!P7",
+          "QD LI!D8",
+          "QD LI!J8",
+          "QD LI!K8",
+          "QD LI!N8",
+          "QD LI!O8",
+          "QD LI!P8",
+          "QD DI!D2",
+          "QD DI!J2",
+          "QD DI!K2",
+          "QD DI!N2",
+          "QD DI!O2",
+          "QD DI!P2",
+          "QD DI!D3",
+          "QD DI!J3",
+          "QD DI!K3",
+          "QD DI!N3",
+          "QD DI!O3",
+          "QD DI!P3",
+          "QD DI!D4",
+          "QD DI!J4",
+          "QD DI!K4",
+          "QD DI!N4",
+          "QD DI!O4",
+          "QD DI!P4",
+          "Main!R47",
+          "Main!S47",
+          "Read & Sign!B115",
+          "Read & Sign!B116"
+        ],
+        "selected": [
+          {
+            "key": "abe.li-term.journey-policy",
+            "quickDecision": {
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 64,
+              "minimumAmount": 100000,
+              "maximumAmount": 500000,
+              "excludedJurisdictions": [
+                "CA",
+                "MT",
+                "MA",
+                "MN",
+                "VA"
+              ]
+            }
+          },
+          {
+            "key": "abe.li-10yr.journey-policy",
+            "quickDecision": {
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 64,
+              "minimumAmount": 100000,
+              "maximumAmount": 500000,
+              "excludedJurisdictions": [
+                "CA",
+                "MT",
+                "MA",
+                "MN",
+                "VA"
+              ],
+              "aggregate": {
+                "maximum": 500000,
+                "productKeys": [
+                  "li-term",
+                  "li-10yr",
+                  "li-20yr",
+                  "li-50plus"
+                ]
+              },
+              "spouseRequiresMember": true
+            }
+          },
+          {
+            "key": "abe.li-20yr.journey-policy",
+            "quickDecision": {
+              "applicants": [
+                "member",
+                "spouse"
+              ],
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 54,
+              "minimumAmount": 100000,
+              "maximumAmount": 500000,
+              "excludedJurisdictions": [],
+              "aggregate": {
+                "maximum": 500000,
+                "productKeys": [
+                  "li-term",
+                  "li-10yr",
+                  "li-20yr",
+                  "li-50plus"
+                ]
+              },
+              "spouseRequiresMember": true
+            }
+          },
+          {
+            "key": "abe.di-ltd-plus.journey-policy",
+            "quickDecision": {
+              "applicants": [
+                "member"
+              ],
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 49,
+              "minimumAmount": 100,
+              "maximumAmount": 7500,
+              "excludedJurisdictions": [
+                "CA",
+                "UT",
+                "ME",
+                "MN",
+                "VA",
+                "ID",
+                "NH",
+                "NM",
+                "NV"
+              ]
+            }
+          },
+          {
+            "key": "abe.di-ltd.journey-policy",
+            "quickDecision": {
+              "applicants": [
+                "member"
+              ],
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 54,
+              "minimumAmount": 100,
+              "maximumAmount": 7500,
+              "excludedJurisdictions": [
+                "CA",
+                "UT",
+                "ME",
+                "MN",
+                "VA",
+                "ID",
+                "NH",
+                "NM",
+                "NV",
+                "VT"
+              ]
+            }
+          },
+          {
+            "key": "abe.di-mtd.journey-policy",
+            "quickDecision": {
+              "applicants": [
+                "member"
+              ],
+              "minimumAgeYears": 17,
+              "maximumAgeYears": 54,
+              "minimumAmount": 100,
+              "maximumAmount": 7500,
+              "excludedJurisdictions": [
+                "CA",
+                "UT",
+                "ME",
+                "MN",
+                "VA",
+                "ID",
+                "NH",
+                "NM",
+                "NV",
+                "VT"
+              ]
+            }
+          }
+        ],
+        "reviewBlock": {
+          "key": "supplemental-health-attestation",
+          "title": "Supplemental Health attestation",
+          "paragraphs": [
+            "For All Supplemental Health Products Applied For:\nI HEREBY ATTEST THAT I AM PURCHASING THIS POLICY AS A SUPPLEMENT TO MY HEALTH COVERAGE, WHICH MEETS THE FEDERAL REQUIREMENT OF MINIMUM ESSENTIAL COVERAGE."
+          ],
+          "fields": [],
+          "placement": "read-and-sign-appendix",
+          "fontSizePt": 14,
+          "when": {
+            "products": [
+              "sh-critical-illness",
+              "sh-hospital-money"
+            ]
+          },
+          "sourceReferences": [
+            "Main!R47",
+            "Main!S47",
+            "Read & Sign!B115:B116"
+          ]
+        },
+        "fuwHealthPages": [
+          "abe.li-term.journey-policy",
+          "abe.li-10yr.journey-policy",
+          "abe.li-20yr.journey-policy",
+          "abe.li-50plus.journey-policy",
+          "abe.di-ltd-plus.journey-policy",
+          "abe.di-ltd.journey-policy",
+          "abe.di-mtd.journey-policy",
+          "abe.oo-professional.journey-policy"
+        ],
+        "questionnaireAuthority": "User clarification October 23, 2026: FUW sends the submitted application to underwriters for health checks. FUW alone has no online questionnaire; only explicitly assigned TELE questions are moved online. Existing TELE routes and forms are preserved. Preserve explicit CI and supplemental DI forms and other Sites’ updated health forms.",
+        "interpretation": "General amounts and eligibility remain owned by Main and explicit approved ages. QD LI/DI age, amount and jurisdiction limits govern processing only; otherwise eligible requests use FUW. Fixed-term QD includes the source per-person Life aggregate and member/spouse relationship guards. FUW does not activate a generic Life, DI or Overhead online questionnaire. Explicit online questionnaire assignments remain independent of processing. Older QA release projections do not remove literal exclusions. Children retain their explicit NA override. The CI note is appended within the existing Read and Sign content, at 14pt with no answer or checkbox. Existing ABE dividend blocks are preserved.",
+        "fiftyPlusHealthFollowUp": "User correction October 23, 2026: the tested member-only 50+ Life path (AL, born 1960-01-01, $25,000) skips the generic online health questionnaire. Set an explicit null TELE health page for ABE 50+ Life; retain processing independently of online collection. Medical authorization remains required under the separate Review policy.",
+        "supersedes": "The six provisional underwriting defaults, the previous absence of the CI note, and ABE 50+ Life's inherited generic online questionnaire. Other journey, rate, residency, rider, collection and production-service deferrals remain separate.",
+        "destinations": [
+          {
+            "table": "configurationValues",
+            "key": "abe.li-term.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-term.journey-policy",
+            "column": "value.questions"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-10yr.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-10yr.journey-policy",
+            "column": "value.questions"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-20yr.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-20yr.journey-policy",
+            "column": "value.questions"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-50plus.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-50plus.journey-policy",
+            "column": "value.questions"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-ltd-plus.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-ltd-plus.journey-policy",
+            "column": "value.questions"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-ltd.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-ltd.journey-policy",
+            "column": "value.questions"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-mtd.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-mtd.journey-policy",
+            "column": "value.questions"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.oo-professional.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.oo-professional.journey-policy",
+            "column": "value.questions"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-term.journey-policy",
+            "column": "value.quickDecision"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-term.journey-policy",
+            "column": "value.defaultUnderwritingPathway"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-term.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-10yr.journey-policy",
+            "column": "value.quickDecision"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-10yr.journey-policy",
+            "column": "value.defaultUnderwritingPathway"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-10yr.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-20yr.journey-policy",
+            "column": "value.quickDecision"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-20yr.journey-policy",
+            "column": "value.defaultUnderwritingPathway"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.li-20yr.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-ltd-plus.journey-policy",
+            "column": "value.quickDecision"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-ltd-plus.journey-policy",
+            "column": "value.defaultUnderwritingPathway"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-ltd-plus.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-ltd.journey-policy",
+            "column": "value.quickDecision"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-ltd.journey-policy",
+            "column": "value.defaultUnderwritingPathway"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-ltd.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-mtd.journey-policy",
+            "column": "value.quickDecision"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-mtd.journey-policy",
+            "column": "value.defaultUnderwritingPathway"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.di-mtd.journey-policy",
+            "column": "value.healthPageByUnderwriting"
+          },
+          {
+            "table": "configurationValues",
+            "key": "abe.review-policy",
+            "column": "value.blocks",
+            "blockKey": "supplemental-health-attestation"
+          }
+        ]
+      }
+    }
+  ]
+}
